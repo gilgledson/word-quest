@@ -22,6 +22,7 @@ import {
   onlineBackend,
   type FriendStatus,
 } from "../services/online";
+import { enableDuelPush } from "../services/push";
 import { track } from "../services/telemetry";
 import { tierArt } from "./League";
 import { challengeLink } from "./Friends";
@@ -103,11 +104,14 @@ export function PlayerProfilePage() {
         await b.answerFriend?.(request, true, myEntry());
         markFriendsSeen([uid]);
         track("friend_accept", { from: "profile" });
+        void enableDuelPush({ ask: true });
         setFriend("friend");
         return;
       }
       await b.askFriend?.(uid, myEntry());
       track("friend_request");
+      // Quer saber quando o outro aceitar: hora certa de pedir a permissão de avisos.
+      void enableDuelPush({ ask: true });
       setFriend("sent");
       setJustSent(true);
     } catch {

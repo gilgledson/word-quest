@@ -2921,3 +2921,20 @@ footer {
     font-size: 11.5px;
   }
 }
+.notif-push {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #e8f3ff;
+  color: #123c86;
+  font-weight: 700;
+}
+.notif-push p {
+  margin: 0;
+}
+.notif-push.blocked {
+  background: #fff1e0;
+  color: #7a4a10;
+}

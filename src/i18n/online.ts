@@ -3,6 +3,11 @@ import { texts } from ".";
 /** Textos do duelo ao vivo (lobby, configuração, sala, aviso de partida em andamento). */
 export const onlineText = texts({
   pt: {
+    pushOffer:
+      "Receba um aviso no celular quando te desafiarem ou pedirem amizade.",
+    pushEnable: "Ativar avisos",
+    pushBlocked:
+      "Os avisos estão desligados. Ligue em Configurações › Apps › WordQuest › Notificações.",
     friendVerb: "quer ser seu amigo",
     friendFrom: (n: string) => `${n} quer ser seu amigo`,
     friendAccepted: (n: string) => `${n} aceitou seu pedido de amizade`,
@@ -198,6 +203,11 @@ export const onlineText = texts({
     end: "Encerrar",
   },
   en: {
+    pushOffer:
+      "Get a phone notification when someone challenges you or sends a friend request.",
+    pushEnable: "Turn on notifications",
+    pushBlocked:
+      "Notifications are off. Turn them on in Settings › Apps › WordQuest › Notifications.",
     friendVerb: "wants to be your friend",
     friendFrom: (n: string) => `${n} wants to be your friend`,
     friendAccepted: (n: string) => `${n} accepted your friend request`,
@@ -377,6 +387,11 @@ export const onlineText = texts({
     end: "End",
   },
   es: {
+    pushOffer:
+      "Recibe un aviso en el celular cuando te reten o te envíen una solicitud de amistad.",
+    pushEnable: "Activar avisos",
+    pushBlocked:
+      "Los avisos están desactivados. Actívalos en Ajustes › Apps › WordQuest › Notificaciones.",
     friendVerb: "quiere ser tu amigo",
     friendFrom: (n: string) => `${n} quiere ser tu amigo`,
     friendAccepted: (n: string) => `${n} aceptó tu solicitud de amistad`,

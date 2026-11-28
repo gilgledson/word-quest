@@ -1,0 +1,60 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const m = vi.hoisted(() => {
+  const perm = { receive: "prompt" as string };
+  return {
+    perm,
+    requestPermissions: vi.fn(async () => {
+      perm.receive = "granted";
+      return { ...perm };
+    }),
+    register: vi.fn(async () => {}),
+  };
+});
+const { perm, requestPermissions, register } = m;
+vi.mock("@capacitor/core", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@capacitor/core")>()),
+  Capacitor: { isNativePlatform: () => true, isPluginAvailable: () => true },
+}));
+vi.mock("@capacitor/push-notifications", () => ({
+  PushNotifications: {
+    checkPermissions: vi.fn(async () => ({ ...m.perm })),
+    requestPermissions: m.requestPermissions,
+    createChannel: vi.fn(async () => {}),
+    addListener: vi.fn(async () => ({ remove: () => {} })),
+    register: m.register,
+  },
+}));
+vi.mock("../services/telemetry", () => ({ track: vi.fn() }));
+
+describe("permissão de avisos no celular", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    perm.receive = "prompt";
+    requestPermissions.mockClear();
+    register.mockClear();
+  });
+
+  it("o estado da permissão vira prompt, granted ou denied", async () => {
+    const { pushState } = await import("../services/push");
+    expect(await pushState()).toBe("prompt");
+    perm.receive = "prompt-with-rationale";
+    expect(await pushState()).toBe("prompt");
+    perm.receive = "denied";
+    expect(await pushState()).toBe("denied");
+    perm.receive = "granted";
+    expect(await pushState()).toBe("granted");
+  });
+
+  it("renovar sem pedir não mostra a janela; pedir depois mostra", async () => {
+    const { enableDuelPush } = await import("../services/push");
+    // Ao abrir: só renova; sem permissão ainda, não mostra a janela.
+    await enableDuelPush({ ask: false });
+    expect(requestPermissions).not.toHaveBeenCalled();
+    expect(register).not.toHaveBeenCalled();
+    // Depois, "Ativar avisos" (ou pedir amizade): a janela aparece.
+    await enableDuelPush({ ask: true });
+    expect(requestPermissions).toHaveBeenCalledTimes(1);
+    expect(register).toHaveBeenCalled();
+  });
+});

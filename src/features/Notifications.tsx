@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { Bell, Check, X } from "lucide-react";
+import { Bell, BellRing, Check, X } from "lucide-react";
+import { enableDuelPush, pushState, type PushState } from "../services/push";
 import { onlineText as T } from "../i18n/online";
 import { track } from "../services/telemetry";
 import {
@@ -88,6 +89,7 @@ export function NotificationsPanel({ onClose }: { onClose: () => void }) {
             <X size={20} aria-hidden="true" />
           </button>
         </div>
+        <PushOffer />
         <InboxList />
         {accepted.length > 0 && (
           <ul className="inbox-list">
@@ -121,5 +123,38 @@ export function NotificationsPanel({ onClose }: { onClose: () => void }) {
       </div>
     </div>,
     document.body,
+  );
+}
+
+/**
+ * Convite para ligar os avisos no celular (só no app, enquanto a permissão não foi dada). Sem isso,
+ * quem nunca entrou num duelo online não tinha onde ligar.
+ */
+function PushOffer() {
+  const [state, setState] = useState<PushState>();
+  useEffect(() => {
+    let alive = true;
+    void pushState().then((s) => alive && setState(s));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (state !== "prompt" && state !== "denied") return null;
+  if (state === "denied")
+    return <p className="notif-push blocked">{T.pushBlocked}</p>;
+  return (
+    <div className="notif-push">
+      <p>{T.pushOffer}</p>
+      <button
+        type="button"
+        className="button primary"
+        onClick={() => {
+          track("push_offer_tap");
+          void enableDuelPush({ ask: true }).then(pushState).then(setState);
+        }}
+      >
+        <BellRing size={18} aria-hidden="true" /> {T.pushEnable}
+      </button>
+    </div>
   );
 }
