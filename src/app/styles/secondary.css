@@ -475,6 +475,7 @@
 }
 .profile-avatar-edit {
   position: absolute;
+  z-index: 3; /* acima da moldura (.frame-art) */
   right: -4px;
   bottom: -4px;
   width: 32px;

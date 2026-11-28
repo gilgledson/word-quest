@@ -567,13 +567,14 @@ export function Profile() {
       <section className="profile-header" aria-label={profileT.you}>
         <button
           type="button"
-          className="profile-avatar"
+          className={`profile-avatar ${currentFrame(p) ? "framed" : ""}`}
           aria-label={profileT.editAvatar}
           onClick={() => setEditing(true)}
         >
+          {/* Com moldura, o rosto encolhe para rosto + moldura caberem no círculo. */}
           <FramedAvatar
             opponent={avatarOf(p.avatar)}
-            size={84}
+            size={currentFrame(p) ? 46 : 84}
             frame={currentFrame(p)}
           />
           <span className="profile-avatar-edit" aria-hidden="true">
