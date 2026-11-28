@@ -18,6 +18,7 @@ import {
   type Challenge,
   type FriendEntry,
 } from "../services/online";
+import { enableDuelPush } from "../services/push";
 import { track } from "../services/telemetry";
 import { usePlayer } from "../stores/player";
 
@@ -83,6 +84,8 @@ export function InboxWatcher() {
     const stops: (() => void)[] = [];
     void (async () => {
       try {
+        // Quem já deu a permissão tem o token renovado (ele muda de vez em quando).
+        void enableDuelPush({ ask: false });
         const backend = await onlineBackend();
         const uid = await backend.uid();
         if (!alive) return;
@@ -246,7 +249,10 @@ export function InboxList({ only }: { only?: "requests" }) {
       await backend.answerFriend?.(r, accept, myEntry());
       track(accept ? "friend_accept" : "friend_decline");
       // Quem o próprio jogador aceitou não volta como novidade.
-      if (accept) markFriendsSeen([r.uid]);
+      if (accept) {
+        markFriendsSeen([r.uid]);
+        void enableDuelPush({ ask: true });
+      }
       useInbox.setState((s) => ({
         requests: s.requests.filter((x) => x.uid !== r.uid),
       }));

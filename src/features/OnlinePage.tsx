@@ -577,7 +577,10 @@ export function OnlineSetup() {
           turn_seconds: turnSeconds,
           bet,
         });
-        if (invite) track("challenge_sent", { bet });
+        if (invite) {
+          track("challenge_sent", { bet });
+          void enableDuelPush({ ask: true });
+        }
         navigate(`/online/${fresh}`, { replace: true });
         return;
       }

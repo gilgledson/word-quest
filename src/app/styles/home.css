@@ -1449,15 +1449,6 @@
   }
 }
 /* Rosto do jogador no card do duelo com a moldura de perfil por cima. */
-.duel-face-wrap {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-}
-.duel-face-wrap.has-frame .duel-face {
-  border-color: transparent;
-}
-
 /* Card da liga semanal: emblema, liga, posição e "Ver liga" numa faixa baixa (abaixo do duelo). */
 .app-home .league-card {
   display: grid;

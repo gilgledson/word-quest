@@ -3,8 +3,8 @@
  * versão 6.0 (com o plugin de push); nas versões antigas e na web nada acontece. As mensagens saem
  * das Cloud Functions (functions/index.js) para o token que este aparelho grava em `push/<uid>`.
  *
- * A permissão é pedida na hora em que faz sentido (o jogador entrou num duelo por turnos), não ao
- * abrir o jogo. Com ela já dada, o token é regravado a cada abertura (ele muda de vez em quando).
+ * A permissão é pedida na hora em que faz sentido (o jogador entrou num duelo por turnos, desafiou
+ * alguém, pediu ou aceitou uma amizade, ou tocou em "Ativar avisos" no sino), não ao abrir o jogo. Com ela já dada, o token é regravado a cada abertura (ele muda de vez em quando).
  */
 import { Capacitor } from "@capacitor/core";
 import { lang } from "../i18n";
@@ -17,6 +17,23 @@ export const pushSupported = () =>
   Capacitor.isPluginAvailable("PushNotifications");
 
 const plugin = () => import("@capacitor/push-notifications");
+
+/** Situação da permissão de avisos neste aparelho. */
+export type PushState = "granted" | "prompt" | "denied" | "unsupported";
+export async function pushState(): Promise<PushState> {
+  if (!pushSupported()) return "unsupported";
+  try {
+    const { PushNotifications } = await plugin();
+    const perm = await PushNotifications.checkPermissions();
+    return perm.receive === "granted"
+      ? "granted"
+      : perm.receive.startsWith("prompt")
+        ? "prompt"
+        : "denied";
+  } catch {
+    return "unsupported";
+  }
+}
 let registered: Promise<void> | undefined;
 
 /**

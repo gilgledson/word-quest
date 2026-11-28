@@ -96,10 +96,9 @@ it("o botão principal diz o que o toque faz: jogar, continuar ou retomar", () =
   // A Loja saiu da home (fica no "+" das moedas, no topo).
   expect(screen.queryByRole("link", { name: /Loja de itens/ })).toBeNull();
 });
-it("o card 'Duelo online' fica em destaque: Jogar agora abre a busca, Convidar amigo o lobby, com o avatar do jogador contra o de um amigo", async () => {
+it("o card 'Duelo online' fica em destaque: Jogar agora abre a busca, Convidar amigo o lobby, com o banner fixo do duelo", async () => {
   const { memoryBackend, setOnlineBackend } =
     await import("../services/online");
-  const { friendAvatarFor } = await import("../features/DuelCard");
   setOnlineBackend(memoryBackend().as("eu"));
   usePlayer.setState({
     player: { ...structuredClone(initialPlayer), avatar: "latina" },
@@ -120,12 +119,11 @@ it("o card 'Duelo online' fica em destaque: Jogar agora abre a busca, Convidar a
   const faces = [...container.querySelectorAll(".duel-face")].map((i) =>
     i.getAttribute("src"),
   );
-  // O amigo nunca tem o mesmo rosto do jogador.
+  // Banner fixo: não muda com o avatar (nem a moldura) do jogador.
   expect(faces).toEqual([
+    "/art/opponents/jogador-happy.webp",
     "/art/opponents/latina-happy.webp",
-    "/art/opponents/garoto-happy.webp",
   ]);
-  expect(friendAvatarFor("jogador")).toBe("latina");
   setOnlineBackend(undefined);
 });
 
