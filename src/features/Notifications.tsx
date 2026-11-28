@@ -55,14 +55,13 @@ export function NotificationsPanel({ onClose }: { onClose: () => void }) {
     (s) => s.challenges.length > 0 || s.requests.length > 0,
   );
   // Os amigos novos que estavam na tela quando o painel abriu continuam até ele fechar.
-  const shown = useRef(fresh);
+  const [accepted] = useState(fresh);
   const close = () => {
     markFriendsSeen(useInbox.getState().friends.map((f) => f.uid));
     onClose();
   };
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => panel.current?.focus(), []);
-  const accepted = shown.current;
   // Fora do topo (que tem a sua própria camada): o painel fica por cima de toda a tela.
   return createPortal(
     <div
