@@ -713,9 +713,12 @@
   padding-right: clamp(8px, 3vw, 14px);
   border-right: 2px solid #f0e2bc;
 }
+.duel-card-faces {
+  --duel-face: clamp(50px, 15vw, 76px);
+}
 .duel-face {
   position: relative;
-  width: clamp(50px, 15vw, 76px);
+  width: var(--duel-face);
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
@@ -730,7 +733,7 @@
 /* O escudo fica entre os dois rostos, por cima deles. */
 .duel-vs {
   position: relative;
-  z-index: 1;
+  z-index: 3; /* acima da moldura do jogador (.frame-art) */
   width: clamp(44px, 14vw, 62px);
   margin: 0 clamp(-20px, -5vw, -14px);
   filter: drop-shadow(0 3px 4px #3b260055);
@@ -793,8 +796,8 @@
     min-height: 46px;
     margin-top: 4px;
   }
-  .duel-face {
-    width: 48px;
+  .duel-card-faces {
+    --duel-face: 48px;
   }
   .duel-vs {
     width: 40px;
@@ -1155,8 +1158,8 @@
   .app-home .duel-card {
     padding-block: clamp(6px, 1dvh, 10px);
   }
-  .duel-face {
-    width: clamp(46px, 13vw, 66px);
+  .duel-card-faces {
+    --duel-face: clamp(46px, 13vw, 66px);
   }
   .duel-vs {
     width: clamp(38px, 12vw, 54px);
@@ -1454,7 +1457,13 @@
   display: inline-grid;
   place-items: center;
 }
+/* Com moldura: rosto e moldura cabem no espaço de um rosto, sem invadir o escudo VS. */
+.duel-face-wrap.has-frame {
+  width: calc(var(--duel-face) * 0.6);
+  margin-inline: calc(var(--duel-face) * 0.2);
+}
 .duel-face-wrap.has-frame .duel-face {
+  width: 100%;
   border-color: transparent;
 }
 
