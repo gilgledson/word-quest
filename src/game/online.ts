@@ -81,6 +81,11 @@ export interface OnlineRoom {
    * convidado pelo código). Vai na medição para separar os duelos entre pessoas.
    */
   source?: MatchSource;
+  /**
+   * Desafio direto (perfil de outro jogador, plano: docs/planos/perfil-jogador.md): só este jogador
+   * pode entrar. A Function avisa o convidado e põe o desafio em `challenges/{uid}`.
+   */
+  invite?: { uid: string; name: string };
   /** Quando a sala foi criada (ms). */
   createdAt?: number;
   /** Último movimento na sala: criação, entrada do amigo, jogada ou encerramento (ms). */
@@ -109,6 +114,11 @@ export const ROOM_EXPIRE_MS = TURN_DEADLINE_MS;
 export const ROOM_EXPIRED = "expirada";
 /** `endedBy` de uma partida em que quem estava na vez passou do prazo: o outro vence. */
 export const ROOM_TIMEOUT = "prazo";
+/** `endedBy` de um desafio recusado pelo convidado: ninguém ganha nem perde (a aposta volta). */
+export const ROOM_DECLINED = "recusado";
+/** A sala acabou sem partida de verdade (parada ou desafio recusado): sem vencedor. */
+export const endedWithoutMatch = (endedBy: string | undefined) =>
+  endedBy === ROOM_EXPIRED || endedBy === ROOM_DECLINED;
 /** A partida ainda não acabou (esperando o amigo ou em jogo). */
 export const isLive = (room: Pick<OnlineRoom, "status"> | null | undefined) =>
   room?.status === "waiting" || room?.status === "playing";
@@ -191,7 +201,7 @@ export const wonByForfeitOf = (
   !!uid &&
   !!room.left &&
   room.left !== uid &&
-  room.endedBy !== ROOM_EXPIRED;
+  !endedWithoutMatch(room.endedBy);
 
 /** Grades que podem cair num duelo ao vivo: as da Aventura e as do Casual (do catálogo em uso). */
 export const onlinePuzzles = () => [...levels, ...casualPuzzles];

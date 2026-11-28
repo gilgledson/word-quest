@@ -1,6 +1,10 @@
 /**
  * Notificações do duelo por turnos (Cloud Functions, plano Blaze):
  * - `roomNotices`: quando uma sala muda, avisa quem precisa (é sua vez, partida terminou, prazo);
+ *   Também mantém os desafios diretos recebidos (`challenges/{uid}/{código}`), com limite de
+ *   CHALLENGES_PER_DAY por jogador (passou disso, a sala é encerrada sem aviso);
+ * - `friendRequestNotice` e `friendLink`: amizade (pedido com aviso e limite por dia; quem aceita
+ *   grava o próprio lado e a Function grava o do outro, e o mesmo para desfazer);
  * - `turnSweep`: de hora em hora encerra partidas com o prazo de 48 h vencido (o aviso sai pela
  *   mudança da sala), encerra salas sem ninguém há 48 h e lembra quem está na vez a 12 h do fim.
  * Os tokens ficam em `push/<uid>/<chave>` ({ token, lang, at }), gravados pelo app (src/services/push.ts).
@@ -10,7 +14,7 @@
  * - `leagueClose`: toda segunda 00:05 UTC fecha a semana anterior (quem sobe, quem desce, moedas).
  */
 import { setGlobalOptions } from "firebase-functions/v2";
-import { onValueWritten } from "firebase-functions/v2/database";
+import { onValueCreated, onValueWritten } from "firebase-functions/v2/database";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { logger } from "firebase-functions";
@@ -18,8 +22,13 @@ import { initializeApp } from "firebase-admin/app";
 import { getDatabase } from "firebase-admin/database";
 import { getMessaging } from "firebase-admin/messaging";
 import {
+  CHALLENGES_PER_DAY,
+  FRIEND_REQUESTS_PER_DAY,
+  FRIENDS_ROUTE,
   ROOM_EXPIRED,
   ROOM_TIMEOUT,
+  challengeIndex,
+  friendLinkAction,
   messageFor,
   noticesFor,
   sweepAction,
@@ -61,7 +70,7 @@ async function send(notice) {
       tokens: list.map((t) => t.token),
       notification: { title, body },
       data: {
-        route: `/online/${notice.code}`,
+        route: notice.route ?? `/online/${notice.code}`,
         kind: notice.kind,
         code: notice.code,
       },
@@ -92,7 +101,33 @@ export const roomNotices = onValueWritten(
   async (event) => {
     const before = event.data.before.val();
     const after = event.data.after.val();
-    const notices = noticesFor(before, after);
+    let notices = noticesFor(before, after);
+    const db = getDatabase();
+    const index = challengeIndex(before, after);
+    if (index.add) {
+      // Limite de desafios por dia de quem desafia.
+      const day = new Date().toISOString().slice(0, 10);
+      const count = await db
+        .ref(`challengeCount/${index.add.entry.from}/${day}`)
+        .transaction((n) => (n ?? 0) + 1);
+      if ((count.snapshot.val() ?? 0) > CHALLENGES_PER_DAY) {
+        logger.warn("desafios demais", { from: index.add.entry.from });
+        await db.ref(`rooms/${after.code}`).update({
+          status: "abandoned",
+          endedBy: ROOM_EXPIRED,
+          updatedAt: Date.now(),
+        });
+        return;
+      }
+      await db
+        .ref(`challenges/${index.add.uid}/${index.add.code}`)
+        .set(index.add.entry);
+    }
+    if (index.remove)
+      await db
+        .ref(`challenges/${index.remove.uid}/${index.remove.code}`)
+        .remove();
+    notices = notices.filter((n) => n.uid);
     for (const notice of notices) {
       try {
         const sent = await send(notice);
@@ -104,6 +139,89 @@ export const roomNotices = onValueWritten(
         });
       }
     }
+  },
+);
+
+/** Manda um aviso e registra (falha no envio não derruba a Function). */
+async function notify(notice) {
+  try {
+    const sent = await send(notice);
+    logger.info("aviso", { kind: notice.kind, sent });
+  } catch (error) {
+    logger.error("falha no aviso", { kind: notice.kind, error: String(error) });
+  }
+}
+const today = () => new Date().toISOString().slice(0, 10);
+
+export const friendRequestNotice = onValueCreated(
+  { ref: "/friendRequests/{to}/{from}", instance: INSTANCE },
+  async (event) => {
+    const { to, from } = event.params;
+    const db = getDatabase();
+    const request = event.data.val() ?? {};
+    const count = await db
+      .ref(`friendRequestCount/${from}/${today()}`)
+      .transaction((n) => (n ?? 0) + 1);
+    if ((count.snapshot.val() ?? 0) > FRIEND_REQUESTS_PER_DAY) {
+      logger.warn("pedidos de amizade demais", { from });
+      await event.data.ref.remove();
+      return;
+    }
+    // Os dois pediram ao mesmo tempo: vira amizade direto.
+    const theirs = await db.ref(`friendRequests/${from}/${to}`).get();
+    if (theirs.exists()) {
+      const other = theirs.val();
+      await db.ref().update({
+        [`friends/${to}/${from}`]: entryOf(request),
+        [`friends/${from}/${to}`]: entryOf(other),
+        [`friendRequests/${to}/${from}`]: null,
+        [`friendRequests/${from}/${to}`]: null,
+      });
+      return;
+    }
+    await notify({
+      uid: to,
+      kind: "friendRequest",
+      code: `amigo-${from}`,
+      rival: request.name?.trim() || "?",
+      route: FRIENDS_ROUTE,
+    });
+  },
+);
+const entryOf = (e) => ({
+  name: e?.name?.trim() || "?",
+  avatar: e?.avatar ?? "jogador",
+  ...(e?.frame ? { frame: e.frame } : {}),
+  at: Date.now(),
+});
+
+export const friendLink = onValueWritten(
+  { ref: "/friends/{a}/{b}", instance: INSTANCE },
+  async (event) => {
+    const { a, b } = event.params;
+    const db = getDatabase();
+    const mirror = await db.ref(`friends/${b}/${a}`).get();
+    const action = friendLinkAction(
+      event.data.before.val(),
+      event.data.after.val(),
+      mirror.exists(),
+    );
+    if (action === "unmirror") await mirror.ref.remove();
+    if (action !== "mirror") return;
+    // Quem aceitou (a) aparece na lista de quem pediu (b) com o perfil público.
+    const profile = (await db.ref(`profiles/${a}`).get()).val();
+    await db.ref().update({
+      [`friends/${b}/${a}`]: entryOf(profile),
+      [`friendRequests/${a}/${b}`]: null,
+      [`friendRequests/${b}/${a}`]: null,
+    });
+    await notify({
+      uid: b,
+      kind: "friendAccepted",
+      code: `amigo-${a}`,
+      rival: profile?.name?.trim() || "?",
+      route: FRIENDS_ROUTE,
+    });
   },
 );
 

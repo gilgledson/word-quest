@@ -77,6 +77,7 @@ import { MusicController } from "./components/MusicController";
 import { Toasts } from "./components/ResumeMatchToast";
 import { PlayGamesSync } from "./features/PlayGamesCard";
 import { LeaguePage, LeagueSync } from "./features/League";
+import { PlayerProfilePage } from "./features/PlayerProfile";
 import {
   installErrorReporting,
   trackAppReady,
@@ -212,6 +213,7 @@ function App() {
                   <Route path="credits" element={<Credits />} />
                   <Route path="loja" element={<Shop />} />
                   <Route path="liga" element={<LeaguePage />} />
+                  <Route path="jogador/:uid" element={<PlayerProfilePage />} />
                   <Route path="play/:id" element={<GameRoute />} />
                   <Route path="online" element={<OnlineRoute />} />
                   <Route path="online/nova" element={<OnlineRoute setup />} />

@@ -15,6 +15,25 @@ export const REMIND_BEFORE_MS = 12 * 60 * 60 * 1000;
 export const ROOM_EXPIRE_MS = TURN_DEADLINE_MS;
 export const ROOM_TIMEOUT = "prazo";
 export const ROOM_EXPIRED = "expirada";
+/** Desafio recusado pelo convidado (igual ao app, ROOM_DECLINED). */
+export const ROOM_DECLINED = "recusado";
+/** Máximo de desafios diretos que um jogador manda por dia. */
+export const CHALLENGES_PER_DAY = 10;
+/** Máximo de pedidos de amizade que um jogador manda por dia. */
+export const FRIEND_REQUESTS_PER_DAY = 20;
+/** Onde o aviso de amizade leva (a aba Amigos do Perfil). */
+export const FRIENDS_ROUTE = "/profile?aba=amigos";
+
+/**
+ * O que a Function faz quando `friends/{a}/{b}` muda: quem aceitou grava o próprio lado e a
+ * Function grava o do outro ("mirror"); quem desfaz apaga o próprio lado e a Function apaga o do
+ * outro ("unmirror"). `mirror` diz se o outro lado já existe (assim a cópia não volta em eco).
+ */
+export function friendLinkAction(before, after, mirror) {
+  if (!before && after && !mirror) return "mirror";
+  if (before && !after && mirror) return "unmirror";
+  return "none";
+}
 
 const parse = (state) => {
   try {
@@ -67,6 +86,27 @@ export function noticesFor(before, after) {
   if (!after) return [];
   const code = after.code;
   const notices = [];
+  // Desafio direto: a sala nasce com convite → avisa o convidado.
+  if (!before && after.status === "waiting" && after.invite?.uid)
+    notices.push({
+      uid: after.invite.uid,
+      kind: "challenge",
+      code,
+      rival: nameOf(after.host),
+    });
+  // O convidado recusou → avisa quem desafiou.
+  if (
+    before?.status === "waiting" &&
+    after.status === "abandoned" &&
+    after.endedBy === ROOM_DECLINED &&
+    after.invite
+  )
+    notices.push({
+      uid: after.host?.uid,
+      kind: "declined",
+      code,
+      rival: after.invite.name?.trim() || "?",
+    });
   const add = (uid, kind, extra = {}) => {
     if (!uid) return;
     notices.push({
@@ -101,6 +141,33 @@ export function noticesFor(before, after) {
   return notices;
 }
 
+/**
+ * O que muda na lista de desafios recebidos (`challenges/{uid}/{código}`) quando a sala muda: entra
+ * quando a sala com convite nasce; sai quando ela deixa de esperar (aceito, recusado, expirado ou
+ * apagado).
+ */
+export function challengeIndex(before, after) {
+  const was =
+    before?.status === "waiting" && before.invite?.uid ? before : null;
+  if (!was && !before && after?.status === "waiting" && after.invite?.uid)
+    return {
+      add: {
+        uid: after.invite.uid,
+        code: after.code,
+        entry: {
+          from: after.host?.uid ?? "",
+          name: nameOf(after.host),
+          avatar: after.host?.avatar ?? "jogador",
+          ...(after.host?.frame ? { frame: after.host.frame } : {}),
+          at: after.createdAt ?? 0,
+        },
+      },
+    };
+  if (was && after?.status !== "waiting")
+    return { remove: { uid: was.invite.uid, code: was.code } };
+  return {};
+}
+
 const TEXTS = {
   pt: {
     turn: (n) => ({
@@ -133,6 +200,22 @@ const TEXTS = {
       title: "Partida encerrada",
       body: `Você não jogou em 48 h e a vitória ficou com ${n}.`,
     }),
+    challenge: (n) => ({
+      title: `${n} te desafiou para um duelo!`,
+      body: "Toque para aceitar. O desafio vale por 48 h.",
+    }),
+    declined: (n) => ({
+      title: "Desafio recusado",
+      body: `${n} não aceitou o duelo desta vez.`,
+    }),
+    friendRequest: (n) => ({
+      title: `${n} quer ser seu amigo no WordQuest`,
+      body: "Toque para responder.",
+    }),
+    friendAccepted: (n) => ({
+      title: `${n} aceitou seu pedido de amizade!`,
+      body: "Agora vocês podem se desafiar direto pelo perfil.",
+    }),
   },
   en: {
     turn: (n) => ({
@@ -160,6 +243,22 @@ const TEXTS = {
     timeoutLoss: (n) => ({
       title: "Match over",
       body: `You didn't play within 48 h, so ${n} took the win.`,
+    }),
+    challenge: (n) => ({
+      title: `${n} challenged you to a duel!`,
+      body: "Tap to accept. The challenge lasts 48 h.",
+    }),
+    declined: (n) => ({
+      title: "Challenge declined",
+      body: `${n} didn't accept the duel this time.`,
+    }),
+    friendRequest: (n) => ({
+      title: `${n} wants to be your friend on WordQuest`,
+      body: "Tap to answer.",
+    }),
+    friendAccepted: (n) => ({
+      title: `${n} accepted your friend request!`,
+      body: "Now you can challenge each other right from the profile.",
     }),
   },
   es: {
@@ -192,6 +291,22 @@ const TEXTS = {
     timeoutLoss: (n) => ({
       title: "Partida terminada",
       body: `No jugaste en 48 h y la victoria fue para ${n}.`,
+    }),
+    challenge: (n) => ({
+      title: `¡${n} te retó a un duelo!`,
+      body: "Toca para aceptar. El reto dura 48 h.",
+    }),
+    declined: (n) => ({
+      title: "Reto rechazado",
+      body: `${n} no aceptó el duelo esta vez.`,
+    }),
+    friendRequest: (n) => ({
+      title: `${n} quiere ser tu amigo en WordQuest`,
+      body: "Toca para responder.",
+    }),
+    friendAccepted: (n) => ({
+      title: `¡${n} aceptó tu solicitud de amistad!`,
+      body: "Ahora pueden retarse directo desde el perfil.",
     }),
   },
 };

@@ -1,7 +1,15 @@
+import { FriendsPanel } from "./Friends";
+import { useInbox } from "./inbox";
+import { playerT } from "../i18n/player";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FramedAvatar } from "../components/FrameArt";
 import { currentFrame } from "../game/frames";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import {
   ArrowRight,
   CalendarDays,
@@ -531,11 +539,12 @@ function dailyResultText(p: Player, date: string, streak: number) {
     streak,
   });
 }
-type ProfileTab = "resumo" | "conquistas" | "rivais" | "ajustes";
+type ProfileTab = "resumo" | "conquistas" | "rivais" | "amigos" | "ajustes";
 const PROFILE_TABS: ProfileTab[] = [
   "resumo",
   "conquistas",
   "rivais",
+  "amigos",
   "ajustes",
 ];
 /**
@@ -544,9 +553,15 @@ const PROFILE_TABS: ProfileTab[] = [
  */
 export function Profile() {
   const p = usePlayer((s) => s.player);
-  const [tab, setTab] = useState<ProfileTab>("resumo");
+  // `?aba=amigos` (o "Ver amigos" das notificações e o toque no aviso) abre direto na aba.
+  const [search] = useSearchParams();
+  const [tab, setTab] = useState<ProfileTab>(() => {
+    const asked = search.get("aba") as ProfileTab | null;
+    return asked && PROFILE_TABS.includes(asked) ? asked : "resumo";
+  });
   const [editing, setEditing] = useState(false);
   const ready = claimableCount(p);
+  const friendRequests = useInbox((s) => s.requests.length);
   const stars = Object.values(p.stars).reduce((a, b) => a + b, 0);
   return (
     <>
@@ -596,6 +611,14 @@ export function Profile() {
             onClick={() => setTab(id)}
           >
             {profileT.tabs[id]}
+            {id === "amigos" && friendRequests > 0 && (
+              <span
+                className="tab-badge"
+                aria-label={`${playerT.requestsTitle}: ${friendRequests}`}
+              >
+                {friendRequests}
+              </span>
+            )}
             {id === "conquistas" && ready > 0 && (
               <span className="tab-badge" aria-label={profileT.ready(ready)}>
                 {ready}
@@ -618,6 +641,7 @@ export function Profile() {
         )}
         {tab === "conquistas" && <Achievements />}
         {tab === "rivais" && <ProfileRivals />}
+        {tab === "amigos" && <FriendsPanel />}
         {tab === "ajustes" && <ProfileSettings />}
       </div>
       {editing && <EditProfileDialog onClose={() => setEditing(false)} />}

@@ -11,6 +11,8 @@ import {
   useActiveOnlineCheck,
 } from "../features/onlineCleanup";
 import { WebAppBar } from "./WebAppBar";
+import { InboxWatcher } from "../features/inbox";
+import { NotificationsButton } from "../features/Notifications";
 import {
   Compass,
   Shapes,
@@ -120,6 +122,7 @@ export function Layout() {
         )}
         <Wallet />
         {!playing && <MusicButton />}
+        {!playing && <NotificationsButton />}
         {playing && (
           <Link
             className="settings-button"
@@ -131,6 +134,7 @@ export function Layout() {
         )}
       </header>
       <MatchesWatcher />
+      <InboxWatcher />
       <ResumeMatchToast
         code={activeOnline}
         visible={!playing && !map}

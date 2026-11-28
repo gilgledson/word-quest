@@ -11,6 +11,7 @@ import type {
   LeagueEntry,
   LeagueSeat,
   LeagueState,
+  PublicProfile,
 } from "./league";
 
 export function firebaseLeague(): LeagueBackend {
@@ -53,6 +54,15 @@ export function firebaseLeague(): LeagueBackend {
       const id = await uid();
       return ((await get(ref(db, `leagueState/${id}`))).val() ??
         null) as LeagueState | null;
+    },
+    async sendProfile(row) {
+      const id = await uid();
+      await set(ref(db, `profiles/${id}`), { ...row, at: serverTimestamp() });
+    },
+    async profile(id) {
+      await uid();
+      return ((await get(ref(db, `profiles/${id}`))).val() ??
+        null) as PublicProfile | null;
     },
   };
 }

@@ -1,9 +1,20 @@
 /** Tipos das regras das notificações (functions/lib.js), para os testes em TypeScript. */
 export interface Notice {
   uid: string;
-  kind: "turn" | "remind" | "finished" | "timeoutWin" | "timeoutLoss";
+  kind:
+    | "turn"
+    | "remind"
+    | "finished"
+    | "timeoutWin"
+    | "timeoutLoss"
+    | "challenge"
+    | "declined"
+    | "friendRequest"
+    | "friendAccepted";
   code: string;
   rival: string;
+  /** Para onde o toque no aviso leva (padrão: a sala `/online/{code}`). */
+  route?: string;
   result?: "win" | "draw" | "loss";
 }
 type Room = Record<string, unknown> | null | undefined;
@@ -12,6 +23,29 @@ export const REMIND_BEFORE_MS: number;
 export const ROOM_EXPIRE_MS: number;
 export const ROOM_TIMEOUT: string;
 export const ROOM_EXPIRED: string;
+export const ROOM_DECLINED: string;
+export const CHALLENGES_PER_DAY: number;
+export const FRIEND_REQUESTS_PER_DAY: number;
+export const FRIENDS_ROUTE: string;
+export function friendLinkAction(
+  before: unknown,
+  after: unknown,
+  mirror: boolean,
+): "mirror" | "unmirror" | "none";
+export interface ChallengeEntry {
+  from: string;
+  name: string;
+  avatar: string;
+  frame?: string;
+  at: number;
+}
+export function challengeIndex(
+  before: Room,
+  after: Room,
+): {
+  add?: { uid: string; code: string; entry: ChallengeEntry };
+  remove?: { uid: string; code: string };
+};
 export function turnUid(room: Room): string | undefined;
 export function noticesFor(before: Room, after: Room): Notice[];
 export function messageFor(

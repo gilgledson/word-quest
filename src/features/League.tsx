@@ -28,10 +28,12 @@ import {
 } from "../services/league";
 import type { Player } from "../services/repository";
 import { buzz } from "../services/haptics";
+import { syncProfile } from "../services/profile";
 import { playSfx } from "../services/sound";
 import { track } from "../services/telemetry";
 import { usePlayer } from "../stores/player";
 import { leagueT as t } from "../i18n/screens";
+import { playerT } from "../i18n/player";
 
 /**
  * Ligas semanais (plano: docs/planos/ligas-semanais.md; referência:
@@ -123,6 +125,14 @@ export function LeagueSync() {
   useEffect(() => {
     if (ready && xp > 0) void syncLeague(playerDeps());
   }, [ready, xp]);
+  // Perfil público (o que os outros veem ao tocar no nome na liga): sai quando algo dele muda.
+  const profileKey = usePlayer(
+    (s) =>
+      `${s.player.name}|${s.player.avatar}|${s.player.frame ?? ""}|${Object.keys(s.player.duels).length}|${Object.keys(s.player.stars).length}|${Object.keys(s.player.wordsFound).length}`,
+  );
+  useEffect(() => {
+    if (ready && joined) syncProfile(playerDeps().get);
+  }, [ready, joined, xp, profileKey]);
   return null;
 }
 
@@ -142,8 +152,13 @@ export function standings(
   const cur = leagueNow(p, now);
   const rows: Row[] = entries.map((e) => ({ ...e, mine: e.uid === me }));
   const mine = rows.find((r) => r.mine);
-  if (mine) mine.xp = Math.max(mine.xp, cur.xp);
-  else if (cur.xp > 0)
+  if (mine) {
+    mine.xp = Math.max(mine.xp, cur.xp);
+    // Avatar e moldura de agora: o servidor só recebe os novos no próximo envio de XP.
+    mine.avatar = p.avatar;
+    if (p.frame) mine.frame = p.frame;
+    else delete mine.frame;
+  } else if (cur.xp > 0)
     rows.push({
       uid: me ?? "me",
       name: p.name,
@@ -260,15 +275,23 @@ export function LeaguePage() {
                         <span className="sr-only">{t.rank} </span>
                         {rank}
                       </span>
-                      <FramedAvatar
-                        opponent={avatarOf(r.avatar)}
-                        size={30}
-                        frame={frame}
-                      />
-                      <span className="league-name">
-                        {r.mine ? t.you : r.name}
-                      </span>
-                      <span className="league-xp">{t.xpValue(r.xp)}</span>
+                      <Link
+                        className="league-row-link"
+                        to={r.mine ? "/profile" : `/jogador/${r.uid}`}
+                        state={r.mine ? undefined : { row: r }}
+                        aria-label={r.mine ? undefined : playerT.open(r.name)}
+                      >
+                        <FramedAvatar
+                          opponent={avatarOf(r.avatar)}
+                          // Com moldura, o rosto encolhe para a arte (maior que ele) caber na coluna.
+                          size={frame ? 23 : 30}
+                          frame={frame}
+                        />
+                        <span className="league-name">
+                          {r.mine ? t.you : r.name}
+                        </span>
+                        <span className="league-xp">{t.xpValue(r.xp)}</span>
+                      </Link>
                     </li>
                     {rank === up && rank < size && r.xp > 0 && (
                       <li className="league-zone-row">

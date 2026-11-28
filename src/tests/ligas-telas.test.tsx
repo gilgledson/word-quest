@@ -14,6 +14,7 @@ import {
   LeaguePage,
   LeagueResultFlow,
   refreshLeague,
+  standings,
   useLeague,
 } from "../features/League";
 import {
@@ -161,6 +162,44 @@ describe("tela da liga", () => {
     // Sem o grupo, nada de lista (o jogador sozinho seria o 1º): só o XP do aparelho.
     expect(screen.getByText("Seu XP nesta semana: 50 XP")).toBeInTheDocument();
     expect(screen.queryByText("Você")).toBeNull();
+  });
+});
+
+describe("avatar na liga", () => {
+  it("a linha do jogador usa o avatar e a moldura de agora, não os do último envio", () => {
+    const server: LeagueEntry[] = [
+      {
+        uid: "u1",
+        name: "Ana",
+        avatar: "panda",
+        frame: "ouro",
+        xp: 500,
+        at: 1,
+      },
+      {
+        uid: "me",
+        name: "Gil",
+        avatar: "jogador",
+        frame: "prata",
+        xp: 300,
+        at: 2,
+      },
+    ];
+    const p = {
+      ...structuredClone(initialPlayer),
+      ...mine("bronze", 300),
+      avatar: "latina",
+      frame: undefined,
+    } as Player;
+    const rows = standings(server, "me", p);
+    const me = rows.find((r) => r.mine)!;
+    expect(me.avatar).toBe("latina");
+    expect(me.frame).toBeUndefined();
+    // Os outros continuam com o que o servidor mandou.
+    expect(rows.find((r) => r.uid === "u1")).toMatchObject({
+      avatar: "panda",
+      frame: "ouro",
+    });
   });
 });
 

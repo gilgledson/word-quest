@@ -16,10 +16,12 @@ import {
   ref,
   remove,
   runTransaction,
+  serverTimestamp,
   set,
   update,
 } from "firebase/database";
 import {
+  ROOM_DECLINED,
   ROOM_EXPIRED,
   guestStarts,
   isLive,
@@ -27,7 +29,32 @@ import {
   type OnlineSeat,
 } from "../game/online";
 import type { LobbyEntry } from "../game/matchmaking";
-import { UnverifiedError, type JoinResult, type OnlineBackend } from "./online";
+import {
+  UnverifiedError,
+  type Challenge,
+  type FriendEntry,
+  type JoinResult,
+  type OnlineBackend,
+} from "./online";
+
+/** Acompanha uma lista `{uid: {name, avatar, frame?, at}}` do banco. */
+function entries(
+  db: ReturnType<typeof getDatabase>,
+  path: string,
+  onList: (list: FriendEntry[]) => void,
+) {
+  return onValue(
+    ref(db, path),
+    (snap) => {
+      const all = (snap.val() ?? {}) as Record<
+        string,
+        Omit<FriendEntry, "uid">
+      >;
+      onList(Object.entries(all).map(([uid, e]) => ({ ...e, uid })));
+    },
+    () => onList([]),
+  );
+}
 
 interface StoredRoom extends Omit<OnlineRoom, "state" | "grid"> {
   state: string;
@@ -120,7 +147,7 @@ export function firebaseBackend(): OnlineBackend {
       await uid();
       if (!(await get(room(code))).exists())
         return { ok: false, reason: "missing" };
-      let reason: "full" | "over" | undefined;
+      let reason: "full" | "over" | "invite" | undefined;
       const result = await runTransaction(
         room(code),
         (current: StoredRoom | null) => {
@@ -134,6 +161,11 @@ export function firebaseBackend(): OnlineBackend {
           }
           if (current.status !== "waiting") {
             reason = "over";
+            return undefined;
+          }
+          // Desafio direto: só o convidado entra (as regras do banco também conferem).
+          if (current.invite && current.invite.uid !== seat.uid) {
+            reason = "invite";
             return undefined;
           }
           return {
@@ -231,6 +263,77 @@ export function firebaseBackend(): OnlineBackend {
     async unlist(lang, code) {
       await remove(ref(db, `lobby/${lang}/${code}`));
     },
+    async decline(code) {
+      const me = await uid();
+      await runTransaction(room(code), (current: StoredRoom | null) =>
+        current?.status === "waiting" && current.invite?.uid === me
+          ? {
+              ...current,
+              status: "abandoned",
+              endedBy: ROOM_DECLINED,
+              updatedAt: Date.now(),
+            }
+          : undefined,
+      );
+      // A Function também tira o desafio quando a sala sai da espera; aqui sai na hora.
+      await remove(ref(db, `challenges/${me}/${code}`)).catch(() => {});
+    },
+    challenges(who, onList) {
+      return onValue(
+        ref(db, `challenges/${who}`),
+        (snap) => {
+          const all = (snap.val() ?? {}) as Record<
+            string,
+            Omit<Challenge, "code">
+          >;
+          onList(Object.entries(all).map(([code, c]) => ({ ...c, code })));
+        },
+        () => onList([]),
+      );
+    },
+    async askFriend(to, me) {
+      const from = await uid();
+      if (to === from) return;
+      await set(ref(db, `friendRequests/${to}/${from}`), {
+        name: me.name,
+        avatar: me.avatar,
+        ...(me.frame ? { frame: me.frame } : {}),
+        at: serverTimestamp(),
+      });
+    },
+    async answerFriend(from, accept) {
+      const me = await uid();
+      if (accept)
+        await set(ref(db, `friends/${me}/${from.uid}`), {
+          name: from.name,
+          avatar: from.avatar,
+          ...(from.frame ? { frame: from.frame } : {}),
+          at: serverTimestamp(),
+        });
+      await remove(ref(db, `friendRequests/${me}/${from.uid}`));
+    },
+    async unfriend(other) {
+      const me = await uid();
+      await remove(ref(db, `friends/${me}/${other}`));
+    },
+    async friendStatus(other) {
+      const me = await uid();
+      const [friend, sent, received] = await Promise.all([
+        get(ref(db, `friends/${me}/${other}`)),
+        get(ref(db, `friendRequests/${other}/${me}`)),
+        get(ref(db, `friendRequests/${me}/${other}`)),
+      ]);
+      return friend.exists()
+        ? "friend"
+        : sent.exists()
+          ? "sent"
+          : received.exists()
+            ? "received"
+            : "none";
+    },
+    friendRequests: (who, onList) =>
+      entries(db, `friendRequests/${who}`, onList),
+    friends: (who, onList) => entries(db, `friends/${who}`, onList),
     async withdraw(code) {
       // Na mesma transação: se o convidado entrou neste instante, a sala fica e a partida começa.
       const result = await runTransaction(
