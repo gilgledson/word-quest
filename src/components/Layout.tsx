@@ -18,7 +18,6 @@ import {
   Shapes,
   CalendarDays,
   UserRound,
-  Star,
   Settings,
   ArrowLeft,
   Volume2,
@@ -34,11 +33,9 @@ import { logoSrc } from "../i18n";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
   return (
+    // Só as moedas: as estrelas saíram do topo para sobrar espaço para o logo (elas continuam no
+    // Perfil e no mapa).
     <div className="wallet">
-      <span>
-        <Star size={17} fill="currentColor" />
-        {Object.values(p.stars).reduce((a, b) => a + b, 0)}
-      </span>
       <span className="wallet-coins">
         <CoinIcon />
         {p.coins}

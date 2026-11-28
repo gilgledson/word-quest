@@ -96,9 +96,6 @@ header {
   color: #ffcc47;
   width: 17px;
 }
-.wallet > span:first-child {
-  order: 2;
-}
 main {
   position: relative;
   min-width: 0;
