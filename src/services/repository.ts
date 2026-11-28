@@ -69,6 +69,11 @@ export interface Player {
    * partida). Ficam só no aparelho: a tela da sala as abre como um duelo ao vivo.
    */
   botRooms?: Record<string, BotRoom>;
+  /**
+   * Amigos (uid) que o jogador já viu na lista: os outros aparecem nas notificações como "aceitou
+   * seu pedido de amizade" até o painel ser fechado.
+   */
+  friendsSeen?: string[];
   /** Amigos (uid do duelo ao vivo) que já renderam moedas de convite. */
   invitedFriends?: string[];
   /** Grade em uso em cada fase (índice da variante); ausente = a original. Muda a cada revanche. */

@@ -9,6 +9,7 @@ import {
   isExpired,
   isLive,
   ROOM_EXPIRED,
+  endedWithoutMatch,
   roleOf,
   toView,
   withoutMatch,
@@ -25,7 +26,7 @@ export function wagerResult(
 ): "win" | "draw" | "loss" {
   if (!room) return "draw";
   if (room.status === "abandoned")
-    return room.endedBy === ROOM_EXPIRED
+    return endedWithoutMatch(room.endedBy)
       ? "draw"
       : room.left !== uid
         ? "win"

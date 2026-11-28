@@ -52,7 +52,31 @@ export interface LeagueBackend {
   group(seat: LeagueSeat): Promise<LeagueEntry[]>;
   /** Liga atual e último resultado; `null` para quem nunca jogou. */
   state(): Promise<LeagueState | null>;
+  /** Grava o perfil público deste jogador (`profiles/{uid}`). */
+  sendProfile?(row: PublicProfileInput): Promise<void>;
+  /** Perfil público de um jogador; `null` se ele ainda não gravou um. */
+  profile?(uid: string): Promise<PublicProfile | null>;
 }
+
+/** Perfil público (`profiles/{uid}`): o que outro jogador vê ao tocar no nome dele na liga. */
+export interface PublicProfile {
+  name: string;
+  avatar: string;
+  frame?: string;
+  tier: Tier;
+  /** Semana do XP (o de uma semana passada vale zero). */
+  week: string;
+  xp: number;
+  /** País do aparelho (duas letras), se houver. */
+  country?: string;
+  duelWins: number;
+  words: number;
+  /** Fases da Aventura vencidas. */
+  levels: number;
+  at: number;
+}
+/** O que vai no perfil (o servidor põe a hora). */
+export type PublicProfileInput = Omit<PublicProfile, "at">;
 
 /** Máximo de XP por envio e intervalo mínimo entre envios (iguais às regras do banco). */
 export const SEND_MAX_XP = 600;

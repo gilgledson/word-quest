@@ -2465,3 +2465,459 @@ footer {
     --frame-art: 32px;
   }
 }
+
+/* Linha do ranking clicável: o link ocupa avatar, nome e XP (o número da posição fica de fora). */
+.league-row-link {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.league-row-link:hover,
+.league-row-link:focus-visible {
+  background: rgba(47, 123, 255, 0.1);
+}
+.league-row-link:focus-visible {
+  outline: 3px solid #2f7bff;
+  outline-offset: 1px;
+}
+
+/* Perfil de outro jogador (/jogador/:uid). Referência: docs/referencias/perfil-jogador. */
+.player-page {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding-bottom: 16px;
+}
+.player-heading {
+  position: relative;
+  padding: 8px 0 0;
+}
+.player-heading h1 {
+  margin: 0;
+}
+.player-back {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -40%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  border: 3px solid #f3d27a;
+  border-radius: 16px;
+  background: #fffaf0;
+  color: #15365e;
+  box-shadow: 0 3px 0 #d9b24c;
+  cursor: pointer;
+}
+.player-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px 14px;
+  border: 3px solid #f3d27a;
+  border-radius: 22px;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 2px #fffdf6;
+  color: #15365e;
+}
+.player-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #f1e6c8;
+}
+.player-photo {
+  display: grid;
+}
+/* A moldura é desenhada maior que o rosto (FrameArt): reserva o espaço dela em volta. */
+.player-photo.framed {
+  padding: 30px;
+  margin: -14px -6px;
+}
+.player-id {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+}
+.player-id h2 {
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(24px, 7vw, 34px);
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.player-league,
+.player-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 3px 6px;
+  border: 2px solid #f3d27a;
+  border-radius: 999px;
+  background: #fff3d1;
+  font-weight: 800;
+}
+.player-country {
+  padding-left: 10px;
+  background: #fffdf6;
+}
+.player-xp {
+  margin: 0;
+  font-weight: 800;
+}
+.player-xp b {
+  font-size: 22px;
+}
+.player-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.player-stats li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 2px solid #f3d27a;
+  border-radius: 16px;
+  background: #fffdf6;
+  text-align: center;
+}
+.player-stats svg {
+  color: #e0a21a;
+}
+.player-stats span {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.player-stats b {
+  font-size: 24px;
+}
+.player-note {
+  margin: 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: #fffaf0;
+  color: #15365e;
+  font-weight: 800;
+  text-align: center;
+}
+.player-note.small {
+  padding: 8px;
+  background: transparent;
+}
+@media (max-width: 374px) {
+  .league-row-link {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 4px;
+  }
+  .player-top {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .player-id {
+    justify-items: center;
+  }
+}
+
+/* Desafiar (amarelo) e amizade (azul) no perfil de outro jogador. */
+.player-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.player-actions .button {
+  min-width: 0;
+  padding-inline: 8px;
+  font-size: clamp(14px, 4vw, 17px);
+}
+.button.player-challenge {
+  border: 2px solid #c98a00;
+  background: linear-gradient(#ffe48a, #f4b81c);
+  box-shadow: 0 3px 0 #a86f00;
+  color: #3b2600;
+}
+.button.player-friend.done,
+.button.player-friend.done:disabled {
+  border: 2px solid #d3d8dd;
+  background: #eef1f4;
+  box-shadow: 0 3px 0 #c3cad1;
+  color: #5b6670;
+  opacity: 1;
+}
+.player-sent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #e3f6e4;
+  color: #1f7a2b;
+  font-weight: 800;
+}
+.player-unfriend {
+  display: block;
+  margin: 10px auto 0;
+  border: 0;
+  background: none;
+  color: #8a5a1a;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 374px) {
+  .player-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sino de notificações no topo (ao lado do som) e o painel que ele abre. */
+.bell-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(#35b3ff, #1678ee);
+  border: 2px solid #b8e4ff;
+  color: white;
+  cursor: pointer;
+}
+.bell-button svg {
+  width: 22px;
+  height: 22px;
+}
+.bell-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  background: #e0342b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 16px;
+  text-align: center;
+}
+.notif-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  padding: calc(env(safe-area-inset-top, 0px) + 70px) 14px 14px;
+  background: rgb(10 30 60 / 25%);
+}
+.notif-panel {
+  max-width: 460px;
+  max-height: calc(100dvh - 110px);
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 14px 14px 16px;
+  border: 3px solid #f3d27a;
+  border-radius: 22px;
+  background: #fffaf0;
+  box-shadow:
+    0 6px 0 rgb(176 120 20 / 30%),
+    0 18px 40px rgb(0 0 0 / 25%);
+  outline: none;
+}
+.notif-head {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.notif-head h2 {
+  grid-column: 2;
+  margin: 0;
+  font-size: 22px;
+  text-align: center;
+}
+.notif-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #e5c98f;
+  border-radius: 50%;
+  background: #fff;
+  color: #3b2a10;
+  cursor: pointer;
+}
+.notif-empty {
+  margin: 10px 4px;
+  color: #6b5a3a;
+  font-weight: 700;
+  text-align: center;
+}
+.notif-friends {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid #f1e2bf;
+  color: #1a5fd0;
+  font-weight: 900;
+  text-align: center;
+}
+
+/* Linhas das notificações e da aba Amigos. */
+.inbox-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inbox-list + .inbox-list {
+  border-top: 2px solid #f1e2bf;
+}
+.inbox-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+.inbox-row + .inbox-row {
+  border-top: 2px solid #f1e2bf;
+}
+.inbox-row.info {
+  grid-template-columns: 48px minmax(0, 1fr) 56px;
+}
+.inbox-row.friend {
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+}
+.inbox-who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+  color: inherit;
+  text-decoration: none;
+}
+.inbox-who b {
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inbox-who small {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b5a3a;
+}
+.inbox-accept,
+.inbox-decline,
+.friend-challenge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  border-radius: 12px;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+}
+.inbox-accept {
+  padding: 0 12px;
+  border: 0;
+  background: #3fae4a;
+  color: #fff;
+}
+.inbox-decline {
+  width: 40px;
+  border: 2px solid #e5c98f;
+  background: #fff;
+  color: #8a5a1a;
+}
+.inbox-done {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 99px;
+  background: #c9efcd;
+  color: #1f7a2b;
+}
+.friend-challenge {
+  padding: 0 12px;
+  border: 2px solid #c98a00;
+  background: linear-gradient(#ffe48a, #f4b81c);
+  color: #3b2600;
+}
+.friends-panel h2 {
+  margin: 4px 0 6px;
+  font-size: 18px;
+}
+.friends-panel section + section {
+  margin-top: 14px;
+}
+.friends-empty {
+  margin: 6px 0;
+  color: #6b5a3a;
+  font-weight: 700;
+}
+@media (max-width: 374px) {
+  .inbox-row {
+    grid-template-columns: 48px minmax(0, 1fr) 44px 40px;
+  }
+  .inbox-accept {
+    width: 44px;
+    padding: 0;
+  }
+  .inbox-accept-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+.inbox-face {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+@media (max-width: 374px) {
+  .player-stats b {
+    font-size: 19px;
+  }
+  .player-stats span {
+    font-size: 12px;
+    hyphens: auto;
+  }
+}
+@media (max-width: 374px) {
+  .player-heading h1 {
+    padding-left: 48px;
+    font-size: 26px;
+  }
+  .profile-tabs button {
+    padding: 0 3px;
+    font-size: 11.5px;
+  }
+}

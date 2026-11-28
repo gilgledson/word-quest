@@ -5,6 +5,7 @@
  * implementação desta interface.
  */
 import {
+  ROOM_DECLINED,
   ROOM_EXPIRED,
   guestStarts,
   isLive,
@@ -17,7 +18,31 @@ import { onlineConfigured } from "./firebaseConfig";
 
 export type JoinResult =
   | { ok: true; room: OnlineRoom }
-  | { ok: false; reason: "missing" | "full" | "over" };
+  | { ok: false; reason: "missing" | "full" | "over" | "invite" };
+
+/** Desafio recebido (`challenges/{uid}/{código}`, gravado pela Function quando a sala nasce). */
+export interface Challenge {
+  code: string;
+  from: string;
+  name: string;
+  avatar: string;
+  frame?: string;
+  at: number;
+}
+
+/**
+ * Um jogador na lista de amigos ou num pedido de amizade (`friends/{eu}/{uid}` e
+ * `friendRequests/{eu}/{uid}`): o que aparece na lista, sem precisar ler o perfil.
+ */
+export interface FriendEntry {
+  uid: string;
+  name: string;
+  avatar: string;
+  frame?: string;
+  at: number;
+}
+/** Situação da amizade com outro jogador, do ponto de vista de quem pergunta. */
+export type FriendStatus = "friend" | "sent" | "received" | "none";
 
 export interface OnlineBackend {
   /** Identidade anônima deste aparelho no servidor. */
@@ -64,6 +89,33 @@ export interface OnlineBackend {
    * alguém acabou de entrar (a partida começa).
    */
   withdraw(code: string): Promise<boolean>;
+  /** Recusa um desafio: encerra a sala sem vencedor e tira o desafio da lista. */
+  decline?(code: string): Promise<void>;
+  /** Acompanha os desafios recebidos por `uid`. Devolve como parar. */
+  challenges?(uid: string, onList: (list: Challenge[]) => void): () => void;
+  /** Pede amizade a `to` (`friendRequests/{to}/{eu}`); a Function avisa o outro. */
+  askFriend?(to: string, me: Omit<FriendEntry, "uid" | "at">): Promise<void>;
+  /**
+   * Responde a um pedido recebido. Aceitar grava `friends/{eu}/{de}`; a Function grava o outro lado
+   * e apaga os pedidos. Recusar só apaga o pedido.
+   */
+  answerFriend?(
+    from: FriendEntry,
+    accept: boolean,
+    /** Quem aceita, como aparece para o outro (o servidor usa o perfil público). */
+    me?: Omit<FriendEntry, "uid" | "at">,
+  ): Promise<void>;
+  /** Desfaz a amizade (a Function apaga o outro lado). */
+  unfriend?(other: string): Promise<void>;
+  /** Amizade com `other`: amigos, pedido enviado, pedido recebido ou nada. */
+  friendStatus?(other: string): Promise<FriendStatus>;
+  /** Acompanha os pedidos de amizade recebidos por `uid`. Devolve como parar. */
+  friendRequests?(
+    uid: string,
+    onList: (list: FriendEntry[]) => void,
+  ): () => void;
+  /** Acompanha a lista de amigos de `uid`. Devolve como parar. */
+  friends?(uid: string, onList: (list: FriendEntry[]) => void): () => void;
 }
 
 let backend: Promise<OnlineBackend> | undefined;
@@ -108,6 +160,48 @@ export function memoryBackend() {
   /** Tokens de notificação gravados (token → idioma). */
   const pushTokens = new Map<string, string>();
   const roomWatchers = new Map<string, Set<(r: OnlineRoom | null) => void>>();
+  /** Desafios recebidos (uid → código → desafio), como a Function grava. */
+  const inbox = new Map<string, Map<string, Challenge>>();
+  const inboxWatchers = new Map<string, Set<(l: Challenge[]) => void>>();
+  const tellInbox = (uid: string) =>
+    inboxWatchers
+      .get(uid)
+      ?.forEach((w) => w(copy([...(inbox.get(uid)?.values() ?? [])])));
+  const dropChallenge = (room: OnlineRoom) => {
+    if (!room.invite) return;
+    inbox.get(room.invite.uid)?.delete(room.code);
+    tellInbox(room.invite.uid);
+  };
+  /** Pedidos (para → de → pedido) e amizades (eu → amigo → amigo), como o banco e a Function. */
+  const requests = new Map<string, Map<string, FriendEntry>>();
+  const friendships = new Map<string, Map<string, FriendEntry>>();
+  const listWatchers = new Map<string, Set<(l: FriendEntry[]) => void>>();
+  const boxOf = (m: Map<string, Map<string, FriendEntry>>, uid: string) => {
+    if (!m.has(uid)) m.set(uid, new Map());
+    return m.get(uid)!;
+  };
+  const tellList = (kind: "req" | "fr", uid: string) =>
+    listWatchers
+      .get(`${kind}:${uid}`)
+      ?.forEach((w) =>
+        w(
+          copy([
+            ...boxOf(kind === "req" ? requests : friendships, uid).values(),
+          ]),
+        ),
+      );
+  const watchList = (
+    kind: "req" | "fr",
+    uid: string,
+    onList: (l: FriendEntry[]) => void,
+  ) => {
+    const key = `${kind}:${uid}`;
+    const set = listWatchers.get(key) ?? new Set();
+    listWatchers.set(key, set);
+    set.add(onList);
+    queueMicrotask(() => tellList(kind, uid));
+    return () => set.delete(onList);
+  };
   const presenceWatchers = new Map<string, Set<(u: string[]) => void>>();
   const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v));
   const tell = (code: string) =>
@@ -124,6 +218,19 @@ export function memoryBackend() {
       if (rooms.has(room.code)) return false;
       const now = Date.now();
       rooms.set(room.code, { createdAt: now, updatedAt: now, ...copy(room) });
+      if (room.invite) {
+        const box = inbox.get(room.invite.uid) ?? new Map();
+        inbox.set(room.invite.uid, box);
+        box.set(room.code, {
+          code: room.code,
+          from: room.host.uid,
+          name: room.host.name,
+          avatar: room.host.avatar,
+          ...(room.host.frame ? { frame: room.host.frame } : {}),
+          at: now,
+        });
+        tellInbox(room.invite.uid);
+      }
       tell(room.code);
       return true;
     },
@@ -136,7 +243,10 @@ export function memoryBackend() {
       if (room.host.uid !== me.uid && room.guest?.uid !== me.uid) {
         if (room.guest) return { ok: false, reason: "full" };
         if (room.status !== "waiting") return { ok: false, reason: "over" };
+        if (room.invite && room.invite.uid !== me.uid)
+          return { ok: false, reason: "invite" };
         room.guest = copy(me);
+        dropChallenge(room);
         room.status = "playing";
         room.state = guestStarts(room.state);
         room.updatedAt = Date.now();
@@ -181,8 +291,64 @@ export function memoryBackend() {
       delete room.left;
       room.endedBy = ROOM_EXPIRED;
       room.updatedAt = Date.now();
+      dropChallenge(room);
       tell(code);
     },
+    async decline(code) {
+      const room = rooms.get(code);
+      if (!room || room.status !== "waiting") return;
+      room.status = "abandoned";
+      room.endedBy = ROOM_DECLINED;
+      room.updatedAt = Date.now();
+      dropChallenge(room);
+      tell(code);
+    },
+    challenges(who, onList) {
+      const set = inboxWatchers.get(who) ?? new Set();
+      inboxWatchers.set(who, set);
+      set.add(onList);
+      queueMicrotask(() => onList(copy([...(inbox.get(who)?.values() ?? [])])));
+      return () => set.delete(onList);
+    },
+    async askFriend(to, me) {
+      if (to === uid || boxOf(friendships, uid).has(to)) return;
+      boxOf(requests, to).set(uid, { ...me, uid, at: Date.now() });
+      tellList("req", to);
+    },
+    async answerFriend(from, accept, me) {
+      boxOf(requests, uid).delete(from.uid);
+      if (accept) {
+        // O que a Function faz: os dois lados da amizade e nenhum pedido sobrando.
+        const mine = me ?? boxOf(requests, from.uid).get(uid);
+        boxOf(requests, from.uid).delete(uid);
+        boxOf(friendships, uid).set(from.uid, { ...from, at: Date.now() });
+        boxOf(friendships, from.uid).set(uid, {
+          uid,
+          name: mine?.name ?? "?",
+          avatar: mine?.avatar ?? "jogador",
+          ...(mine?.frame ? { frame: mine.frame } : {}),
+          at: Date.now(),
+        });
+        tellList("fr", uid);
+        tellList("fr", from.uid);
+        tellList("req", from.uid);
+      }
+      tellList("req", uid);
+    },
+    async unfriend(other) {
+      boxOf(friendships, uid).delete(other);
+      boxOf(friendships, other).delete(uid);
+      tellList("fr", uid);
+      tellList("fr", other);
+    },
+    async friendStatus(other) {
+      if (boxOf(friendships, uid).has(other)) return "friend";
+      if (boxOf(requests, other).has(uid)) return "sent";
+      if (boxOf(requests, uid).has(other)) return "received";
+      return "none";
+    },
+    friendRequests: (who, onList) => watchList("req", who, onList),
+    friends: (who, onList) => watchList("fr", who, onList),
     presence(code, who, onOnline) {
       const here = online.get(code) ?? new Set();
       online.set(code, here);
@@ -217,5 +383,5 @@ export function memoryBackend() {
       return true;
     },
   });
-  return { as, rooms, lobbies, pushTokens };
+  return { as, rooms, lobbies, pushTokens, requests, friendships };
 }

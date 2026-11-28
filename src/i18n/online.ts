@@ -3,6 +3,31 @@ import { texts } from ".";
 /** Textos do duelo ao vivo (lobby, configuração, sala, aviso de partida em andamento). */
 export const onlineText = texts({
   pt: {
+    friendVerb: "quer ser seu amigo",
+    friendFrom: (n: string) => `${n} quer ser seu amigo`,
+    friendAccepted: (n: string) => `${n} aceitou seu pedido de amizade`,
+    friendAcceptedVerb: "aceitou seu pedido de amizade",
+    notifications: "Notificações",
+    notificationsCount: (n: number) =>
+      `Notificações: ${n} ${n === 1 ? "novidade" : "novidades"}`,
+    closeNotifications: "Fechar as notificações",
+    noNotifications:
+      "Nada novo por aqui. Desafios e pedidos de amizade aparecem aqui.",
+    seeFriends: "Ver amigos",
+    inviteOnly: "Esse desafio é para outro jogador.",
+    waitingFor: (n: string) => `Esperando ${n} aceitar`,
+    challengeSent: (n: string) =>
+      `${n} recebe um aviso agora. O desafio vale por 48 h.`,
+    declined: (n: string) => `${n} recusou o desafio desta vez.`,
+    challengesTitle: "Desafios para você",
+    challengeFrom: (n: string) => `${n} te desafiou para um duelo`,
+    challengeVerb: "te desafiou para um duelo",
+    accept: "Aceitar",
+    decline: "Recusar",
+    declineOf: (n: string) => `Recusar o desafio de ${n}`,
+    acceptOf: (n: string) => `Aceitar o desafio de ${n}`,
+    acceptFriendOf: (n: string) => `Aceitar a amizade de ${n}`,
+    declineFriendOf: (n: string) => `Recusar a amizade de ${n}`,
     // Tamanhos de tabuleiro
     sizes: {
       "6x6": { nome: "Rápido", tempo: "~1 min" },
@@ -173,6 +198,30 @@ export const onlineText = texts({
     end: "Encerrar",
   },
   en: {
+    friendVerb: "wants to be your friend",
+    friendFrom: (n: string) => `${n} wants to be your friend`,
+    friendAccepted: (n: string) => `${n} accepted your friend request`,
+    friendAcceptedVerb: "accepted your friend request",
+    notifications: "Notifications",
+    notificationsCount: (n: number) => `Notifications: ${n} new`,
+    closeNotifications: "Close notifications",
+    noNotifications:
+      "Nothing new here. Challenges and friend requests show up here.",
+    seeFriends: "See friends",
+    inviteOnly: "This challenge is for another player.",
+    waitingFor: (n: string) => `Waiting for ${n} to accept`,
+    challengeSent: (n: string) =>
+      `${n} gets a notification now. The challenge lasts 48 h.`,
+    declined: (n: string) => `${n} declined the challenge this time.`,
+    challengesTitle: "Challenges for you",
+    challengeFrom: (n: string) => `${n} challenged you to a duel`,
+    challengeVerb: "challenged you to a duel",
+    accept: "Accept",
+    decline: "Decline",
+    declineOf: (n: string) => `Decline ${n}'s challenge`,
+    acceptOf: (n: string) => `Accept ${n}'s challenge`,
+    acceptFriendOf: (n: string) => `Accept ${n}'s friend request`,
+    declineFriendOf: (n: string) => `Decline ${n}'s friend request`,
     sizes: {
       "6x6": { nome: "Quick", tempo: "~1 min" },
       "6x7": { nome: "Light", tempo: "~1.5 min" },
@@ -328,6 +377,31 @@ export const onlineText = texts({
     end: "End",
   },
   es: {
+    friendVerb: "quiere ser tu amigo",
+    friendFrom: (n: string) => `${n} quiere ser tu amigo`,
+    friendAccepted: (n: string) => `${n} aceptó tu solicitud de amistad`,
+    friendAcceptedVerb: "aceptó tu solicitud de amistad",
+    notifications: "Notificaciones",
+    notificationsCount: (n: number) =>
+      `Notificaciones: ${n} ${n === 1 ? "novedad" : "novedades"}`,
+    closeNotifications: "Cerrar las notificaciones",
+    noNotifications:
+      "Nada nuevo por aquí. Los retos y las solicitudes de amistad aparecen aquí.",
+    seeFriends: "Ver amigos",
+    inviteOnly: "Este reto es para otro jugador.",
+    waitingFor: (n: string) => `Esperando que ${n} acepte`,
+    challengeSent: (n: string) =>
+      `${n} recibe un aviso ahora. El reto dura 48 h.`,
+    declined: (n: string) => `${n} rechazó el reto esta vez.`,
+    challengesTitle: "Retos para ti",
+    challengeFrom: (n: string) => `${n} te retó a un duelo`,
+    challengeVerb: "te retó a un duelo",
+    accept: "Aceptar",
+    decline: "Rechazar",
+    declineOf: (n: string) => `Rechazar el reto de ${n}`,
+    acceptOf: (n: string) => `Aceptar el reto de ${n}`,
+    acceptFriendOf: (n: string) => `Aceptar la amistad de ${n}`,
+    declineFriendOf: (n: string) => `Rechazar la amistad de ${n}`,
     sizes: {
       "6x6": { nome: "Rápido", tempo: "~1 min" },
       "6x7": { nome: "Ligero", tempo: "~1.5 min" },

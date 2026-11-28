@@ -43,7 +43,9 @@ import {
   isExpired,
   isLive,
   hoursLeft,
+  ROOM_DECLINED,
   ROOM_EXPIRED,
+  endedWithoutMatch,
   ROOM_TIMEOUT,
   timedOutUid,
   turnUid,
@@ -175,7 +177,9 @@ export function OnlineLobby() {
             ? T.missing
             : result.reason === "full"
               ? T.full
-              : T.over,
+              : result.reason === "invite"
+                ? T.inviteOnly
+                : T.over,
         );
     });
   // Sala com tempo ou aposta: o convidado vê as regras antes de entrar.
@@ -510,6 +514,9 @@ export function OnlineSetup() {
   const navigate = useNavigate();
   const [search] = useSearchParams();
   const chosenTheme = search.get("tema") ?? SURPRISE_THEME;
+  // Desafio direto (do perfil de outro jogador): só ele pode entrar na sala.
+  const inviteUid = search.get("desafio")?.trim() || undefined;
+  const inviteName = (search.get("nome")?.trim() || "?").slice(0, 30);
   // Tamanho: começa no médio quando o tema tem (os temas do Casual têm todos). Qualquer tamanho
   // pode ser escolhido; se o tema não tiver aquele, a partida vira Surpresa (com aviso).
   const [board, setBoard] = useState<BoardSize>(() => {
@@ -536,6 +543,10 @@ export function OnlineSetup() {
     try {
       const backend = await onlineBackend();
       const uid = await backend.uid();
+      const invite =
+        inviteUid && inviteUid !== uid
+          ? { uid: inviteUid, name: inviteName }
+          : undefined;
       const puzzle = pickOnlinePuzzle(theme, Math.random, board);
       // O código é sorteado; se já existir uma sala com ele, sorteia outro.
       for (let attempt = 0; attempt < 5; attempt++) {
@@ -549,6 +560,7 @@ export function OnlineSetup() {
           status: "waiting",
           rev: 0,
           rules: { turnSeconds, bet },
+          ...(invite ? { invite } : {}),
           state: startOnline(puzzle.id, `${fresh}:${Date.now()}`, puzzle),
         };
         if (!(await backend.create(room))) continue;
@@ -565,6 +577,7 @@ export function OnlineSetup() {
           turn_seconds: turnSeconds,
           bet,
         });
+        if (invite) track("challenge_sent", { bet });
         navigate(`/online/${fresh}`, { replace: true });
         return;
       }
@@ -590,12 +603,18 @@ export function OnlineSetup() {
           <i>VS</i>
           <span>
             <em>?</em>
-            <b>{T.yourFriend}</b>
+            <b>{inviteUid ? inviteName : T.yourFriend}</b>
           </span>
         </div>
         <p className="online-setup-theme">
-          {T.themeLabel} <b>{themeName}</b> ·{" "}
-          <Link to="/online">{T.change}</Link>
+          {T.themeLabel} <b>{themeName}</b>
+          {/* No desafio, trocar o tema passaria pelo lobby e perderia o convidado. */}
+          {!inviteUid && (
+            <>
+              {" "}
+              · <Link to="/online">{T.change}</Link>
+            </>
+          )}
         </p>
         <BoardSizePicker value={board} onChange={setBoard} />
         <Choices
@@ -667,7 +686,9 @@ function LiveMatch({ code }: { code: string }) {
                 ? T.missing
                 : joined.reason === "full"
                   ? T.full
-                  : T.over,
+                  : joined.reason === "invite"
+                    ? T.inviteOnly
+                    : T.over,
           });
           return;
         }
@@ -808,12 +829,11 @@ function LiveMatch({ code }: { code: string }) {
     if (reserved === undefined) return;
     let result: "win" | "draw" | "loss" | undefined;
     if (room.status === "abandoned")
-      result =
-        room.endedBy === ROOM_EXPIRED
-          ? "draw"
-          : room.left !== uid
-            ? "win"
-            : "loss";
+      result = endedWithoutMatch(room.endedBy)
+        ? "draw"
+        : room.left !== uid
+          ? "win"
+          : "loss";
     if (room.status === "finished") {
       const mine = toView(room.state, role).scores;
       result = mine.p > mine.ai ? "win" : mine.p === mine.ai ? "draw" : "loss";
@@ -854,6 +874,30 @@ function LiveMatch({ code }: { code: string }) {
     return heading(T.cantJoin, T.full);
 
   const invitesLeft = economy.inviteMax - (player.invitedFriends ?? []).length;
+  if (room.status === "waiting" && room.invite) {
+    // Desafio direto: não há código para mandar; o convidado recebe o aviso.
+    return heading(
+      T.waitingFor(room.invite.name),
+      T.challengeSent(room.invite.name),
+      <>
+        <p className="online-hint">{T.waitingAsync}</p>
+        <RulesSummary room={room} />
+        <div className="online-actions">
+          <Link className="button online-ghost" to="/online">
+            <ArrowLeft size={18} aria-hidden="true" /> {T.back}
+          </Link>
+          <button
+            type="button"
+            className="button online-danger"
+            onClick={() => void backend.abandon(code, uid)}
+          >
+            <X size={18} aria-hidden="true" /> {T.cancel}
+          </button>
+        </div>
+      </>,
+      false,
+    );
+  }
   if (room.status === "waiting") {
     const note = (ok: boolean, text: string) =>
       setCopied(ok ? text : T.copyFailed);
@@ -921,16 +965,18 @@ function LiveMatch({ code }: { code: string }) {
         )
       : heading(
           T.matchEnded,
-          room.endedBy === ROOM_EXPIRED
-            ? T.expired
-            : room.endedBy === ROOM_TIMEOUT
-              ? T.youTimedOut(rivalProfile(rival).name)
-              : room.endedBy && room.endedBy !== uid
-                ? T.rivalEnded(
-                    rivalProfile(rival).name,
-                    RIVAL_OFFLINE_MS / 60_000,
-                  )
-                : T.youLeft,
+          room.endedBy === ROOM_DECLINED
+            ? T.declined(room.invite?.name ?? rivalProfile(rival).name)
+            : room.endedBy === ROOM_EXPIRED
+              ? T.expired
+              : room.endedBy === ROOM_TIMEOUT
+                ? T.youTimedOut(rivalProfile(rival).name)
+                : room.endedBy && room.endedBy !== uid
+                  ? T.rivalEnded(
+                      rivalProfile(rival).name,
+                      RIVAL_OFFLINE_MS / 60_000,
+                    )
+                  : T.youLeft,
         );
 
   return (

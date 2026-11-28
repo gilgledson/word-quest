@@ -67,7 +67,12 @@ export function followPushTaps(go: (route: string) => void) {
         ({ notification }) => {
           const data = (notification.data ?? {}) as Record<string, string>;
           track("push_opened", { kind: data.kind ?? "?" });
-          go(data.route?.startsWith("/online") ? data.route : "/online");
+          go(
+            data.route?.startsWith("/online") ||
+              data.route?.startsWith("/profile")
+              ? data.route
+              : "/online",
+          );
         },
       ),
     )
