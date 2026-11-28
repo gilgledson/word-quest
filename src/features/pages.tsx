@@ -106,12 +106,11 @@ export function Home() {
   const wins = usePlayer(
     (s) => levels.filter((l) => s.player.stars[l.id]).length,
   );
-  const avatar = usePlayer((s) => s.player.avatar);
   return (
     <>
       {/* O título fica só para leitores de tela: a arte do mundo já abre a tela. */}
       <h1 className="sr-only">{wins ? homeT.titleGoing : homeT.titleStart}</h1>
-      {onlineAvailable() && <DuelCard avatar={avatar} />}
+      {onlineAvailable() && <DuelCard />}
       {onlineAvailable() && <LeagueHomeCard />}
       <WorldCard />
       {/* Vídeo premiado e loja: uma faixa própria (deitado, os dois ficam lado a lado). */}
