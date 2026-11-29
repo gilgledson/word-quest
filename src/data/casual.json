@@ -112,15 +112,16 @@
               "arrow": "down"
             },
             {
-              "id": "peru",
-              "clue": "Ave do Natal",
-              "answer": "PERU",
+              "id": "uivo",
+              "clue": "Voz do lobo",
+              "answer": "UIVO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Som longo que o lobo solta para a Lua"
             }
           ]
         },
@@ -253,26 +254,28 @@
           "cols": 8,
           "words": [
             {
-              "id": "criacao",
-              "clue": "Gado e aves",
-              "answer": "CRIACAO",
+              "id": "grasnar",
+              "clue": "Voz do pato",
+              "answer": "GRASNAR",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Soltar a voz, como faz o pato"
             },
             {
-              "id": "rato",
-              "clue": "Roedor",
-              "answer": "RATO",
+              "id": "vaca",
+              "clue": "Dá leite",
+              "answer": "VACA",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 6,
               "clueRow": 0,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Animal da fazenda que dá leite"
             },
             {
               "id": "girafa",
@@ -286,48 +289,52 @@
               "arrow": "down"
             },
             {
-              "id": "asas",
-              "clue": "Batem para voar",
-              "answer": "ASAS",
+              "id": "siri",
+              "clue": "Anda de lado",
+              "answer": "SIRI",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 4,
               "clueRow": 1,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Crustáceo da praia que anda de lado, parecido com caranguejo"
             },
             {
-              "id": "veados",
-              "clue": "Correm no mato",
-              "answer": "VEADOS",
+              "id": "pardal",
+              "clue": "Pássaro urbano",
+              "answer": "PARDAL",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Passarinho marrom muito comum nas praças das cidades"
             },
             {
-              "id": "salmao",
-              "clue": "Peixe rosado",
-              "answer": "SALMAO",
+              "id": "lontra",
+              "clue": "Mamífero nadador",
+              "answer": "LONTRA",
               "direction": "vertical",
               "startRow": 4,
               "startCol": 7,
               "clueRow": 3,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mamífero que nada e brinca nos rios"
             },
             {
-              "id": "corvo",
-              "clue": "Ave negra",
-              "answer": "CORVO",
+              "id": "coala",
+              "clue": "Come eucalipto",
+              "answer": "COALA",
               "direction": "horizontal",
               "startRow": 9,
               "startCol": 3,
               "clueRow": 9,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Marsupial australiano que vive em árvores e come eucalipto"
             },
             {
               "id": "rugir",
@@ -341,26 +348,28 @@
               "arrow": "right"
             },
             {
-              "id": "alce",
-              "clue": "Cervo gigante",
-              "answer": "ALCE",
+              "id": "onca",
+              "clue": "Gata pintada",
+              "answer": "ONCA",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 2,
               "clueRow": 7,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Grande felina pintada do Pantanal e da Amazônia"
             },
             {
-              "id": "vacas",
-              "clue": "Dão leite",
-              "answer": "VACAS",
+              "id": "pelos",
+              "clue": "Cobrem o urso",
+              "answer": "PELOS",
               "direction": "vertical",
               "startRow": 4,
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Cobrem o corpo do urso e do cachorro"
             },
             {
               "id": "cao",
@@ -788,15 +797,16 @@
               "arrow": "right"
             },
             {
-              "id": "veado",
-              "clue": "Bambi",
-              "answer": "VEADO",
+              "id": "acaro",
+              "clue": "Bicho do pó",
+              "answer": "ACARO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Bichinho invisível do pó que causa alergia e espirros"
             },
             {
               "id": "cabra",
@@ -1581,15 +1591,16 @@
               "arrow": "down"
             },
             {
-              "id": "veado",
-              "clue": "Bambi",
-              "answer": "VEADO",
+              "id": "cervo",
+              "clue": "Tem galhada",
+              "answer": "CERVO",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Animal da mata com chifres galhados, parente do veado"
             },
             {
               "id": "porca",
@@ -1853,14 +1864,15 @@
           "words": [
             {
               "id": "faisao",
-              "clue": "Ave de caça",
+              "clue": "Cauda comprida",
               "answer": "FAISAO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 4,
               "clueRow": 0,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Ave de penas coloridas e cauda bem comprida"
             },
             {
               "id": "ursa",
@@ -2658,14 +2670,15 @@
             },
             {
               "id": "cacar",
-              "clue": "Buscar a presa",
+              "clue": "Procurar muito",
               "answer": "CACAR",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Buscar com afinco, como ovos de Páscoa no jardim"
             },
             {
               "id": "sabia",
@@ -3355,14 +3368,15 @@
             },
             {
               "id": "abutre",
-              "clue": "Come carniça",
+              "clue": "Pescoço pelado",
               "answer": "ABUTRE",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Ave grande de pescoço pelado que plana no céu"
             },
             {
               "id": "iguana",
@@ -5559,14 +5573,15 @@
             },
             {
               "id": "uva",
-              "clue": "Fruta do vinho",
+              "clue": "Fruta do cacho",
               "answer": "UVA",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 2,
               "clueRow": 6,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Fruta em cacho, roxa ou verde, usada para fazer suco e geleia"
             }
           ]
         },
@@ -5631,7 +5646,8 @@
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Frutinhas em cacho que viram suco e geleia"
             },
             {
               "id": "salsa",
@@ -5744,14 +5760,15 @@
             },
             {
               "id": "uva",
-              "clue": "Fruta do vinho",
+              "clue": "Fruta do cacho",
               "answer": "UVA",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Fruta em cacho, roxa ou verde, usada para fazer suco e geleia"
             }
           ]
         },
@@ -5764,15 +5781,16 @@
           "cols": 7,
           "words": [
             {
-              "id": "vinho",
-              "clue": "Bebida da uva",
-              "answer": "VINHO",
+              "id": "mamao",
+              "clue": "Papaia",
+              "answer": "MAMAO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 4,
               "clueRow": 1,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Fruta alaranjada também chamada de papaia, boa no café"
             },
             {
               "id": "cebola",
@@ -6003,48 +6021,52 @@
           "cols": 7,
           "words": [
             {
-              "id": "fatiar",
-              "clue": "Cortar em fatias",
-              "answer": "FATIAR",
+              "id": "amargo",
+              "clue": "Sabor do jiló",
+              "answer": "AMARGO",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Sabor forte do jiló e do café sem açúcar"
             },
             {
-              "id": "trigo",
-              "clue": "Cereal do pão",
-              "answer": "TRIGO",
+              "id": "arroz",
+              "clue": "Grão do prato",
+              "answer": "ARROZ",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Grão branco que acompanha o feijão no prato"
             },
             {
-              "id": "vinho",
-              "clue": "Bebida da uva",
-              "answer": "VINHO",
+              "id": "ervas",
+              "clue": "Temperos verdes",
+              "answer": "ERVAS",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Temperos verdes como salsinha, manjericão e cebolinha"
             },
             {
-              "id": "alhos",
-              "clue": "Temperos fortes",
-              "answer": "ALHOS",
+              "id": "graos",
+              "clue": "Feijão e lentilha",
+              "answer": "GRAOS",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 5,
               "clueRow": 1,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Feijão, lentilha e milho são exemplos deles"
             },
             {
               "id": "pate",
@@ -6142,7 +6164,8 @@
               "startCol": 6,
               "clueRow": 2,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Frutinhas em cacho que viram suco e geleia"
             },
             {
               "id": "cha",
@@ -6418,14 +6441,15 @@
             },
             {
               "id": "bebida",
-              "clue": "Suco ou vinho",
+              "clue": "Suco ou refresco",
               "answer": "BEBIDA",
               "direction": "horizontal",
               "startRow": 5,
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Suco, chá ou refresco servido no copo"
             },
             {
               "id": "bolo",
@@ -11850,14 +11874,15 @@
             },
             {
               "id": "tacas",
-              "clue": "Copos de vinho",
+              "clue": "Copos de pé alto",
               "answer": "TACAS",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Copos de pé alto usados nos brindes de festa"
             },
             {
               "id": "mural",
@@ -12687,14 +12712,15 @@
             },
             {
               "id": "tacas",
-              "clue": "Copos de vinho",
+              "clue": "Copos de pé alto",
               "answer": "TACAS",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Copos de pé alto usados nos brindes de festa"
             },
             {
               "id": "manta",
@@ -12796,14 +12822,15 @@
             },
             {
               "id": "copas",
-              "clue": "Taças",
+              "clue": "Naipe de coração",
               "answer": "COPAS",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Naipe do baralho com corações vermelhos"
             },
             {
               "id": "bide",
@@ -13296,14 +13323,15 @@
             },
             {
               "id": "tacas",
-              "clue": "Copos de vinho",
+              "clue": "Copos de pé alto",
               "answer": "TACAS",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 3,
               "clueRow": 7,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Copos de pé alto usados nos brindes de festa"
             },
             {
               "id": "cabo",
@@ -13557,14 +13585,15 @@
             },
             {
               "id": "tacas",
-              "clue": "Copos de vinho",
+              "clue": "Copos de pé alto",
               "answer": "TACAS",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Copos de pé alto usados nos brindes de festa"
             },
             {
               "id": "caixa",
@@ -13977,14 +14006,15 @@
             },
             {
               "id": "combo",
-              "clue": "Golpes seguidos",
+              "clue": "Lanche completo",
               "answer": "COMBO",
               "direction": "vertical",
               "startRow": 5,
               "startCol": 0,
               "clueRow": 4,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Sanduíche, batata e refri juntos por um preço só"
             },
             {
               "id": "sino",
@@ -15369,15 +15399,16 @@
               "arrow": "right"
             },
             {
-              "id": "lanca",
-              "clue": "Arma comprida",
-              "answer": "LANCA",
+              "id": "calma",
+              "clue": "Sossego",
+              "answer": "CALMA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 5,
               "clueRow": 1,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Sossego e tranquilidade, o contrário de pressa"
             },
             {
               "id": "chama",
@@ -15489,15 +15520,16 @@
               "arrow": "down"
             },
             {
-              "id": "lanca",
-              "clue": "Arma comprida",
-              "answer": "LANCA",
+              "id": "calma",
+              "clue": "Sossego",
+              "answer": "CALMA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 5,
               "clueRow": 1,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Sossego e tranquilidade, o contrário de pressa"
             }
           ]
         },
@@ -15608,15 +15640,16 @@
               "arrow": "right"
             },
             {
-              "id": "lanca",
-              "clue": "Arma comprida",
-              "answer": "LANCA",
+              "id": "calma",
+              "clue": "Sossego",
+              "answer": "CALMA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Sossego e tranquilidade, o contrário de pressa"
             },
             {
               "id": "danca",
@@ -15718,14 +15751,15 @@
             },
             {
               "id": "combo",
-              "clue": "Golpes seguidos",
+              "clue": "Lanche completo",
               "answer": "COMBO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Sanduíche, batata e refri juntos por um preço só"
             },
             {
               "id": "cena",
@@ -16586,15 +16620,16 @@
           "cols": 8,
           "words": [
             {
-              "id": "talisma",
-              "clue": "Amuleto",
-              "answer": "TALISMA",
+              "id": "familia",
+              "clue": "Pais e filhos",
+              "answer": "FAMILIA",
               "direction": "horizontal",
               "startRow": 5,
               "startCol": 1,
               "clueRow": 5,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Grupo de parentes que vivem juntos"
             },
             {
               "id": "voar",
@@ -16608,37 +16643,40 @@
               "arrow": "down"
             },
             {
-              "id": "torre",
-              "clue": "Prédio alto",
-              "answer": "TORRE",
+              "id": "clube",
+              "clue": "Sede de sócios",
+              "answer": "CLUBE",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 2,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Grupo que se reúne depois da aula para um passatempo"
             },
             {
-              "id": "espada",
-              "clue": "Arma de lâmina",
-              "answer": "ESPADA",
+              "id": "espaco",
+              "clue": "Lugar vazio",
+              "answer": "ESPACO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 7,
               "clueRow": 1,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Imensidão escura onde ficam planetas e estrelas"
             },
             {
-              "id": "coroa",
-              "clue": "Vai na cabeça",
-              "answer": "COROA",
+              "id": "combo",
+              "clue": "Lanche completo",
+              "answer": "COMBO",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 3,
               "clueRow": 7,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Sanduíche, batata e refri juntos por um preço só"
             },
             {
               "id": "cinema",
@@ -16838,14 +16876,15 @@
             },
             {
               "id": "tatica",
-              "clue": "Plano de luta",
+              "clue": "Plano de jogo",
               "answer": "TATICA",
               "direction": "horizontal",
               "startRow": 5,
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Plano para vencer a partida, como o do técnico do time"
             },
             {
               "id": "raiva",
@@ -16891,15 +16930,16 @@
           "cols": 8,
           "words": [
             {
-              "id": "batalha",
-              "clue": "Guerra",
-              "answer": "BATALHA",
+              "id": "varinha",
+              "clue": "Bastão mágico",
+              "answer": "VARINHA",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 1,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Pequeno bastão usado para lançar feitiços"
             },
             {
               "id": "honra",
@@ -17087,15 +17127,16 @@
               "arrow": "right"
             },
             {
-              "id": "lanca",
-              "clue": "Arma comprida",
-              "answer": "LANCA",
+              "id": "bruxo",
+              "clue": "Mago de chapéu",
+              "answer": "BRUXO",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 0,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Homem que faz poções e feitiços"
             },
             {
               "id": "vila",
@@ -17398,15 +17439,16 @@
               "arrow": "right"
             },
             {
-              "id": "tiro",
-              "clue": "Disparo",
-              "answer": "TIRO",
+              "id": "pino",
+              "clue": "Pequena haste",
+              "answer": "PINO",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 4,
               "clueRow": 7,
               "clueCol": 3,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Pequena haste de metal que prende ou encaixa peças"
             },
             {
               "id": "boxeador",
@@ -17552,14 +17594,15 @@
             },
             {
               "id": "golpe",
-              "clue": "Pancada",
+              "clue": "Lance repentino",
               "answer": "GOLPE",
               "direction": "vertical",
               "startRow": 5,
               "startCol": 0,
               "clueRow": 4,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Acontecimento súbito, como um ___ de vento ou de sorte"
             },
             {
               "id": "halter",
@@ -17574,14 +17617,15 @@
             },
             {
               "id": "ataque",
-              "clue": "Investida",
+              "clue": "Jogada ao gol",
               "answer": "ATAQUE",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 2,
               "clueRow": 7,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Avanço do time com a bola rumo ao gol do adversário"
             },
             {
               "id": "fase",
@@ -17694,14 +17738,15 @@
             },
             {
               "id": "atacar",
-              "clue": "Investir contra",
+              "clue": "Partir pro gol",
               "answer": "ATACAR",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 2,
               "clueRow": 7,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Avançar com a bola rumo ao gol do time adversário"
             },
             {
               "id": "remar",
@@ -17727,14 +17772,15 @@
             },
             {
               "id": "arco",
-              "clue": "Arma do arqueiro",
+              "clue": "Forma curva",
               "answer": "ARCO",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Curva como a da ponte, ou a vareta que toca o violino"
             },
             {
               "id": "iate",
@@ -17978,14 +18024,15 @@
             },
             {
               "id": "ataque",
-              "clue": "Investida",
+              "clue": "Jogada ao gol",
               "answer": "ATAQUE",
               "direction": "horizontal",
               "startRow": 9,
               "startCol": 2,
               "clueRow": 9,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Avanço do time com a bola rumo ao gol do adversário"
             }
           ]
         },
@@ -18141,25 +18188,27 @@
             },
             {
               "id": "forca",
-              "clue": "Jogo de letras",
+              "clue": "Vigor, poder",
               "answer": "FORCA",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Energia dos músculos para levantar algo pesado"
             },
             {
-              "id": "soco",
-              "clue": "Golpe de punho",
-              "answer": "SOCO",
+              "id": "kart",
+              "clue": "Carrinho veloz",
+              "answer": "KART",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Carro pequeno de corrida em pista"
             },
             {
               "id": "vara",
@@ -18282,14 +18331,15 @@
             },
             {
               "id": "golpe",
-              "clue": "Pancada",
+              "clue": "Lance repentino",
               "answer": "GOLPE",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Acontecimento súbito, como um ___ de vento ou de sorte"
             },
             {
               "id": "golfe",
@@ -18303,15 +18353,16 @@
               "arrow": "right"
             },
             {
-              "id": "tiro",
-              "clue": "Disparo",
-              "answer": "TIRO",
+              "id": "kart",
+              "clue": "Carrinho veloz",
+              "answer": "KART",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Carro pequeno de corrida em pista"
             },
             {
               "id": "iate",
@@ -18346,15 +18397,16 @@
           "cols": 6,
           "words": [
             {
-              "id": "sumo",
-              "clue": "Suco",
-              "answer": "SUMO",
+              "id": "pivo",
+              "clue": "Gira e passa",
+              "answer": "PIVO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Jogador que joga perto da cesta ou do gol"
             },
             {
               "id": "golfe",
@@ -18368,15 +18420,16 @@
               "arrow": "right"
             },
             {
-              "id": "forte",
-              "clue": "Cheio de força",
-              "answer": "FORTE",
+              "id": "toque",
+              "clue": "Leve encostada",
+              "answer": "TOQUE",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Contato rápido na bola"
             },
             {
               "id": "ouro",
@@ -18401,15 +18454,16 @@
               "arrow": "right"
             },
             {
-              "id": "soco",
-              "clue": "Golpe de punho",
-              "answer": "SOCO",
+              "id": "pino",
+              "clue": "Pequena haste",
+              "answer": "PINO",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Pequena haste de metal que prende ou encaixa peças"
             }
           ]
         },
@@ -18575,14 +18629,15 @@
           "words": [
             {
               "id": "arco",
-              "clue": "Arma do arqueiro",
+              "clue": "Forma curva",
               "answer": "ARCO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Curva como a da ponte, ou a vareta que toca o violino"
             },
             {
               "id": "bocha",
@@ -18650,15 +18705,16 @@
           "cols": 6,
           "words": [
             {
-              "id": "tiro",
-              "clue": "Disparo",
-              "answer": "TIRO",
+              "id": "toco",
+              "clue": "Tronco cortado",
+              "answer": "TOCO",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Bloqueio de um arremesso no basquete"
             },
             {
               "id": "canoa",
@@ -18749,14 +18805,15 @@
             },
             {
               "id": "duelo",
-              "clue": "Briga de dois",
+              "clue": "Disputa a dois",
               "answer": "DUELO",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Disputa entre dois rivais, como numa partida de xadrez"
             },
             {
               "id": "guidao",
@@ -18771,14 +18828,15 @@
             },
             {
               "id": "lutar",
-              "clue": "Entrar em combate",
+              "clue": "Batalhar por algo",
               "answer": "LUTAR",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Esforçar-se muito para conquistar um sonho"
             },
             {
               "id": "giro",
@@ -18814,25 +18872,27 @@
             },
             {
               "id": "golpe",
-              "clue": "Pancada",
+              "clue": "Lance repentino",
               "answer": "GOLPE",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Acontecimento súbito, como um ___ de vento ou de sorte"
             },
             {
               "id": "ataque",
-              "clue": "Investida",
+              "clue": "Jogada ao gol",
               "answer": "ATAQUE",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Avanço do time com a bola rumo ao gol do adversário"
             },
             {
               "id": "rival",
@@ -19042,14 +19102,15 @@
             },
             {
               "id": "arena",
-              "clue": "Palco de lutas",
+              "clue": "Palco de shows",
               "answer": "ARENA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Espaço circular onde acontecem shows, rodeios e jogos"
             },
             {
               "id": "trave",
@@ -19064,14 +19125,15 @@
             },
             {
               "id": "ataque",
-              "clue": "Investida",
+              "clue": "Jogada ao gol",
               "answer": "ATAQUE",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Avanço do time com a bola rumo ao gol do adversário"
             },
             {
               "id": "idolo",
@@ -19117,15 +19179,16 @@
               "arrow": "down"
             },
             {
-              "id": "tiro",
-              "clue": "Disparo",
-              "answer": "TIRO",
+              "id": "pino",
+              "clue": "Pequena haste",
+              "answer": "PINO",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Pequena haste de metal que prende ou encaixa peças"
             },
             {
               "id": "voleio",
@@ -19205,14 +19268,15 @@
             },
             {
               "id": "arena",
-              "clue": "Palco de lutas",
+              "clue": "Palco de shows",
               "answer": "ARENA",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Espaço circular onde acontecem shows, rodeios e jogos"
             },
             {
               "id": "trava",
@@ -19226,15 +19290,16 @@
               "arrow": "down"
             },
             {
-              "id": "tiro",
-              "clue": "Disparo",
-              "answer": "TIRO",
+              "id": "kart",
+              "clue": "Carrinho veloz",
+              "answer": "KART",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Carro pequeno de corrida em pista"
             },
             {
               "id": "canoa",
@@ -19313,15 +19378,16 @@
               "arrow": "right"
             },
             {
-              "id": "tiro",
-              "clue": "Disparo",
-              "answer": "TIRO",
+              "id": "kart",
+              "clue": "Carrinho veloz",
+              "answer": "KART",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Carro pequeno de corrida em pista"
             },
             {
               "id": "trave",
@@ -19455,25 +19521,27 @@
             },
             {
               "id": "ataque",
-              "clue": "Investida",
+              "clue": "Jogada ao gol",
               "answer": "ATAQUE",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Avanço do time com a bola rumo ao gol do adversário"
             },
             {
               "id": "arena",
-              "clue": "Palco de lutas",
+              "clue": "Palco de shows",
               "answer": "ARENA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Espaço circular onde acontecem shows, rodeios e jogos"
             },
             {
               "id": "peao",
@@ -19542,14 +19610,15 @@
             },
             {
               "id": "arena",
-              "clue": "Palco de lutas",
+              "clue": "Palco de shows",
               "answer": "ARENA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Espaço circular onde acontecem shows, rodeios e jogos"
             },
             {
               "id": "sacar",
@@ -19564,14 +19633,15 @@
             },
             {
               "id": "atacar",
-              "clue": "Investir contra",
+              "clue": "Partir pro gol",
               "answer": "ATACAR",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 4,
               "clueRow": 0,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Avançar com a bola rumo ao gol do time adversário"
             },
             {
               "id": "vara",
@@ -19727,14 +19797,15 @@
             },
             {
               "id": "arena",
-              "clue": "Palco de lutas",
+              "clue": "Palco de shows",
               "answer": "ARENA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 6,
               "clueRow": 1,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Espaço circular onde acontecem shows, rodeios e jogos"
             },
             {
               "id": "fase",
@@ -19803,25 +19874,27 @@
             },
             {
               "id": "dardo",
-              "clue": "Lança pontuda",
+              "clue": "Jogo do alvo",
               "answer": "DARDO",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Pequena flecha arremessada no alvo redondo do jogo"
             },
             {
               "id": "flecha",
-              "clue": "Arma do arco",
+              "clue": "Sai do arco",
               "answer": "FLECHA",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Vareta pontuda lançada pelo arco rumo ao alvo"
             },
             {
               "id": "xeque",
@@ -19868,14 +19941,15 @@
             },
             {
               "id": "forca",
-              "clue": "Jogo de letras",
+              "clue": "Vigor, poder",
               "answer": "FORCA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 6,
               "clueRow": 1,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Energia dos músculos para levantar algo pesado"
             },
             {
               "id": "parada",
@@ -20118,14 +20192,15 @@
             },
             {
               "id": "duelo",
-              "clue": "Briga de dois",
+              "clue": "Disputa a dois",
               "answer": "DUELO",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Disputa entre dois rivais, como numa partida de xadrez"
             },
             {
               "id": "jogar",
@@ -20151,14 +20226,15 @@
             },
             {
               "id": "atacar",
-              "clue": "Investir contra",
+              "clue": "Partir pro gol",
               "answer": "ATACAR",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 4,
               "clueRow": 1,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Avançar com a bola rumo ao gol do time adversário"
             },
             {
               "id": "grito",
@@ -20380,14 +20456,15 @@
             },
             {
               "id": "arco",
-              "clue": "Arma do arqueiro",
+              "clue": "Forma curva",
               "answer": "ARCO",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 4,
               "clueRow": 7,
               "clueCol": 3,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Curva como a da ponte, ou a vareta que toca o violino"
             }
           ]
         },
@@ -20521,14 +20598,15 @@
             },
             {
               "id": "golpe",
-              "clue": "Pancada",
+              "clue": "Lance repentino",
               "answer": "GOLPE",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Acontecimento súbito, como um ___ de vento ou de sorte"
             },
             {
               "id": "trava",
@@ -20565,14 +20643,15 @@
             },
             {
               "id": "ataque",
-              "clue": "Investida",
+              "clue": "Jogada ao gol",
               "answer": "ATAQUE",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 7,
               "clueRow": 1,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Avanço do time com a bola rumo ao gol do adversário"
             },
             {
               "id": "ala",
@@ -20674,14 +20753,15 @@
             },
             {
               "id": "arco",
-              "clue": "Arma do arqueiro",
+              "clue": "Forma curva",
               "answer": "ARCO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Curva como a da ponte, ou a vareta que toca o violino"
             }
           ]
         },
@@ -21236,14 +21316,15 @@
             },
             {
               "id": "pirata",
-              "clue": "Navega e rouba",
+              "clue": "Usa tapa-olho",
               "answer": "PIRATA",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 0,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Marinheiro das histórias que procura baús de tesouro"
             },
             {
               "id": "modelo",
@@ -21312,14 +21393,15 @@
             },
             {
               "id": "preso",
-              "clue": "Na cadeia",
+              "clue": "Bem amarrado",
               "answer": "PRESO",
               "direction": "horizontal",
               "startRow": 9,
               "startCol": 1,
               "clueRow": 9,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Que não se solta, como o barco amarrado no cais"
             },
             {
               "id": "lucro",
@@ -21432,25 +21514,27 @@
             },
             {
               "id": "preso",
-              "clue": "Na cadeia",
+              "clue": "Bem amarrado",
               "answer": "PRESO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Que não se solta, como o barco amarrado no cais"
             },
             {
               "id": "pirata",
-              "clue": "Navega e rouba",
+              "clue": "Usa tapa-olho",
               "answer": "PIRATA",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 0,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Marinheiro das histórias que procura baús de tesouro"
             },
             {
               "id": "reitor",
@@ -23649,14 +23733,15 @@
             },
             {
               "id": "preso",
-              "clue": "Na cadeia",
+              "clue": "Bem amarrado",
               "answer": "PRESO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 7,
               "clueRow": 0,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Que não se solta, como o barco amarrado no cais"
             },
             {
               "id": "reitor",
@@ -23921,14 +24006,15 @@
             },
             {
               "id": "preso",
-              "clue": "Na cadeia",
+              "clue": "Bem amarrado",
               "answer": "PRESO",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 0,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Que não se solta, como o barco amarrado no cais"
             },
             {
               "id": "oficio",
@@ -26591,37 +26677,40 @@
               "arrow": "right"
             },
             {
-              "id": "dente",
-              "clue": "Mastiga",
-              "answer": "DENTE",
+              "id": "febre",
+              "clue": "Corpo quente",
+              "answer": "FEBRE",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 6,
               "clueRow": 0,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Temperatura do corpo acima do normal"
             },
             {
-              "id": "gotas",
-              "clue": "Colírio pinga",
-              "answer": "GOTAS",
+              "id": "olhar",
+              "clue": "Ver com atenção",
+              "answer": "OLHAR",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 4,
               "clueRow": 1,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Ver com atenção, fixar os olhos em algo"
             },
             {
-              "id": "sangue",
-              "clue": "Corre nas veias",
-              "answer": "SANGUE",
+              "id": "abdome",
+              "clue": "Barriga",
+              "answer": "ABDOME",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Parte do tronco onde ficam estômago e intestino"
             },
             {
               "id": "olhos",
@@ -26711,15 +26800,16 @@
               "arrow": "right"
             },
             {
-              "id": "sangue",
-              "clue": "Corre nas veias",
-              "answer": "SANGUE",
+              "id": "abdome",
+              "clue": "Barriga",
+              "answer": "ABDOME",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Parte do tronco onde ficam estômago e intestino"
             },
             {
               "id": "saude",

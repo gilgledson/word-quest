@@ -2,10 +2,10 @@
   "village-2": [
     [
       {
-        "id": "teach",
-        "clue": "Give lessons",
-        "dica": "To help others learn a skill or subject.",
-        "answer": "TEACH",
+        "id": "reset",
+        "clue": "Start over",
+        "dica": "To set back to the original state",
+        "answer": "RESET",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -26,10 +26,10 @@
         "arrow": "right"
       },
       {
-        "id": "law",
-        "clue": "Rule",
-        "dica": "Rule everyone must follow",
-        "answer": "LAW",
+        "id": "ear",
+        "clue": "You hear with it",
+        "dica": "The organ on the side of your head used for hearing.",
+        "answer": "EAR",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 3,
@@ -38,10 +38,10 @@
         "arrow": "right"
       },
       {
-        "id": "thank",
-        "clue": "Show gratitude",
-        "dica": "To say you are grateful",
-        "answer": "THANK",
+        "id": "chest",
+        "clue": "Storage trunk",
+        "dica": "A large strong box with a lid for storing things.",
+        "answer": "CHEST",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -50,10 +50,10 @@
         "arrow": "right"
       },
       {
-        "id": "hose",
-        "clue": "Water pipe",
-        "dica": "A long flexible tube that sprays water.",
-        "answer": "HOSE",
+        "id": "hide",
+        "clue": "Stay out of sight",
+        "dica": "To find a secret spot so no one sees you.",
+        "answer": "HIDE",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -62,10 +62,10 @@
         "arrow": "right"
       },
       {
-        "id": "tenth",
-        "clue": "After ninth",
-        "dica": "Number ten in a line",
-        "answer": "TENTH",
+        "id": "reach",
+        "clue": "Stretch to",
+        "dica": "To arrive at, or extend your arm to get",
+        "answer": "REACH",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -86,10 +86,10 @@
         "arrow": "down"
       },
       {
-        "id": "ho",
-        "clue": "Santa's laugh",
-        "dica": "Said three times by Santa Claus",
-        "answer": "HO",
+        "id": "hi",
+        "clue": "Hello!",
+        "dica": "Short, friendly greeting",
+        "answer": "HI",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 2,
@@ -98,10 +98,10 @@
         "arrow": "down"
       },
       {
-        "id": "atlas",
-        "clue": "Book of maps",
-        "dica": "A book full of maps of the world.",
-        "answer": "ATLAS",
+        "id": "steed",
+        "clue": "Rider's horse",
+        "dica": "A fine horse ridden by a knight.",
+        "answer": "STEED",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -110,10 +110,10 @@
         "arrow": "down"
       },
       {
-        "id": "crane",
-        "clue": "Tall bird",
-        "dica": "A tall bird with long legs and neck that dances.",
-        "answer": "CRANE",
+        "id": "erase",
+        "clue": "Rub out",
+        "dica": "To remove marks or delete something",
+        "answer": "ERASE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -122,10 +122,10 @@
         "arrow": "down"
       },
       {
-        "id": "hawk",
-        "clue": "Bird of prey",
-        "dica": "A sharp-eyed hunting bird with strong talons.",
-        "answer": "HAWK",
+        "id": "tart",
+        "clue": "Small fruit pie",
+        "dica": "A small open pastry with a fruit filling.",
+        "answer": "TART",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -544,10 +544,10 @@
   "forest-6": [
     [
       {
-        "id": "porch",
-        "clue": "Front deck",
-        "dica": "A covered area outside the front door.",
-        "answer": "PORCH",
+        "id": "glass",
+        "clue": "Water cup",
+        "dica": "A clear drinking cup.",
+        "answer": "GLASS",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -556,10 +556,10 @@
         "arrow": "right"
       },
       {
-        "id": "um",
-        "clue": "\"Let me think...\"",
-        "dica": "Filler sound when you pause to think",
-        "answer": "UM",
+        "id": "re",
+        "clue": "Second note",
+        "dica": "Note between do and mi",
+        "answer": "RE",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -568,10 +568,10 @@
         "arrow": "right"
       },
       {
-        "id": "ho",
-        "clue": "Santa's laugh",
-        "dica": "Said three times by Santa Claus",
-        "answer": "HO",
+        "id": "hi",
+        "clue": "Hello!",
+        "dica": "Short, friendly greeting",
+        "answer": "HI",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 4,
@@ -580,10 +580,10 @@
         "arrow": "right"
       },
       {
-        "id": "lemon",
-        "clue": "Tart citrus",
-        "dica": "A bright yellow citrus fruit with a very tart juice.",
-        "answer": "LEMON",
+        "id": "anvil",
+        "clue": "Smith's block",
+        "dica": "A heavy iron block that metal is hammered on.",
+        "answer": "ANVIL",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -592,10 +592,10 @@
         "arrow": "right"
       },
       {
-        "id": "slope",
-        "clue": "Hillside",
-        "dica": "Ground that slants up or down.",
-        "answer": "SLOPE",
+        "id": "stone",
+        "clue": "Small rock",
+        "dica": "A hard piece of rock you can pick up.",
+        "answer": "STONE",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -604,10 +604,10 @@
         "arrow": "right"
       },
       {
-        "id": "eel",
-        "clue": "Snakelike fish",
-        "dica": "A long slippery fish that looks like a snake.",
-        "answer": "EEL",
+        "id": "sit",
+        "clue": "Take a seat",
+        "dica": "Rest on a chair",
+        "answer": "SIT",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -616,10 +616,10 @@
         "arrow": "right"
       },
       {
-        "id": "text",
-        "clue": "Phone message",
-        "dica": "Written words; send one by phone",
-        "answer": "TEXT",
+        "id": "left",
+        "clue": "Not right",
+        "dica": "Opposite of right; also departed",
+        "answer": "LEFT",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 2,
@@ -628,10 +628,10 @@
         "arrow": "right"
       },
       {
-        "id": "pulse",
-        "clue": "Heart rhythm",
-        "dica": "The beat of your heart that you can feel at the wrist.",
-        "answer": "PULSE",
+        "id": "grass",
+        "clue": "Lawn plant",
+        "dica": "Thin green blades that cover lawns and meadows.",
+        "answer": "GRASS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -640,10 +640,10 @@
         "arrow": "down"
       },
       {
-        "id": "omelet",
-        "clue": "Folded eggs",
-        "dica": "Beaten eggs cooked flat and folded over a filling.",
-        "answer": "OMELET",
+        "id": "lentil",
+        "clue": "Tiny legume",
+        "dica": "A small flat seed cooked in soups and stews.",
+        "answer": "LENTIL",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -652,10 +652,10 @@
         "arrow": "down"
       },
       {
-        "id": "mole",
-        "clue": "Tunnel digger",
-        "dica": "A small furry animal that digs tunnels underground.",
-        "answer": "MOLE",
+        "id": "vote",
+        "clue": "Ballot",
+        "dica": "Choose in an election",
+        "answer": "VOTE",
         "direction": "vertical",
         "startRow": 3,
         "startCol": 3,
@@ -664,10 +664,10 @@
         "arrow": "down"
       },
       {
-        "id": "chop",
-        "clue": "Cut with a knife",
-        "dica": "To cut food into pieces with quick knife strokes.",
-        "answer": "CHOP",
+        "id": "shin",
+        "clue": "Front of leg",
+        "dica": "The front of your leg below the knee.",
+        "answer": "SHIN",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -676,10 +676,10 @@
         "arrow": "down"
       },
       {
-        "id": "honest",
-        "clue": "Truthful",
-        "dica": "Someone who never lies",
-        "answer": "HONEST",
+        "id": "silent",
+        "clue": "Quiet",
+        "dica": "Making no sound at all",
+        "answer": "SILENT",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -690,10 +690,10 @@
     ],
     [
       {
-        "id": "shrub",
-        "clue": "Low bush",
-        "dica": "A woody plant smaller than a tree.",
-        "answer": "SHRUB",
+        "id": "shrug",
+        "clue": "Lift shoulders",
+        "dica": "A gesture that means \"I don't know\"",
+        "answer": "SHRUG",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -702,10 +702,10 @@
         "arrow": "right"
       },
       {
-        "id": "ha",
-        "clue": "Laugh sound",
-        "dica": "One short burst of laughter",
-        "answer": "HA",
+        "id": "he",
+        "clue": "That man",
+        "dica": "Pronoun for a boy or a man",
+        "answer": "HE",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 4,
@@ -822,10 +822,10 @@
         "arrow": "down"
       },
       {
-        "id": "battle",
-        "clue": "Fight",
-        "dica": "A clash between armies",
-        "answer": "BATTLE",
+        "id": "gentle",
+        "clue": "Soft and kind",
+        "dica": "Calm, tender and not rough",
+        "answer": "GENTLE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -838,10 +838,10 @@
   "forest-7": [
     [
       {
-        "id": "ocean",
-        "clue": "Vast sea",
-        "dica": "A huge body of salt water covering much of Earth.",
-        "answer": "OCEAN",
+        "id": "owner",
+        "clue": "Runs own shop",
+        "dica": "The person a business belongs to.",
+        "answer": "OWNER",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -850,10 +850,10 @@
         "arrow": "right"
       },
       {
-        "id": "nurse",
-        "clue": "Cares for patients",
-        "dica": "A health worker who looks after people in a hospital.",
-        "answer": "NURSE",
+        "id": "mauve",
+        "clue": "Pale purple",
+        "dica": "A soft violet color",
+        "answer": "MAUVE",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -862,10 +862,10 @@
         "arrow": "right"
       },
       {
-        "id": "take",
-        "clue": "Accept",
-        "dica": "Get hold of; receive",
-        "answer": "TAKE",
+        "id": "step",
+        "clue": "Stair unit",
+        "dica": "One flat level of a staircase.",
+        "answer": "STEP",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 2,
@@ -874,10 +874,10 @@
         "arrow": "right"
       },
       {
-        "id": "steal",
-        "clue": "Rob",
-        "dica": "To take something that is not yours",
-        "answer": "STEAL",
+        "id": "cheer",
+        "clue": "Root loudly",
+        "dica": "To shout and clap to support your team.",
+        "answer": "CHEER",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -886,10 +886,10 @@
         "arrow": "right"
       },
       {
-        "id": "horse",
-        "clue": "Riding animal",
-        "dica": "A strong animal people ride and that neighs.",
-        "answer": "HORSE",
+        "id": "eight",
+        "clue": "Spider legs",
+        "dica": "The number after seven",
+        "answer": "EIGHT",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -898,10 +898,10 @@
         "arrow": "right"
       },
       {
-        "id": "on",
-        "clue": "Not off",
-        "dica": "Switched and working",
-        "answer": "ON",
+        "id": "om",
+        "clue": "Yoga chant",
+        "dica": "Calm sound chanted while meditating",
+        "answer": "OM",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -910,10 +910,10 @@
         "arrow": "down"
       },
       {
-        "id": "ash",
-        "clue": "Volcano dust",
-        "dica": "The gray powder left after a fire or a volcano blast.",
-        "answer": "ASH",
+        "id": "ice",
+        "clue": "Frozen water",
+        "dica": "Water that has turned solid from the cold.",
+        "answer": "ICE",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 1,
@@ -922,10 +922,10 @@
         "arrow": "down"
       },
       {
-        "id": "cut",
-        "clue": "Snip paper",
-        "dica": "To divide paper into pieces with scissors.",
-        "answer": "CUT",
+        "id": "was",
+        "clue": "Used to be",
+        "dica": "Past form of is",
+        "answer": "WAS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -934,10 +934,10 @@
         "arrow": "down"
       },
       {
-        "id": "to",
-        "clue": "Here ___ there",
-        "dica": "Shows direction: \"go ___ school\"",
-        "answer": "TO",
+        "id": "hi",
+        "clue": "Hello!",
+        "dica": "Short, friendly greeting",
+        "answer": "HI",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 2,
@@ -946,10 +946,10 @@
         "arrow": "down"
       },
       {
-        "id": "eraser",
-        "clue": "Mistake remover",
-        "dica": "A rubber block that rubs out pencil marks.",
-        "answer": "ERASER",
+        "id": "nutmeg",
+        "clue": "Eggnog spice",
+        "dica": "A warm brown spice grated over eggnog.",
+        "answer": "NUTMEG",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -958,10 +958,10 @@
         "arrow": "down"
       },
       {
-        "id": "ask",
-        "clue": "Raise a hand",
-        "dica": "To put a question to the teacher.",
-        "answer": "ASK",
+        "id": "eve",
+        "clue": "Night before",
+        "dica": "\"New Year's ___,\" the night of December 31",
+        "answer": "EVE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -970,10 +970,10 @@
         "arrow": "down"
       },
       {
-        "id": "as",
-        "clue": "Fast ___ a fox",
-        "dica": "Word in comparisons: \"white ___ snow\"",
-        "answer": "AS",
+        "id": "eh",
+        "clue": "\"Pardon?\"",
+        "dica": "Short sound asking someone to repeat",
+        "answer": "EH",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 4,
@@ -982,10 +982,10 @@
         "arrow": "down"
       },
       {
-        "id": "needle",
-        "clue": "Sewing pin",
-        "dica": "A thin pointed tool with an eye for thread.",
-        "answer": "NEEDLE",
+        "id": "report",
+        "clue": "Book review",
+        "dica": "A written piece about what you learned.",
+        "answer": "REPORT",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -1230,7 +1230,7 @@
       {
         "id": "escape",
         "clue": "Break free",
-        "dica": "To get away from a trap or a prison",
+        "dica": "To get away from a maze or a locked room",
         "answer": "ESCAPE",
         "direction": "vertical",
         "startRow": 1,
@@ -1488,7 +1488,7 @@
       {
         "id": "alive",
         "clue": "Living",
-        "dica": "Not dead, full of life",
+        "dica": "Full of life and energy, like a growing plant",
         "answer": "ALIVE",
         "direction": "horizontal",
         "startRow": 4,
@@ -1902,10 +1902,10 @@
     ],
     [
       {
-        "id": "sharp",
-        "clue": "Pointed",
-        "dica": "With a fine edge that cuts",
-        "answer": "SHARP",
+        "id": "shore",
+        "clue": "Water's edge",
+        "dica": "The land along the edge of a sea or lake.",
+        "answer": "SHORE",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -1914,10 +1914,10 @@
         "arrow": "right"
       },
       {
-        "id": "hotel",
-        "clue": "Place to stay",
-        "dica": "A building with rooms for travelers",
-        "answer": "HOTEL",
+        "id": "tired",
+        "clue": "Sleepy",
+        "dica": "Needing rest or sleep.",
+        "answer": "TIRED",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -1926,10 +1926,10 @@
         "arrow": "right"
       },
       {
-        "id": "ma",
-        "clue": "Mom",
-        "dica": "Short, homey name for mother",
-        "answer": "MA",
+        "id": "ti",
+        "clue": "Note before do",
+        "dica": "Seventh note of the musical scale",
+        "answer": "TI",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 4,
@@ -1938,10 +1938,10 @@
         "arrow": "right"
       },
       {
-        "id": "wagon",
-        "clue": "Pull cart",
-        "dica": "A small cart with wheels that kids pull.",
-        "answer": "WAGON",
+        "id": "trait",
+        "clue": "Quality",
+        "dica": "A feature of someone's character",
+        "answer": "TRAIT",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -1950,10 +1950,10 @@
         "arrow": "right"
       },
       {
-        "id": "ate",
-        "clue": "Had a meal",
-        "dica": "Past tense of eat",
-        "answer": "ATE",
+        "id": "pro",
+        "clue": "Expert",
+        "dica": "Professional; opposite of amateur",
+        "answer": "PRO",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 3,
@@ -1962,10 +1962,10 @@
         "arrow": "right"
       },
       {
-        "id": "reset",
-        "clue": "Start over",
-        "dica": "To set back to the original state",
-        "answer": "RESET",
+        "id": "enter",
+        "clue": "Go in",
+        "dica": "To come into a room or place",
+        "answer": "ENTER",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -1974,10 +1974,10 @@
         "arrow": "right"
       },
       {
-        "id": "shower",
-        "clue": "Brief rain",
-        "dica": "A short fall of rain.",
-        "answer": "SHOWER",
+        "id": "statue",
+        "clue": "Sculpture",
+        "dica": "A carved figure of stone",
+        "answer": "STATUE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -1986,10 +1986,10 @@
         "arrow": "down"
       },
       {
-        "id": "ho",
-        "clue": "Santa's laugh",
-        "dica": "Said three times by Santa Claus",
-        "answer": "HO",
+        "id": "hi",
+        "clue": "Hello!",
+        "dica": "Short, friendly greeting",
+        "answer": "HI",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -1998,10 +1998,10 @@
         "arrow": "down"
       },
       {
-        "id": "at",
-        "clue": "___ home",
-        "dica": "Shows a place or a time: \"meet ___ noon\"",
-        "answer": "AT",
+        "id": "or",
+        "clue": "This ___ that",
+        "dica": "Word for a choice between two things",
+        "answer": "OR",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -2010,10 +2010,10 @@
         "arrow": "down"
       },
       {
-        "id": "gas",
-        "clue": "Fuel",
-        "dica": "Not solid or liquid; also car fuel",
-        "answer": "GAS",
+        "id": "apt",
+        "clue": "Fitting",
+        "dica": "Just right for the moment; suitable",
+        "answer": "APT",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 3,
@@ -2022,10 +2022,10 @@
         "arrow": "down"
       },
       {
-        "id": "remote",
-        "clue": "TV clicker",
-        "dica": "A small device for changing channels.",
-        "answer": "REMOTE",
+        "id": "retire",
+        "clue": "Stop working",
+        "dica": "To leave your job for good, often when older.",
+        "answer": "RETIRE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -2034,10 +2034,10 @@
         "arrow": "down"
       },
       {
-        "id": "planet",
-        "clue": "World in orbit",
-        "dica": "A large round body that circles a star.",
-        "answer": "PLANET",
+        "id": "editor",
+        "clue": "Fixes texts",
+        "dica": "A person who checks and improves writing.",
+        "answer": "EDITOR",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -2576,7 +2576,7 @@
       {
         "id": "escape",
         "clue": "Break free",
-        "dica": "To get away from a trap or a prison",
+        "dica": "To get away from a maze or a locked room",
         "answer": "ESCAPE",
         "direction": "horizontal",
         "startRow": 1,
@@ -3001,8 +3001,8 @@
       },
       {
         "id": "cheers",
-        "clue": "Toast",
-        "dica": "Said when glasses clink",
+        "clue": "Happy shout",
+        "dica": "A happy shout of joy and thanks",
         "answer": "CHEERS",
         "direction": "vertical",
         "startRow": 1,
@@ -3904,10 +3904,10 @@
         "arrow": "right"
       },
       {
-        "id": "battle",
-        "clue": "Fight",
-        "dica": "A clash between armies",
-        "answer": "BATTLE",
+        "id": "bottle",
+        "clue": "Narrow container",
+        "dica": "A container with a narrow neck for liquids.",
+        "answer": "BOTTLE",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 1,
@@ -5294,7 +5294,7 @@
       {
         "id": "escape",
         "clue": "Break free",
-        "dica": "To get away from a trap or a prison",
+        "dica": "To get away from a maze or a locked room",
         "answer": "ESCAPE",
         "direction": "horizontal",
         "startRow": 5,
@@ -5939,8 +5939,8 @@
       },
       {
         "id": "peace",
-        "clue": "No war",
-        "dica": "A time of calm and harmony",
+        "clue": "Calm, harmony",
+        "dica": "A time of quiet calm when everyone gets along",
         "answer": "PEACE",
         "direction": "horizontal",
         "startRow": 5,
@@ -6110,7 +6110,7 @@
       {
         "id": "alive",
         "clue": "Living",
-        "dica": "Not dead, full of life",
+        "dica": "Full of life and energy, like a growing plant",
         "answer": "ALIVE",
         "direction": "horizontal",
         "startRow": 2,
@@ -6328,10 +6328,10 @@
   "islands-22": [
     [
       {
-        "id": "applaud",
-        "clue": "Clap",
-        "dica": "To show approval with hands",
-        "answer": "APPLAUD",
+        "id": "algebra",
+        "clue": "Math with x",
+        "dica": "Math that uses letters to stand for numbers.",
+        "answer": "ALGEBRA",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -6340,10 +6340,10 @@
         "arrow": "right"
       },
       {
-        "id": "war",
-        "clue": "Armed conflict",
-        "dica": "Opposite of peace",
-        "answer": "WAR",
+        "id": "car",
+        "clue": "Auto",
+        "dica": "Four-wheeled vehicle for the road",
+        "answer": "CAR",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -6352,10 +6352,10 @@
         "arrow": "right"
       },
       {
-        "id": "who",
-        "clue": "Which person?",
-        "dica": "Question word about a person",
-        "answer": "WHO",
+        "id": "yes",
+        "clue": "Opposite of no",
+        "dica": "Word for agreeing",
+        "answer": "YES",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 5,
@@ -6364,10 +6364,10 @@
         "arrow": "right"
       },
       {
-        "id": "eye",
-        "clue": "You see with it",
-        "dica": "The organ you use to see, with a colored iris.",
-        "answer": "EYE",
+        "id": "rye",
+        "clue": "Bread grain",
+        "dica": "A grain used to make a dark, dense loaf.",
+        "answer": "RYE",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -6376,10 +6376,10 @@
         "arrow": "right"
       },
       {
-        "id": "since",
-        "clue": "From then",
-        "dica": "From a past time until now",
-        "answer": "SINCE",
+        "id": "allow",
+        "clue": "Let happen",
+        "dica": "To give permission for something",
+        "answer": "ALLOW",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 3,
@@ -6388,10 +6388,10 @@
         "arrow": "right"
       },
       {
-        "id": "owe",
-        "clue": "Be in debt",
-        "dica": "Have to pay back",
-        "answer": "OWE",
+        "id": "bat",
+        "clue": "Flying mammal",
+        "dica": "A furry creature that flies at night and hangs upside down.",
+        "answer": "BAT",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -6400,10 +6400,10 @@
         "arrow": "right"
       },
       {
-        "id": "old",
-        "clue": "Not new",
-        "dica": "Has been around a long time",
-        "answer": "OLD",
+        "id": "ape",
+        "clue": "Tailless primate",
+        "dica": "A large primate like a gorilla or chimp, with no tail.",
+        "answer": "APE",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 5,
@@ -6412,10 +6412,10 @@
         "arrow": "right"
       },
       {
-        "id": "man",
-        "clue": "Adult male",
-        "dica": "A grown-up boy",
-        "answer": "MAN",
+        "id": "age",
+        "clue": "Years lived",
+        "dica": "How many years old you are.",
+        "answer": "AGE",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -6424,10 +6424,10 @@
         "arrow": "right"
       },
       {
-        "id": "tag",
-        "clue": "Chasing game",
-        "dica": "A game where one player chases and touches the others.",
-        "answer": "TAG",
+        "id": "ten",
+        "clue": "Fingers count",
+        "dica": "The number of fingers on two hands.",
+        "answer": "TEN",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 5,
@@ -6436,10 +6436,10 @@
         "arrow": "right"
       },
       {
-        "id": "extreme",
-        "clue": "Very great",
-        "dica": "At the outer limit",
-        "answer": "EXTREME",
+        "id": "torrent",
+        "clue": "Rushing water",
+        "dica": "A fast, wild flow of water down a mountain",
+        "answer": "TORRENT",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -6448,10 +6448,10 @@
         "arrow": "right"
       },
       {
-        "id": "awesome",
-        "clue": "Super cool",
-        "dica": "Really impressive",
-        "answer": "AWESOME",
+        "id": "acrobat",
+        "clue": "Tumbler",
+        "dica": "Circus performer who flips",
+        "answer": "ACROBAT",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -6460,10 +6460,10 @@
         "arrow": "down"
       },
       {
-        "id": "pay",
-        "clue": "Wages",
-        "dica": "The money you get for doing your work.",
-        "answer": "PAY",
+        "id": "lay",
+        "clue": "Put down",
+        "dica": "Place gently; hens do it with eggs",
+        "answer": "LAY",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -6472,10 +6472,10 @@
         "arrow": "down"
       },
       {
-        "id": "wax",
-        "clue": "Candle material",
-        "dica": "Soft stuff used in candles",
-        "answer": "WAX",
+        "id": "ago",
+        "clue": "In the past",
+        "dica": "\"Long, long ___,\" starts many tales",
+        "answer": "AGO",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 2,
@@ -6484,10 +6484,10 @@
         "arrow": "down"
       },
       {
-        "id": "present",
-        "clue": "Here!",
-        "dica": "What you say when the teacher calls your name.",
-        "answer": "PRESENT",
+        "id": "greater",
+        "clue": "Bigger",
+        "dica": "More in size or amount",
+        "answer": "GREATER",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -6496,10 +6496,10 @@
         "arrow": "down"
       },
       {
-        "id": "aw",
-        "clue": "\"How cute!\"",
-        "dica": "Sound you make when you see a sweet puppy",
-        "answer": "AW",
+        "id": "by",
+        "clue": "Near, beside",
+        "dica": "Close to; also tells who did something",
+        "answer": "BY",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -6508,10 +6508,10 @@
         "arrow": "down"
       },
       {
-        "id": "note",
-        "clue": "Quick memo",
-        "dica": "A few words you write down to remember.",
-        "answer": "NOTE",
+        "id": "late",
+        "clue": "Tardy",
+        "dica": "Not on time; arriving after it starts",
+        "answer": "LATE",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 5,
@@ -6520,10 +6520,10 @@
         "arrow": "down"
       },
       {
-        "id": "uh",
-        "clue": "Hesitant sound",
-        "dica": "Sound made while you look for a word",
-        "answer": "UH",
+        "id": "re",
+        "clue": "Second note",
+        "dica": "Note between do and mi",
+        "answer": "RE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 6,
@@ -6532,10 +6532,10 @@
         "arrow": "down"
       },
       {
-        "id": "clam",
-        "clue": "Shelled mollusk",
-        "dica": "A sea creature living inside two hinged shells.",
-        "answer": "CLAM",
+        "id": "open",
+        "clue": "Not shut",
+        "dica": "Unlocked; not closed",
+        "answer": "OPEN",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 6,
@@ -6544,10 +6544,10 @@
         "arrow": "down"
       },
       {
-        "id": "do",
-        "clue": "Perform, carry out",
-        "dica": "Very common verb for acting or performing a task",
-        "answer": "DO",
+        "id": "as",
+        "clue": "Fast ___ a fox",
+        "dica": "Word in comparisons: \"white ___ snow\"",
+        "answer": "AS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 7,
@@ -6556,10 +6556,10 @@
         "arrow": "down"
       },
       {
-        "id": "edge",
-        "clue": "Border, rim",
-        "dica": "Outside limit of something",
-        "answer": "EDGE",
+        "id": "went",
+        "clue": "Left",
+        "dica": "Past tense of go",
+        "answer": "WENT",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 7,
@@ -6691,8 +6691,8 @@
       },
       {
         "id": "wrestle",
-        "clue": "Grapple on a mat",
-        "dica": "To fight by holding and pinning your opponent down.",
+        "clue": "Mat sport",
+        "dica": "To grapple and pin a partner during a match on a mat",
         "answer": "WRESTLE",
         "direction": "horizontal",
         "startRow": 7,
@@ -6787,8 +6787,8 @@
       },
       {
         "id": "lit",
-        "clue": "Set on fire",
-        "dica": "Past tense of light: the candle was ___",
+        "clue": "Turned on",
+        "dica": "Past tense of light: the lamp was ___ all night",
         "answer": "LIT",
         "direction": "vertical",
         "startRow": 5,
@@ -7566,10 +7566,10 @@
         "arrow": "right"
       },
       {
-        "id": "sob",
-        "clue": "Cry hard",
-        "dica": "To cry loudly with short breaths.",
-        "answer": "SOB",
+        "id": "the",
+        "clue": "Common article",
+        "dica": "Most used word in English",
+        "answer": "THE",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 5,
@@ -7590,10 +7590,10 @@
         "arrow": "right"
       },
       {
-        "id": "war",
-        "clue": "Armed conflict",
-        "dica": "Opposite of peace",
-        "answer": "WAR",
+        "id": "hey",
+        "clue": "Hi there!",
+        "dica": "Casual call to get attention",
+        "answer": "HEY",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 5,
@@ -7602,10 +7602,10 @@
         "arrow": "right"
       },
       {
-        "id": "fake",
-        "clue": "Not real",
-        "dica": "Phony; copy pretending to be real",
-        "answer": "FAKE",
+        "id": "wire",
+        "clue": "Metal thread",
+        "dica": "A thin metal strand that carries power.",
+        "answer": "WIRE",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 4,
@@ -7614,10 +7614,10 @@
         "arrow": "right"
       },
       {
-        "id": "sir",
-        "clue": "Polite \"mister\"",
-        "dica": "Respectful way to address a man",
-        "answer": "SIR",
+        "id": "sag",
+        "clue": "Droop",
+        "dica": "Sink in the middle",
+        "answer": "SAG",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 3,
@@ -7626,10 +7626,10 @@
         "arrow": "right"
       },
       {
-        "id": "attempt",
-        "clue": "Try",
-        "dica": "An effort to do something",
-        "answer": "ATTEMPT",
+        "id": "another",
+        "clue": "One more",
+        "dica": "An extra one, or a different one",
+        "answer": "ANOTHER",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -7638,10 +7638,10 @@
         "arrow": "right"
       },
       {
-        "id": "seal",
-        "clue": "Ocean barker",
-        "dica": "A sleek sea mammal that claps its flippers.",
-        "answer": "SEAL",
+        "id": "safe",
+        "clue": "Secure",
+        "dica": "Out of danger; also a locked box",
+        "answer": "SAFE",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -7650,10 +7650,10 @@
         "arrow": "right"
       },
       {
-        "id": "ah",
-        "clue": "\"I see!\"",
-        "dica": "A sound you make when something finally makes sense",
-        "answer": "AH",
+        "id": "go",
+        "clue": "Leave, move",
+        "dica": "Opposite of stop; green light means this",
+        "answer": "GO",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 6,
@@ -7662,10 +7662,10 @@
         "arrow": "right"
       },
       {
-        "id": "sardine",
-        "clue": "Tinned fish",
-        "dica": "A small oily fish packed tightly in tins.",
-        "answer": "SARDINE",
+        "id": "sparrow",
+        "clue": "Brown chirper",
+        "dica": "A small common bird that chirps in gardens.",
+        "answer": "SPARROW",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -7686,10 +7686,10 @@
         "arrow": "down"
       },
       {
-        "id": "bass",
-        "clue": "Lake fish",
-        "dica": "A popular fish caught in lakes and rivers.",
-        "answer": "BASS",
+        "id": "pass",
+        "clue": "Give to a mate",
+        "dica": "To send the ball to a teammate.",
+        "answer": "PASS",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 1,
@@ -7710,10 +7710,10 @@
         "arrow": "down"
       },
       {
-        "id": "tea",
-        "clue": "Hot leaf drink",
-        "dica": "A hot drink made by steeping dried leaves in water.",
-        "answer": "TEA",
+        "id": "nap",
+        "clue": "Short rest",
+        "dica": "A short sleep little kids take in the afternoon.",
+        "answer": "NAP",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 2,
@@ -7734,10 +7734,10 @@
         "arrow": "down"
       },
       {
-        "id": "star",
-        "clue": "Night twinkler",
-        "dica": "A shining point of light in the night sky.",
-        "answer": "STAR",
+        "id": "sofa",
+        "clue": "Living room seat",
+        "dica": "A long, soft seat for two or more people.",
+        "answer": "SOFA",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 3,
@@ -7746,10 +7746,10 @@
         "arrow": "down"
       },
       {
-        "id": "field",
-        "clue": "Open land",
-        "dica": "An open area of land, often with grass or crops.",
-        "answer": "FIELD",
+        "id": "water",
+        "clue": "Clear liquid",
+        "dica": "The clear liquid in rivers, lakes and rain.",
+        "answer": "WATER",
         "direction": "vertical",
         "startRow": 3,
         "startCol": 4,
@@ -7758,10 +7758,10 @@
         "arrow": "down"
       },
       {
-        "id": "swarm",
-        "clue": "Bee crowd",
-        "dica": "A big buzzing group of insects flying together.",
-        "answer": "SWARM",
+        "id": "thigh",
+        "clue": "Upper leg",
+        "dica": "The top part of your leg, above the knee.",
+        "answer": "THIGH",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -7770,10 +7770,10 @@
         "arrow": "down"
       },
       {
-        "id": "oak",
-        "clue": "Acorn tree",
-        "dica": "A strong, long-lived tree that grows acorns.",
-        "answer": "OAK",
+        "id": "her",
+        "clue": "Not him",
+        "dica": "Pronoun for a woman: \"I saw ___\"",
+        "answer": "HER",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 6,
@@ -7782,10 +7782,10 @@
         "arrow": "down"
       },
       {
-        "id": "pan",
-        "clue": "Frying dish",
-        "dica": "A flat metal dish with a handle for frying.",
-        "answer": "PAN",
+        "id": "ego",
+        "clue": "Sense of self",
+        "dica": "Your sense of self; can be \"big\"",
+        "answer": "EGO",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 6,
@@ -7794,10 +7794,10 @@
         "arrow": "down"
       },
       {
-        "id": "breathe",
-        "clue": "Take in air",
-        "dica": "To fill your lungs",
-        "answer": "BREATHE",
+        "id": "eyebrow",
+        "clue": "Arch of hair",
+        "dica": "The strip of hair above your eye.",
+        "answer": "EYEBROW",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 7,
@@ -8209,8 +8209,8 @@
       },
       {
         "id": "wrestle",
-        "clue": "Grapple on a mat",
-        "dica": "To fight by holding and pinning your opponent down.",
+        "clue": "Mat sport",
+        "dica": "To grapple and pin a partner during a match on a mat",
         "answer": "WRESTLE",
         "direction": "vertical",
         "startRow": 1,
@@ -8284,10 +8284,10 @@
   "village-4": [
     [
       {
-        "id": "crime",
-        "clue": "Illegal act",
-        "dica": "Something against the law",
-        "answer": "CRIME",
+        "id": "marsh",
+        "clue": "Wetland",
+        "dica": "Soft, wet, grassy land that often floods.",
+        "answer": "MARSH",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -8296,10 +8296,10 @@
         "arrow": "right"
       },
       {
-        "id": "oh",
-        "clue": "Surprised sound",
-        "dica": "Little word of surprise: \"___, really?\"",
-        "answer": "OH",
+        "id": "or",
+        "clue": "This ___ that",
+        "dica": "Word for a choice between two things",
+        "answer": "OR",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -8308,10 +8308,10 @@
         "arrow": "right"
       },
       {
-        "id": "on",
-        "clue": "Not off",
-        "dica": "Switched and working",
-        "answer": "ON",
+        "id": "no",
+        "clue": "Opposite of yes",
+        "dica": "A clear refusal",
+        "answer": "NO",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 4,
@@ -8332,10 +8332,10 @@
         "arrow": "right"
       },
       {
-        "id": "nose",
-        "clue": "Smell organ",
-        "dica": "The part of your face you breathe and smell with.",
-        "answer": "NOSE",
+        "id": "sore",
+        "clue": "Painful",
+        "dica": "Hurting when touched, like after a workout.",
+        "answer": "SORE",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 2,
@@ -8344,10 +8344,10 @@
         "arrow": "right"
       },
       {
-        "id": "tower",
-        "clue": "Tall building",
-        "dica": "A high, narrow structure",
-        "answer": "TOWER",
+        "id": "jewel",
+        "clue": "Gem",
+        "dica": "A precious stone like a ruby",
+        "answer": "JEWEL",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -8356,10 +8356,10 @@
         "arrow": "right"
       },
       {
-        "id": "cop",
-        "clue": "Police officer",
-        "dica": "A friendly word for someone who enforces the law.",
-        "answer": "COP",
+        "id": "mop",
+        "clue": "Floor cleaner",
+        "dica": "A stick with a soft head for washing floors.",
+        "answer": "MOP",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -8368,10 +8368,10 @@
         "arrow": "down"
       },
       {
-        "id": "rhino",
-        "clue": "Horned beast",
-        "dica": "A thick-skinned African animal with a horn on its nose.",
-        "answer": "RHINO",
+        "id": "arise",
+        "clue": "Come up",
+        "dica": "To appear or begin, like a problem or chance",
+        "answer": "ARISE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -8392,10 +8392,10 @@
         "arrow": "down"
       },
       {
-        "id": "moose",
-        "clue": "Huge deer",
-        "dica": "The largest deer, with broad flat antlers.",
-        "answer": "MOOSE",
+        "id": "snore",
+        "clue": "Noisy sleep",
+        "dica": "To breathe loudly through your nose while sleeping.",
+        "answer": "SNORE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -8404,10 +8404,10 @@
         "arrow": "down"
       },
       {
-        "id": "enter",
-        "clue": "Go in",
-        "dica": "To come into a room or place",
-        "answer": "ENTER",
+        "id": "hotel",
+        "clue": "Place to stay",
+        "dica": "A building with rooms for travelers",
+        "answer": "HOTEL",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -8529,8 +8529,8 @@
       },
       {
         "id": "peace",
-        "clue": "No war",
-        "dica": "A time of calm and harmony",
+        "clue": "Calm, harmony",
+        "dica": "A time of quiet calm when everyone gets along",
         "answer": "PEACE",
         "direction": "horizontal",
         "startRow": 6,
@@ -10089,8 +10089,8 @@
       },
       {
         "id": "lit",
-        "clue": "Set on fire",
-        "dica": "Past tense of light: the candle was ___",
+        "clue": "Turned on",
+        "dica": "Past tense of light: the lamp was ___ all night",
         "answer": "LIT",
         "direction": "vertical",
         "startRow": 5,
@@ -10700,7 +10700,7 @@
       {
         "id": "swear",
         "clue": "Promise",
-        "dica": "To make a solemn vow, or use bad words",
+        "dica": "To make a serious promise to tell the truth",
         "answer": "SWEAR",
         "direction": "horizontal",
         "startRow": 6,
@@ -12758,248 +12758,6 @@
     ]
   ],
   "stars-46": [
-    [
-      {
-        "id": "erase",
-        "clue": "Rub out",
-        "dica": "To remove marks or delete something",
-        "answer": "ERASE",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 1,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "moth",
-        "clue": "Night flyer",
-        "dica": "An insect like a butterfly that flies toward lights.",
-        "answer": "MOTH",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 1,
-        "clueRow": 2,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "fa",
-        "clue": "Fourth note",
-        "dica": "Note after mi in the musical scale",
-        "answer": "FA",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 6,
-        "clueRow": 2,
-        "clueCol": 5,
-        "arrow": "right"
-      },
-      {
-        "id": "bee",
-        "clue": "Honey maker",
-        "dica": "A buzzing insect that makes honey and visits flowers.",
-        "answer": "BEE",
-        "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 1,
-        "clueRow": 3,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "pit",
-        "clue": "Deep hole",
-        "dica": "Hole in the ground",
-        "answer": "PIT",
-        "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 5,
-        "clueRow": 3,
-        "clueCol": 4,
-        "arrow": "right"
-      },
-      {
-        "id": "want",
-        "clue": "Desire",
-        "dica": "Wish to have something",
-        "answer": "WANT",
-        "direction": "horizontal",
-        "startRow": 4,
-        "startCol": 4,
-        "clueRow": 4,
-        "clueCol": 3,
-        "arrow": "right"
-      },
-      {
-        "id": "arrange",
-        "clue": "Put in order",
-        "dica": "To set things in place",
-        "answer": "ARRANGE",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 1,
-        "clueRow": 5,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "courier",
-        "clue": "Package runner",
-        "dica": "A person who delivers packages quickly.",
-        "answer": "COURIER",
-        "direction": "horizontal",
-        "startRow": 6,
-        "startCol": 1,
-        "clueRow": 6,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "ebb",
-        "clue": "Falling tide",
-        "dica": "When the tide flows back out to sea.",
-        "answer": "EBB",
-        "direction": "horizontal",
-        "startRow": 7,
-        "startCol": 1,
-        "clueRow": 7,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "cry",
-        "clue": "Shed tears",
-        "dica": "To let tears fall when sad or hurt.",
-        "answer": "CRY",
-        "direction": "horizontal",
-        "startRow": 7,
-        "startCol": 5,
-        "clueRow": 7,
-        "clueCol": 4,
-        "arrow": "right"
-      },
-      {
-        "id": "embrace",
-        "clue": "Hug",
-        "dica": "To hold someone close",
-        "answer": "EMBRACE",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 0,
-        "clueCol": 1,
-        "arrow": "down"
-      },
-      {
-        "id": "roe",
-        "clue": "Fish eggs",
-        "dica": "The eggs of a fish, sometimes served as a fancy treat.",
-        "answer": "ROE",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 2,
-        "clueRow": 0,
-        "clueCol": 2,
-        "arrow": "down"
-      },
-      {
-        "id": "rob",
-        "clue": "Steal from",
-        "dica": "Take money by force",
-        "answer": "ROB",
-        "direction": "vertical",
-        "startRow": 5,
-        "startCol": 2,
-        "clueRow": 4,
-        "clueCol": 2,
-        "arrow": "down"
-      },
-      {
-        "id": "ate",
-        "clue": "Had a meal",
-        "dica": "Past tense of eat",
-        "answer": "ATE",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 3,
-        "clueRow": 0,
-        "clueCol": 3,
-        "arrow": "down"
-      },
-      {
-        "id": "rub",
-        "clue": "Massage",
-        "dica": "Move your hand back and forth on it",
-        "answer": "RUB",
-        "direction": "vertical",
-        "startRow": 5,
-        "startCol": 3,
-        "clueRow": 4,
-        "clueCol": 3,
-        "arrow": "down"
-      },
-      {
-        "id": "sh",
-        "clue": "\"Quiet, please!\"",
-        "dica": "Sound to ask for silence",
-        "answer": "SH",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 0,
-        "clueCol": 4,
-        "arrow": "down"
-      },
-      {
-        "id": "war",
-        "clue": "Armed conflict",
-        "dica": "Opposite of peace",
-        "answer": "WAR",
-        "direction": "vertical",
-        "startRow": 4,
-        "startCol": 4,
-        "clueRow": 3,
-        "clueCol": 4,
-        "arrow": "down"
-      },
-      {
-        "id": "panic",
-        "clue": "Sudden fear",
-        "dica": "A rush of fright that stops clear thought",
-        "answer": "PANIC",
-        "direction": "vertical",
-        "startRow": 3,
-        "startCol": 5,
-        "clueRow": 2,
-        "clueCol": 5,
-        "arrow": "down"
-      },
-      {
-        "id": "finger",
-        "clue": "Hand digit",
-        "dica": "One of the five long parts of your hand.",
-        "answer": "FINGER",
-        "direction": "vertical",
-        "startRow": 2,
-        "startCol": 6,
-        "clueRow": 1,
-        "clueCol": 6,
-        "arrow": "down"
-      },
-      {
-        "id": "battery",
-        "clue": "Power cell",
-        "dica": "A small cell that powers a remote or a toy.",
-        "answer": "BATTERY",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 7,
-        "clueRow": 0,
-        "clueCol": 7,
-        "arrow": "down"
-      }
-    ],
     [
       {
         "id": "eclipse",

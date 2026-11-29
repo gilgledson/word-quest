@@ -201,14 +201,15 @@
             },
             {
               "id": "orca",
-              "clue": "Killer whale",
+              "clue": "Black and white",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 2,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A big black and white whale that swims in family groups"
             },
             {
               "id": "gorilla",
@@ -1573,14 +1574,15 @@
             },
             {
               "id": "orca",
-              "clue": "Killer whale",
+              "clue": "Black and white",
               "answer": "ORCA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A big black and white whale that swims in family groups"
             },
             {
               "id": "eagle",
@@ -2432,14 +2434,15 @@
             },
             {
               "id": "orca",
-              "clue": "Killer whale",
+              "clue": "Black and white",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A big black and white whale that swims in family groups"
             },
             {
               "id": "viper",
@@ -3064,14 +3067,15 @@
             },
             {
               "id": "tick",
-              "clue": "Blood sucker",
+              "clue": "Clock sound",
               "answer": "TICK",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 7,
               "clueRow": 1,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "The small sound a clock makes every second"
             },
             {
               "id": "ant",
@@ -3500,14 +3504,15 @@
             },
             {
               "id": "orca",
-              "clue": "Killer whale",
+              "clue": "Black and white",
               "answer": "ORCA",
               "direction": "vertical",
               "startRow": 4,
               "startCol": 4,
               "clueRow": 3,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A big black and white whale that swims in family groups"
             },
             {
               "id": "iguana",
@@ -12055,15 +12060,16 @@
               "arrow": "down"
             },
             {
-              "id": "screw",
-              "clue": "Twisty fastener",
-              "answer": "SCREW",
+              "id": "scrub",
+              "clue": "Rub hard",
+              "answer": "SCRUB",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "To clean by rubbing hard with a brush."
             },
             {
               "id": "tile",
@@ -12337,48 +12343,52 @@
           "cols": 6,
           "words": [
             {
-              "id": "screw",
-              "clue": "Twisty fastener",
-              "answer": "SCREW",
+              "id": "whisk",
+              "clue": "Wire beater",
+              "answer": "WHISK",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A wire kitchen tool for beating eggs."
             },
             {
-              "id": "sweep",
-              "clue": "Use a broom",
-              "answer": "SWEEP",
+              "id": "skirt",
+              "clue": "Waist garment",
+              "answer": "SKIRT",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A garment that hangs down from the waist."
             },
             {
-              "id": "shoe",
-              "clue": "Foot covering",
-              "answer": "SHOE",
+              "id": "wire",
+              "clue": "Metal thread",
+              "answer": "WIRE",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A thin metal strand that carries power."
             },
             {
-              "id": "teacup",
-              "clue": "Small china cup",
-              "answer": "TEACUP",
+              "id": "teapot",
+              "clue": "Brewing pot",
+              "answer": "TEAPOT",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A pot with a spout for steeping and pouring tea."
             },
             {
               "id": "comb",
@@ -15238,7 +15248,8 @@
               "startCol": 0,
               "clueRow": 5,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A kick or throw aimed at the goal"
             }
           ]
         },
@@ -15303,7 +15314,8 @@
               "startCol": 5,
               "clueRow": 1,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A kick or throw aimed at the goal"
             },
             {
               "id": "event",
@@ -15694,7 +15706,8 @@
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A kick or throw aimed at the goal"
             }
           ]
         },
@@ -15708,14 +15721,15 @@
           "words": [
             {
               "id": "ring",
-              "clue": "Boxing square",
+              "clue": "Finger band",
               "answer": "RING",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A small circle of gold or silver worn on a finger"
             },
             {
               "id": "race",
@@ -16132,14 +16146,15 @@
             },
             {
               "id": "boxer",
-              "clue": "Fighter in a ring",
+              "clue": "Dog breed",
               "answer": "BOXER",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 4,
               "clueRow": 1,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A strong, playful dog with a short snout"
             },
             {
               "id": "track",
@@ -16172,7 +16187,8 @@
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A kick or throw aimed at the goal"
             }
           ]
         },
@@ -16269,18 +16285,20 @@
               "startCol": 1,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A kick or throw aimed at the goal"
             },
             {
               "id": "darts",
-              "clue": "Pub board game",
+              "clue": "Target game",
               "answer": "DARTS",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Throw small pointed arrows at a round board"
             },
             {
               "id": "hurdle",
@@ -16465,7 +16483,8 @@
               "startCol": 2,
               "clueRow": 6,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A kick or throw aimed at the goal"
             },
             {
               "id": "mat",
@@ -16617,7 +16636,8 @@
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A kick or throw aimed at the goal"
             },
             {
               "id": "goal",
@@ -16759,7 +16779,8 @@
               "startCol": 6,
               "clueRow": 2,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A kick or throw aimed at the goal"
             }
           ]
         },
@@ -16987,7 +17008,8 @@
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A kick or throw aimed at the goal"
             },
             {
               "id": "medal",
@@ -17056,14 +17078,15 @@
             },
             {
               "id": "ring",
-              "clue": "Boxing square",
+              "clue": "Finger band",
               "answer": "RING",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A small circle of gold or silver worn on a finger"
             },
             {
               "id": "shot",
@@ -17074,7 +17097,8 @@
               "startCol": 6,
               "clueRow": 1,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A kick or throw aimed at the goal"
             },
             {
               "id": "lift",
@@ -17590,14 +17614,15 @@
             },
             {
               "id": "ring",
-              "clue": "Boxing square",
+              "clue": "Finger band",
               "answer": "RING",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A small circle of gold or silver worn on a finger"
             },
             {
               "id": "coach",
@@ -17612,14 +17637,15 @@
             },
             {
               "id": "karate",
-              "clue": "Martial art",
+              "clue": "Japanese sport",
               "answer": "KARATE",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A martial sport from Japan where you earn colored belts"
             },
             {
               "id": "referee",
@@ -17950,14 +17976,15 @@
             },
             {
               "id": "bow",
-              "clue": "Archer's weapon",
+              "clue": "Ribbon knot",
               "answer": "BOW",
               "direction": "vertical",
               "startRow": 5,
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A knot with two loops tied on top of a gift"
             },
             {
               "id": "dash",
@@ -18272,15 +18299,16 @@
               "arrow": "right"
             },
             {
-              "id": "soldier",
-              "clue": "Army member",
-              "answer": "SOLDIER",
+              "id": "dentist",
+              "clue": "Tooth doctor",
+              "answer": "DENTIST",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 0,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A doctor who cleans and fixes teeth."
             },
             {
               "id": "retire",
@@ -18393,14 +18421,15 @@
             },
             {
               "id": "navy",
-              "clue": "Sea force",
+              "clue": "Dark blue",
               "answer": "NAVY",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A very dark shade of blue, like a sailor suit"
             },
             {
               "id": "shears",
@@ -18655,14 +18684,15 @@
             },
             {
               "id": "navy",
-              "clue": "Sea force",
+              "clue": "Dark blue",
               "answer": "NAVY",
               "direction": "vertical",
               "startRow": 4,
               "startCol": 5,
               "clueRow": 3,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A very dark shade of blue, like a sailor suit"
             },
             {
               "id": "rescue",
@@ -19807,14 +19837,15 @@
             },
             {
               "id": "army",
-              "clue": "Soldiers",
+              "clue": "Ant swarm",
               "answer": "ARMY",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A huge group of ants marching together"
             },
             {
               "id": "owner",
@@ -21243,25 +21274,27 @@
             },
             {
               "id": "navy",
-              "clue": "Sea force",
+              "clue": "Dark blue",
               "answer": "NAVY",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 4,
               "clueRow": 7,
               "clueCol": 3,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A very dark shade of blue, like a sailor suit"
             },
             {
               "id": "army",
-              "clue": "Soldiers",
+              "clue": "Ant swarm",
               "answer": "ARMY",
               "direction": "horizontal",
               "startRow": 5,
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "A huge group of ants marching together"
             },
             {
               "id": "spy",
@@ -21936,15 +21969,16 @@
               "arrow": "down"
             },
             {
-              "id": "wound",
-              "clue": "Injury",
-              "answer": "WOUND",
+              "id": "cheek",
+              "clue": "Side of face",
+              "answer": "CHEEK",
               "direction": "vertical",
               "startRow": 5,
               "startCol": 0,
               "clueRow": 4,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "The soft side of your face below the eye."
             },
             {
               "id": "nod",
@@ -22034,15 +22068,16 @@
           "cols": 8,
           "words": [
             {
-              "id": "wound",
-              "clue": "Injury",
-              "answer": "WOUND",
+              "id": "cough",
+              "clue": "Throat bark",
+              "answer": "COUGH",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 3,
               "clueRow": 4,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "To push air out of your throat with a loud sound."
             },
             {
               "id": "chill",
@@ -22078,15 +22113,16 @@
               "arrow": "down"
             },
             {
-              "id": "cold",
-              "clue": "Sniffles",
-              "answer": "COLD",
+              "id": "rash",
+              "clue": "Red itchy skin",
+              "answer": "RASH",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 7,
               "clueRow": 0,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A patch of red, bumpy, itchy skin."
             },
             {
               "id": "pulse",
@@ -22396,14 +22432,15 @@
             },
             {
               "id": "medicine",
-              "clue": "Sick-day drug",
+              "clue": "Sick-day remedy",
               "answer": "MEDICINE",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 7,
               "clueRow": 1,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "What a doctor gives you to help you get well"
             },
             {
               "id": "shin",
@@ -24264,15 +24301,16 @@
               "arrow": "right"
             },
             {
-              "id": "wound",
-              "clue": "Injury",
-              "answer": "WOUND",
+              "id": "cheek",
+              "clue": "Side of face",
+              "answer": "CHEEK",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 2,
               "clueRow": 6,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "The soft side of your face below the eye."
             },
             {
               "id": "rib",
@@ -24668,14 +24706,15 @@
             },
             {
               "id": "bruise",
-              "clue": "Purple mark",
+              "clue": "Fruit spot",
               "answer": "BRUISE",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 6,
               "clueRow": 1,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "A soft dark spot on an apple that was dropped"
             },
             {
               "id": "leg",

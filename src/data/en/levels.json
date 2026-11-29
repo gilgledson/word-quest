@@ -8,10 +8,10 @@
     "cols": 6,
     "words": [
       {
-        "id": "teeth",
-        "clue": "You brush them",
-        "dica": "The hard white biters in your mouth.",
-        "answer": "TEETH",
+        "id": "reach",
+        "clue": "Stretch to",
+        "dica": "To arrive at, or extend your arm to get",
+        "answer": "REACH",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -32,10 +32,10 @@
         "arrow": "right"
       },
       {
-        "id": "ho",
-        "clue": "Santa's laugh",
-        "dica": "Said three times by Santa Claus",
-        "answer": "HO",
+        "id": "hi",
+        "clue": "Hello!",
+        "dica": "Short, friendly greeting",
+        "answer": "HI",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 4,
@@ -44,10 +44,10 @@
         "arrow": "right"
       },
       {
-        "id": "atlas",
-        "clue": "Book of maps",
-        "dica": "A book full of maps of the world.",
-        "answer": "ATLAS",
+        "id": "steed",
+        "clue": "Rider's horse",
+        "dica": "A fine horse ridden by a knight.",
+        "answer": "STEED",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -56,10 +56,10 @@
         "arrow": "right"
       },
       {
-        "id": "crane",
-        "clue": "Tall bird",
-        "dica": "A tall bird with long legs and neck that dances.",
-        "answer": "CRANE",
+        "id": "erase",
+        "clue": "Rub out",
+        "dica": "To remove marks or delete something",
+        "answer": "ERASE",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -68,10 +68,10 @@
         "arrow": "right"
       },
       {
-        "id": "hawk",
-        "clue": "Bird of prey",
-        "dica": "A sharp-eyed hunting bird with strong talons.",
-        "answer": "HAWK",
+        "id": "tart",
+        "clue": "Small fruit pie",
+        "dica": "A small open pastry with a fruit filling.",
+        "answer": "TART",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -80,10 +80,10 @@
         "arrow": "right"
       },
       {
-        "id": "teach",
-        "clue": "Give lessons",
-        "dica": "To help others learn a skill or subject.",
-        "answer": "TEACH",
+        "id": "reset",
+        "clue": "Start over",
+        "dica": "To set back to the original state",
+        "answer": "RESET",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -104,10 +104,10 @@
         "arrow": "down"
       },
       {
-        "id": "law",
-        "clue": "Rule",
-        "dica": "Rule everyone must follow",
-        "answer": "LAW",
+        "id": "ear",
+        "clue": "You hear with it",
+        "dica": "The organ on the side of your head used for hearing.",
+        "answer": "EAR",
         "direction": "vertical",
         "startRow": 3,
         "startCol": 3,
@@ -116,10 +116,10 @@
         "arrow": "down"
       },
       {
-        "id": "thank",
-        "clue": "Show gratitude",
-        "dica": "To say you are grateful",
-        "answer": "THANK",
+        "id": "chest",
+        "clue": "Storage trunk",
+        "dica": "A large strong box with a lid for storing things.",
+        "answer": "CHEST",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -128,10 +128,10 @@
         "arrow": "down"
       },
       {
-        "id": "hose",
-        "clue": "Water pipe",
-        "dica": "A long flexible tube that sprays water.",
-        "answer": "HOSE",
+        "id": "hide",
+        "clue": "Stay out of sight",
+        "dica": "To find a secret spot so no one sees you.",
+        "answer": "HIDE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -150,10 +150,10 @@
     "cols": 6,
     "words": [
       {
-        "id": "cat",
-        "clue": "Pet that purrs",
-        "dica": "A furry house pet that meows and loves naps in the sun.",
-        "answer": "CAT",
+        "id": "has",
+        "clue": "Owns",
+        "dica": "He ___ a new bike",
+        "answer": "HAS",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 3,
@@ -162,10 +162,10 @@
         "arrow": "right"
       },
       {
-        "id": "chore",
-        "clue": "House task",
-        "dica": "A small task you do regularly.",
-        "answer": "CHORE",
+        "id": "agent",
+        "clue": "Acts for clients",
+        "dica": "Someone who arranges deals for another person.",
+        "answer": "AGENT",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -174,10 +174,10 @@
         "arrow": "right"
       },
       {
-        "id": "raven",
-        "clue": "Big black bird",
-        "dica": "A large, clever black bird, cousin of the crow.",
-        "answer": "RAVEN",
+        "id": "cargo",
+        "clue": "Freight",
+        "dica": "Goods carried by a ship or plane",
+        "answer": "CARGO",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -186,10 +186,10 @@
         "arrow": "right"
       },
       {
-        "id": "event",
-        "clue": "Sports contest",
-        "dica": "One contest in a big sports competition.",
-        "answer": "EVENT",
+        "id": "amber",
+        "clue": "Fossil resin",
+        "dica": "Hardened golden tree sap that may trap insects.",
+        "answer": "AMBER",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -210,10 +210,10 @@
         "arrow": "right"
       },
       {
-        "id": "ah",
-        "clue": "\"I see!\"",
-        "dica": "A sound you make when something finally makes sense",
-        "answer": "AH",
+        "id": "re",
+        "clue": "Second note",
+        "dica": "Note between do and mi",
+        "answer": "RE",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 4,
@@ -222,10 +222,10 @@
         "arrow": "right"
       },
       {
-        "id": "screw",
-        "clue": "Turned by a driver",
-        "dica": "A metal pin with a spiral, turned into wood.",
-        "answer": "SCREW",
+        "id": "macaw",
+        "clue": "Big parrot",
+        "dica": "A large, very colorful parrot with a long tail.",
+        "answer": "MACAW",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -234,10 +234,10 @@
         "arrow": "down"
       },
       {
-        "id": "have",
-        "clue": "Own",
-        "dica": "Possess; \"I ___ a dream\"",
-        "answer": "HAVE",
+        "id": "game",
+        "clue": "Fun activity",
+        "dica": "An activity with rules played for fun.",
+        "answer": "GAME",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 2,
@@ -246,10 +246,10 @@
         "arrow": "down"
       },
       {
-        "id": "cove",
-        "clue": "Small bay",
-        "dica": "A small sheltered bay on the coast.",
-        "answer": "COVE",
+        "id": "herb",
+        "clue": "Cooking plant",
+        "dica": "A small leafy plant used for flavor, like mint.",
+        "answer": "HERB",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -258,10 +258,10 @@
         "arrow": "down"
       },
       {
-        "id": "arena",
-        "clue": "Sports hall",
-        "dica": "A big indoor hall where games are played.",
-        "answer": "ARENA",
+        "id": "anger",
+        "clue": "Rage",
+        "dica": "A strong feeling of being cross",
+        "answer": "ANGER",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -270,10 +270,10 @@
         "arrow": "down"
       },
       {
-        "id": "tenth",
-        "clue": "After ninth",
-        "dica": "Number ten in a line",
-        "answer": "TENTH",
+        "id": "store",
+        "clue": "Shop",
+        "dica": "A place where goods are sold.",
+        "answer": "STORE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -402,7 +402,7 @@
       {
         "id": "alive",
         "clue": "Living",
-        "dica": "Not dead, full of life",
+        "dica": "Full of life and energy, like a growing plant",
         "answer": "ALIVE",
         "direction": "vertical",
         "startRow": 1,
@@ -435,8 +435,8 @@
     "words": [
       {
         "id": "crash",
-        "clue": "Collision",
-        "dica": "A loud smash, like two cars hitting",
+        "clue": "Loud smash",
+        "dica": "The loud sound of dishes falling to the floor",
         "answer": "CRASH",
         "direction": "horizontal",
         "startRow": 1,
@@ -1573,8 +1573,8 @@
       },
       {
         "id": "karate",
-        "clue": "Martial art",
-        "dica": "A fighting sport from Japan using kicks and chops.",
+        "clue": "Japanese sport",
+        "dica": "A martial sport from Japan where you earn colored belts",
         "answer": "KARATE",
         "direction": "horizontal",
         "startRow": 4,
@@ -1977,8 +1977,8 @@
       },
       {
         "id": "cheers",
-        "clue": "Toast",
-        "dica": "Said when glasses clink",
+        "clue": "Happy shout",
+        "dica": "A happy shout of joy and thanks",
         "answer": "CHEERS",
         "direction": "vertical",
         "startRow": 1,
@@ -2475,8 +2475,8 @@
       },
       {
         "id": "army",
-        "clue": "Soldiers",
-        "dica": "A large group of soldiers.",
+        "clue": "Ant swarm",
+        "dica": "A huge group of ants marching together",
         "answer": "ARMY",
         "direction": "horizontal",
         "startRow": 5,
@@ -2488,7 +2488,7 @@
       {
         "id": "damage",
         "clue": "Harm",
-        "dica": "To hurt or break",
+        "dica": "To break or spoil something",
         "answer": "DAMAGE",
         "direction": "horizontal",
         "startRow": 6,
@@ -4762,7 +4762,7 @@
       {
         "id": "revenge",
         "clue": "Payback",
-        "dica": "Getting back at someone",
+        "dica": "Getting even after a loss, like winning the rematch",
         "answer": "REVENGE",
         "direction": "vertical",
         "startRow": 1,
@@ -4819,8 +4819,8 @@
       },
       {
         "id": "orca",
-        "clue": "Killer whale",
-        "dica": "A black and white whale that hunts in groups.",
+        "clue": "Black and white",
+        "dica": "A big black and white whale that swims in family groups",
         "answer": "ORCA",
         "direction": "horizontal",
         "startRow": 2,
@@ -5867,8 +5867,8 @@
       },
       {
         "id": "lit",
-        "clue": "Set on fire",
-        "dica": "Past tense of light: the candle was ___",
+        "clue": "Turned on",
+        "dica": "Past tense of light: the lamp was ___ all night",
         "answer": "LIT",
         "direction": "horizontal",
         "startRow": 5,
@@ -5952,7 +5952,7 @@
       {
         "id": "swear",
         "clue": "Promise",
-        "dica": "To make a solemn vow, or use bad words",
+        "dica": "To make a serious promise to tell the truth",
         "answer": "SWEAR",
         "direction": "vertical",
         "startRow": 3,
@@ -6306,10 +6306,10 @@
         "arrow": "right"
       },
       {
-        "id": "up",
-        "clue": "Not down",
-        "dica": "Toward the sky",
-        "answer": "UP",
+        "id": "in",
+        "clue": "Not out",
+        "dica": "Inside; opposite of out",
+        "answer": "IN",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -6330,10 +6330,10 @@
         "arrow": "right"
       },
       {
-        "id": "steal",
-        "clue": "Rob",
-        "dica": "To take something that is not yours",
-        "answer": "STEAL",
+        "id": "metal",
+        "clue": "Iron or tin",
+        "dica": "A hard, shiny material like steel",
+        "answer": "METAL",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -6402,10 +6402,10 @@
         "arrow": "right"
       },
       {
-        "id": "music",
-        "clue": "Song class",
-        "dica": "The class where you sing and play instruments.",
-        "answer": "MUSIC",
+        "id": "mimic",
+        "clue": "Copy",
+        "dica": "To imitate how someone talks or acts",
+        "answer": "MIMIC",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -6414,10 +6414,10 @@
         "arrow": "down"
       },
       {
-        "id": "opt",
-        "clue": "Choose",
-        "dica": "Decide: \"___ out\"",
-        "answer": "OPT",
+        "id": "one",
+        "clue": "First number",
+        "dica": "The first counting number.",
+        "answer": "ONE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -8951,8 +8951,8 @@
       },
       {
         "id": "navy",
-        "clue": "Sea force",
-        "dica": "A country's ships and sailors.",
+        "clue": "Dark blue",
+        "dica": "A very dark shade of blue, like a sailor suit",
         "answer": "NAVY",
         "direction": "vertical",
         "startRow": 1,
@@ -9464,7 +9464,7 @@
       {
         "id": "mamba",
         "clue": "Fast snake",
-        "dica": "A very fast and deadly snake from Africa.",
+        "dica": "A very fast, slim snake from Africa",
         "answer": "MAMBA",
         "direction": "vertical",
         "startRow": 3,
@@ -9986,7 +9986,7 @@
       {
         "id": "capture",
         "clue": "Catch",
-        "dica": "To take as prisoner",
+        "dica": "To catch a moment with a camera",
         "answer": "CAPTURE",
         "direction": "horizontal",
         "startRow": 1,
@@ -10082,7 +10082,7 @@
       {
         "id": "torrent",
         "clue": "Rushing water",
-        "dica": "A fast, violent flow of water.",
+        "dica": "A fast, wild flow of water down a mountain",
         "answer": "TORRENT",
         "direction": "horizontal",
         "startRow": 7,
@@ -10189,8 +10189,8 @@
       },
       {
         "id": "sin",
-        "clue": "Moral wrong",
-        "dica": "A bad act, in religion",
+        "clue": "Sine, for short",
+        "dica": "Trig function written next to cos and tan",
         "answer": "SIN",
         "direction": "vertical",
         "startRow": 5,

@@ -516,15 +516,16 @@
           "cols": 8,
           "words": [
             {
-              "id": "hormiga",
-              "clue": "Insecto obrero",
-              "answer": "HORMIGA",
+              "id": "termita",
+              "clue": "Come madera",
+              "answer": "TERMITA",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 6,
               "clueRow": 2,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Insecto que vive en colonias y come madera."
             },
             {
               "id": "garza",
@@ -538,26 +539,28 @@
               "arrow": "right"
             },
             {
-              "id": "bicho",
-              "clue": "Animalito",
-              "answer": "BICHO",
+              "id": "canto",
+              "clue": "Voz del pájaro",
+              "answer": "CANTO",
               "direction": "horizontal",
               "startRow": 3,
               "startCol": 3,
               "clueRow": 3,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Sonido melodioso que hacen los pájaros."
             },
             {
-              "id": "ballena",
-              "clue": "Gigante del mar",
-              "answer": "BALLENA",
+              "id": "colmena",
+              "clue": "Casa de abejas",
+              "answer": "COLMENA",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 3,
               "clueRow": 2,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Lugar donde viven las abejas y hacen miel."
             },
             {
               "id": "delfin",
@@ -1257,14 +1260,15 @@
             },
             {
               "id": "orca",
-              "clue": "Ballena asesina",
+              "clue": "Delfín gigante",
               "answer": "ORCA",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Gran mamífero marino blanco y negro que vive en grupos."
             },
             {
               "id": "pata",
@@ -1300,14 +1304,15 @@
           "words": [
             {
               "id": "orca",
-              "clue": "Ballena asesina",
+              "clue": "Delfín gigante",
               "answer": "ORCA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Gran mamífero marino blanco y negro que vive en grupos."
             },
             {
               "id": "pata",
@@ -1427,7 +1432,8 @@
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Molusco de caparazón rugoso que puede formar perlas."
             },
             {
               "id": "oruga",
@@ -1614,15 +1620,16 @@
           "cols": 6,
           "words": [
             {
-              "id": "bicho",
-              "clue": "Animalito",
-              "answer": "BICHO",
+              "id": "cebra",
+              "clue": "Caballo rayado",
+              "answer": "CEBRA",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Animal africano con rayas blancas y negras."
             },
             {
               "id": "loba",
@@ -1636,26 +1643,28 @@
               "arrow": "down"
             },
             {
-              "id": "gorila",
-              "clue": "Simio enorme",
-              "answer": "GORILA",
+              "id": "manada",
+              "clue": "Grupo de lobos",
+              "answer": "MANADA",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Grupo de animales que viven juntos."
             },
             {
-              "id": "canto",
-              "clue": "Voz del pájaro",
-              "answer": "CANTO",
+              "id": "burro",
+              "clue": "Asno",
+              "answer": "BURRO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Animal de carga de orejas largas que rebuzna."
             },
             {
               "id": "nido",
@@ -1822,14 +1831,15 @@
             },
             {
               "id": "orca",
-              "clue": "Ballena asesina",
+              "clue": "Delfín gigante",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 2,
               "clueRow": 6,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Gran mamífero marino blanco y negro que vive en grupos."
             }
           ]
         },
@@ -1918,26 +1928,28 @@
           "cols": 6,
           "words": [
             {
-              "id": "bicho",
-              "clue": "Animalito",
-              "answer": "BICHO",
+              "id": "cebra",
+              "clue": "Caballo rayado",
+              "answer": "CEBRA",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Animal africano con rayas blancas y negras."
             },
             {
-              "id": "cabra",
-              "clue": "Hace bee",
-              "answer": "CABRA",
+              "id": "burro",
+              "clue": "Asno",
+              "answer": "BURRO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Animal de carga de orejas largas que rebuzna."
             },
             {
               "id": "pavo",
@@ -1951,26 +1963,28 @@
               "arrow": "down"
             },
             {
-              "id": "corral",
-              "clue": "Patio de granja",
-              "answer": "CORRAL",
+              "id": "jaguar",
+              "clue": "Felino manchado",
+              "answer": "JAGUAR",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "El felino más grande de América, con manchas."
             },
             {
               "id": "orca",
-              "clue": "Ballena asesina",
+              "clue": "Delfín gigante",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 5,
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Gran mamífero marino blanco y negro que vive en grupos."
             },
             {
               "id": "lobo",
@@ -2496,14 +2510,15 @@
             },
             {
               "id": "orca",
-              "clue": "Ballena asesina",
+              "clue": "Delfín gigante",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 3,
               "clueRow": 6,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Gran mamífero marino blanco y negro que vive en grupos."
             }
           ]
         },
@@ -2561,14 +2576,15 @@
             },
             {
               "id": "orca",
-              "clue": "Ballena asesina",
+              "clue": "Delfín gigante",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 3,
               "clueRow": 6,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Gran mamífero marino blanco y negro que vive en grupos."
             },
             {
               "id": "oso",
@@ -2920,14 +2936,15 @@
             },
             {
               "id": "orca",
-              "clue": "Ballena asesina",
+              "clue": "Delfín gigante",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Gran mamífero marino blanco y negro que vive en grupos."
             },
             {
               "id": "corral",
@@ -3646,14 +3663,15 @@
             },
             {
               "id": "chile",
-              "clue": "Pica mucho",
+              "clue": "Pimiento picante",
               "answer": "CHILE",
               "direction": "horizontal",
               "startRow": 3,
               "startCol": 3,
               "clueRow": 3,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Fruto rojo o verde que da sabor fuerte a las comidas."
             },
             {
               "id": "vitamina",
@@ -4170,14 +4188,15 @@
             },
             {
               "id": "chile",
-              "clue": "Pica mucho",
+              "clue": "Pimiento picante",
               "answer": "CHILE",
               "direction": "vertical",
               "startRow": 5,
               "startCol": 7,
               "clueRow": 4,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Fruto rojo o verde que da sabor fuerte a las comidas."
             },
             {
               "id": "sed",
@@ -6601,7 +6620,8 @@
               "startCol": 5,
               "clueRow": 5,
               "clueCol": 4,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Fruta pequeña y dulce que crece en racimos."
             }
           ]
         },
@@ -11067,7 +11087,8 @@
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 1,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Vaso con pie que se usa para beber agua o jugo."
             },
             {
               "id": "cama",
@@ -11187,7 +11208,8 @@
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Vaso con pie que se usa para beber agua o jugo."
             },
             {
               "id": "jabon",
@@ -11285,7 +11307,8 @@
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Vaso con pie que se usa para beber agua o jugo."
             },
             {
               "id": "sofa",
@@ -12675,7 +12698,8 @@
               "startCol": 1,
               "clueRow": 1,
               "clueCol": 1,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Vaso con pie que se usa para beber agua o jugo."
             },
             {
               "id": "toalla",
@@ -14035,14 +14059,15 @@
             },
             {
               "id": "flecha",
-              "clue": "Va con el arco",
+              "clue": "Signo que apunta",
               "answer": "FLECHA",
               "direction": "vertical",
               "startRow": 4,
               "startCol": 7,
               "clueRow": 3,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Signo en forma de punta que indica una dirección."
             },
             {
               "id": "tablero",
@@ -14515,14 +14540,15 @@
             },
             {
               "id": "boxeo",
-              "clue": "Pelea con guantes",
+              "clue": "Deporte de ring",
               "answer": "BOXEO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Deporte olímpico que se practica en un cuadrilátero con guantes."
             }
           ]
         },
@@ -14591,14 +14617,15 @@
             },
             {
               "id": "boxeo",
-              "clue": "Pelea con guantes",
+              "clue": "Deporte de ring",
               "answer": "BOXEO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Deporte olímpico que se practica en un cuadrilátero con guantes."
             }
           ]
         },
@@ -14652,7 +14679,8 @@
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Juego de cantar números y tachar casillas en un cartón."
             },
             {
               "id": "golf",
@@ -15036,14 +15064,15 @@
             },
             {
               "id": "lucha",
-              "clue": "Combate cuerpo",
+              "clue": "Esfuerzo, empeño",
               "answer": "LUCHA",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Esfuerzo grande que se hace para lograr algo difícil."
             },
             {
               "id": "aro",
@@ -15195,7 +15224,8 @@
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Juego de cantar números y tachar casillas en un cartón."
             },
             {
               "id": "remar",
@@ -15611,14 +15641,15 @@
             },
             {
               "id": "lucha",
-              "clue": "Combate cuerpo",
+              "clue": "Esfuerzo, empeño",
               "answer": "LUCHA",
               "direction": "horizontal",
               "startRow": 1,
               "startCol": 1,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Esfuerzo grande que se hace para lograr algo difícil."
             },
             {
               "id": "arco",
@@ -15905,14 +15936,15 @@
             },
             {
               "id": "lucha",
-              "clue": "Combate cuerpo",
+              "clue": "Esfuerzo, empeño",
               "answer": "LUCHA",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Esfuerzo grande que se hace para lograr algo difícil."
             }
           ]
         },
@@ -15969,15 +16001,16 @@
               "arrow": "right"
             },
             {
-              "id": "espada",
-              "clue": "Arma de esgrima",
-              "answer": "ESPADA",
+              "id": "guante",
+              "clue": "Prenda de la mano",
+              "answer": "GUANTE",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Prenda que cubre la mano; el portero y el boxeador lo usan."
             },
             {
               "id": "caña",
@@ -16013,14 +16046,15 @@
             },
             {
               "id": "lucha",
-              "clue": "Combate cuerpo",
+              "clue": "Esfuerzo, empeño",
               "answer": "LUCHA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 6,
               "clueRow": 1,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Esfuerzo grande que se hace para lograr algo difícil."
             },
             {
               "id": "punto",
@@ -16339,14 +16373,15 @@
             },
             {
               "id": "boxeo",
-              "clue": "Pelea con guantes",
+              "clue": "Deporte de ring",
               "answer": "BOXEO",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Deporte olímpico que se practica en un cuadrilátero con guantes."
             },
             {
               "id": "meta",
@@ -16503,14 +16538,15 @@
             },
             {
               "id": "boxeo",
-              "clue": "Pelea con guantes",
+              "clue": "Deporte de ring",
               "answer": "BOXEO",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 3,
               "clueRow": 7,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Deporte olímpico que se practica en un cuadrilátero con guantes."
             },
             {
               "id": "red",
@@ -16590,14 +16626,15 @@
             },
             {
               "id": "boxeo",
-              "clue": "Pelea con guantes",
+              "clue": "Deporte de ring",
               "answer": "BOXEO",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 2,
               "clueRow": 7,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Deporte olímpico que se practica en un cuadrilátero con guantes."
             },
             {
               "id": "campeon",
@@ -16774,15 +16811,16 @@
               "arrow": "down"
             },
             {
-              "id": "espada",
-              "clue": "Arma de esgrima",
-              "answer": "ESPADA",
+              "id": "guante",
+              "clue": "Prenda de la mano",
+              "answer": "GUANTE",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Prenda que cubre la mano; el portero y el boxeador lo usan."
             },
             {
               "id": "barra",
@@ -17047,14 +17085,15 @@
             },
             {
               "id": "flecha",
-              "clue": "Va con el arco",
+              "clue": "Signo que apunta",
               "answer": "FLECHA",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Signo en forma de punta que indica una dirección."
             }
           ]
         }
@@ -17137,7 +17176,8 @@
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Fibra blanca y suave que sale de una planta."
             },
             {
               "id": "hombro",
@@ -17586,126 +17626,6 @@
               "clueRow": 0,
               "clueCol": 4,
               "arrow": "right"
-            }
-          ]
-        },
-        {
-          "id": "casual-cuerpo-5",
-          "number": 5,
-          "world": "cuerpo",
-          "difficulty": "casual",
-          "rows": 10,
-          "cols": 8,
-          "words": [
-            {
-              "id": "pastilla",
-              "clue": "Remedio sólido",
-              "answer": "PASTILLA",
-              "direction": "vertical",
-              "startRow": 1,
-              "startCol": 2,
-              "clueRow": 0,
-              "clueCol": 2,
-              "arrow": "down"
-            },
-            {
-              "id": "piel",
-              "clue": "Cubre el cuerpo",
-              "answer": "PIEL",
-              "direction": "horizontal",
-              "startRow": 1,
-              "startCol": 2,
-              "clueRow": 1,
-              "clueCol": 1,
-              "arrow": "right"
-            },
-            {
-              "id": "lunar",
-              "clue": "Mancha en la piel",
-              "answer": "LUNAR",
-              "direction": "horizontal",
-              "startRow": 7,
-              "startCol": 2,
-              "clueRow": 7,
-              "clueCol": 1,
-              "arrow": "right"
-            },
-            {
-              "id": "lagrima",
-              "clue": "Gota del ojo",
-              "answer": "LAGRIMA",
-              "direction": "vertical",
-              "startRow": 1,
-              "startCol": 5,
-              "clueRow": 0,
-              "clueCol": 5,
-              "arrow": "down"
-            },
-            {
-              "id": "silbido",
-              "clue": "Soplo agudo",
-              "answer": "SILBIDO",
-              "direction": "horizontal",
-              "startRow": 5,
-              "startCol": 1,
-              "clueRow": 5,
-              "clueCol": 0,
-              "arrow": "right"
-            },
-            {
-              "id": "mano",
-              "clue": "Con ella agarras",
-              "answer": "MANO",
-              "direction": "vertical",
-              "startRow": 6,
-              "startCol": 0,
-              "clueRow": 5,
-              "clueCol": 0,
-              "arrow": "down"
-            },
-            {
-              "id": "sangre",
-              "clue": "Líquido rojo",
-              "answer": "SANGRE",
-              "direction": "horizontal",
-              "startRow": 3,
-              "startCol": 2,
-              "clueRow": 3,
-              "clueCol": 1,
-              "arrow": "right"
-            },
-            {
-              "id": "hueso",
-              "clue": "Del esqueleto",
-              "answer": "HUESO",
-              "direction": "vertical",
-              "startRow": 1,
-              "startCol": 7,
-              "clueRow": 0,
-              "clueCol": 7,
-              "arrow": "down"
-            },
-            {
-              "id": "pecho",
-              "clue": "Parte del tronco",
-              "answer": "PECHO",
-              "direction": "horizontal",
-              "startRow": 9,
-              "startCol": 3,
-              "clueRow": 9,
-              "clueCol": 2,
-              "arrow": "right"
-            },
-            {
-              "id": "oido",
-              "clue": "Sentido para oír",
-              "answer": "OIDO",
-              "direction": "vertical",
-              "startRow": 1,
-              "startCol": 0,
-              "clueRow": 0,
-              "clueCol": 0,
-              "arrow": "down"
             }
           ]
         },
@@ -19911,7 +19831,8 @@
               "startCol": 7,
               "clueRow": 0,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Fibra blanca y suave que sale de una planta."
             },
             {
               "id": "bigote",
@@ -20336,7 +20257,8 @@
               "startCol": 7,
               "clueRow": 0,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Fibra blanca y suave que sale de una planta."
             },
             {
               "id": "panza",

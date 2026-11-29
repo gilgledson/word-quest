@@ -111,7 +111,7 @@
       },
       {
         "id": "adega",
-        "clue": "Depósito de vinhos",
+        "clue": "Porão fresco",
         "answer": "ADEGA",
         "direction": "vertical",
         "startRow": 1,
@@ -119,7 +119,7 @@
         "clueRow": 0,
         "clueCol": 4,
         "arrow": "down",
-        "dica": "Lugar fresco onde se guardam garrafas de vinho"
+        "dica": "Cômodo fresco, no porão, onde se guardam garrafas e conservas"
       },
       {
         "id": "somar",
@@ -273,7 +273,7 @@
     [
       {
         "id": "copas",
-        "clue": "Taças",
+        "clue": "Naipe de coração",
         "answer": "COPAS",
         "direction": "horizontal",
         "startRow": 1,
@@ -281,7 +281,7 @@
         "clueRow": 1,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Recipientes de pé alto para bebida, como taças de brinde"
+        "dica": "Naipe do baralho com corações vermelhos"
       },
       {
         "id": "peca",
@@ -394,136 +394,136 @@
     ],
     [
       {
-        "id": "lar",
-        "clue": "Doce casa",
-        "answer": "LAR",
+        "id": "sal",
+        "clue": "Vem do mar",
+        "answer": "SAL",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 3,
         "clueRow": 1,
         "clueCol": 2,
         "arrow": "right",
-        "dica": "A casa onde a família vive, cheia de aconchego"
+        "dica": "Tempero branco extraído do mar, usado no arroz e no feijão"
       },
       {
-        "id": "ajuda",
-        "clue": "Auxílio",
-        "answer": "AJUDA",
+        "id": "agora",
+        "clue": "Neste momento",
+        "answer": "AGORA",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
         "clueRow": 2,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Apoio que se dá a quem está precisando"
+        "dica": "Neste exato instante, já, sem esperar mais nada"
       },
       {
-        "id": "nuvem",
-        "clue": "Branca no céu",
-        "answer": "NUVEM",
+        "id": "sapos",
+        "clue": "Pulam nas lagoas",
+        "answer": "SAPOS",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
         "clueRow": 3,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Massa branca e fofa que flutua no céu"
+        "dica": "Anfíbios que coaxam e saltam perto de lagoas"
       },
       {
-        "id": "trago",
-        "clue": "Gole",
-        "answer": "TRAGO",
+        "id": "arame",
+        "clue": "Fio de metal",
+        "answer": "ARAME",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
         "clueRow": 4,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Gole de bebida, como em: um ___ de cachaça"
+        "dica": "Fio metálico usado em cercas de fazenda"
       },
       {
-        "id": "ai",
-        "clue": "Grito de dor",
-        "answer": "AI",
+        "id": "si",
+        "clue": "Última nota",
+        "answer": "SI",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
         "clueRow": 5,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Grito que a gente solta ao bater o dedo na quina"
+        "dica": "Sétima e última nota da escala musical, depois do lá"
       },
       {
-        "id": "as",
-        "clue": "Plural de a",
-        "answer": "AS",
+        "id": "ar",
+        "clue": "Gás da vida",
+        "answer": "AR",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 4,
         "clueRow": 5,
         "clueCol": 3,
         "arrow": "right",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia"
+        "dica": "Mistura invisível de gases que respiramos e enche os pulmões"
       },
       {
-        "id": "manta",
-        "clue": "Cobre no frio",
-        "answer": "MANTA",
+        "id": "casas",
+        "clue": "Moradias",
+        "answer": "CASAS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
         "clueRow": 0,
         "clueCol": 1,
         "arrow": "down",
-        "dica": "Cobertor leve para se enrolar no sofá no frio"
+        "dica": "Lugares onde as famílias moram, com quartos e cozinha"
       },
       {
-        "id": "juri",
-        "clue": "Decide o caso",
-        "answer": "JURI",
+        "id": "gari",
+        "clue": "Varre a rua",
+        "answer": "GARI",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 2,
         "clueRow": 1,
         "clueCol": 2,
         "arrow": "down",
-        "dica": "Grupo de jurados que decide o caso no tribunal"
+        "dica": "Trabalhador que limpa as ruas"
       },
       {
-        "id": "luva",
-        "clue": "Veste a mão",
-        "answer": "LUVA",
+        "id": "sopa",
+        "clue": "Caldo quente",
+        "answer": "SOPA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
         "clueRow": 0,
         "clueCol": 3,
         "arrow": "down",
-        "dica": "Peça que veste a mão no frio ou na cozinha"
+        "dica": "Caldo quente servido em prato fundo no inverno"
       },
       {
-        "id": "adega",
-        "clue": "Depósito de vinhos",
-        "answer": "ADEGA",
+        "id": "aroma",
+        "clue": "Cheiro agradável",
+        "answer": "AROMA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
         "clueRow": 0,
         "clueCol": 4,
         "arrow": "down",
-        "dica": "Lugar fresco onde se guardam garrafas de vinho"
+        "dica": "Cheiro gostoso, como o do café sendo passado"
       },
       {
-        "id": "ramos",
-        "clue": "Galhos",
-        "answer": "RAMOS",
+        "id": "laser",
+        "clue": "Feixe de luz",
+        "answer": "LASER",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
         "clueRow": 0,
         "clueCol": 5,
         "arrow": "down",
-        "dica": "Galhos de árvore, com folhas e flores"
+        "dica": "Raio de luz forte e concentrado"
       }
     ]
   ],
@@ -1070,16 +1070,16 @@
   "floresta-6": [
     [
       {
-        "id": "pauta",
-        "clue": "Lista de assuntos",
-        "answer": "PAUTA",
+        "id": "saida",
+        "clue": "Porta para fora",
+        "answer": "SAIDA",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
         "clueRow": 1,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Lista de assuntos de uma reunião ou do jornal"
+        "dica": "Porta por onde se deixa um lugar"
       },
       {
         "id": "em",
@@ -1094,10 +1094,10 @@
         "arrow": "right"
       },
       {
-        "id": "ar",
-        "clue": "Gás da vida",
-        "dica": "Mistura invisível de gases que respiramos e enche os pulmões",
-        "answer": "AR",
+        "id": "ir",
+        "clue": "Partir",
+        "dica": "Deslocar-se para outro lugar, como à escola ou ao trabalho",
+        "answer": "IR",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 4,
@@ -1106,10 +1106,10 @@
         "arrow": "right"
       },
       {
-        "id": "samba",
-        "clue": "Ritmo do Rio",
-        "dica": "Ritmo brasileiro das escolas que desfilam no Carnaval",
-        "answer": "SAMBA",
+        "id": "carta",
+        "clue": "Mensagem enviada",
+        "dica": "Mensagem escrita que vai no envelope pelo correio",
+        "answer": "CARTA",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -1130,40 +1130,40 @@
         "arrow": "right"
       },
       {
-        "id": "onca",
-        "clue": "Gata pintada",
-        "answer": "ONCA",
+        "id": "onda",
+        "clue": "Move o mar",
+        "answer": "ONDA",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 2,
         "clueRow": 5,
         "clueCol": 1,
         "arrow": "right",
-        "dica": "Grande felina pintada do Pantanal e da Amazônia"
+        "dica": "Ondulação do mar que o surfista procura para deslizar"
       },
       {
-        "id": "graos",
-        "clue": "Feijão e lentilha",
-        "answer": "GRAOS",
+        "id": "ursos",
+        "clue": "Gostam de mel",
+        "answer": "URSOS",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
         "clueRow": 6,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Feijão, lentilha e milho são exemplos deles"
+        "dica": "Animais grandes e peludos que gostam de mel"
       },
       {
-        "id": "peso",
-        "clue": "Medido na balança",
-        "answer": "PESO",
+        "id": "seco",
+        "clue": "Sem umidade",
+        "answer": "SECO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
         "clueRow": 0,
         "clueCol": 1,
         "arrow": "down",
-        "dica": "Quantos quilos marca a balança quando você sobe nela"
+        "dica": "Sem nenhuma umidade, como roupa recolhida do varal ao sol"
       },
       {
         "id": "amador",
@@ -1178,10 +1178,10 @@
         "arrow": "down"
       },
       {
-        "id": "mina",
-        "clue": "Fonte de minério",
-        "dica": "Lugar escavado de onde se tira ouro, ferro ou carvão",
-        "answer": "MINA",
+        "id": "rins",
+        "clue": "Par de filtros",
+        "dica": "Os dois órgãos que filtram o sangue e fazem o xixi",
+        "answer": "RINS",
         "direction": "vertical",
         "startRow": 3,
         "startCol": 3,
@@ -1190,16 +1190,16 @@
         "arrow": "down"
       },
       {
-        "id": "tabaco",
-        "clue": "Folha do cigarro",
-        "answer": "TABACO",
+        "id": "ditado",
+        "clue": "Escrever ouvindo",
+        "answer": "DITADO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
         "clueRow": 0,
         "clueCol": 4,
         "arrow": "down",
-        "dica": "Folha seca usada para fazer cigarro e charuto"
+        "dica": "Atividade em que o professor fala e os alunos escrevem"
       },
       {
         "id": "araras",
@@ -1217,8 +1217,8 @@
     [
       {
         "id": "tacas",
-        "clue": "Copos de vinho",
-        "dica": "Copos de pé alto usados para vinho ou espumante",
+        "clue": "Copos de pé alto",
+        "dica": "Copos de pé alto usados nos brindes de festa",
         "answer": "TACAS",
         "direction": "horizontal",
         "startRow": 1,
@@ -1313,8 +1313,8 @@
       },
       {
         "id": "arco",
-        "clue": "Arma do arqueiro",
-        "dica": "Arma curva com corda que lança flechas",
+        "clue": "Forma curva",
+        "dica": "Curva como a da ponte, ou a vareta que toca o violino",
         "answer": "ARCO",
         "direction": "vertical",
         "startRow": 1,
@@ -1337,8 +1337,8 @@
       },
       {
         "id": "ameaca",
-        "clue": "Promessa de dano",
-        "dica": "Aviso de que algo ruim vai acontecer a alguém",
+        "clue": "Aviso de perigo",
+        "dica": "Sinal de que algo ruim pode vir, como nuvens de tempestade",
         "answer": "AMEACA",
         "direction": "vertical",
         "startRow": 1,
@@ -1401,8 +1401,8 @@
       },
       {
         "id": "adega",
-        "clue": "Depósito de vinhos",
-        "dica": "Lugar fresco onde se guardam garrafas de vinho",
+        "clue": "Porão fresco",
+        "dica": "Cômodo fresco, no porão, onde se guardam garrafas e conservas",
         "answer": "ADEGA",
         "direction": "horizontal",
         "startRow": 4,
@@ -1559,8 +1559,8 @@
       },
       {
         "id": "tacas",
-        "clue": "Copos de vinho",
-        "dica": "Copos de pé alto usados para vinho ou espumante",
+        "clue": "Copos de pé alto",
+        "dica": "Copos de pé alto usados nos brindes de festa",
         "answer": "TACAS",
         "direction": "horizontal",
         "startRow": 4,
@@ -1631,8 +1631,8 @@
       },
       {
         "id": "atacar",
-        "clue": "Investir contra",
-        "dica": "Partir para cima do adversário, como faz o time no jogo",
+        "clue": "Partir pro gol",
+        "dica": "Avançar com a bola rumo ao gol do time adversário",
         "answer": "ATACAR",
         "direction": "vertical",
         "startRow": 1,
@@ -2037,8 +2037,8 @@
       },
       {
         "id": "arco",
-        "clue": "Arma do arqueiro",
-        "dica": "Arma curva com corda que lança flechas",
+        "clue": "Forma curva",
+        "dica": "Curva como a da ponte, ou a vareta que toca o violino",
         "answer": "ARCO",
         "direction": "horizontal",
         "startRow": 6,
@@ -2073,7 +2073,7 @@
       },
       {
         "id": "bater",
-        "clue": "Dar pancada",
+        "clue": "Tocar na porta",
         "answer": "BATER",
         "direction": "vertical",
         "startRow": 2,
@@ -2081,7 +2081,7 @@
         "clueRow": 1,
         "clueCol": 3,
         "arrow": "down",
-        "dica": "Dar pancada, como na porta antes de entrar"
+        "dica": "Dar toques na porta antes de entrar, toc-toc"
       },
       {
         "id": "rumo",
@@ -2110,10 +2110,10 @@
     ],
     [
       {
-        "id": "paga",
-        "clue": "Salário",
-        "dica": "Salário ou valor recebido por um serviço",
-        "answer": "PAGA",
+        "id": "cama",
+        "clue": "Móvel de dormir",
+        "dica": "Móvel do quarto com colchão, onde dormimos à noite",
+        "answer": "CAMA",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 2,
@@ -2122,10 +2122,10 @@
         "arrow": "right"
       },
       {
-        "id": "macas",
-        "clue": "Frutas do pomar",
-        "dica": "Frutas vermelhas do pomar, boas para torta",
-        "answer": "MACAS",
+        "id": "copas",
+        "clue": "Naipe de coração",
+        "dica": "Naipe do baralho com corações vermelhos",
+        "answer": "COPAS",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -2134,22 +2134,22 @@
         "arrow": "right"
       },
       {
-        "id": "agora",
-        "clue": "Neste momento",
-        "answer": "AGORA",
+        "id": "aroma",
+        "clue": "Cheiro agradável",
+        "answer": "AROMA",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
         "clueRow": 3,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Neste exato instante, já, sem esperar mais nada"
+        "dica": "Cheiro gostoso, como o do café sendo passado"
       },
       {
-        "id": "tiro",
-        "clue": "Disparo",
-        "dica": "Disparo de arma, ou o estampido que dá a largada da corrida",
-        "answer": "TIRO",
+        "id": "ursa",
+        "clue": "Mãe do ursinho",
+        "dica": "A mãe do ursinho",
+        "answer": "URSA",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -2158,10 +2158,10 @@
         "arrow": "right"
       },
       {
-        "id": "andar",
-        "clue": "Caminhar",
-        "dica": "Ir de um lugar a outro a pé, passo a passo",
-        "answer": "ANDAR",
+        "id": "setor",
+        "clue": "Parte da firma",
+        "dica": "Divisão de uma empresa",
+        "answer": "SETOR",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -2170,10 +2170,10 @@
         "arrow": "right"
       },
       {
-        "id": "sao",
-        "clue": "Santo",
-        "dica": "Santo, como em ___ João, a festa junina",
-        "answer": "SAO",
+        "id": "ora",
+        "clue": "Agora; bem",
+        "dica": "Agora; ou: bem, vejamos",
+        "answer": "ORA",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -2182,10 +2182,10 @@
         "arrow": "right"
       },
       {
-        "id": "matas",
-        "clue": "Florestas",
-        "dica": "Florestas densas, cheias de árvores e bichos",
-        "answer": "MATAS",
+        "id": "causo",
+        "clue": "Conto de roça",
+        "dica": "História contada pelo povo da roça",
+        "answer": "CAUSO",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 1,
@@ -2194,22 +2194,22 @@
         "arrow": "down"
       },
       {
-        "id": "pagina",
-        "clue": "Folha do livro",
-        "answer": "PAGINA",
+        "id": "correr",
+        "clue": "Andar depressa",
+        "answer": "CORRER",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
         "clueRow": 0,
         "clueCol": 2,
         "arrow": "down",
-        "dica": "Cada folha de um livro, que tem número no canto"
+        "dica": "Mover-se depressa com as pernas"
       },
       {
-        "id": "acordo",
-        "clue": "Trato firmado",
-        "dica": "Combinado firmado entre duas partes num negócio",
-        "answer": "ACORDO",
+        "id": "aposta",
+        "clue": "Desafio amigável",
+        "dica": "Desafio entre amigos sobre quem acerta um palpite",
+        "answer": "APOSTA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -2218,16 +2218,16 @@
         "arrow": "down"
       },
       {
-        "id": "garoa",
-        "clue": "Chuva fina",
-        "answer": "GAROA",
+        "id": "mamao",
+        "clue": "Papaia",
+        "answer": "MAMAO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
         "clueRow": 0,
         "clueCol": 4,
         "arrow": "down",
-        "dica": "Chuva fina e fria, típica de São Paulo"
+        "dica": "Fruta alaranjada também chamada de papaia, boa no café"
       },
       {
         "id": "asa",
@@ -2271,8 +2271,8 @@
       },
       {
         "id": "arena",
-        "clue": "Palco de lutas",
-        "dica": "Espaço circular onde acontecem lutas, rodeios e shows",
+        "clue": "Palco de shows",
+        "dica": "Espaço circular onde acontecem shows, rodeios e jogos",
         "answer": "ARENA",
         "direction": "horizontal",
         "startRow": 2,
@@ -2453,8 +2453,8 @@
       },
       {
         "id": "arena",
-        "clue": "Palco de lutas",
-        "dica": "Espaço circular onde acontecem lutas, rodeios e shows",
+        "clue": "Palco de shows",
+        "dica": "Espaço circular onde acontecem shows, rodeios e jogos",
         "answer": "ARENA",
         "direction": "horizontal",
         "startRow": 5,
@@ -2553,8 +2553,8 @@
     [
       {
         "id": "ameaca",
-        "clue": "Promessa de dano",
-        "dica": "Aviso de que algo ruim vai acontecer a alguém",
+        "clue": "Aviso de perigo",
+        "dica": "Sinal de que algo ruim pode vir, como nuvens de tempestade",
         "answer": "AMEACA",
         "direction": "horizontal",
         "startRow": 1,
@@ -2735,8 +2735,8 @@
     [
       {
         "id": "atacar",
-        "clue": "Investir contra",
-        "dica": "Partir para cima do adversário, como faz o time no jogo",
+        "clue": "Partir pro gol",
+        "dica": "Avançar com a bola rumo ao gol do time adversário",
         "answer": "ATACAR",
         "direction": "horizontal",
         "startRow": 1,
@@ -3053,8 +3053,8 @@
     [
       {
         "id": "atacar",
-        "clue": "Investir contra",
-        "dica": "Partir para cima do adversário, como faz o time no jogo",
+        "clue": "Partir pro gol",
+        "dica": "Avançar com a bola rumo ao gol do time adversário",
         "answer": "ATACAR",
         "direction": "horizontal",
         "startRow": 1,
@@ -3797,7 +3797,7 @@
       },
       {
         "id": "pirata",
-        "clue": "Navega e rouba",
+        "clue": "Usa tapa-olho",
         "answer": "PIRATA",
         "direction": "horizontal",
         "startRow": 5,
@@ -3805,7 +3805,7 @@
         "clueRow": 5,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Navega pelos mares para roubar tesouros, com tapa-olho"
+        "dica": "Marinheiro das histórias que procura baús de tesouro"
       },
       {
         "id": "araras",
@@ -3893,8 +3893,8 @@
       },
       {
         "id": "roleta",
-        "clue": "Jogo de cassino",
-        "dica": "Roda giratória de cassino com bolinha e números",
+        "clue": "Catraca",
+        "dica": "Peça giratória na entrada do ônibus ou do metrô",
         "answer": "ROLETA",
         "direction": "vertical",
         "startRow": 1,
@@ -4187,8 +4187,8 @@
       },
       {
         "id": "ameaca",
-        "clue": "Promessa de dano",
-        "dica": "Aviso de que algo ruim vai acontecer a alguém",
+        "clue": "Aviso de perigo",
+        "dica": "Sinal de que algo ruim pode vir, como nuvens de tempestade",
         "answer": "AMEACA",
         "direction": "vertical",
         "startRow": 1,
@@ -4469,8 +4469,8 @@
       },
       {
         "id": "atacar",
-        "clue": "Investir contra",
-        "dica": "Partir para cima do adversário, como faz o time no jogo",
+        "clue": "Partir pro gol",
+        "dica": "Avançar com a bola rumo ao gol do time adversário",
         "answer": "ATACAR",
         "direction": "horizontal",
         "startRow": 2,
@@ -4652,10 +4652,10 @@
   "reino-17": [
     [
       {
-        "id": "asas",
-        "clue": "Batem para voar",
-        "dica": "Partes do corpo que os pássaros batem para voar",
-        "answer": "ASAS",
+        "id": "vivo",
+        "clue": "Que tem vida",
+        "dica": "Que tem vida",
+        "answer": "VIVO",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -4664,22 +4664,22 @@
         "arrow": "right"
       },
       {
-        "id": "tabaco",
-        "clue": "Folha do cigarro",
-        "answer": "TABACO",
+        "id": "imenso",
+        "clue": "Sem medida",
+        "answer": "IMENSO",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
         "clueRow": 2,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Folha seca usada para fazer cigarro e charuto"
+        "dica": "Muito grande, sem medida"
       },
       {
-        "id": "alagar",
-        "clue": "Cobrir de água",
-        "dica": "O que a chuva forte faz com ruas e casas, enchendo tudo",
-        "answer": "ALAGAR",
+        "id": "pardal",
+        "clue": "Pássaro urbano",
+        "dica": "Passarinho marrom muito comum nas praças das cidades",
+        "answer": "PARDAL",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -4688,10 +4688,10 @@
         "arrow": "right"
       },
       {
-        "id": "uva",
-        "clue": "Fruta do vinho",
-        "dica": "Fruta em cacho, roxa ou verde, usada para fazer vinho e suco",
-        "answer": "UVA",
+        "id": "ali",
+        "clue": "Naquele lugar",
+        "dica": "Advérbio que indica um lugar um pouco distante de quem fala",
+        "answer": "ALI",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 4,
@@ -4700,22 +4700,22 @@
         "arrow": "right"
       },
       {
-        "id": "fatiar",
-        "clue": "Cortar em fatias",
-        "answer": "FATIAR",
+        "id": "pensar",
+        "clue": "Usar a mente",
+        "answer": "PENSAR",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
         "clueRow": 5,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Cortar em pedaços finos, como pão ou queijo"
+        "dica": "Usar a mente para refletir e tomar decisões"
       },
       {
-        "id": "ida",
-        "clue": "Oposto de volta",
-        "dica": "Viagem de partida, o oposto da volta",
-        "answer": "IDA",
+        "id": "ano",
+        "clue": "Doze meses",
+        "dica": "Período de doze meses, de janeiro a dezembro",
+        "answer": "ANO",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -4724,10 +4724,10 @@
         "arrow": "right"
       },
       {
-        "id": "ri",
-        "clue": "Passado de rir",
-        "dica": "Passado de rir: eu ___ muito da piada",
-        "answer": "RI",
+        "id": "si",
+        "clue": "Última nota",
+        "dica": "Sétima e última nota da escala musical, depois do lá",
+        "answer": "SI",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 5,
@@ -4736,10 +4736,10 @@
         "arrow": "right"
       },
       {
-        "id": "mole",
-        "clue": "Macio",
-        "dica": "Fácil de amassar, como travesseiro ou manteiga fora da geladeira",
-        "answer": "MOLE",
+        "id": "osso",
+        "clue": "Cão adora roer",
+        "dica": "O cachorro adora roer e enterrar no quintal",
+        "answer": "OSSO",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -4748,10 +4748,10 @@
         "arrow": "right"
       },
       {
-        "id": "ata",
-        "clue": "Relato formal",
-        "dica": "Registro escrito do que se decidiu numa reunião",
-        "answer": "ATA",
+        "id": "vip",
+        "clue": "Convidado especial",
+        "dica": "Sigla para pessoa muito importante, com área especial na festa",
+        "answer": "VIP",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -4760,22 +4760,22 @@
         "arrow": "down"
       },
       {
-        "id": "fim",
-        "clue": "Término",
-        "answer": "FIM",
+        "id": "pao",
+        "clue": "De padaria",
+        "answer": "PAO",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 1,
         "clueRow": 4,
         "clueCol": 1,
         "arrow": "down",
-        "dica": "Término, a última parte de um filme ou de uma história"
+        "dica": "Alimento de padaria, como o francês do café da manhã"
       },
       {
-        "id": "salgado",
-        "clue": "Com sal",
-        "dica": "Sabor da coxinha e do pastel, o oposto de doce",
-        "answer": "SALGADO",
+        "id": "imagens",
+        "clue": "Fotos e desenhos",
+        "dica": "Fotos, desenhos e figuras em geral",
+        "answer": "IMAGENS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -4784,10 +4784,10 @@
         "arrow": "down"
       },
       {
-        "id": "aba",
-        "clue": "Parte do chapéu",
-        "dica": "Parte que contorna a copa do chapéu e faz sombra",
-        "answer": "ABA",
+        "id": "ver",
+        "clue": "Enxergar",
+        "dica": "Enxergar com os olhos, perceber pela visão",
+        "answer": "VER",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -4796,10 +4796,10 @@
         "arrow": "down"
       },
       {
-        "id": "tal",
-        "clue": "Assim",
-        "dica": "Assim, desse jeito: que ___ um café",
-        "answer": "TAL",
+        "id": "nos",
+        "clue": "Para a gente",
+        "dica": "Pronome que quer dizer a gente; complete: Ela ___ ligou ontem",
+        "answer": "NOS",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 3,
@@ -4808,22 +4808,22 @@
         "arrow": "down"
       },
       {
-        "id": "sagui",
-        "clue": "Macaco mini",
-        "answer": "SAGUI",
+        "id": "ondas",
+        "clue": "Movem o mar",
+        "answer": "ONDAS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
         "clueRow": 0,
         "clueCol": 4,
         "arrow": "down",
-        "dica": "Macaquinho pequeno de tufos brancos nas orelhas"
+        "dica": "Movimentos do mar que quebram na praia e atraem surfistas"
       },
       {
-        "id": "cavar",
-        "clue": "Abrir buraco",
-        "dica": "Abrir um buraco na terra com pá ou enxada",
-        "answer": "CAVAR",
+        "id": "salas",
+        "clue": "Cômodos de visita",
+        "dica": "Cômodos onde se recebe visita em casa",
+        "answer": "SALAS",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 5,
@@ -4832,16 +4832,16 @@
         "arrow": "down"
       },
       {
-        "id": "horario",
-        "clue": "Hora marcada",
-        "answer": "HORARIO",
+        "id": "colirio",
+        "clue": "Gotas no olho",
+        "answer": "COLIRIO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 6,
         "clueRow": 0,
         "clueCol": 6,
         "arrow": "down",
-        "dica": "Momento marcado no relógio para a aula ou a consulta"
+        "dica": "Remédio em gotas para os olhos"
       }
     ],
     [
@@ -5261,8 +5261,8 @@
       },
       {
         "id": "atacar",
-        "clue": "Investir contra",
-        "dica": "Partir para cima do adversário, como faz o time no jogo",
+        "clue": "Partir pro gol",
+        "dica": "Avançar com a bola rumo ao gol do time adversário",
         "answer": "ATACAR",
         "direction": "horizontal",
         "startRow": 2,
@@ -5457,8 +5457,8 @@
       },
       {
         "id": "atacar",
-        "clue": "Investir contra",
-        "dica": "Partir para cima do adversário, como faz o time no jogo",
+        "clue": "Partir pro gol",
+        "dica": "Avançar com a bola rumo ao gol do time adversário",
         "answer": "ATACAR",
         "direction": "horizontal",
         "startRow": 2,
@@ -5541,7 +5541,7 @@
       },
       {
         "id": "bar",
-        "clue": "Boteco",
+        "clue": "Lanche rápido",
         "dica": "Lugar simples onde se toma um café ou refrigerante e se petisca",
         "answer": "BAR",
         "direction": "vertical",
@@ -6345,8 +6345,8 @@
       },
       {
         "id": "adega",
-        "clue": "Depósito de vinhos",
-        "dica": "Lugar fresco onde se guardam garrafas de vinho",
+        "clue": "Porão fresco",
+        "dica": "Cômodo fresco, no porão, onde se guardam garrafas e conservas",
         "answer": "ADEGA",
         "direction": "horizontal",
         "startRow": 6,
@@ -7221,8 +7221,8 @@
       },
       {
         "id": "apostar",
-        "clue": "Arriscar no jogo",
-        "dica": "Arriscar dinheiro num palpite, como no bolão da Copa",
+        "clue": "Fazer um desafio",
+        "dica": "Desafiar um amigo para ver quem acerta o palpite",
         "answer": "APOSTAR",
         "direction": "horizontal",
         "startRow": 5,
@@ -7499,8 +7499,8 @@
       },
       {
         "id": "arena",
-        "clue": "Palco de lutas",
-        "dica": "Espaço circular onde acontecem lutas, rodeios e shows",
+        "clue": "Palco de shows",
+        "dica": "Espaço circular onde acontecem shows, rodeios e jogos",
         "answer": "ARENA",
         "direction": "vertical",
         "startRow": 1,
@@ -7622,22 +7622,22 @@
   "ilhas-24": [
     [
       {
-        "id": "funeral",
-        "clue": "Despedida do morto",
-        "answer": "FUNERAL",
+        "id": "esperar",
+        "clue": "Aguardar",
+        "answer": "ESPERAR",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
         "clueRow": 1,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Cerimônia de despedida de quem faleceu"
+        "dica": "Aguardar, como na fila do banco ou no ponto"
       },
       {
-        "id": "ia",
-        "clue": "Passado de ir",
-        "dica": "Passado de ir: ele ___ à escola todo dia",
-        "answer": "IA",
+        "id": "ce",
+        "clue": "A letra C",
+        "dica": "Nome da terceira letra do alfabeto",
+        "answer": "CE",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -7646,16 +7646,16 @@
         "arrow": "right"
       },
       {
-        "id": "dor",
-        "clue": "Sensação ruim",
-        "answer": "DOR",
+        "id": "dar",
+        "clue": "Oferecer",
+        "answer": "DAR",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 4,
         "clueRow": 2,
         "clueCol": 3,
         "arrow": "right",
-        "dica": "Sensação ruim que sentimos ao bater o dedo na quina"
+        "dica": "Oferecer algo, como um presente de aniversário"
       },
       {
         "id": "ouvidos",
@@ -7730,16 +7730,16 @@
         "arrow": "right"
       },
       {
-        "id": "fio",
-        "clue": "Linha fina",
-        "answer": "FIO",
+        "id": "eco",
+        "clue": "Som repetido",
+        "answer": "ECO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
         "clueRow": 0,
         "clueCol": 1,
         "arrow": "down",
-        "dica": "Linha fina usada para costurar ou para levar a luz"
+        "dica": "Som que volta repetido numa caverna ou montanha"
       },
       {
         "id": "lar",
@@ -7754,16 +7754,16 @@
         "arrow": "down"
       },
       {
-        "id": "uau",
-        "clue": "Que legal!",
-        "answer": "UAU",
+        "id": "seu",
+        "clue": "É de você",
+        "answer": "SEU",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
         "clueRow": 0,
         "clueCol": 2,
         "arrow": "down",
-        "dica": "Interjeição de espanto: \"___, que festa linda!\""
+        "dica": "Pronome de posse: este lápis é ___?"
       },
       {
         "id": "ima",
@@ -7802,10 +7802,10 @@
         "dica": "Empresa que publica e lança os livros nas livrarias"
       },
       {
-        "id": "rodar",
-        "clue": "Girar",
-        "dica": "Girar em torno de si, como um pião",
-        "answer": "RODAR",
+        "id": "radar",
+        "clue": "Detecta longe",
+        "dica": "Aparelho que encontra objetos à distância",
+        "answer": "RADAR",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -8121,8 +8121,8 @@
       },
       {
         "id": "arco",
-        "clue": "Arma do arqueiro",
-        "dica": "Arma curva com corda que lança flechas",
+        "clue": "Forma curva",
+        "dica": "Curva como a da ponte, ou a vareta que toca o violino",
         "answer": "ARCO",
         "direction": "horizontal",
         "startRow": 4,
@@ -9130,7 +9130,7 @@
       {
         "id": "uvas",
         "clue": "Cachos da vinha",
-        "dica": "Frutinhas em cacho que viram vinho e suco",
+        "dica": "Frutinhas em cacho que viram suco e geleia",
         "answer": "UVAS",
         "direction": "vertical",
         "startRow": 1,
@@ -9898,7 +9898,7 @@
       {
         "id": "lamina",
         "clue": "Parte cortante",
-        "dica": "Parte afiada de uma espada ou faca",
+        "dica": "Parte afiada da faca de cozinha ou do patins de gelo",
         "answer": "LAMINA",
         "direction": "horizontal",
         "startRow": 2,
@@ -9969,8 +9969,8 @@
       },
       {
         "id": "cela",
-        "clue": "Quarto de preso",
-        "dica": "Pequeno quarto com grades onde fica o preso",
+        "clue": "Quarto de monge",
+        "dica": "Quartinho simples onde dorme o monge no mosteiro",
         "answer": "CELA",
         "direction": "horizontal",
         "startRow": 6,
@@ -9993,7 +9993,7 @@
       },
       {
         "id": "clava",
-        "clue": "Bastão pesado",
+        "clue": "Bastão de malabar",
         "answer": "CLAVA",
         "direction": "vertical",
         "startRow": 1,
@@ -10001,7 +10001,7 @@
         "clueRow": 0,
         "clueCol": 1,
         "arrow": "down",
-        "dica": "Bastão pesado usado como arma antiga"
+        "dica": "Bastão que o malabarista joga para o alto no circo"
       },
       {
         "id": "rabisco",
@@ -10371,8 +10371,8 @@
       },
       {
         "id": "arena",
-        "clue": "Palco de lutas",
-        "dica": "Espaço circular onde acontecem lutas, rodeios e shows",
+        "clue": "Palco de shows",
+        "dica": "Espaço circular onde acontecem shows, rodeios e jogos",
         "answer": "ARENA",
         "direction": "horizontal",
         "startRow": 4,
@@ -10589,7 +10589,7 @@
       },
       {
         "id": "bar",
-        "clue": "Boteco",
+        "clue": "Lanche rápido",
         "dica": "Lugar simples onde se toma um café ou refrigerante e se petisca",
         "answer": "BAR",
         "direction": "horizontal",
@@ -11319,8 +11319,8 @@
       },
       {
         "id": "luta",
-        "clue": "Combate",
-        "dica": "Disputa entre dois atletas com golpes e agarrões",
+        "clue": "Esforço grande",
+        "dica": "Esforço para conquistar um sonho, como a de um atleta",
         "answer": "LUTA",
         "direction": "horizontal",
         "startRow": 6,
@@ -16280,10 +16280,10 @@
   "montanhas-29": [
     [
       {
-        "id": "etapa",
-        "clue": "Fase",
-        "dica": "Cada parte de um percurso, como as fases de uma corrida",
-        "answer": "ETAPA",
+        "id": "balas",
+        "clue": "Docinhos",
+        "dica": "Docinhos embrulhados que se compram na padaria",
+        "answer": "BALAS",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 3,
@@ -16292,10 +16292,10 @@
         "arrow": "right"
       },
       {
-        "id": "renovar",
-        "clue": "Trocar por novo",
-        "dica": "Trocar o velho pelo novo",
-        "answer": "RENOVAR",
+        "id": "guarana",
+        "clue": "Bebida amazônica",
+        "dica": "Fruta amazônica que dá nome a um refrigerante bem brasileiro",
+        "answer": "GUARANA",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -16304,10 +16304,10 @@
         "arrow": "right"
       },
       {
-        "id": "treno",
-        "clue": "Desliza na neve",
-        "dica": "Veículo que desliza sobre neve ou gelo",
-        "answer": "TRENO",
+        "id": "navio",
+        "clue": "Cruza o mar",
+        "dica": "Grande embarcação que cruza os mares",
+        "answer": "NAVIO",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 3,
@@ -16316,10 +16316,10 @@
         "arrow": "right"
       },
       {
-        "id": "imenso",
-        "clue": "Sem medida",
-        "dica": "Muito grande, sem medida",
-        "answer": "IMENSO",
+        "id": "araras",
+        "clue": "Aves coloridas",
+        "dica": "Aves grandes e coloridas, de bico curvo, como a azul",
+        "answer": "ARARAS",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -16328,10 +16328,10 @@
         "arrow": "right"
       },
       {
-        "id": "soro",
-        "clue": "Na veia",
-        "dica": "Líquido com sais dado na veia ou bebido",
-        "answer": "SORO",
+        "id": "duna",
+        "clue": "Montanha de areia",
+        "dica": "Monte de areia formado pelo vento, como nos Lençóis Maranhenses",
+        "answer": "DUNA",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -16340,10 +16340,10 @@
         "arrow": "right"
       },
       {
-        "id": "ter",
-        "clue": "Possuir",
-        "dica": "Verbo de possuir, como em: quero ___ um cachorro",
-        "answer": "TER",
+        "id": "ama",
+        "clue": "Gosta muito",
+        "dica": "Gosta demais, como em: Ela ___ os filhos",
+        "answer": "AMA",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -16364,10 +16364,10 @@
         "arrow": "right"
       },
       {
-        "id": "aroeira",
-        "clue": "Árvore dura",
-        "dica": "Árvore de madeira dura e frutinhas vermelhas",
-        "answer": "AROEIRA",
+        "id": "roseira",
+        "clue": "Planta de rosas",
+        "dica": "Arbusto de espinhos que dá flores perfumadas no jardim",
+        "answer": "ROSEIRA",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -16376,10 +16376,10 @@
         "arrow": "right"
       },
       {
-        "id": "artista",
-        "clue": "Faz arte",
-        "dica": "Pessoa que cria obras, como pintor ou cantor",
-        "answer": "ARTISTA",
+        "id": "agradar",
+        "clue": "Deixar contente",
+        "dica": "Fazer alguém ficar feliz, como com um presente surpresa",
+        "answer": "AGRADAR",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -16388,10 +16388,10 @@
         "arrow": "down"
       },
       {
-        "id": "moer",
-        "clue": "Triturar",
-        "dica": "Triturar até virar pó",
-        "answer": "MOER",
+        "id": "rumo",
+        "clue": "Direção",
+        "dica": "Direção que se segue, caminho a tomar",
+        "answer": "RUMO",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 2,
@@ -16400,10 +16400,10 @@
         "arrow": "down"
       },
       {
-        "id": "enterro",
-        "clue": "Funeral",
-        "dica": "Cerimônia de despedida em que o caixão vai ao cemitério",
-        "answer": "ENTERRO",
+        "id": "bananas",
+        "clue": "Frutas amarelas",
+        "dica": "Frutas amarelas que vêm em penca na feira",
+        "answer": "BANANAS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -16412,10 +16412,10 @@
         "arrow": "down"
       },
       {
-        "id": "torno",
-        "clue": "Gira a peça",
-        "dica": "Máquina que molda peças girando",
-        "answer": "TORNO",
+        "id": "arara",
+        "clue": "Ave colorida",
+        "dica": "Ave grande de penas coloridas e bico curvo",
+        "answer": "ARARA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -16424,10 +16424,10 @@
         "arrow": "down"
       },
       {
-        "id": "aves",
-        "clue": "Têm penas",
-        "dica": "Animais com penas e bico, como galinha, pombo e papagaio",
-        "answer": "AVES",
+        "id": "lava",
+        "clue": "Fogo do vulcão",
+        "dica": "Rocha derretida que escorre do vulcão",
+        "answer": "LAVA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -16448,10 +16448,10 @@
         "arrow": "down"
       },
       {
-        "id": "pano",
-        "clue": "Tecido de limpeza",
-        "dica": "Tecido usado para limpar a casa ou secar a louça",
-        "answer": "PANO",
+        "id": "anis",
+        "clue": "Semente doce",
+        "dica": "Semente doce usada em chás e biscoitos",
+        "answer": "ANIS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 6,
@@ -16472,10 +16472,10 @@
         "arrow": "down"
       },
       {
-        "id": "aro",
-        "clue": "Anel de metal",
-        "dica": "Círculo de metal, como o da roda da bicicleta",
-        "answer": "ARO",
+        "id": "sao",
+        "clue": "Santo",
+        "dica": "Santo, como em ___ João, a festa junina",
+        "answer": "SAO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 7,
@@ -16962,7 +16962,7 @@
       {
         "id": "imagine",
         "clue": "Crie na mente",
-        "dica": "Complete: ___ um mundo sem fome e sem guerra",
+        "dica": "Complete: ___ um mundo cheio de paz e alegria",
         "answer": "IMAGINE",
         "direction": "horizontal",
         "startRow": 1,
@@ -17361,8 +17361,8 @@
       },
       {
         "id": "paz",
-        "clue": "Sem guerra",
-        "dica": "Tempo sem guerra e sem conflitos",
+        "clue": "Harmonia",
+        "dica": "Tempo de calma, sossego e harmonia entre as pessoas",
         "answer": "PAZ",
         "direction": "vertical",
         "startRow": 5,
@@ -18821,8 +18821,8 @@
       },
       {
         "id": "paz",
-        "clue": "Sem guerra",
-        "dica": "Tempo sem guerra e sem conflitos",
+        "clue": "Harmonia",
+        "dica": "Tempo de calma, sossego e harmonia entre as pessoas",
         "answer": "PAZ",
         "direction": "horizontal",
         "startRow": 1,
