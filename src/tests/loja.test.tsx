@@ -151,13 +151,41 @@ describe("Itens na partida", () => {
     );
     return key;
   }
-  it("sem itens, a barra não mostra o botão", () => {
+  it("sem itens, o botão Loja aparece e a compra rápida vende sem sair da partida", async () => {
     openMatch(undefined);
-    expect(screen.queryByRole("button", { name: /^Itens/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Compra rápida" }));
+    expect(screen.getByRole("dialog", { name: "Compra rápida" })).toBeVisible();
+    // Sem usos, ainda não há "Usar curinga" nem vogais.
+    expect(screen.queryByRole("button", { name: /Usar curinga/ })).toBeNull();
+    const before = usePlayer.getState().player.coins;
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: "Comprar Kit de vogais por 40 moedas",
+        }),
+      );
+    });
+    const { player } = usePlayer.getState();
+    expect(player.coins).toBe(before - 40);
+    expect(itemCount(player, "vogal")).toBe(5);
+    // Comprou: as vogais aparecem na mesma folha, prontas para usar.
+    expect(
+      screen.getByRole("button", { name: "Pegar a vogal A" }),
+    ).toBeInTheDocument();
+  });
+  it("sem moedas, o botão de compra fica desligado", () => {
+    openMatch(undefined);
+    act(() => usePlayer.getState().update((p) => ({ ...p, coins: 30 })));
+    fireEvent.click(screen.getByRole("button", { name: "Compra rápida" }));
+    expect(
+      screen.getByRole("button", { name: "Comprar Curinga por 60 moedas" }),
+    ).toBeDisabled();
   });
   it("curinga: vai para o banco e gasta um uso", async () => {
     const key = openMatch({ curinga: 2 });
-    fireEvent.click(screen.getByRole("button", { name: "Itens (2)" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Loja rápida (2 itens)" }),
+    );
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: /Usar curinga/ }));
     });
@@ -170,7 +198,9 @@ describe("Itens na partida", () => {
   });
   it("vogal: só as que servem ficam ligadas; a escolhida vai para o banco", async () => {
     const key = openMatch({ vogal: 3 });
-    fireEvent.click(screen.getByRole("button", { name: "Itens (3)" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Loja rápida (3 itens)" }),
+    );
     const s0 = usePlayer.getState().player.sessions[key];
     const can = engine.takeable(s0, VOWELS);
     for (const v of VOWELS) {

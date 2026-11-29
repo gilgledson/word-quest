@@ -28,8 +28,10 @@ interface Props {
   onSwap: () => void;
   onConfirm: () => void;
   onHint: () => void;
-  /** Usos de itens da loja no inventário; com algum, aparece o botão "Itens". */
+  /** Usos de itens da loja no inventário (contador no botão "Loja"). */
   itemsCount?: number;
+  /** Mostra o botão redondo "Loja" ao lado do banco (fora do tutorial): compra e usa itens. */
+  showItems?: boolean;
   onItems?: () => void;
   /** Tutorial: ✓ desligado até a palavra guiada ficar inteira. */
   confirmLocked?: boolean;
@@ -54,6 +56,7 @@ export function TurnControls({
   onConfirm,
   onHint,
   itemsCount = 0,
+  showItems = itemsCount > 0,
   onItems,
   confirmLocked = false,
   toolsLocked = false,
@@ -68,44 +71,63 @@ export function TurnControls({
   const byId = new Map(rack.map((t) => [t.id, t]));
   return (
     <>
-      <div className="letter-bank" role="group" aria-label={MT.rackLetters}>
-        {slots.map((id, slot) => {
-          const t = id ? byId.get(id) : undefined;
-          if (!t)
+      <div className={`bank-row ${showItems ? "with-shop" : ""}`}>
+        <div className="letter-bank" role="group" aria-label={MT.rackLetters}>
+          {slots.map((id, slot) => {
+            const t = id ? byId.get(id) : undefined;
+            if (!t)
+              return (
+                <button
+                  type="button"
+                  className="slot-empty"
+                  disabled
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  data-slot={slot}
+                  key={`slot-${slot}`}
+                />
+              );
             return (
-              <button
-                type="button"
-                className="slot-empty"
-                disabled
-                tabIndex={-1}
-                aria-hidden="true"
+              <motion.button
+                {...letterDrag.bind(t.id, t.joker ? "★" : t.letter)}
+                className={`${t.joker ? "joker" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""} ${flying?.has(t.id) ? "in-flight" : ""} ${spotlight === t.id ? "tutorial-pick" : ""}`}
+                draggable={false}
+                disabled={!mine}
+                initial={animated ? { scale: 0.6, opacity: 0 } : false}
+                animate={{ scale: 1, opacity: 1 }}
+                whileTap={fxEnabled ? { scale: 1.07, y: -4 } : undefined}
+                key={t.id}
+                data-tile={t.id}
                 data-slot={slot}
-                key={`slot-${slot}`}
-              />
+                onClick={(event) => {
+                  if (letterDrag.clickAllowed(event.detail === 0))
+                    onInsert(t.id);
+                }}
+                aria-label={
+                  t.joker ? MT.insertJoker : MT.insertLetter(t.letter)
+                }
+              >
+                {t.joker ? "★" : t.letter}
+              </motion.button>
             );
-          return (
-            <motion.button
-              {...letterDrag.bind(t.id, t.joker ? "★" : t.letter)}
-              className={`${t.joker ? "joker" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""} ${flying?.has(t.id) ? "in-flight" : ""} ${spotlight === t.id ? "tutorial-pick" : ""}`}
-              draggable={false}
-              disabled={!mine}
-              initial={animated ? { scale: 0.6, opacity: 0 } : false}
-              animate={{ scale: 1, opacity: 1 }}
-              whileTap={fxEnabled ? { scale: 1.07, y: -4 } : undefined}
-              key={t.id}
-              data-tile={t.id}
-              data-slot={slot}
-              onClick={(event) => {
-                if (letterDrag.clickAllowed(event.detail === 0)) onInsert(t.id);
-              }}
-              aria-label={t.joker ? MT.insertJoker : MT.insertLetter(t.letter)}
-            >
-              {t.joker ? "★" : t.letter}
-            </motion.button>
-          );
-        })}
+          })}
+        </div>
+        {showItems && (
+          <motion.button
+            type="button"
+            disabled={!mine}
+            onClick={onItems}
+            whileTap={fxEnabled ? { scale: 0.92 } : undefined}
+            aria-label={itemsCount > 0 ? MT.shopN(itemsCount) : MT.quickShop}
+            className="quick-shop-button"
+          >
+            <img src="/art/loja/mochila.webp" alt="" draggable={false} />
+            <span>{MT.shopShort}</span>
+            {itemsCount > 0 && <b aria-hidden="true">{itemsCount}</b>}
+          </motion.button>
+        )}
       </div>
-      <div className={`puzzle-tools ${itemsCount > 0 ? "with-items" : ""}`}>
+      <div className="puzzle-tools">
         <button
           disabled={!mine || !rack.length || swapped || toolsLocked}
           onClick={onSwap}
@@ -115,20 +137,6 @@ export function TurnControls({
           {MT.swap}{" "}
           <span>{swapped ? MT.onePerTurn : `${economy.swap[0]} ◉`}</span>
         </button>
-        {itemsCount > 0 && (
-          <button
-            disabled={!mine}
-            onClick={onItems}
-            aria-label={MT.itemsN(itemsCount)}
-            className="items-button"
-          >
-            <span className="items-button-art" aria-hidden="true">
-              <img src="/art/loja/curinga.webp" alt="" draggable={false} />
-              <b>{itemsCount}</b>
-            </span>
-            {MT.items}
-          </button>
-        )}
         <motion.button
           className={`confirm-button ${hasPending ? "" : "is-pass"}`}
           disabled={!mine || confirmLocked}
