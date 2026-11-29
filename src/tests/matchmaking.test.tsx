@@ -333,7 +333,8 @@ describe("tela de procurar oponente", () => {
     );
     // O relógio da espera conta para cima (não é contagem regressiva).
     expect(screen.getByRole("timer")).toHaveTextContent("00:00");
-    await act(async () => void vi.advanceTimersByTime(5_000));
+    // Pouco tempo, longe de SEARCH_MIN_MS: com a máquina lenta o relógio falso também anda sozinho.
+    await act(async () => void vi.advanceTimersByTime(2_000));
     await waitFor(() =>
       expect(screen.getByRole("timer")).not.toHaveTextContent("00:00"),
     );
