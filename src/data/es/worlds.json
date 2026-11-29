@@ -28,5 +28,35 @@
     "nome": "Islas de las Maravillas",
     "art": "/art/map-islands-v1.jpg",
     "start": "¡A navegar!"
+  },
+  {
+    "id": "montanas",
+    "nome": "Montañas Heladas",
+    "art": "/art/map-mountains-v1.jpg",
+    "start": "Rumbo a las montañas"
+  },
+  {
+    "id": "volcan",
+    "nome": "Volcán Ardiente",
+    "art": "/art/map-volcano-v1.jpg",
+    "start": "Rumbo al volcán"
+  },
+  {
+    "id": "mar",
+    "nome": "Ciudad Sumergida",
+    "art": "/art/map-ocean-v1.jpg",
+    "start": "¡A bucear!"
+  },
+  {
+    "id": "nubes",
+    "nome": "Reino de las Nubes",
+    "art": "/art/map-clouds-v1.jpg",
+    "start": "Rumbo a las nubes"
+  },
+  {
+    "id": "estrellas",
+    "nome": "Estación Estelar",
+    "art": "/art/map-stars-v1.jpg",
+    "start": "Rumbo a las estrellas"
   }
 ]

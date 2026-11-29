@@ -28,5 +28,35 @@
     "nome": "Ilhas do Conhecimento",
     "art": "/art/map-islands-v1.jpg",
     "start": "Início das ilhas"
+  },
+  {
+    "id": "montanhas",
+    "nome": "Montanhas Geladas",
+    "art": "/art/map-mountains-v1.jpg",
+    "start": "Início das montanhas"
+  },
+  {
+    "id": "vulcao",
+    "nome": "Vulcão Ardente",
+    "art": "/art/map-volcano-v1.jpg",
+    "start": "Início do vulcão"
+  },
+  {
+    "id": "oceano",
+    "nome": "Cidade Submersa",
+    "art": "/art/map-ocean-v1.jpg",
+    "start": "Mergulho na cidade"
+  },
+  {
+    "id": "nuvens",
+    "nome": "Reino das Nuvens",
+    "art": "/art/map-clouds-v1.jpg",
+    "start": "Subida às nuvens"
+  },
+  {
+    "id": "estrelas",
+    "nome": "Estação Estelar",
+    "art": "/art/map-stars-v1.jpg",
+    "start": "Rumo às estrelas"
   }
 ]

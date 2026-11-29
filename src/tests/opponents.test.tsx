@@ -166,8 +166,8 @@ describe("Estilos de jogo", () => {
 });
 
 describe("Oponente de cada fase", () => {
-  it("as 25 fases têm oponente fixo e a 5ª de cada mundo é um chefe", () => {
-    expect(levels).toHaveLength(25);
+  it("as 50 fases têm oponente fixo e a 5ª de cada mundo é um chefe", () => {
+    expect(levels).toHaveLength(50);
     for (const l of levels) {
       const o = opponentById(OPPONENT_BY_LEVEL[l.number]);
       expect(o, `fase ${l.number}`).toBeTruthy();
@@ -179,7 +179,7 @@ describe("Oponente de cada fase", () => {
         }),
       ).toBe(o);
     }
-    for (const n of [5, 10, 15, 20, 25])
+    for (const n of [5, 10, 15, 20, 25, 30, 35, 40, 45, 50])
       expect(opponentById(OPPONENT_BY_LEVEL[n])!.boss).toBe(true);
     for (const n of [1, 2, 3, 4, 6, 7, 8, 9])
       expect(opponentById(OPPONENT_BY_LEVEL[n])!.boss).toBeUndefined();

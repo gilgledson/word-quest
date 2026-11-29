@@ -64,6 +64,28 @@ const WORLD_SCENES: Record<string, { src: string; focus?: string }> = {
   desierto: { src: "/art/mundos/deserto.webp", focus: "50% 14%" },
   castillo: { src: "/art/mundos/reino.webp", focus: "50% 12%" },
   islas: { src: "/art/mundos/ilhas.webp", focus: "50% 22%" },
+  // Mundos 6 a 10 (fases 26 a 50; plano: docs/planos/mundos-6-a-10.md).
+  montanhas: { src: "/art/mundos/montanhas.webp" },
+  vulcao: { src: "/art/mundos/vulcao.webp" },
+  oceano: { src: "/art/mundos/oceano.webp" },
+  nuvens: { src: "/art/mundos/nuvens.webp" },
+  estrelas: { src: "/art/mundos/estrelas.webp" },
+  montanas: { src: "/art/mundos/montanhas.webp" },
+  volcan: { src: "/art/mundos/vulcao.webp" },
+  mar: { src: "/art/mundos/oceano.webp" },
+  nubes: { src: "/art/mundos/nuvens.webp" },
+  estrellas: { src: "/art/mundos/estrelas.webp" },
+  // Inglês: os mesmos mundos, com ids próprios.
+  village: { src: "/art/mundos/vila.webp", focus: "50% 42%" },
+  forest: { src: "/art/mundos/floresta.webp" },
+  desert: { src: "/art/mundos/deserto.webp", focus: "50% 14%" },
+  kingdom: { src: "/art/mundos/reino.webp", focus: "50% 12%" },
+  islands: { src: "/art/mundos/ilhas.webp", focus: "50% 22%" },
+  peaks: { src: "/art/mundos/montanhas.webp" },
+  volcano: { src: "/art/mundos/vulcao.webp" },
+  ocean: { src: "/art/mundos/oceano.webp" },
+  clouds: { src: "/art/mundos/nuvens.webp" },
+  stars: { src: "/art/mundos/estrelas.webp" },
 };
 export const worldArt = (w: Pick<WorldMapInfo, "id" | "art">) =>
   WORLD_SCENES[w.id] ?? { src: w.art };

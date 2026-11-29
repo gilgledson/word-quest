@@ -33,14 +33,14 @@ describe("conteúdo em inglês", () => {
   });
 
   it("põe em uso as fases, os mapas, os temas e os rivais do inglês", () => {
-    expect(levels).toHaveLength(25);
+    expect(levels).toHaveLength(50);
     expect(levels[0].id).toBe("village-1");
     expect(maps.map((m) => m.nome)).toContain("Letter Village");
     expect(casualThemes.map((t) => t.nome)).toContain("Animals");
     expect(opponentById("bolota")?.name).toBe("Acorn");
     expect(OPPONENT_BY_LEVEL[25]).toBe("polvo");
     expect(dailyPuzzle("2026-11-24").world).toMatch(
-      /village|forest|desert|kingdom|islands/,
+      /village|forest|desert|kingdom|islands|peaks|volcano|ocean|clouds|stars/,
     );
   });
 

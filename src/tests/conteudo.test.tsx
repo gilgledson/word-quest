@@ -39,9 +39,9 @@ function published(version = 3): GameContent {
   const last = base.catalog.levels.at(-1)!;
   const extra = base.catalog.levels.slice(1, 6).map((l, i) => ({
     ...structuredClone(l),
-    id: `vulcao-${last.number + i + 1}`,
+    id: `cometa-${last.number + i + 1}`,
     number: last.number + i + 1,
-    world: "vulcao",
+    world: "cometa",
   }));
   return {
     ...base,
@@ -51,10 +51,10 @@ function published(version = 3): GameContent {
       worlds: [
         ...base.catalog.worlds,
         {
-          id: "vulcao",
-          nome: "Vulcão das Rimas",
-          art: `${HOST}/art/mapas/vulcao-v1.jpg`,
-          start: "Início do vulcão",
+          id: "cometa",
+          nome: "Cometa das Rimas",
+          art: `${HOST}/art/mapas/cometa-v1.jpg`,
+          start: "Início do cometa",
         },
       ],
       levels: [...base.catalog.levels, ...extra],
@@ -177,19 +177,19 @@ describe("Conteúdo baixado na abertura", () => {
   it("sem nada guardado, vale o conteúdo do app", async () => {
     await startContent();
     expect(contentVersion()).toBe(0);
-    expect(levels).toHaveLength(25);
+    expect(levels).toHaveLength(50);
   });
   it("o conteúdo guardado entra antes da primeira tela: mundo, fases, rival e tema novos", async () => {
     await contentStore.save(published(3));
     await startContent();
     expect(contentVersion()).toBe(3);
-    expect(levels).toHaveLength(30);
-    expect(maps.at(-1)).toMatchObject({ id: "vulcao", path: "/map/vulcao" });
-    expect(mapOf("vulcao").nome).toBe("Vulcão das Rimas");
+    expect(levels).toHaveLength(55);
+    expect(maps.at(-1)).toMatchObject({ id: "cometa", path: "/map/cometa" });
+    expect(mapOf("cometa").nome).toBe("Cometa das Rimas");
     expect(casualThemes.at(-1)?.id).toBe("viagem");
     expect(OPPONENTS.some((o) => o.id === "brasa")).toBe(true);
     expect(
-      opponentFor({ puzzleId: "vulcao-30", number: 30, mode: "campaign" }).id,
+      opponentFor({ puzzleId: "cometa-55", number: 55, mode: "campaign" }).id,
     ).toBe("brasa");
     expect(opponentFace("brasa", "happy")).toBe(
       `${HOST}/art/rivais/brasa-v1-happy.webp`,
@@ -241,7 +241,7 @@ describe("Conferência do servidor", () => {
 
 describe("Imagens do conteúdo", () => {
   it("baixa uma vez, guarda no aparelho e serve de lá depois", async () => {
-    const url = `${HOST}/art/mapas/vulcao-v1.jpg`;
+    const url = `${HOST}/art/mapas/cometa-v1.jpg`;
     const f = serve(null, [url]);
     await prefetchAssets([url, "/art/map-forest-v1.jpg"]);
     expect(assetNow(url)).toMatch(/^blob:/);
@@ -258,15 +258,15 @@ describe("Imagens do conteúdo", () => {
     expect(all).toContain(`${HOST}/art/rivais/brasa-v1-sad.webp`);
     const beginner = upcomingImages(c, structuredClone(initialPlayer));
     expect(beginner).toContain(`${HOST}/art/temas/viagem-v1.webp`);
-    expect(beginner).not.toContain(`${HOST}/art/mapas/vulcao-v1.jpg`);
+    expect(beginner).not.toContain(`${HOST}/art/mapas/cometa-v1.jpg`);
     const stars = Object.fromEntries(
-      c.catalog.levels.slice(0, 21).map((l) => [l.id, 1]),
+      c.catalog.levels.slice(0, 46).map((l) => [l.id, 1]),
     );
     const late = upcomingImages(c, {
       ...structuredClone(initialPlayer),
       stars,
     });
-    expect(late).toContain(`${HOST}/art/mapas/vulcao-v1.jpg`);
+    expect(late).toContain(`${HOST}/art/mapas/cometa-v1.jpg`);
     expect(late).toContain(`${HOST}/art/rivais/brasa-v1-neutral.webp`);
   });
   it("rosto de rival baixado: provisório até chegar, depois a arte", async () => {
@@ -302,12 +302,12 @@ describe("Imagens do conteúdo", () => {
     await act(async () => {
       render(
         <MemoryRouter>
-          <Campaign world="vulcao" />
+          <Campaign world="cometa" />
         </MemoryRouter>,
       );
     });
     // O mapa do mundo novo traz as fases dele, com o chefe novo na última.
-    expect(screen.getByLabelText(/^Fase 30, chefe Brasa/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Fase 55, chefe Brasa/)).toBeInTheDocument();
     await waitFor(() =>
       expect(
         document.querySelector(".campaign-art")?.getAttribute("src"),

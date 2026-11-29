@@ -34,7 +34,7 @@ test("perfil mostra o progresso e as conquistas", async ({ page }) => {
   await page.goto("/profile");
   const box = page.getByLabel("Seu progresso");
   await expect(box).toContainText("Fases");
-  await expect(box).toContainText("0/25");
+  await expect(box).toContainText("0/50");
   // Sem progresso, nenhuma conquista está pronta: a lista mostra metas e prêmios.
   await page.getByRole("tab", { name: "Conquistas" }).click();
   const list = page.getByLabel("Conquistas", { exact: true });

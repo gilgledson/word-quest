@@ -41,14 +41,14 @@ describe("conteúdo em espanhol", () => {
   });
 
   it("põe em uso as fases, os mapas, os temas e os rivais do espanhol", () => {
-    expect(levels).toHaveLength(25);
+    expect(levels).toHaveLength(50);
     expect(levels[0].id).toBe("aldea-1");
     expect(maps.map((m) => m.nome)).toContain("Aldea de las Letras");
     expect(casualThemes.map((t) => t.nome)).toContain("Animales");
     expect(opponentById("bolota")?.name).toBe("Bellota");
     expect(OPPONENT_BY_LEVEL[25]).toBe("polvo");
     expect(dailyPuzzle("2026-11-24").world).toMatch(
-      /aldea|bosque|desierto|castillo|islas/,
+      /aldea|bosque|desierto|castillo|islas|montanas|volcan|mar|nubes|estrellas/,
     );
   });
 
