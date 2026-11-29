@@ -160,15 +160,15 @@ describe("procura de oponente: regras", () => {
 });
 
 describe("espera da procura", () => {
-  it("sorteada entre 20 e 50 s", () => {
+  it("sorteada entre 8 e 12 s", () => {
     expect(searchWait(() => 0)).toBe(SEARCH_MIN_MS);
     expect(searchWait(() => 1)).toBe(SEARCH_MAX_MS);
-    expect(SEARCH_MIN_MS).toBe(20_000);
-    expect(SEARCH_MAX_MS).toBe(50_000);
+    expect(SEARCH_MIN_MS).toBe(8_000);
+    expect(SEARCH_MAX_MS).toBe(12_000);
     for (let i = 0; i < 50; i++) {
       const ms = searchWait();
-      expect(ms).toBeGreaterThanOrEqual(20_000);
-      expect(ms).toBeLessThanOrEqual(50_000);
+      expect(ms).toBeGreaterThanOrEqual(8_000);
+      expect(ms).toBeLessThanOrEqual(12_000);
     }
   });
 });
@@ -325,7 +325,7 @@ describe("tela de procurar oponente", () => {
     expect(await mem.as("x").lobby("pt")).toEqual([]);
   });
 
-  it("ninguém chegou em 20 s: o rival do jogo entra sozinho, com cara de jogador, na tela do duelo ao vivo", async () => {
+  it("ninguém chegou na espera: o rival do jogo entra sozinho, com cara de jogador, na tela do duelo ao vivo", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     open();
     await waitFor(async () =>
