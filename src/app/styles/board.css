@@ -1390,40 +1390,68 @@
   button:disabled:not(.slot-empty):not(.in-flight):not(.drag-source) {
   filter: grayscale(0.9) brightness(0.9);
 }
-/* Com itens da loja no inventário, a barra ganha o botão "Itens". */
-.app-playing .puzzle-tools.with-items {
-  grid-template-columns: 1fr 1fr 1.4fr 1fr;
-}
-/* Botão "Itens": a peça do curinga com o contador. */
-.app-playing .puzzle-tools .items-button {
-  gap: 0;
-}
-.items-button-art {
+/* Compra rápida: botão redondo "Loja" à direita do banco de letras (referência do ChatGPT,
+   docs/referencias/compra-rapida). O banco segue centrado; o botão flutua no canto livre. */
+.bank-row {
   position: relative;
+}
+.bank-row.with-shop .letter-bank {
+  padding-right: 52px;
+  padding-left: 52px;
+}
+.quick-shop-button {
+  position: absolute;
+  /* Centrado sem transform: o motion usa o transform no toque. */
+  top: calc(50% - 25px);
+  right: 2px;
+  z-index: 2;
   display: grid;
   place-items: center;
+  align-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 3px solid #ffd862;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #4aa3ff, #1c5fc4 72%);
+  box-shadow:
+    0 4px 0 #123c86,
+    0 6px 14px #1d2c3d55;
+  color: #fff;
 }
-.items-button-art img {
-  width: 28px;
-  height: 28px;
+.quick-shop-button img {
+  width: 26px;
+  height: 26px;
+  margin-top: -2px;
   object-fit: contain;
+  filter: drop-shadow(0 1px 1px #0004);
 }
-.items-button-art b {
+.quick-shop-button span {
+  margin-top: -3px;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px 0 #123c86;
+}
+.quick-shop-button b {
   position: absolute;
   top: -6px;
-  right: -12px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: #1c5fc4;
+  background: #2e9b3e;
   color: #fff;
-  font-size: 10px;
-  line-height: 14px;
+  font-size: 11px;
+  line-height: 16px;
   text-align: center;
 }
-/* "Seus itens": folha que sobe de baixo, com a partida à vista atrás. */
+.quick-shop-button:disabled {
+  filter: grayscale(0.7) brightness(0.95);
+}
+/* "Compra rápida": folha que sobe de baixo, com a partida à vista atrás. */
 .items-backdrop {
   position: fixed;
   inset: 0;
@@ -1435,11 +1463,11 @@
 }
 .items-sheet {
   display: grid;
-  gap: 4px;
+  gap: 8px;
   width: min(100%, 520px);
-  max-height: 80dvh;
+  max-height: 82dvh;
   overflow-y: auto;
-  padding: 8px 16px max(16px, env(safe-area-inset-bottom));
+  padding: 8px 14px max(16px, env(safe-area-inset-bottom));
   border: 3px solid #f3d27a;
   border-bottom: 0;
   border-radius: 26px 26px 0 0;
@@ -1461,10 +1489,18 @@
 }
 .items-sheet h2 {
   grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin: 0;
-  text-align: center;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 900;
+}
+.items-sheet h2 img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
 }
 .items-head button {
   display: grid;
@@ -1476,46 +1512,104 @@
   background: #fff;
   color: #1c5fc4;
 }
-.items-row {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px 12px;
-  padding: 8px 0;
-  border-top: 2px solid #f1e0ad;
+.items-balance {
+  justify-self: center;
+  margin: 0;
 }
-.items-row > img {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-}
-.items-row h3 {
-  display: flex;
-  flex-wrap: wrap;
+.items-balance span {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 0;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: linear-gradient(#2f86ea, #1c5fc4);
+  box-shadow: 0 2px 0 #123c86;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+.items-balance b {
   font-size: 17px;
+}
+.items-row {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  border: 2px solid #f1dca0;
+  border-radius: 18px;
+  background: #fffdf6;
+  box-shadow: 0 2px 0 #ecd9a4;
+}
+.items-row > img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+.items-info {
+  min-width: 0;
+  padding-left: 10px;
+  border-left: 2px solid #f1e0ad;
+}
+.items-row h3 {
+  margin: 0;
+  font-size: 18px;
   font-weight: 900;
 }
-.items-row h3 span {
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: #dcebff;
-  color: #1c5fc4;
-  font-size: 12px;
-}
 .items-row p {
-  margin: 2px 0 0;
+  margin: 0 0 4px;
   font-size: 12px;
   color: #45525c;
 }
-.items-row > .button {
-  min-height: 42px;
-  padding-inline: 20px;
+.items-owned {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: #e3f3d8;
+  color: #2b5a1f;
+  font-size: 11px;
+  font-weight: 700;
 }
-.items-row.vowels {
-  grid-template-columns: 56px minmax(0, 1fr);
+.items-buy-box {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.items-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.items-buy {
+  min-width: 96px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(#5cc25c, #2e8f34);
+  box-shadow: 0 4px 0 #1f6a24;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  text-shadow: 0 1px 0 #1f6a24;
+}
+.items-buy:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1f6a24;
+}
+.items-buy:disabled {
+  background: linear-gradient(#e2e3e6, #c4c6cc);
+  box-shadow: 0 4px 0 #9fa1a8;
+  color: #7c7e85;
+  text-shadow: none;
+}
+.items-use {
+  grid-column: 1 / -1;
+  min-height: 42px;
 }
 .items-vowels {
   grid-column: 1 / -1;
@@ -1556,23 +1650,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-top: 4px;
-  border: 3px solid #f0c040;
-  border-radius: 18px;
-  background: linear-gradient(#fff7da, #ffe9a8);
-  color: #3b2600;
-  font-weight: 900;
-}
-.items-shop img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
+  gap: 4px;
+  min-height: 36px;
+  color: #1c5fc4;
+  font-size: 14px;
+  font-weight: 800;
 }
 .items-shop svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 /* Tutorial: primeira jogada guiada (TutorialCoach). Acima da partida, abaixo da peça arrastada
    e das letras em voo (z-index 1000). */

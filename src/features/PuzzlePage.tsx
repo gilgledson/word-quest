@@ -32,7 +32,14 @@ import { OPPONENT_LEVELS, opponentTurn } from "../game/opponent";
 import { humanThinkMs } from "../game/matchmaking";
 import type { MatchSource } from "../game/online";
 import { usePlayer } from "../stores/player";
-import { itemCount, spendItem, VOWELS } from "../game/shop";
+import {
+  buyItem,
+  itemCount,
+  SHOP_ITEMS,
+  spendItem,
+  VOWELS,
+  type ItemId,
+} from "../game/shop";
 import { ItemsDialog } from "./puzzle/ItemsDialog";
 import { askReviewIfGood } from "../services/review";
 import {
@@ -1047,6 +1054,19 @@ export function Duel({
     curinga: itemCount(player, "curinga"),
     vogal: itemCount(player, "vogal"),
   };
+  // Compra rápida: dentro da folha de itens, sem sair do tabuleiro (vale também no duelo ao vivo).
+  const quickBuy = (id: ItemId) => {
+    const item = SHOP_ITEMS.find((i) => i.id === id)!;
+    if (player.coins < item.preco) {
+      setMessage(MT.noCoinsBuy(item.preco));
+      sfx("error");
+      return;
+    }
+    update((p) => buyItem(p, id));
+    sfx("buy");
+    track("item_bought", { item: id, price: item.preco, source: "partida" });
+    setMessage(MT.bought(item.nome));
+  };
   const applyJoker = () => {
     const next = mine && !complete ? engine.addJoker(session, word) : undefined;
     setItemsOpen(false);
@@ -1438,6 +1458,7 @@ export function Duel({
             fxEnabled={prefs.enabled}
             pendingCount={pendingCount}
             itemsCount={tutorial ? 0 : itemCounts.curinga + itemCounts.vogal}
+            showItems={!tutorial}
             onItems={() => setItemsOpen(true)}
             spotlight={spotlight?.id}
             pulse={pulse}
@@ -1486,6 +1507,8 @@ export function Duel({
           vowels={engine.takeable(session, VOWELS)}
           canJoker={!!engine.addJoker(session)}
           animated={prefs.enabled}
+          coins={player.coins}
+          onBuy={quickBuy}
           shopLink={!online}
           onJoker={applyJoker}
           onVowel={applyVowel}

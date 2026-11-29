@@ -1,7 +1,13 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { ChevronRight, Lock, X } from "lucide-react";
-import { SHOP_ITEMS, VOWELS, type ItemId } from "../../game/shop";
+import {
+  SHOP_ITEMS,
+  VOWELS,
+  type ItemId,
+  type ShopItem,
+} from "../../game/shop";
+import { CoinIcon } from "../../components/CoinIcon";
 import { MT } from "../../i18n/match";
 
 interface Props {
@@ -12,22 +18,55 @@ interface Props {
   /** O curinga cabe agora (há como abrir espaço no banco). */
   canJoker: boolean;
   animated: boolean;
+  /** Saldo do jogador: a compra rápida acontece aqui mesmo, sem sair da partida. */
+  coins: number;
+  onBuy: (id: ItemId) => void;
   /** Mostra o atalho para a Loja (fora do duelo ao vivo, onde sair da tela tem custo). */
   shopLink?: boolean;
   onJoker: () => void;
   onVowel: (letter: string) => void;
   onCancel: () => void;
 }
-const uses = (n: number) => MT.uses(n);
+
+/** Preço e botão verde "Comprar": o pacote entra no inventário e já pode ser usado na folha. */
+function BuyBox({
+  item,
+  coins,
+  onBuy,
+}: {
+  item: ShopItem;
+  coins: number;
+  onBuy: (id: ItemId) => void;
+}) {
+  return (
+    <div className="items-buy-box">
+      <span className="items-price">
+        <CoinIcon size={16} /> {MT.coinsN(item.preco)}
+      </span>
+      <button
+        type="button"
+        className="items-buy"
+        aria-label={MT.buyFor(item.nome, item.preco)}
+        disabled={coins < item.preco}
+        onClick={() => onBuy(item.id)}
+      >
+        {MT.buy}
+      </button>
+    </div>
+  );
+}
+
 /**
- * "Seus itens": folha que sobe de baixo na vez do jogador, com a grade e o banco ainda à vista.
- * Curinga (vai para o banco) e vogais (só as que a grade ainda precisa ficam azuis).
+ * "Compra rápida": folha que sobe de baixo na vez do jogador, com a grade e o banco ainda à vista.
+ * Compra curinga e kit de vogais com moedas e usa na hora (só as vogais que a grade precisa ficam azuis).
  */
 export function ItemsDialog({
   counts,
   vowels,
   canJoker,
   animated,
+  coins,
+  onBuy,
   shopLink = true,
   onJoker,
   onVowel,
@@ -47,71 +86,86 @@ export function ItemsDialog({
         className="items-sheet"
         role="dialog"
         aria-modal="true"
-        aria-label={MT.useItem}
+        aria-label={MT.quickShop}
         initial={animated ? { y: "100%" } : false}
         animate={{ y: 0 }}
         transition={{ type: "spring", damping: 26, stiffness: 320 }}
       >
         <span className="items-handle" aria-hidden="true" />
         <div className="items-head">
-          <h2>{MT.yourItems}</h2>
+          <h2>
+            <img src="/art/loja/mochila.webp" alt="" aria-hidden="true" />
+            {MT.quickShop}
+          </h2>
           <button type="button" aria-label={MT.close} onClick={onCancel}>
             <X />
           </button>
         </div>
+        <p className="items-balance">
+          <span>
+            {MT.balance} <CoinIcon size={18} /> <b>{coins}</b>
+          </span>
+        </p>
         <section className="items-row" aria-label={joker.nome}>
           <img src="/art/loja/curinga.webp" alt="" aria-hidden="true" />
-          <div>
-            <h3>
-              {joker.nome} <span>{uses(counts.curinga)}</span>
-            </h3>
+          <div className="items-info">
+            <h3>{joker.nome}</h3>
             <p>{joker.resumo}</p>
+            <span className="items-owned">
+              {MT.youHave} <b>{counts.curinga}</b>
+            </span>
           </div>
-          <button
-            type="button"
-            className="button primary"
-            aria-label={MT.useJoker}
-            disabled={!counts.curinga || !canJoker}
-            onClick={onJoker}
-          >
-            {MT.use}
-          </button>
+          <BuyBox item={joker} coins={coins} onBuy={onBuy} />
+          {counts.curinga > 0 && (
+            <button
+              type="button"
+              className="button primary items-use"
+              aria-label={MT.useJoker}
+              disabled={!canJoker}
+              onClick={onJoker}
+            >
+              {MT.useJoker}
+            </button>
+          )}
         </section>
         <section className="items-row vowels" aria-label={kit.nome}>
           <img src="/art/loja/vogais.webp" alt="" aria-hidden="true" />
-          <div>
-            <h3>
-              {kit.nome} <span>{uses(counts.vogal)}</span>
-            </h3>
+          <div className="items-info">
+            <h3>{kit.nome}</h3>
             <p>{kit.resumo}</p>
+            <span className="items-owned">
+              {MT.youHave} <b>{counts.vogal}</b>
+            </span>
           </div>
-          <div className="items-vowels">
-            {VOWELS.map((v) => {
-              const ok = counts.vogal > 0 && vowels.includes(v);
-              return (
-                <button
-                  key={v}
-                  type="button"
-                  className={ok ? "" : "locked"}
-                  aria-label={MT.takeVowel(v)}
-                  disabled={!ok}
-                  onClick={() => onVowel(v)}
-                >
-                  {v}
-                  {!ok && <Lock aria-hidden="true" />}
-                </button>
-              );
-            })}
-          </div>
-          <small className="items-legend">
-            {counts.vogal > 0 && !vowels.length
-              ? MT.noVowelsNeeded
-              : MT.vowelLegend}
-          </small>
+          <BuyBox item={kit} coins={coins} onBuy={onBuy} />
+          {counts.vogal > 0 && (
+            <>
+              <div className="items-vowels">
+                {VOWELS.map((v) => {
+                  const ok = vowels.includes(v);
+                  return (
+                    <button
+                      key={v}
+                      type="button"
+                      className={ok ? "" : "locked"}
+                      aria-label={MT.takeVowel(v)}
+                      disabled={!ok}
+                      onClick={() => onVowel(v)}
+                    >
+                      {v}
+                      {!ok && <Lock aria-hidden="true" />}
+                    </button>
+                  );
+                })}
+              </div>
+              <small className="items-legend">
+                {vowels.length ? MT.vowelLegend : MT.noVowelsNeeded}
+              </small>
+            </>
+          )}
         </section>
         {shopLink && (
           <Link className="items-shop" to="/loja">
-            <img src="/art/loja/mochila.webp" alt="" aria-hidden="true" />
             {MT.goShop}
             <ChevronRight aria-hidden="true" />
           </Link>
