@@ -86,6 +86,7 @@ import {
 import { usePlayer } from "../stores/player";
 import { Duel } from "./PuzzlePage";
 import { useMatchItems, type MatchItem } from "./myMatches";
+import { loadProfile } from "../services/profile";
 import { enableDuelPush } from "../services/push";
 import { copyText, shareText } from "../services/share";
 import { track } from "../services/telemetry";
@@ -537,6 +538,20 @@ export function OnlineSetup() {
   const [bet, setBet] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // Desafio direto: só entre jogadores do mesmo idioma (o perfil público diz o do convidado).
+  const [otherLang, setOtherLang] = useState<string>();
+  useEffect(() => {
+    if (!inviteUid) return;
+    let alive = true;
+    void loadProfile(inviteUid)
+      .then((p) => {
+        if (alive && p?.lang && p.lang !== lang()) setOtherLang(p.lang);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [inviteUid]);
   const create = async () => {
     setBusy(true);
     setError("");
@@ -636,11 +651,16 @@ export function OnlineSetup() {
         <button
           type="button"
           className="button primary"
-          disabled={busy || bet > player.coins}
+          disabled={busy || bet > player.coins || !!otherLang}
           onClick={() => void create()}
         >
           <Swords size={20} aria-hidden="true" /> {T.createMatch}
         </button>
+        {otherLang && (
+          <p className="online-error" role="alert">
+            {T.challengeOtherLang(inviteName, T.langName[otherLang])}
+          </p>
+        )}
         {error && (
           <p className="online-error" role="alert">
             {error}

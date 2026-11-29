@@ -3,6 +3,8 @@ import { num, texts } from ".";
 /** Perfil de outro jogador (tela /jogador/:uid, aberta pelo ranking da liga). */
 export const playerT = texts({
   pt: {
+    otherLang: (name: string, language: string) =>
+      `${name} joga em ${language}. Só dá para desafiar jogadores do mesmo idioma.`,
     addFriend: "Adicionar amigo",
     requestSent: "Pedido enviado",
     requestSentNote: (n: string) => `${n} vai receber um aviso.`,
@@ -32,6 +34,8 @@ export const playerT = texts({
     value: (n: number) => num(n),
   },
   en: {
+    otherLang: (name: string, language: string) =>
+      `${name} plays in ${language}. You can only challenge players who use your language.`,
     addFriend: "Add friend",
     requestSent: "Request sent",
     requestSentNote: (n: string) => `${n} will get a notification.`,
@@ -61,6 +65,8 @@ export const playerT = texts({
     value: (n: number) => num(n),
   },
   es: {
+    otherLang: (name: string, language: string) =>
+      `${name} juega en ${language}. Solo puedes retar a jugadores de tu mismo idioma.`,
     addFriend: "Agregar amigo",
     requestSent: "Solicitud enviada",
     requestSentNote: (n: string) => `${n} va a recibir un aviso.`,

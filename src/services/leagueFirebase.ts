@@ -5,6 +5,7 @@
 import { getAuth, signInAnonymously } from "firebase/auth";
 import { get, getDatabase, ref, serverTimestamp, set } from "firebase/database";
 import { getFunctions, httpsCallable } from "firebase/functions";
+import { lang } from "../i18n";
 import { firebaseApp } from "./firebaseApp";
 import type {
   LeagueBackend,
@@ -19,7 +20,7 @@ export function firebaseLeague(): LeagueBackend {
   const auth = getAuth(app);
   const db = getDatabase(app);
   const joinCall = httpsCallable<
-    void,
+    { lang: string },
     LeagueSeat | { week: string; pending: true }
   >(getFunctions(app, "us-central1"), "leagueJoin");
   let me: Promise<string> | undefined;
@@ -33,7 +34,7 @@ export function firebaseLeague(): LeagueBackend {
     uid,
     async join() {
       await uid();
-      const { data } = await joinCall();
+      const { data } = await joinCall({ lang: lang() });
       return "pending" in data ? null : data;
     },
     async send(seat, row) {
