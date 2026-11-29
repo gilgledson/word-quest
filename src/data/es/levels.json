@@ -636,10 +636,10 @@
         "arrow": "right"
       },
       {
-        "id": "robar",
-        "clue": "Hurtar",
-        "dica": "Quitar algo ajeno sin permiso.",
-        "answer": "ROBAR",
+        "id": "rogar",
+        "clue": "Suplicar",
+        "dica": "Pedir algo con mucha insistencia.",
+        "answer": "ROGAR",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -1040,7 +1040,7 @@
       {
         "id": "ostra",
         "clue": "Hace perlas",
-        "dica": "Molusco de concha rugosa que puede formar perlas.",
+        "dica": "Molusco de caparazón rugoso que puede formar perlas.",
         "answer": "OSTRA",
         "direction": "horizontal",
         "startRow": 1,
@@ -2712,10 +2712,10 @@
         "arrow": "right"
       },
       {
-        "id": "ladron",
-        "clue": "Quien roba",
-        "dica": "Persona que se lleva lo que no es suyo.",
-        "answer": "LADRON",
+        "id": "marmol",
+        "clue": "Piedra pulida",
+        "dica": "Piedra fina usada en estatuas y pisos.",
+        "answer": "MARMOL",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -2748,10 +2748,10 @@
         "arrow": "down"
       },
       {
-        "id": "lila",
-        "clue": "Morado claro",
-        "dica": "Color violeta pálido.",
-        "answer": "LILA",
+        "id": "lima",
+        "clue": "Cítrico verde",
+        "dica": "Fruta ácida parecida al limón; también una herramienta.",
+        "answer": "LIMA",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 1,
@@ -2784,10 +2784,10 @@
         "arrow": "down"
       },
       {
-        "id": "sed",
-        "clue": "Ganas de beber",
-        "dica": "Necesidad de tomar agua o algún líquido.",
-        "answer": "SED",
+        "id": "ser",
+        "clue": "Existir",
+        "dica": "Verbo que indica existencia o cualidad.",
+        "answer": "SER",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 3,
@@ -2808,10 +2808,10 @@
         "arrow": "down"
       },
       {
-        "id": "aro",
-        "clue": "Anillo de metal",
-        "dica": "Anillo de la canasta por donde pasa el balón.",
-        "answer": "ARO",
+        "id": "amo",
+        "clue": "Dueño, patrón",
+        "dica": "Persona que es dueña de algo o que manda en una casa.",
+        "answer": "AMO",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 4,
@@ -2856,10 +2856,10 @@
         "arrow": "down"
       },
       {
-        "id": "no",
-        "clue": "Negación",
-        "dica": "Palabra que se usa para negar o rechazar algo.",
-        "answer": "NO",
+        "id": "lo",
+        "clue": "Artículo neutro",
+        "dica": "Artículo que acompaña adjetivos, como en hacer ... bueno.",
+        "answer": "LO",
         "direction": "vertical",
         "startRow": 6,
         "startCol": 6,
@@ -3092,10 +3092,10 @@
     "cols": 7,
     "words": [
       {
-        "id": "valer",
-        "clue": "Costar",
-        "dica": "Tener un precio o un valor determinado.",
-        "answer": "VALER",
+        "id": "tilde",
+        "clue": "Acento escrito",
+        "dica": "Rayita que se pone sobre algunas vocales.",
+        "answer": "TILDE",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -3104,10 +3104,10 @@
         "arrow": "right"
       },
       {
-        "id": "iman",
-        "clue": "Atrae el hierro",
-        "dica": "Objeto que atrae los metales.",
-        "answer": "IMAN",
+        "id": "idea",
+        "clue": "Plan mental",
+        "dica": "Imagen o plan que se forma en la mente.",
+        "answer": "IDEA",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -3116,10 +3116,10 @@
         "arrow": "right"
       },
       {
-        "id": "sastre",
-        "clue": "Hace trajes",
-        "dica": "Persona que corta y cose trajes a medida.",
-        "answer": "SASTRE",
+        "id": "gastar",
+        "clue": "Usar dinero",
+        "dica": "Usar el dinero para comprar cosas.",
+        "answer": "GASTAR",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -3128,10 +3128,10 @@
         "arrow": "right"
       },
       {
-        "id": "rol",
-        "clue": "Papel, función",
-        "dica": "Tarea o personaje que alguien cumple.",
-        "answer": "ROL",
+        "id": "ola",
+        "clue": "Onda del mar",
+        "dica": "Agua del mar que sube y rompe en la orilla.",
+        "answer": "OLA",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 4,
@@ -3140,10 +3140,10 @@
         "arrow": "right"
       },
       {
-        "id": "te",
-        "clue": "A ti",
-        "dica": "Pronombre de segunda persona, como en ... quiero mucho.",
-        "answer": "TE",
+        "id": "es",
+        "clue": "Existe, está",
+        "dica": "Forma del verbo ser en tercera persona del presente.",
+        "answer": "ES",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -3152,10 +3152,10 @@
         "arrow": "right"
       },
       {
-        "id": "ene",
-        "clue": "Letra N",
-        "dica": "Nombre de la letra que va antes de la eñe.",
-        "answer": "ENE",
+        "id": "set",
+        "clue": "Parte de tenis",
+        "dica": "Cada una de las partes en que se divide un partido de tenis.",
+        "answer": "SET",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 4,
@@ -3164,10 +3164,10 @@
         "arrow": "right"
       },
       {
-        "id": "ala",
-        "clue": "Para volar",
-        "dica": "Parte del cuerpo de aves e insectos que les permite volar.",
-        "answer": "ALA",
+        "id": "soy",
+        "clue": "Yo existo",
+        "dica": "Forma del verbo ser en primera persona.",
+        "answer": "SOY",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -3176,10 +3176,10 @@
         "arrow": "right"
       },
       {
-        "id": "da",
-        "clue": "Regala, entrega",
-        "dica": "Forma del verbo dar: él o ella ofrece algo a otra persona.",
-        "answer": "DA",
+        "id": "te",
+        "clue": "A ti",
+        "dica": "Pronombre de segunda persona, como en ... quiero mucho.",
+        "answer": "TE",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 5,
@@ -3188,10 +3188,10 @@
         "arrow": "right"
       },
       {
-        "id": "restar",
-        "clue": "Quitar números",
-        "dica": "Quitar una cantidad de otra.",
-        "answer": "RESTAR",
+        "id": "anotar",
+        "clue": "Marcar tanto",
+        "dica": "Conseguir un punto o un gol en un partido.",
+        "answer": "ANOTAR",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -3200,10 +3200,10 @@
         "arrow": "right"
       },
       {
-        "id": "visitar",
-        "clue": "Ir a ver a alguien",
-        "dica": "Ir a casa de una persona para verla.",
-        "answer": "VISITAR",
+        "id": "tigresa",
+        "clue": "Tigre hembra",
+        "dica": "Hembra del tigre.",
+        "answer": "TIGRESA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -3212,10 +3212,10 @@
         "arrow": "down"
       },
       {
-        "id": "ama",
-        "clue": "Siente cariño",
-        "dica": "Él o ella siente un cariño muy grande por alguien.",
-        "answer": "AMA",
+        "id": "ida",
+        "clue": "Viaje de salida",
+        "dica": "Acción de ir de un lugar a otro.",
+        "answer": "IDA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -3224,10 +3224,10 @@
         "arrow": "down"
       },
       {
-        "id": "ele",
-        "clue": "Letra L",
-        "dica": "Nombre de la letra que va después de la ka.",
-        "answer": "ELE",
+        "id": "son",
+        "clue": "Ellos existen",
+        "dica": "Forma del verbo ser en tercera persona del plural.",
+        "answer": "SON",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 2,
@@ -3236,10 +3236,10 @@
         "arrow": "down"
       },
       {
-        "id": "las",
-        "clue": "Artículo fem. pl.",
-        "dica": "Artículo que va antes de sustantivos femeninos plurales.",
-        "answer": "LAS",
+        "id": "les",
+        "clue": "A ellos",
+        "dica": "Pronombre de complemento indirecto en plural.",
+        "answer": "LES",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -3248,10 +3248,10 @@
         "arrow": "down"
       },
       {
-        "id": "as",
-        "clue": "Carta de un punto",
-        "dica": "Naipe que lleva el número uno; también, alguien muy hábil.",
-        "answer": "AS",
+        "id": "yo",
+        "clue": "Primera persona",
+        "dica": "Pronombre con el que una persona habla de sí misma.",
+        "answer": "YO",
         "direction": "vertical",
         "startRow": 6,
         "startCol": 3,
@@ -3260,10 +3260,10 @@
         "arrow": "down"
       },
       {
-        "id": "entre",
-        "clue": "En medio de",
-        "dica": "En el espacio que hay de una cosa a otra.",
-        "answer": "ENTRE",
+        "id": "datos",
+        "clue": "Cifras, hechos",
+        "dica": "Hechos o cifras que sirven para conocer algo.",
+        "answer": "DATOS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -3272,10 +3272,10 @@
         "arrow": "down"
       },
       {
-        "id": "ronda",
-        "clue": "Círculo cantando",
-        "dica": "Juego en que los niños giran tomados de la mano.",
-        "answer": "RONDA",
+        "id": "aleta",
+        "clue": "Remo del pez",
+        "dica": "Parte del pez que le sirve para nadar.",
+        "answer": "ALETA",
         "direction": "vertical",
         "startRow": 3,
         "startCol": 5,
@@ -3284,10 +3284,10 @@
         "arrow": "down"
       },
       {
-        "id": "pelear",
-        "clue": "Reñir",
-        "dica": "Discutir o luchar con alguien.",
-        "answer": "PELEAR",
+        "id": "crater",
+        "clue": "Boca de volcán",
+        "dica": "Abertura en la cima de un volcán.",
+        "answer": "CRATER",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 6,
@@ -4948,10 +4948,10 @@
     "cols": 8,
     "words": [
       {
-        "id": "tarjeta",
-        "clue": "Amarilla o roja",
-        "dica": "Cartón de color que el árbitro muestra al jugador.",
-        "answer": "TARJETA",
+        "id": "tocador",
+        "clue": "Mueble de espejo",
+        "dica": "Mueble con espejo para peinarse y arreglarse.",
+        "answer": "TOCADOR",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -4972,10 +4972,10 @@
         "arrow": "right"
       },
       {
-        "id": "les",
-        "clue": "A ellos",
-        "dica": "Pronombre de complemento indirecto en plural.",
-        "answer": "LES",
+        "id": "aro",
+        "clue": "Anillo de metal",
+        "dica": "Anillo de la canasta por donde pasa el balón.",
+        "answer": "ARO",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 5,
@@ -4984,10 +4984,10 @@
         "arrow": "right"
       },
       {
-        "id": "mapa",
-        "clue": "Dibujo del mundo",
-        "dica": "Dibujo que representa un territorio.",
-        "answer": "MAPA",
+        "id": "mira",
+        "clue": "Observa",
+        "dica": "Forma del verbo mirar: dirige la vista a algo.",
+        "answer": "MIRA",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -4996,10 +4996,10 @@
         "arrow": "right"
       },
       {
-        "id": "ji",
-        "clue": "Risita escrita",
-        "dica": "Sonido que representa una risa suave o pícara.",
-        "answer": "JI",
+        "id": "de",
+        "clue": "Indica origen",
+        "dica": "Preposición que señala procedencia, posesión o material.",
+        "answer": "DE",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 6,
@@ -5008,10 +5008,10 @@
         "arrow": "right"
       },
       {
-        "id": "amo",
-        "clue": "Dueño, patrón",
-        "dica": "Persona que es dueña de algo o que manda en una casa.",
-        "answer": "AMO",
+        "id": "ave",
+        "clue": "Animal con alas",
+        "dica": "Animal con plumas, pico y alas.",
+        "answer": "AVE",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -5020,10 +5020,10 @@
         "arrow": "right"
       },
       {
-        "id": "se",
-        "clue": "Él ... baña",
-        "dica": "Pronombre de tercera persona que indica acción sobre sí.",
-        "answer": "SE",
+        "id": "te",
+        "clue": "A ti",
+        "dica": "Pronombre de segunda persona, como en ... quiero mucho.",
+        "answer": "TE",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 5,
@@ -5032,10 +5032,10 @@
         "arrow": "right"
       },
       {
-        "id": "soldado",
-        "clue": "Sirve al ejército",
-        "dica": "Persona que forma parte del ejército.",
-        "answer": "SOLDADO",
+        "id": "sobrino",
+        "clue": "Hijo del hermano",
+        "dica": "Hijo de un hermano o de una hermana.",
+        "answer": "SOBRINO",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -5044,10 +5044,10 @@
         "arrow": "right"
       },
       {
-        "id": "labor",
-        "clue": "Trabajo",
-        "dica": "Tarea u obra que se realiza.",
-        "answer": "LABOR",
+        "id": "remar",
+        "clue": "Mover la barca",
+        "dica": "Hacer avanzar una barca con palas, a fuerza de brazos.",
+        "answer": "REMAR",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 3,
@@ -5056,10 +5056,10 @@
         "arrow": "right"
       },
       {
-        "id": "florero",
-        "clue": "Lleva flores",
-        "dica": "Vaso donde se ponen flores con agua.",
-        "answer": "FLORERO",
+        "id": "inodoro",
+        "clue": "Taza del baño",
+        "dica": "Aparato del baño con tanque de agua.",
+        "answer": "INODORO",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -5080,10 +5080,10 @@
         "arrow": "down"
       },
       {
-        "id": "alamo",
-        "clue": "Árbol alto",
-        "dica": "Árbol alto y delgado que crece cerca del agua.",
-        "answer": "ALAMO",
+        "id": "olivo",
+        "clue": "Da aceitunas",
+        "dica": "Árbol que da aceitunas.",
+        "answer": "OLIVO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -5092,10 +5092,10 @@
         "arrow": "down"
       },
       {
-        "id": "repollo",
-        "clue": "Col de hojas",
-        "dica": "Verdura de hojas apretadas en forma de bola.",
-        "answer": "REPOLLO",
+        "id": "cerebro",
+        "clue": "Órgano de la mente",
+        "dica": "Órgano dentro del cráneo que controla el cuerpo.",
+        "answer": "CEREBRO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -5104,10 +5104,10 @@
         "arrow": "down"
       },
       {
-        "id": "dar",
-        "clue": "Entregar",
-        "dica": "Entregar algo a otra persona.",
-        "answer": "DAR",
+        "id": "red",
+        "clue": "Malla de la cancha",
+        "dica": "Malla que divide la cancha de tenis o de voleibol.",
+        "answer": "RED",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 4,
@@ -5116,10 +5116,10 @@
         "arrow": "down"
       },
       {
-        "id": "el",
-        "clue": "Artículo masculino",
-        "dica": "Palabra que va antes de un sustantivo masculino singular.",
-        "answer": "EL",
+        "id": "da",
+        "clue": "Regala, entrega",
+        "dica": "Forma del verbo dar: él o ella ofrece algo a otra persona.",
+        "answer": "DA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -5128,10 +5128,10 @@
         "arrow": "down"
       },
       {
-        "id": "sabe",
-        "clue": "Conoce",
-        "dica": "Él o ella tiene conocimiento de algo.",
-        "answer": "SABE",
+        "id": "timo",
+        "clue": "Engaño",
+        "dica": "Estafa con la que se quita dinero a alguien.",
+        "answer": "TIMO",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 5,
@@ -5140,10 +5140,10 @@
         "arrow": "down"
       },
       {
-        "id": "tejedor",
-        "clue": "Hace telas",
-        "dica": "Persona que teje hilos para hacer telas.",
-        "answer": "TEJEDOR",
+        "id": "ordenar",
+        "clue": "Poner en su sitio",
+        "dica": "Colocar las cosas cada una en su lugar.",
+        "answer": "ORDENAR",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 6,
@@ -5152,10 +5152,10 @@
         "arrow": "down"
       },
       {
-        "id": "asi",
-        "clue": "De este modo",
-        "dica": "Adverbio que significa de esta manera.",
-        "answer": "ASI",
+        "id": "roe",
+        "clue": "Muerde de a poco",
+        "dica": "Él o ella muerde poco a poco, como el ratón con el queso.",
+        "answer": "ROE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 7,
@@ -5307,8 +5307,8 @@
       },
       {
         "id": "esgrima",
-        "clue": "Lucha con espada",
-        "dica": "Deporte de combate con espada, florete o sable.",
+        "clue": "Deporte olímpico",
+        "dica": "Deporte olímpico de toques con florete o sable y careta.",
         "answer": "ESGRIMA",
         "direction": "vertical",
         "startRow": 1,
@@ -5534,7 +5534,7 @@
       {
         "id": "copa",
         "clue": "Vaso con pie",
-        "dica": "Vaso con pie, usado para vino o agua.",
+        "dica": "Vaso con pie que se usa para beber agua o jugo.",
         "answer": "COPA",
         "direction": "vertical",
         "startRow": 1,
@@ -5936,10 +5936,10 @@
         "arrow": "right"
       },
       {
-        "id": "ver",
-        "clue": "Mirar",
-        "dica": "Percibir las cosas con los ojos.",
-        "answer": "VER",
+        "id": "upa",
+        "clue": "¡Arriba!",
+        "dica": "Interjección para levantar o alzar algo o a alguien.",
+        "answer": "UPA",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 5,
@@ -5960,10 +5960,10 @@
         "arrow": "right"
       },
       {
-        "id": "esa",
-        "clue": "Aquella",
-        "dica": "Demostrativo femenino que señala algo cercano al oyente.",
-        "answer": "ESA",
+        "id": "nos",
+        "clue": "Pronombre plural",
+        "dica": "Pronombre de primera persona del plural, como en ... vemos.",
+        "answer": "NOS",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 5,
@@ -5984,10 +5984,10 @@
         "arrow": "right"
       },
       {
-        "id": "pe",
-        "clue": "Letra P",
-        "dica": "Nombre de la letra que va después de la o.",
-        "answer": "PE",
+        "id": "me",
+        "clue": "A mí",
+        "dica": "Pronombre de primera persona, como en dame o ... gusta.",
+        "answer": "ME",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 6,
@@ -6044,10 +6044,10 @@
         "arrow": "right"
       },
       {
-        "id": "cascara",
-        "clue": "Piel de fruta",
-        "dica": "Capa dura o piel que cubre frutas y huevos.",
-        "answer": "CASCARA",
+        "id": "cascada",
+        "clue": "Caída de agua",
+        "dica": "Agua de un río que cae desde lo alto.",
+        "answer": "CASCADA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -6092,10 +6092,10 @@
         "arrow": "down"
       },
       {
-        "id": "ave",
-        "clue": "Animal con alas",
-        "dica": "Animal con plumas, pico y alas.",
-        "answer": "AVE",
+        "id": "aun",
+        "clue": "Todavía",
+        "dica": "Adverbio que indica que algo sigue pasando.",
+        "answer": "AUN",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -6106,7 +6106,7 @@
       {
         "id": "bar",
         "clue": "Cafetería",
-        "dica": "Local donde se sirven bebidas y comidas ligeras.",
+        "dica": "Local donde se sirven cafés, jugos y comidas ligeras.",
         "answer": "BAR",
         "direction": "vertical",
         "startRow": 5,
@@ -6116,10 +6116,10 @@
         "arrow": "down"
       },
       {
-        "id": "espada",
-        "clue": "Arma de esgrima",
-        "dica": "Arma larga de hoja de metal que se usa en esgrima.",
-        "answer": "ESPADA",
+        "id": "pomada",
+        "clue": "Crema curativa",
+        "dica": "Crema que se unta sobre la piel para curar.",
+        "answer": "POMADA",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 6,
@@ -6128,10 +6128,10 @@
         "arrow": "down"
       },
       {
-        "id": "trae",
-        "clue": "Lleva hacia acá",
-        "dica": "Él o ella acerca algo al lugar donde estamos.",
-        "answer": "TRAE",
+        "id": "base",
+        "clue": "Apoyo",
+        "dica": "Parte de abajo sobre la que algo se sostiene.",
+        "answer": "BASE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 7,
@@ -6260,7 +6260,7 @@
       {
         "id": "algodon",
         "clue": "Bolita blanca",
-        "dica": "Fibra blanca y suave para limpiar heridas.",
+        "dica": "Fibra blanca y suave que sale de una planta.",
         "answer": "ALGODON",
         "direction": "horizontal",
         "startRow": 7,
@@ -7998,7 +7998,7 @@
       {
         "id": "caracol",
         "clue": "Lleva su casa",
-        "dica": "Animal lento con concha en espiral.",
+        "dica": "Animal lento que lleva un caparazón en espiral.",
         "answer": "CARACOL",
         "direction": "vertical",
         "startRow": 1,
@@ -8081,8 +8081,8 @@
       },
       {
         "id": "corte",
-        "clue": "Herida, tajo",
-        "dica": "Separación hecha con algo afilado.",
+        "clue": "Peinado nuevo",
+        "dica": "Lo que hace el peluquero al recortar el cabello.",
         "answer": "CORTE",
         "direction": "vertical",
         "startRow": 3,
@@ -8364,10 +8364,10 @@
     "cols": 8,
     "words": [
       {
-        "id": "estuche",
-        "clue": "Guarda lápices",
-        "dica": "Cajita o bolsa para guardar los útiles.",
-        "answer": "ESTUCHE",
+        "id": "cosecha",
+        "clue": "Recoger frutos",
+        "dica": "Acción de recoger los frutos del campo.",
+        "answer": "COSECHA",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -8376,10 +8376,10 @@
         "arrow": "right"
       },
       {
-        "id": "mar",
-        "clue": "Agua salada",
-        "dica": "Gran extensión de agua salada.",
-        "answer": "MAR",
+        "id": "ese",
+        "clue": "Letra S",
+        "dica": "Nombre de la letra que va después de la erre.",
+        "answer": "ESE",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -8400,10 +8400,10 @@
         "arrow": "right"
       },
       {
-        "id": "platano",
-        "clue": "Fruta amarilla",
-        "dica": "Fruta alargada de cáscara amarilla, también banana.",
-        "answer": "PLATANO",
+        "id": "pantano",
+        "clue": "Tierra con lodo",
+        "dica": "Terreno inundado de agua quieta y barro.",
+        "answer": "PANTANO",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -8424,10 +8424,10 @@
         "arrow": "right"
       },
       {
-        "id": "torres",
-        "clue": "Edificios altos",
-        "dica": "Construcciones mucho más altas que anchas.",
-        "answer": "TORRES",
+        "id": "llaves",
+        "clue": "Abren la puerta",
+        "dica": "Piezas de metal que sirven para abrir cerraduras.",
+        "answer": "LLAVES",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -8436,10 +8436,10 @@
         "arrow": "right"
       },
       {
-        "id": "as",
-        "clue": "Carta de un punto",
-        "dica": "Naipe que lleva el número uno; también, alguien muy hábil.",
-        "answer": "AS",
+        "id": "le",
+        "clue": "A él, a ella",
+        "dica": "Pronombre que se usa como complemento indirecto.",
+        "answer": "LE",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -8460,10 +8460,10 @@
         "arrow": "right"
       },
       {
-        "id": "rojo",
-        "clue": "Color de sangre",
-        "dica": "Color como el del tomate maduro.",
-        "answer": "ROJO",
+        "id": "osar",
+        "clue": "Atreverse",
+        "dica": "Tener el valor de hacer algo.",
+        "answer": "OSAR",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -8484,10 +8484,10 @@
         "arrow": "right"
       },
       {
-        "id": "empatar",
-        "clue": "Igualar",
-        "dica": "Terminar un juego con el mismo marcador.",
-        "answer": "EMPATAR",
+        "id": "cepillo",
+        "clue": "Tiene cerdas",
+        "dica": "Utensilio con cerdas para limpiar o peinar.",
+        "answer": "CEPILLO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -8496,10 +8496,10 @@
         "arrow": "down"
       },
       {
-        "id": "sal",
-        "clue": "Hay en el mar",
-        "dica": "Mineral blanco que da sabor al mar y a la comida.",
-        "answer": "SAL",
+        "id": "osa",
+        "clue": "Mamá oso",
+        "dica": "Hembra de un animal grande y peludo del bosque.",
+        "answer": "OSA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -8508,10 +8508,10 @@
         "arrow": "down"
       },
       {
-        "id": "oso",
-        "clue": "Hiberna",
-        "dica": "Mamífero grande y peludo que duerme en invierno.",
-        "answer": "OSO",
+        "id": "les",
+        "clue": "A ellos",
+        "dica": "Pronombre de complemento indirecto en plural.",
+        "answer": "LES",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 2,
@@ -8520,10 +8520,10 @@
         "arrow": "down"
       },
       {
-        "id": "traer",
-        "clue": "Llevar hacia acá",
-        "dica": "Mover algo al lugar donde está quien habla.",
-        "answer": "TRAER",
+        "id": "senda",
+        "clue": "Sendero",
+        "dica": "Camino estrecho.",
+        "answer": "SENDA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -8532,10 +8532,10 @@
         "arrow": "down"
       },
       {
-        "id": "reo",
-        "clue": "Preso",
-        "dica": "Persona acusada o condenada por la justicia.",
-        "answer": "REO",
+        "id": "ver",
+        "clue": "Mirar",
+        "dica": "Percibir las cosas con los ojos.",
+        "answer": "VER",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 4,
@@ -8568,10 +8568,10 @@
         "arrow": "down"
       },
       {
-        "id": "eso",
-        "clue": "Aquello",
-        "dica": "Demostrativo neutro que señala una cosa o idea.",
-        "answer": "ESO",
+        "id": "aso",
+        "clue": "Cocino a la brasa",
+        "dica": "Forma del verbo asar en primera persona.",
+        "answer": "ASO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 7,
@@ -10046,7 +10046,7 @@
       {
         "id": "uva",
         "clue": "Fruta en racimo",
-        "dica": "Fruta pequeña que crece en racimos; da el vino.",
+        "dica": "Fruta pequeña y dulce que crece en racimos.",
         "answer": "UVA",
         "direction": "vertical",
         "startRow": 1,
@@ -10354,7 +10354,7 @@
       {
         "id": "uva",
         "clue": "Fruta en racimo",
-        "dica": "Fruta pequeña que crece en racimos; da el vino.",
+        "dica": "Fruta pequeña y dulce que crece en racimos.",
         "answer": "UVA",
         "direction": "horizontal",
         "startRow": 1,

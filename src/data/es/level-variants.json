@@ -436,7 +436,7 @@
       {
         "id": "bar",
         "clue": "Cafetería",
-        "dica": "Local donde se sirven bebidas y comidas ligeras.",
+        "dica": "Local donde se sirven cafés, jugos y comidas ligeras.",
         "answer": "BAR",
         "direction": "horizontal",
         "startRow": 3,
@@ -1026,10 +1026,10 @@
         "arrow": "right"
       },
       {
-        "id": "basta",
-        "clue": "¡Ya está bien!",
-        "dica": "Expresión para pedir que algo termine.",
-        "answer": "BASTA",
+        "id": "banda",
+        "clue": "Línea lateral",
+        "dica": "Línea que marca cada costado de la cancha.",
+        "answer": "BANDA",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -1038,10 +1038,10 @@
         "arrow": "right"
       },
       {
-        "id": "con",
-        "clue": "En compañía",
-        "dica": "Preposición que indica compañía o el medio para algo.",
-        "answer": "CON",
+        "id": "cal",
+        "clue": "Polvo blanco",
+        "dica": "Sustancia blanca que se usa para pintar paredes.",
+        "answer": "CAL",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 3,
@@ -1050,10 +1050,10 @@
         "arrow": "right"
       },
       {
-        "id": "elote",
-        "clue": "Choclo",
-        "dica": "Mazorca tierna de maíz que se come cocida.",
-        "answer": "ELOTE",
+        "id": "elite",
+        "clue": "Lo mejor",
+        "dica": "Grupo selecto de personas destacadas.",
+        "answer": "ELITE",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -1062,10 +1062,10 @@
         "arrow": "right"
       },
       {
-        "id": "robar",
-        "clue": "Hurtar",
-        "dica": "Quitar algo ajeno sin permiso.",
-        "answer": "ROBAR",
+        "id": "temor",
+        "clue": "Miedo",
+        "dica": "Sentimiento de inquietud ante un peligro.",
+        "answer": "TEMOR",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -1074,10 +1074,10 @@
         "arrow": "right"
       },
       {
-        "id": "ala",
-        "clue": "Para volar",
-        "dica": "Parte del cuerpo de aves e insectos que les permite volar.",
-        "answer": "ALA",
+        "id": "aso",
+        "clue": "Cocino a la brasa",
+        "dica": "Forma del verbo asar en primera persona.",
+        "answer": "ASO",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 3,
@@ -1086,10 +1086,10 @@
         "arrow": "right"
       },
       {
-        "id": "obrero",
-        "clue": "Peón de obra",
-        "dica": "Persona que hace un trabajo manual en una obra o fábrica.",
-        "answer": "OBRERO",
+        "id": "objeto",
+        "clue": "Cosa",
+        "dica": "Cualquier cosa material que se puede ver y tocar.",
+        "answer": "OBJETO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -1110,10 +1110,10 @@
         "arrow": "down"
       },
       {
-        "id": "lo",
-        "clue": "Artículo neutro",
-        "dica": "Artículo que acompaña adjetivos, como en hacer ... bueno.",
-        "answer": "LO",
+        "id": "le",
+        "clue": "A él, a ella",
+        "dica": "Pronombre que se usa como complemento indirecto.",
+        "answer": "LE",
         "direction": "vertical",
         "startRow": 4,
         "startCol": 2,
@@ -1122,10 +1122,10 @@
         "arrow": "down"
       },
       {
-        "id": "escoba",
-        "clue": "Para barrer",
-        "dica": "Utensilio con palo y cerdas para barrer.",
-        "answer": "ESCOBA",
+        "id": "encima",
+        "clue": "Sobre algo",
+        "dica": "En un lugar más alto, apoyado sobre otra cosa.",
+        "answer": "ENCIMA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -1134,10 +1134,10 @@
         "arrow": "down"
       },
       {
-        "id": "total",
-        "clue": "Suma final",
-        "dica": "Resultado de sumar todas las partes.",
-        "answer": "TOTAL",
+        "id": "datos",
+        "clue": "Cifras, hechos",
+        "dica": "Hechos o cifras que sirven para conocer algo.",
+        "answer": "DATOS",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 4,
@@ -1146,10 +1146,10 @@
         "arrow": "down"
       },
       {
-        "id": "manera",
-        "clue": "Modo, forma",
-        "dica": "Forma en que se hace algo.",
-        "answer": "MANERA",
+        "id": "salero",
+        "clue": "Guarda la sal",
+        "dica": "Recipiente pequeño de mesa para la sal.",
+        "answer": "SALERO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -2352,7 +2352,7 @@
       {
         "id": "bar",
         "clue": "Cafetería",
-        "dica": "Local donde se sirven bebidas y comidas ligeras.",
+        "dica": "Local donde se sirven cafés, jugos y comidas ligeras.",
         "answer": "BAR",
         "direction": "vertical",
         "startRow": 5,
@@ -3028,7 +3028,7 @@
       {
         "id": "copa",
         "clue": "Vaso con pie",
-        "dica": "Vaso con pie, usado para vino o agua.",
+        "dica": "Vaso con pie que se usa para beber agua o jugo.",
         "answer": "COPA",
         "direction": "horizontal",
         "startRow": 4,
@@ -3664,7 +3664,7 @@
       {
         "id": "caracol",
         "clue": "Lleva su casa",
-        "dica": "Animal lento con concha en espiral.",
+        "dica": "Animal lento que lleva un caparazón en espiral.",
         "answer": "CARACOL",
         "direction": "horizontal",
         "startRow": 1,
@@ -5114,7 +5114,7 @@
       {
         "id": "bar",
         "clue": "Cafetería",
-        "dica": "Local donde se sirven bebidas y comidas ligeras.",
+        "dica": "Local donde se sirven cafés, jugos y comidas ligeras.",
         "answer": "BAR",
         "direction": "horizontal",
         "startRow": 3,
@@ -6938,10 +6938,10 @@
     ],
     [
       {
-        "id": "cascara",
-        "clue": "Piel de fruta",
-        "dica": "Capa dura o piel que cubre frutas y huevos.",
-        "answer": "CASCARA",
+        "id": "cuchara",
+        "clue": "Para la sopa",
+        "dica": "Cubierto cóncavo para tomar líquidos.",
+        "answer": "CUCHARA",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -6950,10 +6950,10 @@
         "arrow": "right"
       },
       {
-        "id": "amo",
-        "clue": "Dueño, patrón",
-        "dica": "Persona que es dueña de algo o que manda en una casa.",
-        "answer": "AMO",
+        "id": "asa",
+        "clue": "Mango de taza",
+        "dica": "Parte curva de un objeto que sirve para agarrarlo.",
+        "answer": "ASA",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -6974,10 +6974,10 @@
         "arrow": "right"
       },
       {
-        "id": "sal",
-        "clue": "Hay en el mar",
-        "dica": "Mineral blanco que da sabor al mar y a la comida.",
-        "answer": "SAL",
+        "id": "pan",
+        "clue": "Sale del horno",
+        "dica": "Alimento horneado de harina, agua y levadura.",
+        "answer": "PAN",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -6998,10 +6998,10 @@
         "arrow": "right"
       },
       {
-        "id": "donar",
-        "clue": "Regalar",
-        "dica": "Dar algo sin pedir nada a cambio.",
-        "answer": "DONAR",
+        "id": "danar",
+        "clue": "Estropear",
+        "dica": "Causar daño o romper algo.",
+        "answer": "DANAR",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 3,
@@ -7010,10 +7010,10 @@
         "arrow": "right"
       },
       {
-        "id": "ata",
-        "clue": "Hace un nudo",
-        "dica": "Él o ella sujeta algo con una cuerda o cinta.",
-        "answer": "ATA",
+        "id": "tia",
+        "clue": "Hermana de mamá",
+        "dica": "Hermana del padre o de la madre.",
+        "answer": "TIA",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -7034,10 +7034,10 @@
         "arrow": "right"
       },
       {
-        "id": "dudar",
-        "clue": "No estar seguro",
-        "dica": "Tener dudas o no decidirse entre dos cosas.",
-        "answer": "DUDAR",
+        "id": "arder",
+        "clue": "Quemarse",
+        "dica": "Estar encendido o en llamas.",
+        "answer": "ARDER",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 1,
@@ -7046,10 +7046,10 @@
         "arrow": "right"
       },
       {
-        "id": "aso",
-        "clue": "Cocino a la brasa",
-        "dica": "Forma del verbo asar en primera persona.",
-        "answer": "ASO",
+        "id": "nao",
+        "clue": "Nave antigua",
+        "dica": "Barco grande de vela de otros siglos.",
+        "answer": "NAO",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -7070,10 +7070,10 @@
         "arrow": "right"
       },
       {
-        "id": "cascada",
-        "clue": "Caída de agua",
-        "dica": "Agua de un río que cae desde lo alto.",
-        "answer": "CASCADA",
+        "id": "capitan",
+        "clue": "Líder del equipo",
+        "dica": "Jugador que guía y representa a su equipo.",
+        "answer": "CAPITAN",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -7082,10 +7082,10 @@
         "arrow": "down"
       },
       {
-        "id": "ama",
-        "clue": "Siente cariño",
-        "dica": "Él o ella siente un cariño muy grande por alguien.",
-        "answer": "AMA",
+        "id": "usa",
+        "clue": "Utiliza",
+        "dica": "Él o ella emplea algo para un fin.",
+        "answer": "USA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -7094,10 +7094,10 @@
         "arrow": "down"
       },
       {
-        "id": "tus",
-        "clue": "Tuyos",
-        "dica": "Posesivo plural de segunda persona.",
-        "answer": "TUS",
+        "id": "ira",
+        "clue": "Enojo fuerte",
+        "dica": "Enfado muy grande.",
+        "answer": "IRA",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 2,
@@ -7106,10 +7106,10 @@
         "arrow": "down"
       },
       {
-        "id": "soldado",
-        "clue": "Sirve al ejército",
-        "dica": "Persona que forma parte del ejército.",
-        "answer": "SOLDADO",
+        "id": "candado",
+        "clue": "Cierra con llave",
+        "dica": "Cerradura suelta que se cuelga.",
+        "answer": "CANDADO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -7878,7 +7878,7 @@
       {
         "id": "copa",
         "clue": "Vaso con pie",
-        "dica": "Vaso con pie, usado para vino o agua.",
+        "dica": "Vaso con pie que se usa para beber agua o jugo.",
         "answer": "COPA",
         "direction": "horizontal",
         "startRow": 3,
@@ -8072,7 +8072,7 @@
       {
         "id": "caracol",
         "clue": "Lleva su casa",
-        "dica": "Animal lento con concha en espiral.",
+        "dica": "Animal lento que lleva un caparazón en espiral.",
         "answer": "CARACOL",
         "direction": "horizontal",
         "startRow": 1,
@@ -8448,7 +8448,7 @@
       {
         "id": "caracol",
         "clue": "Lleva su casa",
-        "dica": "Animal lento con concha en espiral.",
+        "dica": "Animal lento que lleva un caparazón en espiral.",
         "answer": "CARACOL",
         "direction": "vertical",
         "startRow": 1,
@@ -9081,8 +9081,8 @@
       },
       {
         "id": "sumo",
-        "clue": "Lucha japonesa",
-        "dica": "Lucha tradicional de Japón entre rivales muy pesados.",
+        "clue": "Grado máximo",
+        "dica": "Lo más alto que se puede llegar: con ___ cuidado",
         "answer": "SUMO",
         "direction": "horizontal",
         "startRow": 6,
@@ -10030,7 +10030,7 @@
       {
         "id": "bar",
         "clue": "Cafetería",
-        "dica": "Local donde se sirven bebidas y comidas ligeras.",
+        "dica": "Local donde se sirven cafés, jugos y comidas ligeras.",
         "answer": "BAR",
         "direction": "horizontal",
         "startRow": 7,
@@ -10040,10 +10040,10 @@
         "arrow": "right"
       },
       {
-        "id": "reo",
-        "clue": "Preso",
-        "dica": "Persona acusada o condenada por la justicia.",
-        "answer": "REO",
+        "id": "veo",
+        "clue": "Yo miro",
+        "dica": "Forma del verbo ver en primera persona.",
+        "answer": "VEO",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 5,
@@ -10382,10 +10382,10 @@
   "nubes-42": [
     [
       {
-        "id": "empresa",
-        "clue": "Compañía",
-        "dica": "Organización que produce bienes o servicios.",
-        "answer": "EMPRESA",
+        "id": "lagarto",
+        "clue": "Reptil verde",
+        "dica": "Reptil de cuatro patas y cola larga que toma sol.",
+        "answer": "LAGARTO",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -10394,10 +10394,10 @@
         "arrow": "right"
       },
       {
-        "id": "soler",
-        "clue": "Tener hábito",
-        "dica": "Tener costumbre de hacer algo.",
-        "answer": "SOLER",
+        "id": "idolo",
+        "clue": "Persona admirada",
+        "dica": "Persona a quien se admira mucho.",
+        "answer": "IDOLO",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -10406,10 +10406,10 @@
         "arrow": "right"
       },
       {
-        "id": "granada",
-        "clue": "Fruta de granos",
-        "dica": "Fruta de cáscara dura llena de granos rojos.",
-        "answer": "GRANADA",
+        "id": "billete",
+        "clue": "Dinero de papel",
+        "dica": "Papel impreso que vale como dinero.",
+        "answer": "BILLETE",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -10418,10 +10418,10 @@
         "arrow": "right"
       },
       {
-        "id": "rizo",
-        "clue": "Pelo enrulado",
-        "dica": "Mechón de pelo que forma una curva.",
-        "answer": "RIZO",
+        "id": "ropa",
+        "clue": "Prendas",
+        "dica": "Conjunto de prendas que se usan para vestir.",
+        "answer": "ROPA",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -10430,10 +10430,10 @@
         "arrow": "right"
       },
       {
-        "id": "ex",
-        "clue": "Antigua pareja",
-        "dica": "Persona que fue novio, novia o pareja antes.",
-        "answer": "EX",
+        "id": "en",
+        "clue": "Dentro de",
+        "dica": "Preposición que indica lugar, tiempo o modo.",
+        "answer": "EN",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 6,
@@ -10442,10 +10442,10 @@
         "arrow": "right"
       },
       {
-        "id": "ira",
-        "clue": "Enojo fuerte",
-        "dica": "Enfado muy grande.",
-        "answer": "IRA",
+        "id": "ese",
+        "clue": "Letra S",
+        "dica": "Nombre de la letra que va después de la erre.",
+        "answer": "ESE",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -10454,10 +10454,10 @@
         "arrow": "right"
       },
       {
-        "id": "aji",
-        "clue": "Chile picante",
-        "dica": "Fruto picante que se usa para dar sabor a las comidas.",
-        "answer": "AJI",
+        "id": "eme",
+        "clue": "Letra M",
+        "dica": "Nombre de la letra que va después de la ele.",
+        "answer": "EME",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 5,
@@ -10466,10 +10466,10 @@
         "arrow": "right"
       },
       {
-        "id": "señal",
-        "clue": "Indicio",
-        "dica": "Marca o signo que indica algo.",
-        "answer": "SEÑAL",
+        "id": "sanar",
+        "clue": "Recobrar salud",
+        "dica": "Recuperar la salud tras una enfermedad.",
+        "answer": "SANAR",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 3,
@@ -10478,10 +10478,10 @@
         "arrow": "right"
       },
       {
-        "id": "ay",
-        "clue": "Grito de dolor",
-        "dica": "Interjección que se dice cuando algo duele o da pena.",
-        "answer": "AY",
+        "id": "oh",
+        "clue": "¡Qué asombro!",
+        "dica": "Interjección de admiración o sorpresa.",
+        "answer": "OH",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 1,
@@ -10490,10 +10490,10 @@
         "arrow": "right"
       },
       {
-        "id": "hora",
-        "clue": "Sesenta minutos",
-        "dica": "Cada una de las veinticuatro partes del día.",
-        "answer": "HORA",
+        "id": "yeso",
+        "clue": "Cubre fractura",
+        "dica": "Cubierta dura que sujeta un hueso roto.",
+        "answer": "YESO",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 4,
@@ -10502,10 +10502,10 @@
         "arrow": "right"
       },
       {
-        "id": "esgrima",
-        "clue": "Lucha con espada",
-        "dica": "Deporte de combate con espada, florete o sable.",
-        "answer": "ESGRIMA",
+        "id": "librero",
+        "clue": "Para libros",
+        "dica": "Mueble con estantes para guardar libros.",
+        "answer": "LIBRERO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -10514,10 +10514,10 @@
         "arrow": "down"
       },
       {
-        "id": "morir",
-        "clue": "Dejar de vivir",
-        "dica": "Llegar al final de la vida.",
-        "answer": "MORIR",
+        "id": "adios",
+        "clue": "Despedida",
+        "dica": "Palabra que se dice al separarse de alguien.",
+        "answer": "ADIOS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -10526,10 +10526,10 @@
         "arrow": "down"
       },
       {
-        "id": "plazas",
-        "clue": "Espacios públicos",
-        "dica": "Lugares amplios y abiertos dentro de una ciudad.",
-        "answer": "PLAZAS",
+        "id": "golpes",
+        "clue": "Choques",
+        "dica": "Choques fuertes entre dos cosas.",
+        "answer": "GOLPES",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -10538,10 +10538,10 @@
         "arrow": "down"
       },
       {
-        "id": "reno",
-        "clue": "Tira el trineo",
-        "dica": "Ciervo del norte que tira de trineos.",
-        "answer": "RENO",
+        "id": "alla",
+        "clue": "A lo lejos",
+        "dica": "Adverbio que indica un lugar lejano.",
+        "answer": "ALLA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -10550,10 +10550,10 @@
         "arrow": "down"
       },
       {
-        "id": "eh",
-        "clue": "¡Oye!",
-        "dica": "Interjección para llamar la atención de alguien.",
-        "answer": "EH",
+        "id": "ay",
+        "clue": "Grito de dolor",
+        "dica": "Interjección que se dice cuando algo duele o da pena.",
+        "answer": "AY",
         "direction": "vertical",
         "startRow": 6,
         "startCol": 4,
@@ -10562,10 +10562,10 @@
         "arrow": "down"
       },
       {
-        "id": "era",
-        "clue": "Época larga",
-        "dica": "Período largo de la historia.",
-        "answer": "ERA",
+        "id": "roe",
+        "clue": "Muerde de a poco",
+        "dica": "Él o ella muerde poco a poco, como el ratón con el queso.",
+        "answer": "ROE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -10574,10 +10574,10 @@
         "arrow": "down"
       },
       {
-        "id": "año",
-        "clue": "Doce meses",
-        "dica": "Tiempo que tarda la Tierra en dar una vuelta al Sol.",
-        "answer": "AÑO",
+        "id": "ene",
+        "clue": "Letra N",
+        "dica": "Nombre de la letra que va antes de la eñe.",
+        "answer": "ENE",
         "direction": "vertical",
         "startRow": 5,
         "startCol": 5,
@@ -10586,10 +10586,10 @@
         "arrow": "down"
       },
       {
-        "id": "dejar",
-        "clue": "Soltar algo",
-        "dica": "Poner algo en un lugar y apartarse de ello.",
-        "answer": "DEJAR",
+        "id": "temas",
+        "clue": "Asuntos",
+        "dica": "Materias o cuestiones de las que se habla.",
+        "answer": "TEMAS",
         "direction": "vertical",
         "startRow": 3,
         "startCol": 6,
@@ -10598,10 +10598,10 @@
         "arrow": "down"
       },
       {
-        "id": "axila",
-        "clue": "Bajo el brazo",
-        "dica": "Hueco que hay debajo de la unión del brazo.",
-        "answer": "AXILA",
+        "id": "enero",
+        "clue": "Primer mes",
+        "dica": "El mes con que empieza el año.",
+        "answer": "ENERO",
         "direction": "vertical",
         "startRow": 3,
         "startCol": 7,
@@ -10869,8 +10869,8 @@
       },
       {
         "id": "rojo",
-        "clue": "Color de sangre",
-        "dica": "Color como el del tomate maduro.",
+        "clue": "Color del tomate",
+        "dica": "Color de las fresas maduras y del semáforo en alto.",
         "answer": "ROJO",
         "direction": "horizontal",
         "startRow": 3,
@@ -11844,7 +11844,7 @@
       {
         "id": "uva",
         "clue": "Fruta en racimo",
-        "dica": "Fruta pequeña que crece en racimos; da el vino.",
+        "dica": "Fruta pequeña y dulce que crece en racimos.",
         "answer": "UVA",
         "direction": "horizontal",
         "startRow": 4,
@@ -12268,10 +12268,10 @@
   "estrellas-47": [
     [
       {
-        "id": "sobres",
-        "clue": "Fundas de cartas",
-        "dica": "Envoltorios de papel donde se meten las cartas.",
-        "answer": "SOBRES",
+        "id": "social",
+        "clue": "De la sociedad",
+        "dica": "Que tiene que ver con la gente y cómo convive.",
+        "answer": "SOCIAL",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -12280,10 +12280,10 @@
         "arrow": "right"
       },
       {
-        "id": "esa",
-        "clue": "Aquella",
-        "dica": "Demostrativo femenino que señala algo cercano al oyente.",
-        "answer": "ESA",
+        "id": "eje",
+        "clue": "Línea de giro",
+        "dica": "Barra o línea alrededor de la cual algo gira.",
+        "answer": "EJE",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -12292,10 +12292,10 @@
         "arrow": "right"
       },
       {
-        "id": "das",
-        "clue": "Tú regalas",
-        "dica": "Forma del verbo dar en segunda persona.",
-        "answer": "DAS",
+        "id": "ven",
+        "clue": "Acércate tú",
+        "dica": "Forma del verbo venir para pedir que alguien llegue.",
+        "answer": "VEN",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 5,
@@ -12316,10 +12316,10 @@
         "arrow": "right"
       },
       {
-        "id": "raton",
-        "clue": "Come queso",
-        "dica": "Roedor pequeño que se esconde en agujeros.",
-        "answer": "RATON",
+        "id": "casar",
+        "clue": "Contraer boda",
+        "dica": "Unir en matrimonio.",
+        "answer": "CASAR",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 3,
@@ -12352,10 +12352,10 @@
         "arrow": "right"
       },
       {
-        "id": "arar",
-        "clue": "Labrar la tierra",
-        "dica": "Abrir surcos en el campo para sembrar.",
-        "answer": "ARAR",
+        "id": "arca",
+        "clue": "Baúl grande",
+        "dica": "Caja grande de madera con tapa.",
+        "answer": "ARCA",
         "direction": "horizontal",
         "startRow": 6,
         "startCol": 4,
@@ -12376,10 +12376,10 @@
         "arrow": "right"
       },
       {
-        "id": "he",
-        "clue": "Yo ... comido",
-        "dica": "Forma del verbo haber que se usa con yo.",
-        "answer": "HE",
+        "id": "el",
+        "clue": "Artículo masculino",
+        "dica": "Palabra que va antes de un sustantivo masculino singular.",
+        "answer": "EL",
         "direction": "horizontal",
         "startRow": 7,
         "startCol": 6,
@@ -12400,10 +12400,10 @@
         "arrow": "down"
       },
       {
-        "id": "oso",
-        "clue": "Hiberna",
-        "dica": "Mamífero grande y peludo que duerme en invierno.",
-        "answer": "OSO",
+        "id": "ojo",
+        "clue": "Órgano de la vista",
+        "dica": "Órgano con el que vemos lo que nos rodea.",
+        "answer": "OJO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -12424,10 +12424,10 @@
         "arrow": "down"
       },
       {
-        "id": "barra",
-        "clue": "Tubo de gimnasta",
-        "dica": "Tubo horizontal donde los gimnastas hacen ejercicios.",
-        "answer": "BARRA",
+        "id": "cerca",
+        "clue": "Rodea el terreno",
+        "dica": "Barrera que rodea un terreno o jardín.",
+        "answer": "CERCA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -12448,10 +12448,10 @@
         "arrow": "down"
       },
       {
-        "id": "editar",
-        "clue": "Corregir un texto",
-        "dica": "Revisar y cambiar un texto, foto o video antes de publicarlo.",
-        "answer": "EDITAR",
+        "id": "avisar",
+        "clue": "Advertir",
+        "dica": "Hacer saber algo a alguien con anticipación.",
+        "answer": "AVISAR",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
@@ -12460,10 +12460,10 @@
         "arrow": "down"
       },
       {
-        "id": "sano",
-        "clue": "Con salud",
-        "dica": "Que tiene buena salud.",
-        "answer": "SANO",
+        "id": "lena",
+        "clue": "Para la fogata",
+        "dica": "Trozos de madera que se queman para hacer fuego.",
+        "answer": "LENA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 6,
@@ -12472,10 +12472,10 @@
         "arrow": "down"
       },
       {
-        "id": "ah",
-        "clue": "Expresa sorpresa",
-        "dica": "Interjección que muestra asombro o que algo se entendió.",
-        "answer": "AH",
+        "id": "ce",
+        "clue": "Letra C",
+        "dica": "Nombre de la tercera letra del abecedario.",
+        "answer": "CE",
         "direction": "vertical",
         "startRow": 6,
         "startCol": 6,
@@ -12484,10 +12484,10 @@
         "arrow": "down"
       },
       {
-        "id": "sangre",
-        "clue": "Líquido rojo",
-        "dica": "Líquido rojo que corre por las venas.",
-        "answer": "SANGRE",
+        "id": "narval",
+        "clue": "Unicornio marino",
+        "dica": "Ballena del ártico con un largo colmillo.",
+        "answer": "NARVAL",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 7,
@@ -13388,7 +13388,7 @@
       {
         "id": "bar",
         "clue": "Cafetería",
-        "dica": "Local donde se sirven bebidas y comidas ligeras.",
+        "dica": "Local donde se sirven cafés, jugos y comidas ligeras.",
         "answer": "BAR",
         "direction": "vertical",
         "startRow": 5,
