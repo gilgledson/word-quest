@@ -12,11 +12,12 @@ import type { BoardSize, OnlineSeat, RoomRules } from "./online";
 
 /**
  * Quanto tempo a procura espera alguém de verdade antes de o rival do jogo entrar sozinho: sorteado
- * a cada procura entre o mínimo e o máximo (mais chance de achar uma pessoa, e a espera não fica
- * sempre igual).
+ * a cada procura entre o mínimo e o máximo (a espera não fica sempre igual). Curta de propósito:
+ * com 20 a 50 s, uns 60% desistiam antes do fim (28–29/11/2026), e com pouca gente online ao mesmo
+ * tempo a espera longa quase nunca achava uma pessoa.
  */
-export const SEARCH_MIN_MS = 20_000;
-export const SEARCH_MAX_MS = 50_000;
+export const SEARCH_MIN_MS = 8_000;
+export const SEARCH_MAX_MS = 12_000;
 export const searchWait = (rand: () => number = Math.random) =>
   SEARCH_MIN_MS + Math.round(rand() * (SEARCH_MAX_MS - SEARCH_MIN_MS));
 /** De quanto em quanto tempo quem espera confere se apareceu uma sala mais antiga que a sua. */

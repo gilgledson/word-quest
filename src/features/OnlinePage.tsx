@@ -1068,7 +1068,7 @@ function LiveMatch({ code }: { code: string }) {
 
 /**
  * "Procurar oponente": entra na sala pública mais antiga do idioma ou abre uma e espera. Sem ninguém
- * em `searchWait()` (de 20 a 50 s), a partida segue contra o rival do jogo com cara de jogador (ver game/matchmaking).
+ * em `searchWait()` (de 8 a 12 s), a partida segue contra o rival do jogo com cara de jogador (ver game/matchmaking).
  * Sair da tela (Cancelar ou voltar) tira a sala da lista e a apaga.
  */
 export function OnlineSearch() {
@@ -1233,7 +1233,7 @@ export function OnlineSearch() {
             }, SEARCH_POLL_MS),
           );
         poll();
-        // Ninguém de verdade na espera sorteada (20 a 50 s): o rival do jogo entra sozinho.
+        // Ninguém de verdade na espera sorteada (8 a 12 s): o rival do jogo entra sozinho.
         timers.push(
           window.setTimeout(async () => {
             if (!alive) return;
