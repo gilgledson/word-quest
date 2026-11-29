@@ -35,7 +35,10 @@ import {
 } from "./lib.js";
 import {
   closeWeekUpdates,
+  groupName,
+  leagueLangOf,
   nextSeat,
+  openKey,
   previousWeek,
   tierOf,
   weekOf,
@@ -110,8 +113,15 @@ export const roomNotices = onValueWritten(
       const count = await db
         .ref(`challengeCount/${index.add.entry.from}/${day}`)
         .transaction((n) => (n ?? 0) + 1);
-      if ((count.snapshot.val() ?? 0) > CHALLENGES_PER_DAY) {
-        logger.warn("desafios demais", { from: index.add.entry.from });
+      // Duelo só entre jogadores do mesmo idioma (as pistas são no idioma da sala).
+      const theirLang = (
+        await db.ref(`profiles/${index.add.uid}/lang`).get()
+      ).val();
+      const otherLang = theirLang && theirLang !== (after.lang ?? "pt");
+      if (otherLang || (count.snapshot.val() ?? 0) > CHALLENGES_PER_DAY) {
+        logger.warn(otherLang ? "desafio em outro idioma" : "desafios demais", {
+          from: index.add.entry.from,
+        });
         await db.ref(`rooms/${after.code}`).update({
           status: "abandoned",
           endedBy: ROOM_EXPIRED,
@@ -295,15 +305,19 @@ export const leagueJoin = onCall(async (request) => {
   ]);
   if (played.exists() && !closed.exists()) return { week, pending: true };
   const tier = tierOf(state.val() ?? undefined);
+  // Cada idioma tem os seus grupos: quem joga em espanhol só encontra quem joga em espanhol.
+  const lang = leagueLangOf(request.data?.lang);
   let taken;
-  await db.ref(`leagueOpen/${week}/${tier}`).transaction((open) => {
-    taken = nextSeat(open);
-    return taken;
-  });
-  const mine = { tier, group: String(taken.group) };
+  await db
+    .ref(`leagueOpen/${week}/${openKey(tier, lang)}`)
+    .transaction((open) => {
+      taken = nextSeat(open);
+      return taken;
+    });
+  const mine = { tier, group: groupName(lang, taken.group) };
   // Se duas chamadas correram juntas, vale o assento gravado primeiro.
   const result = await seatRef.transaction((current) => current ?? mine);
-  logger.info("liga: entrou", { tier, group: mine.group });
+  logger.info("liga: entrou", { tier, lang, group: mine.group });
   return { week, ...result.snapshot.val() };
 });
 

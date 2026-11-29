@@ -2935,3 +2935,6 @@ footer {
   background: #fff1e0;
   color: #7a4a10;
 }
+.player-actions > :only-child {
+  grid-column: 1 / -1;
+}

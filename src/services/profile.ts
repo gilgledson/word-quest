@@ -8,6 +8,7 @@ import { levels } from "../data/catalog";
 import { wordsFoundCount } from "../game/chest";
 import { leagueNow } from "../game/league";
 import { deviceCountry } from "../game/region";
+import { lang } from "../i18n";
 import {
   leagueAvailable,
   leagueBackend,
@@ -31,6 +32,7 @@ export function profileOf(p: Player, now = Date.now()): PublicProfileInput {
     week: cur.week,
     xp: cur.xp,
     ...(country ? { country } : {}),
+    lang: lang(),
     duelWins: Object.values(p.duels).filter((r) => r === "win").length,
     words: wordsFoundCount(p.wordsFound),
     levels: levels.filter((l) => (p.stars[l.id] ?? 0) > 0).length,

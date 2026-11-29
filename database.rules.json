@@ -129,6 +129,9 @@
         "country": {
           ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
         },
+        "lang": {
+          ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+        },
         "duelWins": {
           ".validate": "newData.isNumber() && newData.val() >= 0"
         },

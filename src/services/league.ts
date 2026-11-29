@@ -5,12 +5,15 @@
  */
 import {
   closeWeekUpdates,
+  groupName,
   nextSeat,
+  openKey,
   weekOf,
   type Tier,
   type WeekResult,
 } from "../../functions/league.js";
 import { leagueNow, markLeagueSent } from "../game/league";
+import { lang } from "../i18n";
 import type { Player } from "./repository";
 import { onlineConfigured } from "./firebaseConfig";
 import { track } from "./telemetry";
@@ -69,6 +72,8 @@ export interface PublicProfile {
   xp: number;
   /** País do aparelho (duas letras), se houver. */
   country?: string;
+  /** Idioma em que o jogador joga (o desafio só vale entre jogadores do mesmo idioma). */
+  lang?: "pt" | "en" | "es";
   duelWins: number;
   words: number;
   /** Fases da Aventura vencidas. */
@@ -217,9 +222,10 @@ export function memoryLeague(clock: () => number = Date.now) {
       const had = seats.get(`${week}/${uid}`);
       if (had) return copy(had);
       const tier = states.get(uid)?.tier ?? "bronze";
-      const taken = nextSeat(open.get(`${week}/${tier}`));
-      open.set(`${week}/${tier}`, taken);
-      const seat = { week, tier, group: String(taken.group) };
+      const key = `${week}/${openKey(tier, lang())}`;
+      const taken = nextSeat(open.get(key));
+      open.set(key, taken);
+      const seat = { week, tier, group: groupName(lang(), taken.group) };
       seats.set(`${week}/${uid}`, seat);
       return copy(seat);
     },

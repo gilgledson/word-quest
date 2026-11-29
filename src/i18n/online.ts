@@ -3,6 +3,8 @@ import { texts } from ".";
 /** Textos do duelo ao vivo (lobby, configuração, sala, aviso de partida em andamento). */
 export const onlineText = texts({
   pt: {
+    challengeOtherLang: (n: string, language: string) =>
+      `${n} joga em ${language}: o desafio só vale entre jogadores do mesmo idioma.`,
     pushOffer:
       "Receba um aviso no celular quando te desafiarem ou pedirem amizade.",
     pushEnable: "Ativar avisos",
@@ -203,6 +205,8 @@ export const onlineText = texts({
     end: "Encerrar",
   },
   en: {
+    challengeOtherLang: (n: string, language: string) =>
+      `${n} plays in ${language}: challenges only work between players of the same language.`,
     pushOffer:
       "Get a phone notification when someone challenges you or sends a friend request.",
     pushEnable: "Turn on notifications",
@@ -387,6 +391,8 @@ export const onlineText = texts({
     end: "End",
   },
   es: {
+    challengeOtherLang: (n: string, language: string) =>
+      `${n} juega en ${language}: el reto solo vale entre jugadores del mismo idioma.`,
     pushOffer:
       "Recibe un aviso en el celular cuando te reten o te envíen una solicitud de amistad.",
     pushEnable: "Activar avisos",

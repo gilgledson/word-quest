@@ -12,7 +12,8 @@ import {
 import { FramedAvatar } from "../components/FrameArt";
 import { avatarOf } from "../game/avatars";
 import { isFrameId } from "../game/frames";
-import { locale } from "../i18n";
+import { lang, locale } from "../i18n";
+import { onlineText as onlineT } from "../i18n/online";
 import { leagueT } from "../i18n/screens";
 import { playerT as t } from "../i18n/player";
 import type { LeagueEntry, PublicProfile } from "../services/league";
@@ -133,6 +134,9 @@ export function PlayerProfilePage() {
   };
 
   const name = profile?.name ?? row?.name ?? "";
+  // Duelo só entre jogadores do mesmo idioma (as pistas são no idioma de quem cria a sala).
+  const otherLang =
+    profile?.lang && profile.lang !== lang() ? profile.lang : undefined;
   const avatar = profile?.avatar ?? row?.avatar;
   const frameId = profile?.frame ?? row?.frame;
   const frame = isFrameId(frameId) ? frameId : undefined;
@@ -229,13 +233,15 @@ export function PlayerProfilePage() {
           )}
           {onlineAvailable() && uid && (
             <div className="player-actions">
-              <Link
-                className="button player-challenge"
-                to={challengeLink(uid, name)}
-                onClick={() => track("profile_challenge")}
-              >
-                <Swords size={20} aria-hidden="true" /> {t.challenge}
-              </Link>
+              {!otherLang && (
+                <Link
+                  className="button player-challenge"
+                  to={challengeLink(uid, name)}
+                  onClick={() => track("profile_challenge")}
+                >
+                  <Swords size={20} aria-hidden="true" /> {t.challenge}
+                </Link>
+              )}
               {bond === "friend" ? (
                 <button
                   type="button"
@@ -264,6 +270,11 @@ export function PlayerProfilePage() {
                 </button>
               )}
             </div>
+          )}
+          {otherLang && (
+            <p className="player-note small">
+              {t.otherLang(name, onlineT.langName[otherLang])}
+            </p>
           )}
           {justSent && bond === "sent" && (
             <p className="player-sent" role="status">

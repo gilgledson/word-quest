@@ -123,6 +123,21 @@ export function closeGroup(tier, rows) {
   });
 }
 
+/** Idiomas do jogo: cada um tem os seus grupos (as pistas e o duelo são no idioma do jogador). */
+export const LEAGUE_LANGS = ["pt", "en", "es"];
+/** Idioma válido (um desconhecido vira português). */
+export const leagueLangOf = (lang) =>
+  LEAGUE_LANGS.includes(lang) ? lang : "pt";
+/**
+ * Onde fica o grupo aberto da liga `tier` no idioma `lang`, dentro de `leagueOpen/{semana}`: o
+ * português continua em `{liga}` (como antes da separação); os outros em `{liga}-{idioma}`.
+ */
+export const openKey = (tier, lang) =>
+  leagueLangOf(lang) === "pt" ? tier : `${tier}-${leagueLangOf(lang)}`;
+/** Nome do grupo `n` no idioma `lang`: "3" em português (como antes), "en-3" e "es-3" nos outros. */
+export const groupName = (lang, n) =>
+  leagueLangOf(lang) === "pt" ? String(n) : `${leagueLangOf(lang)}-${n}`;
+
 /**
  * Próximo assento numa liga: entra no grupo aberto enquanto ele tem vaga; cheio, abre o seguinte.
  * `open` é o que está em `leagueOpen/{semana}/{liga}` (`{ group, count }`, ou nada no começo).
