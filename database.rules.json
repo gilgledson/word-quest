@@ -16,7 +16,7 @@
         ".read": "auth != null",
         "$code": {
           ".write": "auth != null && (!newData.exists() || (!data.exists() && newData.child('uid').val() === auth.uid))",
-          ".validate": "$code.matches(/^[A-Z2-9]{6}$/) && newData.hasChildren(['uid', 'createdAt']) && newData.child('createdAt').isNumber()"
+          ".validate": "$code.matches(/^[A-Z2-9]{6}$/) && newData.hasChildren(['uid', 'createdAt']) && newData.child('createdAt').isNumber() && (root.child('rooms/' + $code + '/lang').val() === $lang || (!root.child('rooms/' + $code + '/lang').exists() && $lang === 'pt'))"
         }
       }
     },

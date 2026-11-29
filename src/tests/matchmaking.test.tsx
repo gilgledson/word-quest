@@ -257,6 +257,20 @@ describe("tela de procurar oponente", () => {
     });
   });
 
+  it("a busca não entra em sala de outro idioma, mesmo listada no idioma do jogador", async () => {
+    await mem
+      .as("sofia")
+      .create({ ...waiting("SOF234", "sofia", "Sofía"), lang: "es" });
+    await mem
+      .as("sofia")
+      .list("pt", { code: "SOF234", uid: "sofia", createdAt: Date.now() });
+    open();
+    // Sem sala do mesmo idioma: abre a própria sala e fica procurando.
+    await vi.waitFor(() => expect(mem.rooms.size).toBe(2));
+    expect(mem.rooms.get("SOF234")!.guest).toBeUndefined();
+    expect(mem.rooms.get("SOF234")!.status).toBe("waiting");
+  });
+
   it("duelo de código de amigo sai na medição com origem código", async () => {
     await mem
       .as("bia")

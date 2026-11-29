@@ -1113,6 +1113,9 @@ export function OnlineSearch() {
         if (!entry || !alive) return null;
         entries = entries.filter((e) => e.code !== entry.code);
         await b.unlist(clang, entry.code).catch(() => {});
+        // Só entra em sala do mesmo idioma (as pistas são no idioma de quem criou).
+        const found = await b.peek(entry.code).catch(() => null);
+        if (!found || roomLang(found) !== clang) continue;
         const r = await b.join(entry.code, seatOf(uid, me));
         if (r.ok && r.room.host.uid !== uid && r.room.status === "playing")
           return r.room;
