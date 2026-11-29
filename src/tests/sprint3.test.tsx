@@ -91,8 +91,8 @@ describe("páginas secundárias", () => {
       screen.getByRole("heading", { name: "Aventura" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Duelos" })).toBeInTheDocument();
-    expect(box).toHaveTextContent("Fases1/25");
-    expect(box).toHaveTextContent("Estrelas3/75");
+    expect(box).toHaveTextContent("Fases1/50");
+    expect(box).toHaveTextContent("Estrelas3/150");
     expect(box).toHaveTextContent("Vitórias2");
     expect(box).toHaveTextContent("Empates1");
     expect(box).toHaveTextContent("Derrotas1");

@@ -5,13 +5,20 @@ destes scripts. Só entram no jogo grades **completas**, com pistas simples e du
 isoladas. A grade cresce um passo a cada mundo, até 8×8 (`LEVEL_GRIDS` em `src/game/engine/types.ts`); a 8×10 fica
 para os temas do Casual:
 
-| Mundo    | Fases | Grade (colunas×linhas) | Comando                                                 |
-| -------- | ----- | ---------------------- | ------------------------------------------------------- |
-| Vila     | 1–5   | 6×6                    | `--only 1,2,3,4,5 --rows 6 --cols 6 --reuse-short`      |
-| Floresta | 6–10  | 6×7                    | `--only 6,7,8,9,10 --rows 7 --cols 6 --reuse-short`     |
-| Deserto  | 11–15 | 7×7                    | `--only 11,12,13,14,15 --rows 7 --cols 7 --reuse-short` |
-| Reino    | 16–20 | 7×8                    | `--only 16,17,18,19,20 --rows 8 --cols 7 --reuse-short` |
-| Ilhas    | 21–25 | 8×8                    | `--only 21,22,23,24,25 --rows 8 --cols 8 --reuse-short` |
+| Mundo                    | Fases | Grade (colunas×linhas) | Comando                                                                         |
+| ------------------------ | ----- | ---------------------- | ------------------------------------------------------------------------------- |
+| Vila                     | 1–5   | 6×6                    | `--only 1,2,3,4,5 --rows 6 --cols 6 --reuse-short`                              |
+| Floresta                 | 6–10  | 6×7                    | `--only 6,7,8,9,10 --rows 7 --cols 6 --reuse-short`                             |
+| Deserto                  | 11–15 | 7×7                    | `--only 11,12,13,14,15 --rows 7 --cols 7 --reuse-short`                         |
+| Reino                    | 16–20 | 7×8                    | `--only 16,17,18,19,20 --rows 8 --cols 7 --reuse-short`                         |
+| Ilhas                    | 21–25 | 8×8                    | `--only 21,22,23,24,25 --rows 8 --cols 8 --reuse-short`                         |
+| Montanhas, Vulcão        | 26–35 | 8×8                    | `--only 26,...,35 --rows 8 --cols 8 --reuse-short --profile 2 --hard 2`         |
+| Oceano, Nuvens, Estrelas | 36–50 | 8×8                    | `--only 36,...,50 --rows 8 --cols 8 --reuse-short --profile 3 --hard 1 --mid 4` |
+
+Nos mundos 6 a 10 a grade fica em 8×8 e a dificuldade sobe pelo vocabulário. `--hard N` e `--mid N` trocam o
+mínimo de palavras do nível do perfil (e de nível 2 ou mais) que a grade precisa ter: o mínimo do perfil não cabe
+numa 8×8. Fase com mais de 12 palavras de até 3 letras foi refeita com `--two 4 --three 8`. O espanhol e o inglês
+usam o perfil 2 nas fases mais difíceis, porque têm poucas palavras de nível 3.
 
 Cada palavra tem duas pistas: a `pista` curta (cabe na casa da grade) e a `dica`, a pista completa do painel
 da palavra selecionada (até 70 caracteres, sem a resposta). `node scripts/apply-dicas.mjs dicas.txt` grava

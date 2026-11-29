@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROWS, COLS, setSize, makeMold, solve, rng } from "./lib/arrowword.mjs";
 import { validateClues } from "./check-clues.mjs";
-import { LANG, appData } from "./lib/lang.mjs";
+import { LANG, appData, scriptData } from "./lib/lang.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => {
@@ -69,15 +69,66 @@ const PROFILE = {
 // Cinco fases por mundo, na ordem do mapa.
 // Ids dos mundos de cada idioma (os mesmos de worlds.json): o inglês tem os seus.
 const WORLD_IDS = {
-  pt: ["vila", "floresta", "deserto", "reino", "ilhas"],
-  en: ["village", "forest", "desert", "kingdom", "islands"],
-  es: ["aldea", "bosque", "desierto", "castillo", "islas"],
+  pt: [
+    "vila",
+    "floresta",
+    "deserto",
+    "reino",
+    "ilhas",
+    "montanhas",
+    "vulcao",
+    "oceano",
+    "nuvens",
+    "estrelas",
+  ],
+  en: [
+    "village",
+    "forest",
+    "desert",
+    "kingdom",
+    "islands",
+    "peaks",
+    "volcano",
+    "ocean",
+    "clouds",
+    "stars",
+  ],
+  es: [
+    "aldea",
+    "bosque",
+    "desierto",
+    "castillo",
+    "islas",
+    "montanas",
+    "volcan",
+    "mar",
+    "nubes",
+    "estrellas",
+  ],
 }[LANG];
-const worldOf = (n) => WORLD_IDS[Math.min(4, Math.floor((n - 1) / 5))];
-const OBSCURE = new Set("URU GNU IPE OSA OVA FEL AVO UAI HUM EGO".split(" "));
+const worldOf = (n) =>
+  WORLD_IDS[Math.min(WORLD_IDS.length - 1, Math.floor((n - 1) / 5))];
+// Palavras que o gerador não sorteia: as obscuras abaixo e as da lista do idioma (scripts/data[/<idioma>]/
+// evitar.txt, uma por linha), marcadas na revisão de vocabulário por serem raras ou impróprias. Elas
+// continuam no catálogo: as grades antigas que já as usam seguem com pista e dica.
+const avoidFile = path.join(scriptData, "evitar.txt");
+const OBSCURE = new Set([
+  ..."URU GNU IPE OSA OVA FEL AVO UAI HUM EGO".split(" "),
+  ...(fs.existsSync(avoidFile)
+    ? fs
+        .readFileSync(avoidFile, "utf8")
+        .split("\n")
+        .map((w) => w.trim().toUpperCase())
+        .filter(Boolean)
+    : []),
+]);
 const { valid } = validateClues();
+// --dica-only: só palavras que já têm a pista completa (revisadas), para refazer uma fase sem trazer
+// palavras novas sem revisão.
 const all = new Map(
-  valid.filter((e) => !OBSCURE.has(e.word)).map((e) => [e.word, e]),
+  valid
+    .filter((e) => !OBSCURE.has(e.word) && (!args["dica-only"] || e.dica))
+    .map((e) => [e.word, e]),
 );
 console.log(
   `${all.size} palavras com pista`,
@@ -146,6 +197,10 @@ for (const n of only) {
       minHard: 0,
       minMid: 0,
     }),
+    // --hard/--mid: quantas palavras do nível do perfil (e de nível 2 ou mais) a grade precisa ter.
+    // Nas grades 8×8 (cerca de 14 palavras) o mínimo do perfil não cabe no vocabulário médio.
+    ...(args.hard !== undefined && { minHard: Number(args.hard) }),
+    ...(args.mid !== undefined && { minMid: Number(args.mid) }),
     mold: {
       ...base.mold,
       ...sizeMold,

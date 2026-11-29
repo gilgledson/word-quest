@@ -133,28 +133,33 @@ describe("Mapa de fases", () => {
       screen.getByRole("link", { name: /^Fase 6, disponível/ }),
     ).toHaveClass("current");
   });
-  it("são 5 mundos de 5 fases, numeradas de 1 a 25, cada um com a própria arte", () => {
+  it("são 10 mundos de 5 fases, numeradas de 1 a 50, cada um com a própria arte", () => {
     expect(maps.map((m) => m.id)).toEqual([
       "vila",
       "floresta",
       "deserto",
       "reino",
       "ilhas",
+      "montanhas",
+      "vulcao",
+      "oceano",
+      "nuvens",
+      "estrelas",
     ]);
     expect(levels.map((l) => l.number)).toEqual(
-      Array.from({ length: 25 }, (_, i) => i + 1),
+      Array.from({ length: 50 }, (_, i) => i + 1),
     );
     for (const m of maps) {
       expect(worldLevels(m.id)).toHaveLength(5);
       expect(fs.existsSync(`public${m.art}`)).toBe(true);
     }
-    expect(new Set(maps.map((m) => m.art)).size).toBe(5);
+    expect(new Set(maps.map((m) => m.art)).size).toBe(10);
   });
   it("o último mundo avisa que vêm novos mundos e volta ao anterior", () => {
-    open({}, "ilhas");
+    open({}, "estrelas");
     expect(screen.getByText("Novos mundos")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Reino dos Sábios/ }),
-    ).toHaveAttribute("href", "/map/reino");
+      screen.getByRole("link", { name: /Reino das Nuvens/ }),
+    ).toHaveAttribute("href", "/map/nuvens");
   });
 });

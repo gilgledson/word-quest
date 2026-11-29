@@ -28,5 +28,35 @@
     "nome": "Islands of Wonder",
     "art": "/art/map-islands-v1.jpg",
     "start": "Set sail"
+  },
+  {
+    "id": "peaks",
+    "nome": "Frosty Peaks",
+    "art": "/art/map-mountains-v1.jpg",
+    "start": "Up the mountains"
+  },
+  {
+    "id": "volcano",
+    "nome": "Blazing Volcano",
+    "art": "/art/map-volcano-v1.jpg",
+    "start": "Into the volcano"
+  },
+  {
+    "id": "ocean",
+    "nome": "Sunken City",
+    "art": "/art/map-ocean-v1.jpg",
+    "start": "Dive in"
+  },
+  {
+    "id": "clouds",
+    "nome": "Cloud Kingdom",
+    "art": "/art/map-clouds-v1.jpg",
+    "start": "Up to the clouds"
+  },
+  {
+    "id": "stars",
+    "nome": "Star Station",
+    "art": "/art/map-stars-v1.jpg",
+    "start": "To the stars"
   }
 ]

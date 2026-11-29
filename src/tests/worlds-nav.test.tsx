@@ -68,7 +68,7 @@ describe("Navegação entre os mundos", () => {
     expect(where()).toBe("/map");
   });
   it("mundos fora da ordem também voltam: do último ao primeiro, passo a passo", () => {
-    open("/map/ilhas", {});
+    open(maps.at(-1)!.path, {});
     for (const prev of [...maps].reverse().slice(1)) {
       fireEvent.click(
         screen.getByRole("link", { name: new RegExp(prev.nome) }),

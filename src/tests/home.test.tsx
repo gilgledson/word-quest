@@ -149,7 +149,7 @@ it("a trilha mostra as fases do mundo atual: vencidas, a de agora e as que falta
   ]);
   expect(steps[3]).toHaveAttribute("aria-current", "step");
   expect(screen.getByText("Fase 4 de 5")).toBeInTheDocument();
-  expect(screen.getByText("Aventura: 3/25 fases")).toBeInTheDocument();
+  expect(screen.getByText("Aventura: 3/50 fases")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /Baú fechado/ })).toBeVisible();
   expect(
     screen.getByRole("link", { name: /Continuar aventura/ }),
@@ -182,7 +182,7 @@ it("com a Aventura toda vencida não aparece fase inexistente: o último mundo c
     </MemoryRouter>,
   );
   expect(screen.getByText("Aventura completa!")).toBeInTheDocument();
-  expect(screen.getByText("Aventura: 25/25 fases")).toBeInTheDocument();
+  expect(screen.getByText("Aventura: 50/50 fases")).toBeInTheDocument();
   expect(
     screen
       .getAllByRole("listitem", { name: /^Fase \d/ })
