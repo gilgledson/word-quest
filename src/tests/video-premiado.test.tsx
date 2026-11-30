@@ -10,7 +10,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { today } from "../data/catalog";
 import { Shop } from "../features/Shop";
-import { HomeShopCard, HomeVideoCard } from "../features/HomeCards";
+import { HomeVideoButton } from "../features/HomeCards";
 import { ResultSheet } from "../features/puzzle/ResultSheet";
 import { opponentById } from "../game/opponents";
 import {
@@ -337,37 +337,28 @@ describe("Botões na loja", () => {
   });
 });
 
-describe("Cards da tela inicial", () => {
-  const renderCards = () =>
+describe("Botão flutuante do vídeo na tela inicial", () => {
+  const renderButton = () =>
     render(
       <MemoryRouter>
-        <HomeVideoCard />
-        <HomeShopCard />
+        <HomeVideoButton />
       </MemoryRouter>,
     );
-  it("sem vídeo carregado: só o card da loja, que leva à loja", async () => {
+  it("sem vídeo carregado, não aparece", async () => {
     flagOff();
     setAdDriver(fakeDriver());
-    renderCards();
+    const { container } = renderButton();
     await act(async () => {});
-    expect(
-      screen.queryByRole("region", { name: "Ganhe moedas grátis" }),
-    ).toBeNull();
-    expect(
-      screen.getByRole("link", { name: /Loja: novidades e itens/ }),
-    ).toHaveAttribute("href", "/loja");
+    expect(container).toBeEmptyDOMElement();
   });
-  it("com vídeo pronto: 'Ganhe moedas grátis' e Assistir credita (place home)", async () => {
+  it("com vídeo pronto: '+30' credita (place home) e o balão avisa", async () => {
     flagOn();
     setAdDriver(fakeDriver({ earned: true }));
-    renderCards();
+    renderButton();
     const watch = await screen.findByRole("button", {
       name: /Assistir vídeo: \+30/,
     });
-    expect(
-      screen.getByRole("region", { name: "Ganhe moedas grátis" }),
-    ).toHaveTextContent("Assista a um vídeo");
-    expect(watch).toHaveTextContent("Assistir");
+    expect(watch).toHaveTextContent("+30");
     expect(events("rewarded_offer_shown")[0].params).toEqual({ place: "home" });
     await act(async () => {
       fireEvent.click(watch);
@@ -377,20 +368,18 @@ describe("Cards da tela inicial", () => {
       place: "home",
       coins: 30,
     });
-    expect(await screen.findByText("+30 moedas!")).toBeInTheDocument();
+    expect(await screen.findByRole("status")).toHaveTextContent("+30 moedas!");
   });
-  it("o card do vídeo some quando o limite do dia acaba", async () => {
+  it("some quando o limite do dia acaba", async () => {
     flagOn();
     setAdDriver(fakeDriver());
     usePlayer.setState({
       player: { ...base(0), rewarded: { date: today(), count: 5 } },
     });
-    renderCards();
+    renderButton();
     await act(async () => {});
     await act(async () => {});
-    expect(
-      screen.queryByRole("region", { name: "Ganhe moedas grátis" }),
-    ).toBeNull();
+    expect(screen.queryByRole("button", { name: /vídeo/i })).toBeNull();
   });
 });
 
