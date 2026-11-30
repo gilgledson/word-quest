@@ -24,6 +24,7 @@ import { canOffer, startRewarded, useRewarded } from "../services/rewardedAds";
 export const SHOP_ART: Record<ItemId, string> = {
   curinga: "/art/loja/curinga.webp",
   vogal: "/art/loja/vogais.webp",
+  maonova: "/art/loja/mao-nova.webp",
 };
 
 /** Arte do item: a peça dourada do curinga ou as vogais em peças azuis. */

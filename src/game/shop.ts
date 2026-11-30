@@ -2,7 +2,7 @@ import type { Player } from "../services/repository";
 import { gameText } from "../i18n/game";
 
 /** Itens da loja: comprados com moedas, guardados no inventário e usados na vez do jogador. */
-export type ItemId = "curinga" | "vogal";
+export type ItemId = "curinga" | "vogal" | "maonova";
 export interface ShopItem {
   id: ItemId;
   nome: string;
@@ -42,6 +42,20 @@ export const SHOP_ITEMS: ShopItem[] = [
     },
     preco: 40,
     usos: 5,
+  },
+  {
+    id: "maonova",
+    get nome() {
+      return gameText.shop.maonova.nome;
+    },
+    get texto() {
+      return gameText.shop.maonova.texto;
+    },
+    get resumo() {
+      return gameText.shop.maonova.resumo;
+    },
+    preco: 50,
+    usos: 3,
   },
 ];
 export const VOWELS = ["A", "E", "I", "O", "U"];

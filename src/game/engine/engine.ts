@@ -120,6 +120,14 @@ export class PuzzleEngine {
     const next = this.rack.swap(s, ids, focus);
     return next && this.refresh({ ...next, swapped: true }, focus);
   }
+  /**
+   * Item da loja "Mão nova": troca todas as peças do banco de uma vez. Não conta como a troca da vez
+   * (a troca normal continua disponível).
+   */
+  newHand(s: Session, focus?: PuzzleWord) {
+    const next = this.rack.newHand(s, focus);
+    return next && this.refresh(next, focus);
+  }
   /** Item da loja: curinga extra no banco. */
   addJoker(s: Session, focus?: PuzzleWord) {
     const next = this.rack.addJoker(s);

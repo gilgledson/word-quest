@@ -54,7 +54,7 @@ export interface Player {
   /** Tabuleiro em uso na partida (um dos comprados); ausente = o tabuleiro de sempre. */
   board?: string;
   /** Itens da loja no inventário (usos restantes de cada um). */
-  items?: Partial<Record<"curinga" | "vogal", number>>;
+  items?: Partial<Record<"curinga" | "vogal" | "maonova", number>>;
   /** Apostas reservadas em duelos ao vivo ainda não acertados (código da sala → moedas). */
   wagers?: Record<string, number>;
   /**

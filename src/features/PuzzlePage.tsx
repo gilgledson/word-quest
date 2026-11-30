@@ -1055,6 +1055,7 @@ export function Duel({
   const itemCounts = {
     curinga: itemCount(player, "curinga"),
     vogal: itemCount(player, "vogal"),
+    maonova: itemCount(player, "maonova"),
   };
   // Compra rápida: dentro da folha de itens, sem sair do tabuleiro (vale também no duelo ao vivo).
   const quickBuy = (id: ItemId) => {
@@ -1082,6 +1083,20 @@ export function Duel({
     track("item_used", { item: "curinga" });
     sfx("hint");
     setMessage(MT.jokerAdded);
+  };
+  const applyNewHand = () => {
+    const next = mine && !complete ? engine.newHand(session, word) : undefined;
+    setItemsOpen(false);
+    if (!next) {
+      setMessage(MT.noNewHand);
+      sfx("error");
+      return;
+    }
+    const swapped = next.rack.filter((id) => !session.rack.includes(id)).length;
+    commit(next, 0, (p) => spendItem(p, "maonova"));
+    track("item_used", { item: "maonova", swapped });
+    sfx("hint");
+    setMessage(MT.newHandDone(swapped));
   };
   const applyVowel = (letter: string) => {
     const next =
@@ -1460,7 +1475,11 @@ export function Duel({
             animated={player.animations}
             fxEnabled={prefs.enabled}
             pendingCount={pendingCount}
-            itemsCount={tutorial ? 0 : itemCounts.curinga + itemCounts.vogal}
+            itemsCount={
+              tutorial
+                ? 0
+                : itemCounts.curinga + itemCounts.vogal + itemCounts.maonova
+            }
             showItems={!tutorial}
             onItems={() => setItemsOpen(true)}
             spotlight={spotlight?.id}
@@ -1509,6 +1528,8 @@ export function Duel({
           counts={itemCounts}
           vowels={engine.takeable(session, VOWELS)}
           canJoker={!!engine.addJoker(session)}
+          canNewHand={!!engine.newHand(session)}
+          onNewHand={applyNewHand}
           animated={prefs.enabled}
           coins={player.coins}
           onBuy={quickBuy}

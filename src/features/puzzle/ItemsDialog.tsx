@@ -17,6 +17,9 @@ interface Props {
   vowels: string[];
   /** O curinga cabe agora (há como abrir espaço no banco). */
   canJoker: boolean;
+  /** A Mão nova consegue trocar alguma peça agora (há letras novas na reserva). */
+  canNewHand: boolean;
+  onNewHand: () => void;
   animated: boolean;
   /** Saldo do jogador: a compra rápida acontece aqui mesmo, sem sair da partida. */
   coins: number;
@@ -58,12 +61,14 @@ function BuyBox({
 
 /**
  * "Compra rápida": folha que sobe de baixo na vez do jogador, com a grade e o banco ainda à vista.
- * Compra curinga e kit de vogais com moedas e usa na hora (só as vogais que a grade precisa ficam azuis).
+ * Compra curinga, kit de vogais e Mão nova com moedas e usa na hora (só as vogais que a grade precisa ficam azuis).
  */
 export function ItemsDialog({
   counts,
   vowels,
   canJoker,
+  canNewHand,
+  onNewHand,
   animated,
   coins,
   onBuy,
@@ -72,7 +77,7 @@ export function ItemsDialog({
   onVowel,
   onCancel,
 }: Props) {
-  const [joker, kit] = SHOP_ITEMS;
+  const [joker, kit, hand] = SHOP_ITEMS;
   return (
     <motion.div
       className="items-backdrop"
@@ -162,6 +167,28 @@ export function ItemsDialog({
                 {vowels.length ? MT.vowelLegend : MT.noVowelsNeeded}
               </small>
             </>
+          )}
+        </section>
+        <section className="items-row" aria-label={hand.nome}>
+          <img src="/art/loja/mao-nova.webp" alt="" aria-hidden="true" />
+          <div className="items-info">
+            <h3>{hand.nome}</h3>
+            <p>{hand.resumo}</p>
+            <span className="items-owned">
+              {MT.youHave} <b>{counts.maonova}</b>
+            </span>
+          </div>
+          <BuyBox item={hand} coins={coins} onBuy={onBuy} />
+          {counts.maonova > 0 && (
+            <button
+              type="button"
+              className="button primary items-use"
+              aria-label={MT.useNewHand}
+              disabled={!canNewHand}
+              onClick={onNewHand}
+            >
+              {MT.useNewHand}
+            </button>
           )}
         </section>
         {shopLink && (

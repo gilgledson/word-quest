@@ -56,6 +56,12 @@ const shopPt = {
       "5 usos. Em cada um, você escolhe uma vogal que a grade ainda precisa e ela vem para o seu banco.",
     resumo: "Escolha uma vogal que a grade ainda precisa.",
   },
+  maonova: {
+    nome: "Mão nova",
+    texto:
+      "3 usos. Troca de uma vez todas as peças do seu banco por letras que a grade ainda precisa.",
+    resumo: "Troca todas as peças do banco de uma vez.",
+  },
 };
 type ShopTexts = typeof shopPt;
 
@@ -169,6 +175,12 @@ export const gameText = texts({
           "5 uses. Each time, pick a vowel the grid still needs and it lands in your rack.",
         resumo: "Pick a vowel the grid still needs.",
       },
+      maonova: {
+        nome: "New hand",
+        texto:
+          "3 uses. Swaps every tile in your rack at once for letters the grid still needs.",
+        resumo: "Swap your whole rack at once.",
+      },
     },
     avatars: {
       jogador: "Explorer",
@@ -272,6 +284,12 @@ export const gameText = texts({
         texto:
           "5 usos. En cada uno, eliges una vocal que el tablero todavía necesita y llega a tu atril.",
         resumo: "Elige una vocal que el tablero todavía necesita.",
+      },
+      maonova: {
+        nome: "Mano nueva",
+        texto:
+          "3 usos. Cambia de una vez todas las fichas de tu atril por letras que el tablero todavía necesita.",
+        resumo: "Cambia todo tu atril de una vez.",
       },
     },
     avatars: {
