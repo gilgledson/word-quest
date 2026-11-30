@@ -119,6 +119,8 @@ export interface Player {
   leagueTier?: "bronze" | "prata" | "ouro" | "cristal" | "diamante";
   /** Última semana cujo resultado da liga já foi mostrado e pago. */
   leagueSeen?: string;
+  /** Até quando (ms) vale o dobro de XP da liga comprado na liga (ver game/league). */
+  xpBoostUntil?: number;
 }
 export interface PlayAccount {
   name: string;

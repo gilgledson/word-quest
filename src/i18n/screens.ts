@@ -1204,6 +1204,15 @@ export const leagueT = texts({
     loading: "Carregando a liga…",
     place: (n: number) => `Você está em ${n}º`,
     seeLeague: "Ver liga",
+    boostBuyLabel: (price: number) =>
+      `Comprar dobro de XP por 1 hora: ${price} moedas`,
+    boostShort: (min: number) => `2× ${min}min`,
+    boostNeed: (n: number) => `Faltam ${n} moedas`,
+    boostChip: "2× XP",
+    boostMore: "+1h",
+    boostExtendLabel: (min: number, price: number) =>
+      `Mais 1 hora de dobro de XP (faltam ${min} min): ${price} moedas`,
+    boostActiveTag: (min: number) => `2× ativo · ${min} min`,
     cardJoin: "Jogue para entrar na liga",
     weekOver: "Fim da semana",
     resultUp: "Você subiu para a",
@@ -1250,6 +1259,15 @@ export const leagueT = texts({
     loading: "Loading the league…",
     place: (n: number) => `You're ${enOrdinal(n)}`,
     seeLeague: "View league",
+    boostBuyLabel: (price: number) =>
+      `Buy double XP for 1 hour: ${price} coins`,
+    boostShort: (min: number) => `2× ${min}min`,
+    boostNeed: (n: number) => `${n} more coins needed`,
+    boostChip: "2× XP",
+    boostMore: "+1h",
+    boostExtendLabel: (min: number, price: number) =>
+      `1 more hour of double XP (${min} min left): ${price} coins`,
+    boostActiveTag: (min: number) => `2× on · ${min} min`,
     cardJoin: "Play to join the league",
     weekOver: "Week over",
     resultUp: "You moved up to",
@@ -1297,6 +1315,15 @@ export const leagueT = texts({
     loading: "Cargando la liga…",
     place: (n: number) => `Vas en el puesto ${n}`,
     seeLeague: "Ver liga",
+    boostBuyLabel: (price: number) =>
+      `Comprar XP doble por 1 hora: ${price} monedas`,
+    boostShort: (min: number) => `2× ${min}min`,
+    boostNeed: (n: number) => `Faltan ${n} monedas`,
+    boostChip: "2× XP",
+    boostMore: "+1h",
+    boostExtendLabel: (min: number, price: number) =>
+      `1 hora más de XP doble (quedan ${min} min): ${price} monedas`,
+    boostActiveTag: (min: number) => `2× activo · ${min} min`,
     cardJoin: "Juega para entrar a la liga",
     weekOver: "Fin de la semana",
     resultUp: "Subiste a la",

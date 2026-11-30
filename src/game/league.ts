@@ -64,11 +64,36 @@ export function leagueNow(p: Player, now = Date.now()): LeagueProgress {
   return p.league?.week === week ? p.league : { week, xp: 0, sent: 0 };
 }
 
-/** Soma `xp` ao progresso da semana de `now`. */
+/** Dobro de XP da liga, comprado com moedas: vale por um tempo a partir da compra. */
+export const XP_BOOST = {
+  price: 120,
+  ms: 60 * 60 * 1000,
+  factor: 2,
+} as const;
+
+/** Quanto tempo de dobro de XP ainda resta (0 = desligado). */
+export const boostLeft = (p: Player, now = Date.now()) =>
+  Math.max(0, (p.xpBoostUntil ?? 0) - now);
+
+/**
+ * Compra o dobro de XP: tira as moedas e liga (ou estende, se já estava ligado) por XP_BOOST.ms.
+ * Sem moedas suficientes, nada muda.
+ */
+export function buyXpBoost(p: Player, now = Date.now()): Player {
+  if (p.coins < XP_BOOST.price) return p;
+  return {
+    ...p,
+    coins: p.coins - XP_BOOST.price,
+    xpBoostUntil: Math.max(now, p.xpBoostUntil ?? 0) + XP_BOOST.ms,
+  };
+}
+
+/** Soma `xp` ao progresso da semana de `now` (em dobro com o dobro de XP ligado). */
 export function addLeagueXp(p: Player, xp: number, now = Date.now()): Player {
   if (xp <= 0) return p;
   const cur = leagueNow(p, now);
-  return { ...p, league: { ...cur, xp: cur.xp + xp } };
+  const gain = boostLeft(p, now) > 0 ? xp * XP_BOOST.factor : xp;
+  return { ...p, league: { ...cur, xp: cur.xp + gain } };
 }
 
 /** XP da semana ainda não enviado ao servidor. */

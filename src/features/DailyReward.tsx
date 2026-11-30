@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 import { useState } from "react";
 import { BellRing, Check, Lock } from "lucide-react";
 import { motion } from "motion/react";
@@ -36,6 +37,7 @@ export function DailyRewardFlow() {
   );
   const animated = player.animations;
   const claim = () => {
+    coinSource("diario_login");
     update((p) => claimReward(p, date));
     playSfx(player.sound, "win");
     buzz(player.vibration, "win");

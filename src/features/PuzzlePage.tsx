@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { currentFrame, type FrameId } from "../game/frames";
 import { BOARD_FRAME_INSET, boardArt, currentBoard } from "../game/boards";
@@ -720,8 +721,9 @@ export function Duel({
     next: Session,
     cost = 0,
     before: (p: typeof player) => typeof player = (p) => p,
-  ) =>
-    update((p) =>
+  ) => {
+    coinSource("partida");
+    return update((p) =>
       settleSession(before(p), next, cost, {
         engine,
         puzzleId: puzzle.id,
@@ -732,6 +734,7 @@ export function Duel({
         date,
       }),
     );
+  };
   /** Casas das palavras que a jogada fechou (para o "+N" da palavra inteira). */
   const closedCells = (before: Session, after: Session) => {
     const had = new Set(engine.solved(before).map((w) => w.id));
@@ -1062,6 +1065,7 @@ export function Duel({
       sfx("error");
       return;
     }
+    coinSource("loja_item");
     update((p) => buyItem(p, id));
     sfx("buy");
     track("item_bought", { item: id, price: item.preco, source: "partida" });

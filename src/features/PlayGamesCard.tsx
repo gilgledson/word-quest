@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { Gamepad2, Medal, Trophy } from "lucide-react";
@@ -77,7 +78,10 @@ export function PlayGamesSync() {
     void loadCloudSave().then((text) => {
       if (!alive || text === undefined) return;
       const cloud = parseCloud(text);
-      if (cloud) usePlayer.getState().update((p) => mergeCloud(p, cloud));
+      if (cloud) {
+        coinSource("nuvem");
+        usePlayer.getState().update((p) => mergeCloud(p, cloud));
+      }
       setInCloud(text);
     });
     return () => {

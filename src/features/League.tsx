@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useState } from "react";
+import { coinSource } from "../services/coinFlow";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -8,6 +9,7 @@ import {
   Sparkles,
   Swords,
   UserCheck,
+  Zap,
   UserPlus,
 } from "lucide-react";
 import { motion } from "motion/react";
@@ -22,11 +24,12 @@ import {
   type Tier,
   type WeekResult,
 } from "../../functions/league.js";
+import { CoinIcon } from "../components/CoinIcon";
 import { FramedAvatar } from "../components/FrameArt";
 import { today } from "../data/catalog";
 import { avatarOf } from "../game/avatars";
 import { isFrameId } from "../game/frames";
-import { leagueNow } from "../game/league";
+import { XP_BOOST, buyXpBoost, leagueNow } from "../game/league";
 import { rewardOf } from "../game/loginReward";
 import {
   claimLeagueResult,
@@ -92,6 +95,7 @@ export async function refreshLeague() {
     await syncLeague(deps);
     const state = await server.state();
     let result: WeekResult | undefined;
+    coinSource("liga");
     deps.update((p) => {
       const claimed = claimLeagueResult(p, state);
       result = claimed.result;
@@ -200,6 +204,78 @@ function Emblem({ tier, size }: { tier: Tier; size: number }) {
   );
 }
 
+/** Minutos de dobro de XP que faltam (atualiza sozinho a cada 20 s enquanto está ligado). */
+function useBoostMinutes() {
+  const until = usePlayer((s) => s.player.xpBoostUntil ?? 0);
+  const [, tick] = useState(0);
+  const left = Math.max(0, until - Date.now());
+  const on = left > 0;
+  useEffect(() => {
+    if (!on) return;
+    const timer = window.setInterval(() => tick((n) => n + 1), 20_000);
+    return () => window.clearInterval(timer);
+  }, [on]);
+  return left > 0 ? Math.ceil(left / 60_000) : 0;
+}
+
+/**
+ * Botão "2× XP" no cartão da liga (referência: docs/referencias/liga-dobro-xp-chatgpt.png): por
+ * XP_BOOST.price moedas, todo XP vale o dobro por 1 hora. Ligado, fica roxo com o tempo que falta e
+ * o toque compra mais 1 hora. Sem moedas, o toque só avisa quanto falta.
+ */
+export function XpBoostButton() {
+  const coins = usePlayer((s) => s.player.coins);
+  const update = usePlayer((s) => s.update);
+  const minutes = useBoostMinutes();
+  const short = coins < XP_BOOST.price;
+  const [note, setNote] = useState("");
+  useEffect(() => {
+    if (!note) return;
+    const timer = window.setTimeout(() => setNote(""), 2500);
+    return () => window.clearTimeout(timer);
+  }, [note]);
+  const buy = () => {
+    if (short) {
+      setNote(t.boostNeed(XP_BOOST.price - coins));
+      return;
+    }
+    coinSource("dobro_xp");
+    update((p) => buyXpBoost(p));
+    track("xp_boost_bought", {
+      price: XP_BOOST.price,
+      extend: minutes > 0 ? 1 : 0,
+    });
+  };
+  return (
+    <span className="xp-boost-slot">
+      <button
+        type="button"
+        className={`xp-boost-btn ${minutes ? "on" : ""} ${short ? "short" : ""}`}
+        aria-label={
+          minutes
+            ? t.boostExtendLabel(minutes, XP_BOOST.price)
+            : t.boostBuyLabel(XP_BOOST.price)
+        }
+        onClick={buy}
+      >
+        <Zap size={16} fill="currentColor" aria-hidden="true" />
+        {minutes ? (
+          <>
+            {t.boostShort(minutes)} <small>{t.boostMore}</small>
+          </>
+        ) : (
+          <>
+            {t.boostChip} <CoinIcon size={16} /> {XP_BOOST.price}
+          </>
+        )}
+      </button>
+      <span className="xp-boost-note" role="status">
+        {note}
+      </span>
+    </span>
+  );
+}
+
 /** Tela /liga: as ligas, a regra da semana, o tempo que falta e a classificação do grupo. */
 export function LeaguePage() {
   const player = usePlayer((s) => s.player);
@@ -219,36 +295,58 @@ export function LeaguePage() {
   const down = tier === "bronze" ? 0 : demoteCount(size);
   // Desafiar e pedir amizade direto na linha (sem abrir o perfil): o grupo é do mesmo idioma.
   const actions = onlineAvailable();
+  const boostMin = useBoostMinutes();
+  // O placar rola por dentro: ao abrir (e quando o grupo chega), a linha "Você" aparece no meio.
+  const listRef = useRef<HTMLOListElement>(null);
+  const mineAt = rows.findIndex((r) => r.mine);
+  useEffect(() => {
+    const list = listRef.current;
+    const mine = list?.querySelector<HTMLElement>(".league-row.mine");
+    if (!list || !mine || list.scrollHeight <= list.clientHeight) return;
+    const from = list.getBoundingClientRect();
+    const at = mine.getBoundingClientRect();
+    list.scrollTop += at.top - from.top - (list.clientHeight - at.height) / 2;
+  }, [mineAt, rows.length]);
   return (
     <div className="league-page">
       <div className="page-heading league-heading">
         <h1>{t.title}</h1>
       </div>
-      <ol className="league-tiers" aria-label={t.tiersLabel}>
-        {TIERS.map((id) => (
-          <li
-            key={id}
-            className={id === tier ? "current" : ""}
-            aria-current={id === tier ? "true" : undefined}
-          >
-            <Emblem tier={id} size={56} />
-            <span>{t.tiers[id]}</span>
-          </li>
-        ))}
-      </ol>
-      <section className="league-info" aria-label={t.current}>
-        <Emblem tier={tier} size={64} />
-        <h2>{t.league(t.tiers[tier])}</h2>
-        <p>
-          {tier === "diamante"
-            ? t.topLeague
-            : t.topRise(size ? promoteCount(size) : 10, t.tiers[tierUp(tier)])}
-        </p>
-        <span className="league-ends">
-          <Clock3 size={16} aria-hidden="true" />{" "}
-          {t.endsIn(weekEnd(cur.week) - now)}
-        </span>
-      </section>
+      <div className="league-head">
+        <ol className="league-tiers" aria-label={t.tiersLabel}>
+          {TIERS.map((id) => (
+            <li
+              key={id}
+              className={id === tier ? "current" : ""}
+              aria-current={id === tier ? "true" : undefined}
+            >
+              <Emblem tier={id} size={56} />
+              <span>{t.tiers[id]}</span>
+            </li>
+          ))}
+        </ol>
+        <section className="league-info" aria-label={t.current}>
+          <Emblem tier={tier} size={64} />
+          <span className="league-info-text">
+            <h2>{t.league(t.tiers[tier])}</h2>
+            <p>
+              {tier === "diamante"
+                ? t.topLeague
+                : t.topRise(
+                    size ? promoteCount(size) : 10,
+                    t.tiers[tierUp(tier)],
+                  )}
+            </p>
+          </span>
+          <span className="league-info-side">
+            <span className="league-ends">
+              <Clock3 size={16} aria-hidden="true" />{" "}
+              {t.endsIn(weekEnd(cur.week) - now)}
+            </span>
+            {(rows.length > 0 || cur.xp > 0) && <XpBoostButton />}
+          </span>
+        </section>
+      </div>
       <section
         className={`league-board ${actions ? "has-actions" : ""}`}
         aria-label={t.groupLabel}
@@ -271,7 +369,7 @@ export function LeaguePage() {
               <span>{t.player}</span>
               <span>{t.xp}</span>
             </div>
-            <ol className="league-rows">
+            <ol className="league-rows" ref={listRef}>
               {rows.map((r, i) => {
                 const rank = i + 1;
                 const frame = isFrameId(r.frame) ? r.frame : undefined;
@@ -301,11 +399,21 @@ export function LeaguePage() {
                         <FramedAvatar
                           opponent={avatarOf(r.avatar)}
                           // Com moldura, o rosto encolhe para a arte (maior que ele) caber na coluna.
-                          size={frame ? 23 : 30}
+                          size={frame ? 30 : 40}
                           frame={frame}
                         />
                         <span className="league-name">
                           {r.mine ? t.you : r.name}
+                          {r.mine && boostMin > 0 && (
+                            <span className="league-boost-tag">
+                              <Zap
+                                size={12}
+                                fill="currentColor"
+                                aria-hidden="true"
+                              />{" "}
+                              {t.boostActiveTag(boostMin)}
+                            </span>
+                          )}
                         </span>
                         <span className="league-xp">{t.xpValue(r.xp)}</span>
                       </Link>
@@ -314,7 +422,8 @@ export function LeaguePage() {
                     {rank === up && rank < size && r.xp > 0 && (
                       <li className="league-zone-row">
                         <span className="league-zone promo">
-                          <ArrowUp size={14} aria-hidden="true" /> {t.promo}
+                          <ArrowUp size={16} aria-hidden="true" /> {t.promo}{" "}
+                          <ArrowUp size={16} aria-hidden="true" />
                         </span>
                       </li>
                     )}
@@ -399,6 +508,7 @@ export function LeagueHomeCard() {
   // A posição só vale com o grupo lido do servidor (sozinho, o jogador seria sempre o 1º).
   const rows = entries.length ? standings(entries, me, player, now) : [];
   const rank = rows.findIndex((r) => r.mine) + 1;
+  const boostMin = useBoostMinutes();
   const rivals = <LeagueRivals rows={rows} week={cur.week} />;
   return (
     <section
@@ -415,17 +525,25 @@ export function LeagueHomeCard() {
               : cur.xp > 0
                 ? t.xpValue(cur.xp)
                 : t.cardJoin}
-            {(rank > 0 || cur.xp > 0) && (
-              <span className="league-card-ends">
+            {boostMin > 0 ? (
+              <span className="league-card-boost on">
                 {" · "}
-                <Clock3 size={13} aria-hidden="true" />{" "}
-                <span className="sr-only">
-                  {t.endsShort(weekEnd(cur.week) - now)}
-                </span>
-                <span aria-hidden="true">
-                  {t.leftShort(weekEnd(cur.week) - now)}
-                </span>
+                <Zap size={13} fill="currentColor" aria-hidden="true" />{" "}
+                {t.boostShort(boostMin)}
               </span>
+            ) : (
+              (rank > 0 || cur.xp > 0) && (
+                <span className="league-card-ends">
+                  {" · "}
+                  <Clock3 size={13} aria-hidden="true" />{" "}
+                  <span className="sr-only">
+                    {t.endsShort(weekEnd(cur.week) - now)}
+                  </span>
+                  <span aria-hidden="true">
+                    {t.leftShort(weekEnd(cur.week) - now)}
+                  </span>
+                </span>
+              )
             )}
           </small>
         </span>

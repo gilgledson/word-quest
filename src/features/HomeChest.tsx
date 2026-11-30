@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 import { useState } from "react";
 import { ChestReward } from "../components/ChestReward";
 import { chestPrize, chestsReady, wordsToNextChest } from "../game/chest";
@@ -37,6 +38,7 @@ export function HomeChest({ words }: { words: number }) {
   const open = () => {
     if (!ready) return;
     const coins = chestPrize(opened);
+    coinSource("bau");
     update((p) =>
       // Confere de novo dentro da atualização: dois toques seguidos não pagam duas vezes.
       chestsReady(words, p.chestsOpened ?? 0) > 0

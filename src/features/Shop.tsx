@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ShopAvatars, ShopBoards, ShopFrames } from "./ShopFrames";
@@ -58,6 +59,7 @@ export function Shop() {
   const buy = (id: ItemId) => {
     const item = SHOP_ITEMS.find((i) => i.id === id)!;
     if (player.coins < item.preco) return;
+    coinSource("loja_item");
     update((p) => buyItem(p, id));
     playSfx(player.sound, "buy");
     track("item_bought", { item: id, price: item.preco });
