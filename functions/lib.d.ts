@@ -10,7 +10,8 @@ export interface Notice {
     | "challenge"
     | "declined"
     | "friendRequest"
-    | "friendAccepted";
+    | "friendAccepted"
+    | "leaguePassed";
   code: string;
   rival: string;
   /** Para onde o toque no aviso leva (padrão: a sala `/online/{code}`). */
@@ -27,6 +28,7 @@ export const ROOM_DECLINED: string;
 export const CHALLENGES_PER_DAY: number;
 export const FRIEND_REQUESTS_PER_DAY: number;
 export const FRIENDS_ROUTE: string;
+export const LEAGUE_ROUTE: string;
 export function friendLinkAction(
   before: unknown,
   after: unknown,

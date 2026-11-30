@@ -78,6 +78,30 @@ export function rankGroup(rows) {
     );
 }
 
+/** Avisos "fulano passou você na liga" que cada jogador recebe por dia (no máximo). */
+export const PASSED_NOTICES_PER_DAY = 2;
+
+/**
+ * Quem o jogador `uid` acabou de ultrapassar no grupo quando a linha dele foi de `before` para
+ * `after` ({ xp, at }; `before` vazio = acabou de entrar): os outros com XP que estavam à frente
+ * dele e agora ficaram atrás, na ordem da classificação. `rows` são as linhas do grupo (a dele pode
+ * estar ou não).
+ */
+export function passedBy(uid, before, after, rows) {
+  if (scoreOf(after?.xp) <= scoreOf(before?.xp)) return [];
+  const others = rows.filter((r) => r.uid !== uid && scoreOf(r.xp) > 0);
+  const ahead = (mine) => {
+    const ranked = rankGroup([...others, { uid, ...mine }]);
+    const at = ranked.findIndex((r) => r.uid === uid);
+    return new Set(ranked.slice(0, at).map((r) => r.uid));
+  };
+  const was = ahead({ xp: before?.xp ?? 0, at: before?.at });
+  const now = ahead({ xp: after.xp, at: after.at });
+  return rankGroup(others)
+    .map((r) => r.uid)
+    .filter((id) => was.has(id) && !now.has(id));
+}
+
 /**
  * Fecha um grupo da liga `tier`: para cada jogador, a posição, a nova liga, se subiu ("up"), desceu
  * ("down") ou ficou ("stay"), e as moedas ganhas.

@@ -11,7 +11,9 @@
  *
  * Ligas semanais (docs/planos/ligas-semanais.md; regras puras em league.js):
  * - `leagueJoin`: põe o jogador num grupo da liga dele na semana (uma vez por semana);
- * - `leagueClose`: toda segunda 00:05 UTC fecha a semana anterior (quem sobe, quem desce, moedas).
+ * - `leagueClose`: toda segunda 00:05 UTC fecha a semana anterior (quem sobe, quem desce, moedas);
+ * - `leaguePassedNotice`: quando o XP de alguém sobe, avisa quem ele acabou de ultrapassar no grupo
+ *   ("fulano passou você na liga!"), no máximo PASSED_NOTICES_PER_DAY avisos por jogador por dia.
  */
 import { setGlobalOptions } from "firebase-functions/v2";
 import { onValueCreated, onValueWritten } from "firebase-functions/v2/database";
@@ -25,6 +27,7 @@ import {
   CHALLENGES_PER_DAY,
   FRIEND_REQUESTS_PER_DAY,
   FRIENDS_ROUTE,
+  LEAGUE_ROUTE,
   ROOM_EXPIRED,
   ROOM_TIMEOUT,
   challengeIndex,
@@ -39,6 +42,8 @@ import {
   leagueLangOf,
   nextSeat,
   openKey,
+  passedBy,
+  PASSED_NOTICES_PER_DAY,
   previousWeek,
   tierOf,
   weekOf,
@@ -336,6 +341,13 @@ export const leagueClose = onSchedule(
     for (let i = 0; i < entries.length; i += 500)
       await db.ref().update(Object.fromEntries(entries.slice(i, i + 500)));
     logger.info("liga: semana fechada", { week, players: entries.length });
+    // Contagem dos avisos de ultrapassagem: só a do dia vale; os dias anteriores saem aqui.
+    const counts = (await db.ref("leaguePassedCount").get()).val() ?? {};
+    const stale = {};
+    for (const [who, days] of Object.entries(counts))
+      for (const day of Object.keys(days ?? {}))
+        if (day !== today()) stale[`leaguePassedCount/${who}/${day}`] = null;
+    if (Object.keys(stale).length) await db.ref().update(stale);
     // Apaga as semanas antigas (os resultados já estão em leagueState).
     let old = week;
     for (let i = 0; i < KEEP_WEEKS; i++) old = previousWeek(old);
@@ -345,5 +357,45 @@ export const leagueClose = onSchedule(
         [`leagueSeat/${old}`]: null,
         [`leagueOpen/${old}`]: null,
       });
+  },
+);
+
+/**
+ * Aviso de ultrapassagem na liga: quando a linha de um jogador sobe de XP, quem ele passou no grupo
+ * recebe "fulano passou você na liga!". Cada jogador recebe no máximo PASSED_NOTICES_PER_DAY por
+ * dia (dia UTC); quem não tem aparelho com aviso ligado não gasta o limite.
+ */
+export const leaguePassedNotice = onValueWritten(
+  { ref: "/leagues/{week}/{tier}/{group}/{uid}", instance: INSTANCE },
+  async (event) => {
+    const { week, tier, group, uid } = event.params;
+    const before = event.data.before.val();
+    const after = event.data.after.val();
+    if (!after) return;
+    const db = getDatabase();
+    const rows = Object.entries(
+      (await db.ref(`leagues/${week}/${tier}/${group}`).get()).val() ?? {},
+    ).map(([id, r]) => ({ uid: id, xp: r?.xp, at: r?.at }));
+    const passed = passedBy(uid, before, after, rows);
+    if (!passed.length) return;
+    const name = String(after.name ?? "").trim() || "?";
+    for (const victim of passed) {
+      const tokens = await db.ref(`push/${victim}`).get();
+      if (!tokens.exists()) continue;
+      const count = await db
+        .ref(`leaguePassedCount/${victim}/${today()}`)
+        .transaction((n) =>
+          (n ?? 0) >= PASSED_NOTICES_PER_DAY ? undefined : (n ?? 0) + 1,
+        );
+      if (!count.committed) continue;
+      await notify({
+        uid: victim,
+        kind: "leaguePassed",
+        // Mesma chave na semana: um aviso novo substitui o anterior na bandeja.
+        code: `liga-${week}`,
+        rival: name,
+        route: LEAGUE_ROUTE,
+      });
+    }
   },
 );

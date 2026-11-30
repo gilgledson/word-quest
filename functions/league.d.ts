@@ -32,6 +32,13 @@ export function tierDown(tier: string | undefined): Tier;
 export function promoteCount(n: number): number;
 export function demoteCount(n: number): number;
 export function rankGroup<T extends LeagueRow>(rows: T[]): T[];
+export const PASSED_NOTICES_PER_DAY: number;
+export function passedBy(
+  uid: string,
+  before: { xp?: number; at?: number } | null | undefined,
+  after: { xp?: number; at?: number },
+  rows: LeagueRow[],
+): string[];
 export function closeGroup(
   tier: string | undefined,
   rows: LeagueRow[],
