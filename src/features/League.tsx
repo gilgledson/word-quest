@@ -1,6 +1,15 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUp, Clock3, Sparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  Clock3,
+  Sparkles,
+  Swords,
+  UserCheck,
+  UserPlus,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { create } from "zustand";
 import {
@@ -28,12 +37,15 @@ import {
 } from "../services/league";
 import type { Player } from "../services/repository";
 import { buzz } from "../services/haptics";
+import { onlineAvailable } from "../services/online";
 import { syncProfile } from "../services/profile";
 import { playSfx } from "../services/sound";
 import { track } from "../services/telemetry";
 import { usePlayer } from "../stores/player";
 import { leagueT as t } from "../i18n/screens";
 import { playerT } from "../i18n/player";
+import { challengeLink } from "./Friends";
+import { befriend, useBond } from "./friendActions";
 
 /**
  * Ligas semanais (plano: docs/planos/ligas-semanais.md; referência:
@@ -205,6 +217,8 @@ export function LeaguePage() {
   const size = rows.length;
   const up = tier === "diamante" ? 0 : promoteCount(size);
   const down = tier === "bronze" ? 0 : demoteCount(size);
+  // Desafiar e pedir amizade direto na linha (sem abrir o perfil): o grupo é do mesmo idioma.
+  const actions = onlineAvailable();
   return (
     <div className="league-page">
       <div className="page-heading league-heading">
@@ -235,7 +249,10 @@ export function LeaguePage() {
           {t.endsIn(weekEnd(cur.week) - now)}
         </span>
       </section>
-      <section className="league-board" aria-label={t.groupLabel}>
+      <section
+        className={`league-board ${actions ? "has-actions" : ""}`}
+        aria-label={t.groupLabel}
+      >
         {!rows.length ? (
           <p className="league-empty">
             {status === "loading"
@@ -292,6 +309,7 @@ export function LeaguePage() {
                         </span>
                         <span className="league-xp">{t.xpValue(r.xp)}</span>
                       </Link>
+                      {actions && !r.mine && <RowActions row={r} />}
                     </li>
                     {rank === up && rank < size && r.xp > 0 && (
                       <li className="league-zone-row">
@@ -314,7 +332,64 @@ export function LeaguePage() {
   );
 }
 
-/** Card da liga na tela inicial: emblema, posição, tempo que falta e "Ver liga". */
+/** Desafiar e pedir amizade na linha de outro jogador do ranking. */
+function RowActions({ row }: { row: LeagueEntry }) {
+  const bond = useBond(row.uid);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const ask = async () => {
+    setBusy(true);
+    setFailed(false);
+    try {
+      await befriend(row.uid, "league");
+    } catch {
+      setFailed(true);
+    }
+    setBusy(false);
+  };
+  const done = bond === "friend" || bond === "sent";
+  return (
+    <span className="league-row-actions">
+      <Link
+        className="league-act challenge"
+        to={challengeLink(row.uid, row.name)}
+        aria-label={playerT.challengeOf(row.name)}
+        onClick={() => track("league_challenge")}
+      >
+        <Swords size={17} aria-hidden="true" />
+      </Link>
+      <button
+        type="button"
+        className={`league-act friend ${done ? "done" : ""} ${failed ? "failed" : ""}`}
+        disabled={done || busy}
+        aria-label={
+          bond === "friend"
+            ? playerT.friendsWith(row.name)
+            : bond === "sent"
+              ? playerT.sentTo(row.name)
+              : bond === "received"
+                ? playerT.acceptFriendOf(row.name)
+                : playerT.addFriendOf(row.name)
+        }
+        title={failed ? playerT.friendError : undefined}
+        onClick={() => void ask()}
+      >
+        {bond === "friend" ? (
+          <UserCheck size={17} aria-hidden="true" />
+        ) : bond === "sent" ? (
+          <Check size={17} aria-hidden="true" />
+        ) : (
+          <UserPlus size={17} aria-hidden="true" />
+        )}
+      </button>
+    </span>
+  );
+}
+
+/**
+ * Card da liga na tela inicial: emblema, posição, tempo que falta e "Ver liga"; com o grupo lido,
+ * embaixo, os rivais mais perto (referência: docs/referencias/home-redesign2-chatgpt.png).
+ */
 export function LeagueHomeCard() {
   const player = usePlayer((s) => s.player);
   const { entries, me } = useLeague();
@@ -324,39 +399,191 @@ export function LeagueHomeCard() {
   // A posição só vale com o grupo lido do servidor (sozinho, o jogador seria sempre o 1º).
   const rows = entries.length ? standings(entries, me, player, now) : [];
   const rank = rows.findIndex((r) => r.mine) + 1;
+  const rivals = <LeagueRivals rows={rows} week={cur.week} />;
   return (
-    <section className="league-card" aria-label={t.league(t.tiers[tier])}>
-      <Emblem tier={tier} size={48} />
-      <span className="league-card-text">
-        <strong>{t.league(t.tiers[tier])}</strong>
-        <small>
-          {rank > 0
-            ? t.place(rank)
-            : cur.xp > 0
-              ? t.xpValue(cur.xp)
-              : t.cardJoin}
-          {(rank > 0 || cur.xp > 0) && (
-            <span className="league-card-ends">
-              {" · "}
-              <Clock3 size={13} aria-hidden="true" />{" "}
-              <span className="sr-only">
-                {t.endsShort(weekEnd(cur.week) - now)}
+    <section
+      className={`league-card ${rank > 0 && rows.length > 1 ? "with-rivals" : ""}`}
+      aria-label={t.league(t.tiers[tier])}
+    >
+      <div className="league-card-head">
+        <Emblem tier={tier} size={48} />
+        <span className="league-card-text">
+          <strong>{t.league(t.tiers[tier])}</strong>
+          <small>
+            {rank > 0
+              ? t.place(rank)
+              : cur.xp > 0
+                ? t.xpValue(cur.xp)
+                : t.cardJoin}
+            {(rank > 0 || cur.xp > 0) && (
+              <span className="league-card-ends">
+                {" · "}
+                <Clock3 size={13} aria-hidden="true" />{" "}
+                <span className="sr-only">
+                  {t.endsShort(weekEnd(cur.week) - now)}
+                </span>
+                <span aria-hidden="true">
+                  {t.leftShort(weekEnd(cur.week) - now)}
+                </span>
               </span>
-              <span aria-hidden="true">
-                {t.leftShort(weekEnd(cur.week) - now)}
-              </span>
-            </span>
-          )}
-        </small>
-      </span>
-      <Link
-        className="league-card-cta"
-        to="/liga"
-        onClick={() => track("home_league_card")}
-      >
-        {t.seeLeague}
-      </Link>
+            )}
+          </small>
+        </span>
+        <Link
+          className="league-card-cta"
+          to="/liga"
+          onClick={() => track("home_league_card")}
+        >
+          {t.seeLeague}
+        </Link>
+      </div>
+      {onlineAvailable() && rivals}
     </section>
+  );
+}
+
+/** Quantos rivais o card da tela inicial mostra. */
+export const RIVALS = 3;
+export interface RivalsView {
+  /** Os mais próximos do jogador no ranking, na ordem do ranking. */
+  rivals: Row[];
+  /** Quem estava atrás na última vez e agora está à frente (o mais perto do jogador). */
+  passed?: Row;
+  /** Quem está logo à frente e quanto XP de vantagem. */
+  ahead?: { row: Row; xp: number };
+  /** Posição do jogador (1 = lidera). */
+  rank: number;
+}
+/**
+ * Rivais do card da tela inicial a partir da classificação (com a linha "Você"): os `RIVALS` mais
+ * perto do jogador, quem passou ele desde a última vez (`behindBefore`: quem estava atrás) e quem
+ * está logo à frente. Sem a linha dele ou sem mais ninguém, nada.
+ */
+export function rivalsOf(
+  rows: Row[],
+  behindBefore: string[] = [],
+): RivalsView | undefined {
+  const mine = rows.findIndex((r) => r.mine);
+  if (mine < 0 || rows.length < 2) return undefined;
+  const near = rows
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => !r.mine)
+    .sort((a, b) => Math.abs(a.i - mine) - Math.abs(b.i - mine) || a.i - b.i)
+    .slice(0, RIVALS)
+    .sort((a, b) => a.i - b.i)
+    .map(({ r }) => r);
+  const above = rows.slice(0, mine);
+  const passed = [...above].reverse().find((r) => behindBefore.includes(r.uid));
+  const next = above[above.length - 1];
+  return {
+    rivals: near,
+    ...(passed ? { passed } : {}),
+    ...(next ? { ahead: { row: next, xp: next.xp - rows[mine].xp } } : {}),
+    rank: mine + 1,
+  };
+}
+
+/**
+ * Quem estava atrás do jogador da última vez que ele viu a tela inicial (só neste aparelho). Lido
+ * uma vez por abertura do app: o aviso "passou você" continua enquanto o app está aberto.
+ */
+const BEHIND_KEY = "wq-league-behind";
+let behindAtOpen: { week: string; uids: string[] } | undefined;
+function loadBehind(week: string): string[] {
+  if (behindAtOpen?.week === week) return behindAtOpen.uids;
+  let uids: string[] = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(BEHIND_KEY) ?? "null") as {
+      week?: string;
+      uids?: string[];
+    } | null;
+    if (saved?.week === week && Array.isArray(saved.uids)) uids = saved.uids;
+  } catch {
+    /* Sem armazenamento: o aviso "passou você" só não aparece. */
+  }
+  behindAtOpen = { week, uids };
+  return uids;
+}
+function saveBehind(week: string, uids: string[]) {
+  try {
+    localStorage.setItem(BEHIND_KEY, JSON.stringify({ week, uids }));
+  } catch {
+    /* Sem armazenamento: o aviso "passou você" só não aparece. */
+  }
+}
+
+/**
+ * "Rivais da sua liga", dentro do card da liga na tela inicial (referências:
+ * docs/referencias/amizade-liga-home-chatgpt.png e home-redesign2-chatgpt.png): os jogadores mais
+ * perto no ranking, cada um com Desafiar, e um destaque para quem passou o jogador ou está logo à
+ * frente.
+ */
+function LeagueRivals({ rows, week }: { rows: Row[]; week: string }) {
+  const behind = loadBehind(week);
+  const view = rivalsOf(rows, behind);
+  const mineAt = rows.findIndex((r) => r.mine);
+  const behindNow =
+    mineAt < 0
+      ? ""
+      : rows
+          .slice(mineAt + 1)
+          .map((r) => r.uid)
+          .join(",");
+  useEffect(() => {
+    if (mineAt >= 0) saveBehind(week, behindNow ? behindNow.split(",") : []);
+  }, [week, behindNow, mineAt]);
+  if (!view) return null;
+  const lead = view.passed
+    ? playerT.rivalPassed(view.passed.name)
+    : view.ahead && view.ahead.xp > 0
+      ? playerT.rivalAhead(view.ahead.row.name, view.ahead.xp)
+      : view.rank === 1
+        ? playerT.rivalLeading
+        : undefined;
+  return (
+    <div className="league-rivals">
+      {lead && (
+        <p className={`rivals-lead ${view.passed ? "passed" : ""}`}>
+          <Swords size={15} aria-hidden="true" /> {lead}
+        </p>
+      )}
+      <h2 className="rivals-title">{playerT.rivalsTitle}</h2>
+      <ul className="rivals-list" aria-label={playerT.rivalsTitle}>
+        {view.rivals.map((r) => {
+          const frame = isFrameId(r.frame) ? r.frame : undefined;
+          return (
+            <li key={r.uid} className="rival">
+              <Link
+                className="rival-who"
+                to={`/jogador/${r.uid}`}
+                state={{ row: r }}
+                aria-label={playerT.open(r.name)}
+              >
+                <FramedAvatar
+                  opponent={avatarOf(r.avatar)}
+                  size={frame ? 22 : 28}
+                  frame={frame}
+                />
+                <span className="rival-name">{r.name}</span>
+                <small className="rival-xp">{playerT.rivalXp(r.xp)}</small>
+              </Link>
+              <Link
+                className="rival-challenge"
+                to={challengeLink(r.uid, r.name)}
+                aria-label={playerT.challengeOf(r.name)}
+                onClick={() =>
+                  track("home_rival_challenge", {
+                    passed: view.passed?.uid === r.uid ? 1 : 0,
+                  })
+                }
+              >
+                <Swords size={15} aria-hidden="true" /> {playerT.challengeShort}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 

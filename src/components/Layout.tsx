@@ -17,6 +17,7 @@ import {
   Compass,
   Shapes,
   CalendarDays,
+  Store,
   UserRound,
   Settings,
   ArrowLeft,
@@ -180,6 +181,10 @@ export function Layout() {
             <NavLink to="/daily">
               <CalendarDays />
               {t.navDaily}
+            </NavLink>
+            <NavLink to="/loja">
+              <Store />
+              {t.navShop}
             </NavLink>
             <NavLink to="/profile">
               <UserRound />

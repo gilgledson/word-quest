@@ -89,7 +89,7 @@ import { PlayGamesCard } from "./PlayGamesCard";
 import { DuelCard } from "./DuelCard";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
 import { WorldCard } from "./WorldCard";
-import { HomeShopCard, HomeVideoCard } from "./HomeCards";
+import { HomeVideoButton } from "./HomeCards";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
@@ -113,11 +113,8 @@ export function Home() {
       {onlineAvailable() && <DuelCard />}
       {onlineAvailable() && <LeagueHomeCard />}
       <WorldCard />
-      {/* Vídeo premiado e loja: uma faixa própria (deitado, os dois ficam lado a lado). */}
-      <div className="home-extras">
-        <HomeVideoCard />
-        <HomeShopCard />
-      </div>
+      {/* Vídeo premiado: botão flutuante no canto (a loja virou aba da barra de baixo). */}
+      <HomeVideoButton />
       <DailyRewardFlow />
       <LeagueResultFlow />
     </>

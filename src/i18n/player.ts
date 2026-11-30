@@ -3,6 +3,16 @@ import { num, texts } from ".";
 /** Perfil de outro jogador (tela /jogador/:uid, aberta pelo ranking da liga). */
 export const playerT = texts({
   pt: {
+    addFriendOf: (n: string) => `Adicionar ${n} como amigo`,
+    acceptFriendOf: (n: string) => `Aceitar a amizade de ${n}`,
+    sentTo: (n: string) => `Pedido de amizade enviado para ${n}`,
+    friendsWith: (n: string) => `Você e ${n} são amigos`,
+    rivalsTitle: "Rivais da sua liga",
+    rivalPassed: (n: string) => `${n} passou você na liga! Desafiar?`,
+    rivalAhead: (n: string, xp: number) =>
+      `${n} está ${num(xp)} XP à sua frente. Desafiar?`,
+    rivalLeading: "Você lidera o grupo! Defenda o 1º lugar.",
+    rivalXp: (xp: number) => `${num(xp)} XP`,
     otherLang: (name: string, language: string) =>
       `${name} joga em ${language}. Só dá para desafiar jogadores do mesmo idioma.`,
     addFriend: "Adicionar amigo",
@@ -34,6 +44,16 @@ export const playerT = texts({
     value: (n: number) => num(n),
   },
   en: {
+    addFriendOf: (n: string) => `Add ${n} as a friend`,
+    acceptFriendOf: (n: string) => `Accept ${n}'s friend request`,
+    sentTo: (n: string) => `Friend request sent to ${n}`,
+    friendsWith: (n: string) => `You and ${n} are friends`,
+    rivalsTitle: "Rivals in your league",
+    rivalPassed: (n: string) => `${n} passed you in the league! Challenge?`,
+    rivalAhead: (n: string, xp: number) =>
+      `${n} is ${num(xp)} XP ahead of you. Challenge?`,
+    rivalLeading: "You lead your group! Defend 1st place.",
+    rivalXp: (xp: number) => `${num(xp)} XP`,
     otherLang: (name: string, language: string) =>
       `${name} plays in ${language}. You can only challenge players who use your language.`,
     addFriend: "Add friend",
@@ -65,6 +85,16 @@ export const playerT = texts({
     value: (n: number) => num(n),
   },
   es: {
+    addFriendOf: (n: string) => `Agregar a ${n} como amigo`,
+    acceptFriendOf: (n: string) => `Aceptar la amistad de ${n}`,
+    sentTo: (n: string) => `Solicitud de amistad enviada a ${n}`,
+    friendsWith: (n: string) => `Tú y ${n} son amigos`,
+    rivalsTitle: "Rivales de tu liga",
+    rivalPassed: (n: string) => `¡${n} te pasó en la liga! ¿Retar?`,
+    rivalAhead: (n: string, xp: number) =>
+      `${n} está ${num(xp)} XP delante de ti. ¿Retar?`,
+    rivalLeading: "¡Lideras tu grupo! Defiende el 1.er lugar.",
+    rivalXp: (xp: number) => `${num(xp)} XP`,
     otherLang: (name: string, language: string) =>
       `${name} juega en ${language}. Solo puedes retar a jugadores de tu mismo idioma.`,
     addFriend: "Agregar amigo",

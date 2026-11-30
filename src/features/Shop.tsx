@@ -126,6 +126,36 @@ export function Shop() {
           </button>
         ))}
       </div>
+      {/* Vídeo premiado em todas as abas, logo abaixo delas (antes só em Itens). */}
+      {offerVideo && (
+        <section
+          className="shop-video"
+          aria-label={short ? rewardedT.cardShort : rewardedT.cardTitle}
+        >
+          {/* Arte gerada no ChatGPT (claquete com moedas; public/art/loja). */}
+          <img
+            className="shop-video-art"
+            src="/art/loja/video-moedas.webp"
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
+          <div className="shop-video-text">
+            <h2>{short ? rewardedT.cardShort : rewardedT.cardTitle}</h2>
+            <p>{rewardedT.cardLeft(left)}</p>
+          </div>
+          <RewardedButton
+            key={short ? "shop_short" : "shop"}
+            place={short ? "shop_short" : "shop"}
+            coins={REWARDED.coins}
+            label={`+${REWARDED.coins}`}
+            busyLabel="…"
+            ariaLabel={rewardedT.watch(REWARDED.coins)}
+            className="button primary rewarded-button"
+            onResult={afterVideo}
+          />
+        </section>
+      )}
       <div
         id="shop-panel"
         role="tabpanel"
@@ -138,72 +168,41 @@ export function Shop() {
         ) : tab === "tabuleiros" ? (
           <ShopBoards onNote={setNote} />
         ) : (
-          <>
-            <ul className="shop-list" aria-label={t.forSale}>
-              {SHOP_ITEMS.map((item) => {
-                const owned = itemCount(player, item.id);
-                return (
-                  <li key={item.id} className={`shop-item shop-${item.id}`}>
-                    <ItemArt id={item.id} />
-                    <div className="shop-item-text">
-                      <h2>{item.nome}</h2>
-                      <p>{item.resumo}</p>
-                      {item.usos > 1 && (
-                        <span className="shop-badge">
-                          {t.usesPerBuy(item.usos)}
-                        </span>
-                      )}
-                      <small>
-                        <Package size={14} aria-hidden="true" />{" "}
-                        {t.youHave(owned)}
-                      </small>
-                    </div>
-                    <button
-                      type="button"
-                      className="button primary shop-buy"
-                      disabled={player.coins < item.preco}
-                      aria-label={t.buyLabel(item.nome, item.preco)}
-                      onClick={() => buy(item.id)}
-                    >
-                      {t.buy}
-                      <span>
-                        <CoinIcon size={20} /> {item.preco}
+          <ul className="shop-list" aria-label={t.forSale}>
+            {SHOP_ITEMS.map((item) => {
+              const owned = itemCount(player, item.id);
+              return (
+                <li key={item.id} className={`shop-item shop-${item.id}`}>
+                  <ItemArt id={item.id} />
+                  <div className="shop-item-text">
+                    <h2>{item.nome}</h2>
+                    <p>{item.resumo}</p>
+                    {item.usos > 1 && (
+                      <span className="shop-badge">
+                        {t.usesPerBuy(item.usos)}
                       </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            {offerVideo && (
-              <section
-                className="shop-video"
-                aria-label={short ? rewardedT.cardShort : rewardedT.cardTitle}
-              >
-                {/* Arte gerada no ChatGPT (claquete com moedas; public/art/loja). */}
-                <img
-                  className="shop-video-art"
-                  src="/art/loja/video-moedas.webp"
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                />
-                <div className="shop-video-text">
-                  <h2>{short ? rewardedT.cardShort : rewardedT.cardTitle}</h2>
-                  <p>{rewardedT.cardLeft(left)}</p>
-                </div>
-                <RewardedButton
-                  key={short ? "shop_short" : "shop"}
-                  place={short ? "shop_short" : "shop"}
-                  coins={REWARDED.coins}
-                  label={`+${REWARDED.coins}`}
-                  busyLabel="…"
-                  ariaLabel={rewardedT.watch(REWARDED.coins)}
-                  className="button primary rewarded-button"
-                  onResult={afterVideo}
-                />
-              </section>
-            )}
-          </>
+                    )}
+                    <small>
+                      <Package size={14} aria-hidden="true" />{" "}
+                      {t.youHave(owned)}
+                    </small>
+                  </div>
+                  <button
+                    type="button"
+                    className="button primary shop-buy"
+                    disabled={player.coins < item.preco}
+                    aria-label={t.buyLabel(item.nome, item.preco)}
+                    onClick={() => buy(item.id)}
+                  >
+                    {t.buy}
+                    <span>
+                      <CoinIcon size={20} /> {item.preco}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
       {/* Fora da aba Itens a dica dos itens não vale: a faixa só aparece com um aviso (compra, troca). */}

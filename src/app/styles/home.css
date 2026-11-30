@@ -1614,3 +1614,371 @@
     font-size: clamp(13px, 3.8vw, 17px);
   }
 }
+
+/* ===== Tela inicial v2 (docs/referencias/home-redesign2-chatgpt.png) =====
+   O card da liga leva junto os rivais (destaque, título com traços e três cartõezinhos com
+   Desafiar), e, em pé, o card do mundo põe a arte numa faixa à esquerda para caber sem rolar. */
+.league-card-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 3vw, 14px);
+}
+.app-home > main > .league-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+.app-home > main > .league-card.with-rivals {
+  gap: 5px;
+  padding: 6px clamp(8px, 3vw, 14px) 8px;
+}
+.rivals-lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 3px 10px;
+  border: 2px solid #f0d58a;
+  border-radius: 999px;
+  background: #fff3cf;
+  font-size: clamp(11px, 3.2vw, 14px);
+  font-weight: 900;
+  text-align: center;
+}
+.rivals-lead.passed {
+  border-color: #f2b27a;
+  background: linear-gradient(#ffeedd, #ffe0c2);
+  color: #6e3500;
+}
+.league-rivals {
+  display: grid;
+  gap: 4px;
+}
+/* "Rivais da sua liga" entre dois traços dourados. */
+.rivals-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #1f5fc2;
+  font-size: clamp(12px, 3.4vw, 14px);
+  font-weight: 900;
+}
+.rivals-title::before,
+.rivals-title::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: #ecd28c;
+}
+.rivals-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rival {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px;
+  border: 2px solid #f1e3bf;
+  border-radius: 14px;
+  background: #fffdf7;
+  box-shadow: 0 2px 4px #2a1d0514;
+}
+.rival-who {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "face name"
+    "face xp";
+  align-items: center;
+  column-gap: 5px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.rival-who .framed-avatar {
+  grid-area: face;
+}
+.rival-name {
+  grid-area: name;
+  overflow: hidden;
+  font-size: clamp(12px, 3.5vw, 15px);
+  font-weight: 900;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rival-xp {
+  grid-area: xp;
+  color: #4d5c6e;
+  font-size: clamp(10px, 3vw, 12px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.rival-challenge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 4px;
+  border: 2px solid #1f5fc2;
+  border-radius: 999px;
+  background: linear-gradient(#5aa8ff, #2f74e0);
+  box-shadow: 0 2px 0 #1d4f9e;
+  color: #fff;
+  font-size: clamp(11px, 3.3vw, 14px);
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rival-who:focus-visible,
+.rival-challenge:focus-visible {
+  outline: 3px solid #2f7bff;
+  outline-offset: 2px;
+}
+
+/* Em pé: o card do mundo com a arte numa faixa à esquerda (corte inclinado) e o resto à direita. */
+@media (orientation: portrait) {
+  .app-home > main > .world-card {
+    grid-template-columns: 27% minmax(0, 1fr);
+  }
+  .app-home > main > .world-card > .world-card-art {
+    height: auto;
+    min-height: 100%;
+    clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+  }
+  .app-home > main > .world-card > .world-card-art img {
+    object-position: 30% 50%;
+  }
+  .app-home > main > .world-card > .world-card-body {
+    gap: 2px;
+    padding: 6px 10px 8px 2px;
+  }
+  .app-home > main > .world-card .world-card-pill {
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  .app-home > main > .world-card .world-card-pill::before,
+  .app-home > main > .world-card .world-card-pill::after {
+    max-width: 28px;
+  }
+  .app-home > main > .world-card h2 {
+    font-size: clamp(20px, 6vw, 30px);
+  }
+  .app-home > main > .world-card .world-trail {
+    margin-top: 2px;
+  }
+  .app-home > main > .world-card .world-step {
+    width: clamp(26px, 7.6vw, 40px);
+    font-size: clamp(13px, 4vw, 18px);
+  }
+  .app-home > main > .world-card .world-step + .world-step,
+  .app-home > main > .world-card .world-step + .world-trail-chest {
+    margin-left: clamp(5px, 1.8vw, 12px);
+  }
+  .app-home > main > .world-card .world-step + .world-step::before,
+  .app-home > main > .world-card .world-step + .world-trail-chest::before {
+    width: clamp(5px, 1.8vw, 12px);
+    height: 4px;
+    margin-top: -2px;
+  }
+  .app-home > main > .world-card .world-trail-chest .journey-chest {
+    width: clamp(30px, 9vw, 46px);
+    height: clamp(33px, 10vw, 50px);
+  }
+  .app-home > main > .world-card .world-card-total {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .app-home > main > .world-card .continue-button {
+    margin-top: 3px;
+    min-height: 0;
+    padding-block: clamp(8px, 1.4dvh, 14px);
+    font-size: clamp(15px, 4.6vw, 22px);
+  }
+}
+/* Celular deitado: a tela inicial é uma grade de duas colunas; os rivais ficam só na liga. */
+@media (max-height: 500px) and (min-width: 540px) {
+  .league-rivals {
+    display: none;
+  }
+}
+
+/* Botão flutuante do vídeo premiado (tela inicial): a claquete com moedas num círculo verde, "+30"
+   numa etiqueta e, depois do vídeo, um balão com o resultado ao lado. Fica colado na borda
+   direita, na metade da altura da tela. */
+.home-video-fab {
+  position: fixed;
+  z-index: 25;
+  top: var(--fab-y, 50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* O meio do botão (56 px) fica na altura escolhida. O transform é da Motion (arrasto e mola). */
+  margin-top: -28px;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.home-video-fab.right {
+  right: max(4px, calc(50% - 340px + 4px));
+  flex-direction: row-reverse;
+}
+.home-video-fab.left {
+  left: max(4px, calc(50% - 340px + 4px));
+  flex-direction: row;
+}
+.home-video-fab:active {
+  cursor: grabbing;
+}
+.home-video-note {
+  margin: 0;
+  padding: 6px 12px;
+  border: 2px solid #f0d58a;
+  border-radius: 14px;
+  background: #fffaf0;
+  box-shadow: 0 4px 12px #2a1d0533;
+  color: #15365e;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.home-video-note:empty {
+  display: none;
+}
+.home-video-fab-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7fe08a, #2fa84a 65%, #1f8a3a);
+  box-shadow:
+    0 4px 0 #17702d,
+    0 8px 18px #0b3a1a55;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  animation: home-video-fab-bob 2.4s ease-in-out infinite;
+}
+.home-video-fab-art {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+/* "+30" numa etiqueta amarela embaixo do círculo. */
+.home-video-fab-coins {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  border: 2px solid #b97e05;
+  border-radius: 999px;
+  background: linear-gradient(#fff1a8, #f5bf2a);
+  color: #5b3d00;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.home-video-fab-button:disabled {
+  animation: none;
+  opacity: 0.8;
+}
+.home-video-fab-button:focus-visible {
+  outline: 3px solid #2f7bff;
+  outline-offset: 3px;
+}
+.home-video-fab-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #17702d;
+}
+@keyframes home-video-fab-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-video-fab-button {
+    animation: none;
+  }
+}
+/* Celular deitado: menor, para cobrir menos o card do mundo. */
+@media (max-height: 500px) and (min-width: 540px) {
+  .home-video-fab-button {
+    width: 52px;
+    height: 52px;
+  }
+  .home-video-fab-art {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Tela inicial sem rolar em celulares mais baixos (em pé): primeiro saem os textos de apoio (o
+   subtítulo do duelo e o título dos rivais, que o destaque já explica); mais baixo ainda, o selo do
+   mundo, o total da Aventura e o destaque dos rivais, e os cards ficam mais justos. */
+@media (orientation: portrait) and (max-height: 720px) {
+  .app-home > main .duel-card-text small:not(.duel-card-turn),
+  .app-home > main > .league-card .rivals-lead + .rivals-title {
+    display: none;
+  }
+  .app-home > main:has(> .league-card.with-rivals) {
+    gap: clamp(5px, 0.8dvh, 8px);
+    padding-top: 4px;
+  }
+}
+@media (orientation: portrait) and (max-height: 620px) {
+  .app-home > main > .world-card .world-card-pill,
+  .app-home > main > .world-card .world-card-total,
+  .app-home > main > .league-card .rivals-lead {
+    display: none;
+  }
+  .app-home > main > .league-card .rivals-lead + .rivals-title {
+    display: flex;
+  }
+  .app-home > main > .duel-card {
+    padding-block: 6px;
+    row-gap: 6px;
+  }
+  .app-home > main > .duel-card .duel-card-cta {
+    padding-block: 5px;
+  }
+  .app-home > main > .world-card .continue-button {
+    padding-block: 7px;
+  }
+  .app-home > main > .league-card.with-rivals .rival {
+    gap: 3px;
+    padding: 3px;
+  }
+}
+@media (orientation: portrait) and (max-height: 580px) {
+  .app-home > main > .league-card .rival-xp {
+    display: none;
+  }
+  .app-home > main > .world-card h2 {
+    font-size: 20px;
+  }
+}
+/* Tela bem estreita (320 px): os nomes das cinco abas cabem numa linha. */
+@media (max-width: 340px) {
+  .app-home .bottom-nav a {
+    font-size: 10px;
+  }
+}
