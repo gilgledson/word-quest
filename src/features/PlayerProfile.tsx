@@ -27,6 +27,7 @@ import { enableDuelPush } from "../services/push";
 import { track } from "../services/telemetry";
 import { tierArt } from "./League";
 import { challengeLink } from "./Friends";
+import { GiftButton } from "./Gifts";
 import { markFriendsSeen, myEntry, useInbox } from "./inbox";
 
 /**
@@ -231,6 +232,8 @@ export function PlayerProfilePage() {
                   : t.missing}
             </p>
           )}
+          {/* Referência: docs/referencias/presentes/perfil-botao-presente-chatgpt.jpg (variação 2):
+              Desafiar em cima; amizade e presente lado a lado numa faixa embaixo. */}
           {onlineAvailable() && uid && (
             <div className="player-actions">
               {!otherLang && (
@@ -242,33 +245,42 @@ export function PlayerProfilePage() {
                   <Swords size={20} aria-hidden="true" /> {t.challenge}
                 </Link>
               )}
-              {bond === "friend" ? (
-                <button
-                  type="button"
-                  className="button player-friend done"
-                  disabled
-                >
-                  <UserCheck size={20} aria-hidden="true" /> {t.areFriends}
-                </button>
-              ) : bond === "sent" ? (
-                <button
-                  type="button"
-                  className="button player-friend done"
-                  disabled
-                >
-                  <Check size={20} aria-hidden="true" /> {t.requestSent}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="button primary player-friend"
-                  disabled={bond === "busy"}
-                  onClick={() => void askFriend()}
-                >
-                  <UserPlus size={20} aria-hidden="true" />{" "}
-                  {bond === "received" ? t.acceptFriend : t.addFriend}
-                </button>
-              )}
+              <div className="player-actions-row">
+                {bond === "friend" ? (
+                  <button
+                    type="button"
+                    className="button player-friend done"
+                    disabled
+                  >
+                    <UserCheck size={20} aria-hidden="true" /> {t.areFriends}
+                  </button>
+                ) : bond === "sent" ? (
+                  <button
+                    type="button"
+                    className="button player-friend done"
+                    disabled
+                  >
+                    <Check size={20} aria-hidden="true" /> {t.requestSent}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="button primary player-friend"
+                    disabled={bond === "busy"}
+                    onClick={() => void askFriend()}
+                  >
+                    <UserPlus size={20} aria-hidden="true" />{" "}
+                    {bond === "received" ? t.acceptFriend : t.addFriend}
+                  </button>
+                )}
+                {/* Presente para qualquer jogador com perfil público (o banco exige) ou amigo. */}
+                {(profile || bond === "friend") && (
+                  <GiftButton
+                    friend={{ uid, name, avatar, frame }}
+                    from="profile"
+                  />
+                )}
+              </div>
             </div>
           )}
           {otherLang && (

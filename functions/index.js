@@ -5,6 +5,8 @@
  *   CHALLENGES_PER_DAY por jogador (passou disso, a sala é encerrada sem aviso);
  * - `friendRequestNotice` e `friendLink`: amizade (pedido com aviso e limite por dia; quem aceita
  *   grava o próprio lado e a Function grava o do outro, e o mesmo para desfazer);
+ * - `giftNotice`: presente de um amigo (`gifts/{para}/{id}`) avisa quem recebeu, no máximo
+ *   GIFT_NOTICES_PER_DAY avisos por quem envia por dia (o presente chega do mesmo jeito);
  * - `turnSweep`: de hora em hora encerra partidas com o prazo de 48 h vencido (o aviso sai pela
  *   mudança da sala), encerra salas sem ninguém há 48 h e lembra quem está na vez a 12 h do fim.
  * Os tokens ficam em `push/<uid>/<chave>` ({ token, lang, at }), gravados pelo app (src/services/push.ts).
@@ -27,6 +29,8 @@ import {
   CHALLENGES_PER_DAY,
   FRIEND_REQUESTS_PER_DAY,
   FRIENDS_ROUTE,
+  GIFT_NOTICES_PER_DAY,
+  GIFTS_ROUTE,
   LEAGUE_ROUTE,
   ROOM_EXPIRED,
   ROOM_TIMEOUT,
@@ -236,6 +240,29 @@ export const friendLink = onValueWritten(
       code: `amigo-${a}`,
       rival: profile?.name?.trim() || "?",
       route: FRIENDS_ROUTE,
+    });
+  },
+);
+
+export const giftNotice = onValueCreated(
+  { ref: "/gifts/{to}/{id}", instance: INSTANCE },
+  async (event) => {
+    const { to, id } = event.params;
+    const gift = event.data.val() ?? {};
+    if (!gift.from) return;
+    const count = await getDatabase()
+      .ref(`giftNoticeCount/${gift.from}/${today()}`)
+      .transaction((n) => (n ?? 0) + 1);
+    if ((count.snapshot.val() ?? 0) > GIFT_NOTICES_PER_DAY) {
+      logger.warn("avisos de presente demais", { from: gift.from });
+      return;
+    }
+    await notify({
+      uid: to,
+      kind: "gift",
+      code: `presente-${id}`,
+      rival: gift.name?.trim() || "?",
+      route: GIFTS_ROUTE,
     });
   },
 );

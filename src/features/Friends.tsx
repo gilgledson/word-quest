@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Swords } from "lucide-react";
 import { playerT as t } from "../i18n/player";
 import { track } from "../services/telemetry";
+import { GiftButton, GiftList } from "./Gifts";
 import { InboxFace, InboxList, useInbox, useInboxEnabled } from "./inbox";
 
 /** Link para desafiar `uid` (a configuração da partida já com o convidado). */
@@ -9,8 +10,8 @@ export const challengeLink = (uid: string, name: string) =>
   `/online/nova?desafio=${encodeURIComponent(uid)}&nome=${encodeURIComponent(name)}`;
 
 /**
- * Aba "Amigos" do Perfil: pedidos de amizade esperando resposta e a lista de amigos, cada um com
- * Desafiar (o nome abre o perfil dele).
+ * Aba "Amigos" do Perfil: presentes recebidos, pedidos de amizade esperando resposta e a lista de
+ * amigos, cada um com Desafiar e Presente (o nome abre o perfil dele).
  */
 export function FriendsPanel() {
   const enabled = useInboxEnabled();
@@ -18,6 +19,7 @@ export function FriendsPanel() {
   const requests = useInbox((s) => s.requests.length);
   return (
     <div className="friends-panel">
+      <GiftList section />
       {requests > 0 && (
         <section aria-label={t.requestsTitle}>
           <h2>{t.requestsTitle}</h2>
@@ -31,7 +33,7 @@ export function FriendsPanel() {
         ) : (
           <ul className="inbox-list">
             {friends.map((f) => (
-              <li key={f.uid} className="inbox-row friend">
+              <li key={f.uid} className="inbox-row friend with-gift">
                 <InboxFace avatar={f.avatar} frame={f.frame} />
                 <Link
                   className="inbox-who friend-name"
@@ -48,6 +50,7 @@ export function FriendsPanel() {
                 >
                   <Swords size={18} aria-hidden="true" /> {t.challengeShort}
                 </Link>
+                <GiftButton friend={f} compact from="friends" />
               </li>
             ))}
           </ul>

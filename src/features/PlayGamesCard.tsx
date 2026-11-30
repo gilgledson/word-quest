@@ -129,7 +129,7 @@ export function PlayGamesSync() {
   );
 }
 
-async function signIn() {
+export async function signIn() {
   const next = await signInPlayGames();
   if (next.signedIn) resetPlayGamesSync();
   usePlayGamesStatus.setState({ ...next, checked: true });

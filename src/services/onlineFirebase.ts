@@ -11,6 +11,7 @@ import { getAuth, signInAnonymously } from "firebase/auth";
 import {
   get,
   getDatabase,
+  push,
   onDisconnect,
   onValue,
   ref,
@@ -33,6 +34,7 @@ import {
   UnverifiedError,
   type Challenge,
   type FriendEntry,
+  type Gift,
   type JoinResult,
   type OnlineBackend,
 } from "./online";
@@ -334,6 +336,41 @@ export function firebaseBackend(): OnlineBackend {
     friendRequests: (who, onList) =>
       entries(db, `friendRequests/${who}`, onList),
     friends: (who, onList) => entries(db, `friends/${who}`, onList),
+    async sendGift(to, gift, me) {
+      const from = await uid();
+      if (to === from) return;
+      await set(push(ref(db, `gifts/${to}`)), {
+        from,
+        name: me.name,
+        avatar: me.avatar,
+        ...(me.frame ? { frame: me.frame } : {}),
+        kind: gift.kind,
+        ...(gift.kind === "coins"
+          ? { amount: gift.amount }
+          : { item: gift.item }),
+        msg: gift.msg,
+        at: serverTimestamp(),
+      });
+    },
+    gifts(who, onList) {
+      return onValue(
+        ref(db, `gifts/${who}`),
+        (snap) => {
+          const all = (snap.val() ?? {}) as Record<string, Omit<Gift, "id">>;
+          onList(Object.entries(all).map(([id, g]) => ({ ...g, id })));
+        },
+        () => onList([]),
+      );
+    },
+    async claimGift(id) {
+      const me = await uid();
+      // Na transação: dois aparelhos abrindo o mesmo presente, só um leva.
+      const result = await runTransaction(
+        ref(db, `gifts/${me}/${id}`),
+        (current: unknown) => (current ? null : undefined),
+      );
+      return result.committed;
+    },
     async withdraw(code) {
       // Na mesma transação: se o convidado entrou neste instante, a sala fica e a partida começa.
       const result = await runTransaction(
