@@ -15,6 +15,7 @@ import {
   FAB_MIN_Y,
   HomeVideoButton,
   dropSpot,
+  fabPoint,
   flingSpot,
 } from "../features/HomeCards";
 import { ResultSheet } from "../features/puzzle/ResultSheet";
@@ -392,6 +393,19 @@ describe("Botão flutuante do vídeo na tela inicial", () => {
       "right",
     );
   });
+  it("posição na tela: colado na borda escolhida, com o meio na altura guardada", () => {
+    const size = { w: 56, h: 56 };
+    expect(
+      fabPoint({ side: "right", y: 0.5 }, size, { w: 360, h: 800 }),
+    ).toEqual({ x: 300, y: 372 });
+    expect(
+      fabPoint({ side: "left", y: 0.25 }, size, { w: 360, h: 800 }),
+    ).toEqual({ x: 4, y: 172 });
+    // Tela larga: fica na coluna do app (680 px no meio), não na borda da janela.
+    expect(
+      fabPoint({ side: "left", y: 0.5 }, size, { w: 1080, h: 800 }).x,
+    ).toBe(204);
+  });
   it("abre no lugar guardado no aparelho, e o toque continua abrindo o vídeo", async () => {
     localStorage.setItem(
       "wq-video-fab",
@@ -405,7 +419,6 @@ describe("Botão flutuante do vídeo na tela inicial", () => {
     });
     const fab = container.querySelector<HTMLElement>(".home-video-fab")!;
     expect(fab).toHaveClass("left");
-    expect(fab.style.getPropertyValue("--fab-y")).toBe("30%");
     await act(async () => {
       fireEvent.click(watch);
     });

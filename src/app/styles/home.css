@@ -1814,29 +1814,33 @@
    numa etiqueta e, depois do vídeo, um balão com o resultado ao lado. Fica colado na borda
    direita, na metade da altura da tela. */
 .home-video-fab {
+  /* A posição (x, y em px) é toda da Motion: arrasto e mola até a borda (HomeCards.tsx). */
   position: fixed;
   z-index: 25;
-  top: var(--fab-y, 50%);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  /* O meio do botão (56 px) fica na altura escolhida. O transform é da Motion (arrasto e mola). */
-  margin-top: -28px;
+  top: 0;
+  left: 0;
+  /* Tamanho do botão, mesmo enquanto ele some entre um vídeo e outro (a posição é calculada daqui). */
+  width: 56px;
+  height: 56px;
   touch-action: none;
   cursor: grab;
   -webkit-user-select: none;
   user-select: none;
 }
-.home-video-fab.right {
-  right: max(4px, calc(50% - 340px + 4px));
-  flex-direction: row-reverse;
-}
-.home-video-fab.left {
-  left: max(4px, calc(50% - 340px + 4px));
-  flex-direction: row;
-}
 .home-video-fab:active {
   cursor: grabbing;
+}
+/* O balão do resultado fica ao lado do botão, virado para o meio da tela. */
+.home-video-fab .home-video-note {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.home-video-fab.right .home-video-note {
+  right: calc(100% + 8px);
+}
+.home-video-fab.left .home-video-note {
+  left: calc(100% + 8px);
 }
 .home-video-note {
   margin: 0;
@@ -1921,6 +1925,10 @@
 }
 /* Celular deitado: menor, para cobrir menos o card do mundo. */
 @media (max-height: 500px) and (min-width: 540px) {
+  .home-video-fab {
+    width: 52px;
+    height: 52px;
+  }
   .home-video-fab-button {
     width: 52px;
     height: 52px;
