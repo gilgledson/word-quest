@@ -13,7 +13,7 @@ import { Shop } from "../features/Shop";
 import {
   FAB_MAX_Y,
   FAB_MIN_Y,
-  HomeVideoButton,
+  HomeVideo,
   dropSpot,
   fabPoint,
   flingSpot,
@@ -344,11 +344,74 @@ describe("Botões na loja", () => {
   });
 });
 
+/** Tela inicial de mentira: a área vai até 600 e o banner tem `bannerBottom` de altura. */
+const realRect = HTMLElement.prototype.getBoundingClientRect;
+function fakeLayout(bannerBottom: number) {
+  HTMLElement.prototype.getBoundingClientRect = function (this: HTMLElement) {
+    const banner = this.classList.contains("home-video-card");
+    return {
+      ...realRect.call(this),
+      top: 0,
+      bottom: banner ? bannerBottom : 600,
+      height: banner ? bannerBottom : 600,
+    };
+  };
+}
+const realLayout = () => {
+  HTMLElement.prototype.getBoundingClientRect = realRect;
+};
+
+describe("Banner do vídeo na tela inicial (quando cabe)", () => {
+  afterEach(realLayout);
+  const renderHome = () =>
+    render(
+      <MemoryRouter>
+        <main>
+          <HomeVideo />
+        </main>
+      </MemoryRouter>,
+    );
+  it("cabe abaixo do card do mundo: banner com 'Assistir', sem botão flutuante", async () => {
+    fakeLayout(560);
+    flagOn();
+    setAdDriver(fakeDriver({ earned: true }));
+    const { container } = renderHome();
+    const watch = await screen.findByRole("button", {
+      name: /Assistir vídeo: \+30/,
+    });
+    expect(watch).toHaveTextContent("Assistir");
+    expect(container.querySelector(".home-video-card.measuring")).toBeNull();
+    expect(container.querySelector(".home-video-fab")).toBeNull();
+    expect(events("rewarded_offer_shown")).toHaveLength(1);
+    await act(async () => {
+      fireEvent.click(watch);
+    });
+    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(30));
+    expect(await screen.findByRole("status")).toHaveTextContent("+30 moedas!");
+  });
+  it("não cabe: o banner fica escondido e o vídeo vira o botão flutuante", async () => {
+    fakeLayout(640);
+    flagOn();
+    setAdDriver(fakeDriver());
+    const { container } = renderHome();
+    await screen.findByRole("button", { name: /Assistir vídeo: \+30/ });
+    expect(
+      container.querySelector(".home-video-card.measuring"),
+    ).not.toBeNull();
+    expect(container.querySelector(".home-video-fab")).not.toBeNull();
+    expect(events("rewarded_offer_shown")).toHaveLength(1);
+  });
+});
+
 describe("Botão flutuante do vídeo na tela inicial", () => {
+  beforeEach(() => fakeLayout(640));
+  afterEach(realLayout);
   const renderButton = () =>
     render(
       <MemoryRouter>
-        <HomeVideoButton />
+        <main>
+          <HomeVideo />
+        </main>
       </MemoryRouter>,
     );
   it("sem vídeo carregado, não aparece", async () => {
@@ -356,7 +419,7 @@ describe("Botão flutuante do vídeo na tela inicial", () => {
     setAdDriver(fakeDriver());
     const { container } = renderButton();
     await act(async () => {});
-    expect(container).toBeEmptyDOMElement();
+    expect(container.querySelector("main")).toBeEmptyDOMElement();
   });
   it("com vídeo pronto: '+30' credita (place home) e o balão avisa", async () => {
     flagOn();

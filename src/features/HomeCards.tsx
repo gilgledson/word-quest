@@ -15,7 +15,13 @@ import {
 import { RewardedButton, rewardedMessage } from "../components/RewardedButton";
 import { today } from "../data/catalog";
 import { REWARDED, videosLeft } from "../game/rewarded";
-import { canOffer, startRewarded, useRewarded } from "../services/rewardedAds";
+import { Play } from "lucide-react";
+import {
+  canOffer,
+  startRewarded,
+  useRewarded,
+  type AdOutcome,
+} from "../services/rewardedAds";
 import { playSfx } from "../services/sound";
 import { usePlayer } from "../stores/player";
 import { homeT as t, rewardedT } from "../i18n/screens";
@@ -191,17 +197,57 @@ function useFabDrag(shown: boolean) {
 }
 
 /**
- * Botão flutuante "Ganhe moedas grátis" da tela inicial (na borda direita, embaixo; o
- * jogador pode arrastá-lo para qualquer lado): a claquete com moedas e "+30". Só aparece quando há
- * vídeo carregado e o limite do dia ainda não acabou; depois do vídeo, um balão diz o que aconteceu.
+ * O banner cabe inteiro abaixo dos outros cards, sem rolar? Mede o banner contra o fim da área
+ * (o `main`) e mede de novo quando qualquer card muda de tamanho (arte carregada, giro da tela).
+ * Enquanto não cabe, o banner fica fora do fluxo (`.measuring`), só para ter a altura.
+ * `null` antes da primeira medida: nenhum botão de vídeo aparece até saber onde ele vai.
  */
-export function HomeVideoButton() {
+export function useBannerFits(active: boolean) {
+  const ref = useRef<HTMLElement>(null);
+  const [fits, setFits] = useState<boolean | null>(null);
+  useLayoutEffect(() => {
+    const card = ref.current;
+    const area = card?.parentElement;
+    if (!active || !card || !area) return;
+    // Conta pelo card de cima (o do mundo) + o espaço + a altura do banner: assim a conta é a
+    // mesma com o banner na tela ou fora do fluxo (escondido, ele não pode criar rolagem).
+    const measure = () => {
+      const style = getComputedStyle(area);
+      const box = area.getBoundingClientRect();
+      const above = card.previousElementSibling?.getBoundingClientRect();
+      const top = above
+        ? above.bottom + (parseFloat(style.rowGap) || 0)
+        : box.top + (parseFloat(style.paddingTop) || 0);
+      const end = box.bottom - (parseFloat(style.paddingBottom) || 0);
+      setFits(top + card.getBoundingClientRect().height <= end + 1);
+    };
+    measure();
+    const watch =
+      typeof ResizeObserver === "undefined"
+        ? undefined
+        : new ResizeObserver(measure);
+    watch?.observe(area);
+    for (const child of area.children) watch?.observe(child);
+    window.addEventListener("resize", measure);
+    return () => {
+      watch?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [active]);
+  return { ref, fits };
+}
+
+/**
+ * Vídeo premiado da tela inicial. Em celulares altos, onde cabe sem rolar, é o banner verde
+ * "Ganhe moedas grátis" abaixo do card do mundo; quando não cabe, vira o botão flutuante arrastável.
+ */
+export function HomeVideo() {
   const sound = usePlayer((s) => s.player.sound);
   const left = usePlayer((s) => videosLeft(s.player.rewarded, today()));
   const { ready, busy } = useRewarded();
   const [note, setNote] = useState("");
 
-  // Carrega o vídeo ao abrir a tela inicial (o botão só aparece quando ele estiver pronto).
+  // Carrega o vídeo ao abrir a tela inicial (o vídeo só aparece quando ele estiver pronto).
   useEffect(() => void startRewarded(), []);
   useEffect(() => {
     if (!note) return;
@@ -209,55 +255,99 @@ export function HomeVideoButton() {
     return () => window.clearTimeout(timer);
   }, [note]);
   const offered = busy || canOffer(ready, left);
+  const { ref: bannerRef, fits } = useBannerFits(offered || !!note);
+  const onResult = (o: AdOutcome, coins: number) => {
+    setNote(o.earned ? t.videoEarned(coins) : rewardedMessage(o, coins));
+    if (o.earned) playSfx(sound, "buy");
+  };
+  const fab = fits === false;
   const {
     ref: fabRef,
     spot,
     style: fabStyle,
     drag,
     onClickCapture,
-  } = useFabDrag(offered || !!note);
+  } = useFabDrag(fab && (offered || !!note));
   if (!offered && !note) return null;
   return (
-    <motion.div
-      ref={fabRef}
-      className={`home-video-fab ${spot.side}`}
-      style={fabStyle as MotionStyle}
-      {...drag}
-      onClickCapture={onClickCapture}
-    >
-      <p className="home-video-note" role="status">
-        {note}
-      </p>
-      {offered && (
-        <RewardedButton
-          place="home"
-          coins={REWARDED.coins}
-          label=""
-          busyLabel=""
-          ariaLabel={rewardedT.watch(REWARDED.coins)}
-          className="home-video-fab-button"
-          icon={
-            <>
-              <img
-                className="home-video-fab-art"
-                src="/art/loja/video-moedas.webp"
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-              />
-              <span className="home-video-fab-coins" aria-hidden="true">
-                {t.videoFab(REWARDED.coins)}
-              </span>
-            </>
-          }
-          onResult={(o, coins) => {
-            setNote(
-              o.earned ? t.videoEarned(coins) : rewardedMessage(o, coins),
-            );
-            if (o.earned) playSfx(sound, "buy");
-          }}
+    <>
+      <section
+        ref={bannerRef}
+        className={`home-video-card${fits ? "" : " measuring"}`}
+        aria-label={t.videoTitle}
+        aria-hidden={fits ? undefined : true}
+      >
+        {/* Arte gerada no ChatGPT (claquete com moedas; public/art/loja). */}
+        <img
+          className="home-video-art"
+          src="/art/loja/video-moedas.webp"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
         />
+        <span className="home-card-text">
+          <strong>{t.videoTitle}</strong>
+          <small role={fits ? "status" : undefined}>
+            {(fits && note) || t.videoSub}
+          </small>
+        </span>
+        {fits && offered ? (
+          <RewardedButton
+            place="home"
+            coins={REWARDED.coins}
+            label={t.videoWatch}
+            busyLabel="…"
+            ariaLabel={rewardedT.watch(REWARDED.coins)}
+            className="home-video-watch"
+            icon={<Play size={20} fill="currentColor" aria-hidden="true" />}
+            onResult={onResult}
+          />
+        ) : (
+          // Só para medir o banner com o tamanho de verdade (o botão aparece quando ele cabe).
+          <span className="home-video-watch" aria-hidden="true">
+            <Play size={20} fill="currentColor" aria-hidden="true" />
+            {t.videoWatch}
+          </span>
+        )}
+      </section>
+      {fab && (
+        <motion.div
+          ref={fabRef}
+          className={`home-video-fab ${spot.side}`}
+          style={fabStyle as MotionStyle}
+          {...drag}
+          onClickCapture={onClickCapture}
+        >
+          <p className="home-video-note" role="status">
+            {note}
+          </p>
+          {offered && (
+            <RewardedButton
+              place="home"
+              coins={REWARDED.coins}
+              label=""
+              busyLabel=""
+              ariaLabel={rewardedT.watch(REWARDED.coins)}
+              className="home-video-fab-button"
+              icon={
+                <>
+                  <img
+                    className="home-video-fab-art"
+                    src="/art/loja/video-moedas.webp"
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                  />
+                  <span className="home-video-fab-coins" aria-hidden="true">
+                    {t.videoFab(REWARDED.coins)}
+                  </span>
+                </>
+              }
+              onResult={onResult}
+            />
+          )}
+        </motion.div>
       )}
-    </motion.div>
+    </>
   );
 }
