@@ -1,4 +1,17 @@
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  type MotionStyle,
+  type PanInfo,
+} from "motion/react";
 import { RewardedButton, rewardedMessage } from "../components/RewardedButton";
 import { today } from "../data/catalog";
 import { REWARDED, videosLeft } from "../game/rewarded";
@@ -10,16 +23,150 @@ import { homeT as t, rewardedT } from "../i18n/screens";
 /** Quanto tempo o aviso depois do vídeo fica no balão do botão flutuante. */
 export const VIDEO_NOTE_MS = 3500;
 
+/** Onde o botão flutuante fica: o lado da tela e a altura (fração da tela, do meio do botão). */
+export interface FabSpot {
+  side: "left" | "right";
+  y: number;
+}
+export const FAB_DEFAULT: FabSpot = { side: "right", y: 0.5 };
+/** Faixa de altura permitida: longe do topo (moedas, sino) e da barra de baixo. */
+export const FAB_MIN_Y = 0.14;
+export const FAB_MAX_Y = 0.8;
+/** Quanto o dedo precisa andar para virar arrasto (menos que isso é toque e abre o vídeo). */
+export const FAB_DRAG_PX = 8;
+
+/** Onde o botão gruda ao ser solto em (x, y): a borda mais perto, na altura do dedo. */
+export function dropSpot(x: number, y: number, w: number, h: number): FabSpot {
+  const frac = h > 0 ? y / h : FAB_DEFAULT.y;
+  return {
+    side: x < w / 2 ? "left" : "right",
+    y: Math.min(FAB_MAX_Y, Math.max(FAB_MIN_Y, frac)),
+  };
+}
+
+/** Quanto do embalo conta ao jogar o botão (segundos de "voo" na velocidade da soltura). */
+export const FAB_FLING_S = 0.2;
+
 /**
- * Botão flutuante "Ganhe moedas grátis" da tela inicial (no canto, acima da barra de baixo): a
- * claquete com moedas e "+30". Só aparece quando há vídeo carregado e o limite do dia ainda não
- * acabou; depois do vídeo, um balão diz o que aconteceu.
+ * Onde o botão para ao ser jogado: o ponto da soltura mais o embalo (velocidade × FAB_FLING_S), na
+ * borda mais perto desse ponto. Um peteleco rápido leva o botão para o outro lado.
+ */
+export function flingSpot(
+  point: { x: number; y: number },
+  velocity: { x: number; y: number },
+  w: number,
+  h: number,
+): FabSpot {
+  return dropSpot(
+    point.x + velocity.x * FAB_FLING_S,
+    point.y + velocity.y * FAB_FLING_S,
+    w,
+    h,
+  );
+}
+
+const SPOT_KEY = "wq-video-fab";
+function loadSpot(): FabSpot {
+  try {
+    const v = JSON.parse(
+      localStorage.getItem(SPOT_KEY) ?? "null",
+    ) as Partial<FabSpot> | null;
+    if (
+      v &&
+      (v.side === "left" || v.side === "right") &&
+      typeof v.y === "number"
+    )
+      return dropSpot(v.side === "left" ? 0 : 1, v.y, 1, 1);
+  } catch {
+    /* Sem armazenamento: fica no lugar padrão. */
+  }
+  return FAB_DEFAULT;
+}
+function saveSpot(spot: FabSpot) {
+  try {
+    localStorage.setItem(SPOT_KEY, JSON.stringify(spot));
+  } catch {
+    /* Sem armazenamento: o lugar vale só até fechar o app. */
+  }
+}
+
+/**
+ * Arrastar e jogar o botão flutuante (arrasto da Motion): ele segue o dedo e, ao soltar, vai com
+ * uma mola até a borda escolhida pelo ponto da soltura mais o embalo (o lugar fica guardado no
+ * aparelho). Um arrasto não conta como toque no botão.
+ */
+function useFabDrag() {
+  const [spot, setSpot] = useState(loadSpot);
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const dragged = useRef(false);
+  // Onde o botão estava na tela ao ser solto: depois de trocar de borda, ele sai dali até o lugar novo.
+  const from = useRef<DOMRect | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const was = from.current;
+    if (!el || !was) return;
+    from.current = null;
+    const now = el.getBoundingClientRect();
+    x.set(was.left - (now.left - x.get()));
+    y.set(was.top - (now.top - y.get()));
+    const spring = { type: "spring", stiffness: 420, damping: 32 } as const;
+    void animate(x, 0, spring);
+    void animate(y, 0, spring);
+  }, [spot, x, y]);
+  return {
+    ref,
+    spot,
+    style: { x, y },
+    drag: {
+      drag: true,
+      dragMomentum: false,
+      whileDrag: { scale: 1.08 },
+      onDragStart() {
+        dragged.current = true;
+      },
+      onDragEnd(_: unknown, info: PanInfo) {
+        const next = flingSpot(
+          info.point,
+          info.velocity,
+          window.innerWidth,
+          window.innerHeight,
+        );
+        from.current = ref.current?.getBoundingClientRect() ?? null;
+        if (next.side === spot.side && next.y === spot.y) {
+          // Mesmo lugar: só volta com a mola.
+          from.current = null;
+          void animate(x, 0, { type: "spring", stiffness: 420, damping: 32 });
+          void animate(y, 0, { type: "spring", stiffness: 420, damping: 32 });
+        } else {
+          setSpot(next);
+          saveSpot(next);
+        }
+        // O clique que o navegador manda ao soltar não abre o vídeo.
+        window.setTimeout(() => (dragged.current = false), 400);
+      },
+    },
+    onClickCapture(e: MouseEvent) {
+      if (!dragged.current) return;
+      dragged.current = false;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+  };
+}
+
+/**
+ * Botão flutuante "Ganhe moedas grátis" da tela inicial (na borda direita, no meio da tela; o
+ * jogador pode arrastá-lo para qualquer lado): a claquete com moedas e "+30". Só aparece quando há
+ * vídeo carregado e o limite do dia ainda não acabou; depois do vídeo, um balão diz o que aconteceu.
  */
 export function HomeVideoButton() {
   const sound = usePlayer((s) => s.player.sound);
   const left = usePlayer((s) => videosLeft(s.player.rewarded, today()));
   const { ready, busy } = useRewarded();
   const [note, setNote] = useState("");
+  const fab = useFabDrag();
   // Carrega o vídeo ao abrir a tela inicial (o botão só aparece quando ele estiver pronto).
   useEffect(() => void startRewarded(), []);
   useEffect(() => {
@@ -30,7 +177,13 @@ export function HomeVideoButton() {
   const offered = busy || canOffer(ready, left);
   if (!offered && !note) return null;
   return (
-    <div className="home-video-fab">
+    <motion.div
+      ref={fab.ref}
+      className={`home-video-fab ${fab.spot.side}`}
+      style={{ ...fab.style, "--fab-y": `${fab.spot.y * 100}%` } as MotionStyle}
+      {...fab.drag}
+      onClickCapture={fab.onClickCapture}
+    >
       <p className="home-video-note" role="status">
         {note}
       </p>
@@ -64,6 +217,6 @@ export function HomeVideoButton() {
           }}
         />
       )}
-    </div>
+    </motion.div>
   );
 }

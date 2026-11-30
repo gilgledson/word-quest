@@ -1816,17 +1816,27 @@
 .home-video-fab {
   position: fixed;
   z-index: 25;
-  top: 50%;
-  right: max(4px, calc(50% - 340px + 4px));
-  transform: translateY(-50%);
+  top: var(--fab-y, 50%);
   display: flex;
-  flex-direction: row-reverse;
   align-items: center;
   gap: 8px;
-  pointer-events: none;
+  /* O meio do botão (56 px) fica na altura escolhida. O transform é da Motion (arrasto e mola). */
+  margin-top: -28px;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.home-video-fab > * {
-  pointer-events: auto;
+.home-video-fab.right {
+  right: max(4px, calc(50% - 340px + 4px));
+  flex-direction: row-reverse;
+}
+.home-video-fab.left {
+  left: max(4px, calc(50% - 340px + 4px));
+  flex-direction: row;
+}
+.home-video-fab:active {
+  cursor: grabbing;
 }
 .home-video-note {
   margin: 0;
