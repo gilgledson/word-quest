@@ -95,26 +95,62 @@ function saveSpot(spot: FabSpot) {
  * uma mola até a borda escolhida pelo ponto da soltura mais o embalo (o lugar fica guardado no
  * aparelho). Um arrasto não conta como toque no botão.
  */
-function useFabDrag() {
+/** Folga entre o botão e a borda da tela (e da coluna do app, em telas largas). */
+const FAB_EDGE_PX = 4;
+/** Largura máxima da coluna do app (a mesma da barra de baixo). */
+const APP_MAX_PX = 680;
+const FAB_SPRING = { type: "spring", stiffness: 420, damping: 32 } as const;
+
+/** Canto de cima à esquerda do botão (px na tela) para ficar em `spot`. */
+export function fabPoint(
+  spot: FabSpot,
+  size: { w: number; h: number },
+  screen: { w: number; h: number },
+) {
+  const column = Math.max(0, (screen.w - APP_MAX_PX) / 2);
+  return {
+    x:
+      spot.side === "left"
+        ? column + FAB_EDGE_PX
+        : screen.w - column - FAB_EDGE_PX - size.w,
+    y: spot.y * screen.h - size.h / 2,
+  };
+}
+
+function useFabDrag(shown: boolean) {
   const [spot, setSpot] = useState(loadSpot);
   const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  // A posição inteira é da Motion (x, y em px na tela): arrastar e voltar à borda são o mesmo
+  // movimento, sem trocar de âncora no meio (o botão não pula).
+  const x = useMotionValue(-9999);
+  const y = useMotionValue(-9999);
   const dragged = useRef(false);
-  // Onde o botão estava na tela ao ser solto: depois de trocar de borda, ele sai dali até o lugar novo.
-  const from = useRef<DOMRect | null>(null);
-  useLayoutEffect(() => {
+  const spotRef = useRef(spot);
+  const place = (s: FabSpot, animated: boolean) => {
     const el = ref.current;
-    const was = from.current;
-    if (!el || !was) return;
-    from.current = null;
-    const now = el.getBoundingClientRect();
-    x.set(was.left - (now.left - x.get()));
-    y.set(was.top - (now.top - y.get()));
-    const spring = { type: "spring", stiffness: 420, damping: 32 } as const;
-    void animate(x, 0, spring);
-    void animate(y, 0, spring);
-  }, [spot, x, y]);
+    if (!el) return;
+    const to = fabPoint(
+      s,
+      { w: el.offsetWidth, h: el.offsetHeight },
+      { w: window.innerWidth, h: window.innerHeight },
+    );
+    if (animated) {
+      void animate(x, to.x, FAB_SPRING);
+      void animate(y, to.y, FAB_SPRING);
+    } else {
+      x.set(to.x);
+      y.set(to.y);
+    }
+  };
+  // No lugar guardado ao aparecer, e de novo quando a tela muda de tamanho (girar o celular).
+  useLayoutEffect(() => {
+    if (!shown) return;
+    place(spotRef.current, false);
+    const onResize = () => place(spotRef.current, false);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
   return {
     ref,
     spot,
@@ -133,16 +169,10 @@ function useFabDrag() {
           window.innerWidth,
           window.innerHeight,
         );
-        from.current = ref.current?.getBoundingClientRect() ?? null;
-        if (next.side === spot.side && next.y === spot.y) {
-          // Mesmo lugar: só volta com a mola.
-          from.current = null;
-          void animate(x, 0, { type: "spring", stiffness: 420, damping: 32 });
-          void animate(y, 0, { type: "spring", stiffness: 420, damping: 32 });
-        } else {
-          setSpot(next);
-          saveSpot(next);
-        }
+        spotRef.current = next;
+        setSpot(next);
+        saveSpot(next);
+        place(next, true);
         // O clique que o navegador manda ao soltar não abre o vídeo.
         window.setTimeout(() => (dragged.current = false), 400);
       },
@@ -166,13 +196,7 @@ export function HomeVideoButton() {
   const left = usePlayer((s) => videosLeft(s.player.rewarded, today()));
   const { ready, busy } = useRewarded();
   const [note, setNote] = useState("");
-  const {
-    ref: fabRef,
-    spot,
-    style: fabStyle,
-    drag,
-    onClickCapture,
-  } = useFabDrag();
+
   // Carrega o vídeo ao abrir a tela inicial (o botão só aparece quando ele estiver pronto).
   useEffect(() => void startRewarded(), []);
   useEffect(() => {
@@ -181,12 +205,19 @@ export function HomeVideoButton() {
     return () => window.clearTimeout(timer);
   }, [note]);
   const offered = busy || canOffer(ready, left);
+  const {
+    ref: fabRef,
+    spot,
+    style: fabStyle,
+    drag,
+    onClickCapture,
+  } = useFabDrag(offered || !!note);
   if (!offered && !note) return null;
   return (
     <motion.div
       ref={fabRef}
       className={`home-video-fab ${spot.side}`}
-      style={{ ...fabStyle, "--fab-y": `${spot.y * 100}%` } as MotionStyle}
+      style={fabStyle as MotionStyle}
       {...drag}
       onClickCapture={onClickCapture}
     >
