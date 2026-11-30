@@ -274,6 +274,38 @@ export class RackManager {
     return s;
   }
   /**
+   * Item "Mão nova": troca de uma vez todas as peças do banco (menos o curinga) por outras letras que
+   * a grade ainda precisa, diferentes das que saem. Troca as que der; sem nenhuma troca possível,
+   * devolve undefined.
+   */
+  newHand(input: Session, focus?: PuzzleWord) {
+    const out = input.rack.filter((id) => !input.tiles[id].joker);
+    if (!out.length) return undefined;
+    const s = copy(input);
+    const spare = this.spare(s, []);
+    const replace: Record<string, string> = {};
+    const taken = new Set<string>();
+    for (const id of out) {
+      const pick = this.ordered(s, focus).find((c) => {
+        const letter = s.tiles[c].letter;
+        return (
+          !taken.has(c) &&
+          letter !== s.tiles[id].letter &&
+          (spare[letter] ?? 0) > 0
+        );
+      });
+      if (!pick) continue;
+      spare[s.tiles[pick].letter]--;
+      taken.add(pick);
+      replace[id] = pick;
+    }
+    const changed = Object.keys(replace);
+    if (!changed.length) return undefined;
+    s.rack = s.rack.map((id) => replace[id] ?? id);
+    s.supply = [...s.supply.filter((id) => !taken.has(id)), ...changed];
+    return s;
+  }
+  /**
    * Trava uma casa com a letra certa, consumindo a peça na ordem banco → reserva → peça
    * colocada em outra casa. Usada pela Dica e pelo bot; devolve false sem alterar
    * nada se não houver peça.

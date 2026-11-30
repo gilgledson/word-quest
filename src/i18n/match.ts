@@ -123,6 +123,10 @@ export const MT = texts({
     uses: (n: number) => `${n} ${n === 1 ? "uso" : "usos"}`,
     close: "Fechar",
     useJoker: "Usar curinga",
+    useNewHand: "Trocar o banco",
+    newHandDone: (n: number) =>
+      n === 1 ? "Mão nova: 1 peça trocada." : `Mão nova: ${n} peças trocadas.`,
+    noNewHand: "Não há letras novas para trocar o banco agora.",
     takeVowel: (v: string) => `Pegar a vogal ${v}`,
     noVowelsNeeded: "A grade não precisa de mais vogais.",
     vowelLegend: "Azul: disponível · Cinza: indisponível",
@@ -285,6 +289,10 @@ export const MT = texts({
     uses: (n: number) => `${n} ${n === 1 ? "use" : "uses"}`,
     close: "Close",
     useJoker: "Use Wild",
+    useNewHand: "Swap my rack",
+    newHandDone: (n: number) =>
+      n === 1 ? "New hand: 1 tile swapped." : `New hand: ${n} tiles swapped.`,
+    noNewHand: "No new letters to swap your rack for right now.",
     takeVowel: (v: string) => `Take the vowel ${v}`,
     noVowelsNeeded: "The board doesn't need more vowels.",
     vowelLegend: "Blue: available · Gray: unavailable",
@@ -443,6 +451,12 @@ export const MT = texts({
     uses: (n: number) => `${n} ${n === 1 ? "uso" : "usos"}`,
     close: "Cerrar",
     useJoker: "Usar comodín",
+    useNewHand: "Cambiar el atril",
+    newHandDone: (n: number) =>
+      n === 1
+        ? "Mano nueva: 1 ficha cambiada."
+        : `Mano nueva: ${n} fichas cambiadas.`,
+    noNewHand: "No hay letras nuevas para cambiar tu atril ahora.",
     takeVowel: (v: string) => `Tomar la vocal ${v}`,
     noVowelsNeeded: "El tablero no necesita más vocales.",
     vowelLegend: "Azul: disponible · Gris: no disponible",

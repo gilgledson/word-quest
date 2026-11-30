@@ -72,6 +72,28 @@ describe("Itens no motor", () => {
   });
 });
 
+describe("Mão nova no motor", () => {
+  it("troca todas as peças comuns do banco por letras que a grade precisa, sem contar como a troca da vez", () => {
+    const s = fresh();
+    const next = engine.newHand(s)!;
+    expect(next).toBeDefined();
+    const changed = next.rack.filter((id) => !s.rack.includes(id));
+    expect(changed.length).toBeGreaterThan(1);
+    // As peças que saem voltam para a reserva e as novas vêm dela: a conta das letras fecha.
+    expect(engine.rack.audit(next)).toEqual([]);
+    for (const id of changed) expect(s.supply).toContain(id);
+    // Não gasta a troca normal da vez.
+    expect(next.swapped).toBeFalsy();
+    expect(engine.swap(next, [next.rack[0]])).toBeDefined();
+  });
+  it("o curinga fica no banco", () => {
+    const s = engine.addJoker(fresh())!;
+    const joker = s.rack.find((id) => s.tiles[id].joker)!;
+    const next = engine.newHand(s)!;
+    expect(next.rack).toContain(joker);
+  });
+});
+
 describe("Itens no duelo ao vivo", () => {
   it("o curinga comprado pelo convidado vai e volta pelo servidor e continua dele", async () => {
     const { flip } = await import("../game/online");
@@ -195,6 +217,24 @@ describe("Itens na partida", () => {
     expect(s.rack.some((id) => s.tiles[id].joker)).toBe(true);
     // Primeira vez com curinga: o jogo apresenta a peça (mesma mensagem do curinga do jogo).
     expect(screen.getByText(/curinga ★/i)).toBeInTheDocument();
+  });
+  it("mão nova: troca o banco e gasta um uso", async () => {
+    const key = openMatch({ maonova: 3 });
+    const s0 = usePlayer.getState().player.sessions[key];
+    fireEvent.click(
+      screen.getByRole("button", { name: "Loja rápida (3 itens)" }),
+    );
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Trocar o banco" }));
+    });
+    const { player } = usePlayer.getState();
+    expect(itemCount(player, "maonova")).toBe(2);
+    const s = player.sessions[key];
+    expect(s.rack).not.toEqual(s0.rack);
+    expect(engine.rack.audit(s)).toEqual([]);
+    expect(
+      screen.getByText(/^Mão nova: \d+ peças? trocadas?\.$/),
+    ).toBeInTheDocument();
   });
   it("vogal: só as que servem ficam ligadas; a escolhida vai para o banco", async () => {
     const key = openMatch({ vogal: 3 });
