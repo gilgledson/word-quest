@@ -412,12 +412,14 @@
   color: var(--clue-ink, #08200f);
 }
 .app-playing .clue span {
-  font-size: clamp(6.5px, calc(var(--cell) * 0.2), 14px);
+  /* Pistas legíveis no celular (revisão visual de 30/11/2026): ~12,5 px numa casa de 57 px. */
+  font-size: clamp(7px, calc(var(--cell) * 0.22), 15px);
   font-weight: 900;
   color: var(--clue-ink, #08200f);
 }
 .app-playing .clue.double .clue-half span {
-  font-size: clamp(6px, calc(var(--cell) * 0.18), 11px);
+  font-size: clamp(6.5px, calc(var(--cell) * 0.2), 12.5px);
+  line-height: 1;
 }
 .app-playing .clue b {
   color: var(--clue-mark, #0a5a2a);
@@ -1913,4 +1915,20 @@ button.duelist-frame.claim {
   border-image-slice: 32%;
   border-image-repeat: stretch;
   pointer-events: none;
+}
+
+/* Revisão visual (30/11/2026): o cartão creme abraça só a grade. Antes ele ocupava a altura toda
+   e sobravam faixas vazias em cima e embaixo; agora o cenário aparece nelas. A borda creme é uma
+   sombra (não ocupa espaço), então o tamanho das casas não muda. */
+.app-playing .board-card {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.app-playing .board-wrap:not(.framed) {
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 4px #fffaf0,
+    0 0 0 6px #fff8e0,
+    0 5px 0 6px #c3b280;
 }

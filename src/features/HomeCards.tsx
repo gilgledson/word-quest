@@ -28,7 +28,11 @@ export interface FabSpot {
   side: "left" | "right";
   y: number;
 }
-export const FAB_DEFAULT: FabSpot = { side: "right", y: 0.5 };
+/**
+ * Lugar inicial: borda direita, embaixo (acima da barra de baixo). No meio da tela ele cobria o baú
+ * e o texto do card da Aventura (revisão visual de 30/11/2026).
+ */
+export const FAB_DEFAULT: FabSpot = { side: "right", y: 0.78 };
 /** Faixa de altura permitida: longe do topo (moedas, sino) e da barra de baixo. */
 export const FAB_MIN_Y = 0.14;
 export const FAB_MAX_Y = 0.8;
@@ -187,7 +191,7 @@ function useFabDrag(shown: boolean) {
 }
 
 /**
- * Botão flutuante "Ganhe moedas grátis" da tela inicial (na borda direita, no meio da tela; o
+ * Botão flutuante "Ganhe moedas grátis" da tela inicial (na borda direita, embaixo; o
  * jogador pode arrastá-lo para qualquer lado): a claquete com moedas e "+30". Só aparece quando há
  * vídeo carregado e o limite do dia ainda não acabou; depois do vídeo, um balão diz o que aconteceu.
  */
