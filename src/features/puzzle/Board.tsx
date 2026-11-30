@@ -9,6 +9,7 @@ import type {
   positions,
 } from "../../game/crossword-engine";
 import { MT } from "../../i18n/match";
+import { clueFontSize } from "./clueFit";
 
 interface Props {
   puzzle: Puzzle;
@@ -80,7 +81,26 @@ export function Board({
     (arrow === "right") !== rotated ? "right" : "down";
   const place = (r: number, c: number): CSSProperties | undefined =>
     rotated ? { gridRow: c + 1, gridColumn: r + 1 } : undefined;
-  const clueHalf = (w: PuzzleWord) => (
+  /** Letra da pista: a maior que cabe na casa (ou na metade, na casa dupla), sem partir palavra. */
+  const clueStyle = (
+    w: PuzzleWord,
+    double: boolean,
+  ): CSSProperties | undefined =>
+    w.icon || !cellSize
+      ? undefined
+      : {
+          fontSize: `${clueFontSize(
+            w.clue,
+            cellSize - 6,
+            double ? cellSize / 2 - 3 : cellSize - 5,
+            double
+              ? Math.min(cellSize * 0.2, 12.5)
+              : Math.min(cellSize * 0.22, 15),
+            double ? 6.5 : 7,
+            double ? 1 : 1.05,
+          )}px`,
+        };
+  const clueHalf = (w: PuzzleWord, double: boolean) => (
     <button
       key={w.id}
       className={`clue-half ${selected === w.id ? "selected-clue" : ""}`}
@@ -90,7 +110,7 @@ export function Board({
       {w.icon && (
         <span className={`game-art art-${w.icon}`} aria-hidden="true" />
       )}
-      <span>{w.clue}</span>
+      <span style={clueStyle(w, double)}>{w.clue}</span>
       <i className={`clue-arrow to-${arrowTo(w.arrow)}`} aria-hidden="true" />
     </button>
   );
@@ -129,7 +149,7 @@ export function Board({
                   key={ck}
                   style={place(r, c)}
                 >
-                  {halves.map(clueHalf)}
+                  {halves.map((w) => clueHalf(w, halves.length > 1))}
                 </div>
               );
             }

@@ -1424,6 +1424,9 @@ footer {
 }
 /* Versão web: convite para o app (Android) ou para a Tela de Início (iPhone). Flutua logo abaixo
    do cabeçalho, fora da grade das telas (a inicial tem altura fixa). */
+/* Revisão visual de 30/11/2026: ela cobria o card do duelo; agora o conteúdo da tela inicial desce
+   para dar lugar a ela. Some enquanto uma janela estiver aberta (recompensa diária, notificações,
+   presentes), que antes ela atravessava. */
 .web-app-bar {
   position: fixed;
   top: calc(env(safe-area-inset-top) + 64px);
@@ -1441,6 +1444,17 @@ footer {
   color: #3b2600;
   box-shadow: 0 6px 18px #3b260033;
   z-index: 40;
+}
+.app:has(> .web-app-bar) > main {
+  padding-top: 72px;
+}
+body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"]) .web-app-bar {
+  display: none;
+}
+body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
+  .app:has(> .web-app-bar)
+  > main {
+  padding-top: 0;
 }
 .web-app-bar-main {
   display: flex;
@@ -3357,9 +3371,14 @@ footer {
 .league-head .league-tiers li.current .league-emblem {
   transform: none;
 }
+/* Revisão visual de 30/11/2026: o tempo e o dobro de XP desceram para uma linha própria; na coluna
+   da direita, o nome da liga quebrava em 2 linhas e a regra em 4. */
 .league-head .league-info {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "emblem text side";
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "emblem text"
+    "side side";
+  row-gap: 8px;
   align-items: center;
   column-gap: 10px;
   padding: 2px 4px 0;
@@ -3381,6 +3400,7 @@ footer {
 .league-head .league-info-text h2 {
   font-size: clamp(18px, 5.2vw, 24px);
   line-height: 1.1;
+  white-space: nowrap;
 }
 .league-head .league-info-text p {
   font-size: clamp(12px, 3.4vw, 14px);
@@ -3388,11 +3408,14 @@ footer {
 }
 .league-info-side {
   grid-area: side;
-  display: grid;
-  gap: 6px;
-  justify-items: stretch;
-  padding-left: 8px;
-  border-left: 2px solid #efe1bb;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  justify-self: stretch;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 2px solid #efe1bb;
 }
 /* As regras antigas punham o tempo numa área do cartão ("ends"): aqui ele é só uma linha da coluna. */
 .league-head .league-info .league-info-side > *,
