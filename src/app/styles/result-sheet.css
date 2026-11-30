@@ -291,38 +291,6 @@
   font-weight: 700;
   text-align: center;
 }
-.result-best {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  width: 100%;
-  padding-top: 8px;
-  border-top: 2px solid #f0dfae;
-}
-.result-best > span:first-child {
-  font-size: 19px;
-  font-weight: 900;
-}
-.result-best-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-}
-.result-best-tiles i {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 46px;
-  border-radius: 9px;
-  border: 3px solid #7fb0f0;
-  background: linear-gradient(#f3f8ff, #dceaff);
-  box-shadow: 0 4px 0 #7fb0f0;
-  color: #1c4f9c;
-  font-size: 28px;
-  font-style: normal;
-  font-weight: 900;
-}
 .result-sheet-actions {
   display: grid;
   gap: 10px;
@@ -408,11 +376,6 @@
     font-size: 19px;
     padding: 4px 22px 4px 8px;
   }
-  .result-best-tiles i {
-    width: 38px;
-    height: 40px;
-    font-size: 24px;
-  }
   .result-sheet-go {
     min-height: 50px;
     font-size: 22px;
@@ -458,14 +421,6 @@
     font-size: 19px;
     min-width: 76px;
   }
-  .result-best > span:first-child {
-    font-size: 16px;
-  }
-  .result-best-tiles i {
-    width: 32px;
-    height: 34px;
-    font-size: 20px;
-  }
   .result-sheet-go {
     min-height: 46px;
     font-size: 20px;
@@ -475,9 +430,138 @@
     font-size: 16px;
   }
 }
-.result-sheet-double {
+.button.result-sheet-double {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   width: 100%;
-  border: 3px solid #b9e3a5;
-  background: linear-gradient(#f3fff0, #dcf6d2);
-  color: #1f5a1a;
+  min-height: 60px;
+  gap: 10px;
+  justify-content: center;
+  padding: 6px 50px 6px 12px;
+  /* Mesmo botão amarelo do "Jogar agora" do duelo online (tela inicial). */
+  border: 2px solid #c98a00;
+  border-radius: 999px;
+  background: linear-gradient(#ffe48a, #f4b81c);
+  box-shadow: 0 4px 0 #a86f00;
+  color: #3b2600;
+  text-align: left;
+  animation: result-double-pulse 2.4s ease-in-out infinite;
+}
+/* Brilho que passa pelo botão de tempos em tempos. */
+.button.result-sheet-double::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -40%;
+  z-index: -1;
+  width: 32%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgb(255 255 255 / 0.55),
+    transparent
+  );
+  transform: skewX(-18deg);
+  animation: result-double-shine 3.2s ease-in-out infinite;
+}
+.button.result-sheet-double:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #a86f00;
+}
+.button.result-sheet-double:disabled {
+  animation: none;
+  opacity: 0.85;
+}
+.result-double-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: #3b2600;
+}
+.result-double-text {
+  display: grid;
+  gap: 1px;
+  line-height: 1.1;
+}
+.result-double-text b {
+  font-size: 19px;
+  font-weight: 900;
+}
+.result-double-text small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #6b4a00;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.result-double-badge {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(#a65cf0, #6d2fc4);
+  box-shadow: 0 3px 0 #4b1d8f;
+  color: #ffe45c;
+  font-size: 17px;
+  font-weight: 900;
+  text-shadow: 0 2px 0 #3d1478;
+  transform: translateY(-50%) rotate(-10deg);
+}
+@keyframes result-double-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.03;
+  }
+}
+@keyframes result-double-shine {
+  0%,
+  55% {
+    left: -40%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+/* Celulares estreitos (320–340 de largura). */
+@media (max-width: 340px) {
+  .button.result-sheet-double {
+    gap: 8px;
+    padding-right: 42px;
+  }
+  .result-double-badge {
+    right: 5px;
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+  .result-double-text small {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button.result-sheet-double,
+  .button.result-sheet-double::after {
+    animation: none;
+  }
+}
+@media (max-height: 700px) {
+  .button.result-sheet-double {
+    min-height: 54px;
+  }
+  .result-double-text b {
+    font-size: 17px;
+  }
+  .result-double-text small {
+    font-size: 14px;
+  }
 }

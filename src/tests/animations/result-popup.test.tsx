@@ -43,8 +43,8 @@ describe("Cartão de resultado (bottom sheet)", () => {
     expect(
       within(card).getByRole("link", { name: /^Próxima fase/ }),
     ).toHaveAttribute("href", expect.stringContaining("/play/vila-2"));
-    // A melhor palavra do jogador aparece em peças.
-    expect(card).toHaveTextContent("Melhor palavra");
+    // A melhor palavra saiu do cartão (sobra espaço para o vídeo de dobrar).
+    expect(card).not.toHaveTextContent("Melhor palavra");
   });
   it("derrota: diz quem venceu e quantas moedas saíram, sem próxima fase", () => {
     finish(true);

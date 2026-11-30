@@ -1100,7 +1100,8 @@ export const rewardedT = texts({
     cardLeft: (left: number) =>
       `Vídeo curto · ${left === 1 ? "resta 1 hoje" : `restam ${left} hoje`}`,
     watch: (coins: number) => `Assistir vídeo: +${coins} moedas`,
-    double: (coins: number) => `Dobrar moedas: vídeo +${coins}`,
+    doubleTitle: "Dobrar com vídeo",
+    doubleTotal: (total: number) => `Ganhe ${total} moedas`,
     doubleLabel: (coins: number) =>
       `Assistir a um vídeo para dobrar as moedas: mais ${coins}`,
     loading: "Abrindo o vídeo…",
@@ -1117,7 +1118,8 @@ export const rewardedT = texts({
     cardShort: "Short on coins?",
     cardLeft: (left: number) => `Quick video · ${left} left today`,
     watch: (coins: number) => `Watch video: +${coins} coins`,
-    double: (coins: number) => `Double coins: video +${coins}`,
+    doubleTitle: "Double with a video",
+    doubleTotal: (total: number) => `Get ${total} coins`,
     doubleLabel: (coins: number) =>
       `Watch a video to double your coins: ${coins} more`,
     loading: "Opening the video…",
@@ -1135,7 +1137,8 @@ export const rewardedT = texts({
     cardLeft: (left: number) =>
       `Video corto · ${left === 1 ? "queda 1 hoy" : `quedan ${left} hoy`}`,
     watch: (coins: number) => `Ver video: +${coins} monedas`,
-    double: (coins: number) => `Duplicar monedas: video +${coins}`,
+    doubleTitle: "Duplicar con video",
+    doubleTotal: (total: number) => `Gana ${total} monedas`,
     doubleLabel: (coins: number) =>
       `Ver un video para duplicar tus monedas: ${coins} más`,
     loading: "Abriendo el video…",
