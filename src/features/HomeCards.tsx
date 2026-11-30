@@ -166,7 +166,13 @@ export function HomeVideoButton() {
   const left = usePlayer((s) => videosLeft(s.player.rewarded, today()));
   const { ready, busy } = useRewarded();
   const [note, setNote] = useState("");
-  const fab = useFabDrag();
+  const {
+    ref: fabRef,
+    spot,
+    style: fabStyle,
+    drag,
+    onClickCapture,
+  } = useFabDrag();
   // Carrega o vídeo ao abrir a tela inicial (o botão só aparece quando ele estiver pronto).
   useEffect(() => void startRewarded(), []);
   useEffect(() => {
@@ -178,11 +184,11 @@ export function HomeVideoButton() {
   if (!offered && !note) return null;
   return (
     <motion.div
-      ref={fab.ref}
-      className={`home-video-fab ${fab.spot.side}`}
-      style={{ ...fab.style, "--fab-y": `${fab.spot.y * 100}%` } as MotionStyle}
-      {...fab.drag}
-      onClickCapture={fab.onClickCapture}
+      ref={fabRef}
+      className={`home-video-fab ${spot.side}`}
+      style={{ ...fabStyle, "--fab-y": `${spot.y * 100}%` } as MotionStyle}
+      {...drag}
+      onClickCapture={onClickCapture}
     >
       <p className="home-video-note" role="status">
         {note}
