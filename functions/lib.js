@@ -23,6 +23,10 @@ export const CHALLENGES_PER_DAY = 10;
 export const FRIEND_REQUESTS_PER_DAY = 20;
 /** Onde o aviso de amizade leva (a aba Amigos do Perfil). */
 export const FRIENDS_ROUTE = "/profile?aba=amigos";
+/** Avisos de presente que um jogador faz sair por dia (o presente chega mesmo sem aviso). */
+export const GIFT_NOTICES_PER_DAY = 30;
+/** Onde o aviso de presente leva (a aba Amigos, com os presentes no topo). */
+export const GIFTS_ROUTE = FRIENDS_ROUTE;
 /** Para onde leva o aviso de ultrapassagem na liga. */
 export const LEAGUE_ROUTE = "/liga";
 
@@ -222,6 +226,10 @@ const TEXTS = {
       title: `${n} aceitou seu pedido de amizade!`,
       body: "Agora vocês podem se desafiar direto pelo perfil.",
     }),
+    gift: (n) => ({
+      title: `${n} te mandou um presente! 🎁`,
+      body: "Toque para abrir.",
+    }),
   },
   en: {
     leaguePassed: (n) => ({
@@ -269,6 +277,10 @@ const TEXTS = {
     friendAccepted: (n) => ({
       title: `${n} accepted your friend request!`,
       body: "Now you can challenge each other right from the profile.",
+    }),
+    gift: (n) => ({
+      title: `${n} sent you a gift! 🎁`,
+      body: "Tap to open it.",
     }),
   },
   es: {
@@ -321,6 +333,10 @@ const TEXTS = {
     friendAccepted: (n) => ({
       title: `¡${n} aceptó tu solicitud de amistad!`,
       body: "Ahora pueden retarse directo desde el perfil.",
+    }),
+    gift: (n) => ({
+      title: `¡${n} te envió un regalo! 🎁`,
+      body: "Toca para abrirlo.",
     }),
   },
 };

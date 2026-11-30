@@ -24,6 +24,8 @@ export type CoinSource =
   | "loja_moldura"
   | "loja_tabuleiro"
   | "dobro_xp"
+  | "presente"
+  | "presente_enviado"
   | "nuvem";
 
 let pending: CoinSource | undefined;

@@ -5,6 +5,7 @@ import { Bell, BellRing, Check, X } from "lucide-react";
 import { enableDuelPush, pushState, type PushState } from "../services/push";
 import { onlineText as T } from "../i18n/online";
 import { track } from "../services/telemetry";
+import { GiftList } from "./Gifts";
 import {
   InboxFace,
   InboxList,
@@ -53,7 +54,8 @@ export function NotificationsButton() {
 export function NotificationsPanel({ onClose }: { onClose: () => void }) {
   const fresh = useNewFriends();
   const hasWaiting = useInbox(
-    (s) => s.challenges.length > 0 || s.requests.length > 0,
+    (s) =>
+      s.challenges.length > 0 || s.requests.length > 0 || s.gifts.length > 0,
   );
   // Os amigos novos que estavam na tela quando o painel abriu continuam até ele fechar.
   const [accepted] = useState(fresh);
@@ -90,6 +92,7 @@ export function NotificationsPanel({ onClose }: { onClose: () => void }) {
           </button>
         </div>
         <PushOffer />
+        <GiftList />
         <InboxList />
         {accepted.length > 0 && (
           <ul className="inbox-list">

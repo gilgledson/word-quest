@@ -14,6 +14,7 @@ import {
 } from "../game/online";
 import type { LobbyEntry } from "../game/matchmaking";
 import { onlineText as T } from "../i18n/online";
+import type { GiftContent } from "../game/gifts";
 import { onlineConfigured } from "./firebaseConfig";
 
 export type JoinResult =
@@ -36,6 +37,18 @@ export interface Challenge {
  */
 export interface FriendEntry {
   uid: string;
+  name: string;
+  avatar: string;
+  frame?: string;
+  at: number;
+}
+/**
+ * Presente recebido de um amigo (`gifts/{eu}/{id}`): quem mandou, como aparece, e o conteúdo (veio
+ * de outro aparelho: confira com `isValidGift` antes de usar).
+ */
+export interface Gift extends GiftContent {
+  id: string;
+  from: string;
   name: string;
   avatar: string;
   frame?: string;
@@ -116,6 +129,22 @@ export interface OnlineBackend {
   ): () => void;
   /** Acompanha a lista de amigos de `uid`. Devolve como parar. */
   friends?(uid: string, onList: (list: FriendEntry[]) => void): () => void;
+  /**
+   * Manda um presente para o jogador `to` (amigo ou não; o banco exige que ele tenha perfil público).
+   * A Function avisa.
+   */
+  sendGift?(
+    to: string,
+    gift: GiftContent,
+    me: Omit<FriendEntry, "uid" | "at">,
+  ): Promise<void>;
+  /** Acompanha os presentes recebidos por `uid`. Devolve como parar. */
+  gifts?(uid: string, onList: (list: Gift[]) => void): () => void;
+  /**
+   * Abre (apaga) o presente `id` da caixa. Devolve false se ele já tinha sido aberto (em outro
+   * aparelho, por exemplo): aí não se credita de novo.
+   */
+  claimGift?(id: string): Promise<boolean>;
 }
 
 let backend: Promise<OnlineBackend> | undefined;
@@ -202,6 +231,16 @@ export function memoryBackend() {
     queueMicrotask(() => tellList(kind, uid));
     return () => set.delete(onList);
   };
+  /** Presentes (para → id → presente), como o banco. */
+  const giftBoxes = new Map<string, Map<string, Gift>>();
+  const giftWatchers = new Map<string, Set<(l: Gift[]) => void>>();
+  const giftBox = (uid: string) => {
+    if (!giftBoxes.has(uid)) giftBoxes.set(uid, new Map());
+    return giftBoxes.get(uid)!;
+  };
+  const tellGifts = (uid: string) =>
+    giftWatchers.get(uid)?.forEach((w) => w(copy([...giftBox(uid).values()])));
+  let giftSeq = 0;
   const presenceWatchers = new Map<string, Set<(u: string[]) => void>>();
   const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v));
   const tell = (code: string) =>
@@ -349,6 +388,31 @@ export function memoryBackend() {
     },
     friendRequests: (who, onList) => watchList("req", who, onList),
     friends: (who, onList) => watchList("fr", who, onList),
+    async sendGift(to, gift, me) {
+      // A regra do banco: para outro jogador (amigo ou não), nunca para si.
+      if (to === uid) throw new Error("PERMISSION_DENIED");
+      const id = `presente${++giftSeq}`;
+      giftBox(to).set(id, {
+        ...copy(gift),
+        ...copy(me),
+        id,
+        from: uid,
+        at: Date.now(),
+      });
+      tellGifts(to);
+    },
+    gifts(who, onList) {
+      const set = giftWatchers.get(who) ?? new Set();
+      giftWatchers.set(who, set);
+      set.add(onList);
+      queueMicrotask(() => onList(copy([...giftBox(who).values()])));
+      return () => set.delete(onList);
+    },
+    async claimGift(id) {
+      const had = giftBox(uid).delete(id);
+      tellGifts(uid);
+      return had;
+    },
     presence(code, who, onOnline) {
       const here = online.get(code) ?? new Set();
       online.set(code, here);
@@ -383,5 +447,13 @@ export function memoryBackend() {
       return true;
     },
   });
-  return { as, rooms, lobbies, pushTokens, requests, friendships };
+  return {
+    as,
+    rooms,
+    lobbies,
+    pushTokens,
+    requests,
+    friendships,
+    gifts: giftBoxes,
+  };
 }

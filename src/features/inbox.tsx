@@ -17,7 +17,9 @@ import {
   onlineBackend,
   type Challenge,
   type FriendEntry,
+  type Gift,
 } from "../services/online";
+import { isValidGift } from "../game/gifts";
 import { enableDuelPush } from "../services/push";
 import { track } from "../services/telemetry";
 import { usePlayer } from "../stores/player";
@@ -27,11 +29,14 @@ interface Inbox {
   challenges: Challenge[];
   requests: FriendEntry[];
   friends: FriendEntry[];
+  /** Presentes de amigos ainda fechados (só os válidos), o mais antigo primeiro. */
+  gifts: Gift[];
 }
 export const useInbox = create<Inbox>(() => ({
   challenges: [],
   requests: [],
   friends: [],
+  gifts: [],
 }));
 
 /** Desafios ainda válidos (48 h), o mais novo primeiro. */
@@ -55,10 +60,11 @@ export function markFriendsSeen(uids: string[]) {
   }));
 }
 
-/** O número do sino: o que espera resposta e os amigos novos. */
+/** O número do sino: o que espera resposta (desafios, pedidos, presentes) e os amigos novos. */
 export function useInboxCount() {
   const waiting = useInbox(
-    (s) => liveChallenges(s.challenges).length + s.requests.length,
+    (s) =>
+      liveChallenges(s.challenges).length + s.requests.length + s.gifts.length,
   );
   return waiting + useNewFriends().length;
 }
@@ -108,6 +114,14 @@ export function InboxWatcher() {
               }),
             ),
           );
+        if (backend.gifts)
+          stops.push(
+            backend.gifts(uid, (l) =>
+              put({
+                gifts: l.filter(isValidGift).sort((a, b) => a.at - b.at),
+              }),
+            ),
+          );
       } catch {
         /* Sem internet: sem novidades. */
       }
@@ -115,7 +129,12 @@ export function InboxWatcher() {
     return () => {
       alive = false;
       stops.forEach((s) => s());
-      useInbox.setState({ challenges: [], requests: [], friends: [] });
+      useInbox.setState({
+        challenges: [],
+        requests: [],
+        friends: [],
+        gifts: [],
+      });
     };
   }, [enabled]);
   return null;
