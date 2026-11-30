@@ -22,7 +22,7 @@ interface Props {
   coins: number;
   /** Fim do duelo: a partida cujas moedas o vídeo dobra (uma vez por partida). */
   doubleKey?: string;
-  label: string;
+  label: ReactNode;
   ariaLabel?: string;
   /** Texto enquanto o vídeo abre (padrão: "Abrindo o vídeo…"). */
   busyLabel?: string;
@@ -30,6 +30,8 @@ interface Props {
   /** Ícone antes do texto (padrão: a claquete). */
   icon?: ReactNode;
   onResult?: (o: AdOutcome, coins: number) => void;
+  /** Enfeites dentro do botão (o selo ×2 do fim do duelo). */
+  children?: ReactNode;
 }
 
 /**
@@ -47,6 +49,7 @@ export function RewardedButton({
   className = "button rewarded-button",
   icon = <Clapperboard size={18} aria-hidden="true" />,
   onResult,
+  children,
 }: Props) {
   const state = usePlayer((s) => s.player.rewarded);
   const { ready, busy } = useRewarded();
@@ -75,6 +78,7 @@ export function RewardedButton({
     >
       {icon}
       {busy ? busyLabel : label}
+      {children}
     </button>
   );
 }

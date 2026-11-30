@@ -50,7 +50,6 @@ import {
   type Milestone,
 } from "../game/funnel";
 import {
-  bestWord,
   boardShareText,
   currentStreak,
   dailyShareText,
@@ -1565,7 +1564,6 @@ export function Duel({
               ? duelStars(session.scores)
               : 0
           }
-          best={bestWord(puzzle, session)}
           nextTo={nextTo}
           nextRival={
             nextTo

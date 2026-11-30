@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, type PanInfo } from "motion/react";
-import { ArrowLeft, ArrowRight, Award, ChevronUp, Swords } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  ChevronUp,
+  Clapperboard,
+  Swords,
+} from "lucide-react";
 import { ShareResultButton } from "../../components/ShareResultButton";
 import { OpponentAvatar } from "../../components/OpponentAvatar";
 import { OpponentPortrait } from "../../components/OpponentPortrait";
@@ -32,8 +39,6 @@ interface Props {
   coins: number;
   /** Estrelas ganhas (vitória na campanha). */
   stars: number;
-  /** A palavra mais longa que o jogador fez (ver `bestWord`). */
-  best?: string;
   /** Rota e rival da próxima fase, quando há. */
   nextTo?: string;
   nextRival?: string;
@@ -83,7 +88,7 @@ function WinnerFrame() {
  * Fim da partida em bottom sheet, no layout de docs/referencias/fim-partida-chatgpt.png: cartão
  * flutuante de borda dourada por cima da grade esmaecida, com a faixa do resultado (dourada,
  * azul-prateada ou bronze; docs/referencias/faixas-titulo-chatgpt.png), os dois jogadores
- * (o vencedor com louros e brilho), as moedas, a melhor palavra e os botões. Arrastar para baixo (ou
+ * (o vencedor com louros e brilho), as moedas, o botão do vídeo que dobra as moedas e os botões. Arrastar para baixo (ou
  * tocar na alça) recolhe numa faixa com o placar; tocar nela ou arrastar para cima abre de novo.
  */
 export function ResultSheet(props: Props) {
@@ -97,7 +102,6 @@ export function ResultSheet(props: Props) {
     scores,
     coins,
     stars,
-    best,
     nextTo,
     nextRival,
     nextRivalId,
@@ -267,11 +271,28 @@ export function ResultSheet(props: Props) {
                 place="duel_end"
                 coins={doubleCoins}
                 doubleKey={doubleKey}
-                label={rewardedT.double(doubleCoins)}
+                label={
+                  <span className="result-double-text">
+                    <b>{rewardedT.doubleTitle}</b>
+                    <small>
+                      {rewardedT.doubleTotal(Math.max(coins, 0) + doubleCoins)}
+                      <CoinIcon size={18} />
+                    </small>
+                  </span>
+                }
+                icon={
+                  <span className="result-double-icon" aria-hidden="true">
+                    <Clapperboard size={26} strokeWidth={2.5} />
+                  </span>
+                }
                 ariaLabel={rewardedT.doubleLabel(doubleCoins)}
                 className="button rewarded-button result-sheet-double"
                 onResult={(o, c) => setVideoNote(rewardedMessage(o, c))}
-              />
+              >
+                <span className="result-double-badge" aria-hidden="true">
+                  ×2
+                </span>
+              </RewardedButton>
             )}
             {videoNote && (
               <p className="result-sheet-note" role="status">
@@ -311,18 +332,6 @@ export function ResultSheet(props: Props) {
                   +{economy.invite} {t.coins(economy.invite)}
                 </b>
               </Link>
-            )}
-            {best && (
-              <div className="result-best">
-                <span>{t.bestWord}</span>
-                <span className="result-best-tiles" aria-label={best}>
-                  {[...best].map((letter, i) => (
-                    <i key={i} aria-hidden="true">
-                      {letter}
-                    </i>
-                  ))}
-                </span>
-              </div>
             )}
             <div className="result-sheet-actions">
               {nextTo ? (
