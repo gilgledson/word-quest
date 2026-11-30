@@ -23,6 +23,8 @@ export const CHALLENGES_PER_DAY = 10;
 export const FRIEND_REQUESTS_PER_DAY = 20;
 /** Onde o aviso de amizade leva (a aba Amigos do Perfil). */
 export const FRIENDS_ROUTE = "/profile?aba=amigos";
+/** Para onde leva o aviso de ultrapassagem na liga. */
+export const LEAGUE_ROUTE = "/liga";
 
 /**
  * O que a Function faz quando `friends/{a}/{b}` muda: quem aceitou grava o próprio lado e a
@@ -170,6 +172,10 @@ export function challengeIndex(before, after) {
 
 const TEXTS = {
   pt: {
+    leaguePassed: (n) => ({
+      title: `${n} passou você na liga!`,
+      body: "Jogue uma partida para recuperar sua posição.",
+    }),
     turn: (n) => ({
       title: "Sua vez no WordQuest!",
       body: `${n} jogou. Faça sua jogada (você tem 48 h).`,
@@ -218,6 +224,10 @@ const TEXTS = {
     }),
   },
   en: {
+    leaguePassed: (n) => ({
+      title: `${n} passed you in the league!`,
+      body: "Play a match to win your spot back.",
+    }),
     turn: (n) => ({
       title: "Your turn in WordQuest!",
       body: `${n} played. Make your move (you have 48 h).`,
@@ -262,6 +272,10 @@ const TEXTS = {
     }),
   },
   es: {
+    leaguePassed: (n) => ({
+      title: `¡${n} te pasó en la liga!`,
+      body: "Juega una partida para recuperar tu lugar.",
+    }),
     turn: (n) => ({
       title: "¡Tu turno en WordQuest!",
       body: `${n} ya jugó. Haz tu jugada (tienes 48 h).`,
