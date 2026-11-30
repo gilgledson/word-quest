@@ -56,6 +56,7 @@ const PuzzlePage = lazy(() =>
   import("./features/PuzzlePage").then((m) => ({ default: m.PuzzlePage })),
 );
 import { usePlayer } from "./stores/player";
+import { watchCoins } from "./services/coinFlow";
 import { lang, setLang } from "./i18n";
 import { shellT } from "./i18n/screens";
 import { refreshContent, startContent } from "./content/content";
@@ -238,6 +239,8 @@ function App() {
 setLang(lang());
 installErrorReporting();
 trackLanguage();
+// Economia: cada ganho e gasto de moedas, com a origem, e a faixa do saldo (services/coinFlow).
+watchCoins(usePlayer);
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ErrorBoundary>

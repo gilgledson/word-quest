@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 import { FriendsPanel } from "./Friends";
 import { useInbox } from "./inbox";
 import { playerT } from "../i18n/player";
@@ -986,11 +987,12 @@ function Achievements() {
             type="button"
             className="achievement-claim claim-all"
             aria-label={profileT.claimAllLabel(readyCoins, ready.length)}
-            onClick={() =>
+            onClick={() => {
+              coinSource("conquista");
               update((s) =>
                 ready.reduce((n, a) => claimAchievement(n, a.id), s),
-              )
-            }
+              );
+            }}
           >
             {profileT.claimAll} <CoinIcon size={16} /> +{readyCoins}
           </button>
@@ -1040,7 +1042,10 @@ function Achievements() {
                 type="button"
                 className="achievement-claim"
                 aria-label={profileT.claimLabel(a.coins, a.title)}
-                onClick={() => update((s) => claimAchievement(s, a.id))}
+                onClick={() => {
+                  coinSource("conquista");
+                  update((s) => claimAchievement(s, a.id));
+                }}
               >
                 {profileT.claim} <CoinIcon size={16} /> +{a.coins}
               </button>

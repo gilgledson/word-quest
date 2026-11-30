@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { CoinIcon } from "../components/CoinIcon";
@@ -196,6 +197,7 @@ export function ShopAvatars({ onNote }: { onNote: (text: string) => void }) {
   const buy = (id: string) => {
     const price = AVATAR_PRICES[id];
     if (!price || player.coins < price || ownsAvatar(player, id)) return;
+    coinSource("loja_avatar");
     update((p) => buyAvatar(p, id));
     playSfx(player.sound, "buy");
     track("avatar_bought", {
@@ -264,6 +266,7 @@ export function ShopFrames({ onNote }: { onNote: (text: string) => void }) {
   const buy = (id: FrameId) => {
     const price = FRAME_PRICES[id];
     if (player.coins < price || ownsFrame(player, id)) return;
+    coinSource("loja_moldura");
     update((p) => buyFrame(p, id));
     playSfx(player.sound, "buy");
     track("frame_bought", { frame: id, price });
@@ -373,6 +376,7 @@ export function ShopBoards({ onNote }: { onNote: (text: string) => void }) {
   const buy = (id: BoardId) => {
     const price = BOARD_PRICES[id];
     if (player.coins < price || ownsBoard(player, id)) return;
+    coinSource("loja_tabuleiro");
     update((p) => buyBoard(p, id));
     playSfx(player.sound, "buy");
     track("board_bought", {

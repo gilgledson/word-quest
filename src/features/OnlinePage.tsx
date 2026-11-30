@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 import {
   useEffect,
   useMemo,
@@ -800,6 +801,7 @@ function LiveMatch({ code }: { code: string }) {
   const wonByForfeit = wonByForfeitOf(room, uid);
   useEffect(() => {
     if (!wonByForfeit) return;
+    coinSource("online");
     update((p) =>
       sessionKey in p.duels
         ? p
@@ -824,6 +826,7 @@ function LiveMatch({ code }: { code: string }) {
       friend,
     );
     if (!reward) return;
+    coinSource("convite");
     update((p) => ({
       ...p,
       coins: p.coins + reward,
@@ -841,6 +844,7 @@ function LiveMatch({ code }: { code: string }) {
     if (!bet || !role || !room || !uid) return;
     const reserved = usePlayer.getState().player.wagers?.[code];
     if (room.status === "playing" && reserved === undefined) {
+      coinSource("aposta");
       update((p) => ({
         ...p,
         coins: Math.max(0, p.coins - bet),
@@ -863,6 +867,7 @@ function LiveMatch({ code }: { code: string }) {
     }
     if (!result) return;
     const payout = betPayout(reserved, result);
+    coinSource("aposta");
     update((p) => {
       const wagers = { ...p.wagers };
       delete wagers[code];

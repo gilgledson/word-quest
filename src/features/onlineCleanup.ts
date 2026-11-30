@@ -1,3 +1,4 @@
+import { coinSource } from "../services/coinFlow";
 /**
  * Limpeza do duelo ao vivo marcado como "em andamento" (`player.activeOnline`), que alimenta o
  * aviso "Partida em andamento" no topo das telas. Sem isto, uma sala em que ninguém entrou, ou em
@@ -39,6 +40,7 @@ export function wagerResult(
 
 /** Tira a partida da lista (e a marca antiga) e acerta a aposta que ainda estava reservada para ela. */
 export function forget(code: string, result: "win" | "draw" | "loss") {
+  coinSource("aposta");
   usePlayer.getState().update((p) => {
     const reserved = p.wagers?.[code];
     const wagers = { ...p.wagers };

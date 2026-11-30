@@ -1,3 +1,4 @@
+import { coinSource } from "./coinFlow";
 /**
  * Vídeo premiado (AdMob, só quando o jogador escolhe assistir). No Android usa o plugin
  * `@capacitor-community/admob`: antes de iniciar o SDK pede o consentimento do formulário do Google
@@ -307,6 +308,7 @@ export async function watchRewarded(
   retries = 0;
   void load();
   if (!outcome.earned) return fail(outcome.reason);
+  coinSource("video");
   usePlayer.getState().update((p) => creditVideo(p, today(), coins, doubleKey));
   track("rewarded_earned", { place, coins });
   return outcome;
