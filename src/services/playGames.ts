@@ -32,6 +32,7 @@ interface PlayGamesPlugin {
   showLeaderboard(options: { leaderboard: string }): Promise<void>;
   loadSave(): Promise<{ data: string }>;
   writeSave(options: { data: string; description: string }): Promise<void>;
+  serverCode(): Promise<{ code: string }>;
 }
 const PlayGames = registerPlugin<PlayGamesPlugin>("PlayGames");
 const OFF: PlayGamesStatus = { configured: false, signedIn: false };
@@ -74,6 +75,19 @@ export async function loadCloudSave(): Promise<string | undefined> {
     return undefined;
   }
 }
+/**
+ * Código de servidor do jogador conectado, para ligar a conta do jogo à do Play Games (ver
+ * services/firebaseUser). `undefined` fora do Android, sem login ou sem a configuração.
+ */
+export async function playServerCode(): Promise<string | undefined> {
+  if (!Capacitor.isNativePlatform()) return undefined;
+  try {
+    return (await PlayGames.serverCode()).code || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Grava o progresso na conta. Devolve se deu certo. */
 export async function writeCloudSave(data: string, description: string) {
   try {
