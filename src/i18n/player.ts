@@ -174,6 +174,8 @@ export const giftT = texts({
     inUse: "Em uso!",
     giveBack: "Retribuir",
     ok: "Legal!",
+    seasonTitle: "Presente de Natal do WordQuest",
+    seasonNote: "Feliz Natal! Obrigado por jogar com a gente.",
   },
   en: {
     send: "Send gift",
@@ -220,6 +222,8 @@ export const giftT = texts({
     inUse: "In use!",
     giveBack: "Send one back",
     ok: "Nice!",
+    seasonTitle: "A Christmas gift from WordQuest",
+    seasonNote: "Merry Christmas! Thanks for playing with us.",
   },
   es: {
     send: "Enviar regalo",
@@ -267,5 +271,7 @@ export const giftT = texts({
     inUse: "¡En uso!",
     giveBack: "Devolver el gesto",
     ok: "¡Genial!",
+    seasonTitle: "Regalo de Navidad de WordQuest",
+    seasonNote: "¡Feliz Navidad! Gracias por jugar con nosotros.",
   },
 });

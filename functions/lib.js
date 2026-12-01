@@ -27,6 +27,8 @@ export const FRIENDS_ROUTE = "/profile?aba=amigos";
 export const GIFT_NOTICES_PER_DAY = 30;
 /** Onde o aviso de presente leva (a aba Amigos, com os presentes no topo). */
 export const GIFTS_ROUTE = FRIENDS_ROUTE;
+/** Presente do próprio jogo: abre a tela inicial, onde fica a janela do presente. */
+export const SEASON_GIFT_ROUTE = "/";
 /** Para onde leva o aviso de ultrapassagem na liga. */
 export const LEAGUE_ROUTE = "/liga";
 
@@ -230,6 +232,10 @@ const TEXTS = {
       title: `${n} te mandou um presente! 🎁`,
       body: "Toque para abrir.",
     }),
+    seasonGift: () => ({
+      title: "Presente de Natal pra você! 🎄",
+      body: "Ganhe a moldura Guirlanda de Natal. Toque para abrir.",
+    }),
   },
   en: {
     leaguePassed: (n) => ({
@@ -281,6 +287,10 @@ const TEXTS = {
     gift: (n) => ({
       title: `${n} sent you a gift! 🎁`,
       body: "Tap to open it.",
+    }),
+    seasonGift: () => ({
+      title: "A Christmas gift for you! 🎄",
+      body: "Get the Christmas wreath frame. Tap to open.",
     }),
   },
   es: {
@@ -337,6 +347,10 @@ const TEXTS = {
     gift: (n) => ({
       title: `¡${n} te envió un regalo! 🎁`,
       body: "Toca para abrirlo.",
+    }),
+    seasonGift: () => ({
+      title: "¡Un regalo de Navidad para ti! 🎄",
+      body: "Llévate el marco Corona navideña. Toca para abrirlo.",
     }),
   },
 };

@@ -12,6 +12,7 @@ export interface Notice {
     | "friendRequest"
     | "friendAccepted"
     | "gift"
+    | "seasonGift"
     | "leaguePassed";
   code: string;
   rival: string;
@@ -31,6 +32,7 @@ export const FRIEND_REQUESTS_PER_DAY: number;
 export const FRIENDS_ROUTE: string;
 export const LEAGUE_ROUTE: string;
 export const GIFTS_ROUTE: string;
+export const SEASON_GIFT_ROUTE: string;
 export const GIFT_NOTICES_PER_DAY: number;
 export function friendLinkAction(
   before: unknown,

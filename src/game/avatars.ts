@@ -71,8 +71,24 @@ export const INDIA_AVATARS: PlayerAvatar[] = [
   avatar("citara"),
   avatar("kabaddi"),
 ];
-/** Todos os premium (heróis e Índia). */
-export const ALL_PREMIUM_AVATARS = [...PREMIUM_AVATARS, ...INDIA_AVATARS];
+/**
+ * Avatares de Natal (pedidos pelo dono em 30/11/2026): à venda só até 6 de janeiro
+ * (`christmasOnSale`, game/frames); quem comprou continua com eles depois.
+ */
+export const CHRISTMAS_AVATARS: PlayerAvatar[] = [
+  avatar("papainoel"),
+  avatar("mamaenoel"),
+  avatar("duende"),
+  avatar("duenda"),
+  avatar("boneco"),
+  avatar("rena"),
+];
+/** Todos os premium (heróis, Índia e Natal). */
+export const ALL_PREMIUM_AVATARS = [
+  ...PREMIUM_AVATARS,
+  ...INDIA_AVATARS,
+  ...CHRISTMAS_AVATARS,
+];
 export const AVATAR_PRICES: Record<string, number> = {
   viking: 600,
   guerreira: 600,
@@ -94,6 +110,12 @@ export const AVATAR_PRICES: Record<string, number> = {
   chai: 600,
   citara: 700,
   kabaddi: 600,
+  papainoel: 500,
+  mamaenoel: 500,
+  duende: 500,
+  duenda: 500,
+  boneco: 500,
+  rena: 500,
 };
 export const isPremiumAvatar = (id: string) => id in AVATAR_PRICES;
 

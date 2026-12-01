@@ -73,7 +73,7 @@ export function enableDuelPush({ ask }: { ask: boolean }) {
   return registered;
 }
 
-/** Tocar no aviso abre a partida (ou o lobby do duelo), o perfil ou a liga. */
+/** Tocar no aviso abre a partida (ou o lobby do duelo), o perfil, a liga ou a tela inicial (presente do jogo). */
 export function followPushTaps(go: (route: string) => void) {
   if (!pushSupported()) return () => {};
   let stop: (() => void) | undefined;
@@ -87,7 +87,8 @@ export function followPushTaps(go: (route: string) => void) {
           go(
             data.route?.startsWith("/online") ||
               data.route?.startsWith("/profile") ||
-              data.route === "/liga"
+              data.route === "/liga" ||
+              data.route === "/"
               ? data.route
               : "/online",
           );

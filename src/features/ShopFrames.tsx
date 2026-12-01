@@ -8,6 +8,7 @@ import {
   AVATAR_PRICES,
   avatarOf,
   buyAvatar,
+  CHRISTMAS_AVATARS,
   INDIA_AVATARS,
   ownsAvatar,
   PREMIUM_AVATARS,
@@ -16,6 +17,8 @@ import {
 import {
   buyFrame,
   currentFrame,
+  CHRISTMAS_FRAMES,
+  christmasOnSale,
   CLASSIC_FRAMES,
   FRAME_PRICES,
   RUSTIC_FRAMES,
@@ -180,12 +183,19 @@ function ShopCard({
  * Ordem da grade de avatares: do mais barato ao mais caro (escolha do dono, 27/11/2026: sem
  * categorias). Para quem está na Índia, os indianos vêm primeiro, também por preço.
  */
-export function avatarShopOrder(inIndia: boolean): PlayerAvatar[] {
+export function avatarShopOrder(
+  inIndia: boolean,
+  christmas: PlayerAvatar[] = [],
+): PlayerAvatar[] {
   const byPrice = (list: PlayerAvatar[]) =>
     [...list].sort((a, b) => AVATAR_PRICES[a.id] - AVATAR_PRICES[b.id]);
-  return inIndia
-    ? [...byPrice(INDIA_AVATARS), ...byPrice(PREMIUM_AVATARS)]
-    : byPrice([...PREMIUM_AVATARS, ...INDIA_AVATARS]);
+  return [
+    // Natal: primeiro enquanto está à venda (e depois, só para quem já tem).
+    ...christmas,
+    ...(inIndia
+      ? [...byPrice(INDIA_AVATARS), ...byPrice(PREMIUM_AVATARS)]
+      : byPrice([...PREMIUM_AVATARS, ...INDIA_AVATARS])),
+  ];
 }
 
 /** Aba "Avatares": os premium numa grade só, do mais barato ao mais caro. */
@@ -193,7 +203,13 @@ export function ShopAvatars({ onNote }: { onNote: (text: string) => void }) {
   const player = usePlayer((s) => s.player);
   const update = usePlayer((s) => s.update);
   const [previewFace, setPreviewFace] = useState(player.avatar);
-  const [list] = useState(() => avatarShopOrder(isIndia()));
+  const onSale = christmasOnSale();
+  const [list] = useState(() =>
+    avatarShopOrder(
+      isIndia(),
+      CHRISTMAS_AVATARS.filter((a) => onSale || ownsAvatar(player, a.id)),
+    ),
+  );
   const buy = (id: string) => {
     const price = AVATAR_PRICES[id];
     if (!price || player.coins < price || ownsAvatar(player, id)) return;
@@ -219,6 +235,7 @@ export function ShopAvatars({ onNote }: { onNote: (text: string) => void }) {
   return (
     <>
       <DuelPreview face={previewFace} frame={currentFrame(player)} />
+      {onSale && <p className="shop-season">{t.christmasNote}</p>}
       <ul className="frames-list avatars-list" aria-label={t.avatarsTitle}>
         {list.map((a) => (
           <ShopCard
@@ -242,7 +259,7 @@ export function ShopAvatars({ onNote }: { onNote: (text: string) => void }) {
   );
 }
 
-type FrameFilter = "todas" | "rusticas" | "classicas";
+type FrameFilter = "natal" | "todas" | "rusticas" | "classicas";
 
 /** Aba "Molduras": as 16 molduras com o avatar do jogador dentro. */
 export function ShopFrames({ onNote }: { onNote: (text: string) => void }) {
@@ -250,19 +267,27 @@ export function ShopFrames({ onNote }: { onNote: (text: string) => void }) {
   const update = usePlayer((s) => s.update);
   const equipped = currentFrame(player);
   const [preview, setPreview] = useState<FrameId | undefined>(equipped);
+  const onSale = christmasOnSale();
+  // Natal: à venda até 6/1; depois só aparece para quem já tem alguma.
+  const christmas = CHRISTMAS_FRAMES.filter(
+    (id) => onSale || ownsFrame(player, id),
+  );
   const [filter, setFilter] = useState<FrameFilter>("todas");
   const me = avatarOf(player.avatar);
   const labels = {
+    natal: t.christmas,
     todas: t.allFrames,
     rusticas: t.rustic,
     classicas: t.classic,
   };
   const ids: readonly FrameId[] =
-    filter === "rusticas"
-      ? RUSTIC_FRAMES
-      : filter === "classicas"
-        ? CLASSIC_FRAMES
-        : [...RUSTIC_FRAMES, ...CLASSIC_FRAMES];
+    filter === "natal"
+      ? christmas
+      : filter === "rusticas"
+        ? RUSTIC_FRAMES
+        : filter === "classicas"
+          ? CLASSIC_FRAMES
+          : [...christmas, ...RUSTIC_FRAMES, ...CLASSIC_FRAMES];
   const buy = (id: FrameId) => {
     const price = FRAME_PRICES[id];
     if (player.coins < price || ownsFrame(player, id)) return;
@@ -283,13 +308,18 @@ export function ShopFrames({ onNote }: { onNote: (text: string) => void }) {
     <>
       <DuelPreview face={player.avatar} frame={preview} />
       <Chips
-        options={(["todas", "rusticas", "classicas"] as const).map((id) => [
-          id,
-          labels[id],
-        ])}
+        options={(
+          [
+            "todas",
+            ...(christmas.length ? (["natal"] as const) : []),
+            "rusticas",
+            "classicas",
+          ] as const
+        ).map((id) => [id, labels[id]])}
         value={filter}
         onChange={setFilter}
       />
+      {onSale && <p className="shop-season">{t.christmasNote}</p>}
       <ul
         className="frames-list"
         aria-label={filter === "todas" ? t.listTitle : labels[filter]}

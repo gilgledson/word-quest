@@ -47,6 +47,8 @@ export interface Player {
   avatars?: string[];
   /** Molduras de perfil compradas (ids de `FRAME_IDS`, game/frames). */
   frames?: string[];
+  /** Presentes do próprio jogo já abertos (ids, como `SEASON_GIFT.id` em game/gifts). */
+  seasonGifts?: string[];
   /** Moldura em uso em volta do avatar (uma das compradas); ausente = sem moldura. */
   frame?: string;
   /** Tabuleiros comprados (ids de `BOARD_IDS`, game/boards). */

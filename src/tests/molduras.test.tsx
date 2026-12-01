@@ -7,6 +7,7 @@ import {
   AVATAR_PRICES,
   avatarOf,
   buyAvatar,
+  CHRISTMAS_AVATARS,
   INDIA_AVATARS,
   pickableAvatars,
   PLAYER_AVATARS,
@@ -15,6 +16,9 @@ import {
 import { mergeCloud, parseCloud, cloudText, toCloud } from "../game/cloudSave";
 import {
   buyFrame,
+  CHRISTMAS_FRAMES,
+  CHRISTMAS_UNTIL,
+  christmasOnSale,
   currentFrame,
   FRAME_HOLE,
   FRAME_IDS,
@@ -52,9 +56,10 @@ const base = (coins = 0, patch: Partial<Player> = {}): Player => ({
 });
 
 describe("Regras das molduras", () => {
-  it("16 molduras (8 clássicas e 8 rústicas) de 150 a 500 moedas, cada uma com arte e o furo medido", () => {
-    expect(FRAME_IDS).toHaveLength(16);
-    expect(new Set(FRAME_IDS).size).toBe(16);
+  it("22 molduras (8 clássicas, 8 rústicas e 6 de Natal) de 150 a 500 moedas, cada uma com arte e o furo medido", () => {
+    expect(FRAME_IDS).toHaveLength(22);
+    expect(new Set(FRAME_IDS).size).toBe(22);
+    for (const id of CHRISTMAS_FRAMES) expect(FRAME_PRICES[id]).toBe(300);
     expect(FRAME_PRICES.bronze).toBe(150);
     expect(FRAME_PRICES.lendaria).toBe(500);
     for (const id of FRAME_IDS) {
@@ -131,13 +136,13 @@ describe("Loja em 3 abas", () => {
       screen.getByRole("list", { name: "Molduras de perfil" }),
     ).toBeVisible();
   });
-  it("molduras: as 16 em Todas, e os filtros Rústicas e Clássicas; comprar desconta, passa a usar e mede", () => {
+  it("molduras: todas em Todas (as de Natal só na época), e os filtros Rústicas e Clássicas; comprar desconta, passa a usar e mede", () => {
     open(300);
     expect(
       screen
         .getByRole("list", { name: "Molduras de perfil" })
         .querySelectorAll("li"),
-    ).toHaveLength(16);
+    ).toHaveLength(christmasOnSale() ? 22 : 16);
     fireEvent.click(screen.getByRole("button", { name: "Rústicas" }));
     expect(
       screen.getByRole("list", { name: "Rústicas" }).querySelectorAll("li"),
@@ -192,7 +197,11 @@ describe("Avatares premium", () => {
       "rei",
       "rainha",
     ]);
-    expect(Math.min(...Object.values(AVATAR_PRICES))).toBe(600);
+    const heroes = [...PREMIUM_AVATARS, ...INDIA_AVATARS].map(
+      (a) => AVATAR_PRICES[a.id],
+    );
+    expect(Math.min(...heroes)).toBe(600);
+    for (const a of CHRISTMAS_AVATARS) expect(AVATAR_PRICES[a.id]).toBe(500);
     expect(Math.max(...Object.values(AVATAR_PRICES))).toBe(1000);
     expect(PLAYER_AVATARS.some((a) => a.id === "viking")).toBe(false);
     expect(avatarOf("rainha").id).toBe("rainha");
@@ -234,7 +243,7 @@ describe("Avatares premium", () => {
       screen
         .getByRole("list", { name: "Avatares premium" })
         .querySelectorAll("li"),
-    ).toHaveLength(20);
+    ).toHaveLength(christmasOnSale() ? 26 : 20);
     // Sem filtros: uma grade só, do mais barato ao mais caro.
     const prices = [
       ...screen
@@ -254,5 +263,67 @@ describe("Avatares premium", () => {
     expect(tracked.find((e) => e.name === "avatar_bought")?.params).toEqual(
       expect.objectContaining({ avatar: "viking", price: 600 }),
     );
+  });
+});
+
+describe("Edição de Natal", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+  const openTab = (aba: string, patch: Partial<Player> = {}) => {
+    usePlayer.setState({
+      player: { ...structuredClone(initialPlayer), coins: 1000, ...patch },
+      ready: true,
+    });
+    render(
+      <MemoryRouter initialEntries={[`/loja?aba=${aba}`]}>
+        <Shop />
+      </MemoryRouter>,
+    );
+  };
+  it("à venda até 6 de janeiro: aparece primeiro, com o aviso e o filtro Natal", () => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 10), toFake: ["Date"] });
+    openTab("molduras");
+    expect(
+      screen.getByText("Edição de Natal: à venda até 6 de janeiro."),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Natal" }));
+    expect(
+      screen.getByRole("list", { name: "Natal" }).querySelectorAll("li"),
+    ).toHaveLength(6);
+    cleanup();
+    openTab("avatares");
+    expect(
+      screen
+        .getByRole("list", { name: "Avatares premium" })
+        .querySelector("strong")?.textContent,
+    ).toBe("Papai Noel");
+  });
+  it("depois de 6 de janeiro: some da loja, mas quem comprou continua com o item", () => {
+    vi.useFakeTimers({ now: new Date(CHRISTMAS_UNTIL), toFake: ["Date"] });
+    expect(christmasOnSale()).toBe(false);
+    openTab("molduras", {
+      frames: ["natal-guirlanda"],
+      frame: "natal-guirlanda",
+    });
+    expect(screen.queryByText(/Edição de Natal/)).toBeNull();
+    expect(
+      screen
+        .getByRole("list", { name: "Molduras de perfil" })
+        .querySelectorAll("li"),
+    ).toHaveLength(17);
+    expect(currentFrame(usePlayer.getState().player)).toBe("natal-guirlanda");
+    cleanup();
+    openTab("avatares", { avatars: ["rena"], avatar: "rena" });
+    const names = [
+      ...screen
+        .getByRole("list", { name: "Avatares premium" })
+        .querySelectorAll("strong"),
+    ].map((e) => e.textContent);
+    expect(names).toContain("Rena");
+    expect(names).not.toContain("Papai Noel");
+    expect(
+      pickableAvatars({ avatars: ["rena"] }).some((a) => a.id === "rena"),
+    ).toBe(true);
   });
 });

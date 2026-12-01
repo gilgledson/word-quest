@@ -13,12 +13,15 @@ import { avatarOf } from "../game/avatars";
 import { isBoardId, wearBoard, type BoardId } from "../game/boards";
 import { isFrameId, wearFrame, type FrameId } from "../game/frames";
 import {
+  claimSeasonGift,
   GIFT_COINS,
   GIFT_KINDS,
   giftItems,
   giftPrice,
   openGift,
   payGift,
+  SEASON_GIFT,
+  seasonGiftDue,
   type GiftContent,
   type GiftKind,
 } from "../game/gifts";
@@ -28,6 +31,10 @@ import { coinSource } from "../services/coinFlow";
 import { onlineBackend, type Gift } from "../services/online";
 import { track } from "../services/telemetry";
 import { usePlayer } from "../stores/player";
+import { rewardOf } from "../game/loginReward";
+import { today } from "../data/catalog";
+import { remindersSupported } from "../services/reminders";
+import { useLeague } from "./League";
 import { InboxFace, myEntry, useInbox } from "./inbox";
 import { BoardSwatch } from "./ShopFrames";
 import { signIn, usePlayGamesStatus } from "./PlayGamesCard";
@@ -538,5 +545,80 @@ export function GiftList({ section }: { section?: boolean }) {
         <GiftReveal opened={opened} onClose={() => setOpened(undefined)} />
       )}
     </>
+  );
+}
+
+/**
+ * Presente do próprio jogo (SEASON_GIFT, em game/gifts) na tela inicial: aparece uma vez, depois
+ * da recompensa do dia, do convite ao lembrete e do resultado da liga, para não empilhar janelas.
+ * Fechar (X, fundo, Legal!) também guarda o presente; "Usar agora" já põe a moldura.
+ */
+export function SeasonGiftFlow() {
+  const player = usePlayer((s) => s.player);
+  const update = usePlayer((s) => s.update);
+  const leagueResult = useLeague((s) => s.result);
+  const [shown, setShown] = useState(false);
+  const due =
+    player.tutorialDone &&
+    rewardOf(player.loginReward, today()).claimed &&
+    !(remindersSupported() && player.reminders === undefined) &&
+    !leagueResult &&
+    seasonGiftDue(player);
+  useEffect(() => {
+    if (due && !shown) {
+      setShown(true);
+      track("season_gift_shown", { id: SEASON_GIFT.id });
+    }
+  }, [due, shown]);
+  if (!due) return null;
+  const gift = SEASON_GIFT.content;
+  const item = gift.item as FrameId;
+  const claim = (wear: boolean) => {
+    const { converted } = claimSeasonGift(usePlayer.getState().player);
+    if (converted > 0) coinSource("presente");
+    update((p) => {
+      const next = claimSeasonGift(p).player;
+      return wear && converted === 0 ? wearFrame(next, item) : next;
+    });
+    track("season_gift_opened", {
+      id: SEASON_GIFT.id,
+      wear: wear ? 1 : 0,
+      converted: converted > 0 ? 1 : 0,
+    });
+  };
+  const owned = isFrameId(item) && (player.frames ?? []).includes(item);
+  return (
+    <Sheet
+      title={t.seasonTitle}
+      onClose={() => claim(false)}
+      className="gift-reveal season-gift"
+    >
+      <div className="gift-reveal-body" role="status">
+        <span className="gift-reveal-art">
+          <GiftArt gift={gift} size={96} face={player.avatar} />
+        </span>
+        <b className="gift-prize">{giftLabel(gift)}</b>
+        <p className="gift-note">{t.seasonNote}</p>
+        {owned && (
+          <p className="gift-converted">
+            <CoinIcon size={16} /> {t.converted(giftPrice(gift))}
+          </p>
+        )}
+      </div>
+      <div className="gift-reveal-actions">
+        {!owned && (
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => claim(true)}
+          >
+            {t.useNow}
+          </button>
+        )}
+        <button type="button" className="button" onClick={() => claim(false)}>
+          {t.ok}
+        </button>
+      </div>
+    </Sheet>
   );
 }

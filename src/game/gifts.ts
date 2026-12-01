@@ -10,7 +10,13 @@
  */
 import { ALL_PREMIUM_AVATARS, AVATAR_PRICES, ownsAvatar } from "./avatars";
 import { BOARD_IDS, BOARD_PRICES, isBoardId, ownsBoard } from "./boards";
-import { FRAME_IDS, FRAME_PRICES, isFrameId, ownsFrame } from "./frames";
+import {
+  CHRISTMAS_UNTIL,
+  FRAME_IDS,
+  FRAME_PRICES,
+  isFrameId,
+  ownsFrame,
+} from "./frames";
 
 export type GiftKind = "coins" | "avatar" | "frame" | "board";
 export const GIFT_KINDS: readonly GiftKind[] = [
@@ -130,4 +136,37 @@ export function openGift<P extends Inventory>(
           };
   }
   return { player: p, converted: 0 };
+}
+
+/**
+ * Presente do próprio jogo para todos os jogadores (pedido do dono em 30/11/2026): a moldura
+ * Guirlanda de Natal, aberta numa janela na tela inicial até o fim da edição de Natal. Cada
+ * presente tem um id e só vem uma vez por jogador; quem já tinha a moldura ganha o valor em moedas.
+ * O aviso por notificação sai da Function `seasonGiftNotice` (functions/index.js).
+ */
+export const SEASON_GIFT = {
+  id: "natal-2026",
+  content: { kind: "frame", item: "natal-guirlanda", msg: 0 } as GiftContent,
+  until: CHRISTMAS_UNTIL,
+};
+
+/** O presente do jogo ainda está esperando este jogador. */
+export const seasonGiftDue = (
+  p: { seasonGifts?: string[] },
+  now = Date.now(),
+) => now < SEASON_GIFT.until && !p.seasonGifts?.includes(SEASON_GIFT.id);
+
+/** Abre o presente do jogo (uma vez só): a moldura entra na coleção e o id fica marcado. */
+export function claimSeasonGift<
+  P extends Inventory & { seasonGifts?: string[] },
+>(p: P, now = Date.now()): { player: P; converted: number } {
+  if (!seasonGiftDue(p, now)) return { player: p, converted: 0 };
+  const opened = openGift(p, SEASON_GIFT.content);
+  return {
+    player: {
+      ...opened.player,
+      seasonGifts: [...(p.seasonGifts ?? []), SEASON_GIFT.id],
+    },
+    converted: opened.converted,
+  };
 }
