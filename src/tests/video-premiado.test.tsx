@@ -45,6 +45,8 @@ import {
 } from "../services/rewardedAds";
 import { initialPlayer, type Player } from "../services/repository";
 import { usePlayer } from "../stores/player";
+import { LeagueHomeCard, refreshLeague, useLeague } from "../features/League";
+import { setLeagueBackend, type LeagueBackend } from "../services/league";
 
 vi.mock("../services/repository", async (importOriginal) => {
   const mod = await importOriginal<typeof import("../services/repository")>();
@@ -388,6 +390,92 @@ describe("Banner do vídeo na tela inicial (quando cabe)", () => {
     });
     await waitFor(() => expect(usePlayer.getState().player.coins).toBe(30));
     expect(await screen.findByRole("status")).toHaveTextContent("+30 moedas!");
+  });
+  it("enquanto o vídeo carrega, o banner aparece em shimmer no lugar dele", async () => {
+    fakeLayout(560);
+    flagOn();
+    let loaded!: (ok: boolean) => void;
+    setAdDriver({
+      ...fakeDriver(),
+      load: () => new Promise<boolean>((r) => (loaded = r)),
+    });
+    const { container } = renderHome();
+    const card = await waitFor(() => {
+      const el = container.querySelector(".home-video-card.video-loading");
+      expect(el).not.toBeNull();
+      return el!;
+    });
+    expect(card).toHaveAttribute("aria-busy", "true");
+    expect(screen.queryByRole("button", { name: /Assistir vídeo/ })).toBeNull();
+    // Sem o botão flutuante enquanto carrega.
+    expect(container.querySelector(".home-video-fab")).toBeNull();
+    await act(async () => loaded(true));
+    expect(
+      await screen.findByRole("button", { name: /Assistir vídeo: \+30/ }),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector(".home-video-card.video-loading"),
+    ).toBeNull();
+  });
+  it("liga e vídeo aparecem juntos: a liga que chega antes espera o vídeo", async () => {
+    fakeLayout(560);
+    flagOn();
+    let loaded!: (ok: boolean) => void;
+    setAdDriver({
+      ...fakeDriver(),
+      load: () => new Promise<boolean>((r) => (loaded = r)),
+    });
+    usePlayer.setState({
+      player: { ...base(0), tutorialDone: true, leagueTier: "prata" },
+      ready: true,
+    });
+    setLeagueBackend({
+      uid: async () => "me",
+      join: async () => null,
+      send: async () => {},
+      group: async () => [],
+      state: async () => ({ tier: "prata" }),
+      sendProfile: async () => {},
+      profile: async () => null,
+    } as unknown as LeagueBackend);
+    try {
+      const { container } = render(
+        <MemoryRouter>
+          <main>
+            <LeagueHomeCard />
+            <HomeVideo />
+          </main>
+        </MemoryRouter>,
+      );
+      const league = screen.getByRole("region", { name: "Liga Prata" });
+      expect(league).toHaveAttribute("aria-busy", "true");
+      // A liga chega; o vídeo ainda não: os dois continuam em shimmer.
+      await act(async () => {
+        await refreshLeague();
+      });
+      expect(league).toHaveAttribute("aria-busy", "true");
+      expect(
+        container.querySelector(".home-video-card.video-loading"),
+      ).not.toBeNull();
+      // O vídeo chega: os dois aparecem juntos.
+      await act(async () => loaded(true));
+      expect(league).not.toHaveAttribute("aria-busy");
+      expect(
+        await screen.findByRole("button", { name: /Assistir vídeo: \+30/ }),
+      ).toBeInTheDocument();
+    } finally {
+      setLeagueBackend(undefined);
+      useLeague.setState({ status: "idle", entries: [], me: undefined });
+    }
+  });
+  it("se o vídeo não vem, o shimmer some (sem banner vazio)", async () => {
+    fakeLayout(560);
+    flagOn();
+    setAdDriver({ ...fakeDriver(), load: async () => false });
+    const { container } = renderHome();
+    await waitFor(() =>
+      expect(container.querySelector(".home-video-card")).toBeNull(),
+    );
   });
   it("não cabe: o banner fica escondido e o vídeo vira o botão flutuante", async () => {
     fakeLayout(640);

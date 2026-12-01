@@ -213,21 +213,47 @@ describe("card da tela inicial", () => {
       </MemoryRouter>,
     );
     expect(screen.getByText("Liga Ouro")).toBeInTheDocument();
-    // Antes de ler o grupo, só o XP (sozinho, o jogador seria sempre o 1º).
-    expect(screen.getByText("780 XP")).toBeInTheDocument();
+    // Antes de ler o grupo, posição e rivais em shimmer (sozinho, o jogador seria sempre o 1º).
+    const card = screen.getByRole("region", { name: "Liga Ouro" });
+    expect(card).toHaveAttribute("aria-busy", "true");
+    expect(screen.queryByText("780 XP")).toBeNull();
     await refreshLeague();
     expect(await screen.findByText("Você está em 6º")).toBeInTheDocument();
+    expect(card).not.toHaveAttribute("aria-busy");
     fireEvent.click(screen.getByRole("link", { name: "Ver liga" }));
     expect(tracked).toContain("home_league_card");
   });
   it("antes do primeiro XP, convida a jogar", () => {
     setPlayer({ leagueTier: "cristal" });
+    useLeague.setState({ status: "ready" });
     render(
       <MemoryRouter>
         <LeagueHomeCard />
       </MemoryRouter>,
     );
     expect(screen.getByText("Liga Cristal")).toBeInTheDocument();
+    expect(screen.getByText("Jogue para entrar na liga")).toBeInTheDocument();
+  });
+  it("sem internet, sai do shimmer e mostra o que o aparelho sabe", () => {
+    setPlayer(mine("ouro", 780));
+    useLeague.setState({ status: "offline" });
+    render(
+      <MemoryRouter>
+        <LeagueHomeCard />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText("780 XP")).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "Liga Ouro" }),
+    ).not.toHaveAttribute("aria-busy");
+  });
+  it("quem nunca entrou na liga não espera: convida a jogar na hora", () => {
+    setPlayer({});
+    render(
+      <MemoryRouter>
+        <LeagueHomeCard />
+      </MemoryRouter>,
+    );
     expect(screen.getByText("Jogue para entrar na liga")).toBeInTheDocument();
   });
 });

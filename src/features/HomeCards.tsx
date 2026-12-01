@@ -25,6 +25,7 @@ import {
 import { playSfx } from "../services/sound";
 import { usePlayer } from "../stores/player";
 import { homeT as t, rewardedT } from "../i18n/screens";
+import { useHomeLoading } from "./League";
 
 /** Quanto tempo o aviso depois do vídeo fica no balão do botão flutuante. */
 export const VIDEO_NOTE_MS = 3500;
@@ -244,8 +245,10 @@ export function useBannerFits(active: boolean) {
 export function HomeVideo() {
   const sound = usePlayer((s) => s.player.sound);
   const left = usePlayer((s) => videosLeft(s.player.rewarded, today()));
-  const { ready, busy } = useRewarded();
+  const { ready, busy, loading } = useRewarded();
   const [note, setNote] = useState("");
+  // Shimmer até o vídeo E a liga chegarem: o banner e o card da liga aparecem juntos.
+  const homeLoading = useHomeLoading();
 
   // Carrega o vídeo ao abrir a tela inicial (o vídeo só aparece quando ele estiver pronto).
   useEffect(() => void startRewarded(), []);
@@ -254,8 +257,15 @@ export function HomeVideo() {
     const timer = window.setTimeout(() => setNote(""), VIDEO_NOTE_MS);
     return () => window.clearTimeout(timer);
   }, [note]);
-  const offered = busy || canOffer(ready, left);
-  const { ref: bannerRef, fits } = useBannerFits(offered || !!note);
+  const videoUp = busy || canOffer(ready, left);
+  // Há vídeo (pronto ou carregando) e a tela inicial ainda carrega: o banner fica em shimmer.
+  const pending =
+    !busy &&
+    !note &&
+    homeLoading &&
+    (videoUp || (loading && canOffer(true, left)));
+  const offered = videoUp && !pending;
+  const { ref: bannerRef, fits } = useBannerFits(offered || !!note || pending);
   const onResult = (o: AdOutcome, coins: number) => {
     setNote(o.earned ? t.videoEarned(coins) : rewardedMessage(o, coins));
     if (o.earned) playSfx(sound, "buy");
@@ -268,14 +278,15 @@ export function HomeVideo() {
     drag,
     onClickCapture,
   } = useFabDrag(fab && (offered || !!note));
-  if (!offered && !note) return null;
+  if (!offered && !note && !pending) return null;
   return (
     <>
       <section
         ref={bannerRef}
-        className={`home-video-card${fits ? "" : " measuring"}`}
+        className={`home-video-card${fits ? "" : " measuring"}${pending ? " video-loading" : ""}`}
         aria-label={t.videoTitle}
         aria-hidden={fits ? undefined : true}
+        aria-busy={pending || undefined}
       >
         {/* Arte gerada no ChatGPT (claquete com moedas; public/art/loja). */}
         <img
@@ -310,7 +321,7 @@ export function HomeVideo() {
           </span>
         )}
       </section>
-      {fab && (
+      {fab && !pending && (
         <motion.div
           ref={fabRef}
           className={`home-video-fab ${spot.side}`}

@@ -58,10 +58,16 @@ interface RewardedStore {
   ready: boolean;
   /** Um vídeo está abrindo ou tocando. */
   busy: boolean;
+  /**
+   * O primeiro vídeo da abertura ainda está carregando (a tela inicial mostra o banner em shimmer).
+   * Só a primeira tentativa: as novas, um minuto depois, carregam em silêncio.
+   */
+  loading: boolean;
 }
 export const useRewarded = create<RewardedStore>(() => ({
   ready: false,
   busy: false,
+  loading: false,
 }));
 
 const native = () => Capacitor.isNativePlatform();
@@ -224,7 +230,7 @@ export function setAdDriver(d: AdDriver | undefined) {
   driver = d;
   started = undefined;
   retries = 0;
-  useRewarded.setState({ ready: false, busy: false });
+  useRewarded.setState({ ready: false, busy: false, loading: false });
 }
 
 /**
@@ -248,7 +254,7 @@ async function load() {
     reportUnavailable(e, "load", attempt);
     return false;
   });
-  useRewarded.setState({ ready: ok });
+  useRewarded.setState({ ready: ok, loading: false });
   if (ok) track("rewarded_ready", { attempt });
   if (!ok && retries++ < MAX_RETRIES) setTimeout(() => void load(), RETRY_MS);
 }
@@ -266,11 +272,13 @@ export function startRewarded() {
         ? simDriver()
         : undefined;
     if (!driver) return;
+    useRewarded.setState({ loading: true });
     const ok = await driver.setup().catch((e) => {
       reportUnavailable(e, "init");
       return false;
     });
     if (ok) await load();
+    else useRewarded.setState({ loading: false });
   })());
 }
 
