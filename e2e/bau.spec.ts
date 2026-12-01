@@ -49,6 +49,8 @@ const seed = async (
               animations: true,
               tutorialDone: true,
               chestsOpened,
+              // O presente de Natal do jogo (SEASON_GIFT) já aberto: a janela dele não entra aqui.
+              seasonGifts: ["natal-2026"],
               ...(rewardPending
                 ? {}
                 : { loginReward: { last: today, day: 1 } }),
