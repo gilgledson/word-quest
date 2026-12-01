@@ -116,6 +116,29 @@ public class PlayGamesPlugin extends Plugin {
       .addOnCompleteListener((task) -> authenticated(call, task.isSuccessful() && task.getResult().isAuthenticated()));
   }
 
+  /**
+   * Código de servidor do jogador conectado: a Function `playLink` troca no Google para confirmar
+   * quem ele é e ligar a conta do jogo (liga, amigos, duelos) à conta do Play Games. Sem o id do
+   * cliente web em res/values/strings.xml (`play_server_client_id`), responde "não configurado".
+   */
+  @PluginMethod
+  public void serverCode(PluginCall call) {
+    if (!ready(call)) return;
+    String clientId = getContext().getString(R.string.play_server_client_id).trim();
+    if (clientId.isEmpty()) {
+      call.reject("Código de servidor não configurado");
+      return;
+    }
+    PlayGames.getGamesSignInClient(getActivity())
+      .requestServerSideAccess(clientId, false)
+      .addOnSuccessListener((code) -> {
+        JSObject out = new JSObject();
+        out.put("code", code);
+        call.resolve(out);
+      })
+      .addOnFailureListener((e) -> call.reject("Não foi possível pedir o código de servidor", e));
+  }
+
   /** Desbloqueia conquistas pelos ids do Play Console. Repetir uma já desbloqueada não faz nada. */
   @PluginMethod
   public void unlock(PluginCall call) {

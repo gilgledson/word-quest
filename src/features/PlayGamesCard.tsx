@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { Gamepad2, Medal, Trophy } from "lucide-react";
 import { usePlayer } from "../stores/player";
+import { linkAccountOnce } from "../services/accountLink";
 import {
   hasLeaderboard,
   loadCloudSave,
@@ -39,6 +40,8 @@ export const usePlayGamesStatus = create<
 export const TOAST_MS = 4500;
 /** Espera depois da última mudança antes de gravar na nuvem (junta várias jogadas num envio). */
 export const CLOUD_SAVE_DELAY = 4000;
+/** Espera depois do login antes de ligar a conta (não disputa a abertura do app). */
+export const LINK_DELAY = 2500;
 
 /**
  * Mantém o Play Games em dia com o progresso, em qualquer tela: consulta o login na abertura e,
@@ -69,6 +72,12 @@ export function PlayGamesSync() {
   useEffect(() => {
     if (signedIn) void syncPlayGames(player);
   }, [signedIn, player]);
+  // A liga, os amigos e os duelos acompanham a conta do Play Games (num celular novo, voltam).
+  useEffect(() => {
+    if (!ready || !signedIn) return;
+    const timer = window.setTimeout(() => void linkAccountOnce(), LINK_DELAY);
+    return () => window.clearTimeout(timer);
+  }, [ready, signedIn]);
 
   // Último texto que se sabe estar na nuvem; `undefined` = ainda não leu (não grava antes disso).
   const [inCloud, setInCloud] = useState<string | undefined>(undefined);

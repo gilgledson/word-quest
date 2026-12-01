@@ -7,4 +7,6 @@
     <!-- Id do projeto dos Serviços do Google Play Games (Play Console > Play Games > Configuração).
          Vazio: o jogo roda sem login, conquistas e placar da Google. -->
     <string name="game_services_project_id" translatable="false">185387215466</string>
+    <!-- Id do cliente OAuth "Web" ligado ao Play Games como servidor do jogo (vazio = sem ligar a conta). -->
+    <string name="play_server_client_id" translatable="false">185387215466-0fg78t1lsm6i9choldaum51uf6rkvboa.apps.googleusercontent.com</string>
 </resources>

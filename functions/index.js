@@ -19,13 +19,19 @@
  * - `leagueClose`: toda segunda 00:05 UTC fecha a semana anterior (quem sobe, quem desce, moedas);
  * - `leaguePassedNotice`: quando o XP de alguém sobe, avisa quem ele acabou de ultrapassar no grupo
  *   ("fulano passou você na liga!"), no máximo PASSED_NOTICES_PER_DAY avisos por jogador por dia.
+ *
+ * Conta ligada ao Play Games (account.js):
+ * - `playLink`: confirma o jogador do Play Games pelo código de servidor e mantém um uid só por
+ *   jogador, ficando a conta de maior progresso quando aparecem duas.
  */
 import { setGlobalOptions } from "firebase-functions/v2";
 import { onValueCreated, onValueWritten } from "firebase-functions/v2/database";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { logger } from "firebase-functions";
+import { defineSecret, defineString } from "firebase-functions/params";
 import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 import { getDatabase } from "firebase-admin/database";
 import { getMessaging } from "firebase-admin/messaging";
 import {
@@ -56,6 +62,7 @@ import {
   tierOf,
   weekOf,
 } from "./league.js";
+import { keepAccount } from "./account.js";
 
 setGlobalOptions({ region: "us-central1", maxInstances: 5 });
 initializeApp();
@@ -485,5 +492,118 @@ export const leaguePassedNotice = onValueWritten(
         route: LEAGUE_ROUTE,
       });
     }
+  },
+);
+
+/**
+ * Conta ligada ao Google Play Games (regras em account.js). O app manda o código de servidor que o
+ * Play Games deu ao jogador; o Google confirma quem ele é (o id do jogador no Play Games) e
+ * `playLinks/{playerId}` guarda o uid dele. Se o aparelho está noutra conta, fica a de maior
+ * progresso: quando é a outra, vai um token para o aparelho entrar nela (com a liga desta semana,
+ * para o aparelho seguir dali).
+ */
+const PLAY_CLIENT_ID = defineString("PLAY_CLIENT_ID", { default: "" });
+const PLAY_CLIENT_SECRET = defineSecret("PLAY_CLIENT_SECRET");
+
+/** Id do jogador no Play Games a partir do código de servidor (troca no Google e pergunta quem é). */
+async function playerIdOf(code) {
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: PLAY_CLIENT_ID.value(),
+      client_secret: PLAY_CLIENT_SECRET.value(),
+      grant_type: "authorization_code",
+      redirect_uri: "",
+    }),
+  });
+  const token = await tokenRes.json().catch(() => ({}));
+  if (!tokenRes.ok || !token.access_token) {
+    logger.warn("play: código recusado", {
+      status: tokenRes.status,
+      error: token.error,
+    });
+    throw new HttpsError("permission-denied", "código do Play Games recusado");
+  }
+  const meRes = await fetch(
+    "https://games.googleapis.com/games/v1/players/me",
+    {
+      headers: { Authorization: `Bearer ${token.access_token}` },
+    },
+  );
+  const me = await meRes.json().catch(() => ({}));
+  if (!meRes.ok || typeof me.playerId !== "string" || !me.playerId)
+    throw new HttpsError("unavailable", "Play Games não respondeu");
+  return me.playerId;
+}
+
+/** Progresso de uma conta para comparar (ver accountScore) e a liga dela nesta semana. */
+async function progressOf(db, uid) {
+  const week = weekOf(Date.now());
+  const [state, seatSnap, profile, friends] = await Promise.all([
+    db.ref(`leagueState/${uid}/tier`).get(),
+    db.ref(`leagueSeat/${week}/${uid}`).get(),
+    db.ref(`profiles/${uid}`).get(),
+    db.ref(`friends/${uid}`).get(),
+  ]);
+  const seat = seatSnap.val();
+  const row = seat
+    ? (
+        await db
+          .ref(`leagues/${week}/${seat.tier}/${seat.group}/${uid}/xp`)
+          .get()
+      ).val()
+    : null;
+  const p = profile.val() ?? {};
+  return {
+    tier: tierOf(state.val() ?? undefined),
+    weekXp: Number(row) || 0,
+    duelWins: Number(p.duelWins) || 0,
+    words: Number(p.words) || 0,
+    friends: Object.keys(friends.val() ?? {}).length,
+    league: seat
+      ? { week, tier: seat.tier, group: seat.group, xp: Number(row) || 0 }
+      : null,
+  };
+}
+
+export const playLink = onCall(
+  { secrets: [PLAY_CLIENT_SECRET] },
+  async (request) => {
+    const uid = request.auth?.uid;
+    if (!uid) throw new HttpsError("unauthenticated", "login");
+    const code = request.data?.code;
+    if (typeof code !== "string" || !code || code.length > 2048)
+      throw new HttpsError("invalid-argument", "código");
+    if (!PLAY_CLIENT_ID.value())
+      throw new HttpsError("failed-precondition", "não configurado");
+    const playerId = await playerIdOf(code);
+    const db = getDatabase();
+    const linkRef = db.ref(`playLinks/${playerId}`);
+    const linked = (await linkRef.child("uid").get()).val();
+    if (!linked || linked === uid) {
+      await linkRef.set({ uid, at: Date.now() });
+      if (!linked) logger.info("play: conta ligada");
+      return { uid };
+    }
+    const [theirs, mine] = await Promise.all([
+      progressOf(db, linked),
+      progressOf(db, uid),
+    ]);
+    if (keepAccount(theirs, mine) === "caller") {
+      await linkRef.set({ uid, at: Date.now() });
+      logger.info("play: ficou a conta deste aparelho", { tier: mine.tier });
+      return { uid };
+    }
+    logger.info("play: aparelho passa para a conta ligada", {
+      tier: theirs.tier,
+    });
+    return {
+      uid: linked,
+      token: await getAuth().createCustomToken(linked),
+      tier: theirs.tier,
+      league: theirs.league,
+    };
   },
 );

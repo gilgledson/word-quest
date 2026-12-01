@@ -1,0 +1,78 @@
+/**
+ * Quem é o jogador no Firebase (liga, duelo ao vivo, amigos, desafios, perfil público).
+ *
+ * Na primeira vez o aparelho cria uma conta anônima. Com o Play Games conectado, a conta é ligada
+ * ao jogador do Play Games (Function `playLink`): num celular novo ou depois de reinstalar, ele
+ * volta para a mesma conta. Se já havia outra conta dele, fica a de maior progresso.
+ */
+import {
+  getAuth,
+  signInAnonymously,
+  signInWithCustomToken,
+} from "firebase/auth";
+import { getFunctions, httpsCallable } from "firebase/functions";
+import type { Tier } from "../game/league";
+import { firebaseApp } from "./firebaseApp";
+
+let me: Promise<string> | undefined;
+
+/** uid do jogador: o da conta já usada neste aparelho; na primeira vez, cria uma anônima. */
+export function firebaseUid(): Promise<string> {
+  me ??= (async () => {
+    const auth = getAuth(firebaseApp());
+    await auth.authStateReady();
+    // Com uma conta já em uso (anônima ou a ligada ao Play Games), é ela. `signInAnonymously` com a
+    // conta ligada criaria um jogador novo.
+    return auth.currentUser?.uid ?? (await signInAnonymously(auth)).user.uid;
+  })().catch((e: unknown) => {
+    me = undefined;
+    throw e;
+  });
+  return me;
+}
+
+/** Liga desta semana da conta para onde o aparelho passou (para seguir dali). */
+export interface LinkedLeague {
+  week: string;
+  tier: Tier;
+  group: string;
+  xp: number;
+}
+interface PlayLinkReply {
+  uid: string;
+  token?: string;
+  tier?: Tier;
+  league?: LinkedLeague | null;
+}
+/** O aparelho passou para outra conta (a de maior progresso do mesmo jogador do Play Games). */
+export interface AccountSwitch {
+  from: string;
+  to: string;
+  tier: Tier;
+  league?: LinkedLeague;
+}
+
+/**
+ * Liga a conta deste aparelho ao jogador do Play Games (`code`: código de servidor do Play Games).
+ * Quando a conta que fica é outra, entra nela e devolve a troca; senão, `undefined`.
+ */
+export async function linkPlayGames(
+  code: string,
+): Promise<AccountSwitch | undefined> {
+  const from = await firebaseUid();
+  const app = firebaseApp();
+  const call = httpsCallable<{ code: string }, PlayLinkReply>(
+    getFunctions(app, "us-central1"),
+    "playLink",
+  );
+  const { data } = await call({ code });
+  if (!data.token || data.uid === from) return undefined;
+  const signed = await signInWithCustomToken(getAuth(app), data.token);
+  me = Promise.resolve(signed.user.uid);
+  return {
+    from,
+    to: signed.user.uid,
+    tier: data.tier ?? "bronze",
+    ...(data.league ? { league: data.league } : {}),
+  };
+}

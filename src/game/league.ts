@@ -5,7 +5,13 @@ import type { Player } from "../services/repository";
  * XP da liga semanal feito no aparelho (plano: docs/planos/ligas-semanais.md). A semana e as
  * regras de fechamento são as mesmas das Functions (functions/league.js).
  */
-export { TIERS, weekOf, weekEnd, type Tier } from "../../functions/league.js";
+export {
+  TIERS,
+  previousWeek,
+  weekOf,
+  weekEnd,
+  type Tier,
+} from "../../functions/league.js";
 
 /** XP de cada ação (valores iniciais, fáceis de ajustar). */
 export const LEAGUE_XP = {

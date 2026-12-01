@@ -2,11 +2,11 @@
  * Liga semanal no Firebase: o mesmo login anônimo do duelo ao vivo, a Function `leagueJoin` para
  * entrar num grupo e o Realtime Database para as linhas do grupo e o resultado da semana.
  */
-import { getAuth, signInAnonymously } from "firebase/auth";
 import { get, getDatabase, ref, serverTimestamp, set } from "firebase/database";
 import { getFunctions, httpsCallable } from "firebase/functions";
 import { lang } from "../i18n";
 import { firebaseApp } from "./firebaseApp";
+import { firebaseUid } from "./firebaseUser";
 import type {
   LeagueBackend,
   LeagueEntry,
@@ -17,18 +17,12 @@ import type {
 
 export function firebaseLeague(): LeagueBackend {
   const app = firebaseApp();
-  const auth = getAuth(app);
   const db = getDatabase(app);
   const joinCall = httpsCallable<
     { lang: string },
     LeagueSeat | { week: string; pending: true }
   >(getFunctions(app, "us-central1"), "leagueJoin");
-  let me: Promise<string> | undefined;
-  const uid = () =>
-    (me ??= signInAnonymously(auth).then((c) => c.user.uid)).catch((e) => {
-      me = undefined;
-      throw e;
-    });
+  const uid = firebaseUid;
   const groupPath = (s: LeagueSeat) => `leagues/${s.week}/${s.tier}/${s.group}`;
   return {
     uid,

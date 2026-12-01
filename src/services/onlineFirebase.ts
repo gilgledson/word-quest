@@ -6,8 +6,8 @@
 import { Capacitor } from "@capacitor/core";
 import { appCheckWorks } from "./appCheck";
 import { firebaseApp } from "./firebaseApp";
+import { firebaseUid } from "./firebaseUser";
 import type { FirebaseApp } from "firebase/app";
-import { getAuth, signInAnonymously } from "firebase/auth";
 import {
   get,
   getDatabase,
@@ -116,15 +116,9 @@ export function firebaseBackend(): OnlineBackend {
       fn(...args).catch(async (e) => {
         throw await explain(app, e);
       });
-  const auth = getAuth(app);
   const db = getDatabase(app);
   const room = (code: string) => ref(db, `rooms/${code}`);
-  let me: Promise<string> | undefined;
-  const uid = () =>
-    (me ??= signInAnonymously(auth).then((c) => c.user.uid)).catch((e) => {
-      me = undefined;
-      throw e;
-    });
+  const uid = firebaseUid;
   const backend: OnlineBackend = {
     uid,
     async create(data) {
