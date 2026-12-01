@@ -172,3 +172,54 @@ describe("fase final", () => {
     expect(screen.queryByText(/acabou/i)).toBeNull();
   });
 });
+
+describe("fim antecipado na tela", () => {
+  afterEach(cleanup);
+  it("reabrir uma partida já bloqueada encerra e mostra o motivo", () => {
+    const game = tutorialGame("pt", dict.version);
+    const st = game.state;
+    // tabuleiro todo de Q, menos o centro: nenhuma letra forma "Q?Q" (bloqueio comprovado)
+    st.bag.splice(0);
+    st.board.tiles = {};
+    for (let r = 0; r < 7; r++)
+      for (let c = 0; c < 7; c++)
+        if (!(r === 3 && c === 3))
+          st.board.tiles[`${r},${c}`] = {
+            id: `q${r}${c}`,
+            letter: "Q",
+            points: 10,
+          };
+    st.config = { ...st.config, totalTiles: 48 + st.racks.flat().length };
+    usePlayer.setState({
+      player: saveGame(
+        { ...initialPlayer, name: "Ana", sound: false },
+        "bloq",
+        { ...game, kind: "casual" },
+      ),
+    });
+    const Wrapper = () => {
+      const g = usePlayer((s) => s.player.builderGames?.bloq);
+      return g ? (
+        <MatchView
+          gameKey="bloq"
+          game={g}
+          dict={dict}
+          lang="pt"
+          fx={false}
+          sound={false}
+        />
+      ) : null;
+    };
+    render(
+      <MemoryRouter>
+        <Wrapper />
+      </MemoryRouter>,
+    );
+    expect(usePlayer.getState().player.builderGames!.bloq.state.endReason).toBe(
+      "board_blocked",
+    );
+    expect(
+      screen.getByText("Não há mais espaço para novas palavras!"),
+    ).toBeTruthy();
+  });
+});

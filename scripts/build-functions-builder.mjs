@@ -18,6 +18,7 @@ export const FILES = [
   "dawg",
   "dictionary",
   "movegen",
+  "endgame",
   "bot",
 ];
 const root = path.resolve(

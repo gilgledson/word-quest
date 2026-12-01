@@ -13,6 +13,10 @@
  */
 import { BUILDER_REWARDS, competitive, makeConfig, ONLINE_PRESETS } from "./builder/config.js";
 import { createGame, exchange, pass, play, resign, toPublic } from "./builder/game.js";
+import { nobodyCanPlay } from "./builder/endgame.js";
+
+/** Tempo máximo da busca "ninguém tem jogada" no servidor (busca incompleta nunca encerra). */
+export const NO_MOVES_BUDGET_MS = 1500;
 
 /** Quantas respostas de ações ficam guardadas para reenvios (os mais antigos caem fora). */
 export const APPLIED_KEEP = 20;
@@ -132,10 +136,16 @@ export function actNode(node, uid, action, dict, at = now()) {
   if (action.seq !== (me.seq ?? 0) + 1) return fail("stale_seq");
   if (dict && dict.version !== state.dictVersion) return fail("dict_version");
   const p = me.index;
+  // Fim antecipado decidido AQUI (o cliente nunca declara): bloqueio estrutural a cada ação e, com o
+  // saco vazio, a busca de jogadas nas mãos (que só o servidor conhece).
+  const endOpts = dict
+    ? { dict, nobodyCanPlay: (s) => nobodyCanPlay(s, dict, NO_MOVES_BUDGET_MS) }
+    : {};
   let r;
-  if (action.type === "play") r = play(state, p, sanitizePlacements(action.placements), dict);
-  else if (action.type === "pass") r = pass(state, p);
-  else if (action.type === "exchange") r = exchange(state, p, Array.isArray(action.tileIds) ? action.tileIds.map(String) : []);
+  if (action.type === "play") r = play(state, p, sanitizePlacements(action.placements), dict, endOpts);
+  else if (action.type === "pass") r = pass(state, p, endOpts);
+  else if (action.type === "exchange")
+    r = exchange(state, p, Array.isArray(action.tileIds) ? action.tileIds.map(String) : [], endOpts);
   else if (action.type === "resign") r = resign(state, p);
   else return fail("bad_action");
   if (!r.ok) return fail(r.error);

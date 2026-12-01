@@ -28,9 +28,9 @@ import {
   previewPlay,
   resign,
   timeoutPass,
+  checkEnd,
   type ActionResult,
 } from "../../game/builder/game";
-import { hasAnyMove } from "../../game/builder/movegen";
 import type { LocalBuilderGame } from "../../game/builder/progress";
 import type { BuilderLang, Placement, Tile } from "../../game/builder/types";
 import type { OpponentProfile } from "../../game/opponents";
@@ -60,7 +60,7 @@ import { BagMeter } from "./BagMeter";
 import { BuilderBoard } from "./BuilderBoard";
 import { ExchangeDialog } from "./ExchangeDialog";
 import { MovePreview } from "./MovePreview";
-import { runBot } from "./botRunner";
+import { runBot, runNobodyCanPlay } from "./botRunner";
 import {
   newGameFor,
   outcomeOf,
@@ -237,8 +237,9 @@ export function MatchView({
 
   const save = (next: LocalBuilderGame) =>
     update((p) => saveGame(p, gameKey, next));
-  const canPlayFor = (st: typeof s, p: number) =>
-    hasAnyMove(st.board, st.racks[p], dict, st.config);
+  // Fim antecipado: a prova estrutural (barata) vai em toda ação; a busca de jogadas com as mãos
+  // roda no Worker depois da ação, quando o saco esvazia (efeito "ninguém tem jogada" abaixo).
+  const endOpts = { dict };
 
   /** Aplica o resultado de uma ação no estado oficial (e anda o tutorial). */
   const commit = (r: ActionResult, extra: Partial<LocalBuilderGame> = {}) => {
@@ -322,7 +323,7 @@ export function MatchView({
       }
       return;
     }
-    const r = play(s, me, placements, dict, { canPlay: canPlayFor });
+    const r = play(s, me, placements, dict, endOpts);
     if (!r.ok) {
       setMessage(BT.errors[r.error] ?? BT.checkLetters);
       playSfx(sound, "wrong");
@@ -346,7 +347,7 @@ export function MatchView({
     if (!window.confirm(BT.passAsk)) return;
     setPending({});
     if (online) void send("pass");
-    else commit(pass(s, me, { canPlay: canPlayFor }));
+    else commit(pass(s, me, endOpts));
     playSfx(sound, "pass");
   };
   const doResign = () => {
@@ -364,7 +365,7 @@ export function MatchView({
       }
       return;
     }
-    const r = exchange(s, me, exchanging, { canPlay: canPlayFor });
+    const r = exchange(s, me, exchanging, endOpts);
     if (!r.ok) {
       setMessage(BT.errors[r.error]);
       return;
@@ -406,11 +407,11 @@ export function MatchView({
         const p = s.turn;
         let r =
           act.kind === "play"
-            ? play(s, p, act.placements, dict, { canPlay: canPlayFor })
+            ? play(s, p, act.placements, dict, endOpts)
             : act.kind === "exchange"
-              ? exchange(s, p, act.tileIds, { canPlay: canPlayFor })
-              : pass(s, p, { canPlay: canPlayFor });
-        if (!r.ok) r = pass(s, p, { canPlay: canPlayFor });
+              ? exchange(s, p, act.tileIds, endOpts)
+              : pass(s, p, endOpts);
+        if (!r.ok) r = pass(s, p, endOpts);
         setThinking(false);
         playSfx(sound, act.kind === "play" ? "botMove" : "botPass");
         commit(r, tutorial && step === 2 ? { tutorialStep: 3 } : {});
@@ -429,11 +430,33 @@ export function MatchView({
     if (online || !mine || !s.config.turnSeconds) return;
     const id = window.setTimeout(() => {
       setPending({});
-      commit(timeoutPass(s, me, { canPlay: canPlayFor }));
+      commit(timeoutPass(s, me, endOpts));
     }, s.config.turnSeconds * 1000);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.rev, mine]);
+
+  // --- fim antecipado: ao reabrir (prova estrutural) e, com o saco vazio, a busca de jogadas no
+  // Worker. Só a partida local decide aqui; no online quem decide é o servidor. ---
+  useEffect(() => {
+    if (online || s.status !== "playing") return;
+    const done = checkEnd(s, endOpts);
+    if (done) {
+      save({ ...game, state: done });
+      return;
+    }
+    if (s.bag.length > 0 || thinking) return;
+    let alive = true;
+    void runNobodyCanPlay(s, dict).then((blocked) => {
+      if (!alive || !blocked) return;
+      const end = checkEnd(s, { nobodyCanPlay: () => true });
+      if (end) save({ ...game, state: end });
+    });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.rev, s.status]);
 
   // --- fase final: aviso curto, uma vez por partida ---
   useEffect(() => {
@@ -475,6 +498,15 @@ export function MatchView({
       outcome: out,
       reason: s.endReason ?? "",
       score: s.scores[me],
+      // balanceamento: tamanho do tabuleiro × peças (endgame.ts endSummary)
+      size: s.config.boardSize,
+      tiles: s.config.totalTiles,
+      tiles_used: s.summary?.tilesUsed ?? 0,
+      bag_left: s.summary?.bagLeft ?? 0,
+      empty_cells: s.summary?.emptyCells ?? 0,
+      fill_pct: s.summary?.fillPct ?? 0,
+      turns: s.summary?.turns ?? 0,
+      scoreless_turns: s.summary?.scorelessTurns ?? 0,
     });
     if (out === "win" || (out === "solo" && pay.record)) void celebrate(fx);
     playSfx(sound, out === "loss" ? "lose" : out === "draw" ? "draw" : "win");
@@ -531,6 +563,7 @@ export function MatchView({
     bag: BT.endBag,
     scoreless: BT.endScoreless,
     board_full: BT.endFull,
+    board_blocked: BT.endBlocked,
     no_moves: BT.endNoMoves,
     resign: BT.endResign,
     timeout: BT.endTimeout,
@@ -805,17 +838,15 @@ export function MatchView({
           extra={
             <>
               {tutorial && <p className="wb-tutorial-note">{BT.tut5}</p>}
+              <p className="wb-end-reason" role="status">
+                {endText}
+                {solo && (
+                  <small>
+                    {pay.record ? BT.soloRecord : BT.soloDone(s.scores[0])}
+                  </small>
+                )}
+              </p>
               <dl className={`wb-result-stats ${resultOpen ? "" : "hidden"}`}>
-                <div>
-                  <dt>{endText}</dt>
-                  <dd>
-                    {solo
-                      ? pay.record
-                        ? BT.soloRecord
-                        : BT.soloDone(s.scores[0])
-                      : ""}
-                  </dd>
-                </div>
                 <div>
                   <dt>{BT.wordsMade}</dt>
                   <dd>

@@ -100,7 +100,10 @@ export function generateMoves(
           stop = true;
       };
       const tick = () => {
-        if (now() > deadline) stop = true;
+        if (now() > deadline) {
+          stop = true;
+          if (limits.report) limits.report.timedOut = true;
+        }
         return stop;
       };
       const extendRight = (
@@ -196,20 +199,4 @@ export function generateMoves(
     }
   }
   return out;
-}
-
-/** Há alguma jogada válida para esta mão? (fim por "sem jogadas possíveis") */
-export function hasAnyMove(
-  board       ,
-  rack        ,
-  validator               ,
-  config                                                                     ,
-)          {
-  if (!rack.length) return false;
-  return (
-    generateMoves(board, rack, validator, config, {
-      maxCandidates: 1,
-      budgetMs: 1500,
-    }).length > 0
-  );
 }

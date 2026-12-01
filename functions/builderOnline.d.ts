@@ -22,6 +22,7 @@ export interface Result {
   repeated?: boolean;
 }
 export const APPLIED_KEEP: number;
+export const NO_MOVES_BUDGET_MS: number;
 export const LOBBY_FRESH_MS: number;
 export const BUILDER_TURN_MS: number;
 export function isPreset(p: string): boolean;

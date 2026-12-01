@@ -108,8 +108,30 @@ export interface MoveRecord {
   count?: number;
 }
 
+/**
+ * Motivo do fim: `bag` (saco e mão vazios / regra do saco), `scoreless` (turnos seguidos sem
+ * pontuar), `board_full`, `board_blocked` (nenhuma casa de conexão aceita letra), `no_moves` (saco
+ * vazio e ninguém tem jogada), `resign` e `timeout` (abandono pelo prazo).
+ */
 export type EndReason =
-  "bag" | "scoreless" | "board_full" | "no_moves" | "resign" | "timeout";
+  | "bag"
+  | "scoreless"
+  | "board_full"
+  | "board_blocked"
+  | "no_moves"
+  | "resign"
+  | "timeout";
+
+/** Resumo do fim (histórico e balanceamento). */
+export interface EndSummary {
+  reason: string;
+  tilesUsed: number;
+  bagLeft: number;
+  emptyCells: number;
+  fillPct: number;
+  turns: number;
+  scorelessTurns: number;
+}
 
 export interface PlayerStats {
   words: number;
@@ -143,6 +165,10 @@ export interface BuilderState {
   /** Contador de embaralhamentos (troca de letras), para o sorteio seguir a semente. */
   shuffles: number;
   dictVersion: string;
+  /** Turnos sem pontuar na partida toda (passar, trocar, tempo esgotado). */
+  scorelessTotal?: number;
+  /** Resumo gravado no fim. */
+  summary?: EndSummary;
 }
 
 /** O que todo mundo pode ver: sem a ordem do saco, sem as mãos, sem a semente. */
@@ -165,6 +191,7 @@ export interface BuilderPublic {
   lastMove: MoveRecord | null;
   dictVersion: string;
   totalTiles: number;
+  summary?: EndSummary;
 }
 
 /** Validador de palavras (o dicionário de uma versão e idioma). */

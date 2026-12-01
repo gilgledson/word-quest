@@ -555,3 +555,18 @@
   font-weight: 700;
   opacity: 0.8;
 }
+
+/* Motivo do fim, em destaque antes do placar detalhado. */
+.wb-end-reason {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0;
+  font-size: 17px;
+  font-weight: 900;
+  color: #7a4a00;
+  text-align: center;
+}
+.wb-end-reason small {
+  font-size: 13px;
+  color: #34452a;
+}

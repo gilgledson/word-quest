@@ -104,6 +104,23 @@ O WordQuest hoje só tem palavras cruzadas com respostas fixas. Os pontos são c
 
 20. **Casas maiores (1/12/2026, pedido do dono):** o Construtor oferece só tabuleiros 7×7 e 9×9, mesmo que isso diminua o número de casas. Presets: tutorial 7×7/24, rápida 7×7/30, fácil 9×9/40, normal 9×9/50, avançada 9×9/64. A trilha da Aventura vai de 7×7/24 a 9×9/68. O motor continua aceitando 11×11 e 13×13 (partidas antigas). O visual do tabuleiro segue `docs/referencias/construtor-tabuleiro-chatgpt.png`: moldura de madeira com aro dourado e medalhão, casas creme com relevo e casas especiais em pastilhas de cor cheia.
 
+21. **Tabuleiro bloqueado e fim antecipado (`src/game/builder/endgame.ts`, aplicado em todas as modalidades):**
+    - **Nível 1 (capacidade):** casas totais, ocupadas, vazias e % de ocupação. Tabuleiro cheio encerra na hora (`board_full`). Casas vazias sozinhas nunca encerram, porque uma casa pode virar CASA → CASAS.
+    - **Nível 2 (estrutura):** para cada casa de conexão (vazia e vizinha ortogonal de uma letra) e cada direção, confere se ALGUMA letra do alfabeto forma uma perpendicular válida. Qualquer jogada precisa pôr uma peça numa casa de conexão, então se nenhuma casa serve em nenhuma direção, está provado que não há jogada, mesmo com letras no saco (`board_blocked`).
+    - **Nível 3 (jogadas):** `moveAvailability(board, rack, dict)` devolve `available | impossible | unknown`, usando o gerador do bot com âncoras, cross-checks e DAWG. Para na 1ª jogada válida; se esgotar o tempo, devolve `unknown` e nunca encerra com busca incompleta.
+    - **Regras:**
+      - só o jogador da vez sem jogada: ele troca ou passa, e a partida segue;
+      - ninguém com jogada, mas o saco ainda permite troca: a partida segue (a regra dos 4 turnos sem pontuar encerra);
+      - saco vazio e todos comprovadamente sem jogada: encerra (`no_moves`).
+    - **Quando roda:** depois de cada ação (jogada, reposição, troca, passar, saco esvaziando) e ao reabrir uma partida. Níveis 1 e 2 no motor, a cada ação. O nível 3 só com o saco vazio: no Web Worker nas partidas locais e na Function no online, onde a decisão é sempre do servidor. O cliente nunca declara o fim.
+    - **Fim:** sem desconto das letras na mão; vence quem tem mais pontos, e pontos iguais dão empate. Mensagens por motivo:
+      - "Tabuleiro completo!"
+      - "Não há mais espaço para novas palavras!"
+      - "Não há mais palavras possíveis!"
+      - "As letras acabaram!"
+      - "Não houve novas jogadas."
+    - **Resumo do fim** (`summary`, guardado na partida e mandado à medição): motivo, peças usadas, peças no saco, casas vazias, % de ocupação, turnos e turnos sem pontuar.
+
 ## Fatos do código que guiam o desenho (origin/main)
 - Rotas em `src/main.tsx`: `play/:id` leva ao `PuzzlePage` (~1540 linhas), e `online/*` leva ao `OnlinePage`. O estado fica na zustand `usePlayer` (`src/stores/player.ts`) e é salvo no Dexie (`src/services/repository.ts`, com o `Player` e o `initialPlayer`). O save na nuvem passa por `src/game/cloudSave.ts`.
 - O motor do modo clássico está em `src/game/engine/*`: `RackManager` em `rack.ts`, `normalize`/`key`/`multipliers` em `grid.ts` e `economy` em `types.ts`. Peças da interface que dá para reaproveitar: `hooks/useLetterDrag.ts`, `useTileFlights.tsx`, `useRackSlots.ts`, o visual de `features/puzzle/Board.tsx`, o banco em `TurnControls.tsx` e o `SwapDialog.tsx`.

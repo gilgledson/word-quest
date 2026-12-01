@@ -3,7 +3,8 @@
  * Construtor de Palavras: o motor da partida como funções puras. Cada ação recebe o estado e devolve
  * um estado novo (ou um erro, sem mudar nada). O mesmo código roda offline e na Cloud Function.
  */
-import { cellKey, center, emptyBoard, isFull } from "./board.js";
+import { cellKey, center, emptyBoard } from "./board.js";
+import { endSummary, structuralEnd } from "./endgame.js";
 import { validateConfig } from "./config.js";
 import { seeded, shuffled } from "./rng.js";
 import {
@@ -102,7 +103,12 @@ export function createGame(
   };
 }
 
-/** Opções do fim: `canPlay` diz se o jogador ainda tem jogada (usado na fase final). */
+/**
+ * Opções do fim antecipado (endgame.ts):
+ * - `dict`: liga a prova estrutural (tabuleiro bloqueado), barata, a cada ação;
+ * - `nobodyCanPlay`: busca de jogadas com as mãos (cara). Só o servidor (online) ou o Worker
+ *   (offline, depois da ação) chamam; devolve true apenas quando é COMPROVADO.
+ */
 
 const clone = (s              )               => ({
   ...s,
@@ -131,6 +137,7 @@ function finish(
     s.racks.forEach(
       (r, i) => (s.scores[i] = Math.max(0, s.scores[i] - sumPoints(r))),
     );
+  s.summary = endSummary(s);
   if (s.config.players === 1) s.winner = -1;
   else if (loser !== undefined) s.winner = 1 - loser;
   else {
@@ -159,12 +166,11 @@ function settle(s              , opts            )               {
     return finish(s, "bag");
   if (s.finalTurnsLeft !== null && s.finalTurnsLeft <= 0)
     return finish(s, "bag");
+  const structural = structuralEnd(s.board, opts.dict ?? null);
+  if (structural) return finish(s, structural);
+  if (s.bag.length === 0 && opts.nobodyCanPlay?.(s))
+    return finish(s, "no_moves");
   if (s.scorelessTurns >= c.maxScorelessTurns) return finish(s, "scoreless");
-  if (isFull(s.board)) return finish(s, "board_full");
-  if (s.finalPhase && opts.canPlay) {
-    const anyone = s.racks.some((r, p) => r.length > 0 && opts.canPlay (s, p));
-    if (!anyone) return finish(s, "no_moves");
-  }
   s.turn = (s.turn + 1) % c.players;
   s.turnNumber++;
   return s;
@@ -252,6 +258,7 @@ export function pass(
   if (g) return { ok: false, error: g };
   const s = clone(state);
   s.scorelessTurns++;
+  s.scorelessTotal = (s.scorelessTotal ?? 0) + 1;
   s.lastMove = { player, kind: "pass", score: 0 };
   return { ok: true, state: settle(s, opts) };
 }
@@ -291,6 +298,7 @@ export function exchange(
   s.shuffles++;
   s.bag = shuffled([...bag, ...out], seeded(s.seed, `shuffle:${s.shuffles}`));
   s.scorelessTurns++;
+  s.scorelessTotal = (s.scorelessTotal ?? 0) + 1;
   s.lastMove = { player, kind: "exchange", score: 0, count: ids.size };
   return { ok: true, state: settle(s, opts) };
 }
@@ -317,6 +325,24 @@ export function timeoutPass(
   return pass(state, player, opts);
 }
 
+/**
+ * Confere o fim antecipado sem uma ação (ao reabrir a partida, ou quando o Worker/servidor comprovou
+ * que ninguém joga). Devolve o estado terminado, ou null se a partida continua.
+ */
+export function checkEnd(
+  state              ,
+  opts             = {},
+)                      {
+  if (state.status !== "playing") return null;
+  const structural = structuralEnd(state.board, opts.dict ?? null);
+  const noMoves =
+    !structural && state.bag.length === 0 && opts.nobodyCanPlay?.(state);
+  if (!structural && !noMoves) return null;
+  const s = clone(state);
+  s.rev++;
+  return finish(s, structural ?? "no_moves");
+}
+
 /** O que todos podem ver (sem saco, mãos e semente). */
 export function toPublic(s              )                {
   return {
@@ -338,6 +364,7 @@ export function toPublic(s              )                {
     lastMove: s.lastMove,
     dictVersion: s.dictVersion,
     totalTiles: s.config.totalTiles,
+    ...(s.summary ? { summary: s.summary } : {}),
   };
 }
 
