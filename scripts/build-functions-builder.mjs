@@ -31,6 +31,9 @@ export function compile(name) {
   const ts = fs.readFileSync(path.join(src, `${name}.ts`), "utf8");
   const js = stripTypeScriptTypes(ts, { mode: "strip" })
     .replace(/from "\.\/([a-z]+)\.ts"/g, 'from "./$1.js"')
+    // o que era tipo vira espaço (acentos dos comentários viram espaço não separável): limpa
+    .replace(/\u00a0/g, " ")
+    .replace(/[ \t]+$/gm, "")
     // linhas que eram só `import type` / `export type` ficam em branco: tira o excesso
     .replace(/\n{3,}/g, "\n\n");
   return `// GERADO por scripts/build-functions-builder.mjs a partir de src/game/builder/${name}.ts. Não edite.\n${js}`;

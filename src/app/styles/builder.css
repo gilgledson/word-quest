@@ -1,0 +1,553 @@
+/* Construtor de Palavras: mesma identidade da partida clássica (cards creme de borda dourada, peças
+   bege com volume, botões arredondados). Só o que é próprio do modo fica aqui. */
+
+.wb-page {
+  --wb-tile: linear-gradient(#fff9e5, #ffe4a8);
+  --wb-tile-edge: #d9b46a;
+  --wb-good: #2f9e57;
+  --wb-bad: #d6453d;
+}
+.wb-mode-badge {
+  letter-spacing: 0.04em;
+}
+
+/* --- saco de letras --- */
+.wb-bag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 14px;
+  background: #fff8e4;
+  border: 2px solid #ecd28f;
+  box-shadow: 0 2px 0 #d6b86c;
+  color: #4b3a17;
+}
+.wb-bag-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.wb-bag-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.wb-bag-text {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wb-bag-bar {
+  display: block;
+  height: 7px;
+  border-radius: 99px;
+  background: #efe2bd;
+  overflow: hidden;
+}
+.wb-bag-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f6b73c, #f2913a);
+  transition: width 0.35s ease;
+}
+.wb-bag-count {
+  font-size: 15px;
+  font-weight: 900;
+  color: #7a5414;
+}
+.wb-bag.low {
+  background: #fff0d6;
+  border-color: #f2a23c;
+  animation: wb-bag-pulse 1.6s ease-in-out 2;
+}
+.wb-bag.low .wb-bag-bar i {
+  background: linear-gradient(90deg, #f27a3a, #e0522f);
+}
+.wb-bag.empty {
+  background: #ffe9e0;
+  border-color: #e0763c;
+}
+@keyframes wb-bag-pulse {
+  50% {
+    transform: scale(1.03);
+  }
+}
+[data-tutorial-step="3"] .wb-bag,
+[data-tutorial-step="4"] .wb-bag,
+[data-tutorial-step="5"] .wb-bag {
+  outline: 3px solid #3d8bff;
+  outline-offset: 2px;
+}
+
+/* --- tabuleiro --- */
+.wb-card {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  position: relative;
+}
+.wb-board-area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 52vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.wb-board-area.zoomed {
+  place-items: start;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.wb-board {
+  display: grid;
+  gap: 1px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #b9c8b1;
+  box-shadow: inset 0 0 0 2px #e8d9a5;
+}
+.wb-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border-radius: calc(var(--cell) * 0.14);
+  background: #f4f7ef;
+  border: none;
+  color: #08142b;
+  font-weight: 900;
+  line-height: 1;
+}
+.wb-cell.empty.hint {
+  background: #e3f1ff;
+  box-shadow: inset 0 0 0 2px #9cc6f5;
+}
+.wb-cell.empty.can-drop {
+  cursor: pointer;
+}
+.wb-cell.drop-ready {
+  background: #cfe7ff;
+  box-shadow: inset 0 0 0 3px #3d8bff;
+}
+.wb-cell.fixed,
+.wb-cell.pending {
+  background: var(--wb-tile);
+  box-shadow:
+    inset 0 -2px 0 var(--wb-tile-edge),
+    0 1px 0 #c8a55e;
+  color: #5b4320;
+}
+.wb-cell.pending {
+  background: linear-gradient(#e9f5ff, #c7e3ff);
+  box-shadow:
+    inset 0 -2px 0 #7fb3e6,
+    0 0 0 2px #5fa3ea;
+  color: #0b3a73;
+}
+.wb-cell.pending.good {
+  background: linear-gradient(#ecfbe9, #c4ecc4);
+  box-shadow:
+    inset 0 -2px 0 #6fbf7c,
+    0 0 0 2px var(--wb-good);
+  color: #155a2b;
+}
+.wb-cell.pending.bad,
+.wb-cell.bad-fixed {
+  box-shadow:
+    inset 0 -2px 0 #e79a95,
+    0 0 0 2px var(--wb-bad);
+}
+.wb-cell.pending.bad {
+  background: linear-gradient(#fff0ef, #ffd1cd);
+  color: #8a1d16;
+}
+.wb-cell.good-fixed {
+  box-shadow:
+    inset 0 -2px 0 var(--wb-tile-edge),
+    0 0 0 2px #7ccf8c;
+}
+.wb-cell.last {
+  box-shadow:
+    inset 0 -2px 0 var(--wb-tile-edge),
+    0 0 0 2px #9b6ad6;
+}
+.wb-cell.drag-source {
+  opacity: 0.35;
+}
+.wb-letter {
+  font-size: calc(var(--cell) * 0.56);
+}
+.wb-points {
+  position: absolute;
+  right: calc(var(--cell) * 0.08);
+  bottom: calc(var(--cell) * 0.04);
+  font-size: calc(var(--cell) * 0.22);
+  font-weight: 800;
+  opacity: 0.75;
+}
+.wb-prem {
+  font-style: normal;
+  font-size: calc(var(--cell) * 0.3);
+  font-weight: 900;
+  color: #fff;
+}
+.wb-cell.prem.prem-2L {
+  background: #8ec9f2;
+}
+.wb-cell.prem.prem-3L {
+  background: #2f8fd8;
+}
+.wb-cell.prem.prem-2P {
+  background: #f3a6a0;
+}
+.wb-cell.prem.prem-3P {
+  background: #e0564d;
+}
+.wb-cell.prem.hint {
+  box-shadow: inset 0 0 0 2px #ffffffcc;
+}
+.wb-zoom {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 38px;
+  height: 38px;
+  z-index: 5;
+}
+
+/* --- aviso da fase final --- */
+.wb-final {
+  position: absolute;
+  inset: auto 8% 40% 8%;
+  z-index: 20;
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  text-align: center;
+  border-radius: 18px;
+  background: #fffaf0;
+  border: 3px solid #f2b63c;
+  box-shadow: 0 6px 0 #c98c22;
+  color: #4b2d06;
+  pointer-events: none;
+}
+.wb-final b {
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: #e0522f;
+}
+.wb-final span {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* --- informação da vez, prévia e tutorial --- */
+.wb-info {
+  padding-top: 6px;
+  display: grid;
+  gap: 4px;
+}
+.wb-preview {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 38px;
+}
+.wb-preview.idle {
+  color: #5f745f;
+}
+.wb-preview.ok strong {
+  color: var(--wb-good);
+}
+.wb-preview.bad {
+  color: #8a1d16;
+}
+.wb-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.wb-words b {
+  padding: 1px 7px;
+  border-radius: 8px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.wb-words b.ok {
+  background: #dcf4dc;
+  color: #155a2b;
+}
+.wb-words b.no {
+  background: #ffdcd8;
+  color: #8a1d16;
+  text-decoration: line-through;
+}
+.wb-last {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6a3f9e;
+}
+.wb-tutorial {
+  margin: 0 auto;
+  max-width: 34ch;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #e8f3ff;
+  border: 2px solid #8cc0f5;
+  color: #0b3a73;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* --- mão e ações --- */
+.wb-rack button {
+  position: relative;
+  width: min(46px, calc((100vw - 40px) / 7 - 6px));
+  min-width: 40px;
+  height: 52px;
+}
+.wb-rack button small {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.75;
+}
+.wb-rack button.wb-selected {
+  transform: translateY(-6px);
+  background: linear-gradient(#e9f5ff, #c7e3ff);
+  border-color: #5fa3ea;
+  box-shadow: 0 4px 0 #5fa3ea;
+  color: #0b3a73;
+}
+.app-playing .puzzle-tools.wb-tools {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.wb-tools button {
+  min-height: 58px;
+  padding: 6px 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.wb-tools button svg {
+  width: 20px;
+}
+.app-playing .puzzle-tools.wb-tools .confirm-button:not(:disabled) {
+  background: linear-gradient(#5fd36f, #2f9e57);
+  border-color: #b6ecbd;
+  box-shadow: 0 3px 0 #1f7a40;
+  color: #fff;
+}
+.wb-resign {
+  color: #a3382f;
+}
+.wb-tutorial-note {
+  margin: 4px 0;
+  font-weight: 800;
+  color: #0b3a73;
+  text-align: center;
+}
+.wb-dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+}
+.swap-tiles button.selected {
+  background: linear-gradient(#e9f5ff, #c7e3ff);
+  border-color: #5fa3ea;
+}
+.wb-exchange-note {
+  color: #a3382f !important;
+  font-weight: 700;
+}
+
+/* --- solo --- */
+.wb-solo-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px;
+}
+.wb-solo-score strong {
+  font-size: 30px;
+  font-weight: 900;
+  color: #0a4fbf;
+}
+.wb-solo-score small {
+  font-weight: 800;
+  color: #7a5414;
+}
+
+/* --- resultado --- */
+.wb-result-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 6px 0;
+  width: 100%;
+}
+.wb-result-stats div {
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #fff8e4;
+  border: 1px solid #ecd28f;
+  text-align: center;
+}
+.wb-result-stats dt {
+  font-size: 11px;
+  font-weight: 800;
+  color: #7a5414;
+}
+.wb-result-stats dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: #243657;
+}
+
+/* --- dicionário (1º download) --- */
+.wb-gate {
+  display: grid;
+  gap: 12px;
+  place-items: center;
+  margin: 30vh auto 0;
+  max-width: 300px;
+  padding: 18px;
+  text-align: center;
+  border-radius: 20px;
+  background: #fffaf0;
+  border: 3px solid #fff3d2;
+  box-shadow: 0 6px 0 #b5ab80;
+  font-weight: 800;
+  color: #243657;
+}
+.wb-gate .wb-bag-bar {
+  width: 100%;
+}
+.wb-loading {
+  margin-top: 30vh;
+  text-align: center;
+  font-weight: 800;
+}
+
+/* --- Casual: formulário --- */
+.wb-setup {
+  display: grid;
+  gap: 12px;
+}
+.wb-choice h2 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.wb-choice [role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wb-choice button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #d6dfce;
+  font-weight: 800;
+  color: #34452a;
+}
+.wb-choice button.selected {
+  background: linear-gradient(#35b3ff, #1678ee);
+  border-color: #b8e4ff;
+  color: #fff;
+  box-shadow: 0 3px 0 #0f56b3;
+}
+.wb-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  min-height: 44px;
+}
+.wb-toggle input {
+  width: 22px;
+  height: 22px;
+}
+.wb-tutorial-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* --- selo de modalidade (cards de partida, convites) --- */
+.mode-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: #ffe7a8;
+  color: #6b4a0a;
+  border: 1px solid #e3b54f;
+}
+.mode-badge.classic {
+  background: #dcefd3;
+  color: #2b5e34;
+  border-color: #9fcf9f;
+}
+
+@media (max-height: 700px) {
+  .wb-board-area {
+    max-height: 46vh;
+  }
+  .wb-tools button {
+    min-height: 50px;
+  }
+}
+
+/* --- seletor de trilha no card da Aventura (home) --- */
+.track-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 3px;
+  border-radius: 14px;
+  background: #f1e6c4;
+  border: 1px solid #e3c983;
+}
+.track-switch button {
+  min-height: 32px;
+  padding: 2px 6px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #7a5414;
+  background: transparent;
+}
+.track-switch button.selected {
+  background: linear-gradient(#35b3ff, #1678ee);
+  color: #fff;
+  box-shadow: 0 2px 0 #0f56b3;
+}

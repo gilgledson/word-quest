@@ -8,7 +8,7 @@ import { Dawg, letterIndex } from "./dawg.ts";
 import type { Board, BuilderConfig, Placement, Tile } from "./types.ts";
 import type { MoveAnalysis } from "./words.ts";
 import { analyzeMove } from "./words.ts";
-import { DawgValidator } from "./dictionary.ts";
+import type { DawgValidator } from "./dictionary.ts";
 
 export interface Candidate {
   placements: Placement[];

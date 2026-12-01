@@ -16,13 +16,6 @@ const MAX_NODE = 2 ** 25 - 1;
 
 export const letterIndex = (l        ) => ALPHABET.indexOf(l);
 
-                     
-                                
-                 
-               
-              
- 
-
 /** Monta o DAWG a partir de palavras em ORDEM (algoritmo incremental de Daciuk et al.). */
 export function buildDawg(sortedWords                  )              {
   const root            = { edges: new Map(), final: false };

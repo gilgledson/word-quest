@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, type PanInfo } from "motion/react";
 import {
@@ -66,6 +66,8 @@ interface Props {
   doubleCoins?: number;
   /** Partida que o vídeo dobra (uma vez só). */
   doubleKey?: string;
+  /** Linhas extras do modo (Construtor: palavras, maior palavra, melhor palavra). */
+  extra?: ReactNode;
 }
 
 const titleOf = (result: DuelResult, rival: string) =>
@@ -119,6 +121,7 @@ export function ResultSheet(props: Props) {
     onCollapse,
     doubleCoins = 0,
     doubleKey,
+    extra,
   } = props;
   const [videoNote, setVideoNote] = useState("");
   // Partida terminada: o cartão sobe aberto (também ao reabrir uma fase já concluída).
@@ -243,6 +246,7 @@ export function ResultSheet(props: Props) {
                 </strong>
               </span>
             </div>
+            {extra}
             {(coins !== 0 || stars > 0) && (
               <div className="result-sheet-rewards">
                 {coins !== 0 && (

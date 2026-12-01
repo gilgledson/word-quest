@@ -6,34 +6,9 @@
  */
 import { connectCells, cellKey } from "./board.js";
 import { composition, VOWELS } from "./config.js";
-                                                     
+
 import { generateMoves,                } from "./movegen.js";
-             
-        
-           
-                
-            
-       
-                    
 
-                          
-               
-               
-                   
-                        
- 
-
-                       
-                                                            
-                                           
-                     
-
-                             
-                                    
-                   
-                        
-                   
- 
 /** Limites de processamento por dificuldade (aparelhos fracos primeiro). */
 export const BOT_PROFILES                               = {
   iniciante: { budgetMs: 150, maxCandidates: 150, maxTiles: 3 },

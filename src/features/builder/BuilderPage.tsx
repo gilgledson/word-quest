@@ -1,0 +1,778 @@
+/**
+ * Partida do Construtor de Palavras (offline: Aventura, Casual, solo, tutorial e a busca online que
+ * caiu para bot). O motor (game/builder) decide tudo; esta tela só monta a jogada, mostra a prévia e
+ * chama o motor. O estado oficial fica no jogador (IndexedDB) a cada ação: fechar o app e voltar
+ * continua exatamente do mesmo ponto.
+ */
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
+import {
+  ArrowLeft,
+  Check,
+  Flag,
+  RotateCcw,
+  Shuffle,
+  SkipForward,
+  Repeat,
+} from "lucide-react";
+import { motion } from "motion/react";
+import { connectCells } from "../../game/builder/board";
+import { builderLevelById, builderLevels } from "../../game/builder/adventure";
+import { BOT_LEVELS } from "../../game/builder/config";
+import {
+  canExchange,
+  exchange,
+  pass,
+  play,
+  previewPlay,
+  resign,
+  timeoutPass,
+  type ActionResult,
+} from "../../game/builder/game";
+import { hasAnyMove } from "../../game/builder/movegen";
+import type { LocalBuilderGame } from "../../game/builder/progress";
+import type { BuilderLang, Tile } from "../../game/builder/types";
+import { maps } from "../../data/catalog";
+import { opponentById, OPPONENTS } from "../../game/opponents";
+import { avatarOf } from "../../game/avatars";
+import { currentFrame } from "../../game/frames";
+import { lang as currentLang } from "../../i18n";
+import { BT } from "../../i18n/builder";
+import { MT } from "../../i18n/match";
+import { useLetterDrag } from "../../hooks/useLetterDrag";
+import { useAnimationPrefs } from "../../animations/hooks/useAnimationPrefs";
+import { VersusPanel } from "../../components/VersusPanel";
+import { OpponentPortrait } from "../../components/OpponentPortrait";
+import { ResultSheet } from "../puzzle/ResultSheet";
+import { usePlayer } from "../../stores/player";
+import { playSfx } from "../../services/sound";
+import { buzz } from "../../services/haptics";
+import { celebrate } from "../../services/confetti";
+import { coinSource } from "../../services/coinFlow";
+import { track } from "../../services/telemetry";
+import { builderEnabled } from "../../services/featureFlags";
+import { BagMeter } from "./BagMeter";
+import { BuilderBoard } from "./BuilderBoard";
+import { ExchangeDialog } from "./ExchangeDialog";
+import { MovePreview } from "./MovePreview";
+import { runBot } from "./botRunner";
+import {
+  newGameFor,
+  outcomeOf,
+  saveGame,
+  settleGame,
+  settlementOf,
+} from "./localGames";
+import { tutorialBotMove, tutorialGame, tutorialTarget } from "./tutorial";
+import { useBuilderDictionary } from "./useBuilderDictionary";
+import { DictionaryGate } from "./DictionaryGate";
+
+/** Tempo mínimo do rival "pensando" (a busca em si leva bem menos). */
+const BOT_THINK_MS = 900;
+
+export function BuilderRoute() {
+  const { key: raw = "" } = useParams();
+  const key = decodeURIComponent(raw);
+  const lang = currentLang() as BuilderLang;
+  const game = usePlayer((s) => s.player.builderGames?.[key]);
+  const { status, retry } = useBuilderDictionary(lang, game?.state.dictVersion);
+  if (!builderEnabled()) return <Navigate to="/" replace />;
+  if (status.state !== "ready")
+    return <DictionaryGate status={status} onRetry={retry} />;
+  return (
+    <BuilderMatch key={key} gameKey={key} lang={lang} dict={status.dict} />
+  );
+}
+
+function BuilderMatch({
+  gameKey,
+  lang,
+  dict,
+}: {
+  gameKey: string;
+  lang: BuilderLang;
+  dict: import("../../game/builder/dictionary").DawgValidator;
+}) {
+  const player = usePlayer((s) => s.player);
+  const update = usePlayer((s) => s.update);
+  const prefs = useAnimationPrefs();
+  const stored = player.builderGames?.[gameKey];
+  // Partida nova da Aventura ou do tutorial: cria na primeira abertura.
+  useEffect(() => {
+    if (stored) return;
+    const fresh =
+      gameKey === "tutorial"
+        ? tutorialGame(lang, dict.version)
+        : newGameFor(gameKey, lang, dict.version);
+    if (fresh) {
+      update((p) => saveGame(p, gameKey, fresh));
+      track("builder_start", {
+        kind: fresh.kind,
+        size: fresh.state.config.boardSize,
+        tiles: fresh.state.config.totalTiles,
+      });
+    }
+  }, [stored, gameKey, lang, dict.version, update]);
+  if (!stored) {
+    if (gameKey !== "tutorial" && !gameKey.startsWith("adv:"))
+      return <Navigate to="/construtor" replace />;
+    return <div className="wb-loading">{BT.dictLoading}</div>;
+  }
+  return (
+    <MatchView
+      gameKey={gameKey}
+      game={stored}
+      dict={dict}
+      lang={lang}
+      fx={prefs.enabled}
+      sound={player.sound}
+    />
+  );
+}
+
+function MatchView({
+  gameKey,
+  game,
+  dict,
+  lang,
+  fx,
+  sound,
+}: {
+  gameKey: string;
+  game: LocalBuilderGame;
+  dict: import("../../game/builder/dictionary").DawgValidator;
+  lang: BuilderLang;
+  fx: boolean;
+  sound: boolean;
+}) {
+  const player = usePlayer((s) => s.player);
+  const update = usePlayer((s) => s.update);
+  const s = game.state;
+  const me = game.me;
+  const solo = s.config.players === 1;
+  const mine = s.status === "playing" && s.turn === me;
+  const rack = s.racks[me];
+  const rival = opponentById(game.opponent) ?? OPPONENTS[0];
+  const level = game.levelId ? builderLevelById(game.levelId) : undefined;
+  const world = level ? maps.find((m) => m.id === level.world) : undefined;
+  const tutorial = game.kind === "tutorial";
+  const step = game.tutorialStep ?? 0;
+
+  // --- jogada em montagem: peça → casa ---
+  const [pending, setPending] = useState<Record<string, string>>({});
+  const [selected, setSelected] = useState<string | null>(null);
+  const [order, setOrder] = useState<string[]>(() => rack.map((t) => t.id));
+  const [message, setMessage] = useState("");
+  const [exchanging, setExchanging] = useState<string[] | null>(null);
+  const [finalNotice, setFinalNotice] = useState(false);
+  const [thinking, setThinking] = useState(false);
+  const [resultOpen, setResultOpen] = useState(true);
+  // a mão mudou (jogada, troca): novas peças entram no fim, a ordem escolhida das outras fica
+  useEffect(() => {
+    setOrder((o) => [
+      ...o.filter((id) => rack.some((t) => t.id === id)),
+      ...rack.filter((t) => !o.includes(t.id)).map((t) => t.id),
+    ]);
+    setPending((p) =>
+      Object.fromEntries(
+        Object.entries(p).filter(([id]) => rack.some((t) => t.id === id)),
+      ),
+    );
+  }, [rack]);
+  const byId = useMemo(() => new Map(rack.map((t) => [t.id, t])), [rack]);
+  const placements = Object.entries(pending).map(([tileId, cell]) => {
+    const [row, col] = cell.split(",").map(Number);
+    return { tileId, row, col };
+  });
+  const pendingByCell: Record<string, Tile> = Object.fromEntries(
+    Object.entries(pending).map(([id, cell]) => [cell, byId.get(id)!]),
+  );
+  const analysis = useMemo(
+    () => (placements.length ? previewPlay(s, rack, placements, dict) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pending, s.rev, dict],
+  );
+  const validCells = new Set(
+    analysis?.words.filter((w) => w.valid).flatMap((w) => w.cells) ?? [],
+  );
+  const invalidCells = new Set(
+    analysis?.words.filter((w) => !w.valid).flatMap((w) => w.cells) ?? [],
+  );
+  const hints = useMemo(() => {
+    const on = s.config.connectHints && mine;
+    const target = tutorial ? tutorialTarget(lang, step) : [];
+    return new Set(on ? [...connectCells(s.board), ...target] : target);
+  }, [s.config.connectHints, s.board, mine, tutorial, lang, step]);
+
+  const save = (next: LocalBuilderGame) =>
+    update((p) => saveGame(p, gameKey, next));
+  const canPlayFor = (st: typeof s, p: number) =>
+    hasAnyMove(st.board, st.racks[p], dict, st.config);
+
+  /** Aplica o resultado de uma ação no estado oficial (e anda o tutorial). */
+  const commit = (r: ActionResult, extra: Partial<LocalBuilderGame> = {}) => {
+    if (!r.ok) return false;
+    save({ ...game, ...extra, state: r.state });
+    return true;
+  };
+
+  // --- ações do jogador ---
+  const placeAt = (tileId: string, cell: string | null) => {
+    if (!mine) return false;
+    if (!cell) {
+      // soltou fora do tabuleiro: volta para a mão
+      if (pending[tileId]) setPending((p) => without(p, tileId));
+      return pending[tileId] ? true : false;
+    }
+    if (s.board.tiles[cell]) return false;
+    const occupant = Object.entries(pending).find(([, c]) => c === cell)?.[0];
+    setPending((p) => {
+      const next = { ...p, [tileId]: cell };
+      // casa já tinha peça provisória: as duas trocam de lugar (ou a outra volta para a mão)
+      if (occupant && occupant !== tileId) {
+        if (p[tileId]) next[occupant] = p[tileId];
+        else delete next[occupant];
+      }
+      return next;
+    });
+    setSelected(null);
+    playSfx(sound, "place");
+    return true;
+  };
+  const letterDrag = useLetterDrag((tileId, cell) => placeAt(tileId, cell));
+  const tapCell = (cell: string) => {
+    if (!mine) return;
+    const here = Object.entries(pending).find(([, c]) => c === cell)?.[0];
+    if (here && !selected) {
+      setPending((p) => without(p, here));
+      playSfx(sound, "remove");
+      return;
+    }
+    if (selected) placeAt(selected, cell);
+  };
+  const tapRack = (id: string) =>
+    setSelected((cur) => (cur === id ? null : id));
+  const undo = () => {
+    setPending({});
+    setSelected(null);
+  };
+  const shuffleRack = () =>
+    setOrder((o) => {
+      const a = [...o];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    });
+  const confirmMove = () => {
+    const r = play(s, me, placements, dict, { canPlay: canPlayFor });
+    if (!r.ok) {
+      setMessage(BT.errors[r.error] ?? BT.checkLetters);
+      playSfx(sound, "wrong");
+      buzz(fx, "wrong");
+      return;
+    }
+    playSfx(sound, "word");
+    buzz(fx, "word");
+    setPending({});
+    setMessage("");
+    track("builder_move", {
+      score: r.analysis?.score ?? 0,
+      words: r.analysis?.words.length ?? 0,
+    });
+    commit(
+      r,
+      tutorial ? { tutorialStep: step <= 1 ? 2 : step === 3 ? 4 : step } : {},
+    );
+  };
+  const doPass = () => {
+    if (!window.confirm(BT.passAsk)) return;
+    setPending({});
+    commit(pass(s, me, { canPlay: canPlayFor }));
+    playSfx(sound, "pass");
+  };
+  const doResign = () => {
+    if (!window.confirm(BT.resignAsk)) return;
+    commit(resign(s, me));
+  };
+  const doExchange = () => {
+    if (!exchanging) return;
+    const r = exchange(s, me, exchanging, { canPlay: canPlayFor });
+    if (!r.ok) {
+      setMessage(BT.errors[r.error]);
+      return;
+    }
+    setExchanging(null);
+    setPending({});
+    playSfx(sound, "swap");
+    commit(r);
+  };
+
+  // --- vez do rival (bot local): só a visão dele, mesmo motor de validação ---
+  const botBusy = useRef(-1);
+  useEffect(() => {
+    if (s.status !== "playing" || solo || s.turn === me) return;
+    if (botBusy.current === s.rev) return;
+    botBusy.current = s.rev;
+    setThinking(true);
+    const started = Date.now();
+    const scripted =
+      tutorial && step === 2 ? tutorialBotMove(lang, s.racks[s.turn]) : null;
+    const view = {
+      board: s.board,
+      rack: s.racks[s.turn],
+      bagCount: s.bag.length,
+      config: s.config,
+    };
+    const decide = scripted
+      ? Promise.resolve({
+          kind: "play" as const,
+          placements: scripted,
+          score: 0,
+        })
+      : runBot(view, dict, s.seed, `bot:${s.rev}`);
+    let alive = true;
+    void decide.then((act) => {
+      const wait = Math.max(0, BOT_THINK_MS - (Date.now() - started));
+      window.setTimeout(() => {
+        if (!alive) return;
+        const p = s.turn;
+        let r =
+          act.kind === "play"
+            ? play(s, p, act.placements, dict, { canPlay: canPlayFor })
+            : act.kind === "exchange"
+              ? exchange(s, p, act.tileIds, { canPlay: canPlayFor })
+              : pass(s, p, { canPlay: canPlayFor });
+        if (!r.ok) r = pass(s, p, { canPlay: canPlayFor });
+        setThinking(false);
+        playSfx(sound, act.kind === "play" ? "botMove" : "botPass");
+        commit(r, tutorial && step === 2 ? { tutorialStep: 3 } : {});
+      }, wait);
+    });
+    return () => {
+      alive = false;
+      botBusy.current = -1;
+      setThinking(false);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.rev, s.status]);
+
+  // --- relógio da vez (Casual com relógio): tempo esgotado conta como passar ---
+  useEffect(() => {
+    if (!mine || !s.config.turnSeconds) return;
+    const id = window.setTimeout(() => {
+      setPending({});
+      commit(timeoutPass(s, me, { canPlay: canPlayFor }));
+    }, s.config.turnSeconds * 1000);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.rev, mine]);
+
+  // --- fase final: aviso curto, uma vez por partida ---
+  useEffect(() => {
+    if (!s.finalPhase || game.finalAnnounced || s.status !== "playing") return;
+    setFinalNotice(true);
+    save({ ...game, finalAnnounced: true });
+    const id = window.setTimeout(() => setFinalNotice(false), 1800);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.finalPhase]);
+
+  // --- fim: paga uma vez só (settled no mesmo update) ---
+  const pay = settlementOf(game, player);
+  useEffect(() => {
+    if (s.status !== "finished" || game.settled) return;
+    const out = outcomeOf(s, me);
+    if (pay.coins > 0) coinSource("partida");
+    update((p) => settleGame(p, gameKey));
+    track("builder_end", {
+      kind: game.kind,
+      outcome: out,
+      reason: s.endReason ?? "",
+      score: s.scores[me],
+    });
+    if (out === "win" || (out === "solo" && pay.record)) void celebrate(fx);
+    playSfx(sound, out === "loss" ? "lose" : out === "draw" ? "draw" : "win");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.status]);
+
+  const rackTiles = order
+    .map((id) => byId.get(id))
+    .filter((t): t is Tile => !!t && !pending[t.id]);
+  const canConfirm = mine && !!analysis && !analysis.error;
+  const rivalName = rival.name;
+  const turnText = solo
+    ? BT.soloTurn
+    : s.status !== "playing"
+      ? ""
+      : mine
+        ? BT.yourTurn
+        : thinking
+          ? BT.rivalThinking(rivalName)
+          : BT.rivalTurn(rivalName);
+  const last = s.lastMove && s.lastMove.player !== me ? s.lastMove : null;
+  const lastText = last
+    ? last.kind === "play"
+      ? BT.lastMove(
+          rivalName,
+          (last.words ?? []).map((w) => w.text).join(", "),
+          last.score,
+        )
+      : last.kind === "exchange"
+        ? BT.lastExchange(rivalName, last.count ?? 0)
+        : BT.lastPass(rivalName)
+    : "";
+  const tutText = tutorial
+    ? step <= 1
+      ? `${BT.tut1} ${BT.tut1b}`
+      : step === 2
+        ? BT.tut2
+        : step === 3
+          ? BT.tut3
+          : s.status === "finished"
+            ? BT.tut5
+            : BT.tut4
+    : "";
+  const outcome = outcomeOf(s, me);
+  const result = outcome === "solo" ? "win" : outcome;
+  const backTo =
+    game.kind === "adventure" ? (world?.path ?? "/map") : "/casual";
+  const nextLevel =
+    game.kind === "adventure" && outcome === "win" && level
+      ? builderLevels().find((l) => l.number === level.number + 1)
+      : undefined;
+  const endText = {
+    bag: BT.endBag,
+    scoreless: BT.endScoreless,
+    board_full: BT.endFull,
+    no_moves: BT.endNoMoves,
+    resign: BT.endResign,
+    timeout: BT.endTimeout,
+  }[s.endReason ?? "bag"];
+  const myStats = s.stats[me];
+  const rivalStats = s.stats[1 - me];
+
+  return (
+    <div
+      className={`puzzle-page wb-page ${player.highContrast ? "high-contrast" : ""}`}
+      data-tutorial-step={tutorial ? step : undefined}
+    >
+      <section className="puzzle-status" aria-label={BT.mode}>
+        <div className="puzzle-top">
+          <Link className="round-button" aria-label={MT.back} to={backTo}>
+            <ArrowLeft />
+          </Link>
+          <div>
+            <span className="eyebrow wb-mode-badge">
+              {BT.modeBadge}
+              {!solo &&
+                ` · ${BT.levels[s.config.difficulty] ?? ""}`.toUpperCase()}
+            </span>
+            <h2>
+              {level && world
+                ? BT.stageTitle(world.nome, level.step)
+                : tutorial
+                  ? BT.mode
+                  : `${s.config.boardSize}×${s.config.boardSize} · ${BT.presetTiles(s.config.totalTiles)}`}
+            </h2>
+          </div>
+          {s.status === "playing" && !tutorial ? (
+            <button
+              type="button"
+              className="round-button wb-resign"
+              aria-label={BT.resign}
+              onClick={doResign}
+            >
+              <Flag />
+            </button>
+          ) : (
+            <span className="pill words-pill" aria-hidden="true">
+              {myStats.words}
+              <small>{BT.wordsMade}</small>
+            </span>
+          )}
+        </div>
+        {solo ? (
+          <div className="wb-solo-score" aria-live="polite">
+            <OpponentPortrait
+              opponent={avatarOf(player.avatar)}
+              mood="neutral"
+              moodKey={0}
+              size={38}
+              animate={fx}
+            />
+            <strong>{s.scores[0]}</strong>
+            <small>
+              {BT.soloBest(
+                Math.max(player.builderStats?.bestScore ?? 0, s.scores[0]),
+              )}
+            </small>
+          </div>
+        ) : (
+          <VersusPanel
+            player={{
+              face: avatarOf(player.avatar),
+              name: player.name || "Você",
+              score: s.scores[me],
+              mood: "neutral",
+              moodKey: 0,
+              frame: currentFrame(player),
+            }}
+            rival={{
+              face: rival,
+              name: rivalName,
+              score: s.scores[1 - me],
+              mood: thinking ? "thinking" : "neutral",
+              moodKey: s.rev,
+            }}
+            turn={s.turn === me ? "p" : "ai"}
+            finished={s.status === "finished"}
+            animate={fx}
+            clock={
+              mine && s.config.turnSeconds
+                ? { seconds: s.config.turnSeconds, key: `${gameKey}:${s.rev}` }
+                : undefined
+            }
+          />
+        )}
+        <BagMeter
+          left={s.bag.length}
+          total={s.config.totalTiles}
+          finalPhase={s.finalPhase}
+        />
+      </section>
+      <div className="board-card wb-card">
+        <BuilderBoard
+          board={s.board}
+          pending={pendingByCell}
+          lastCells={mine && last?.cells ? last.cells : []}
+          validCells={validCells}
+          invalidCells={invalidCells}
+          hints={hints}
+          mine={mine}
+          selected={selected}
+          letterDrag={letterDrag}
+          onCellTap={tapCell}
+        />
+        {finalNotice && (
+          <motion.div
+            className="wb-final"
+            role="status"
+            initial={fx ? { scale: 0.7, opacity: 0 } : false}
+            animate={{ scale: 1, opacity: 1 }}
+          >
+            <b>{BT.finalTitle}</b>
+            <span>{BT.finalText}</span>
+          </motion.div>
+        )}
+      </div>
+      {s.status === "playing" ? (
+        <>
+          <section className="selected-word wb-info">
+            <span className="eyebrow">{turnText}</span>
+            {tutorial && (
+              <p className={`wb-tutorial step-${step}`}>{tutText}</p>
+            )}
+            {mine && lastText && <p className="wb-last">{lastText}</p>}
+            {message ? (
+              <p className="wb-preview bad">{message}</p>
+            ) : (
+              <MovePreview analysis={analysis} count={placements.length} />
+            )}
+          </section>
+          <div className="bank-row">
+            <div
+              className="letter-bank wb-rack"
+              role="group"
+              aria-label={BT.rack}
+            >
+              {rackTiles.map((t) => (
+                <motion.button
+                  {...letterDrag.bind(t.id, t.letter)}
+                  key={t.id}
+                  type="button"
+                  className={`${selected === t.id ? "wb-selected" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""}`}
+                  disabled={!mine}
+                  draggable={false}
+                  whileTap={fx ? { scale: 1.07, y: -4 } : undefined}
+                  aria-pressed={selected === t.id}
+                  aria-label={t.letter}
+                  onClick={(event) => {
+                    if (letterDrag.clickAllowed(event.detail === 0))
+                      tapRack(t.id);
+                  }}
+                >
+                  {t.letter}
+                  <small>{t.points}</small>
+                </motion.button>
+              ))}
+            </div>
+          </div>
+          <div className="puzzle-tools wb-tools">
+            <button
+              type="button"
+              disabled={!mine || !placements.length}
+              onClick={undo}
+            >
+              <RotateCcw />
+              {BT.undo}
+            </button>
+            <button type="button" disabled={!rack.length} onClick={shuffleRack}>
+              <Shuffle />
+              {BT.shuffle}
+            </button>
+            <motion.button
+              type="button"
+              className="confirm-button"
+              disabled={!canConfirm}
+              onClick={confirmMove}
+              whileTap={fx ? { scale: 0.94 } : undefined}
+            >
+              <Check />
+              <small>{BT.confirm}</small>
+            </motion.button>
+            <button
+              type="button"
+              disabled={!mine || tutorial || !canExchange(s, 1)}
+              title={!canExchange(s, 1) ? BT.errors.bag_too_small : undefined}
+              onClick={() => setExchanging([])}
+            >
+              <Repeat />
+              {BT.exchange}
+            </button>
+            <button type="button" disabled={!mine || tutorial} onClick={doPass}>
+              <SkipForward />
+              {BT.pass}
+            </button>
+          </div>
+        </>
+      ) : (
+        <section className="selected-word wb-info">
+          {tutorial && <p className="wb-tutorial step-5">{BT.tut5}</p>}
+          <div className="result-sheet-space" aria-hidden="true" />
+        </section>
+      )}
+      {exchanging && (
+        <ExchangeDialog
+          rack={rack}
+          selected={exchanging}
+          bagCount={s.bag.length}
+          animated={fx}
+          onToggle={(id) =>
+            setExchanging((x) =>
+              x!.includes(id) ? x!.filter((y) => y !== id) : [...x!, id],
+            )
+          }
+          onCancel={() => setExchanging(null)}
+          onConfirm={doExchange}
+        />
+      )}
+      {letterDrag.drag &&
+        createPortal(
+          <div
+            ref={letterDrag.ghostRef}
+            aria-hidden="true"
+            className="drag-letter-ghost"
+          >
+            {letterDrag.drag.letter}
+          </div>,
+          document.body,
+        )}
+      {s.status === "finished" && (
+        <ResultSheet
+          key={`${gameKey}:${s.rev}`}
+          result={result}
+          playerName={player.name.trim() || "Você"}
+          playerFace={avatarOf(player.avatar)}
+          rival={solo ? { ...rival, name: BT.solo } : rival}
+          mood="neutral"
+          moodKey={0}
+          scores={{ p: s.scores[me], ai: solo ? 0 : s.scores[1 - me] }}
+          coins={pay.coins}
+          stars={pay.stars}
+          nextTo={
+            nextLevel
+              ? `/construtor/${encodeURIComponent(`adv:${nextLevel.id}`)}`
+              : undefined
+          }
+          nextRival={
+            nextLevel ? opponentById(nextLevel.opponent)?.name : undefined
+          }
+          nextRivalId={nextLevel?.opponent}
+          daily={false}
+          casual={false}
+          online={false}
+          backTo={backTo}
+          enabled={fx}
+          onNext={() => {}}
+          onReplay={() => {
+            update((p) => {
+              const games = { ...p.builderGames };
+              delete games[gameKey];
+              return { ...p, builderGames: games };
+            });
+          }}
+          onCollapse={() => setResultOpen(false)}
+          extra={
+            <>
+              {tutorial && <p className="wb-tutorial-note">{BT.tut5}</p>}
+              <dl className={`wb-result-stats ${resultOpen ? "" : "hidden"}`}>
+                <div>
+                  <dt>{endText}</dt>
+                  <dd>
+                    {solo
+                      ? pay.record
+                        ? BT.soloRecord
+                        : BT.soloDone(s.scores[0])
+                      : ""}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{BT.wordsMade}</dt>
+                  <dd>
+                    {myStats.words}
+                    {!solo && ` × ${rivalStats.words}`}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{BT.longest}</dt>
+                  <dd>
+                    {longest(
+                      myStats.longestWord,
+                      solo ? "" : rivalStats.longestWord,
+                    ) || "—"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{BT.bestWord}</dt>
+                  <dd>{bestOf(s.stats) ?? "—"}</dd>
+                </div>
+              </dl>
+            </>
+          }
+        />
+      )}
+    </div>
+  );
+}
+
+const without = (o: Record<string, string>, k: string) => {
+  const next = { ...o };
+  delete next[k];
+  return next;
+};
+const longest = (a: string, b: string) => (b.length > a.length ? b : a);
+const bestOf = (
+  stats: { bestWord: { text: string; score: number } | null }[],
+) => {
+  const best = stats
+    .map((x) => x.bestWord)
+    .filter((w): w is { text: string; score: number } => !!w)
+    .sort((a, b) => b.score - a.score)[0];
+  return best ? `${best.text} (+${best.score})` : null;
+};
+
+/** Níveis de dificuldade, para os formulários. */
+export const BOT_LEVEL_LIST = BOT_LEVELS;

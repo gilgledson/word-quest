@@ -13,18 +13,7 @@ import {
   playableRack,
   sumPoints,
 } from "./tiles.js";
-             
-                
-                
-               
-            
-            
-             
-            
-              
-       
-                
-                    
+
 import { analyzeMove,                   } from "./words.js";
 
 export class ConfigError extends Error {
@@ -113,14 +102,7 @@ export function createGame(
   };
 }
 
-                          
-                                                              
-                                                             
-
 /** Opções do fim: `canPlay` diz se o jogador ainda tem jogada (usado na fase final). */
-                             
-                                                             
- 
 
 const clone = (s              )               => ({
   ...s,
@@ -345,10 +327,8 @@ export function toPublic(s              )                {
 }
 
 /** Peças em jogo: tabuleiro + mãos + saco. Deve ser sempre igual ao total inicial. */
-export function auditTiles(s              )   
-              
-                
-                       
+export function auditTiles(s              )
+
   {
   const all = [...Object.values(s.board.tiles), ...s.racks.flat(), ...s.bag];
   const seen = new Set        ();
@@ -364,4 +344,3 @@ export function auditTiles(s              )
   };
 }
 
-                                         

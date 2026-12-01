@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { levels, maps, worldLevels, type WorldMapInfo } from "../data/catalog";
@@ -6,6 +7,10 @@ import { wordsFoundCount } from "../game/chest";
 import { usePlayer } from "../stores/player";
 import { ChestHint, HomeChest } from "./HomeChest";
 import { homeT as t } from "../i18n/screens";
+import { BT } from "../i18n/builder";
+import { builderEnabled } from "../services/featureFlags";
+import { builderProgress } from "../game/builder/adventure";
+import { BuilderChest } from "./builder/BuilderChest";
 
 export type StepState = "done" | "current" | "pending";
 export interface WorldProgress {
@@ -97,6 +102,26 @@ export const worldArt = (w: Pick<WorldMapInfo, "id" | "art">) =>
  */
 export function WorldCard() {
   const p = usePlayer((s) => s.player);
+  const update = usePlayer((s) => s.update);
+  // Trilha escolhida (salva no jogador). Com o Construtor desligado, só a de palavras cruzadas.
+  const builder = builderEnabled() && p.adventureMode === "builder";
+  const toggle = builderEnabled() ? (
+    <div className="track-switch" role="tablist" aria-label={t.trail}>
+      {(["crossword", "builder"] as const).map((mode) => (
+        <button
+          key={mode}
+          type="button"
+          role="tab"
+          aria-selected={(mode === "builder") === builder}
+          className={(mode === "builder") === builder ? "selected" : ""}
+          onClick={() => update((q) => ({ ...q, adventureMode: mode }))}
+        >
+          {mode === "builder" ? BT.mode : BT.classic}
+        </button>
+      ))}
+    </div>
+  ) : null;
+  if (builder) return <BuilderWorldCard toggle={toggle} />;
   const progress = worldProgress(p.stars);
   const { world, number, steps, next, wins, total } = progress;
   const words = wordsFoundCount(p.wordsFound);
@@ -132,6 +157,7 @@ export function WorldCard() {
         />
       </Link>
       <div className="world-card-body">
+        {toggle}
         <span className="world-card-pill">
           <b>{t.worldPill(String(number).padStart(2, "0"))}</b>
         </span>
@@ -176,6 +202,94 @@ export function WorldCard() {
         <Link
           className="button primary continue-button"
           to={next ? `/play/${next.id}` : (maps[0]?.path ?? "/map")}
+        >
+          {action} <ArrowRight size={24} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/** O mesmo card, com a trilha do Construtor de Palavras (mundos e cenas iguais, progresso próprio). */
+function BuilderWorldCard({ toggle }: { toggle: ReactNode }) {
+  const p = usePlayer((s) => s.player);
+  const { world, number, steps, next, wins, total } = builderProgress(
+    p.builderStars,
+  );
+  if (!world) return null;
+  const art = worldArt(world);
+  const position = next ? steps.findIndex((s) => s.level.id === next.id) : -1;
+  const started =
+    !!next && p.builderGames?.[`adv:${next.id}`]?.state.status === "playing";
+  const action = !next
+    ? t.reviewMap
+    : started
+      ? t.resumeMatch
+      : wins === 0
+        ? t.playFirst
+        : t.continueAdventure;
+  return (
+    <section
+      className="world-card builder-track"
+      aria-labelledby="world-card-title"
+    >
+      <Link
+        className="world-card-art"
+        to={world.path}
+        aria-label={t.seeMap(world.nome)}
+      >
+        <img
+          src={art.src}
+          style={art.focus ? { objectPosition: art.focus } : undefined}
+          alt=""
+          decoding="async"
+        />
+      </Link>
+      <div className="world-card-body">
+        {toggle}
+        <span className="world-card-pill">
+          <b>{t.worldPill(String(number).padStart(2, "0"))}</b>
+        </span>
+        <h2 id="world-card-title">{world.nome}</h2>
+        <p className="world-card-step">
+          {next ? t.stepOf(position + 1, steps.length) : t.adventureDone}
+        </p>
+        <ol className="world-trail" aria-label={t.trail}>
+          {steps.map(({ level, state }, i) => (
+            <li
+              key={level.id}
+              className={`world-step ${state}`}
+              aria-current={state === "current" ? "step" : undefined}
+              aria-label={t.step(
+                i + 1,
+                state === "done"
+                  ? t.stepDone
+                  : state === "current"
+                    ? t.stepCurrent
+                    : t.stepPending,
+              )}
+            >
+              {state === "done" ? (
+                <Check strokeWidth={4} aria-hidden="true" />
+              ) : (
+                <span aria-hidden="true">{i + 1}</span>
+              )}
+            </li>
+          ))}
+          <li className="world-trail-chest">
+            <BuilderChest />
+          </li>
+        </ol>
+        <p className="world-card-total">
+          <span>{t.adventureTotal(wins, total)}</span>
+        </p>
+        <Link
+          className="button primary continue-button"
+          to={
+            next
+              ? `/construtor/${encodeURIComponent(`adv:${next.id}`)}`
+              : world.path
+          }
         >
           {action} <ArrowRight size={24} aria-hidden="true" />
         </Link>

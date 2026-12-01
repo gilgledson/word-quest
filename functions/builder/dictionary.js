@@ -10,7 +10,6 @@
  * - a fonte é só o dicionário publicado (nunca IA). Cada partida guarda a versão que usa.
  */
 import { Dawg } from "./dawg.js";
-                                                
 
 /** Normaliza para o alfabeto das peças: sem acento, maiúscula, mantendo o Ñ. */
 export const normalizeWord = (text        ) =>

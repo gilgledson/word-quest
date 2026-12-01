@@ -6,24 +6,8 @@
  */
 import { cellKey } from "./board.js";
 import { Dawg, letterIndex } from "./dawg.js";
-                                                                        
-                                               
+
 import { analyzeMove } from "./words.js";
-import { DawgValidator } from "./dictionary.js";
-
-                            
-                          
-                         
- 
-
-                            
-                                                                  
-                         
-                           
-                    
-                                          
-                    
- 
 
 const now = () =>
   typeof performance !== "undefined" ? performance.now() : Date.now();

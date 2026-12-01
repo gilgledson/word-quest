@@ -7,6 +7,7 @@ import {
   type Player,
 } from "../services/repository";
 import { mergeRewarded } from "./rewarded";
+import { mergeStats, type BuilderStats } from "./builder/progress";
 
 /**
  * Progresso guardado na conta do jogador (Jogos salvos do Google Play Games). Vai só o que é
@@ -39,6 +40,10 @@ export interface CloudSave {
   /** Tabuleiros comprados e o em uso (comprar num aparelho vale no outro). */
   boards?: string[];
   board?: string;
+  /** Trilha do Construtor de Palavras (estrelas, baús e estatísticas). */
+  builderStars?: Record<string, number>;
+  builderChestsOpened?: number;
+  builderStats?: BuilderStats;
 }
 
 export function toCloud(p: Player): CloudSave {
@@ -66,6 +71,13 @@ export function toCloud(p: Player): CloudSave {
     ...(p.frame ? { frame: p.frame } : {}),
     ...(p.boards?.length ? { boards: p.boards } : {}),
     ...(p.board ? { board: p.board } : {}),
+    ...(p.builderStars && Object.keys(p.builderStars).length
+      ? { builderStars: p.builderStars }
+      : {}),
+    ...(p.builderChestsOpened
+      ? { builderChestsOpened: p.builderChestsOpened }
+      : {}),
+    ...(p.builderStats ? { builderStats: p.builderStats } : {}),
   };
 }
 
@@ -123,6 +135,28 @@ export function parseCloud(text: string | null | undefined) {
   const boards = strings(raw.boards).filter(isBoardId);
   if (boards.length) save.boards = boards;
   if (isBoardId(raw.board)) save.board = raw.board;
+  if (isRecord(raw.builderStars)) {
+    const bs: Record<string, number> = {};
+    for (const [id, n] of Object.entries(raw.builderStars))
+      if (id.startsWith("c:") && count(n) > 0) bs[id] = Math.min(3, count(n));
+    if (Object.keys(bs).length) save.builderStars = bs;
+  }
+  if (count(raw.builderChestsOpened))
+    save.builderChestsOpened = count(raw.builderChestsOpened);
+  if (isRecord(raw.builderStats)) {
+    const st = raw.builderStats;
+    save.builderStats = {
+      played: count(st.played),
+      wins: count(st.wins),
+      losses: count(st.losses),
+      draws: count(st.draws),
+      words: count(st.words),
+      longestWord:
+        typeof st.longestWord === "string" ? st.longestWord.slice(0, 15) : "",
+      bestMove: count(st.bestMove),
+      bestScore: count(st.bestScore),
+    };
+  }
   if (
     isRecord(raw.rewarded) &&
     typeof raw.rewarded.date === "string" &&
@@ -215,8 +249,32 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
     ...(local.board || cloud.board
       ? { board: local.board ?? cloud.board }
       : {}),
+    // Construtor de Palavras: estrelas por fase (o maior), baús e estatísticas (o maior de cada).
+    ...(local.builderStars || cloud.builderStars
+      ? { builderStars: maxStars(local.builderStars, cloud.builderStars) }
+      : {}),
+    ...(local.builderChestsOpened || cloud.builderChestsOpened
+      ? {
+          builderChestsOpened: Math.max(
+            local.builderChestsOpened ?? 0,
+            cloud.builderChestsOpened ?? 0,
+          ),
+        }
+      : {}),
+    ...(local.builderStats || cloud.builderStats
+      ? { builderStats: mergeStats(local.builderStats, cloud.builderStats) }
+      : {}),
   };
 }
+
+const maxStars = (
+  a: Record<string, number> = {},
+  b: Record<string, number> = {},
+) => {
+  const out = { ...a };
+  for (const [id, n] of Object.entries(b)) out[id] = Math.max(out[id] ?? 0, n);
+  return out;
+};
 
 /** Texto que vai para a nuvem (e que serve para saber se algo mudou desde o último envio). */
 export const cloudText = (p: Player) => JSON.stringify(toCloud(p));

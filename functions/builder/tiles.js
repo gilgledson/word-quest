@@ -2,7 +2,6 @@
 /** Saco de letras: um conjunto finito de peças com id único, sorteado pela semente da partida. */
 import { composition, letterPoints, VOWELS } from "./config.js";
 import { seeded, shuffled } from "./rng.js";
-                                                    
 
 /** Todas as peças da partida, já embaralhadas (inclui a que vai para o centro). */
 export function createTiles(

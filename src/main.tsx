@@ -55,6 +55,32 @@ const OnlineSearch = lazy(() =>
 const PuzzlePage = lazy(() =>
   import("./features/PuzzlePage").then((m) => ({ default: m.PuzzlePage })),
 );
+// Construtor de Palavras: motor, bot e tela só são baixados por quem abre o modo.
+const BuilderGame = lazy(() =>
+  import("./features/builder/BuilderPage").then((m) => ({
+    default: m.BuilderRoute,
+  })),
+);
+const BuilderSetup = lazy(() =>
+  import("./features/builder/BuilderSetup").then((m) => ({
+    default: m.BuilderSetup,
+  })),
+);
+function BuilderGameRoute() {
+  const { pathname } = useLocation();
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      <BuilderGame key={pathname} />
+    </Suspense>
+  );
+}
+function BuilderSetupRoute() {
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      <BuilderSetup />
+    </Suspense>
+  );
+}
 import { usePlayer } from "./stores/player";
 import { watchCoins } from "./services/coinFlow";
 import { lang, setLang } from "./i18n";
@@ -71,6 +97,7 @@ import "./animations/animations.css";
 import "./app/styles/result.css";
 import "./app/styles/result-sheet.css";
 import "./animations/mood.css";
+import "./app/styles/builder.css";
 import { unlockAudio } from "./services/sound";
 import { keepScreenOn } from "./services/wakeLock";
 import { resumeMusic } from "./services/music";
@@ -223,6 +250,11 @@ function App() {
                     element={<OnlineRoute search />}
                   />
                   <Route path="online/:code" element={<OnlineRoute match />} />
+                  <Route path="construtor" element={<BuilderSetupRoute />} />
+                  <Route
+                    path="construtor/:key"
+                    element={<BuilderGameRoute />}
+                  />
                   <Route path="*" element={<Home />} />
                 </Route>
               </Routes>

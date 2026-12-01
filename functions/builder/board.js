@@ -1,6 +1,5 @@
 // GERADO por scripts/build-functions-builder.mjs a partir de src/game/builder/board.ts. Não edite.
 /** Tabuleiro: coordenadas, casas especiais (simétricas) e consultas simples. */
-                                                                 
 
 export const cellKey = (row        , col        ) => `${row},${col}`;
 export const parseKey = (k        )                   => {
@@ -89,9 +88,8 @@ export function premiumLayout(
   const layout = LAYOUTS[size] ?? LAYOUTS[11];
   const mid = center(size);
   const out                          = {};
-  for (const [kind, points] of Object.entries(layout)     
-            
-                       
+  for (const [kind, points] of Object.entries(layout)
+
      ) {
     if (density === "light" && (kind === "3P" || kind === "3L")) continue;
     for (const [dr, dc] of points)

@@ -3,12 +3,6 @@
  * Construtor de Palavras: TODO o balanceamento mora aqui (tamanhos, peças, pontos, letras, fim,
  * recompensas). Fases da aventura, Casual e duelo só escolhem um preset e sobrescrevem campos.
  */
-             
-           
-                
-              
-           
-                    
 
 /** Tamanhos de tabuleiro aceitos. */
 export const BOARD_SIZES = [7, 9, 11, 13]         ;
@@ -75,10 +69,7 @@ export const competitive = (c               )                => ({
 });
 
 /** Letras de cada idioma: pontos e peso na composição do saco. */
-                             
-                 
-                 
- 
+
 export const VOWELS                              = {
   pt: "AEIOU",
   es: "AEIOU",
@@ -276,17 +267,6 @@ export function composition(
   return counts;
 }
 
-                           
-             
-                
-               
-                   
-                    
-                  
-            
-              
-                
-
 /**
  * Recusa configurações impossíveis antes de começar: peças que não dão para o centro e as mãos,
  * peças demais para o tabuleiro, composição que não fecha o total ou sem vogais para as mãos.
@@ -324,11 +304,7 @@ export function validateConfig(c               )                  {
 }
 
 /** Recompensas por resultado (não por pontos), para partidas longas não renderem XP demais. */
-                            
-              
-               
-               
- 
+
 export const BUILDER_REWARDS = {
   /** Duelo online contra pessoa: moedas e XP de liga (XP/min ≈ o do duelo clássico). */
   online: {

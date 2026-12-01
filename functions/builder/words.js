@@ -13,30 +13,6 @@
  * Qualquer falha recusa a jogada inteira, sem mudar nada.
  */
 import { cellKey, inside, parseKey } from "./board.js";
-             
-        
-                
-            
-             
-            
-            
-       
-                
-                    
-
-                                               
-             
- 
-
-                               
-                              
-                          
-                      
-                                                                    
-                
-                
-                  
- 
 
 const LETTER_MULT                         = { "2L": 2, "3L": 3 };
 const WORD_MULT                         = { "2P": 2, "3P": 3 };
