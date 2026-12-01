@@ -68,12 +68,12 @@ describe("configuração e saco", () => {
 
   it("distribui: 1 no centro (vogal), 7 para cada um e o resto no saco", () => {
     const s = createGame(makeConfig("normal"), "semente");
-    const mid = center(11);
+    const mid = center(9);
     const first = s.board.tiles[cellKey(mid, mid)];
     expect(VOWELS.pt).toContain(first.letter);
     expect(Object.keys(s.board.tiles)).toHaveLength(1);
     expect(s.racks.map((r) => r.length)).toEqual([7, 7]);
-    expect(s.bag).toHaveLength(55);
+    expect(s.bag).toHaveLength(35);
     expect(auditTiles(s).ok).toBe(true);
   });
 
@@ -353,7 +353,7 @@ describe("jogadas, reposição e turnos", () => {
     expect(text).not.toContain("segredo");
     expect(pub).not.toHaveProperty("bag");
     expect(pub).not.toHaveProperty("racks");
-    expect(pub.bagCount).toBe(55);
+    expect(pub.bagCount).toBe(35);
     expect(pub.rackCounts).toEqual([7, 7]);
   });
 });

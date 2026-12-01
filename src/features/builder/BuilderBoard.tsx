@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ZoomIn, ZoomOut } from "lucide-react";
+import { BookOpen, ZoomIn, ZoomOut } from "lucide-react";
 import { cellKey } from "../../game/builder/board";
 import type { Board, Tile } from "../../game/builder/types";
 import type { useLetterDrag } from "../../hooks/useLetterDrag";
@@ -23,8 +23,11 @@ interface Props {
   onCellTap: (cell: string) => void;
 }
 
-/** Tamanho mínimo da casa com zoom (toque confortável). */
+/** Tamanho da casa com zoom (toque confortável); só aparece quando as casas ficam menores que isso. */
 const ZOOM_CELL = 40;
+/** Vão entre as casas e espessura da moldura de madeira (iguais ao builder.css). */
+const GAP = 2;
+const FRAME = 9;
 
 /** Tabuleiro do Construtor: começa com uma letra no centro e cresce com as jogadas. */
 export function BuilderBoard({
@@ -57,12 +60,15 @@ export function BuilderBoard({
     return () => ro.disconnect();
   }, []);
   const n = board.size;
-  // grade: n casas + (n − 1) linhas de 1 px + 3 px de borda de cada lado
+  // grade: n casas + (n − 1) vãos de GAP px + a moldura (FRAME px de cada lado)
   const fit = Math.max(
     18,
-    Math.floor((Math.min(width, height || width) - 6 - (n - 1)) / n),
+    Math.floor(
+      (Math.min(width, (height || width) - 14) - 2 * FRAME - (n - 1) * GAP) / n,
+    ),
   );
-  const canZoom = fit < ZOOM_CELL;
+  // 7×7 e 9×9 cabem com casas boas; o zoom só aparece em tela muito baixa (ou partida antiga 11/13)
+  const canZoom = fit < 30;
   const cell = zoom && canZoom ? ZOOM_CELL : fit;
   // com zoom, centraliza a área perto do meio (onde a partida começa)
   useEffect(() => {
@@ -140,6 +146,9 @@ export function BuilderBoard({
           }
         >
           {cells}
+          <span className="wb-board-badge" aria-hidden="true">
+            <BookOpen />
+          </span>
         </div>
       </div>
       {canZoom && (

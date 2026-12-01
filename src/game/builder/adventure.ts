@@ -50,6 +50,7 @@ const L = (
 
 /** Progressão por mundo (na ordem do mapa). Partidas curtas no começo. */
 export const BUILDER_TRACK: BuilderLevelSpec[][] = [
+  // só 7×7 e 9×9 (casas grandes); a dificuldade cresce pelo rival e pelas peças
   L(7, [24, 26, 28, 30, 30], ["iniciante"], "light", true),
   L(9, [36, 38, 40, 40, 40], ["iniciante", "facil"], "light", true),
   L(
@@ -59,13 +60,13 @@ export const BUILDER_TRACK: BuilderLevelSpec[][] = [
     "classic",
     true,
   ),
-  L(11, [55, 58, 60, 60, 60], ["facil", "intermediario"]),
-  L(11, [65, 68, 70, 70, 70], ["intermediario"]),
-  L(11, [72, 74, 75, 75, 75], ["intermediario", "intermediario", "dificil"]),
-  L(11, [78, 80, 80, 80, 80], ["dificil"]),
-  L(13, [84, 86, 88, 88, 88], ["dificil"]),
-  L(13, [90, 90, 92, 92, 95], ["dificil", "dificil", "especialista"]),
-  L(13, [96, 98, 100, 100, 100], ["especialista"]),
+  L(9, [46, 48, 50, 50, 50], ["facil", "intermediario"]),
+  L(9, [50, 52, 54, 54, 55], ["intermediario"]),
+  L(9, [55, 56, 58, 58, 58], ["intermediario", "intermediario", "dificil"]),
+  L(9, [58, 60, 60, 60, 60], ["dificil"]),
+  L(9, [60, 62, 62, 63, 63], ["dificil"]),
+  L(9, [63, 64, 64, 65, 66], ["dificil", "dificil", "especialista"]),
+  L(9, [64, 66, 66, 68, 68], ["especialista"]),
 ];
 
 export const builderLevelId = (world: string, step: number) =>

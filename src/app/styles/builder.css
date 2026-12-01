@@ -113,13 +113,42 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
+/* Tabuleiro de jogo: moldura de madeira com aro dourado e medalhão do livro no topo; casas creme
+   com relevo; casas especiais em "pastilhas" de cor cheia (referência:
+   docs/referencias/construtor-tabuleiro-chatgpt.png). GAP e FRAME iguais aos de BuilderBoard.tsx. */
 .wb-board {
+  position: relative;
   display: grid;
-  gap: 1px;
-  padding: 3px;
-  border-radius: 10px;
-  background: #b9c8b1;
-  box-shadow: inset 0 0 0 2px #e8d9a5;
+  gap: 2px;
+  padding: 9px;
+  margin-top: 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #c98a4b 0%, #a96b34 55%, #8f552a 100%);
+  box-shadow:
+    inset 0 0 0 2px #f2c66b,
+    inset 0 0 0 4px #7a4720,
+    0 4px 0 #5e3416,
+    0 6px 14px #3b220f55;
+}
+.wb-board-badge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 22px;
+  border-radius: 12px;
+  background: linear-gradient(#ffd977, #e0a53a);
+  border: 2px solid #8f552a;
+  box-shadow: 0 2px 0 #5e3416;
+  color: #6b3f12;
+  pointer-events: none;
+}
+.wb-board-badge svg {
+  width: 15px;
+  height: 15px;
 }
 .wb-cell {
   position: relative;
@@ -128,16 +157,19 @@
   width: var(--cell);
   height: var(--cell);
   padding: 0;
-  border-radius: calc(var(--cell) * 0.14);
-  background: #f4f7ef;
   border: none;
+  border-radius: calc(var(--cell) * 0.16);
+  background: linear-gradient(#fffaf0, #f3e4c4);
+  box-shadow: inset 0 -2px 0 #dcc595;
   color: #08142b;
   font-weight: 900;
   line-height: 1;
 }
 .wb-cell.empty.hint {
-  background: #e3f1ff;
-  box-shadow: inset 0 0 0 2px #9cc6f5;
+  background: linear-gradient(#eef6ff, #d6e9ff);
+  box-shadow:
+    inset 0 -2px 0 #b2d1f3,
+    inset 0 0 0 2px #a9cdf7;
 }
 .wb-cell.empty.can-drop {
   cursor: pointer;
@@ -146,82 +178,94 @@
   background: #cfe7ff;
   box-shadow: inset 0 0 0 3px #3d8bff;
 }
-.wb-cell.fixed,
-.wb-cell.pending {
-  background: var(--wb-tile);
+.wb-cell.fixed {
+  background: linear-gradient(#fff9e5, #ffdf9c);
   box-shadow:
-    inset 0 -2px 0 var(--wb-tile-edge),
-    0 1px 0 #c8a55e;
-  color: #5b4320;
+    inset 0 -3px 0 #d9a74f,
+    0 1px 2px #5e341655;
+  color: #4b3416;
 }
 .wb-cell.pending {
-  background: linear-gradient(#e9f5ff, #c7e3ff);
+  background: linear-gradient(#f0f7ff, #c9e2ff);
   box-shadow:
-    inset 0 -2px 0 #7fb3e6,
+    inset 0 -3px 0 #7fb3e6,
     0 0 0 2px #5fa3ea;
   color: #0b3a73;
+  z-index: 1;
 }
 .wb-cell.pending.good {
-  background: linear-gradient(#ecfbe9, #c4ecc4);
+  background: linear-gradient(#f0fff0, #b9ebb9);
   box-shadow:
-    inset 0 -2px 0 #6fbf7c,
-    0 0 0 2px var(--wb-good);
-  color: #155a2b;
-}
-.wb-cell.pending.bad,
-.wb-cell.bad-fixed {
-  box-shadow:
-    inset 0 -2px 0 #e79a95,
-    0 0 0 2px var(--wb-bad);
+    inset 0 -3px 0 #4fae5e,
+    0 0 0 2px var(--wb-good),
+    0 0 10px #39c15a99;
+  color: #10512a;
 }
 .wb-cell.pending.bad {
-  background: linear-gradient(#fff0ef, #ffd1cd);
+  background: linear-gradient(#fff3f2, #ffc9c4);
+  box-shadow:
+    inset 0 -3px 0 #e0837b,
+    0 0 0 2px var(--wb-bad),
+    0 0 10px #e04a4099;
   color: #8a1d16;
+}
+.wb-cell.bad-fixed {
+  box-shadow:
+    inset 0 -3px 0 #d9a74f,
+    0 0 0 2px var(--wb-bad);
 }
 .wb-cell.good-fixed {
   box-shadow:
-    inset 0 -2px 0 var(--wb-tile-edge),
-    0 0 0 2px #7ccf8c;
+    inset 0 -3px 0 #d9a74f,
+    0 0 0 2px #6fcf80;
 }
 .wb-cell.last {
   box-shadow:
-    inset 0 -2px 0 var(--wb-tile-edge),
-    0 0 0 2px #9b6ad6;
+    inset 0 -3px 0 #d9a74f,
+    0 0 0 3px #8b5cf6;
+  z-index: 1;
 }
 .wb-cell.drag-source {
   opacity: 0.35;
 }
 .wb-letter {
-  font-size: calc(var(--cell) * 0.56);
+  font-size: calc(var(--cell) * 0.58);
 }
 .wb-points {
   position: absolute;
   right: calc(var(--cell) * 0.08);
-  bottom: calc(var(--cell) * 0.04);
-  font-size: calc(var(--cell) * 0.22);
+  bottom: calc(var(--cell) * 0.05);
+  font-size: calc(var(--cell) * 0.24);
   font-weight: 800;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 .wb-prem {
   font-style: normal;
-  font-size: calc(var(--cell) * 0.3);
+  font-size: calc(var(--cell) * 0.32);
   font-weight: 900;
   color: #fff;
+  text-shadow: 0 1px 0 #0003;
 }
 .wb-cell.prem.prem-2L {
-  background: #8ec9f2;
+  background: linear-gradient(#a6d6fa, #6fb2ea);
+  box-shadow: inset 0 -3px 0 #4b93d1;
 }
 .wb-cell.prem.prem-3L {
-  background: #2f8fd8;
+  background: linear-gradient(#4f9cf0, #2568c8);
+  box-shadow: inset 0 -3px 0 #1b4f9c;
 }
 .wb-cell.prem.prem-2P {
-  background: #f3a6a0;
+  background: linear-gradient(#f9b3ad, #ee827a);
+  box-shadow: inset 0 -3px 0 #cf5f57;
 }
 .wb-cell.prem.prem-3P {
-  background: #e0564d;
+  background: linear-gradient(#f2736a, #d43f36);
+  box-shadow: inset 0 -3px 0 #a52a22;
 }
 .wb-cell.prem.hint {
-  box-shadow: inset 0 0 0 2px #ffffffcc;
+  box-shadow:
+    inset 0 -3px 0 #0002,
+    inset 0 0 0 2px #ffffffcc;
 }
 .wb-zoom {
   position: absolute;

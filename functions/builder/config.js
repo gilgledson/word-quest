@@ -4,14 +4,17 @@
  * recompensas). Fases da aventura, Casual e duelo só escolhem um preset e sobrescrevem campos.
  */
 
-/** Tamanhos de tabuleiro aceitos. */
-export const BOARD_SIZES = [7, 9, 11, 13]         ;
+/**
+ * Tamanhos de tabuleiro oferecidos. Só 7×7 e 9×9: casas grandes no celular valem mais que um
+ * tabuleiro maior (pedido do dono em 1/12/2026). O motor ainda aceita 11 e 13 (partidas antigas).
+ */
+export const BOARD_SIZES = [7, 9]         ;
 
 export const DEFAULT_CONFIG                = {
   lang: "pt",
   players: 2,
-  boardSize: 11,
-  totalTiles: 70,
+  boardSize: 9,
+  totalTiles: 50,
   rackSize: 7,
   minWordLength: 2,
   turnSeconds: 60,
@@ -48,8 +51,8 @@ export const PRESETS                                           = {
     difficulty: "facil",
     connectHints: true,
   },
-  normal: { boardSize: 11, totalTiles: 70, difficulty: "intermediario" },
-  avancada: { boardSize: 13, totalTiles: 100, difficulty: "dificil" },
+  normal: { boardSize: 9, totalTiles: 50, difficulty: "intermediario" },
+  avancada: { boardSize: 9, totalTiles: 64, difficulty: "dificil" },
 };
 /** Presets oferecidos no duelo online. */
 export const ONLINE_PRESETS             = ["rapida", "normal", "avancada"];

@@ -27,9 +27,7 @@ import { useBuilderDictionary } from "./useBuilderDictionary";
 
 const TILE_CHOICES: Record<number, number[]> = {
   7: [24, 30],
-  9: [36, 40, 45],
-  11: [55, 70, 80],
-  13: [90, 100],
+  9: [40, 50, 64],
 };
 /** Rival do jogo para cada dificuldade (os mesmos personagens da Aventura). */
 const RIVAL_LEVEL: Record<BotLevel, string> = {
@@ -57,9 +55,9 @@ export function BuilderSetup() {
   const preset: PresetId =
     size <= 7
       ? "rapida"
-      : size <= 9
+      : total <= 40
         ? "facil"
-        : size <= 11
+        : total <= 50
           ? "normal"
           : "avancada";
   const config = casualConfig(lang, {
