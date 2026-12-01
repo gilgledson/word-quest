@@ -13,9 +13,11 @@ import type { BuilderLang } from "../game/builder/types";
 import { dictionaryStore } from "./repository";
 
 /** Onde ficam os dicionários: o Hosting do projeto (no desenvolvimento, o próprio servidor do Vite). */
-export const DICT_HOST = import.meta.env.DEV
-  ? ""
-  : "https://wordquest-online.web.app";
+// No APK de teste (VITE_BUILDER_TEST=1) os dicionários vão dentro do app, em /dict.
+export const DICT_HOST =
+  import.meta.env.DEV || import.meta.env.VITE_BUILDER_TEST === "1"
+    ? ""
+    : "https://wordquest-online.web.app";
 
 export interface DictManifest {
   lang: BuilderLang;

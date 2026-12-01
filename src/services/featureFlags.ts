@@ -17,5 +17,7 @@ export function builderEnabled(): boolean {
   } catch {
     /* sem localStorage: segue para o conteúdo */
   }
+  // APK de teste do Construtor (VITE_BUILDER_TEST=1): ligado de fábrica.
+  if (import.meta.env.VITE_BUILDER_TEST === "1") return true;
   return contentFlags().builder ?? BUILDER_DEFAULT;
 }
