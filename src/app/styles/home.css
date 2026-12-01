@@ -2004,3 +2004,55 @@
   visibility: hidden;
   pointer-events: none;
 }
+
+/* Faixa "Desafios enviados (N)" no card do duelo (abre o bottom sheet). */
+.duel-sent-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 5px 10px;
+  border: 2px solid #f0d27a;
+  border-radius: 14px;
+  background: #fffaf0;
+  color: #3b2600;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.duel-sent-faces {
+  display: flex;
+  flex: none;
+}
+.duel-sent-faces > * + * {
+  margin-left: -8px;
+}
+.duel-sent-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.15;
+}
+.duel-sent-text b,
+.duel-sent-text small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.duel-sent-text b {
+  font-size: 14px;
+  font-weight: 900;
+}
+.duel-sent-text small {
+  color: #6b4a00;
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Celular estreito: só dois rostos na faixa (o texto "Desafios enviados (N)" cabe inteiro). */
+@media (max-width: 380px) {
+  .duel-sent-faces > :nth-child(n + 3) {
+    display: none;
+  }
+}
