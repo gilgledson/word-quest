@@ -45,6 +45,8 @@ const centre = async (page: Page, selector: string) => {
   return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
 };
 async function drag(page: Page, letter: string, cell: string) {
+  // a mão se reorganiza depois de cada peça solta: mede a posição só depois disso
+  await page.waitForTimeout(150);
   const from = await centre(
     page,
     `.wb-rack button[aria-label="${letter}"] >> nth=0`,
@@ -54,6 +56,7 @@ async function drag(page: Page, letter: string, cell: string) {
   await page.mouse.down();
   await page.mouse.move(to.x, to.y, { steps: 12 });
   await page.mouse.up();
+  await expect(page.locator(`[data-cell="${cell}"]`)).toContainText(letter);
 }
 
 test("tutorial do Construtor: arrastar, prévia, rival e fim com o saco vazio", async ({
@@ -79,6 +82,9 @@ test("tutorial do Construtor: arrastar, prévia, rival e fim com o saco vazio", 
   await expect(page.locator(".wb-last")).toContainText("AMOR", {
     timeout: 8000,
   });
+  // a mão foi reposta e a faixa de informação mudou de altura: espera a tela assentar
+  await expect(page.locator(".wb-rack button")).toHaveCount(7);
+  await page.waitForTimeout(400);
   await drag(page, "A", "6,4");
   await drag(page, "T", "6,5");
   await drag(page, "O", "6,6");

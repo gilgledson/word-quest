@@ -3,18 +3,22 @@
 import { chooseBotAction, type BotView } from "../../game/builder/bot";
 import { DawgValidator } from "../../game/builder/dictionary";
 import { seeded } from "../../game/builder/rng";
+import { botValidator } from "../../game/builder/botVocab";
 import { nobodyCanPlay } from "../../game/builder/endgame";
 import type { BuilderState } from "../../game/builder/types";
 
 let dict: DawgValidator | null = null;
+/** Só palavras comuns (botVocab.ts): o bot joga com este; a checagem de fim usa o completo. */
+let bot: DawgValidator | null = null;
 
 self.onmessage = (e: MessageEvent) => {
   const msg = e.data as
-    | { type: "dict"; buffer: ArrayBuffer; version: string }
+    | { type: "dict"; buffer: ArrayBuffer; version: string; words: string[] }
     | { type: "move"; id: number; view: BotView; seed: string; salt: string }
     | { type: "avail"; id: number; state: BuilderState };
   if (msg.type === "dict") {
     dict = new DawgValidator(new Uint32Array(msg.buffer), msg.version);
+    bot = botValidator(msg.words, msg.version);
     return;
   }
   if (!dict) {
@@ -29,6 +33,10 @@ self.onmessage = (e: MessageEvent) => {
     });
     return;
   }
-  const action = chooseBotAction(msg.view, dict, seeded(msg.seed, msg.salt));
+  const action = chooseBotAction(
+    msg.view,
+    bot ?? dict,
+    seeded(msg.seed, msg.salt),
+  );
   self.postMessage({ id: msg.id, action });
 };

@@ -32,7 +32,9 @@ const words = fs
   .readFileSync(input, "utf8")
   .split(/\r?\n/)
   .map((w) => w.trim())
-  .filter((w) => /^[A-ZÑ]{2,15}$/.test(w));
+  .filter((w) => /^[A-ZÑ]{2,15}$/.test(w))
+  // sem vogal não é palavra de jogo (siglas e unidades como "KM", "CM")
+  .filter((w) => /[AEIOU]/.test(w) || (lang === "en" && /Y/.test(w)));
 const sorted = [...new Set(words)].sort();
 const started = Date.now();
 const data = buildDawg(sorted);

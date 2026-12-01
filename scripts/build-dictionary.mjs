@@ -8,10 +8,15 @@ import path from "node:path";
 import { LANG, scriptData, strip } from "./lib/lang.mjs";
 
 const flagArgs = ["--lang", "--max"];
+// Construtor de Palavras: sem as abreviações (o VERO traz "fev." e também "fev" sem o ponto).
+const NO_ABBREV = process.argv.includes("--sem-abrev");
 const args = process.argv
   .slice(2)
   .filter(
-    (a, i, all) => !flagArgs.includes(a) && !flagArgs.includes(all[i - 1]),
+    (a, i, all) =>
+      a !== "--sem-abrev" &&
+      !flagArgs.includes(a) &&
+      !flagArgs.includes(all[i - 1]),
   );
 // Tamanho máximo das formas: 9 para as fases (padrão); o Construtor de Palavras usa --max 15.
 const maxAt = process.argv.indexOf("--max");
@@ -89,7 +94,8 @@ const keep = (w) => {
     s.length >= 2 &&
     s.length <= MAX &&
     /^[a-zñ]+$/.test(s) &&
-    !BLOCKED.has(s)
+    !BLOCKED.has(s) &&
+    !ABBREV.has(s)
   )
     words.add(s.toUpperCase());
 };
@@ -98,6 +104,15 @@ const lines = fs
   .replace(/^﻿/, "")
   .split("\n")
   .slice(1);
+/** Abreviações do dicionário ("fev.", "adj."): a mesma forma sem o ponto não é palavra. */
+const ABBREV = new Set(
+  NO_ABBREV
+    ? lines
+        .map((l) => l.trim().split("/")[0])
+        .filter((w) => /^[^.\s]+\.$/.test(w))
+        .map((w) => strip(w.slice(0, -1)).toLowerCase())
+    : [],
+);
 for (const line of lines) {
   const [stem, flagText = ""] = line.trim().split("/");
   if (!stem || stem !== stem.toLowerCase()) continue; // maiúscula = nome próprio/sigla

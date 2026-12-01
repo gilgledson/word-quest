@@ -9,6 +9,8 @@ import {
 } from "../../game/builder/bot";
 import type { DawgValidator } from "../../game/builder/dictionary";
 import { seeded } from "../../game/builder/rng";
+import { botValidator } from "../../game/builder/botVocab";
+import { botWords } from "./botVocabLoader";
 import { nobodyCanPlay } from "../../game/builder/endgame";
 import type { BuilderState } from "../../game/builder/types";
 
@@ -20,7 +22,7 @@ const waiting = new Map<
   (a: { action?: BotAction; blocked?: boolean }) => void
 >();
 
-function getWorker(dict: DawgValidator): Worker | null {
+function getWorker(dict: DawgValidator, words: string[] = []): Worker | null {
   if (typeof Worker === "undefined" || import.meta.env.MODE === "test")
     return null;
   try {
@@ -41,6 +43,7 @@ function getWorker(dict: DawgValidator): Worker | null {
         type: "dict",
         buffer: dict.dawg.data.slice().buffer,
         version: dict.version,
+        words,
       });
       workerDict = dict.version;
     }
@@ -50,20 +53,27 @@ function getWorker(dict: DawgValidator): Worker | null {
   }
 }
 
-export function runBot(
+/** Vocabulário do bot já montado (sem Worker: testes). */
+const inline = new Map<string, DawgValidator>();
+
+/**
+ * Jogada do bot com o vocabulário COMUM da língua da partida (botVocab.ts): o bot nunca joga
+ * abreviações, raridades ou palavras de outra língua, mesmo que o dicionário completo as aceite.
+ */
+export async function runBot(
   view: BotView,
   dict: DawgValidator,
   seed: string,
   salt: string,
 ): Promise<BotAction> {
-  const w = getWorker(dict);
-  if (!w)
-    return new Promise((resolve) =>
-      setTimeout(
-        () => resolve(chooseBotAction(view, dict, seeded(seed, salt))),
-        0,
-      ),
-    );
+  const words = await botWords(view.config.lang, dict);
+  const w = getWorker(dict, words);
+  if (!w) {
+    let bot = inline.get(dict.version);
+    if (!bot)
+      inline.set(dict.version, (bot = botValidator(words, dict.version)));
+    return chooseBotAction(view, bot, seeded(seed, salt));
+  }
   return new Promise((resolve) => {
     const id = nextId++;
     waiting.set(id, (r) => resolve(r.action ?? { kind: "pass" }));
@@ -75,15 +85,13 @@ export function runBot(
  * Ninguém consegue jogar (saco vazio e todas as mãos sem jogada, COMPROVADO)? Partida local: roda no
  * Worker para não travar a tela. Busca incompleta responde false.
  */
-export function runNobodyCanPlay(
+export async function runNobodyCanPlay(
   state: BuilderState,
   dict: DawgValidator,
 ): Promise<boolean> {
-  const w = getWorker(dict);
-  if (!w)
-    return new Promise((resolve) =>
-      setTimeout(() => resolve(nobodyCanPlay(state, dict, 1500)), 0),
-    );
+  // o Worker recebe junto o vocabulário do bot (o fim, porém, usa o dicionário COMPLETO)
+  const w = getWorker(dict, await botWords(state.config.lang, dict));
+  if (!w) return nobodyCanPlay(state, dict, 1500);
   return new Promise((resolve) => {
     const id = nextId++;
     waiting.set(id, (r) => resolve(!!r.blocked));
