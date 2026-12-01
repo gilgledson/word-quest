@@ -1,15 +1,21 @@
 // Deriva a lista de palavras (sem acentos, 2–9 letras) a partir de um dicionário Hunspell, expandindo
 // os afixos do .aff (o .dic só traz lemas; "casa", "mesa" etc. vêm das regras).
 // Português: VERO (pt_BR). Espanhol (`--lang es`): RLA-ES (es_MX), com o Ñ mantido como letra.
-// Uso: node scripts/build-dictionary.mjs [--lang es] <dic> <aff> [saida]
+// Uso: node scripts/build-dictionary.mjs [--lang es] [--max 15] <dic> <aff> [saida]
 // O dicionário bruto e a lista expandida NÃO entram no repositório (ver scripts/README.md).
 import fs from "node:fs";
 import path from "node:path";
 import { LANG, scriptData, strip } from "./lib/lang.mjs";
 
+const flagArgs = ["--lang", "--max"];
 const args = process.argv
   .slice(2)
-  .filter((a, i, all) => a !== "--lang" && all[i - 1] !== "--lang");
+  .filter(
+    (a, i, all) => !flagArgs.includes(a) && !flagArgs.includes(all[i - 1]),
+  );
+// Tamanho máximo das formas: 9 para as fases (padrão); o Construtor de Palavras usa --max 15.
+const maxAt = process.argv.indexOf("--max");
+const MAX = maxAt >= 0 ? Number(process.argv[maxAt + 1]) : 9;
 const [dicPath, affPath, output = path.join(scriptData, "dictionary.txt")] =
   args;
 if (!dicPath || !affPath) {
@@ -79,7 +85,13 @@ const words = new Set();
 const keep = (w) => {
   if (w !== w.toLowerCase()) return;
   const s = strip(w);
-  if (/^[a-zñ]{2,9}$/.test(s) && !BLOCKED.has(s)) words.add(s.toUpperCase());
+  if (
+    s.length >= 2 &&
+    s.length <= MAX &&
+    /^[a-zñ]+$/.test(s) &&
+    !BLOCKED.has(s)
+  )
+    words.add(s.toUpperCase());
 };
 const lines = fs
   .readFileSync(dicPath, "utf8")
