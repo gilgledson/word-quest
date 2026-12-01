@@ -87,16 +87,22 @@
 
 /* --- tabuleiro --- */
 .wb-card {
-  display: grid;
-  place-items: center;
-  min-height: 0;
   position: relative;
 }
-.wb-board-area {
+/* O card do tabuleiro é a linha flexível da página (puzzle.css): a grade usa a altura que sobra de
+   verdade (medida em BuilderBoard), então nunca fica escondida atrás da faixa de informação. */
+.wb-card {
+  min-height: 0;
+}
+.wb-board-wrap {
   position: relative;
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  aspect-ratio: 1;
-  max-height: 52vh;
+}
+.wb-board-area {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -516,9 +522,6 @@
 }
 
 @media (max-height: 700px) {
-  .wb-board-area {
-    max-height: 46vh;
-  }
   .wb-tools button {
     min-height: 50px;
   }

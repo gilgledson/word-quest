@@ -42,7 +42,7 @@ const emptyStats = (): PlayerStats => ({
 });
 
 /** Tentativas de trocar uma mão inicial sem vogal ou sem consoante (devolvendo ao saco). */
-const DEAL_RETRIES = 3;
+const DEAL_RETRIES = 6;
 
 function dealRack(
   state: Pick<BuilderState, "config" | "seed">,
@@ -221,7 +221,22 @@ export function play(
   for (const p of placements)
     s.board.tiles[cellKey(p.row, p.col)] = rack.find((t) => t.id === p.tileId)!;
   const kept = rack.filter((t) => !used.has(t.id));
-  const { drawn, bag } = draw(s.bag, s.config.rackSize - kept.length);
+  const need = s.config.rackSize - kept.length;
+  let { drawn, bag } = draw(s.bag, need);
+  // reposição que deixaria a mão sem vogal/consoante: as peças voltam ao saco e o sorteio se repete
+  // (sempre com as mesmas peças da partida; nada é criado)
+  for (
+    let i = 0;
+    i < DEAL_RETRIES &&
+    drawn.length &&
+    bag.length >= need &&
+    !playableRack(s.config.lang, [...kept, ...drawn]);
+    i++
+  )
+    ({ drawn, bag } = draw(
+      shuffled([...bag, ...drawn], seeded(s.seed, `refill:${s.rev}:${i}`)),
+      need,
+    ));
   s.racks[player] = [...kept, ...drawn];
   s.bag = bag;
   s.scores[player] += analysis.score;

@@ -57,9 +57,10 @@ export function BuilderBoard({
     return () => ro.disconnect();
   }, []);
   const n = board.size;
+  // grade: n casas + (n − 1) linhas de 1 px + 3 px de borda de cada lado
   const fit = Math.max(
     18,
-    Math.floor((Math.min(width, height || width) - 8) / n),
+    Math.floor((Math.min(width, height || width) - 6 - (n - 1)) / n),
   );
   const canZoom = fit < ZOOM_CELL;
   const cell = zoom && canZoom ? ZOOM_CELL : fit;
@@ -123,21 +124,23 @@ export function BuilderBoard({
       );
     }
   return (
-    <div
-      className={`wb-board-area ${zoom && canZoom ? "zoomed" : ""}`}
-      ref={area}
-    >
+    <div className="wb-board-wrap">
       <div
-        className="wb-board"
-        style={
-          {
-            "--cell": `${cell}px`,
-            gridTemplateColumns: `repeat(${n}, ${cell}px)`,
-            gridTemplateRows: `repeat(${n}, ${cell}px)`,
-          } as CSSProperties
-        }
+        className={`wb-board-area ${zoom && canZoom ? "zoomed" : ""}`}
+        ref={area}
       >
-        {cells}
+        <div
+          className="wb-board"
+          style={
+            {
+              "--cell": `${cell}px`,
+              gridTemplateColumns: `repeat(${n}, ${cell}px)`,
+              gridTemplateRows: `repeat(${n}, ${cell}px)`,
+            } as CSSProperties
+          }
+        >
+          {cells}
+        </div>
       </div>
       {canZoom && (
         <button

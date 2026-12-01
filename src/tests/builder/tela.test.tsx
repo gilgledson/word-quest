@@ -126,3 +126,49 @@ describe("tela da partida", () => {
     expect(usePlayer.getState().player.builderGames![KEY].state.rev).toBe(0);
   });
 });
+
+describe("fase final", () => {
+  afterEach(cleanup);
+  it("saco vazio com peças nas mãos: aviso FASE FINAL uma vez e a partida continua", () => {
+    const game = tutorialGame("pt", dict.version);
+    const st = game.state;
+    // passa as 9 peças do saco para as mãos (sem criar nem perder: só mudam de lugar)
+    st.racks[1] = [...st.racks[1], ...st.bag.splice(0)];
+    st.finalPhase = true;
+    usePlayer.setState({
+      player: saveGame({ ...initialPlayer, name: "Ana", sound: false }, "fim", {
+        ...game,
+        kind: "casual",
+      }),
+    });
+    const Wrapper = () => {
+      const g = usePlayer((s) => s.player.builderGames?.fim);
+      return g ? (
+        <MatchView
+          gameKey="fim"
+          game={g}
+          dict={dict}
+          lang="pt"
+          fx={false}
+          sound={false}
+        />
+      ) : null;
+    };
+    render(
+      <MemoryRouter>
+        <Wrapper />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText("FASE FINAL!")).toBeTruthy();
+    expect(
+      screen.getByText("Fase final — use suas últimas letras"),
+    ).toBeTruthy();
+    expect(usePlayer.getState().player.builderGames!.fim.finalAnnounced).toBe(
+      true,
+    );
+    expect(usePlayer.getState().player.builderGames!.fim.state.status).toBe(
+      "playing",
+    );
+    expect(screen.queryByText(/acabou/i)).toBeNull();
+  });
+});

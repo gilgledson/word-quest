@@ -30,11 +30,15 @@ export function draw(bag: Tile[], n: number): { drawn: Tile[]; bag: Tile[] } {
   return { drawn: bag.slice(0, k), bag: bag.slice(k) };
 }
 
-/** Mão "jogável": tem vogal e consoante (mãos de 1–2 peças no fim não contam). */
+/**
+ * Mão "jogável": mão cheia (6+) com ao menos 2 vogais e 2 consoantes; mão menor com ao menos uma de
+ * cada. Mãos de 1–2 peças (fim da partida) sempre valem.
+ */
 export function playableRack(lang: BuilderLang, rack: Tile[]): boolean {
   if (rack.length < 3) return true;
   const v = rack.filter((t) => isVowel(lang, t.letter)).length;
-  return v > 0 && v < rack.length;
+  const c = rack.length - v;
+  return rack.length >= 6 ? v >= 2 && c >= 2 : v > 0 && c > 0;
 }
 
 export const sumPoints = (tiles: Tile[]) =>

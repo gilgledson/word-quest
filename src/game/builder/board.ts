@@ -15,14 +15,8 @@ export const inside = (size: number, r: number, c: number) =>
  * Cada ponto vira até 8 casas simétricas.
  */
 const LAYOUTS: Record<number, Partial<Record<Premium, [number, number][]>>> = {
-  7: {
-    "2P": [[2, 2]],
-    "3L": [[3, 3]],
-    "2L": [
-      [0, 2],
-      [1, 3],
-    ],
-  },
+  // cerca de 1/3 das casas: o bastante para ter escolha, sem poluir o tabuleiro
+  7: { "2P": [[2, 2]], "3L": [[3, 3]], "2L": [[1, 3]] },
   9: {
     "3P": [[4, 4]],
     "2P": [
@@ -30,11 +24,7 @@ const LAYOUTS: Record<number, Partial<Record<Premium, [number, number][]>>> = {
       [3, 3],
     ],
     "3L": [[1, 3]],
-    "2L": [
-      [0, 4],
-      [1, 1],
-      [2, 4],
-    ],
+    "2L": [[2, 4]],
   },
   11: {
     "3P": [
@@ -42,17 +32,12 @@ const LAYOUTS: Record<number, Partial<Record<Premium, [number, number][]>>> = {
       [0, 5],
     ],
     "2P": [
-      [2, 2],
       [3, 3],
       [4, 4],
     ],
-    "3L": [
-      [1, 3],
-      [3, 5],
-    ],
+    "3L": [[1, 3]],
     "2L": [
       [0, 3],
-      [1, 1],
       [2, 5],
     ],
   },
@@ -65,16 +50,10 @@ const LAYOUTS: Record<number, Partial<Record<Premium, [number, number][]>>> = {
       [2, 2],
       [3, 3],
       [4, 4],
-      [5, 5],
     ],
-    "3L": [
-      [1, 4],
-      [4, 6],
-    ],
+    "3L": [[1, 4]],
     "2L": [
       [0, 3],
-      [1, 1],
-      [2, 6],
       [3, 5],
     ],
   },

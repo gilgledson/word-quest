@@ -660,9 +660,10 @@ export function MatchView({
             {mine && lastText && <p className="wb-last">{lastText}</p>}
             {message ? (
               <p className="wb-preview bad">{message}</p>
-            ) : (
+            ) : placements.length || (!tutorial && !lastText) ? (
+              // a dica de como jogar só aparece quando não há outra coisa para dizer (tela pequena)
               <MovePreview analysis={analysis} count={placements.length} />
-            )}
+            ) : null}
           </section>
           <div className="bank-row">
             <div
