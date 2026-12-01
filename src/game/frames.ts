@@ -31,7 +31,26 @@ export const RUSTIC_FRAMES = [
   "dragao",
   "cavaleiro",
 ] as const;
-export const FRAME_IDS = [...CLASSIC_FRAMES, ...RUSTIC_FRAMES] as const;
+/**
+ * Molduras de Natal (pedidas pelo dono em 30/11/2026): à venda só até 6 de janeiro
+ * (`christmasOnSale`); quem comprou continua com elas depois.
+ */
+export const CHRISTMAS_FRAMES = [
+  "natal-guirlanda",
+  "natal-bengala",
+  "natal-flocos",
+  "natal-luzinhas",
+  "natal-presente",
+  "natal-pinheiro",
+] as const;
+export const FRAME_IDS = [
+  ...CLASSIC_FRAMES,
+  ...RUSTIC_FRAMES,
+  ...CHRISTMAS_FRAMES,
+] as const;
+/** Fim da venda dos itens de Natal: o fim do dia 6 de janeiro de 2027, no horário do aparelho. */
+export const CHRISTMAS_UNTIL = new Date(2027, 0, 7).getTime();
+export const christmasOnSale = (now = Date.now()) => now < CHRISTMAS_UNTIL;
 export type FrameId = (typeof FRAME_IDS)[number];
 
 /** Preço de cada moldura em moedas (do mockup: da mais simples à lendária). */
@@ -52,6 +71,12 @@ export const FRAME_PRICES: Record<FrameId, number> = {
   fogo: 450,
   dragao: 450,
   cavaleiro: 500,
+  "natal-guirlanda": 300,
+  "natal-bengala": 300,
+  "natal-flocos": 300,
+  "natal-luzinhas": 300,
+  "natal-presente": 300,
+  "natal-pinheiro": 300,
 };
 
 /**
@@ -75,6 +100,12 @@ export const FRAME_HOLE: Record<FrameId, number> = {
   fogo: 0.529,
   dragao: 0.538,
   cavaleiro: 0.512,
+  "natal-guirlanda": 0.57,
+  "natal-bengala": 0.62,
+  "natal-flocos": 0.56,
+  "natal-luzinhas": 0.615,
+  "natal-presente": 0.56,
+  "natal-pinheiro": 0.56,
 };
 
 export const isFrameId = (v: unknown): v is FrameId =>

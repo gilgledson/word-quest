@@ -77,6 +77,7 @@ import {
 } from "../game/opponents";
 import { avatarOf, pickableAvatars } from "../game/avatars";
 import { DailyRewardFlow } from "./DailyReward";
+import { SeasonGiftFlow } from "./Gifts";
 import {
   askReminderPermission,
   remindersSupported,
@@ -118,6 +119,7 @@ export function Home() {
       <HomeVideo />
       <DailyRewardFlow />
       <LeagueResultFlow />
+      <SeasonGiftFlow />
     </>
   );
 }

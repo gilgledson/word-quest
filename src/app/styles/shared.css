@@ -1582,6 +1582,10 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
   position: relative;
   overflow: visible;
 }
+/* A margem lateral padrão do rosto (animations.css) o tiraria do centro da moldura. */
+.framed-avatar > .opponent-avatar {
+  margin: 0;
+}
 
 /* ===== Loja em 3 abas: Itens / Avatares / Molduras (src/features/Shop.tsx e ShopFrames.tsx) =====
    Referência: docs/referencias/loja/loja-abas-chatgpt.png. */
@@ -3689,4 +3693,15 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
+}
+/* Aviso da edição de Natal nas abas Avatares e Molduras da loja. */
+.shop-season {
+  margin: 4px 0 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #e8f5e9;
+  color: #1e6b2c;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
 }

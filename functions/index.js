@@ -7,6 +7,9 @@
  *   grava o próprio lado e a Function grava o do outro, e o mesmo para desfazer);
  * - `giftNotice`: presente de um amigo (`gifts/{para}/{id}`) avisa quem recebeu, no máximo
  *   GIFT_NOTICES_PER_DAY avisos por quem envia por dia (o presente chega do mesmo jeito);
+ * - `seasonGiftNotice`: presente do próprio jogo para todos (ex.: moldura de Natal). Dispara quando
+ *   o dono grava `broadcasts/<id>` pelo Firebase CLI (o app não escreve lá) e avisa todo aparelho
+ *   com notificação ligada, uma vez por id. O presente em si é aberto no app (SEASON_GIFT).
  * - `turnSweep`: de hora em hora encerra partidas com o prazo de 48 h vencido (o aviso sai pela
  *   mudança da sala), encerra salas sem ninguém há 48 h e lembra quem está na vez a 12 h do fim.
  * Os tokens ficam em `push/<uid>/<chave>` ({ token, lang, at }), gravados pelo app (src/services/push.ts).
@@ -32,6 +35,7 @@ import {
   GIFT_NOTICES_PER_DAY,
   GIFTS_ROUTE,
   LEAGUE_ROUTE,
+  SEASON_GIFT_ROUTE,
   ROOM_EXPIRED,
   ROOM_TIMEOUT,
   challengeIndex,
@@ -264,6 +268,63 @@ export const giftNotice = onValueCreated(
       rival: gift.name?.trim() || "?",
       route: GIFTS_ROUTE,
     });
+  },
+);
+
+export const seasonGiftNotice = onValueCreated(
+  { ref: "/broadcasts/{id}", instance: INSTANCE, timeoutSeconds: 540 },
+  async (event) => {
+    const { id } = event.params;
+    const db = getDatabase();
+    // Uma vez só por id, mesmo se o gatilho repetir.
+    const lock = await db
+      .ref(`broadcastsSent/${id}`)
+      .transaction((v) => (v ? undefined : Date.now()));
+    if (!lock.committed) return;
+    const all = (await db.ref("push").get()).val() ?? {};
+    const byLang = new Map();
+    for (const [uid, keys] of Object.entries(all))
+      for (const [key, v] of Object.entries(keys ?? {})) {
+        if (!v?.token) continue;
+        const lang = v.lang === "en" || v.lang === "es" ? v.lang : "pt";
+        byLang.set(lang, [
+          ...(byLang.get(lang) ?? []),
+          { uid, key, token: v.token },
+        ]);
+      }
+    let sent = 0;
+    let failed = 0;
+    for (const [lang, list] of byLang) {
+      const { title, body } = messageFor({ kind: "seasonGift" }, lang);
+      for (let i = 0; i < list.length; i += 500) {
+        const chunk = list.slice(i, i + 500);
+        const res = await getMessaging().sendEachForMulticast({
+          tokens: chunk.map((t) => t.token),
+          notification: { title, body },
+          data: { route: SEASON_GIFT_ROUTE, kind: "seasonGift", code: id },
+          android: {
+            priority: "high",
+            collapseKey: id,
+            notification: {
+              channelId: "duelo",
+              icon: "ic_stat_wordquest",
+              tag: id,
+            },
+          },
+        });
+        sent += res.successCount;
+        failed += res.failureCount;
+        await Promise.all(
+          res.responses.map((r, j) =>
+            !r.success && GONE.has(r.error?.code)
+              ? db.ref(`push/${chunk[j].uid}/${chunk[j].key}`).remove()
+              : null,
+          ),
+        );
+      }
+    }
+    await db.ref(`broadcastsSent/${id}`).set({ at: Date.now(), sent, failed });
+    logger.info("presente do jogo avisado", { id, sent, failed });
   },
 );
 

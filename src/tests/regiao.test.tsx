@@ -45,10 +45,23 @@ describe("Região do jogador", () => {
 
 describe("Ordem dos avatares na loja", () => {
   // Primeiro avatar da grade (a grade vai do mais barato ao mais caro).
+  // Os de Natal vêm antes enquanto estão à venda; a ordem por região vale para os demais.
+  const christmasNames = [
+    "Papai Noel",
+    "Mamãe Noel",
+    "Duende",
+    "Duende Natalina",
+    "Boneco de Neve",
+    "Rena",
+  ];
   const firstAvatar = () =>
-    screen
-      .getByRole("list", { name: "Avatares premium" })
-      .querySelector("strong")?.textContent;
+    [
+      ...screen
+        .getByRole("list", { name: "Avatares premium" })
+        .querySelectorAll("strong"),
+    ]
+      .map((e) => e.textContent)
+      .find((n) => !christmasNames.includes(n ?? ""));
   const open = () => {
     usePlayer.setState({
       player: structuredClone(initialPlayer),
