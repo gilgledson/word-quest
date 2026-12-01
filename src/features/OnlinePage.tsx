@@ -87,6 +87,7 @@ import {
 import { usePlayer } from "../stores/player";
 import { Duel } from "./PuzzlePage";
 import { useMatchItems, type MatchItem } from "./myMatches";
+import { cancelChallenge, useSentChallenges } from "./SentChallenges";
 import { loadProfile } from "../services/profile";
 import { enableDuelPush } from "../services/push";
 import { copyText, shareText } from "../services/share";
@@ -360,7 +361,9 @@ export function OnlineLobby() {
 
 /** "Minhas partidas": os duelos por turnos do jogador, a vez dele primeiro. */
 function MyMatches() {
-  const items = useMatchItems();
+  // Os desafios enviados ficam só na tela inicial (faixa do card do duelo + bottom sheet).
+  const sentCodes = new Set(useSentChallenges().map((m) => m.code));
+  const items = useMatchItems().filter((m) => !sentCodes.has(m.code));
   if (!items.length) return null;
   const label = ({ room, state, rival, code }: MatchItem) =>
     state === "yourTurn"
@@ -686,6 +689,7 @@ export function OnlineMatch() {
 /** A sala: espera o amigo, joga a partida e mostra o fim (resultado ou abandono). */
 function LiveMatch({ code }: { code: string }) {
   const { player, update } = usePlayer();
+  const navigate = useNavigate();
   const [conn, setConn] = useState<Loaded>({ kind: "loading" });
   const [room, setRoom] = useState<OnlineRoom | null | undefined>(undefined);
   const [copied, setCopied] = useState("");
@@ -917,7 +921,12 @@ function LiveMatch({ code }: { code: string }) {
           <button
             type="button"
             className="button online-danger"
-            onClick={() => void backend.abandon(code, uid)}
+            onClick={() => {
+              // Ninguém entrou: apaga a sala e devolve a aposta (abandonar contava como derrota).
+              void cancelChallenge(code, "espera")
+                .then((ok) => ok && navigate("/online", { replace: true }))
+                .catch(() => {});
+            }}
           >
             <X size={18} aria-hidden="true" /> {T.cancel}
           </button>
@@ -973,7 +982,12 @@ function LiveMatch({ code }: { code: string }) {
           <button
             type="button"
             className="button online-danger"
-            onClick={() => void backend.abandon(code, uid)}
+            onClick={() => {
+              // Ninguém entrou: apaga a sala e devolve a aposta (abandonar contava como derrota).
+              void cancelChallenge(code, "espera")
+                .then((ok) => ok && navigate("/online", { replace: true }))
+                .catch(() => {});
+            }}
           >
             <X size={18} aria-hidden="true" /> {T.cancel}
           </button>

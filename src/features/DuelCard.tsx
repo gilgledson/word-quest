@@ -4,13 +4,15 @@ import { track } from "../services/telemetry";
 import { homeT as t } from "../i18n/screens";
 import { onlineText as onlineT } from "../i18n/online";
 import { useMatchItems } from "./myMatches";
+import { SentChallengesStrip } from "./SentChallenges";
 
 /**
  * Card "Duelo online" no topo da tela inicial: é a função que o jogo quer popularizar, então fica em
  * destaque. Um banner fixo (o explorador e a Latina frente a frente com o escudo VS, sem o avatar do jogador), o botão grande
  * "Jogar agora" (abre direto a busca de oponente, que chama a IA se ninguém aparecer) e "Convidar
  * amigo" (o lobby, onde se cria a sala e se manda o código). Com duelo por turnos esperando a jogada
- * dele, o botão vira "Jogar (N)" e leva à lista de partidas.
+ * dele, o botão vira "Jogar (N)" e leva à lista de partidas. Com desafio enviado esperando resposta,
+ * aparece a faixa "Desafios enviados (N)", que abre a lista num bottom sheet.
  */
 export function DuelCard() {
   const myTurns = useMatchItems().filter((m) => m.state === "yourTurn").length;
@@ -76,6 +78,8 @@ export function DuelCard() {
           <span className="duel-card-invite-text">{t.duelInvite}</span>
         </Link>
       </span>
+      {/* Desafios que o jogador mandou e ainda esperam resposta (abre a lista com "Cancelar"). */}
+      <SentChallengesStrip />
     </section>
   );
 }
