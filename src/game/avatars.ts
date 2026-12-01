@@ -40,7 +40,7 @@ export const PLAYER_AVATARS: PlayerAvatar[] = [
 /**
  * Avatares premium: comprados com moedas na loja (aba Perfil), com os mesmos seis humores. Ficam
  * fora de `PLAYER_AVATARS` (a lista gratuita, usada também nos rivais da procura); `avatarOf` os
- * reconhece. Pedidos pelo dono em 27/11/2026: femininos e masculinos, de 600 a 1.000 moedas.
+ * reconhece. Pedidos pelo dono em 27/11/2026: femininos e masculinos (hoje de 400 a 650 moedas; preços baixados em 1/12/2026).
  */
 export const PREMIUM_AVATARS: PlayerAvatar[] = [
   avatar("viking"),
