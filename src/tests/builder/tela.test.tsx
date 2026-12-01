@@ -88,7 +88,7 @@ describe("tela da partida", () => {
     // tira o A (toque na casa devolve à mão) e põe embaixo do S: "SA" vertical? forma CAS + SA
     fireEvent.click(cell(3, 5));
     place("R", 4, 4);
-    expect(document.querySelector(".wb-cell.pending.bad")).toBeTruthy();
+    expect(document.querySelector(".letter.pending.wb-bad")).toBeTruthy();
     expect(
       (screen.getByRole("button", { name: "Confirmar" }) as HTMLButtonElement)
         .disabled,

@@ -40,6 +40,7 @@ import { opponentById, OPPONENTS } from "../../game/opponents";
 import { rivalProfile } from "../../game/online";
 import { avatarOf } from "../../game/avatars";
 import { currentFrame } from "../../game/frames";
+import { boardArt, currentBoard } from "../../game/boards";
 import { lang as currentLang } from "../../i18n";
 import { BT } from "../../i18n/builder";
 import { MT } from "../../i18n/match";
@@ -185,6 +186,8 @@ export function MatchView({
   const world = level ? maps.find((m) => m.id === level.world) : undefined;
   const tutorial = game.kind === "tutorial";
   const step = game.tutorialStep ?? 0;
+  // Tabuleiro comprado na loja: a mesma moldura e as mesmas cores da partida clássica.
+  const boardId = currentBoard(player);
 
   // --- jogada em montagem: peça → casa ---
   const [pending, setPending] = useState<Record<string, string>>({});
@@ -625,7 +628,7 @@ export function MatchView({
           finalPhase={s.finalPhase}
         />
       </section>
-      <div className="board-card wb-card">
+      <div className="board-card wb-card" data-board={boardId}>
         <BuilderBoard
           board={s.board}
           pending={pendingByCell}
@@ -637,6 +640,7 @@ export function MatchView({
           selected={selected}
           letterDrag={letterDrag}
           onCellTap={tapCell}
+          boardFrame={boardId ? boardArt(boardId) : undefined}
         />
         {finalNotice && (
           <motion.div

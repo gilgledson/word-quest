@@ -64,7 +64,7 @@ test("tutorial do Construtor: arrastar, prévia, rival e fim com o saco vazio", 
     localStorage.setItem("wordquest.builder", "1"),
   );
   await page.goto("/construtor/tutorial");
-  await expect(page.locator(".wb-cell")).toHaveCount(49);
+  await expect(page.locator(".wb-board .cell")).toHaveCount(49);
   await expect(
     page.getByRole("status", { name: /Saco de letras: 9 de 24/ }),
   ).toBeVisible();

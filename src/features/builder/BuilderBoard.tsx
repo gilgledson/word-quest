@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { BookOpen, ZoomIn, ZoomOut } from "lucide-react";
+import { ZoomIn, ZoomOut } from "lucide-react";
 import { cellKey } from "../../game/builder/board";
 import type { Board, Tile } from "../../game/builder/types";
 import type { useLetterDrag } from "../../hooks/useLetterDrag";
@@ -21,15 +21,22 @@ interface Props {
   selected: string | null;
   letterDrag: ReturnType<typeof useLetterDrag>;
   onCellTap: (cell: string) => void;
+  /** Arte da moldura do tabuleiro comprado na loja (game/boards); sem ela, a grade de sempre. */
+  boardFrame?: string;
 }
 
-/** Tamanho da casa com zoom (toque confortável); só aparece quando as casas ficam menores que isso. */
+/** Tamanho da casa com zoom (toque confortável). */
 const ZOOM_CELL = 40;
-/** Vão entre as casas e espessura da moldura de madeira (iguais ao builder.css). */
-const GAP = 2;
-const FRAME = 9;
+/** Espaço em volta da grade: borda (2 px de cada lado) + aro creme (6 px), ou a moldura comprada. */
+const PLAIN_EDGE = 10;
+const FRAME_EDGE = 24;
 
-/** Tabuleiro do Construtor: começa com uma letra no centro e cresce com as jogadas. */
+/**
+ * Tabuleiro do Construtor no MESMO formato do tabuleiro das palavras cruzadas (puzzle/Board.tsx):
+ * casas quadradas encostadas com a linha da grade, as mesmas classes (`board`, `cell letter`,
+ * `pending`, `correct`, `last-bot`, `mult`) e a moldura do tabuleiro comprado. Começa com uma letra
+ * no centro e cresce com as jogadas.
+ */
 export function BuilderBoard({
   board,
   pending,
@@ -41,6 +48,7 @@ export function BuilderBoard({
   selected,
   letterDrag,
   onCellTap,
+  boardFrame,
 }: Props) {
   const area = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(340);
@@ -60,12 +68,10 @@ export function BuilderBoard({
     return () => ro.disconnect();
   }, []);
   const n = board.size;
-  // grade: n casas + (n − 1) vãos de GAP px + a moldura (FRAME px de cada lado)
+  const edge = 2 * (boardFrame ? FRAME_EDGE : PLAIN_EDGE);
   const fit = Math.max(
     18,
-    Math.floor(
-      (Math.min(width, (height || width) - 14) - 2 * FRAME - (n - 1) * GAP) / n,
-    ),
+    Math.floor((Math.min(width, height || width) - edge) / n),
   );
   // 7×7 e 9×9 cabem com casas boas; o zoom só aparece em tela muito baixa (ou partida antiga 11/13)
   const canZoom = fit < 30;
@@ -86,16 +92,16 @@ export function BuilderBoard({
       const tile = fixed ?? mineTile;
       const prem = !fixed ? board.premiums[k] : undefined;
       const cls = [
-        "wb-cell",
-        fixed ? "fixed" : mineTile ? "pending" : "empty",
-        prem ? `prem prem-${prem}` : "",
-        fixed && lastCells.includes(k) ? "last" : "",
-        mineTile && invalidCells.has(k) ? "bad" : "",
-        mineTile && !invalidCells.has(k) && validCells.has(k) ? "good" : "",
-        fixed && invalidCells.has(k) ? "bad-fixed" : "",
-        fixed && !invalidCells.has(k) && validCells.has(k) ? "good-fixed" : "",
-        !tile && hints.has(k) ? "hint" : "",
-        !tile && selected && mine ? "can-drop" : "",
+        "cell letter",
+        fixed ? "correct" : "",
+        mineTile ? "pending" : "",
+        prem ? `mult mult-${prem[0]}${tile ? " filled" : ""}` : "",
+        fixed && lastCells.includes(k) ? "last-bot" : "",
+        mineTile && invalidCells.has(k) ? "wb-bad" : "",
+        mineTile && !invalidCells.has(k) && validCells.has(k) ? "wb-good" : "",
+        fixed && invalidCells.has(k) ? "wb-bad-fixed" : "",
+        !tile && hints.has(k) ? "wb-hint" : "",
+        !tile && selected && mine ? "wb-can-drop" : "",
         mineTile && letterDrag.drag?.tileId === mineTile.id
           ? "drag-source"
           : "",
@@ -118,14 +124,13 @@ export function BuilderBoard({
             onCellTap(k);
           }}
         >
-          {tile ? (
-            <>
-              <span className="wb-letter">{tile.letter}</span>
-              <small className="wb-points">{tile.points}</small>
-            </>
-          ) : prem ? (
-            <em className="wb-prem">{prem}</em>
-          ) : null}
+          {tile && tile.letter}
+          {tile && <small className="wb-points">{tile.points}</small>}
+          {prem && (
+            <em className="mult-tag" aria-hidden="true">
+              {prem}
+            </em>
+          )}
         </button>,
       );
     }
@@ -136,19 +141,26 @@ export function BuilderBoard({
         ref={area}
       >
         <div
-          className="wb-board"
+          className={`board-wrap ${boardFrame ? "framed" : ""}`}
           style={
-            {
-              "--cell": `${cell}px`,
-              gridTemplateColumns: `repeat(${n}, ${cell}px)`,
-              gridTemplateRows: `repeat(${n}, ${cell}px)`,
-            } as CSSProperties
+            boardFrame
+              ? ({ "--board-frame": `url(${boardFrame})` } as CSSProperties)
+              : undefined
           }
         >
-          {cells}
-          <span className="wb-board-badge" aria-hidden="true">
-            <BookOpen />
-          </span>
+          <div
+            className="board wb-board"
+            style={
+              {
+                "--cell": `${cell}px`,
+                gridTemplateColumns: `repeat(${n}, ${cell}px)`,
+                gridTemplateRows: `repeat(${n}, ${cell}px)`,
+              } as CSSProperties
+            }
+          >
+            {cells}
+          </div>
+          {boardFrame && <i className="board-frame-art" aria-hidden="true" />}
         </div>
       </div>
       {canZoom && (

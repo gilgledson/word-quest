@@ -113,147 +113,47 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
-/* Tabuleiro de jogo: moldura de madeira com aro dourado e medalhão do livro no topo; casas creme
-   com relevo; casas especiais em "pastilhas" de cor cheia (referência:
-   docs/referencias/construtor-tabuleiro-chatgpt.png). GAP e FRAME iguais aos de BuilderBoard.tsx. */
-.wb-board {
+/* O tabuleiro usa as classes do tabuleiro clássico (board.css): casas quadradas encostadas, linha
+   da grade, `pending`, `correct`, `last-bot` e `mult`. Aqui só o que é do Construtor. */
+.wb-board .letter {
   position: relative;
-  display: grid;
-  gap: 2px;
-  padding: 9px;
-  margin-top: 12px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #c98a4b 0%, #a96b34 55%, #8f552a 100%);
-  box-shadow:
-    inset 0 0 0 2px #f2c66b,
-    inset 0 0 0 4px #7a4720,
-    0 4px 0 #5e3416,
-    0 6px 14px #3b220f55;
-}
-.wb-board-badge {
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 22px;
-  border-radius: 12px;
-  background: linear-gradient(#ffd977, #e0a53a);
-  border: 2px solid #8f552a;
-  box-shadow: 0 2px 0 #5e3416;
-  color: #6b3f12;
-  pointer-events: none;
-}
-.wb-board-badge svg {
-  width: 15px;
-  height: 15px;
-}
-.wb-cell {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--cell);
-  height: var(--cell);
   padding: 0;
-  border: none;
-  border-radius: calc(var(--cell) * 0.16);
-  background: linear-gradient(#fffaf0, #f3e4c4);
-  box-shadow: inset 0 -2px 0 #dcc595;
-  color: #08142b;
-  font-weight: 900;
   line-height: 1;
 }
-/* Casa de conexão: mesma cor, só um contorno suave. */
-.wb-cell.empty.hint {
-  box-shadow:
-    inset 0 -2px 0 #dcc595,
-    inset 0 0 0 2px #d9b36a;
+.wb-board .wb-points {
+  position: absolute;
+  right: calc(var(--cell) * 0.07);
+  bottom: calc(var(--cell) * 0.03);
+  font-size: calc(var(--cell) * 0.22);
+  font-weight: 800;
+  opacity: 0.7;
 }
-.wb-cell.empty.can-drop {
-  cursor: pointer;
+.wb-board .letter.mult .mult-tag {
+  font-size: calc(var(--cell) * 0.3);
 }
-.wb-cell.drop-ready {
-  background: #cfe7ff;
-  box-shadow: inset 0 0 0 3px #3d8bff;
+.wb-board .letter.mult.filled .mult-tag {
+  display: none;
 }
-.wb-cell.fixed {
-  background: linear-gradient(#fff9e5, #ffdf9c);
-  box-shadow:
-    inset 0 -3px 0 #d9a74f,
-    0 1px 2px #5e341655;
-  color: #4b3416;
+.app-playing .wb-board .letter.pending.wb-good {
+  background: #d8f3d4;
+  outline-color: #2f9e57;
+  color: #155a2b;
 }
-.wb-cell.pending {
-  background: linear-gradient(#f0f7ff, #c9e2ff);
-  box-shadow:
-    inset 0 -3px 0 #7fb3e6,
-    0 0 0 2px #5fa3ea;
-  color: #0b3a73;
-  z-index: 1;
-}
-.wb-cell.pending.good {
-  background: linear-gradient(#f0fff0, #b9ebb9);
-  box-shadow:
-    inset 0 -3px 0 #4fae5e,
-    0 0 0 2px var(--wb-good),
-    0 0 10px #39c15a99;
-  color: #10512a;
-}
-.wb-cell.pending.bad {
-  background: linear-gradient(#fff3f2, #ffc9c4);
-  box-shadow:
-    inset 0 -3px 0 #e0837b,
-    0 0 0 2px var(--wb-bad),
-    0 0 10px #e04a4099;
+.app-playing .wb-board .letter.pending.wb-bad,
+.app-playing .wb-board .letter.wb-bad-fixed {
+  background: #ffdcd8;
+  outline: 2px dashed #c0362d;
+  outline-offset: -4px;
   color: #8a1d16;
 }
-.wb-cell.bad-fixed {
-  box-shadow:
-    inset 0 -3px 0 #d9a74f,
-    0 0 0 2px var(--wb-bad);
+.app-playing .wb-board .letter.wb-hint {
+  box-shadow: inset 0 0 0 2px #9cc6f5;
 }
-.wb-cell.good-fixed {
-  box-shadow:
-    inset 0 -3px 0 #d9a74f,
-    0 0 0 2px #6fcf80;
+.wb-board .letter.wb-can-drop {
+  cursor: pointer;
 }
-.wb-cell.last {
-  box-shadow:
-    inset 0 -3px 0 #d9a74f,
-    0 0 0 3px #8b5cf6;
-  z-index: 1;
-}
-.wb-cell.drag-source {
+.wb-board .letter.drag-source {
   opacity: 0.35;
-}
-.wb-letter {
-  font-size: calc(var(--cell) * 0.58);
-}
-.wb-points {
-  position: absolute;
-  right: calc(var(--cell) * 0.08);
-  bottom: calc(var(--cell) * 0.05);
-  font-size: calc(var(--cell) * 0.24);
-  font-weight: 800;
-  opacity: 0.8;
-}
-.wb-prem {
-  font-style: normal;
-  font-size: calc(var(--cell) * 0.32);
-  font-weight: 900;
-  color: #fff;
-  text-shadow: 0 1px 0 #0003;
-}
-/* Casas especiais na mesma cor das outras: só o rótulo (2L, 3L, 2P, 3P) as diferencia. */
-.wb-cell.prem .wb-prem {
-  color: #b07a35;
-  text-shadow: none;
-}
-.wb-cell.prem.prem-3L .wb-prem,
-.wb-cell.prem.prem-3P .wb-prem {
-  color: #8a5420;
 }
 .wb-zoom {
   position: absolute;
