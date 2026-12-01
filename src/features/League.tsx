@@ -27,6 +27,8 @@ import {
 import { CoinIcon } from "../components/CoinIcon";
 import { FramedAvatar } from "../components/FrameArt";
 import { today } from "../data/catalog";
+import { videosLeft } from "../game/rewarded";
+import { canOffer, useRewarded } from "../services/rewardedAds";
 import { avatarOf } from "../game/avatars";
 import { isFrameId } from "../game/frames";
 import { XP_BOOST, buyXpBoost, leagueNow } from "../game/league";
@@ -127,6 +129,53 @@ export async function refreshLeague() {
  * Fica montado no app: alguns segundos depois de abrir, sincroniza a liga; depois, envia o XP
  * sempre que ele aumenta (ao terminar cada jogada que rendeu XP).
  */
+/** Espera depois de abrir antes de ler a liga (curta: a tela inicial mostra o shimmer até ela chegar). */
+export const LEAGUE_SYNC_DELAY = 500;
+
+/** Por quanto tempo, no máximo, a tela inicial fica em shimmer esperando a liga e o vídeo. */
+export const HOME_SHIMMER_MS = 8000;
+
+/** A liga deste jogador ainda vai ser lida do servidor (LeagueSync, logo depois de abrir). */
+function useLeagueLoading() {
+  const player = usePlayer((s) => s.player);
+  const { status, entries } = useLeague();
+  return (
+    leagueAvailable() &&
+    player.tutorialDone &&
+    !!(player.league || player.leagueTier) &&
+    (status === "idle" || status === "loading") &&
+    !entries.length
+  );
+}
+
+/** A liga tem o que ler do servidor (o card dela entra no shimmer da tela inicial). */
+export function useLeagueWaits() {
+  const player = usePlayer((s) => s.player);
+  return (
+    leagueAvailable() &&
+    player.tutorialDone &&
+    !!(player.league || player.leagueTier)
+  );
+}
+
+/**
+ * A tela inicial ainda carrega: a liga (posição e rivais) ou o primeiro vídeo premiado. O card da
+ * liga e o banner do vídeo ficam em shimmer até os DOIS chegarem, para aparecerem juntos (no máximo
+ * HOME_SHIMMER_MS depois de abrir a tela).
+ */
+export function useHomeLoading() {
+  const league = useLeagueLoading();
+  const left = usePlayer((s) => videosLeft(s.player.rewarded, today()));
+  const { loading, ready } = useRewarded();
+  const video = loading && !ready && canOffer(true, left);
+  const [capped, setCapped] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setCapped(true), HOME_SHIMMER_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return !capped && (league || video);
+}
+
 export function LeagueSync() {
   const xp = usePlayer((s) => s.player.league?.xp ?? 0);
   const ready = usePlayer((s) => s.player.tutorialDone);
@@ -135,7 +184,10 @@ export function LeagueSync() {
   const joined = usePlayer((s) => !!(s.player.league || s.player.leagueTier));
   useEffect(() => {
     if (!ready || !joined) return;
-    const timer = window.setTimeout(() => void refreshLeague(), 3000);
+    const timer = window.setTimeout(
+      () => void refreshLeague(),
+      LEAGUE_SYNC_DELAY,
+    );
     return () => window.clearTimeout(timer);
   }, [ready, joined]);
   useEffect(() => {
@@ -509,23 +561,33 @@ export function LeagueHomeCard() {
   const rows = entries.length ? standings(entries, me, player, now) : [];
   const rank = rows.findIndex((r) => r.mine) + 1;
   const boostMin = useBoostMinutes();
+  // Só quem tem liga para ler entra no shimmer: os outros veem "Jogue para entrar" na hora.
+  // Posição e rivais em shimmer até a liga e o vídeo da tela inicial chegarem (aparecem juntos).
+  const homeLoading = useHomeLoading();
+  const loading = useLeagueWaits() && homeLoading;
+  const rivalsLoading = loading && !!cur.seat && onlineAvailable();
   const rivals = <LeagueRivals rows={rows} week={cur.week} />;
   return (
     <section
-      className={`league-card ${rank > 0 && rows.length > 1 ? "with-rivals" : ""}`}
+      className={`league-card ${(rank > 0 && rows.length > 1) || rivalsLoading ? "with-rivals" : ""}`}
       aria-label={t.league(t.tiers[tier])}
+      aria-busy={loading || undefined}
     >
       <div className="league-card-head">
         <Emblem tier={tier} size={48} />
         <span className="league-card-text">
           <strong>{t.league(t.tiers[tier])}</strong>
           <small>
-            {rank > 0
-              ? t.place(rank)
-              : cur.xp > 0
-                ? t.xpValue(cur.xp)
-                : t.cardJoin}
-            {boostMin > 0 ? (
+            {loading ? (
+              <span className="shimmer-line league-card-loading" />
+            ) : rank > 0 ? (
+              t.place(rank)
+            ) : cur.xp > 0 ? (
+              t.xpValue(cur.xp)
+            ) : (
+              t.cardJoin
+            )}
+            {loading ? null : boostMin > 0 ? (
               <span className="league-card-boost on">
                 {" · "}
                 <Zap size={13} fill="currentColor" aria-hidden="true" />{" "}
@@ -555,8 +617,30 @@ export function LeagueHomeCard() {
           {t.seeLeague}
         </Link>
       </div>
-      {onlineAvailable() && rivals}
+      {rivalsLoading ? <RivalsLoading /> : onlineAvailable() && rivals}
     </section>
+  );
+}
+
+/** Os rivais em shimmer, com o mesmo tamanho dos de verdade, enquanto o grupo não chega. */
+function RivalsLoading() {
+  return (
+    <div className="league-rivals" aria-hidden="true">
+      <p className="rivals-lead shimmer-pill">&nbsp;</p>
+      <h2 className="rivals-title">{playerT.rivalsTitle}</h2>
+      <ul className="rivals-list">
+        {Array.from({ length: RIVALS }, (_, i) => (
+          <li key={i} className="rival rival-loading">
+            <span className="rival-who">
+              <span className="shimmer-face" />
+              <span className="rival-name shimmer-line">&nbsp;</span>
+              <small className="rival-xp shimmer-line">&nbsp;</small>
+            </span>
+            <span className="rival-challenge shimmer-pill">&nbsp;</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

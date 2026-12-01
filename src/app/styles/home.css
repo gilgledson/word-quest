@@ -2056,3 +2056,85 @@
     display: none;
   }
 }
+
+/* ===== Shimmer de carregamento (banner do vídeo e card da liga) =====
+   O vídeo premiado e a posição/rivais da liga chegam alguns segundos depois de abrir: no lugar
+   deles, blocos com um brilho passando, do mesmo tamanho do conteúdo (nada pula quando chega). */
+@keyframes home-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+.shimmer-line,
+.shimmer-pill,
+.shimmer-face,
+.home-video-card.video-loading
+  :is(.home-card-text strong, .home-card-text small, .home-video-watch) {
+  --shimmer-base: #efe4c8;
+  --shimmer-light: #fbf5e6;
+  border-color: transparent;
+  background: linear-gradient(
+    100deg,
+    var(--shimmer-base) 30%,
+    var(--shimmer-light) 50%,
+    var(--shimmer-base) 70%
+  );
+  background-size: 200% 100%;
+  box-shadow: none;
+  color: transparent;
+  animation: home-shimmer 1.4s linear infinite;
+}
+.shimmer-line {
+  display: inline-block;
+  border-radius: 6px;
+}
+.shimmer-pill {
+  border-radius: 999px;
+}
+.shimmer-face {
+  grid-area: face;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.league-card-loading {
+  width: 9em;
+  height: 1em;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.rival-loading .rival-name {
+  width: 80%;
+}
+.rival-loading .rival-xp {
+  width: 55%;
+}
+/* Banner do vídeo carregando: o mesmo card, com título, texto e botão em shimmer verde. */
+.home-video-card.video-loading
+  :is(.home-card-text strong, .home-card-text small, .home-video-watch) {
+  --shimmer-base: #c4e8bb;
+  --shimmer-light: #ecfbe8;
+  justify-self: start;
+  border-radius: 8px;
+}
+.home-video-card.video-loading .home-video-watch {
+  border-radius: 999px;
+}
+.home-video-card.video-loading .home-video-watch svg {
+  visibility: hidden;
+}
+.home-video-card.video-loading .home-video-art {
+  filter: grayscale(1) opacity(0.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-line,
+  .shimmer-pill,
+  .shimmer-face,
+  .home-video-card.video-loading
+    :is(.home-card-text strong, .home-card-text small, .home-video-watch) {
+    animation: none;
+  }
+}
