@@ -1,0 +1,128 @@
+/** Tela da partida do Construtor: montar a jogada, prévia verde/vermelha, confirmar e o estado salvo. */
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { MatchView } from "../../features/builder/BuilderPage";
+import { tutorialGame } from "../../features/builder/tutorial";
+import { saveGame } from "../../features/builder/localGames";
+import { initialPlayer } from "../../services/repository";
+import { usePlayer } from "../../stores/player";
+import { dawgDict } from "./helpers";
+
+const dict = dawgDict();
+const KEY = "tutorial";
+
+function setup() {
+  const game = tutorialGame("pt", dict.version);
+  usePlayer.setState({
+    player: saveGame(
+      { ...initialPlayer, name: "Ana", sound: false },
+      KEY,
+      game,
+    ),
+  });
+  const Wrapper = () => {
+    const g = usePlayer((s) => s.player.builderGames?.[KEY]);
+    return g ? (
+      <MatchView
+        gameKey={KEY}
+        game={g}
+        dict={dict}
+        lang="pt"
+        fx={false}
+        sound={false}
+      />
+    ) : null;
+  };
+  render(
+    <MemoryRouter>
+      <Wrapper />
+    </MemoryRouter>,
+  );
+}
+const rackBtn = (l: string) =>
+  screen
+    .getAllByRole("button", { name: l })
+    .find((b) => b.closest(".wb-rack"))!;
+const cell = (r: number, c: number) =>
+  screen.getByRole("button", {
+    name: new RegExp(`^Linha ${r + 1}, coluna ${c + 1}:`),
+  });
+const place = (l: string, r: number, c: number) => {
+  fireEvent.click(rackBtn(l));
+  fireEvent.click(cell(r, c));
+};
+
+describe("tela da partida", () => {
+  beforeEach(setup);
+  afterEach(cleanup);
+
+  it("começa com uma letra no centro, 7 na mão e o saco com 9 de 24", () => {
+    expect(cell(3, 3).textContent).toContain("A");
+    expect(document.querySelectorAll(".wb-rack button")).toHaveLength(7);
+    expect(
+      screen.getByRole("status", { name: /Saco de letras: 9 de 24/ }),
+    ).toBeTruthy();
+  });
+
+  it("prévia ao vivo: válida em verde com os pontos; inválida em vermelho e Confirmar desligado", () => {
+    place("C", 3, 2);
+    place("S", 3, 4);
+    place("A", 3, 5);
+    expect(document.querySelector(".wb-preview.ok")?.textContent).toContain(
+      "CASA",
+    );
+    expect(document.querySelector(".wb-preview.ok")?.textContent).toContain(
+      "+6",
+    );
+    const confirm = screen.getByRole("button", {
+      name: "Confirmar",
+    }) as HTMLButtonElement;
+    expect(confirm.disabled).toBe(false);
+    // tira o A (toque na casa devolve à mão) e põe embaixo do S: "SA" vertical? forma CAS + SA
+    fireEvent.click(cell(3, 5));
+    place("R", 4, 4);
+    expect(document.querySelector(".wb-cell.pending.bad")).toBeTruthy();
+    expect(
+      (screen.getByRole("button", { name: "Confirmar" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
+  });
+
+  it("pode deixar uma letra solta no meio da montagem (sem erro antes da hora)", () => {
+    place("C", 0, 0);
+    expect(cell(0, 0).textContent).toContain("C");
+    expect(document.querySelector(".wb-preview.bad")?.textContent).toMatch(
+      /Ligue a palavra/,
+    );
+  });
+
+  it("confirmar salva o estado oficial, repõe a mão e passa a vez", async () => {
+    place("C", 3, 2);
+    place("S", 3, 4);
+    place("A", 3, 5);
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
+    });
+    const g = usePlayer.getState().player.builderGames![KEY];
+    expect(g.state.rev).toBe(1);
+    expect(g.state.scores[0]).toBe(6);
+    expect(g.state.racks[0]).toHaveLength(7);
+    expect(g.state.bag).toHaveLength(6);
+    expect(g.state.turn).toBe(1);
+    expect(g.tutorialStep).toBe(2);
+  });
+
+  it("desfazer devolve tudo à mão sem gastar a vez", () => {
+    place("C", 3, 2);
+    fireEvent.click(screen.getByRole("button", { name: "Desfazer" }));
+    expect(document.querySelectorAll(".wb-rack button")).toHaveLength(7);
+    expect(usePlayer.getState().player.builderGames![KEY].state.rev).toBe(0);
+  });
+});

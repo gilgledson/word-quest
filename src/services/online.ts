@@ -28,6 +28,9 @@ export interface Challenge {
   name: string;
   avatar: string;
   frame?: string;
+  /** Desafio do Construtor de Palavras (sem: Palavras Cruzadas, como os antigos). */
+  mode?: "builder";
+  preset?: string;
   at: number;
 }
 

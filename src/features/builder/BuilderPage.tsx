@@ -32,9 +32,12 @@ import {
 } from "../../game/builder/game";
 import { hasAnyMove } from "../../game/builder/movegen";
 import type { LocalBuilderGame } from "../../game/builder/progress";
-import type { BuilderLang, Tile } from "../../game/builder/types";
+import type { BuilderLang, Placement, Tile } from "../../game/builder/types";
+import type { OpponentProfile } from "../../game/opponents";
+import type { FrameId } from "../../game/frames";
 import { maps } from "../../data/catalog";
 import { opponentById, OPPONENTS } from "../../game/opponents";
+import { rivalProfile } from "../../game/online";
 import { avatarOf } from "../../game/avatars";
 import { currentFrame } from "../../game/frames";
 import { lang as currentLang } from "../../i18n";
@@ -131,13 +134,31 @@ function BuilderMatch({
   );
 }
 
-function MatchView({
+/**
+ * Partida online: as ações vão para as Cloud Functions (validação definitiva lá); o estado chega
+ * pelo Realtime Database. A tela é a mesma da partida offline.
+ */
+export interface OnlineDriver {
+  act: (
+    type: "play" | "pass" | "exchange" | "resign",
+    payload?: { placements?: Placement[]; tileIds?: string[] },
+  ) => Promise<{ ok: true } | { ok: false; error: string }>;
+  rival: { face: OpponentProfile; name: string; frame?: FrameId };
+  /** Prêmio resgatado do servidor (null enquanto não chegou). */
+  pay: { coins: number; xp: number } | null;
+  backTo: string;
+  /** Chave para lembrar o aviso de fase final neste aparelho. */
+  key: string;
+}
+
+export function MatchView({
   gameKey,
   game,
   dict,
   lang,
   fx,
   sound,
+  online,
 }: {
   gameKey: string;
   game: LocalBuilderGame;
@@ -145,6 +166,7 @@ function MatchView({
   lang: BuilderLang;
   fx: boolean;
   sound: boolean;
+  online?: OnlineDriver;
 }) {
   const player = usePlayer((s) => s.player);
   const update = usePlayer((s) => s.update);
@@ -153,7 +175,12 @@ function MatchView({
   const solo = s.config.players === 1;
   const mine = s.status === "playing" && s.turn === me;
   const rack = s.racks[me];
-  const rival = opponentById(game.opponent) ?? OPPONENTS[0];
+  const rival =
+    online?.rival.face ??
+    (game.rivalSeat
+      ? rivalProfile({ uid: "", ...game.rivalSeat })
+      : (opponentById(game.opponent) ?? OPPONENTS[0]));
+  const [sending, setSending] = useState(false);
   const level = game.levelId ? builderLevelById(game.levelId) : undefined;
   const world = level ? maps.find((m) => m.id === level.world) : undefined;
   const tutorial = game.kind === "tutorial";
@@ -216,6 +243,22 @@ function MatchView({
     save({ ...game, ...extra, state: r.state });
     return true;
   };
+  /** Online: manda a ação ao servidor; o estado novo chega pela assinatura. */
+  const send = async (
+    type: Parameters<OnlineDriver["act"]>[0],
+    payload?: Parameters<OnlineDriver["act"]>[1],
+  ) => {
+    if (!online || sending) return false;
+    setSending(true);
+    const r = await online.act(type, payload).finally(() => setSending(false));
+    if (!r.ok) {
+      setMessage(BT.errors[r.error] ?? BT.checkLetters);
+      playSfx(sound, "wrong");
+      return false;
+    }
+    setMessage("");
+    return true;
+  };
 
   // --- ações do jogador ---
   const placeAt = (tileId: string, cell: string | null) => {
@@ -266,7 +309,16 @@ function MatchView({
       }
       return a;
     });
-  const confirmMove = () => {
+  const confirmMove = async () => {
+    if (online) {
+      // prévia local já conferiu; a validação definitiva é no servidor
+      if (await send("play", { placements })) {
+        playSfx(sound, "word");
+        buzz(fx, "word");
+        setPending({});
+      }
+      return;
+    }
     const r = play(s, me, placements, dict, { canPlay: canPlayFor });
     if (!r.ok) {
       setMessage(BT.errors[r.error] ?? BT.checkLetters);
@@ -290,15 +342,25 @@ function MatchView({
   const doPass = () => {
     if (!window.confirm(BT.passAsk)) return;
     setPending({});
-    commit(pass(s, me, { canPlay: canPlayFor }));
+    if (online) void send("pass");
+    else commit(pass(s, me, { canPlay: canPlayFor }));
     playSfx(sound, "pass");
   };
   const doResign = () => {
     if (!window.confirm(BT.resignAsk)) return;
-    commit(resign(s, me));
+    if (online) void send("resign");
+    else commit(resign(s, me));
   };
-  const doExchange = () => {
+  const doExchange = async () => {
     if (!exchanging) return;
+    if (online) {
+      if (await send("exchange", { tileIds: exchanging })) {
+        setExchanging(null);
+        setPending({});
+        playSfx(sound, "swap");
+      }
+      return;
+    }
     const r = exchange(s, me, exchanging, { canPlay: canPlayFor });
     if (!r.ok) {
       setMessage(BT.errors[r.error]);
@@ -313,7 +375,7 @@ function MatchView({
   // --- vez do rival (bot local): só a visão dele, mesmo motor de validação ---
   const botBusy = useRef(-1);
   useEffect(() => {
-    if (s.status !== "playing" || solo || s.turn === me) return;
+    if (online || s.status !== "playing" || solo || s.turn === me) return;
     if (botBusy.current === s.rev) return;
     botBusy.current = s.rev;
     setThinking(true);
@@ -361,7 +423,7 @@ function MatchView({
 
   // --- relógio da vez (Casual com relógio): tempo esgotado conta como passar ---
   useEffect(() => {
-    if (!mine || !s.config.turnSeconds) return;
+    if (online || !mine || !s.config.turnSeconds) return;
     const id = window.setTimeout(() => {
       setPending({});
       commit(timeoutPass(s, me, { canPlay: canPlayFor }));
@@ -373,16 +435,34 @@ function MatchView({
   // --- fase final: aviso curto, uma vez por partida ---
   useEffect(() => {
     if (!s.finalPhase || game.finalAnnounced || s.status !== "playing") return;
+    if (online) {
+      // online: lembra neste aparelho (o aviso não é estado da partida)
+      const k = `wq-final-${online.key}`;
+      try {
+        if (localStorage.getItem(k)) return;
+        localStorage.setItem(k, "1");
+      } catch {
+        /* sem localStorage: mostra mesmo assim */
+      }
+    } else save({ ...game, finalAnnounced: true });
     setFinalNotice(true);
-    save({ ...game, finalAnnounced: true });
     const id = window.setTimeout(() => setFinalNotice(false), 1800);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.finalPhase]);
 
   // --- fim: paga uma vez só (settled no mesmo update) ---
-  const pay = settlementOf(game, player);
+  const pay = online
+    ? { coins: online.pay?.coins ?? 0, stars: 0, record: false }
+    : settlementOf(game, player);
   useEffect(() => {
+    if (online) {
+      if (s.status !== "finished") return;
+      const out = outcomeOf(s, me);
+      if (out === "win") void celebrate(fx);
+      playSfx(sound, out === "loss" ? "lose" : out === "draw" ? "draw" : "win");
+      return;
+    }
     if (s.status !== "finished" || game.settled) return;
     const out = outcomeOf(s, me);
     if (pay.coins > 0) coinSource("partida");
@@ -401,8 +481,8 @@ function MatchView({
   const rackTiles = order
     .map((id) => byId.get(id))
     .filter((t): t is Tile => !!t && !pending[t.id]);
-  const canConfirm = mine && !!analysis && !analysis.error;
-  const rivalName = rival.name;
+  const canConfirm = mine && !!analysis && !analysis.error && !sending;
+  const rivalName = online?.rival.name ?? rival.name;
   const turnText = solo
     ? BT.soloTurn
     : s.status !== "playing"
@@ -430,7 +510,7 @@ function MatchView({
       : step === 2
         ? BT.tut2
         : step === 3
-          ? BT.tut3
+          ? `${BT.tut3} ${BT.tut4}`
           : s.status === "finished"
             ? BT.tut5
             : BT.tut4
@@ -438,7 +518,8 @@ function MatchView({
   const outcome = outcomeOf(s, me);
   const result = outcome === "solo" ? "win" : outcome;
   const backTo =
-    game.kind === "adventure" ? (world?.path ?? "/map") : "/casual";
+    online?.backTo ??
+    (game.kind === "adventure" ? (world?.path ?? "/map") : "/casual");
   const nextLevel =
     game.kind === "adventure" && outcome === "win" && level
       ? builderLevels().find((l) => l.number === level.number + 1)
@@ -526,6 +607,7 @@ function MatchView({
               score: s.scores[1 - me],
               mood: thinking ? "thinking" : "neutral",
               moodKey: s.rev,
+              frame: online?.rival.frame,
             }}
             turn={s.turn === me ? "p" : "ai"}
             finished={s.status === "finished"}
@@ -703,7 +785,7 @@ function MatchView({
           nextRivalId={nextLevel?.opponent}
           daily={false}
           casual={false}
-          online={false}
+          online={!!online}
           backTo={backTo}
           enabled={fx}
           onNext={() => {}}

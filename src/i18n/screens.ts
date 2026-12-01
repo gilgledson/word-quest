@@ -1053,7 +1053,7 @@ export const creditsT = texts({
     vocabBefore: "As palavras vêm de uma lista derivada do ",
     vocabName: "VERO",
     vocabAfter:
-      " (Verificador Ortográfico Livre, pt_BR, versão 3.2, 2013), de Raimundo Santos Moura e da comunidade do LibreOffice (github.com/LibreOffice/dictionaries). Licenças: LGPLv3 e Mozilla Public License. Copyright © 2006–2013 Raimundo Santos Moura. As pistas foram escritas para o jogo.",
+      " (Verificador Ortográfico Livre, pt_BR, versão 3.2, 2013), de Raimundo Santos Moura e da comunidade do LibreOffice (github.com/LibreOffice/dictionaries). Licenças: LGPLv3 e Mozilla Public License. Copyright © 2006–2013 Raimundo Santos Moura. As pistas foram escritas para o jogo. O Construtor de Palavras valida com o VERO (português), o RLA-ES de Santiago Bosio e colaboradores (espanhol; GPLv3, LGPLv3 ou MPL 1.1) e o ENABLE (inglês; domínio público), distribuídos como arquivos de dados à parte (fonte: github.com/LibreOffice/dictionaries).",
     music: "Música",
     musicText:
       "“Where the River Bends”: faixa gerada com inteligência artificial (o arquivo traz credenciais de conteúdo C2PA da Google).",
@@ -1077,7 +1077,8 @@ export const creditsT = texts({
     vocabBefore: "The words are checked against ",
     vocabName:
       "ENABLE (Enhanced North American Benchmark Lexicon), public domain",
-    vocabAfter: ". The clues were written for the game.",
+    vocabAfter:
+      ". The clues were written for the game. Word Builder also uses VERO (Portuguese, LGPLv3/MPL) and RLA-ES by Santiago Bosio and contributors (Spanish, GPLv3/LGPLv3/MPL 1.1), shipped as separate data files (source: github.com/LibreOffice/dictionaries).",
     music: "Music",
     musicText:
       "“Where the River Bends”: track made with artificial intelligence (the file carries Google's C2PA content credentials).",
@@ -1101,7 +1102,8 @@ export const creditsT = texts({
     vocabBefore: "Las palabras se verifican con ",
     vocabName:
       "ENABLE (Enhanced North American Benchmark Lexicon), de dominio público",
-    vocabAfter: ". Las pistas se escribieron para el juego.",
+    vocabAfter:
+      ". Las pistas se escribieron para el juego. El Constructor de Palabras usa RLA-ES de Santiago Bosio y colaboradores (español; GPLv3, LGPLv3 o MPL 1.1) y VERO (portugués; LGPLv3/MPL), distribuidos como archivos de datos aparte (fuente: github.com/LibreOffice/dictionaries).",
     music: "Música",
     musicText:
       "“Where the River Bends”: pista creada con inteligencia artificial (el archivo incluye credenciales de contenido C2PA de Google).",

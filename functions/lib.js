@@ -167,6 +167,10 @@ export function challengeIndex(before, after) {
           name: nameOf(after.host),
           avatar: after.host?.avatar ?? "jogador",
           ...(after.host?.frame ? { frame: after.host.frame } : {}),
+          // Construtor de Palavras: o card do desafio mostra a modalidade e abre a tela certa.
+          ...(after.mode === "builder"
+            ? { mode: "builder", preset: after.preset ?? "normal" }
+            : {}),
           at: after.createdAt ?? 0,
         },
       },

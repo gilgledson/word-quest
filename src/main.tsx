@@ -74,6 +74,28 @@ function BuilderGameRoute() {
     </Suspense>
   );
 }
+const BuilderSearch = lazy(() =>
+  import("./features/builder/OnlineBuilder").then((m) => ({
+    default: m.BuilderSearch,
+  })),
+);
+const BuilderOnline = lazy(() =>
+  import("./features/builder/OnlineBuilder").then((m) => ({
+    default: m.BuilderOnlineGame,
+  })),
+);
+function BuilderLazy({ view }: { view: "search" | "online" }) {
+  const { pathname, search } = useLocation();
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      {view === "search" ? (
+        <BuilderSearch key={pathname + search} />
+      ) : (
+        <BuilderOnline key={pathname} />
+      )}
+    </Suspense>
+  );
+}
 function BuilderSetupRoute() {
   return (
     <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
@@ -251,6 +273,14 @@ function App() {
                   />
                   <Route path="online/:code" element={<OnlineRoute match />} />
                   <Route path="construtor" element={<BuilderSetupRoute />} />
+                  <Route
+                    path="construtor/online/buscar"
+                    element={<BuilderLazy view="search" />}
+                  />
+                  <Route
+                    path="construtor/online/:code"
+                    element={<BuilderLazy view="online" />}
+                  />
                   <Route
                     path="construtor/:key"
                     element={<BuilderGameRoute />}

@@ -23,7 +23,7 @@
     "rooms": {
       "$code": {
         ".read": "auth != null",
-        ".write": "auth != null && (!data.exists() || data.child('host/uid').val() === auth.uid || data.child('guest/uid').val() === auth.uid || (!data.child('guest').exists() && data.child('status').val() === 'waiting' && (!data.child('invite').exists() || data.child('invite/uid').val() === auth.uid)))",
+        ".write": "(auth != null && (!data.exists() || data.child('host/uid').val() === auth.uid || data.child('guest/uid').val() === auth.uid || (!data.child('guest').exists() && data.child('status').val() === 'waiting' && (!data.child('invite').exists() || data.child('invite/uid').val() === auth.uid)))) && data.child('mode').val() !== 'builder' && newData.child('mode').val() !== 'builder'",
         ".validate": "$code.matches(/^[A-Z2-9]{6}$/) && newData.hasChildren(['code', 'puzzleId', 'host', 'status', 'rev', 'state'])",
         "state": {
           ".validate": "newData.isString() && newData.val().length < 60000"
@@ -44,7 +44,9 @@
           }
         }
       },
-      ".indexOn": ["status"]
+      ".indexOn": [
+        "status"
+      ]
     },
     "challenges": {
       "$uid": {
@@ -185,6 +187,14 @@
         },
         "$other": {
           ".validate": false
+        },
+        "caps": {
+          "builder": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       }
     },
@@ -239,6 +249,22 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid"
       }
+    },
+    "builderGames": {
+      "$code": {
+        "public": {
+          ".read": "auth != null && (data.child('seats/0').val() === auth.uid || data.child('seats/1').val() === auth.uid)"
+        },
+        "players": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid"
+          }
+        }
+      }
+    },
+    "builderLobby": {
+      ".read": false,
+      ".write": false
     }
   }
 }

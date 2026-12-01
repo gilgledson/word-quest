@@ -551,3 +551,72 @@
   color: #fff;
   box-shadow: 0 2px 0 #0f56b3;
 }
+
+/* --- Casual: entrada do Construtor --- */
+.online-entry.builder-entry {
+  text-align: left;
+}
+.online-entry.builder-entry span {
+  display: grid;
+  gap: 2px;
+}
+.online-entry.builder-entry small {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* --- bottom sheet de modalidade (Jogar agora) --- */
+.mode-sheet-backdrop {
+  place-items: end center;
+  padding: 0;
+}
+.mode-sheet {
+  width: min(100%, 460px);
+  display: grid;
+  gap: 10px;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: #fffaf0;
+  border: 3px solid #f2d68f;
+  border-bottom: none;
+  box-shadow: 0 -4px 0 #d6b86c;
+  color: #243657;
+}
+.mode-sheet h2 {
+  font-size: 20px;
+  text-align: center;
+  margin: 0;
+}
+.mode-option {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 6px 10px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 18px;
+  background: #fff;
+  border: 2px solid #ecd28f;
+}
+.mode-option > svg {
+  width: 30px;
+  height: 30px;
+  color: #1678ee;
+}
+.mode-option b {
+  font-size: 16px;
+}
+.mode-option p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5f6f52;
+}
+.mode-option .wb-choice,
+.mode-option > .button {
+  grid-column: 1 / -1;
+}
+.mode-option .wb-choice small {
+  font-weight: 700;
+  opacity: 0.8;
+}

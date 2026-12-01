@@ -155,6 +155,9 @@ export const BT = texts({
       "Crie palavras, conecte letras e conquiste mais pontos que seu rival.",
     builderPlay: "Jogar construtor",
     matchType: "Tipo de partida",
+    challengeSend: (n: string) => `Desafiar ${n}`,
+    rivalOutdated:
+      "Seu amigo ainda não tem o Construtor de Palavras. Peça para atualizar o app.",
   },
   en: {
     mode: "Word Builder",
@@ -296,6 +299,9 @@ export const BT = texts({
     builderText: "Make words, connect letters and outscore your rival.",
     builderPlay: "Play builder",
     matchType: "Game length",
+    challengeSend: (n: string) => `Challenge ${n}`,
+    rivalOutdated:
+      "Your friend doesn't have Word Builder yet. Ask them to update the app.",
   },
   es: {
     mode: "Constructor de Palabras",
@@ -438,5 +444,8 @@ export const BT = texts({
     builderText: "Crea palabras, conecta letras y supera a tu rival.",
     builderPlay: "Jugar constructor",
     matchType: "Tipo de partida",
+    challengeSend: (n: string) => `Desafiar a ${n}`,
+    rivalOutdated:
+      "Tu amigo aún no tiene el Constructor de Palabras. Pídele que actualice la app.",
   },
 });

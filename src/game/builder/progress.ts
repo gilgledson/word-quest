@@ -5,7 +5,7 @@
 import type { BuilderState, PresetId } from "./types";
 
 export type BuilderKind =
-  "adventure" | "casual" | "solo" | "tutorial" | "online-bot";
+  "adventure" | "casual" | "solo" | "tutorial" | "online-bot" | "online";
 
 /** Partida offline guardada (volta exatamente onde parou ao reabrir o app). */
 export interface LocalBuilderGame {
@@ -25,6 +25,8 @@ export interface LocalBuilderGame {
   settled?: boolean;
   /** Tutorial: etapa atual (1..5). */
   tutorialStep?: number;
+  /** Busca online que caiu para o bot: nome e avatar mostrados no lugar do rival do jogo. */
+  rivalSeat?: { name: string; avatar: string };
 }
 
 export interface BuilderStats {

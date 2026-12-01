@@ -64,6 +64,11 @@ fs.writeFileSync(
   path.join(hostDir, "manifest.json"),
   JSON.stringify(manifest, null, 2) + "\n",
 );
+// A Function começa partidas novas com esta versão e mantém as antigas (os .dawg não são apagados).
+fs.writeFileSync(
+  path.join(fnDir, `${lang}.json`),
+  JSON.stringify(manifest, null, 2) + "\n",
+);
 console.log(
   `${lang}: ${sorted.length} palavras → ${(bytes.length / 1e6).toFixed(2)} MB (${version}) em ${((Date.now() - started) / 1000).toFixed(1)} s`,
 );
