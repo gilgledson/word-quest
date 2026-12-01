@@ -44,17 +44,17 @@ const base = (coins = 0, patch: Partial<Player> = {}): Player => ({
 });
 
 describe("Regras dos tabuleiros", () => {
-  it("4 temas do mockup, de 300 a 800 moedas, cada um com moldura; a Vila usa o cenário de sempre", () => {
+  it("4 temas do mockup, de 200 a 550 moedas, cada um com moldura; a Vila usa o cenário de sempre", () => {
     expect(BOARD_IDS).toEqual(["vila", "floresta", "deserto", "reino"]);
     expect(BOARD_IDS.map((id) => BOARD_PRICES[id])).toEqual([
-      300, 450, 600, 800,
+      200, 300, 400, 550,
     ]);
     expect(boardArt("reino")).toBe("/art/tabuleiros/temas/reino.webp");
     expect(BOARD_SCENERY.vila).toBeUndefined();
     expect(BOARD_SCENERY.deserto).toBe("/art/mundos/deserto.webp");
   });
   it("comprar desconta, guarda e já usa; sem moedas ou já comprado, nada muda", () => {
-    const p = buyBoard(base(500), "floresta");
+    const p = buyBoard(base(350), "floresta");
     expect(p).toMatchObject({
       coins: 50,
       boards: ["floresta"],
@@ -62,7 +62,7 @@ describe("Regras dos tabuleiros", () => {
     });
     expect(currentBoard(p)).toBe("floresta");
     expect(buyBoard(p, "floresta")).toBe(p);
-    const poor = base(100);
+    const poor = base(150);
     expect(buyBoard(poor, "vila")).toBe(poor);
   });
   it("só usa o que comprou; undefined volta ao tabuleiro padrão", () => {
@@ -99,22 +99,22 @@ describe("Aba Tabuleiros da loja", () => {
     );
   };
   it("mostra os 4, compra, passa a usar e mede; dá para voltar ao padrão", () => {
-    open(500);
+    open(350);
     expect(screen.getByRole("tab", { name: "Tabuleiros" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
     const list = screen.getByRole("list", { name: "Tabuleiros" });
     expect(list.querySelectorAll("li")).toHaveLength(4);
-    // Sem moedas para o Deserto (600).
+    // Sem moedas para o Deserto (400).
     expect(
       screen.getByRole("button", {
-        name: "Comprar o tabuleiro Deserto por 600 moedas",
+        name: "Comprar o tabuleiro Deserto por 400 moedas",
       }),
     ).toBeDisabled();
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Comprar o tabuleiro Floresta por 450 moedas",
+        name: "Comprar o tabuleiro Floresta por 300 moedas",
       }),
     );
     expect(usePlayer.getState().player).toMatchObject({
@@ -123,7 +123,7 @@ describe("Aba Tabuleiros da loja", () => {
     });
     expect(tracked).toContainEqual({
       name: "board_bought",
-      params: expect.objectContaining({ board: "floresta", price: 450 }),
+      params: expect.objectContaining({ board: "floresta", price: 300 }),
     });
     expect(screen.getByRole("status")).toHaveTextContent(
       "Tabuleiro Floresta comprado e em uso!",

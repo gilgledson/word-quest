@@ -57,8 +57,8 @@ describe("presentes (regras)", () => {
   });
   it("custa o mesmo que na loja e só sai com moedas suficientes", () => {
     expect(giftPrice(coins)).toBe(100);
-    expect(giftPrice(frame)).toBe(400);
-    expect(giftPrice({ kind: "board", item: "reino", msg: 0 })).toBe(800);
+    expect(giftPrice(frame)).toBe(260);
+    expect(giftPrice({ kind: "board", item: "reino", msg: 0 })).toBe(550);
     expect(payGift({ coins: 150 }, coins).coins).toBe(50);
     expect(payGift({ coins: 50 }, coins).coins).toBe(50);
   });
@@ -69,8 +69,8 @@ describe("presentes (regras)", () => {
     expect(first.player.frame).toBe("bronze");
     expect(first.converted).toBe(0);
     const again = openGift(first.player, frame);
-    expect(again.player.coins).toBe(410);
-    expect(again.converted).toBe(400);
+    expect(again.player.coins).toBe(270);
+    expect(again.converted).toBe(260);
     expect(openGift(p, coins).player.coins).toBe(110);
   });
 });
@@ -199,16 +199,16 @@ describe("presentes (telas)", () => {
     const sheet = screen.getByRole("dialog", { name: "Presente para Bia" });
     fireEvent.click(within(sheet).getByRole("tab", { name: "Molduras" }));
     fireEvent.click(
-      within(sheet).getByRole("button", { name: "Lava do Vulcão, 400 moedas" }),
+      within(sheet).getByRole("button", { name: "Lava do Vulcão, 260 moedas" }),
     );
     fireEvent.click(within(sheet).getByLabelText("Valeu pelo duelo!"));
     fireEvent.click(
-      within(sheet).getByRole("button", { name: "Enviar por 400 moedas" }),
+      within(sheet).getByRole("button", { name: "Enviar por 260 moedas" }),
     );
     expect(
       await within(sheet).findByText(/Presente enviado! Bia vai receber/),
     ).toBeInTheDocument();
-    expect(usePlayer.getState().player.coins).toBe(100);
+    expect(usePlayer.getState().player.coins).toBe(240);
     const [gift] = [...mem.gifts.get("bia")!.values()];
     expect(gift).toMatchObject({ kind: "frame", item: "lava", msg: 2 });
   });
@@ -277,10 +277,10 @@ describe("presentes (telas)", () => {
     const sheet = screen.getByRole("dialog", { name: "Presente para Bia" });
     fireEvent.click(within(sheet).getByRole("tab", { name: "Tabuleiros" }));
     fireEvent.click(
-      within(sheet).getByRole("button", { name: "Reino, 800 moedas" }),
+      within(sheet).getByRole("button", { name: "Reino, 550 moedas" }),
     );
     expect(
-      within(sheet).getByRole("button", { name: /Faltam 680 moedas/ }),
+      within(sheet).getByRole("button", { name: /Faltam 430 moedas/ }),
     ).toBeDisabled();
   });
 

@@ -40,7 +40,7 @@ export const PLAYER_AVATARS: PlayerAvatar[] = [
 /**
  * Avatares premium: comprados com moedas na loja (aba Perfil), com os mesmos seis humores. Ficam
  * fora de `PLAYER_AVATARS` (a lista gratuita, usada também nos rivais da procura); `avatarOf` os
- * reconhece. Pedidos pelo dono em 27/11/2026: femininos e masculinos, de 600 a 1.000 moedas.
+ * reconhece. Pedidos pelo dono em 27/11/2026: femininos e masculinos (hoje de 400 a 650 moedas; preços baixados em 1/12/2026).
  */
 export const PREMIUM_AVATARS: PlayerAvatar[] = [
   avatar("viking"),
@@ -90,32 +90,32 @@ export const ALL_PREMIUM_AVATARS = [
   ...CHRISTMAS_AVATARS,
 ];
 export const AVATAR_PRICES: Record<string, number> = {
-  viking: 600,
-  guerreira: 600,
-  ninja: 700,
-  samurai: 700,
-  mago: 800,
-  feiticeira: 800,
-  rei: 1000,
-  rainha: 1000,
-  criquete: 600,
-  holi: 600,
-  diwali: 700,
-  dancarina: 800,
-  maraja: 1000,
-  marani: 1000,
-  bollywood: 800,
-  diva: 800,
-  espacial: 900,
-  chai: 600,
-  citara: 700,
-  kabaddi: 600,
-  papainoel: 500,
-  mamaenoel: 500,
-  duende: 500,
-  duenda: 500,
-  boneco: 500,
-  rena: 500,
+  viking: 400,
+  guerreira: 400,
+  ninja: 450,
+  samurai: 450,
+  mago: 500,
+  feiticeira: 500,
+  rei: 650,
+  rainha: 650,
+  criquete: 400,
+  holi: 400,
+  diwali: 450,
+  dancarina: 500,
+  maraja: 650,
+  marani: 650,
+  bollywood: 500,
+  diva: 500,
+  espacial: 600,
+  chai: 400,
+  citara: 450,
+  kabaddi: 400,
+  papainoel: 300,
+  mamaenoel: 300,
+  duende: 300,
+  duenda: 300,
+  boneco: 300,
+  rena: 300,
 };
 export const isPremiumAvatar = (id: string) => id in AVATAR_PRICES;
 

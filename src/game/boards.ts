@@ -11,10 +11,10 @@ export type BoardId = (typeof BOARD_IDS)[number];
 
 /** Preço de cada tabuleiro em moedas (os do mockup). */
 export const BOARD_PRICES: Record<BoardId, number> = {
-  vila: 300,
-  floresta: 450,
-  deserto: 600,
-  reino: 800,
+  vila: 200,
+  floresta: 300,
+  deserto: 400,
+  reino: 550,
 };
 
 /** Cenário de fundo da partida com o tema (a Vila usa o cenário de sempre). */
