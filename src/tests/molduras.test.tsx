@@ -56,12 +56,12 @@ const base = (coins = 0, patch: Partial<Player> = {}): Player => ({
 });
 
 describe("Regras das molduras", () => {
-  it("22 molduras (8 clássicas, 8 rústicas e 6 de Natal) de 150 a 500 moedas, cada uma com arte e o furo medido", () => {
+  it("22 molduras (8 clássicas, 8 rústicas e 6 de Natal) de 100 a 330 moedas, cada uma com arte e o furo medido", () => {
     expect(FRAME_IDS).toHaveLength(22);
     expect(new Set(FRAME_IDS).size).toBe(22);
-    for (const id of CHRISTMAS_FRAMES) expect(FRAME_PRICES[id]).toBe(300);
-    expect(FRAME_PRICES.bronze).toBe(150);
-    expect(FRAME_PRICES.lendaria).toBe(500);
+    for (const id of CHRISTMAS_FRAMES) expect(FRAME_PRICES[id]).toBe(200);
+    expect(FRAME_PRICES.bronze).toBe(100);
+    expect(FRAME_PRICES.lendaria).toBe(330);
     for (const id of FRAME_IDS) {
       expect(frameArt(id)).toBe(`/art/molduras/${id}.webp`);
       expect(FRAME_HOLE[id]).toBeGreaterThan(0.3);
@@ -70,11 +70,11 @@ describe("Regras das molduras", () => {
   });
   it("comprar desconta as moedas e já passa a usar; sem moedas ou repetida, nada muda", () => {
     const p = buyFrame(base(400), "prata");
-    expect(p.coins).toBe(200);
+    expect(p.coins).toBe(270);
     expect(p.frames).toEqual(["prata"]);
     expect(currentFrame(p)).toBe("prata");
     expect(buyFrame(p, "prata")).toBe(p);
-    const poor = base(100);
+    const poor = base(90);
     expect(buyFrame(poor, "bronze")).toBe(poor);
   });
   it("só usa moldura que tem; tirar deixa sem nenhuma; moldura desconhecida não vale", () => {
@@ -154,16 +154,16 @@ describe("Loja em 3 abas", () => {
     // Sem moedas para a Lendária: o botão diz quanto falta.
     expect(
       screen.getByRole("button", {
-        name: "Comprar a moldura Lendária por 500 moedas",
+        name: "Comprar a moldura Lendária por 330 moedas",
       }),
     ).toBeDisabled();
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Comprar a moldura Prata com estrelinhas por 200 moedas",
+        name: "Comprar a moldura Prata com estrelinhas por 130 moedas",
       }),
     );
     const p = usePlayer.getState().player;
-    expect(p.coins).toBe(100);
+    expect(p.coins).toBe(170);
     expect(currentFrame(p)).toBe("prata");
     expect(screen.getByText("Em uso")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
@@ -171,7 +171,7 @@ describe("Loja em 3 abas", () => {
     );
     expect(tracked.find((e) => e.name === "frame_bought")?.params).toEqual({
       frame: "prata",
-      price: 200,
+      price: 130,
     });
     // Tirar a moldura.
     fireEvent.click(screen.getByRole("button", { name: "Tirar moldura" }));
@@ -186,7 +186,7 @@ describe("Loja em 3 abas", () => {
 });
 
 describe("Avatares premium", () => {
-  it("8 premium de 600 a 1.000 moedas, fora da lista gratuita, mas reconhecidos", () => {
+  it("8 premium de 400 a 650 moedas, fora da lista gratuita, mas reconhecidos", () => {
     expect(PREMIUM_AVATARS.map((a) => a.id)).toEqual([
       "viking",
       "guerreira",
@@ -200,9 +200,9 @@ describe("Avatares premium", () => {
     const heroes = [...PREMIUM_AVATARS, ...INDIA_AVATARS].map(
       (a) => AVATAR_PRICES[a.id],
     );
-    expect(Math.min(...heroes)).toBe(600);
-    for (const a of CHRISTMAS_AVATARS) expect(AVATAR_PRICES[a.id]).toBe(500);
-    expect(Math.max(...Object.values(AVATAR_PRICES))).toBe(1000);
+    expect(Math.min(...heroes)).toBe(400);
+    for (const a of CHRISTMAS_AVATARS) expect(AVATAR_PRICES[a.id]).toBe(300);
+    expect(Math.max(...Object.values(AVATAR_PRICES))).toBe(650);
     expect(PLAYER_AVATARS.some((a) => a.id === "viking")).toBe(false);
     expect(avatarOf("rainha").id).toBe("rainha");
     expect(avatarOf("rainha").name).toBe("Rainha");
@@ -215,7 +215,7 @@ describe("Avatares premium", () => {
       expect(AVATAR_PRICES[a.id]).toBeGreaterThan(0);
   });
   it("comprar desconta e passa a usar; só aparece para escolher depois de comprado", () => {
-    const p = base(700);
+    const p = base(450);
     expect(pickableAvatars(p).some((a) => a.id === "ninja")).toBe(false);
     expect(buyAvatar(base(100), "viking").avatars).toBeUndefined();
     const bought = buyAvatar(p, "ninja");
@@ -233,7 +233,7 @@ describe("Avatares premium", () => {
     expect(merged.avatars?.sort()).toEqual(["rei", "viking"]);
   });
   it("na loja, comprar um avatar premium o coloca em uso e mede", () => {
-    usePlayer.setState({ player: base(650), ready: true });
+    usePlayer.setState({ player: base(450), ready: true });
     render(
       <MemoryRouter initialEntries={["/loja?aba=avatares"]}>
         <Shop />
@@ -254,14 +254,14 @@ describe("Avatares premium", () => {
     expect(screen.queryByRole("group", { name: "Filtrar" })).toBeNull();
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Comprar o avatar Viking por 600 moedas",
+        name: "Comprar o avatar Viking por 400 moedas",
       }),
     );
     const p = usePlayer.getState().player;
     expect(p.avatar).toBe("viking");
     expect(p.coins).toBe(50);
     expect(tracked.find((e) => e.name === "avatar_bought")?.params).toEqual(
-      expect.objectContaining({ avatar: "viking", price: 600 }),
+      expect.objectContaining({ avatar: "viking", price: 400 }),
     );
   });
 });
