@@ -94,8 +94,7 @@ const keep = (w) => {
     s.length >= 2 &&
     s.length <= MAX &&
     /^[a-zñ]+$/.test(s) &&
-    !BLOCKED.has(s) &&
-    !ABBREV.has(s)
+    !BLOCKED.has(s)
   )
     words.add(s.toUpperCase());
 };
@@ -104,18 +103,24 @@ const lines = fs
   .replace(/^﻿/, "")
   .split("\n")
   .slice(1);
-/** Abreviações do dicionário ("fev.", "adj."): a mesma forma sem o ponto não é palavra. */
+/**
+ * Abreviações do dicionário ("fev.", "adj."). Só sai a forma SEM ponto que é idêntica à abreviação
+ * e não tem regras de flexão ("fev", "jan"); palavras de verdade com a mesma grafia sem acento
+ * continuam ("pé" × "pe.", "sol/…" × "sol.", "pá" × "pa.").
+ */
 const ABBREV = new Set(
   NO_ABBREV
     ? lines
         .map((l) => l.trim().split("/")[0])
         .filter((w) => /^[^.\s]+\.$/.test(w))
-        .map((w) => strip(w.slice(0, -1)).toLowerCase())
+        .map((w) => w.slice(0, -1).toLowerCase())
     : [],
 );
 for (const line of lines) {
   const [stem, flagText = ""] = line.trim().split("/");
   if (!stem || stem !== stem.toLowerCase()) continue; // maiúscula = nome próprio/sigla
+  // abreviação sem o ponto e sem flexões (ex.: "fev"): não é palavra
+  if (!flagText && ABBREV.has(stem)) continue;
   const flags = [...flagText];
   keep(stem);
   const suffixed = [];

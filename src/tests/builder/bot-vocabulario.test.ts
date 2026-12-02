@@ -87,10 +87,36 @@ describe("dicionário do jogador (pt)", () => {
   it.skipIf(!full)(
     "abreviações e siglas sem vogal não valem; palavras de verdade sim",
     () => {
-      for (const w of ["FEV", "JAN", "SEG", "ADJ", "ABR", "KM", "CM"])
+      for (const w of ["FEV", "JAN", "ADJ", "ABR", "NOV", "SR", "KM", "CM"])
         expect(full!.has(w), w).toBe(false);
       for (const w of ["CASA", "GELO", "FEVEREIRO", "JANELA"])
         expect(full!.has(w), w).toBe(true);
     },
   );
+
+  it.skipIf(!full)(
+    "palavras curtas do dia a dia (acentuadas ou não) valem",
+    () => {
+      const short =
+        "pé pés pá pás fé chá dó só já lá cá nó pó nu mãe pai sol sóis mar avó avô ré má mão pão céu véu ar ao as os de do da em no na um eu tu ele ela me te se lhe vê lê dá ri ir ser ter ver mel sal lua rio boi cão";
+      for (const w of short.split(" ")) expect(full!.has(w), w).toBe(true);
+    },
+  );
+});
+
+describe("dicionário do jogador (es / en)", () => {
+  it.skipIf(!realDict("es"))("espanhol: curtas comuns e Ñ", () => {
+    const es = realDict("es")!;
+    for (const w of "pie pan sol mar té fe yo tú él la el un ojo año niño mañana".split(
+      " ",
+    ))
+      expect(es.has(w), w).toBe(true);
+  });
+  it.skipIf(!realDict("en"))("inglês: curtas comuns", () => {
+    const en = realDict("en")!;
+    for (const w of "be at in on it go do no so to up we am an as by me my of or ox".split(
+      " ",
+    ))
+      expect(en.has(w), w).toBe(true);
+  });
 });
