@@ -111,7 +111,8 @@ O WordQuest hoje só tem palavras cruzadas com respostas fixas. Os pontos são c
     - **Regras:**
       - só o jogador da vez sem jogada: ele troca ou passa, e a partida segue;
       - ninguém com jogada, mas o saco ainda permite troca: a partida segue (a regra dos 4 turnos sem pontuar encerra);
-      - saco vazio e todos comprovadamente sem jogada: encerra (`no_moves`).
+      - saco vazio e todos comprovadamente sem jogada: encerra (`no_moves`);
+      - **letras que sobram (2/12/2026):** mesmo com letras no saco, se nem juntando todas as que sobram (mãos + saco), com no máximo uma mão de peças, dá para formar palavra, encerra (`no_moves`, "Não há mais palavras possíveis com as letras que sobraram!"). Qualquer mão futura sai desse conjunto, então é prova; busca incompleta não encerra.
     - **Quando roda:** depois de cada ação (jogada, reposição, troca, passar, saco esvaziando) e ao reabrir uma partida. Níveis 1 e 2 no motor, a cada ação. O nível 3 só com o saco vazio: no Web Worker nas partidas locais e na Function no online, onde a decisão é sempre do servidor. O cliente nunca declara o fim.
     - **Fim:** sem desconto das letras na mão; vence quem tem mais pontos, e pontos iguais dão empate. Mensagens por motivo:
       - "Tabuleiro completo!"

@@ -141,3 +141,54 @@ describe.each(["pt", "es", "en"] as const)(
     );
   },
 );
+
+describe("custo da prova das letras que sobram (dicionário real)", () => {
+  const dict = realDict("pt");
+  it.skipIf(!dict)(
+    "no meio de partidas 9×9, responde rápido e sem 'unknown'",
+    async () => {
+      const { leftoverAvailability } =
+        await import("../../game/builder/endgame");
+      for (let g = 0; g < 5; g++) {
+        let s = createGame(
+          makeConfig("avancada", { lang: "pt" }),
+          `sobra-${g}`,
+          dict!.version,
+        );
+        const rand = seeded(`sobra-${g}`, "bot");
+        for (let i = 0; i < 12 && s.status === "playing"; i++) {
+          const act = chooseBotAction(
+            {
+              board: s.board,
+              rack: s.racks[s.turn],
+              bagCount: s.bag.length,
+              config: s.config,
+            },
+            dict!,
+            rand,
+          );
+          const r =
+            act.kind === "play"
+              ? play(s, s.turn, act.placements, dict!)
+              : pass(s, s.turn);
+          if (!r.ok) break;
+          s = r.state;
+        }
+        const t0 = performance.now();
+        const res = leftoverAvailability(s, dict!, 1500);
+        const ms = performance.now() - t0;
+        console.log(
+          "sobra",
+          g,
+          res,
+          `${ms.toFixed(0)} ms`,
+          "peças sobrando",
+          s.racks.flat().length + s.bag.length,
+        );
+        expect(res).not.toBe("unknown");
+        expect(ms).toBeLessThan(800);
+      }
+    },
+    60_000,
+  );
+});

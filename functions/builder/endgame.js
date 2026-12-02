@@ -91,6 +91,8 @@ export function moveAvailability(
   dict               ,
   config                                                                     ,
   budgetMs = 400,
+  /** Máximo de peças numa jogada (com as letras que sobram, o tamanho da mão). */
+  maxTiles = rack.length,
 )                   {
   if (!rack.length) return "impossible";
   if (isStructurallyBlocked(board, dict)) return "impossible";
@@ -99,6 +101,7 @@ export function moveAvailability(
     maxCandidates: 1,
     budgetMs,
     report,
+    maxTiles: Math.min(maxTiles, config.rackSize, rack.length),
   });
   if (found.length) return "available";
   return report.timedOut ? "unknown" : "impossible";
@@ -115,21 +118,46 @@ export function structuralEnd(
 }
 
 /**
- * Ninguém consegue jogar e não dá para mudar isso trocando letras: saco vazio e TODAS as mãos com
- * "impossible". Com o saco ainda permitindo troca, a partida segue (a regra dos turnos sem pontuar
- * encerra). Precisa das mãos: offline roda no Worker, online só no servidor.
+ * As letras que sobram (todas as mãos + o saco) ainda formam alguma jogada? Qualquer mão que um
+ * jogador possa ter daqui em diante (trocando ou repondo) sai desse conjunto, e uma jogada usa no
+ * máximo `rackSize` peças de uma mão: se nem o conjunto inteiro forma jogada, nenhuma troca resolve.
+ */
+export function leftoverAvailability(
+  state              ,
+  dict               ,
+  budgetMs = 400,
+)                   {
+  const pool = [...state.racks.flat(), ...state.bag];
+  return moveAvailability(
+    state.board,
+    pool,
+    dict,
+    state.config,
+    budgetMs,
+    state.config.rackSize,
+  );
+}
+
+/**
+ * Ninguém consegue mais jogar, COMPROVADO:
+ * - saco vazio: nenhuma das mãos atuais tem jogada;
+ * - saco com letras: nem juntando todas as letras que sobram (mãos + saco) dá para formar palavra.
+ * Busca incompleta ("unknown") nunca conta como prova. Precisa das mãos e do saco: offline roda no
+ * Worker, online só no servidor.
  */
 export function nobodyCanPlay(
   state              ,
   dict               ,
   budgetMs = 400,
 )          {
-  if (state.status !== "playing" || state.bag.length > 0) return false;
-  return state.racks.every(
-    (r) =>
-      moveAvailability(state.board, r, dict, state.config, budgetMs) ===
-      "impossible",
-  );
+  if (state.status !== "playing") return false;
+  if (state.bag.length === 0)
+    return state.racks.every(
+      (r) =>
+        moveAvailability(state.board, r, dict, state.config, budgetMs) ===
+        "impossible",
+    );
+  return leftoverAvailability(state, dict, budgetMs) === "impossible";
 }
 
 /** Resumo do fim para o histórico e para o balanceamento (tamanho do tabuleiro x peças). */

@@ -120,8 +120,8 @@ export type ActionResult =
 /**
  * Opções do fim antecipado (endgame.ts):
  * - `dict`: liga a prova estrutural (tabuleiro bloqueado), barata, a cada ação;
- * - `nobodyCanPlay`: busca de jogadas com as mãos (cara). Só o servidor (online) ou o Worker
- *   (offline, depois da ação) chamam; devolve true apenas quando é COMPROVADO.
+ * - `nobodyCanPlay`: busca de jogadas com as mãos e as letras que sobram (cara). Só o servidor
+ *   (online) ou o Worker (offline, depois da ação) chamam; devolve true só quando é COMPROVADO.
  */
 export interface EndOptions {
   dict?: WordValidator | null;
@@ -186,8 +186,7 @@ function settle(s: BuilderState, opts: EndOptions): BuilderState {
     return finish(s, "bag");
   const structural = structuralEnd(s.board, opts.dict ?? null);
   if (structural) return finish(s, structural);
-  if (s.bag.length === 0 && opts.nobodyCanPlay?.(s))
-    return finish(s, "no_moves");
+  if (opts.nobodyCanPlay?.(s)) return finish(s, "no_moves");
   if (s.scorelessTurns >= c.maxScorelessTurns) return finish(s, "scoreless");
   s.turn = (s.turn + 1) % c.players;
   s.turnNumber++;
@@ -353,8 +352,7 @@ export function checkEnd(
 ): BuilderState | null {
   if (state.status !== "playing") return null;
   const structural = structuralEnd(state.board, opts.dict ?? null);
-  const noMoves =
-    !structural && state.bag.length === 0 && opts.nobodyCanPlay?.(state);
+  const noMoves = !structural && opts.nobodyCanPlay?.(state);
   if (!structural && !noMoves) return null;
   const s = clone(state);
   s.rev++;

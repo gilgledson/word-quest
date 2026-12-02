@@ -5,6 +5,7 @@ import { letterPoints, makeConfig } from "../../game/builder/config";
 import {
   boardCapacity,
   isStructurallyBlocked,
+  leftoverAvailability,
   moveAvailability,
   nobodyCanPlay,
   structuralEnd,
@@ -257,5 +258,70 @@ describe("15/16. online: o servidor decide o fim e paga uma vez", () => {
     expect(claimNode(c1.node, "g", "claim-222222").error).toBe(
       "already_claimed",
     );
+  });
+});
+
+describe("letras que sobram não formam mais palavra (mesmo com letras no saco)", () => {
+  it("mãos e saco só com letras que não encaixam: encerra antes do saco acabar", () => {
+    const s = rig(["CASA"], ["QQ", "XZ"], "QXZ");
+    expect(leftoverAvailability(s, dict)).toBe("impossible");
+    expect(nobodyCanPlay(s, dict)).toBe(true);
+    const r = pass(s, 0, {
+      dict,
+      nobodyCanPlay: (x) => nobodyCanPlay(x, dict),
+    });
+    expect(r.ok && r.state.status).toBe("finished");
+    expect(r.ok && r.state.endReason).toBe("no_moves");
+    expect(r.ok && r.state.bag.length).toBe(3);
+    expect(r.ok && auditTiles(r.state).ok).toBe(true);
+  });
+
+  it("a letra que falta ainda está no saco: a partida segue (dá para trocar e pegá-la)", () => {
+    const s = rig(["CASA"], ["QQ", "XZ"], "QSZ");
+    expect(leftoverAvailability(s, dict)).toBe("available");
+    expect(nobodyCanPlay(s, dict)).toBe(false);
+  });
+
+  it("uma jogada usa no máximo uma mão: a prova respeita o tamanho da mão", () => {
+    // só AMOR existe; o A está no tabuleiro e M, O, R estão espalhados entre as mãos e o saco
+    const only = dawgDict(["AMOR"], "so-amor");
+    const s = rig(["A"], ["MQ", "OQ"], "R");
+    s.config = { ...s.config, rackSize: 3 };
+    expect(leftoverAvailability(s, only)).toBe("available");
+    s.config = { ...s.config, rackSize: 2 };
+    expect(leftoverAvailability(s, only)).toBe("impossible");
+  });
+
+  it("busca interrompida pelo tempo não encerra", () => {
+    const s = rig(["CASA"], ["QQ", "XZ"], "QXZ");
+    expect(leftoverAvailability(s, dict, 1e-9)).toBe("unknown");
+    expect(nobodyCanPlay(s, dict, 1e-9)).toBe(false);
+  });
+
+  it("online: o servidor encerra quando as letras que sobram não formam palavra", () => {
+    const made = createNode({
+      code: "SOB234",
+      host: { uid: "h", name: "H", avatar: "a" },
+      lang: "pt",
+      preset: "rapida",
+      dictVersion: dict.version,
+      seed: "y",
+    }).node;
+    const node = joinNode(made, { uid: "g", name: "G", avatar: "b" }).node;
+    const st = JSON.parse(node.secret.state) as BuilderState;
+    const rigged = rig(["...", "...", "...", "CASA"], ["QQ", "XZ"], "QXZ");
+    rigged.rev = st.rev;
+    rigged.dictVersion = st.dictVersion;
+    node.secret.state = JSON.stringify(rigged);
+    node.players.g.rack = JSON.stringify(rigged.racks[0]);
+    node.players.h.rack = JSON.stringify(rigged.racks[1]);
+    const r = actNode(
+      node,
+      "g",
+      { type: "pass", moveId: "sobra-00001", expectedRev: st.rev, seq: 1 },
+      dict,
+    );
+    expect(r.node.result.reason).toBe("no_moves");
+    expect(Object.keys(r.node.rewards)).toHaveLength(2);
   });
 });

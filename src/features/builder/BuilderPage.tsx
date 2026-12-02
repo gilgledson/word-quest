@@ -436,7 +436,8 @@ export function MatchView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.rev, mine]);
 
-  // --- fim antecipado: ao reabrir (prova estrutural) e, com o saco vazio, a busca de jogadas no
+  // --- fim antecipado: ao reabrir (prova estrutural) e, a cada vez, a busca de jogadas com as mãos
+  // e as letras que sobram, no
   // Worker. Só a partida local decide aqui; no online quem decide é o servidor. ---
   useEffect(() => {
     if (online || s.status !== "playing") return;
@@ -445,7 +446,7 @@ export function MatchView({
       save({ ...game, state: done });
       return;
     }
-    if (s.bag.length > 0 || thinking) return;
+    if (thinking) return;
     let alive = true;
     void runNobodyCanPlay(s, dict).then((blocked) => {
       if (!alive || !blocked) return;
