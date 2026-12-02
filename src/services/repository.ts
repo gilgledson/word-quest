@@ -3,6 +3,7 @@ import type { BotLevel, Session } from "../game/crossword-engine";
 import { defaultName } from "../game/avatars";
 import type { BotRoom } from "../game/matchmaking";
 import type { RewardedState } from "../game/rewarded";
+import type { AdBreakState } from "../game/adBreak";
 export interface Player {
   name: string;
   /** Id de `PLAYER_AVATARS`. */
@@ -96,6 +97,8 @@ export interface Player {
   loginReward?: { last: string; day: number };
   /** Vídeos premiados que pagaram hoje e partidas já dobradas (ver game/rewarded). */
   rewarded?: RewardedState;
+  /** Teste do vídeo de tela cheia após o 3º duelo do dia: grupo e contagem (ver game/adBreak). */
+  adBreak?: AdBreakState;
   /** Lembretes diários por notificação (padrão: ligados; o Android ainda pede permissão). */
   reminders?: boolean;
   /**

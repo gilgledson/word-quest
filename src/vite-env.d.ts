@@ -11,4 +11,5 @@ interface ImportMetaEnv {
   readonly VITE_REWARDED_ADS?: string;
   /** Bloco de anúncio premiado do AdMob (Android) para o build da loja. */
   readonly VITE_ADMOB_REWARDED_ID?: string;
+  readonly VITE_ADMOB_INTERSTITIAL_ID?: string;
 }
