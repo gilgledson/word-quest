@@ -10,10 +10,20 @@ export const ADS_CONFIG = {
   enabled: true,
   /** Bloco de anúncio premiado do Android (ca-app-pub-XXXX/YYYY). Vazio = bloco de teste. */
   rewardedAndroid: "ca-app-pub-9508887934280684/7804245389",
+  /**
+   * Teste do vídeo de tela cheia após o 3º duelo do dia (ver game/adBreak). Para encerrar o teste,
+   * troque para `false` e publique uma atualização ao vivo.
+   */
+  interstitialEnabled: true,
+  /** Bloco intersticial "video_apos_3_duelos" do app WordQuest no AdMob. Vazio = bloco de teste. */
+  interstitialAndroid: "ca-app-pub-9508887934280684/4539534208",
 };
 
 /** Bloco premiado de teste oficial do Google (Android). */
 export const TEST_REWARDED_ANDROID = "ca-app-pub-3940256099942544/5224354917";
+/** Bloco intersticial de teste oficial do Google (Android). */
+export const TEST_INTERSTITIAL_ANDROID =
+  "ca-app-pub-3940256099942544/1033173712";
 
 /** No navegador de desenvolvimento, `localStorage["wordquest.rewardedAds"] = "1"` liga para testar. */
 export const DEV_FLAG_KEY = "wordquest.rewardedAds";
@@ -40,4 +50,21 @@ export function rewardedUnit() {
     import.meta.env.VITE_ADMOB_REWARDED_ID || ADS_CONFIG.rewardedAndroid;
   const testing = import.meta.env.DEV || !real;
   return { adId: testing ? TEST_REWARDED_ANDROID : real, isTesting: testing };
+}
+
+/** O teste do vídeo de tela cheia está ligado (precisa do SDK, que o vídeo premiado inicia). */
+export function interstitialEnabled() {
+  return ADS_CONFIG.interstitialEnabled && rewardedEnabled();
+}
+
+/** Bloco intersticial: o real só no build da loja com ID preenchido; no resto, o de teste. */
+export function interstitialUnit() {
+  const real =
+    import.meta.env.VITE_ADMOB_INTERSTITIAL_ID ||
+    ADS_CONFIG.interstitialAndroid;
+  const testing = import.meta.env.DEV || !real;
+  return {
+    adId: testing ? TEST_INTERSTITIAL_ANDROID : real,
+    isTesting: testing,
+  };
 }

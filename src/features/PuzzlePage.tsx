@@ -86,6 +86,7 @@ import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
 import { doubleableCoins } from "../game/rewarded";
 import { track } from "../services/telemetry";
+import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
@@ -458,6 +459,18 @@ export function Duel({
     },
     [sessionKey],
   );
+  // Duelo terminado nesta tela: ao sair do resultado (próxima fase, revanche, voltar ou outra tela),
+  // é a hora do vídeo do teste, se for o caso (ver services/interstitialAds).
+  const leftResult = useRef(false);
+  useEffect(
+    () => () => {
+      if (!leftResult.current) return;
+      leftResult.current = false;
+      void playAdBreakIfDue();
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [sessionKey, session?.versus?.seed],
+  );
   useEffect(() => {
     // Toca o resultado só quando a partida termina agora, não ao reabrir uma já concluída.
     if (finished && !wasFinished.current && session) {
@@ -505,6 +518,11 @@ export function Duel({
             }
           : {}),
       });
+      // Teste do vídeo de tela cheia: conta o duelo do dia (o tutorial não conta).
+      if (!pay.tutorial) {
+        noteDuelEnd();
+        leftResult.current = true;
+      }
     }
     if (!finished) setDoubleCoins(0);
     wasFinished.current = finished;
