@@ -30,6 +30,12 @@ export function MovePreview({
           {good.length > 1 ? BT.validWords : BT.validWord} ·{" "}
           <strong>{BT.points(analysis.score)}</strong>
           {analysis.bonus > 0 && <em> · {BT.fullRack(analysis.bonus)}</em>}
+          {(analysis.combo ?? 0) > 0 && (
+            <em className="wb-combo">
+              {" "}
+              · {BT.combo(good.length, analysis.combo!)}
+            </em>
+          )}
         </span>
       </p>
     );

@@ -535,7 +535,7 @@ export function MatchView({
           rivalName,
           (last.words ?? []).map((w) => w.text).join(", "),
           last.score,
-        )
+        ) + (last.combo ? ` · ${BT.comboShort(last.combo)}` : "")
       : last.kind === "exchange"
         ? BT.lastExchange(rivalName, last.count ?? 0)
         : BT.lastPass(rivalName)

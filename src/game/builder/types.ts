@@ -33,6 +33,11 @@ export interface BuilderConfig {
   turnSeconds: number | null;
   /** Bônus por usar a mão inteira (rackSize peças) numa jogada. */
   fullRackBonus: number;
+  /**
+   * Bônus de combinação: pontos extras por palavra a mais formada na mesma jogada (2 palavras →
+   * 1×, 3 palavras → 2×). Opcional: partidas antigas, sem o campo, ficam sem o bônus.
+   */
+  multiWordBonus?: number;
   /** Turnos seguidos sem pontuar (passar e trocar contam) que encerram a partida. */
   maxScorelessTurns: number;
   endCondition: EndCondition;
@@ -105,6 +110,8 @@ export interface MoveRecord {
   cells?: string[];
   words?: { text: string; score: number }[];
   score: number;
+  /** Bônus de combinação desta jogada (incluído em `score`). */
+  combo?: number;
   count?: number;
 }
 

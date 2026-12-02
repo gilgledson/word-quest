@@ -147,7 +147,9 @@ export function analyzeMove(
   rack        ,
   placements             ,
   validator                      ,
-  config                                                                     ,
+  config
+
+   ,
 )               {
   const byId = new Map(rack.map((t) => [t.id, t]));
   const empty               = {
@@ -184,6 +186,8 @@ export function analyzeMove(
   if (words.some((w) => !w.valid))
     return { error: "invalid_word", words, score: 0, bonus: 0, cells };
   const bonus = placed.length >= config.rackSize ? config.fullRackBonus : 0;
-  const score = words.reduce((a, w) => a + w.score, 0) + bonus;
-  return { error: null, words, score, bonus, cells };
+  // combinação: cada palavra além da primeira formada na mesma jogada vale um bônus
+  const combo = Math.max(0, words.length - 1) * (config.multiWordBonus ?? 0);
+  const score = words.reduce((a, w) => a + w.score, 0) + bonus + combo;
+  return { error: null, words, score, bonus, combo, cells };
 }

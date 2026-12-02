@@ -33,7 +33,7 @@ export function compile(name) {
   const js = stripTypeScriptTypes(ts, { mode: "strip" })
     .replace(/from "\.\/([a-z]+)\.ts"/g, 'from "./$1.js"')
     // o que era tipo vira espaço (acentos dos comentários viram espaço não separável): limpa
-    .replace(/\u00a0/g, " ")
+    .replace(/[\u00a0\u1680\u2000-\u200b\u202f\u205f\u3000\ufeff]/g, " ")
     .replace(/[ \t]+$/gm, "")
     // linhas que eram só `import type` / `export type` ficam em branco: tira o excesso
     .replace(/\n{3,}/g, "\n\n");

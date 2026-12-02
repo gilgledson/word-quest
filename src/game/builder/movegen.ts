@@ -33,7 +33,10 @@ export function generateMoves(
   board: Board,
   rack: Tile[],
   validator: DawgValidator,
-  config: Pick<BuilderConfig, "rackSize" | "fullRackBonus" | "minWordLength">,
+  config: Pick<
+    BuilderConfig,
+    "rackSize" | "fullRackBonus" | "multiWordBonus" | "minWordLength"
+  >,
   limits: GenLimits = {},
 ): Candidate[] {
   const dawg = validator.dawg;

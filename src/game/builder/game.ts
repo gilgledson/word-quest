@@ -261,6 +261,7 @@ export function play(
     cells: analysis.cells,
     words: analysis.words.map((w) => ({ text: w.text, score: w.score })),
     score: analysis.score,
+    ...(analysis.combo ? { combo: analysis.combo } : {}),
   };
   return { ok: true, state: settle(s, opts), analysis };
 }

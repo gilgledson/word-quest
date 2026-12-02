@@ -24,6 +24,7 @@ export const DEFAULT_CONFIG: BuilderConfig = {
   minWordLength: 2,
   turnSeconds: 60,
   fullRackBonus: 30,
+  multiWordBonus: 5,
   maxScorelessTurns: 4,
   endCondition: "bag_empty_and_rack_empty",
   rackPenalty: false,

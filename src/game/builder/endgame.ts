@@ -106,7 +106,10 @@ export function moveAvailability(
   board: Board,
   rack: Tile[],
   dict: DawgValidator,
-  config: Pick<BuilderConfig, "rackSize" | "fullRackBonus" | "minWordLength">,
+  config: Pick<
+    BuilderConfig,
+    "rackSize" | "fullRackBonus" | "multiWordBonus" | "minWordLength"
+  >,
   budgetMs = 400,
   /** Máximo de peças numa jogada (com as letras que sobram, o tamanho da mão). */
   maxTiles = rack.length,

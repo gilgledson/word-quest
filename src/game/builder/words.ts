@@ -33,7 +33,10 @@ export interface MoveAnalysis {
   words: FormedWord[];
   /** Pontos das palavras + bônus (0 se a jogada não for válida). */
   score: number;
+  /** Bônus por usar a mão inteira. */
   bonus: number;
+  /** Bônus de combinação (palavras a mais formadas na mesma jogada). */
+  combo?: number;
   cells: string[];
 }
 
@@ -170,7 +173,10 @@ export function analyzeMove(
   rack: Tile[],
   placements: Placement[],
   validator: WordValidator | null,
-  config: Pick<BuilderConfig, "rackSize" | "fullRackBonus" | "minWordLength">,
+  config: Pick<
+    BuilderConfig,
+    "rackSize" | "fullRackBonus" | "multiWordBonus" | "minWordLength"
+  >,
 ): MoveAnalysis {
   const byId = new Map(rack.map((t) => [t.id, t]));
   const empty: MoveAnalysis = {
@@ -207,6 +213,8 @@ export function analyzeMove(
   if (words.some((w) => !w.valid))
     return { error: "invalid_word", words, score: 0, bonus: 0, cells };
   const bonus = placed.length >= config.rackSize ? config.fullRackBonus : 0;
-  const score = words.reduce((a, w) => a + w.score, 0) + bonus;
-  return { error: null, words, score, bonus, cells };
+  // combinação: cada palavra além da primeira formada na mesma jogada vale um bônus
+  const combo = Math.max(0, words.length - 1) * (config.multiWordBonus ?? 0);
+  const score = words.reduce((a, w) => a + w.score, 0) + bonus + combo;
+  return { error: null, words, score, bonus, combo, cells };
 }

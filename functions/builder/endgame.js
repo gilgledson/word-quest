@@ -89,7 +89,9 @@ export function moveAvailability(
   board       ,
   rack        ,
   dict               ,
-  config                                                                     ,
+  config
+
+   ,
   budgetMs = 400,
   /** Máximo de peças numa jogada (com as letras que sobram, o tamanho da mão). */
   maxTiles = rack.length,

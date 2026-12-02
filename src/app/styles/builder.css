@@ -570,3 +570,10 @@
   font-size: 13px;
   color: #34452a;
 }
+
+/* Bônus de combinação na prévia (duas ou mais palavras na mesma jogada). */
+.wb-preview .wb-combo {
+  font-style: normal;
+  font-weight: 900;
+  color: #b8620b;
+}

@@ -16,7 +16,9 @@ export function generateMoves(
   board       ,
   rack        ,
   validator               ,
-  config                                                                     ,
+  config
+
+   ,
   limits            = {},
 )              {
   const dawg = validator.dawg;
