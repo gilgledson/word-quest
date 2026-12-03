@@ -93,11 +93,17 @@ console.log(
 try {
   execFileSync(
     "npx",
-    ["vitest", "run", "src/tests/publicacao.test.ts", "--reporter=dot"],
+    [
+      "vitest",
+      "run",
+      "src/tests/publicacao.test.ts",
+      "src/tests/filtro-palavras.test.ts",
+      "--reporter=dot",
+    ],
     {
       cwd: root,
       stdio: "inherit",
-      env: { ...process.env, CONTENT_FILE: contentFile },
+      env: { ...process.env, CONTENT_FILE: contentFile, CONTENT_LANG: LANG },
     },
   );
 } catch {

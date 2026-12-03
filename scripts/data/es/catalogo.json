@@ -1300,7 +1300,7 @@
 {"palavra":"GOLFISTA","pista":"Juega al golf","nivel":"facil","tipo":"deportes","dica":"Persona que practica el golf."},
 {"palavra":"GOLFO","pista":"Gran bahía","nivel":"facil","tipo":"naturaleza","dica":"Gran porción de mar que entra en la tierra."},
 {"palavra":"GOLOSINA","pista":"Chuchería","nivel":"facil","tipo":"alimentos","dica":"Dulce pequeño que se come por gusto."},
-{"palavra":"GOLPE","pista":"Choque fuerte","nivel":"facil","tipo":"geral","dica":"Encuentro brusco y violento de dos cuerpos."},
+{"palavra":"GOLPE","pista":"Choque fuerte","nivel":"facil","tipo":"geral","dica":"Encuentro brusco y fuerte de dos cuerpos."},
 {"palavra":"GOLPES","pista":"Choques","nivel":"facil","tipo":"geral","dica":"Choques fuertes entre dos cosas."},
 {"palavra":"GOMA","pista":"Quita el lápiz","nivel":"facil","tipo":"escuela","dica":"Objeto suave que borra lo escrito a lápiz."},
 {"palavra":"GONG","pista":"Disco que suena","nivel":"medio","tipo":"geral","dica":"Disco de metal que suena al golpearlo con un mazo."},

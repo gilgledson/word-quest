@@ -2670,7 +2670,7 @@
 {"palavra":"MUGIR","pista":"Voz da vaca","nivel":"facil","tipo":"animais"},
 {"palavra":"MULA","pista":"Leva carga","nivel":"facil","tipo":"animais","dica":"Animal que leva carga nas trilhas e fazendas"},
 {"palavra":"MULETA","pista":"Apoio p/ andar","nivel":"facil","tipo":"corpo","dica":"Apoio usado por quem machucou a perna"},
-{"palavra":"MULHER","pista":"Sexo feminino","nivel":"facil","tipo":"geral"},
+{"palavra":"MULHER","pista":"Dama, senhora","nivel":"facil","tipo":"geral"},
 {"palavra":"MULHERES","pista":"Fêmeas adultas","nivel":"facil","tipo":"geral"},
 {"palavra":"MULTA","pista":"Pena em dinheiro","nivel":"medio","tipo":"profissoes","dica":"Valor cobrado por desobedecer uma regra"},
 {"palavra":"MUMIA","pista":"Enrolada em pano","nivel":"facil","tipo":"animes","dica":"Corpo antigo enfaixado das pirâmides"},

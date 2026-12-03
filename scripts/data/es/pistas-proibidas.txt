@@ -1,0 +1,13 @@
+# Términos que no pueden aparecer en la pista ni en la dica (ver scripts/lib/filtro.mjs). "*" al final toma el comienzo.
+SEXUAL*
+DESNUD*
+VIOLENT*
+VIOLENCIA
+ASESIN*
+CADAVER*
+CERVEZA*
+BORRACH*
+DROGAS
+MARIHUANA
+COCAINA
+CIGARR*

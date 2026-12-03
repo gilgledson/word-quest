@@ -109,6 +109,19 @@ cada palavra aparece em no máximo 4 fases e duas fases com a mesma palavra fica
 com `--only` de poucas fases). Cada fase precisa ter ao menos uma casa de pista dupla. O catálogo atual fecha as
 25 fases com essa regra em cerca de 20 minutos.
 
+## Filtro de palavras impróprias (`lib/filtro.mjs`)
+
+Todos os geradores (Aventura, Casual e, depois, a Torre) passam o catálogo pelo mesmo filtro, por idioma
+(`scripts/data[/en|/es]/`):
+
+- `bloqueadas.txt`: respostas que nunca entram numa grade (violência, armas, morte, sexo, álcool, drogas,
+  ofensas). Palavras com outro sentido comum ficam liberadas (BOMBA é doce, ATAQUE é do futebol).
+- `pistas-proibidas.txt`: termos que não podem aparecer na pista nem na dica (`VIOLENT*` pega o começo).
+- `evitar.txt`: só palavras raras ou difíceis demais.
+
+`src/tests/filtro-palavras.test.ts` falha se uma resposta, pista ou dica de `src/data` bater nas listas, e
+`publish-content.mjs` roda o mesmo teste no arquivo que vai para o servidor.
+
 ## Grades do casual por tema (`generate-casual-tema.mjs`)
 
 Cada grade do casual tem **100% de palavras do tema** (o tipo no catálogo). Como o vocabulário de um tema é
