@@ -7,6 +7,7 @@ import {
   type Player,
 } from "../services/repository";
 import { mergeRewarded } from "./rewarded";
+import { mergeTower } from "./tower";
 
 /**
  * Progresso guardado na conta do jogador (Jogos salvos do Google Play Games). Vai só o que é
@@ -42,6 +43,8 @@ export interface CloudSave {
   /** Pacotes de moedas: pedidos já entregues e a oferta de início (comprada uma vez por jogador). */
   iapOrders?: string[];
   starterBought?: boolean;
+  /** Torre das Palavras: o maior andar vencido. */
+  towerBest?: number;
 }
 
 export function toCloud(p: Player): CloudSave {
@@ -71,6 +74,7 @@ export function toCloud(p: Player): CloudSave {
     ...(p.board ? { board: p.board } : {}),
     ...(p.iapOrders?.length ? { iapOrders: p.iapOrders } : {}),
     ...(p.starterBought ? { starterBought: true } : {}),
+    ...(p.tower?.best ? { towerBest: p.tower.best } : {}),
   };
 }
 
@@ -123,6 +127,7 @@ export function parseCloud(text: string | null | undefined) {
   const orders = strings(raw.iapOrders).slice(-50);
   if (orders.length) save.iapOrders = orders;
   if (raw.starterBought === true) save.starterBought = true;
+  if (count(raw.towerBest) > 0) save.towerBest = count(raw.towerBest);
   const avatars = strings(raw.avatars).filter(isPremiumAvatar);
   if (avatars.length) save.avatars = avatars;
   const frames = strings(raw.frames).filter(isFrameId);
@@ -233,6 +238,10 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
       : {}),
     ...(local.starterBought || cloud.starterBought
       ? { starterBought: true }
+      : {}),
+    // Torre: vale o maior andar (a semente da ordem das grades é a do aparelho).
+    ...(local.tower || cloud.towerBest
+      ? { tower: mergeTower(local.tower, cloud.towerBest) }
       : {}),
   };
 }

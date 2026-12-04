@@ -53,6 +53,9 @@ const OnlineSearch = lazy(() =>
     default: m.OnlineSearchRoute,
   })),
 );
+const Tower = lazy(() =>
+  import("./features/Tower").then((m) => ({ default: m.Tower })),
+);
 const PuzzlePage = lazy(() =>
   import("./features/PuzzlePage").then((m) => ({ default: m.PuzzlePage })),
 );
@@ -216,6 +219,14 @@ function App() {
                   <Route path="credits" element={<Credits />} />
                   <Route path="loja" element={<Shop />} />
                   <Route path="liga" element={<LeaguePage />} />
+                  <Route
+                    path="torre"
+                    element={
+                      <Suspense fallback={<div className="loading" />}>
+                        <Tower />
+                      </Suspense>
+                    }
+                  />
                   <Route path="jogador/:uid" element={<PlayerProfilePage />} />
                   <Route path="play/:id" element={<GameRoute />} />
                   <Route path="online" element={<OnlineRoute />} />

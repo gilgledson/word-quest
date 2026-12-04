@@ -43,3 +43,18 @@ O mapa mostra a imagem uma vez, cobrindo a tela (cover, centralizada). O caminho
 `mundos/{vila,floresta,deserto,reino,ilhas}.webp`: cena de cada mundo no card da tela inicial (`src/features/WorldCard.tsx`); a da Vila é outra composição, para não repetir o fundo (`village-approved-v1.webp`). Geradas no ChatGPT no estilo e enquadramento da Vila (`docs/referencias/mundos/<id>-chatgpt.png`), 720 px de largura, `cwebp -q 80`.
 
 `temas/{animes,esportes,profissoes,corpo,escola}.webp`: arte dos temas novos do Casual e do duelo, geradas no ChatGPT no estilo das quatro primeiras (`docs/referencias/temas/<id>-chatgpt.png`), 512×512, `cwebp -q 82`. A de Animes não usa personagens nem elementos de obras existentes.
+
+## torre/ (Torre das Palavras)
+
+Peças da tela `/torre` (src/features/Tower.tsx), empilhadas um andar sobre o outro. Todas desenhadas de frente (sem perspectiva de cima), com topo e base retos, geradas no ChatGPT com fundo transparente e recortadas com `cwebp -crop` na mesma escala (460 px de largura; a base, 472 px):
+
+- `varanda-fundo.webp` e `varanda-parapeito.webp`: varanda de pedra apagada (pilares e arco de pedra, janelas apagadas) e a balaustrada de pedra, para os andares vencidos e os ainda não alcançados (`docs/referencias/torre-varanda-pedra-chatgpt.png` e `torre-balaustrada-pedra-chatgpt.png`).
+- `varanda-acesa.webp` e `varanda-parapeito-aceso.webp`: o mesmo desenho aceso (janelas, lanternas e luz quente), só no andar atual (`docs/referencias/torre-varanda-acesa-chatgpt.png`). O rival fica entre o fundo e o parapeito.
+- `placa-madeira.webp`, `placa-ouro.webp` e `placa-verde.webp`: a plaquinha vazia do número, presa no meio da balaustrada, para andar por vir, atual e vencido (`docs/referencias/torre-varanda-plaquinhas-chatgpt.png`).
+- `base.webp`: o pé da torre, com a porta (`docs/referencias/torre-pecas-frente-chatgpt.png`).
+
+Se trocar as peças, confira as posições do parapeito, da plaquinha e do rival em src/app/styles/tower.css.
+
+`torre/nuvem.webp` (720 px): nuvem sobre o alto do andar mais alto da tela, para a torre sumir nela (a torre não tem topo). Gerada no ChatGPT com fundo transparente, junto com o mockup de referência (`docs/referencias/torre-nuvens-chatgpt.png`), e recortada com `cwebp -crop`.
+
+`torre/rivais/<id>.webp`: os 11 rivais da torre de corpo inteiro, em pé na varanda do andar atual (entre `varanda-fundo.webp` e `varanda-parapeito.webp`). Gerados no ChatGPT em três folhas com fundo transparente, a partir dos retratos `opponents/<id>-neutral.webp` (`docs/referencias/rivais-corpo-inteiro-{1,2,3}-chatgpt.png`), recortados com `cwebp -crop` e reduzidos à metade, na mesma escala. Rival novo sem desenho de corpo inteiro aparece pelo rosto redondo (lista `TOWER_BODIES` em src/features/Tower.tsx).

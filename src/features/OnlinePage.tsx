@@ -1055,6 +1055,8 @@ function LiveMatch({ code }: { code: string }) {
         setup={{
           daily: false,
           casual: true,
+          tower: undefined,
+          towerLoading: false,
           date: today(),
           puzzle,
           backTo: "/online",
@@ -1396,6 +1398,8 @@ function BotMatch({ code, room }: { code: string; room: BotRoom }) {
         setup={{
           daily: false,
           casual: true,
+          tower: undefined,
+          towerLoading: false,
           date: today(),
           puzzle,
           backTo: "/online",

@@ -43,6 +43,15 @@ interface Props {
   nextTo?: string;
   nextRival?: string;
   nextRivalId?: string;
+  /** Texto do botão da próxima partida (padrão: "Próxima fase") e o rótulo dele com o rival. */
+  nextLabel?: string;
+  nextLabelVs?: (rival: string) => string;
+  /** Sem revanche (o andar da torre já foi vencido: o próximo é o caminho). */
+  noRematch?: boolean;
+  /** Texto do botão de voltar (padrão: "Voltar", ou "Outro tema" no casual). */
+  backText?: string;
+  /** Aviso extra do resultado (ex.: o baú do andar da torre). */
+  note?: string;
   /** Mundo aberto agora, se foi o caso. */
   unlocked?: string;
   /** Conquistas que esta partida completou. */
@@ -105,6 +114,11 @@ export function ResultSheet(props: Props) {
     nextTo,
     nextRival,
     nextRivalId,
+    nextLabel,
+    nextLabelVs,
+    noRematch,
+    backText,
+    note,
     unlocked,
     achievements = [],
     daily,
@@ -141,7 +155,8 @@ export function ResultSheet(props: Props) {
     else if (!open && (info.offset.y < -40 || info.velocity.y < -500))
       setOpen(true);
   };
-  const backLabel = online ? t.back : casual ? t.otherTheme : t.back;
+  const backLabel =
+    backText ?? (online ? t.back : casual ? t.otherTheme : t.back);
   // A revanche é o botão grande; com próxima fase, ela desce para a linha de baixo.
   const revanche = online ? (
     <Link
@@ -309,6 +324,11 @@ export function ResultSheet(props: Props) {
                 <span className="sr-only">{t.claimInProfile}</span>
               </p>
             )}
+            {note && (
+              <p className="result-sheet-note" role="status">
+                <b>{note}</b>
+              </p>
+            )}
             {unlocked && (
               <p className="result-sheet-note" role="status">
                 {t.newWorld}
@@ -340,13 +360,15 @@ export function ResultSheet(props: Props) {
                   to={nextTo}
                   onClick={onNext}
                   aria-label={
-                    nextRival ? t.nextLevelVs(nextRival) : t.nextLevel
+                    nextRival
+                      ? (nextLabelVs ?? t.nextLevelVs)(nextRival)
+                      : (nextLabel ?? t.nextLevel)
                   }
                 >
                   {nextRivalId && (
                     <OpponentAvatar opponent={{ id: nextRivalId }} size={32} />
                   )}
-                  {t.nextLevel}
+                  {nextLabel ?? t.nextLevel}
                   <ArrowRight size={22} aria-hidden="true" />
                 </Link>
               ) : (
@@ -361,7 +383,7 @@ export function ResultSheet(props: Props) {
                     className={`button result-sheet-ghost share${nextTo ? " icon" : ""}`}
                   />
                 )}
-                {nextTo && revanche}
+                {nextTo && !noRematch && revanche}
                 <Link className="button result-sheet-ghost back" to={backTo}>
                   <ArrowLeft size={20} aria-hidden="true" /> {backLabel}
                 </Link>

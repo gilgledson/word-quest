@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { useLetterDrag } from "../hooks/useLetterDrag";
 import { TileFlights, useTileFlights } from "../hooks/useTileFlights";
 import { useFitGrid, type BoardMode } from "../hooks/useFitGrid";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, RotateCw } from "lucide-react";
 import {
   levelGrid,
@@ -90,6 +90,14 @@ import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
+import { towerT } from "../i18n/tower";
+import {
+  chestCoins,
+  currentFloor,
+  floorSpec,
+  towerId,
+  towerOpponent,
+} from "../game/tower";
 /** Duração do relógio opcional do turno do jogador. */
 const TURN_SECONDS = 25;
 /** Até esta fase da campanha, a vitória convida para o duelo online (quem ainda não chamou amigo). */
@@ -179,9 +187,12 @@ export function Duel({
     playSfx(player.sound, name, count);
     buzz(player.vibration, name);
   };
+  const navigate = useNavigate();
   const {
     daily,
     casual,
+    tower,
+    towerLoading,
     date,
     puzzle,
     backTo,
@@ -192,7 +203,13 @@ export function Duel({
     session,
     guidedWord,
   } = setup;
-  const mode = duelMode({ online: !!online, bot: online?.bot, daily, casual });
+  const mode = duelMode({
+    online: !!online,
+    bot: online?.bot,
+    daily,
+    casual,
+    tower: !!tower,
+  });
   // Duelo ao vivo: de onde veio (Procurar oponente ou código de amigo).
   const sourceParam: Record<string, string> = online
     ? { match_source: online.source ?? "codigo" }
@@ -413,6 +430,14 @@ export function Duel({
       opponent: session.versus.opponent ?? "",
       first: !reached(usePlayer.getState().player, "first_duel_end"),
     });
+    if (tower)
+      track("tower_start", {
+        floor: tower.floor,
+        attempt: tower.attempt + 1,
+        size: `${puzzle.cols}x${puzzle.rows}`,
+        bot_level: session.versus.level,
+        opponent: session.versus.opponent ?? "",
+      });
     // Uma vez por partida aberta (a revanche começa outra com outra semente).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionKey, session?.versus?.seed]);
@@ -498,15 +523,7 @@ export function Duel({
       track("duel_end", {
         ...sourceParam,
         result: p > ai ? "win" : p === ai ? "draw" : "loss",
-        mode: online
-          ? online.bot
-            ? "online_bot"
-            : "online"
-          : daily
-            ? "diario"
-            : casual
-              ? "casual"
-              : "aventura",
+        mode,
         level: session.versus.level,
         score_player: p,
         score_rival: ai,
@@ -518,6 +535,16 @@ export function Duel({
             }
           : {}),
       });
+      if (tower)
+        track("tower_end", {
+          floor: tower.floor,
+          attempt: tower.attempt + 1,
+          result: p > ai ? "win" : p === ai ? "draw" : "loss",
+          duration_s: Math.round((Date.now() - levelOpened.current) / 1000),
+          ...(p > ai && chestCoins(tower.floor)
+            ? { chest: chestCoins(tower.floor) }
+            : {}),
+        });
       // Teste do vídeo de tela cheia: conta o duelo do dia (o tutorial não conta).
       if (!pay.tutorial) {
         noteDuelEnd();
@@ -647,6 +674,12 @@ export function Duel({
     const t = window.setTimeout(() => expireTurn.current(), turnSeconds * 1000);
     return () => window.clearTimeout(t);
   }, [timerActive, session?.versus?.rngCount, sessionKey, turnSeconds]);
+  if (towerLoading)
+    return (
+      <div className="page-heading">
+        <p>{towerT.loading}</p>
+      </div>
+    );
   if (!puzzle || !engine || !session)
     return (
       <div className="page-heading">
@@ -717,6 +750,15 @@ export function Duel({
     : undefined;
   /** Revanche: na campanha troca de grade (quem perdeu não joga de novo as mesmas palavras). */
   const replay = () => {
+    // Torre: tentar de novo é outra tentativa no mesmo andar (outra grade, outro rival).
+    if (tower) {
+      const t = usePlayer.getState().player.tower;
+      if (tower.floor === currentFloor(t))
+        navigate(
+          `/play/${towerId(tower.floor, t?.attempts ?? tower.attempt + 1)}`,
+        );
+      return;
+    }
     // Na campanha a revanche troca de grade: quem perdeu não joga de novo as mesmas palavras.
     const count = variantCount(puzzle.id);
     const rotate = !daily && !casual && !online && count > 1;
@@ -749,6 +791,7 @@ export function Duel({
         casual,
         online: !!online,
         date,
+        towerFloor: tower?.floor,
       }),
     );
   };
@@ -1207,9 +1250,11 @@ export function Duel({
             streak: currentStreak(player.daily, date),
           })
         : boardShareText({
-            title: casual
-              ? MT.shareCasual(theme?.nome, puzzle.cols, puzzle.rows)
-              : MT.shareLevel(puzzle.number, mapOf(puzzle.world).nome),
+            title: tower
+              ? towerT.share(tower.floor)
+              : casual
+                ? MT.shareCasual(theme?.nome, puzzle.cols, puzzle.rows)
+                : MT.shareLevel(puzzle.number, mapOf(puzzle.world).nome),
             puzzle,
             session,
             rival: rival.name,
@@ -1269,10 +1314,23 @@ export function Duel({
     puzzle.number <= INVITE_UNTIL_LEVEL &&
     !player.invitedFriends?.length &&
     !player.activeOnline;
-  const nextTo =
-    !daily && !casual && winner === "win" && puzzle.number < levels.length
-      ? `/play/${levels[puzzle.number].id}`
+  // Torre: vencer o andar leva ao próximo (o rival dele aparece no botão).
+  const towerNext =
+    tower && winner === "win" && (player.tower?.best ?? 0) >= tower.floor
+      ? {
+          to: `/play/${towerId(tower.floor + 1, 0)}`,
+          rival: towerOpponent(tower.floor + 1, 0, player.tower?.seed ?? 0),
+        }
       : undefined;
+  // A última fase da Aventura vencida abre a torre: o botão leva para ela.
+  const toTower = !online && campaignWin && puzzle.number === levels.length;
+  const nextTo = towerNext
+    ? towerNext.to
+    : toTower
+      ? "/torre"
+      : !daily && !casual && winner === "win" && puzzle.number < levels.length
+        ? `/play/${levels[puzzle.number].id}`
+        : undefined;
   return (
     <div
       className={`puzzle-page ${player.highContrast ? "high-contrast" : ""}`}
@@ -1302,9 +1360,11 @@ export function Duel({
                 <>
                   {daily
                     ? MT.dailyChallenge
-                    : casual
-                      ? `CASUAL · ${theme ? theme.nome.toUpperCase() : `${puzzle.cols}×${puzzle.rows}`}`
-                      : MT.duel}{" "}
+                    : tower
+                      ? towerT.floorEyebrow(tower.floor)
+                      : casual
+                        ? `CASUAL · ${theme ? theme.nome.toUpperCase() : `${puzzle.cols}×${puzzle.rows}`}`
+                        : MT.duel}{" "}
                   · {OPPONENT_LEVELS[versus.level].label.toUpperCase()}
                 </>
               )}
@@ -1314,11 +1374,15 @@ export function Duel({
                 ? MT.against(shortName(rival))
                 : daily
                   ? MT.dailyTitle
-                  : casual
-                    ? theme
-                      ? MT.gridN(puzzle.number)
-                      : MT.freePlay
-                    : MT.levelN(puzzle.number)}
+                  : tower
+                    ? floorSpec(tower.floor).boss
+                      ? `${towerT.floor(tower.floor)} · ${towerT.boss}`
+                      : towerT.floor(tower.floor)
+                    : casual
+                      ? theme
+                        ? MT.gridN(puzzle.number)
+                        : MT.freePlay
+                      : MT.levelN(puzzle.number)}
             </h2>
           </div>
           {shortDuel ? (
@@ -1605,12 +1669,29 @@ export function Duel({
           }
           nextTo={nextTo}
           nextRival={
-            nextTo
-              ? opponentById(OPPONENT_BY_LEVEL[puzzle.number + 1])?.name
-              : undefined
+            towerNext
+              ? towerNext.rival?.name
+              : nextTo
+                ? opponentById(OPPONENT_BY_LEVEL[puzzle.number + 1])?.name
+                : undefined
           }
           nextRivalId={
-            nextTo ? OPPONENT_BY_LEVEL[puzzle.number + 1] : undefined
+            towerNext
+              ? towerNext.rival?.id
+              : nextTo
+                ? OPPONENT_BY_LEVEL[puzzle.number + 1]
+                : undefined
+          }
+          nextLabel={
+            tower ? towerT.nextFloor : toTower ? towerT.goTower : undefined
+          }
+          nextLabelVs={tower ? towerT.nextFloorVs : undefined}
+          noRematch={!!towerNext}
+          backText={tower ? towerT.backToTower : undefined}
+          note={
+            towerNext && chestCoins(tower!.floor)
+              ? towerT.chestWon(chestCoins(tower!.floor))
+              : undefined
           }
           unlocked={unlocked}
           achievements={achievementStatus(player)

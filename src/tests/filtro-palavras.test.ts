@@ -27,12 +27,13 @@ function publishedWords(lang: string): Word[] {
   const casual: { themes: { puzzles: { words: Word[] }[] }[] } = read(
     `${base}/casual.json`,
   ) ?? { themes: [] };
-  const tower: { words: Word[] }[] = read(`${base}/tower.json`) ?? [];
+  const tower: Record<string, { words: Word[] }[]> =
+    read(`${base}/tower.json`) ?? {};
   return [
     ...levels.flatMap((l) => l.words),
     ...Object.values(variants).flat(2),
     ...casual.themes.flatMap((t) => t.puzzles.flatMap((p) => p.words)),
-    ...tower.flatMap((g) => g.words),
+    ...Object.values(tower).flatMap((grids) => grids.flatMap((g) => g.words)),
   ];
 }
 

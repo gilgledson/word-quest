@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import {
   levelGrid,
@@ -16,6 +16,15 @@ import {
 } from "../../game/crossword-engine";
 import { opponentFor } from "../../game/opponents";
 import { tutorialWord } from "./tutorialPick";
+import {
+  currentFloor,
+  floorSpec,
+  parseTowerId,
+  towerGrid,
+  towerOpponent,
+} from "../../game/tower";
+import { loadTowerStock, useTowerStock } from "../../data/tower";
+import { lang } from "../../i18n";
 import { usePlayer } from "../../stores/player";
 
 /** Descobre qual grade e qual oponente a rota pede e retoma (ou cria) a sessão do duelo. */
@@ -23,33 +32,60 @@ export function useDuelSetup() {
   const { id } = useParams();
   const [search] = useSearchParams();
   const { player } = usePlayer();
+  const stock = useTowerStock((s) => s.stock);
   const daily = id === "daily";
   const date = today();
-  const casual = !daily && !!id?.startsWith("casual-");
+  // Torre das Palavras: `torre-<andar>-<tentativa>`. Só o andar atual (ou um já vencido) abre.
+  const towerAt = parseTowerId(id);
+  const tower =
+    towerAt && towerAt.floor <= currentFloor(player.tower)
+      ? towerAt
+      : undefined;
+  const towerSeed = player.tower?.seed ?? 0;
+  useEffect(() => {
+    if (towerAt) void loadTowerStock(lang());
+  }, [!!towerAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A torre não tem estrelas nem progresso de fase: no resto da partida conta como o casual.
+  const casual = !daily && (!!id?.startsWith("casual-") || !!towerAt);
+  // A grade da torre é montada a partir do estoque: guardada para a mesma partida (sem isso o motor
+  // e a sessão nova seriam refeitos a cada render).
+  const floor = tower?.floor;
+  const attempt = tower?.attempt ?? 0;
+  const towerPuzzle = useMemo(
+    () =>
+      floor && stock ? towerGrid(stock, floor, attempt, towerSeed) : undefined,
+    [stock, floor, attempt, towerSeed],
+  );
   const puzzle = daily
     ? dailyPuzzle(date)
-    : casual
-      ? casualGrid(id)
-      : levelGrid(id, player.variants?.[id ?? ""]);
+    : tower
+      ? towerPuzzle
+      : casual
+        ? casualGrid(id)
+        : levelGrid(id, player.variants?.[id ?? ""]);
   const backTo = daily
     ? "/daily"
-    : casual
-      ? "/casual"
-      : mapOf(puzzle?.world).path;
+    : towerAt
+      ? "/torre"
+      : casual
+        ? "/casual"
+        : mapOf(puzzle?.world).path;
   const theme = casual
     ? casualThemes.find((t) => t.puzzles.some((p) => p.id === puzzle?.id))
     : undefined;
   // Quem enfrenta: a fase fixa o oponente (chefe na última do mundo); casual e diário sorteiam.
   // O parâmetro `vs` da URL força um oponente (ou nível); o app nunca o gera na campanha.
-  const assigned = puzzle
-    ? opponentFor({
-        puzzleId: puzzle.id,
-        number: puzzle.number,
-        mode: daily ? "daily" : casual ? "casual" : "campaign",
-        date,
-        override: search.get("vs"),
-      })
-    : undefined;
+  const assigned = tower
+    ? towerOpponent(tower.floor, tower.attempt, towerSeed)
+    : puzzle
+      ? opponentFor({
+          puzzleId: puzzle.id,
+          number: puzzle.number,
+          mode: daily ? "daily" : casual ? "casual" : "campaign",
+          date,
+          override: search.get("vs"),
+        })
+      : undefined;
   const botLevel: BotLevel = assigned?.level ?? "medio";
   const engine = useMemo(
     () => (puzzle ? new PuzzleEngine(puzzle) : undefined),
@@ -87,9 +123,11 @@ export function useDuelSetup() {
   // também: a curva do começo da Aventura (ver `economy.campaignRounds`).
   const rounds = tutorial
     ? economy.firstDuelRounds
-    : !daily && !casual && puzzle
-      ? economy.campaignRounds[puzzle.number]
-      : undefined;
+    : tower
+      ? floorSpec(tower.floor).rounds
+      : !daily && !casual && puzzle
+        ? economy.campaignRounds[puzzle.number]
+        : undefined;
   const session: Session | undefined = resumable
     ? stored
     : fresh && rounds
@@ -98,6 +136,10 @@ export function useDuelSetup() {
   return {
     daily,
     casual,
+    /** Partida da Torre das Palavras: andar e tentativa. */
+    tower,
+    /** O estoque da torre ainda está carregando (a tela espera). */
+    towerLoading: !!tower && !stock,
     date,
     puzzle,
     backTo,

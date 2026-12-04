@@ -1,3 +1,4 @@
+import type { TowerState } from "../game/tower";
 import Dexie, { type Table } from "dexie";
 import type { BotLevel, Session } from "../game/crossword-engine";
 import { defaultName } from "../game/avatars";
@@ -95,6 +96,8 @@ export interface Player {
   achievements: string[];
   /** Vitórias sem nenhuma letra errada (alimenta a conquista "Mão certeira"). */
   cleanWins: number;
+  /** Torre das Palavras (game/tower): maior andar vencido, tentativas no atual e a semente da ordem. */
+  tower?: TowerState;
   /** Tentativas em cada fase da Aventura (id da fase → quantas vezes começou), para a medição. */
   levelAttempts?: Record<string, number>;
   /** Marcos do funil já medidos (primeira jogada, primeira palavra…; ver game/funnel). */

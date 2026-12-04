@@ -41,6 +41,19 @@ const achievementsPt = {
     title: "Semana perfeita",
     text: "Vença o Desafio do Dia 7 dias seguidos.",
   },
+  "torre-10": {
+    title: "Primeiros degraus",
+    text: "Chegue ao andar 10 da Torre.",
+  },
+  "torre-25": { title: "Alpinista", text: "Chegue ao andar 25 da Torre." },
+  "torre-50": {
+    title: "Acima das nuvens",
+    text: "Chegue ao andar 50 da Torre.",
+  },
+  "torre-100": {
+    title: "Topo do mundo",
+    text: "Chegue ao andar 100 da Torre.",
+  },
 } satisfies Record<string, Pair>;
 type AchievementTexts = typeof achievementsPt;
 
@@ -165,6 +178,19 @@ export const gameText = texts({
         title: "Perfect week",
         text: "Win the Daily challenge 7 days in a row.",
       },
+      "torre-10": {
+        title: "First steps",
+        text: "Reach floor 10 of the Tower.",
+      },
+      "torre-25": { title: "Climber", text: "Reach floor 25 of the Tower." },
+      "torre-50": {
+        title: "Above the clouds",
+        text: "Reach floor 50 of the Tower.",
+      },
+      "torre-100": {
+        title: "Top of the world",
+        text: "Reach floor 100 of the Tower.",
+      },
     },
     allBossesTitle: "Legend of the five worlds",
     allBossesText: (n: number) => `Beat all ${n} bosses.`,
@@ -280,6 +306,19 @@ export const gameText = texts({
       "diario-7": {
         title: "Semana perfecta",
         text: "Gana el Desafío diario 7 días seguidos.",
+      },
+      "torre-10": {
+        title: "Primeros escalones",
+        text: "Llega al piso 10 de la Torre.",
+      },
+      "torre-25": { title: "Alpinista", text: "Llega al piso 25 de la Torre." },
+      "torre-50": {
+        title: "Sobre las nubes",
+        text: "Llega al piso 50 de la Torre.",
+      },
+      "torre-100": {
+        title: "La cima del mundo",
+        text: "Llega al piso 100 de la Torre.",
       },
     },
     allBossesTitle: "Leyenda de los cinco mundos",
