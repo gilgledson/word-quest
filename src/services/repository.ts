@@ -58,6 +58,14 @@ export interface Player {
   board?: string;
   /** Itens da loja no inventário (usos restantes de cada um). */
   items?: Partial<Record<"curinga" | "vogal" | "maonova", number>>;
+  /** Pedidos de pacotes de moedas já entregues (ids de pedido da Play, os mais novos no fim). */
+  iapOrders?: string[];
+  /** A oferta de início (pacote de moedas que só sai uma vez) já foi comprada. */
+  starterBought?: boolean;
+  /** Primeiro dia de jogo neste aparelho (AAAA-MM-DD): a oferta de início aparece a partir do dia seguinte. */
+  firstDay?: string;
+  /** Dia em que o banner da oferta de início foi dispensado (some só nesse dia). */
+  offerHidden?: string;
   /** Apostas reservadas em duelos ao vivo ainda não acertados (código da sala → moedas). */
   wagers?: Record<string, number>;
   /**

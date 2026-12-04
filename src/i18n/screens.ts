@@ -9,6 +9,7 @@ export const shellT = texts({
   pt: {
     logoAlt: "WordQuest — A Jornada das Palavras",
     walletShop: (coins: number) => `${coins} moedas: abrir a loja`,
+    walletPacks: (coins: number) => `${coins} moedas: comprar mais`,
     musicOff: "Desligar música",
     musicOn: "Ligar música",
     backToMenu: "Voltar ao menu principal",
@@ -37,6 +38,7 @@ export const shellT = texts({
   en: {
     logoAlt: "WordQuest — The Word Journey",
     walletShop: (coins: number) => `${coins} coins: open the shop`,
+    walletPacks: (coins: number) => `${coins} coins: buy more`,
     musicOff: "Turn music off",
     musicOn: "Turn music on",
     backToMenu: "Back to main menu",
@@ -65,6 +67,7 @@ export const shellT = texts({
   es: {
     logoAlt: "WordQuest — El Viaje de las Palabras",
     walletShop: (coins: number) => `${coins} monedas: abrir la tienda`,
+    walletPacks: (coins: number) => `${coins} monedas: comprar más`,
     musicOff: "Apagar música",
     musicOn: "Encender música",
     backToMenu: "Volver al menú principal",
@@ -805,6 +808,79 @@ export const shopT = texts({
     tipBefore: "En la partida, toca ",
     tipItems: "Objetos",
     tipAfter: " para usarlos.",
+  },
+});
+
+/** Pacotes de moedas pagos (bottom sheet da loja; services/billing). */
+export const coinPacksT = texts({
+  pt: {
+    open: "Comprar moedas",
+    title: "Pacotes de moedas",
+    coins: (n: number) => `${n.toLocaleString("pt-BR")} moedas`,
+    tagOffer: "Oferta de início",
+    tagOfferNote: "Só uma vez",
+    tagPopular: "Mais vendido",
+    tagValue: "Melhor valor",
+    buyLabel: (coins: number, price: string) =>
+      `Comprar ${coins.toLocaleString("pt-BR")} moedas por ${price}`,
+    paidBy: "Pagamento seguro pela Google Play.",
+    toShop: "Ver a loja",
+    offerHide: "Dispensar a oferta por hoje",
+    ok: "Continuar",
+    done: (n: number) =>
+      `+${n.toLocaleString("pt-BR")} moedas! Obrigado por apoiar o WordQuest.`,
+    already: "Essa compra já tinha sido entregue.",
+    failed: "Não deu para concluir a compra. Nada foi cobrado.",
+    unverified:
+      "Pagamento recebido, mas ainda não conferido. As moedas chegam na próxima vez que você abrir o jogo.",
+    resumed: (n: number) =>
+      `+${n.toLocaleString("pt-BR")} moedas de uma compra anterior chegaram!`,
+  },
+  en: {
+    open: "Buy coins",
+    title: "Coin packs",
+    coins: (n: number) => `${n.toLocaleString("en-US")} coins`,
+    tagOffer: "Starter offer",
+    tagOfferNote: "One time only",
+    tagPopular: "Most popular",
+    tagValue: "Best value",
+    buyLabel: (coins: number, price: string) =>
+      `Buy ${coins.toLocaleString("en-US")} coins for ${price}`,
+    paidBy: "Secure payment through Google Play.",
+    toShop: "Go to the shop",
+    offerHide: "Hide the offer for today",
+    ok: "Continue",
+    done: (n: number) =>
+      `+${n.toLocaleString("en-US")} coins! Thanks for supporting WordQuest.`,
+    already: "This purchase was already delivered.",
+    failed: "The purchase couldn't be completed. You weren't charged.",
+    unverified:
+      "Payment received but not confirmed yet. Your coins arrive the next time you open the game.",
+    resumed: (n: number) =>
+      `+${n.toLocaleString("en-US")} coins from an earlier purchase arrived!`,
+  },
+  es: {
+    open: "Comprar monedas",
+    title: "Paquetes de monedas",
+    coins: (n: number) => `${n.toLocaleString("es")} monedas`,
+    tagOffer: "Oferta de inicio",
+    tagOfferNote: "Solo una vez",
+    tagPopular: "Más vendido",
+    tagValue: "Mejor valor",
+    buyLabel: (coins: number, price: string) =>
+      `Comprar ${coins.toLocaleString("es")} monedas por ${price}`,
+    paidBy: "Pago seguro con Google Play.",
+    toShop: "Ver la tienda",
+    offerHide: "Ocultar la oferta por hoy",
+    ok: "Continuar",
+    done: (n: number) =>
+      `¡+${n.toLocaleString("es")} monedas! Gracias por apoyar WordQuest.`,
+    already: "Esa compra ya se había entregado.",
+    failed: "No se pudo completar la compra. No se cobró nada.",
+    unverified:
+      "Pago recibido, pero aún sin confirmar. Las monedas llegan la próxima vez que abras el juego.",
+    resumed: (n: number) =>
+      `¡Llegaron +${n.toLocaleString("es")} monedas de una compra anterior!`,
   },
 });
 

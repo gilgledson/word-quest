@@ -39,6 +39,9 @@ export interface CloudSave {
   /** Tabuleiros comprados e o em uso (comprar num aparelho vale no outro). */
   boards?: string[];
   board?: string;
+  /** Pacotes de moedas: pedidos já entregues e a oferta de início (comprada uma vez por jogador). */
+  iapOrders?: string[];
+  starterBought?: boolean;
 }
 
 export function toCloud(p: Player): CloudSave {
@@ -66,6 +69,8 @@ export function toCloud(p: Player): CloudSave {
     ...(p.frame ? { frame: p.frame } : {}),
     ...(p.boards?.length ? { boards: p.boards } : {}),
     ...(p.board ? { board: p.board } : {}),
+    ...(p.iapOrders?.length ? { iapOrders: p.iapOrders } : {}),
+    ...(p.starterBought ? { starterBought: true } : {}),
   };
 }
 
@@ -115,6 +120,9 @@ export function parseCloud(text: string | null | undefined) {
     tipsSeen: strings(raw.tipsSeen),
     jokerTourDone: raw.jokerTourDone === true,
   };
+  const orders = strings(raw.iapOrders).slice(-50);
+  if (orders.length) save.iapOrders = orders;
+  if (raw.starterBought === true) save.starterBought = true;
   const avatars = strings(raw.avatars).filter(isPremiumAvatar);
   if (avatars.length) save.avatars = avatars;
   const frames = strings(raw.frames).filter(isFrameId);
@@ -214,6 +222,17 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
       : {}),
     ...(local.board || cloud.board
       ? { board: local.board ?? cloud.board }
+      : {}),
+    // Pacotes de moedas: as moedas já vêm no maior saldo; aqui ficam os pedidos e a oferta de início.
+    ...(local.iapOrders?.length || cloud.iapOrders?.length
+      ? {
+          iapOrders: union(local.iapOrders ?? [], cloud.iapOrders ?? []).slice(
+            -50,
+          ),
+        }
+      : {}),
+    ...(local.starterBought || cloud.starterBought
+      ? { starterBought: true }
       : {}),
   };
 }

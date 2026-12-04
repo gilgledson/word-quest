@@ -31,8 +31,11 @@ import { CoinIcon } from "./CoinIcon";
 import { claimableCount } from "../game/achievements";
 import { shellT as t } from "../i18n/screens";
 import { logoSrc } from "../i18n";
+import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
+  // Com os pacotes de moedas à venda, o "+" abre os pacotes (que têm o atalho para a loja).
+  const packs = usePacks().length > 0;
   return (
     // Só as moedas: as estrelas saíram do topo para sobrar espaço para o logo (elas continuam no
     // Perfil e no mapa).
@@ -40,13 +43,24 @@ export function Wallet() {
       <span className="wallet-coins">
         <CoinIcon />
         {p.coins}
-        <Link
-          className="wallet-shop"
-          to="/loja"
-          aria-label={t.walletShop(p.coins)}
-        >
-          <Plus aria-hidden="true" />
-        </Link>
+        {packs ? (
+          <button
+            type="button"
+            className="wallet-shop"
+            aria-label={t.walletPacks(p.coins)}
+            onClick={() => openCoinPacks("topo")}
+          >
+            <Plus aria-hidden="true" />
+          </button>
+        ) : (
+          <Link
+            className="wallet-shop"
+            to="/loja"
+            aria-label={t.walletShop(p.coins)}
+          >
+            <Plus aria-hidden="true" />
+          </Link>
+        )}
       </span>
     </div>
   );
@@ -162,6 +176,7 @@ export function Layout() {
         transition={{ duration: 0.18, ease: "easeOut" }}
       >
         <Outlet />
+        <CoinPacksHost />
       </motion.main>
       {!playing && !map && (
         <>
