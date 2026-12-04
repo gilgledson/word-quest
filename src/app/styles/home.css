@@ -2138,3 +2138,56 @@
     animation: none;
   }
 }
+
+/* Oferta de início (pacotes de moedas): no lugar do banner do vídeo quando não há vídeo. Mesma
+   altura do banner verde, em dourado; o X dispensa por hoje. */
+.home-offer-card {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  border-color: #ffb627;
+  background:
+    radial-gradient(circle at 14% 50%, #ffffff 0 18%, transparent 46%),
+    linear-gradient(#fff6dc, #ffe2a0);
+}
+.home-offer-buy {
+  padding: clamp(6px, 1dvh, 10px) clamp(12px, 3.6vw, 18px);
+  border: 2px solid #c25e00;
+  border-radius: 999px;
+  background: linear-gradient(#ff9d2e, #e8590c);
+  box-shadow:
+    inset 0 2px 0 #ffffff55,
+    0 3px 0 #9c4300;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(15px, 4.4vw, 20px);
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.home-offer-buy:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #9c4300;
+}
+.home-offer-close {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid #ffb627;
+  border-radius: 50%;
+  background: #fffaf0;
+  color: #7a4a00;
+  cursor: pointer;
+}
+.app-home > main:has(> .home-offer-card.measuring) {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-offer-buy:active {
+    transform: none;
+  }
+}
