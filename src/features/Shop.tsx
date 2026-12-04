@@ -2,6 +2,7 @@ import { coinSource } from "../services/coinFlow";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ShopAvatars, ShopBoards, ShopFrames } from "./ShopFrames";
+import { CoinPacksButton } from "./CoinPacks";
 import {
   Crown,
   LayoutGrid,
@@ -83,6 +84,7 @@ export function Shop() {
     <>
       <div className="page-heading shop-heading">
         <h1>{t.title}</h1>
+        <CoinPacksButton />
       </div>
       {tab === "itens" && (
         <p className="shop-balance">

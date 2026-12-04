@@ -26,7 +26,8 @@ export type CoinSource =
   | "dobro_xp"
   | "presente"
   | "presente_enviado"
-  | "nuvem";
+  | "nuvem"
+  | "compra";
 
 let pending: CoinSource | undefined;
 /** Marca a origem da próxima mudança de moedas. */

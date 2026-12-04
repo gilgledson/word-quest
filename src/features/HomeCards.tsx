@@ -5,6 +5,7 @@ import {
   useState,
   type MouseEvent,
 } from "react";
+import { StarterOfferBanner } from "./CoinPacks";
 import {
   animate,
   motion,
@@ -278,7 +279,8 @@ export function HomeVideo() {
     drag,
     onClickCapture,
   } = useFabDrag(fab && (offered || !!note));
-  if (!offered && !note && !pending) return null;
+  // Sem vídeo: no lugar dele pode entrar a oferta de início (pacotes de moedas).
+  if (!offered && !note && !pending) return <StarterOfferBanner />;
   return (
     <>
       <section

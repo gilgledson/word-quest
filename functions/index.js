@@ -23,6 +23,10 @@
  * Conta ligada ao Play Games (account.js):
  * - `playLink`: confirma o jogador do Play Games pelo código de servidor e mantém um uid só por
  *   jogador, ficando a conta de maior progresso quando aparecem duas.
+ *
+ * Pacotes de moedas pagos (iap.js):
+ * - `coinPurchase`: confere a compra na API da Google Play e devolve as moedas do pacote; guarda o
+ *   registro em `coinPurchases/{pedido}` (só o servidor lê e escreve).
  */
 import { setGlobalOptions } from "firebase-functions/v2";
 import { onValueCreated, onValueWritten } from "firebase-functions/v2/database";
@@ -63,6 +67,7 @@ import {
   weekOf,
 } from "./league.js";
 import { keepAccount } from "./account.js";
+import { PACK_COINS, purchaseKey, purchaseValid } from "./iap.js";
 
 setGlobalOptions({ region: "us-central1", maxInstances: 5 });
 initializeApp();
@@ -607,3 +612,73 @@ export const playLink = onCall(
     };
   },
 );
+
+/** Pacote do app na Play (para a API de compras). */
+const PACKAGE = "br.com.wordquest.game";
+
+/**
+ * Token de acesso à API da Google Play com a conta de serviço desta Function (precisa ter acesso ao
+ * app na Play Console, em "Usuários e permissões", com permissão de ver pedidos).
+ */
+async function playApiToken() {
+  const res = await fetch(
+    "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token?scopes=https://www.googleapis.com/auth/androidpublisher",
+    { headers: { "Metadata-Flavor": "Google" } },
+  );
+  if (!res.ok) throw new Error(`metadata ${res.status}`);
+  return (await res.json()).access_token;
+}
+
+/**
+ * Pacote de moedas comprado: confere a compra na Google Play e devolve as moedas do pacote. Só
+ * vale compra paga e ainda não consumida (o app consome depois de somar as moedas).
+ */
+export const coinPurchase = onCall(async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "login");
+  const productId = request.data?.productId;
+  const token = request.data?.token;
+  const coins = PACK_COINS[productId];
+  if (!coins) throw new HttpsError("invalid-argument", "produto");
+  if (typeof token !== "string" || !token || token.length > 4096)
+    throw new HttpsError("invalid-argument", "token");
+  const url = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${await playApiToken()}` },
+  });
+  if (res.status === 401 || res.status === 403) {
+    logger.error("compra: sem acesso à API da Play", { status: res.status });
+    throw new HttpsError("failed-precondition", "play");
+  }
+  if (!res.ok) {
+    logger.warn("compra: não encontrada", { status: res.status, productId });
+    throw new HttpsError("not-found", "compra");
+  }
+  const purchase = await res.json();
+  if (!purchaseValid(purchase)) {
+    logger.warn("compra: não vale", {
+      productId,
+      purchaseState: purchase.purchaseState,
+      consumptionState: purchase.consumptionState,
+    });
+    throw new HttpsError("failed-precondition", "compra");
+  }
+  const order = purchase.orderId || token;
+  await getDatabase()
+    .ref(`coinPurchases/${purchaseKey(order)}`)
+    .set({
+      uid,
+      productId,
+      coins,
+      at: Date.now(),
+      // purchaseType 0 = conta de teste da Play (sem cobrança de verdade).
+      test: purchase.purchaseType === 0,
+      country: purchase.regionCode ?? null,
+    });
+  logger.info("compra: moedas entregues", {
+    productId,
+    coins,
+    test: purchase.purchaseType === 0,
+  });
+  return { coins };
+});
