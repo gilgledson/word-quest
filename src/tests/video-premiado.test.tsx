@@ -37,6 +37,8 @@ import {
 } from "../services/adsConfig";
 import {
   AdUnavailable,
+  RETRY_GAP_MS,
+  retryRewarded,
   setAdDriver,
   startRewarded,
   useRewarded,
@@ -207,6 +209,86 @@ describe("Diagnóstico de vídeo indisponível", () => {
         attempt: 0,
       },
     ]);
+  });
+});
+
+describe("Nova tentativa de carregar o vídeo", () => {
+  const events = (name: string) =>
+    tracked.filter((t) => t.name === name).map((t) => t.params);
+  /** Vídeo que falha nas primeiras `fails` cargas (ex.: "Unable to obtain a JavascriptEngine"). */
+  function flaky(fails: number) {
+    const d = { ...fakeDriver(), loads: 0 };
+    d.load = async () => {
+      d.loads++;
+      if (d.loads <= fails)
+        throw { code: 0, message: "Unable to obtain a JavascriptEngine." };
+      return true;
+    };
+    return d;
+  }
+  const later = () => Date.now() + RETRY_GAP_MS + 1;
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  it("tela que oferece o vídeo, depois da falha na abertura: carrega de novo", async () => {
+    const d = flaky(1);
+    setAdDriver(d);
+    await startRewarded();
+    expect(useRewarded.getState().ready).toBe(false);
+    vi.setSystemTime(later());
+    await startRewarded();
+    await vi.waitFor(() => expect(useRewarded.getState().ready).toBe(true));
+    expect(d.loads).toBe(2);
+    expect(events("rewarded_ready")).toEqual([{ attempt: 0, from: "screen" }]);
+  });
+
+  it("volta ao app (visibilitychange): carrega de novo", async () => {
+    const d = flaky(1);
+    setAdDriver(d);
+    await startRewarded();
+    vi.setSystemTime(later());
+    document.dispatchEvent(new Event("visibilitychange"));
+    await vi.waitFor(() => expect(useRewarded.getState().ready).toBe(true));
+    expect(events("rewarded_ready")).toEqual([{ attempt: 0, from: "resume" }]);
+  });
+
+  it("no máximo uma vez a cada intervalo, sem sobrepor cargas", async () => {
+    const d = flaky(5);
+    setAdDriver(d);
+    await startRewarded();
+    // Logo depois da abertura, a tela que abre não pede outra carga.
+    expect(retryRewarded("screen")).toBe(false);
+    const t = later();
+    expect(retryRewarded("screen", t)).toBe(true);
+    expect(retryRewarded("resume", t + 1000)).toBe(false);
+    await vi.waitFor(() =>
+      expect(events("rewarded_unavailable")).toHaveLength(2),
+    );
+    expect(events("rewarded_unavailable")[1]).toMatchObject({
+      code: "0",
+      attempt: 0,
+      from: "screen",
+    });
+  });
+
+  it("com vídeo pronto ou sem o SDK iniciado, não tenta", async () => {
+    const ok = flaky(0);
+    setAdDriver(ok);
+    await startRewarded();
+    expect(retryRewarded("resume", later())).toBe(false);
+    expect(ok.loads).toBe(1);
+
+    const d = flaky(0);
+    setAdDriver({
+      ...d,
+      setup: () =>
+        Promise.reject(
+          new AdUnavailable("consent", "REQUIRED", "cannot_request_ads"),
+        ),
+    });
+    await startRewarded();
+    expect(retryRewarded("resume", later())).toBe(false);
+    expect(d.loads).toBe(0);
   });
 });
 
