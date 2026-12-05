@@ -114,6 +114,9 @@ const isRoutineHint = (m: string) =>
   m.startsWith(MT.letterSwappedPrefix);
 /** Quanto tempo um aviso de resultado (pontos, erro, rival) fica visível antes de voltar ao progresso. */
 const FEEDBACK_MS = 4500;
+/** Sobra (px) que liga o modo de letras e botões maiores, e a que o desliga. */
+const ROOMY_ON = 90;
+const ROOMY_OFF = 12;
 const BOARD_KEY = "wordquest-board";
 const readMode = (): BoardMode => {
   try {
@@ -275,6 +278,11 @@ export function Duel({
     boardMode,
     board ? 2 + 2 * BOARD_FRAME_INSET : 2,
   );
+  // Sobra de altura em volta da grade vira letras e botões maiores. Liga com folga e só desliga
+  // quando a sobra acaba, para não ficar ligando e desligando (aumentar os botões diminui a sobra).
+  const [roomy, setRoomy] = useState(false);
+  if (!roomy && grid.slack >= ROOMY_ON) setRoomy(true);
+  else if (roomy && grid.slack < ROOMY_OFF) setRoomy(false);
   const turnBoard = () => {
     const next = grid.rotated ? "upright" : "rotated";
     setBoardMode(next);
@@ -902,7 +910,8 @@ export function Duel({
         ? 250
         : fresh.length
           ? 500 + 130 * Math.min(fresh.length, 4)
-          : 700 + (turn.passed ? 0 : 150);
+          : // Errar ou passar também leva um instante: dá tempo de ver que a vez é do rival.
+            1200 + (turn.passed ? 0 : 200);
     fresh.forEach((cell, i) =>
       at(think + BOT_LETTER_MS * i, () => {
         setBotReveal((r) => ({ ...r, [cell]: turn.session.letters[cell] }));
@@ -1367,7 +1376,7 @@ export function Duel({
         : undefined;
   return (
     <div
-      className={`puzzle-page ${player.highContrast ? "high-contrast" : ""}`}
+      className={`puzzle-page ${player.highContrast ? "high-contrast" : ""} ${roomy ? "roomy" : ""}`}
       ref={setFxHost}
       data-tutorial={tutorial && !complete ? tutorialStep : undefined}
       data-spotlight={spotlight ? "" : undefined}

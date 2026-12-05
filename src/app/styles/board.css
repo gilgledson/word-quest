@@ -1972,3 +1972,20 @@ button.duelist-frame.claim {
     0 0 0 6px #fff8e0,
     0 5px 0 6px #c3b280;
 }
+
+/* Grade limitada pela largura (sobra altura em volta dela): a sobra vai para a pista, as letras e
+   os botões, que crescem um pouco em vez de deixar uma faixa vazia em cima e embaixo da grade. */
+.app-playing .puzzle-page.roomy .selected-word h2 {
+  font-size: 22px;
+}
+.app-playing .puzzle-page.roomy .letter-bank {
+  min-height: 62px;
+}
+.app-playing .puzzle-page.roomy .letter-bank button {
+  height: 58px;
+  min-width: 52px;
+  font-size: 26px;
+}
+.app-playing .puzzle-page.roomy .puzzle-tools button {
+  min-height: 66px;
+}

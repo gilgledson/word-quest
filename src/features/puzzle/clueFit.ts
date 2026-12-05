@@ -51,6 +51,23 @@ function lines(words: string[], fs: number, avail: number) {
   return count;
 }
 
+/** Maior tamanho (de `base` até acima de `min`) em que as unidades cabem; sem nenhum, `undefined`. */
+function largest(
+  units: string[],
+  w: number,
+  h: number,
+  base: number,
+  min: number,
+  lineHeight: number,
+) {
+  for (let fs = base; fs > min; fs -= 0.5) {
+    const fitsWidth = units.every((unit) => (width100(unit) * fs) / 100 <= w);
+    if (fitsWidth && lines(units, fs, w) * fs * lineHeight <= h)
+      return Math.round(fs * 10) / 10;
+  }
+  return undefined;
+}
+
 /**
  * Maior tamanho de letra (de `base` até `min`, em passos de 0,5 px) em que a pista cabe numa área
  * de `w` × `h` px com `lineHeight`. Sem tamanho que caiba, devolve `min`.
@@ -64,10 +81,48 @@ export function clueFontSize(
   lineHeight = 1.05,
 ) {
   const words = text.split(/\s+/).filter(Boolean);
-  for (let fs = base; fs > min; fs -= 0.5) {
-    const fitsWidth = words.every((word) => (width100(word) * fs) / 100 <= w);
-    if (fitsWidth && lines(words, fs, w) * fs * lineHeight <= h)
-      return Math.round(fs * 10) / 10;
+  return largest(words, w, h, base, min, lineHeight) ?? min;
+}
+
+const NBSP = "\u00a0";
+/**
+ * Junta as palavrinhas (até 2 letras) à vizinha com espaço inquebrável, para a pista não quebrar
+ * como "Plural de / o" ou "Abaixo / de": a palavrinha vai com a seguinte ("do dois") e, se for a
+ * última, com a anterior ("de o").
+ */
+export function glueShortWords(text: string) {
+  const words = text.split(/ +/).filter(Boolean);
+  if (words.length < 2) return text;
+  const units: string[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    const last = i === words.length - 1;
+    if (last && word.length <= 2 && units.length)
+      units[units.length - 1] += NBSP + word;
+    else if (!last && word.length <= 2) {
+      words[i + 1] = word + NBSP + words[i + 1];
+    } else units.push(word);
   }
-  return min;
+  return units.join(" ");
+}
+
+/**
+ * Texto e tamanho da pista: usa a versão sem palavrinha solta quando ela cabe quase do mesmo
+ * tamanho (até 1 px menor); senão, a pista como veio, que pode quebrar em qualquer espaço.
+ */
+export function fitClue(
+  text: string,
+  w: number,
+  h: number,
+  base: number,
+  min = 7,
+  lineHeight = 1.05,
+) {
+  const plain = clueFontSize(text, w, h, base, min, lineHeight);
+  const glued = glueShortWords(text);
+  if (glued === text) return { text, size: plain };
+  const size = largest(glued.split(" "), w, h, base, min, lineHeight);
+  return size !== undefined && size >= plain - 1
+    ? { text: glued, size }
+    : { text, size: plain };
 }
