@@ -1,20 +1,20 @@
 /**
- * Vídeo de tela cheia (intersticial do AdMob) do teste de tolerância: depois do 3º duelo do dia,
- * uma vez por dia, só para o grupo "video" (regra em game/adBreak). O SDK (consentimento e início)
+ * Vídeo de tela cheia (intersticial do AdMob) entre partidas: a cada 3 partidas terminadas, até 4
+ * por dia, com 3 min entre um e outro, para todos (regra em game/adBreak). O SDK (consentimento e início)
  * é o mesmo do vídeo premiado (`startRewarded`). No navegador de desenvolvimento o vídeo é
  * simulado; na web publicada não há vídeo.
  *
  * Medição: `ad_break_due` (era hora do vídeo), `ad_break_shown` / `ad_break_closed` (com os segundos
- * na tela) e `ad_break_unavailable` (sem vídeo para mostrar). O grupo vai como propriedade de
- * usuário `ad_test`, para comparar retenção e duelos entre "video" e "controle".
+ * na tela, e `nth`: o número do vídeo no dia) e `ad_break_unavailable` (sem vídeo para mostrar).
+ * A propriedade de usuário `ad_test` vira "todos" (fim do teste A/B de 2/12 a 4/12/2026).
  */
 import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { today } from "../data/catalog";
 import {
   adBreakDue,
+  adBreakSoon,
   countDuel,
   markShown,
-  type AdBreakState,
 } from "../game/adBreak";
 import { usePlayer } from "../stores/player";
 import { interstitialEnabled, interstitialUnit } from "./adsConfig";
@@ -129,24 +129,18 @@ function preload() {
   });
 }
 
-/** Mede o grupo do teste (propriedade de usuário), para comparar os dois lados nos relatórios. */
-function markGroup(s: AdBreakState | undefined) {
-  if (s) setUserProperty("ad_test", s.group);
-}
-
 /**
- * Conta um duelo terminado (fora do tutorial). No grupo "video", carrega o vídeo quando faltar um
- * duelo (ou já for a hora), para ele estar pronto ao sair do resultado.
+ * Conta uma partida terminada (fora do tutorial). Carrega o vídeo quando faltar uma partida (ou já
+ * for a hora), para ele estar pronto ao sair do resultado.
  */
 export function noteDuelEnd() {
   const day = today();
   usePlayer
     .getState()
     .update((p) => ({ ...p, adBreak: countDuel(p.adBreak, day) }));
-  const s = usePlayer.getState().player.adBreak;
-  markGroup(s);
-  if (s?.group === "video" && s.date === day && s.duels >= 2 && s.shown < 1)
-    preload();
+  // Fim do teste A/B: todos veem o vídeo (os relatórios separam o antes e o depois).
+  setUserProperty("ad_test", "todos");
+  if (adBreakSoon(usePlayer.getState().player.adBreak, day)) preload();
 }
 
 /**
@@ -159,7 +153,7 @@ export async function playAdBreakIfDue() {
   const day = today();
   const s = usePlayer.getState().player.adBreak;
   if (!adBreakDue(s, day)) return;
-  track("ad_break_due", { duels: s!.duels });
+  track("ad_break_due", { duels: s!.duels, nth: s!.shown + 1 });
   preload();
   const ok = loaded ? await loaded : false;
   const d = driver;
@@ -169,7 +163,7 @@ export async function playAdBreakIfDue() {
   }
   busy = true;
   const started = Date.now();
-  track("ad_break_shown", { duels: s!.duels });
+  track("ad_break_shown", { duels: s!.duels, nth: s!.shown + 1 });
   const r = await d
     .show()
     .catch(() => ({ shown: false, reason: "show_failed" }));

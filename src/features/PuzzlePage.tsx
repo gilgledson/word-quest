@@ -460,7 +460,7 @@ export function Duel({
     [sessionKey],
   );
   // Duelo terminado nesta tela: ao sair do resultado (próxima fase, revanche, voltar ou outra tela),
-  // é a hora do vídeo do teste, se for o caso (ver services/interstitialAds).
+  // é a hora do vídeo de tela cheia, se for o caso (ver services/interstitialAds).
   const leftResult = useRef(false);
   useEffect(
     () => () => {
@@ -518,7 +518,7 @@ export function Duel({
             }
           : {}),
       });
-      // Teste do vídeo de tela cheia: conta o duelo do dia (o tutorial não conta).
+      // Vídeo de tela cheia: conta a partida do dia (o tutorial não conta).
       if (!pay.tutorial) {
         noteDuelEnd();
         leftResult.current = true;

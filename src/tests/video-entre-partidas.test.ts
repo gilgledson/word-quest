@@ -4,7 +4,6 @@ import {
   AD_BREAK,
   adBreakDue,
   countDuel,
-  drawGroup,
   markShown,
   type AdBreakState,
 } from "../game/adBreak";
@@ -21,39 +20,43 @@ import { usePlayer } from "../stores/player";
 
 const DAY = "2026-12-02";
 const video = (o: Partial<AdBreakState> = {}): AdBreakState => ({
-  group: "video",
   date: DAY,
   duels: 0,
   shown: 0,
   ...o,
 });
 
-describe("regra do vídeo após o 3º duelo", () => {
-  it("sorteia metade para cada grupo", () => {
-    expect(drawGroup(() => 0.2)).toBe("video");
-    expect(drawGroup(() => 0.7)).toBe("controle");
-  });
-
-  it("conta os duelos do dia e zera no dia seguinte, mantendo o grupo", () => {
-    let s = countDuel(undefined, DAY, () => 0.1);
+describe("regra do vídeo a cada 3 partidas", () => {
+  it("conta as partidas do dia e zera no dia seguinte", () => {
+    let s = countDuel(undefined, DAY);
     s = countDuel(s, DAY);
-    expect(s).toEqual(video({ duels: 2 }));
-    expect(countDuel(markShown(s, DAY), "2026-12-03")).toEqual(
-      video({ date: "2026-12-03", duels: 1 }),
-    );
+    expect(s).toEqual(video({ duels: 2, since: 2 }));
+    const next = countDuel(markShown(s, DAY, 1000), "2026-12-03");
+    expect(next).toMatchObject({ date: "2026-12-03", duels: 1, shown: 0 });
   });
 
-  it("é hora só no grupo video, a partir do 3º duelo e uma vez por dia", () => {
-    expect(AD_BREAK.afterDuels).toBe(3);
-    expect(adBreakDue(video({ duels: 2 }), DAY)).toBe(false);
-    expect(adBreakDue(video({ duels: 3 }), DAY)).toBe(true);
-    expect(adBreakDue(video({ duels: 5 }), DAY)).toBe(true);
-    expect(adBreakDue(video({ duels: 4, shown: 1 }), DAY)).toBe(false);
-    expect(adBreakDue({ ...video({ duels: 4 }), group: "controle" }, DAY)).toBe(
+  it("é hora a cada 3 partidas, até 4 por dia, com 3 min entre os vídeos", () => {
+    const NOW = 10_000_000;
+    expect(AD_BREAK).toMatchObject({ afterDuels: 3, maxPerDay: 4 });
+    expect(adBreakDue(video({ duels: 2, since: 2 }), DAY, NOW)).toBe(false);
+    expect(adBreakDue(video({ duels: 3, since: 3 }), DAY, NOW)).toBe(true);
+    // Depois de um vídeo: mais 3 partidas e 3 minutos.
+    let s = markShown(video({ duels: 3, since: 3 }), DAY, NOW);
+    for (let i = 0; i < 3; i++) s = countDuel(s, DAY);
+    expect(adBreakDue(s, DAY, NOW + 60_000)).toBe(false);
+    expect(adBreakDue(s, DAY, NOW + AD_BREAK.minGapMs)).toBe(true);
+    // Limite do dia.
+    expect(adBreakDue(video({ duels: 20, since: 3, shown: 4 }), DAY, NOW)).toBe(
       false,
     );
-    expect(adBreakDue(video({ duels: 4 }), "2026-12-03")).toBe(false);
+    expect(adBreakDue(video({ duels: 4, since: 4 }), "2026-12-03")).toBe(false);
     expect(adBreakDue(undefined, DAY)).toBe(false);
+  });
+
+  it("quem era do grupo controle do teste antigo também vê", () => {
+    expect(
+      adBreakDue({ ...video({ duels: 3 }), group: "controle" }, DAY, 0),
+    ).toBe(true);
   });
 
   it("usa o bloco de teste do Google fora do build da loja", () => {
@@ -84,7 +87,6 @@ describe("vídeo ao sair do resultado", () => {
       show: async () => ({ earned: false, reason: "x" }),
     });
     setBreakDriver(fake);
-    vi.spyOn(Math, "random").mockReturnValue(0.1); // grupo "video"
     usePlayer.setState({ player: { ...initialPlayer, tutorialDone: true } });
   });
   afterEach(() => {
@@ -93,7 +95,9 @@ describe("vídeo ao sair do resultado", () => {
     setAdDriver(undefined);
   });
 
-  it("toca uma vez depois do 3º duelo do dia, e não no 4º", async () => {
+  it("toca depois da 3ª partida e de novo 3 partidas e 3 min depois", async () => {
+    const t0 = Date.now();
+    const now = vi.spyOn(Date, "now").mockReturnValue(t0);
     noteDuelEnd();
     noteDuelEnd();
     await playAdBreakIfDue();
@@ -102,24 +106,28 @@ describe("vídeo ao sair do resultado", () => {
     await playAdBreakIfDue();
     expect(shows).toBe(1);
     expect(usePlayer.getState().player.adBreak).toMatchObject({
-      group: "video",
       date: today(),
       duels: 3,
       shown: 1,
+      since: 0,
     });
-    noteDuelEnd();
+    for (let i = 0; i < 3; i++) noteDuelEnd();
     await playAdBreakIfDue();
-    expect(shows).toBe(1);
+    expect(shows).toBe(1); // cedo demais
+    now.mockReturnValue(t0 + AD_BREAK.minGapMs);
+    await playAdBreakIfDue();
+    expect(shows).toBe(2);
   });
 
-  it("o grupo controle nunca vê o vídeo", async () => {
-    vi.spyOn(Math, "random").mockReturnValue(0.9);
-    for (let i = 0; i < 5; i++) {
+  it("para no 4º vídeo do dia", async () => {
+    let t = Date.now();
+    vi.spyOn(Date, "now").mockImplementation(() => t);
+    for (let i = 0; i < 20; i++) {
       noteDuelEnd();
       await playAdBreakIfDue();
+      t += AD_BREAK.minGapMs;
     }
-    expect(shows).toBe(0);
-    expect(usePlayer.getState().player.adBreak?.group).toBe("controle");
+    expect(shows).toBe(4);
   });
 
   it("se o vídeo falhar, tenta de novo na próxima saída", async () => {
