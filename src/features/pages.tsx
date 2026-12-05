@@ -42,6 +42,7 @@ import {
   HeartPulse,
   Backpack,
   Languages,
+  MessageCircleHeart,
 } from "lucide-react";
 import {
   achievementStatus,
@@ -78,6 +79,8 @@ import {
 import { avatarOf, pickableAvatars } from "../game/avatars";
 import { DailyRewardFlow } from "./DailyReward";
 import { SeasonGiftFlow } from "./Gifts";
+import { FeedbackDialog, FeedbackFlow } from "./Feedback";
+import { feedbackAvailable } from "../services/feedback";
 import {
   askReminderPermission,
   remindersSupported,
@@ -103,7 +106,14 @@ import {
   locale,
   type Lang,
 } from "../i18n";
-import { campaignT, casualT, dailyT, homeT, profileT } from "../i18n/screens";
+import {
+  campaignT,
+  casualT,
+  dailyT,
+  feedbackT,
+  homeT,
+  profileT,
+} from "../i18n/screens";
 export function Home() {
   const wins = usePlayer(
     (s) => levels.filter((l) => s.player.stars[l.id]).length,
@@ -123,6 +133,7 @@ export function Home() {
       <DailyRewardFlow />
       <LeagueResultFlow />
       <SeasonGiftFlow />
+      <FeedbackFlow />
     </>
   );
 }
@@ -730,6 +741,7 @@ function ProfileRivals() {
 /** Aba Ajustes: som, vibração, animações, contraste, relógio, tutorial e créditos. */
 function ProfileSettings() {
   const { player: p, update } = usePlayer();
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   return (
     <section className="profile-card" aria-label={profileT.settings}>
       <LanguageSetting />
@@ -863,7 +875,21 @@ function ProfileSettings() {
             <ThumbsUp size={18} /> {profileT.rate}
           </button>
         )}
+        {feedbackAvailable() && (
+          <button
+            className="test-sound rate-game"
+            onClick={() => setFeedbackOpen(true)}
+          >
+            <MessageCircleHeart size={18} /> {feedbackT.settingsButton}
+          </button>
+        )}
       </div>
+      {feedbackOpen && (
+        <FeedbackDialog
+          source="settings"
+          onClose={() => setFeedbackOpen(false)}
+        />
+      )}
       <Link className="text-link credits-link" to="/credits">
         {profileT.credits}
       </Link>

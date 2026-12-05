@@ -1438,3 +1438,73 @@ export const leagueT = texts({
     continue: "Continuar",
   },
 });
+
+/** Caixa de sugestões (services/feedback): pedido na tela inicial e botão nos Ajustes. */
+export const feedbackT = texts({
+  pt: {
+    label: "Sugestões para o WordQuest",
+    title: "Queremos ouvir você",
+    text: "Estamos empenhados em criar uma comunidade boa de verdade para quem gosta de palavras cruzadas. Você já joga com a gente, então sua opinião vale muito: do que você sente falta? O que podemos melhorar?",
+    textSettings:
+      "Estamos empenhados em criar uma comunidade boa de verdade para quem gosta de palavras cruzadas. Do que você sente falta? O que podemos melhorar?",
+    field: "Sua sugestão ou opinião",
+    placeholder:
+      "Pode ser bem sincero: uma ideia, algo que incomoda, algo que você adora…",
+    privacy: "Não escreva dados pessoais, como telefone ou e-mail.",
+    send: "Enviar sugestão",
+    sending: "Enviando…",
+    later: "Agora não",
+    error: "Não deu para enviar. Confira a internet e tente de novo.",
+    thanksTitle: "Muito obrigado!",
+    thanksText:
+      "Lemos cada mensagem com carinho. As melhores ideias viram novidades no jogo.",
+    close: "Fechar",
+    sentToday:
+      "Você já mandou uma sugestão hoje. Obrigado! Amanhã pode mandar outra.",
+    settingsButton: "Enviar sugestão",
+  },
+  en: {
+    label: "Suggestions for WordQuest",
+    title: "We want to hear from you",
+    text: "We're committed to building a truly great community for people who love crosswords. You've been playing with us, so your opinion means a lot: what do you miss? What could we do better?",
+    textSettings:
+      "We're committed to building a truly great community for people who love crosswords. What do you miss? What could we do better?",
+    field: "Your suggestion or opinion",
+    placeholder:
+      "Be honest: an idea, something that bugs you, something you love…",
+    privacy: "Please don't include personal details like your phone or email.",
+    send: "Send suggestion",
+    sending: "Sending…",
+    later: "Not now",
+    error: "Couldn't send it. Check your connection and try again.",
+    thanksTitle: "Thank you so much!",
+    thanksText:
+      "We read every message. The best ideas become new things in the game.",
+    close: "Close",
+    sentToday:
+      "You already sent a suggestion today. Thanks! You can send another tomorrow.",
+    settingsButton: "Send a suggestion",
+  },
+  es: {
+    label: "Sugerencias para WordQuest",
+    title: "Queremos escucharte",
+    text: "Estamos comprometidos con crear una comunidad realmente buena para quienes aman los crucigramas. Ya juegas con nosotros, así que tu opinión vale mucho: ¿qué echas de menos? ¿Qué podemos mejorar?",
+    textSettings:
+      "Estamos comprometidos con crear una comunidad realmente buena para quienes aman los crucigramas. ¿Qué echas de menos? ¿Qué podemos mejorar?",
+    field: "Tu sugerencia u opinión",
+    placeholder:
+      "Puedes ser muy sincero: una idea, algo que molesta, algo que te encanta…",
+    privacy: "No escribas datos personales, como teléfono o correo.",
+    send: "Enviar sugerencia",
+    sending: "Enviando…",
+    later: "Ahora no",
+    error: "No se pudo enviar. Revisa la conexión e inténtalo de nuevo.",
+    thanksTitle: "¡Muchas gracias!",
+    thanksText:
+      "Leemos cada mensaje con cariño. Las mejores ideas se convierten en novedades del juego.",
+    close: "Cerrar",
+    sentToday:
+      "Ya enviaste una sugerencia hoy. ¡Gracias! Mañana puedes enviar otra.",
+    settingsButton: "Enviar sugerencia",
+  },
+});

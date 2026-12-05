@@ -45,6 +45,10 @@ export interface Player {
   wordsFound: Record<string, string[]>;
   /** Quando o jogo pediu avaliação na loja (ISO), do mais antigo ao mais novo. */
   reviewAsks?: string[];
+  /** Quando a tela inicial pediu sugestões (ISO), do mais antigo ao mais novo (ver services/feedback). */
+  feedbackAsks?: string[];
+  /** Quando o jogador mandou a última sugestão (ISO). */
+  feedbackSent?: string;
   /** Avatares premium comprados (ids de `PREMIUM_AVATARS`, game/avatars). */
   avatars?: string[];
   /** Molduras de perfil compradas (ids de `FRAME_IDS`, game/frames). */
