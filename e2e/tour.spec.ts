@@ -55,7 +55,8 @@ test("jogada guiada: arrasta as letras pela tela escura, confirma e segue para a
   await dialog(page).getByRole("button", { name: "Entendi" }).click();
   // Se o rival já jogou, a próxima dica (trocar) pode abrir logo em seguida.
   await expect(dialog(page)).not.toContainText("Um de cada vez");
-  await waitSaved(page, "tipsSeen", ["palavra", "duelo"]);
+  // ÁGUA passa por uma casa 2×: pontuar nela também marca a legenda dos multiplicadores como vista.
+  await waitSaved(page, "tipsSeen", ["mult", "palavra", "duelo"]);
 });
 
 test("toques fora das letras e da palavra não chegam ao jogo", async ({

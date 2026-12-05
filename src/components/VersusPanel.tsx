@@ -26,7 +26,7 @@ interface Side {
 /**
  * Painel de duelo no topo da partida: os dois avatares grandes em molduras com anel de cor (azul
  * para o jogador, roxo para o oponente), o placar em faixas com escudo, o selo VS no centro e uma
- * pílula embaixo de quem joga, com o nome ("sua vez", "vez de Bolota"). O anel de quem joga pulsa. Os rostos reagem com as expressões.
+ * pílula no meio com o nome de quem joga ("sua vez", "vez de Bolota"); o outro lado fica apagado. O anel de quem joga pulsa. Os rostos reagem com as expressões.
  * Com tempo por jogada (`clock`), o VS dá lugar a um cronômetro com os segundos que restam
  * (docs/referencias/relogio-vs-chatgpt.png). No duelo ao vivo, o amigo sem conexão aparece com o
  * rosto em cinza e o selo de wi-fi cortado (docs/referencias/aviso-offline-chatgpt.png).
