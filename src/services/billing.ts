@@ -58,9 +58,7 @@ export interface BillingDriver {
 
 interface BillingPlugin {
   products(o: { ids: string[] }): Promise<{ products: PackProduct[] }>;
-  buy(o: {
-    id: string;
-  }): Promise<{
+  buy(o: { id: string }): Promise<{
     purchase?: Purchase;
     cancelled?: boolean;
     reason?: CancelReason;
