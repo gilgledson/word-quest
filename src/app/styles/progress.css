@@ -349,3 +349,47 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Caixa de sugestões (features/Feedback): mesma janela da recompensa diária. */
+.feedback-dialog {
+  width: min(100%, 380px);
+  padding-top: 0;
+}
+.feedback-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: -36px auto 4px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd45c, #f5a524);
+  color: #7a3d00;
+  box-shadow: 0 6px 14px #8a5a0055;
+}
+.feedback-text {
+  width: 100%;
+  min-height: 104px;
+  padding: 10px 12px;
+  border: 2px solid #e2c77a;
+  border-radius: 14px;
+  background: #fffdf5;
+  color: #2b2210;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.35;
+  resize: vertical;
+}
+.feedback-text:focus-visible {
+  border-color: #f5a524;
+  outline: 3px solid #f5a52455;
+}
+.feedback-note {
+  min-height: 18px;
+  margin: 0;
+  color: #6b5a2e;
+  font-size: 13px;
+  font-weight: 700;
+}
+.feedback-error {
+  color: #b3261e;
+}
