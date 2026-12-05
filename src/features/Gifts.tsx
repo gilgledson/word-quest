@@ -3,6 +3,7 @@
  * qualquer jogador e pela lista de amigos) e a lista de presentes recebidos, com a revelação ao abrir. Quem envia paga
  * com moedas do jogo e precisa estar conectado ao Google Play Games.
  */
+import { GameTabs } from "../components/GameTabs";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Check, Gift as GiftIcon, X } from "lucide-react";
@@ -258,20 +259,13 @@ export function GiftSheet({
           <p className="gift-balance">
             <CoinIcon size={18} /> <b>{coins}</b>
           </p>
-          <div className="gift-tabs" role="tablist" aria-label={t.tabsLabel}>
-            {GIFT_KINDS.map((k) => (
-              <button
-                key={k}
-                type="button"
-                role="tab"
-                aria-selected={kind === k}
-                className={kind === k ? "on" : ""}
-                onClick={() => pick(k)}
-              >
-                {t.tabs[k]}
-              </button>
-            ))}
-          </div>
+          <GameTabs
+            className="gift-tabs"
+            ariaLabel={t.tabsLabel}
+            value={kind}
+            onChange={pick}
+            tabs={GIFT_KINDS.map((k) => ({ id: k, label: t.tabs[k] }))}
+          />
           <ul className="gift-grid" role="tabpanel" aria-label={t.tabs[kind]}>
             {(kind === "coins"
               ? GIFT_COINS.map((amount): GiftContent => ({ kind, amount, msg }))

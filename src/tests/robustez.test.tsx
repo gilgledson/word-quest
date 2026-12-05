@@ -71,7 +71,7 @@ describe("ErrorBoundary", () => {
 });
 
 describe("Créditos", () => {
-  it("lista o vocabulário VERO com a licença, a música, a arte, a fonte e o software livre", () => {
+  it("lista o vocabulário VERO com a licença, a música, a arte e a fonte", () => {
     render(
       <MemoryRouter>
         <Credits />
@@ -86,8 +86,7 @@ describe("Créditos", () => {
     expect(box).toHaveTextContent("Where the River Bends");
     expect(box).toHaveTextContent("inteligência artificial");
     expect(box).toHaveTextContent("SIL Open Font License");
-    expect(box).toHaveTextContent("MIT");
-    expect(box).toHaveTextContent("Apache 2.0");
+    expect(box).not.toHaveTextContent("Software livre");
     expect(
       screen.getByRole("link", { name: /Voltar ao perfil/ }),
     ).toHaveAttribute("href", "/profile");

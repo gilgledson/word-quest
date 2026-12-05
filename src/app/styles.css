@@ -1,4 +1,10 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
+/* Konsta UI: estilos base e só as classes dos componentes que usamos (abas), não da biblioteca toda. */
+@import "konsta/theme.css";
+@source "../../node_modules/konsta/shared/classes/SegmentedClasses.js";
+@source "../../node_modules/konsta/shared/classes/ButtonClasses.js";
+@source "../../node_modules/konsta/shared/colors/SegmentedColors.js";
+@source "../../node_modules/konsta/shared/colors/ButtonColors.js";
 @import "./styles/base.css";
 @import "./styles/shared.css";
 @import "./styles/responsive.css";
@@ -12,3 +18,4 @@
 @import "./styles/progress.css";
 @import "./styles/splash.css";
 @import "./styles/deck.css";
+@import "./styles/ui.css";

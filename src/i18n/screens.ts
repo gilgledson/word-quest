@@ -1140,7 +1140,6 @@ export const creditsT = texts({
     fontText:
       "Nunito, de Vernon Adams e colaboradores, sob a SIL Open Font License 1.1 (distribuída pelo Fontsource).",
     software: "Software livre",
-    capacitor: "Capacitor (núcleo, Android e vibração), vite-plugin-pwa",
   },
   en: {
     eyebrow: "WHO HELPED MAKE THIS GAME",
@@ -1164,7 +1163,6 @@ export const creditsT = texts({
     fontText:
       "Nunito, by Vernon Adams and contributors, under the SIL Open Font License 1.1 (distributed by Fontsource).",
     software: "Open-source software",
-    capacitor: "Capacitor (core, Android and haptics), vite-plugin-pwa",
   },
   es: {
     eyebrow: "QUIÉN AYUDÓ A HACER ESTE JUEGO",
@@ -1188,7 +1186,6 @@ export const creditsT = texts({
     fontText:
       "Nunito, de Vernon Adams y colaboradores, bajo la SIL Open Font License 1.1 (distribuida por Fontsource).",
     software: "Software libre",
-    capacitor: "Capacitor (núcleo, Android y vibración), vite-plugin-pwa",
   },
 });
 

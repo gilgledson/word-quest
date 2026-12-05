@@ -1,0 +1,252 @@
+/* Base de interface (Konsta UI + Tailwind): escala única de espaços, cantos e as abas do jogo.
+   Use estes valores em telas novas em vez de números soltos, para todas respirarem igual. */
+@theme {
+  /* Cor principal dos componentes do Konsta (azul do jogo). */
+  --color-brand-primary: #3689f5;
+  /* Cores que os componentes no padrão shadcn (ex.: Uxelith Bottom Tab Bar) esperam. */
+  --color-background: #fffaf0;
+  --color-border: #f3d27a;
+  --color-muted-foreground: #3b4a5c;
+  --color-primary-foreground: #fff;
+  --color-ring: #3689f5;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --ink: #123c86;
+  --ink-soft: #45525c;
+}
+
+/* Abas (GameTabs): trilho claro com borda e uma pílula dourada que desliza até a aba ativa.
+   O Konsta calcula a pílula com 2 px de folga dentro do trilho; a borda fica por fora. */
+.game-tabs.k-segmented {
+  flex: none;
+  width: min(100%, 600px);
+  margin: var(--space-3) auto var(--space-4);
+  padding: 2px;
+  border: 3px solid rgb(255 255 255 / 85%);
+  background: #e6edf7;
+  box-shadow: 0 3px 10px rgb(18 60 134 / 14%);
+}
+.game-tabs > span:last-child {
+  background: linear-gradient(#ffe27a, #ffc531);
+  box-shadow:
+    0 2px 0 #c98a00,
+    0 4px 10px rgb(166 111 0 / 25%);
+  transition-timing-function: cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+.game-tabs .k-button.game-tab {
+  position: relative;
+  gap: 5px;
+  height: auto;
+  min-height: 44px;
+  padding: 4px 4px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(11.5px, 3.4vw, 14px);
+  font-weight: 800;
+  line-height: 1.1;
+  overflow: visible;
+}
+.game-tabs .k-button.game-tab.k-segmented-strong-button-active {
+  color: #3b2600;
+}
+.game-tabs .k-button.game-tab:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+.game-tab svg {
+  flex: none;
+}
+.game-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.game-tab-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: #e5484d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+}
+/* Muitas abas (Perfil tem 5): no celular estreito o rótulo fica menor. */
+@media (max-width: 400px) {
+  .game-tabs.game-tabs-many .k-button.game-tab {
+    padding-inline: 2px;
+    font-size: clamp(10.5px, 3.05vw, 12.5px);
+  }
+}
+.game-tabs.online-tabs.k-segmented {
+  width: min(100%, 440px);
+}
+.game-tabs.shop-tabs.k-segmented {
+  width: min(100%, 460px);
+}
+.game-tabs.gift-tabs.k-segmented {
+  margin-bottom: var(--space-3);
+}
+
+/* Listas com mais respiro: um espaço só (12–16 px) entre cartões em todas as telas. */
+.shop-video {
+  margin-bottom: var(--space-3);
+}
+.shop-list,
+.achievements ul {
+  gap: var(--space-4);
+}
+.frames-list,
+.rivals-list {
+  gap: var(--space-3);
+}
+.profile-stats dl {
+  gap: var(--space-3);
+}
+.game-tabs.shop-tabs .k-button.game-tab {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 54px;
+  font-size: clamp(11px, 3.2vw, 13px);
+}
+
+/* Topo parado, conteúdo rolando (Loja e Perfil): o bloco com .page-scroll é o único que rola;
+   o que vem antes dele (título, cartão do jogador, saldo, abas) fica fixo no lugar. */
+main:has(> .page-scroll) {
+  overflow: hidden;
+}
+main:has(> .page-scroll) > :not(.page-scroll) {
+  flex: none;
+}
+.page-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: var(--space-4);
+}
+.shop-fixed {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Idioma (Perfil > Ajustes): rótulo em cima e os três idiomas numa linha embaixo (antes o rótulo
+   era esmagado ao lado dos botões e ficava uma letra por linha). */
+.toggle.language-setting {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+.language-setting > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.language-setting .online-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* Avatar do Perfil sem moldura: o componente chega com 84 px fixos (inline), maior que o círculo
+   (74 px; 58 px em telas baixas) e transbordava para a direita, mostrando uma meia-lua do fundo.
+   Aqui ele ocupa o círculo exato. Com moldura o tamanho continua o do componente (cabe no círculo). */
+.profile-avatar:not(.framed) > .framed-avatar {
+  width: 100% !important;
+  height: 100% !important;
+}
+.profile-avatar:not(.framed) > .framed-avatar > .opponent-avatar {
+  width: 100%;
+  height: 100%;
+}
+
+/* Barra de baixo (Uxelith Bottom Tab Bar, look "floating"): cápsula creme com borda dourada como os
+   cards, rótulos fortes e a pílula azul clara que desliza até a aba atual. */
+.game-tabbar {
+  z-index: 20; /* abaixo das folhas e avisos do jogo, como a barra de antes */
+}
+.game-tabbar > ul {
+  max-width: 680px;
+  padding: 6px;
+  border: 2px solid #f3d27a;
+  background: #fffaf0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 0 0 2px #fffdf6,
+    0 6px 18px #1b3a5c40;
+}
+.game-tabbar a {
+  min-height: 58px;
+  gap: 3px;
+  color: #3b4a5c;
+}
+.game-tabbar a[aria-current="page"] {
+  color: #1553c4;
+}
+.game-tabbar a svg {
+  width: 25px;
+  height: 25px;
+}
+.game-tabbar a > span:last-child {
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+/* A pílula da aba atual (o marcador que desliza). */
+.game-tabbar > ul > span[aria-hidden] > span {
+  max-width: none;
+  width: calc(100% - 4px);
+  border-radius: 18px;
+  background: linear-gradient(#d2e5ff, #edf6ff);
+  box-shadow: inset 0 2px 0 #bcd6fd;
+}
+
+/* Duelo ("Jogar com um amigo"): com o topo parado, a lista "Minhas partidas" tem altura limitada
+   e rola sozinha, para não empurrar as abas e o cartão da aba para fora da tela. */
+main:has(> .online-scroll) > .online-matches {
+  max-height: 28dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.online-scroll > .online-card {
+  flex: none;
+}
+
+/* Duelo, aba "Criar partida": o cartão ocupa o que sobra até a barra de baixo; "Escolha o tema" e o
+   botão "Configurar partida" ficam parados e sempre visíveis, e só a grade de temas rola. */
+.online-scroll:has(.online-themes) {
+  overflow: hidden;
+}
+.online-scroll:has(.online-themes) > .online-card {
+  flex: 1;
+  min-height: 0;
+}
+.online-card > :not(.online-themes) {
+  flex: none;
+}
+.online-card > .online-themes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-content: flex-start;
+  /* folga para a borda e a sombra do tema escolhido não serem cortadas */
+  padding: 4px 2px 6px;
+}
