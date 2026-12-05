@@ -90,6 +90,7 @@ import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
+import { activeLayer } from "./puzzle/overlayGate";
 import { towerT } from "../i18n/tower";
 import {
   chestCoins,
@@ -734,6 +735,17 @@ export function Duel({
             : undefined
       : undefined;
   const hasPending = pendingCount > 0;
+  // Uma camada de orientação por vez: janela aberta > tutorial guiado > dica > curinga > faixa.
+  const layer = activeLayer({
+    modalOpen: swapping !== null || itemsOpen,
+    complete,
+    coach: coachOn,
+    tip: !!tip,
+    // Offline, a dica espera o rival terminar: o jogador vê a jogada antes de ler sobre ela.
+    tipHeld: botTurn && !online,
+    joker: hasJoker && mine && !player.jokerTourDone,
+    strip: inTutorial,
+  });
   const effectCells = (type: "LETTER_PLACED" | "HINT_REVEALED") =>
     new Set(
       fx.effects.flatMap(({ event }) =>
@@ -1538,6 +1550,7 @@ export function Duel({
               )}
               {tutorial && !coachOn && (
                 <TutorialTip
+                  hidden={layer !== "strip"}
                   step={tutorialStep}
                   letter={spotlight?.letter}
                   botTurn={botTurn}
@@ -1570,7 +1583,13 @@ export function Duel({
             flying={tileFlights.flying}
             onInsert={insert}
             swapped={!!session.swapped}
-            onSwap={() => !coachOn && setSwapping([])}
+            onSwap={() => {
+              if (coachOn) return;
+              setSwapping([]);
+              // Quem já abriu a troca descobriu o botão: a dica "Trocar e Dica" não precisa aparecer.
+              if (tip === "trocar")
+                update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "trocar"] }));
+            }}
             onConfirm={confirm}
             onHint={hint}
             confirmLocked={coachOn && !guide?.complete}
@@ -1595,14 +1614,14 @@ export function Duel({
         />
       )}
       <TipTour
-        tip={tip}
+        tip={layer === "tip" ? tip : undefined}
         onSeen={(id) =>
           update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, id] }))
         }
         onDismissAll={() => update((p) => ({ ...p, tourDone: true }))}
       />
       <JokerTour
-        run={hasJoker && mine && !player.jokerTourDone}
+        run={layer === "joker"}
         onFinish={() => update((p) => ({ ...p, jokerTourDone: true }))}
       />
       {itemsOpen && (
