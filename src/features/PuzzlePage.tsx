@@ -90,6 +90,7 @@ import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
+import { activeLayer } from "./puzzle/overlayGate";
 import { towerT } from "../i18n/tower";
 import {
   chestCoins,
@@ -113,6 +114,9 @@ const isRoutineHint = (m: string) =>
   m.startsWith(MT.letterSwappedPrefix);
 /** Quanto tempo um aviso de resultado (pontos, erro, rival) fica visível antes de voltar ao progresso. */
 const FEEDBACK_MS = 4500;
+/** Sobra (px) que liga o modo de letras e botões maiores, e a que o desliga. */
+const ROOMY_ON = 90;
+const ROOMY_OFF = 12;
 const BOARD_KEY = "wordquest-board";
 const readMode = (): BoardMode => {
   try {
@@ -274,6 +278,11 @@ export function Duel({
     boardMode,
     board ? 2 + 2 * BOARD_FRAME_INSET : 2,
   );
+  // Sobra de altura em volta da grade vira letras e botões maiores. Liga com folga e só desliga
+  // quando a sobra acaba, para não ficar ligando e desligando (aumentar os botões diminui a sobra).
+  const [roomy, setRoomy] = useState(false);
+  if (!roomy && grid.slack >= ROOMY_ON) setRoomy(true);
+  else if (roomy && grid.slack < ROOMY_OFF) setRoomy(false);
   const turnBoard = () => {
     const next = grid.rotated ? "upright" : "rotated";
     setBoardMode(next);
@@ -299,6 +308,9 @@ export function Duel({
   useEffect(() => setLastBot(null), [sessionKey]);
   // Tocar no resumo faz as casas do rival piscarem de novo.
   const [botPing, setBotPing] = useState(false);
+  // Fora do online: o rival errou/passou (o rosto balança) e o atalho para pular a jogada dele.
+  const [rivalMiss, setRivalMiss] = useState(0);
+  const botSkip = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!botPing) return;
     const t = window.setTimeout(() => setBotPing(false), 1300);
@@ -561,6 +573,7 @@ export function Duel({
     return () => {
       botTimers.current.forEach((t) => window.clearTimeout(t));
       botTimers.current = [];
+      botSkip.current = null;
       setBotReveal(null);
     };
   }, [botTurn, session?.versus?.rngCount, sessionKey, player.animations]);
@@ -713,6 +726,12 @@ export function Duel({
   // Na vez do rival, a pista escolhida pelo jogador aparece no painel; sem escolha, vale o último aviso.
   const waitingPreview = botTurn && chosenWhileWaiting && !!word && !wordClosed;
   const showMessage = feedback || !word || (botTurn && !waitingPreview);
+  // Casa 2×/3× ainda vazia na palavra escolhida: até o jogador pontuar numa, a linha explica o que é.
+  const multHere = player.tipsSeen.includes("mult")
+    ? undefined
+    : active
+        .map((c) => (session.letters[c.key] ? 0 : engine.rack.bonus[c.key]))
+        .find((m) => m && m > 1);
   const current =
     active.find((c) => c.key === target && !session.letters[c.key]) ??
     active.find((c) => !session.letters[c.key]);
@@ -734,6 +753,19 @@ export function Duel({
             : undefined
       : undefined;
   const hasPending = pendingCount > 0;
+  // A vez do computador pode ser pulada (não no online: lá o tempo é do amigo ou imita uma pessoa).
+  const canSkipRival = botTurn && !online && player.animations;
+  // Uma camada de orientação por vez: janela aberta > tutorial guiado > dica > curinga > faixa.
+  const layer = activeLayer({
+    modalOpen: swapping !== null || itemsOpen,
+    complete,
+    coach: coachOn,
+    tip: !!tip,
+    // Offline, a dica espera o rival terminar: o jogador vê a jogada antes de ler sobre ela.
+    tipHeld: botTurn && !online,
+    joker: hasJoker && mine && !player.jokerTourDone,
+    strip: inTutorial,
+  });
   const effectCells = (type: "LETTER_PLACED" | "HINT_REVEALED") =>
     new Set(
       fx.effects.flatMap(({ event }) =>
@@ -814,7 +846,11 @@ export function Duel({
       (k) => !session.locked.includes(k),
     );
     const animated = player.animations && fresh.length > 0;
+    let done = false;
     const finish = () => {
+      if (done) return;
+      done = true;
+      botSkip.current = null;
       setBotReveal(null);
       commit(turn.session);
       const total = turn.gained + turn.bonus;
@@ -844,6 +880,11 @@ export function Duel({
         rounds.round === rounds.rounds &&
         rounds.rounds > 1 &&
         !engine.complete(turn.session);
+      if (!online) {
+        // A jogada fica clara: as casas novas piscam sozinhas; no erro, o rosto do rival balança.
+        if (fresh.length) setBotPing(true);
+        else setRivalMiss((k) => k + 1);
+      }
       setMessage(
         (turn.passed
           ? MT.botPassed(rival.name)
@@ -860,6 +901,13 @@ export function Duel({
       at(human, finish);
       return;
     }
+    // Contra o computador dá para pular a espera: tocar mostra a jogada inteira na hora.
+    if (!online)
+      botSkip.current = () => {
+        botTimers.current.forEach((t) => window.clearTimeout(t));
+        botTimers.current = [];
+        finish();
+      };
     // O rival "pensa" mais quando a jogada é maior e coloca as letras uma a uma. Ao vivo o amigo
     // já pensou: as letras entram logo.
     const think = online?.bot
@@ -868,7 +916,8 @@ export function Duel({
         ? 250
         : fresh.length
           ? 500 + 130 * Math.min(fresh.length, 4)
-          : 700 + (turn.passed ? 0 : 150);
+          : // Errar ou passar também leva um instante: dá tempo de ver que a vez é do rival.
+            1200 + (turn.passed ? 0 : 200);
     fresh.forEach((cell, i) =>
       at(think + BOT_LETTER_MS * i, () => {
         setBotReveal((r) => ({ ...r, [cell]: turn.session.letters[cell] }));
@@ -1092,6 +1141,12 @@ export function Duel({
     if (r.gained) {
       popScore(fresh, r.gained, r.bonus, "p", closed);
       popMultipliers(fresh, engine.rack.bonus);
+      // Pontuou numa casa 2×/3×: a legenda dos multiplicadores já cumpriu o papel.
+      if (
+        fresh.some((k) => engine.rack.bonus[k]) &&
+        !player.tipsSeen.includes("mult")
+      )
+        update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "mult"] }));
     }
     popPenalty(r.wrongCells, r.penalty);
     if (r.passed) sfx("pass");
@@ -1333,7 +1388,7 @@ export function Duel({
         : undefined;
   return (
     <div
-      className={`puzzle-page ${player.highContrast ? "high-contrast" : ""}`}
+      className={`puzzle-page ${player.highContrast ? "high-contrast" : ""} ${roomy ? "roomy" : ""}`}
       ref={setFxHost}
       data-tutorial={tutorial && !complete ? tutorialStep : undefined}
       data-spotlight={spotlight ? "" : undefined}
@@ -1427,6 +1482,7 @@ export function Duel({
             score: session.scores.ai,
             mood: reaction.mood,
             moodKey: reaction.key,
+            missKey: online ? undefined : rivalMiss || undefined,
             offline: !!online?.rivalOffline && !complete,
             frame: online?.rivalFrame,
             onClaim: complete ? undefined : online?.onClaimWin,
@@ -1490,9 +1546,7 @@ export function Duel({
             )}
             <span className="eyebrow">
               {botTurn
-                ? online
-                  ? MT.turnOf(shortName(rival).toUpperCase())
-                  : MT.rivalTurn
+                ? MT.turnOf(shortName(rival).toUpperCase())
                 : word
                   ? `${(word.direction === "horizontal") !== grid.rotated ? MT.across : MT.down} · ${MT.nLetters(normalize(word.answer).length)}`
                   : MT.tapAClue}
@@ -1505,6 +1559,16 @@ export function Duel({
                 : (word?.clue ?? MT.pickStart)}
               {botTurn && prefs.enabled && <TurnThinkingEffect />}
             </h2>
+            {canSkipRival && (
+              <button
+                type="button"
+                className="skip-rival"
+                aria-label={MT.skipRivalLabel(rival.name)}
+                onClick={() => botSkip.current?.()}
+              >
+                {MT.skipRival} ›
+              </button>
+            )}
             <div className="message-slot">
               <p
                 aria-live="polite"
@@ -1531,13 +1595,16 @@ export function Duel({
                         ? MT.confirmWithCheck
                         : ` · ${MT.left(active.length - filled)}`}
                       {/* Valor da palavra, com as casas 2× letra e 2× palavra. */}
-                      {MT.onComplete(engine.wordValue(session, word))}
+                      {multHere
+                        ? MT.multHint(multHere)
+                        : MT.onComplete(engine.wordValue(session, word))}
                     </>
                   )}
                 </p>
               )}
               {tutorial && !coachOn && (
                 <TutorialTip
+                  hidden={layer !== "strip"}
                   step={tutorialStep}
                   letter={spotlight?.letter}
                   botTurn={botTurn}
@@ -1570,7 +1637,13 @@ export function Duel({
             flying={tileFlights.flying}
             onInsert={insert}
             swapped={!!session.swapped}
-            onSwap={() => !coachOn && setSwapping([])}
+            onSwap={() => {
+              if (coachOn) return;
+              setSwapping([]);
+              // Quem já abriu a troca descobriu o botão: a dica "Trocar e Dica" não precisa aparecer.
+              if (tip === "trocar")
+                update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "trocar"] }));
+            }}
             onConfirm={confirm}
             onHint={hint}
             confirmLocked={coachOn && !guide?.complete}
@@ -1595,14 +1668,14 @@ export function Duel({
         />
       )}
       <TipTour
-        tip={tip}
+        tip={layer === "tip" ? tip : undefined}
         onSeen={(id) =>
           update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, id] }))
         }
         onDismissAll={() => update((p) => ({ ...p, tourDone: true }))}
       />
       <JokerTour
-        run={hasJoker && mine && !player.jokerTourDone}
+        run={layer === "joker"}
         onFinish={() => update((p) => ({ ...p, jokerTourDone: true }))}
       />
       {itemsOpen && (

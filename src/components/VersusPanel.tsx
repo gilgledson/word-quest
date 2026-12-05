@@ -19,12 +19,14 @@ interface Side {
   onClaim?: () => void;
   /** Moldura de perfil em volta do rosto (a do jogador; no duelo online, também a do rival). */
   frame?: FrameId;
+  /** Errou ou passou a vez agora: o rosto balança de leve (a chave repete o balanço). */
+  missKey?: number;
 }
 
 /**
  * Painel de duelo no topo da partida: os dois avatares grandes em molduras com anel de cor (azul
  * para o jogador, roxo para o oponente), o placar em faixas com escudo, o selo VS no centro e uma
- * seta mostrando de quem é a vez. O anel de quem joga pulsa. Os rostos reagem com as expressões.
+ * pílula no meio com o nome de quem joga ("sua vez", "vez de Bolota"); o outro lado fica apagado. O anel de quem joga pulsa. Os rostos reagem com as expressões.
  * Com tempo por jogada (`clock`), o VS dá lugar a um cronômetro com os segundos que restam
  * (docs/referencias/relogio-vs-chatgpt.png). No duelo ao vivo, o amigo sem conexão aparece com o
  * rosto em cinza e o selo de wi-fi cortado (docs/referencias/aviso-offline-chatgpt.png).
@@ -67,7 +69,8 @@ export function VersusPanel({
   );
   const side = (s: Side, who: "p" | "ai") => (
     <div
-      className={`duelist ${who === "p" ? "player" : "rival"} ${!finished && turn === who ? "turn" : ""} ${s.offline ? "offline" : ""}`}
+      key={s.missKey ? `miss-${s.missKey}` : undefined}
+      className={`duelist ${who === "p" ? "player" : "rival"} ${!finished && turn === who ? "turn" : ""} ${s.offline ? "offline" : ""} ${s.missKey && animate ? "missed" : ""}`}
       data-testid={who === "p" ? "duelist-player" : "duelist-rival"}
     >
       {s.onClaim ? (
@@ -126,7 +129,11 @@ export function VersusPanel({
           className={`turn-arrow ${finished ? "done" : turn}`}
           role="status"
         >
-          {finished ? MT.end : turn === "p" ? MT.yourTurn : MT.rivalTurnArrow}
+          {finished
+            ? MT.end
+            : turn === "p"
+              ? MT.yourTurn
+              : MT.rivalTurnArrow(rival.name)}
         </span>
       </div>
       {side(rival, "ai")}

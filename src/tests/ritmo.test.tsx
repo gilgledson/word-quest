@@ -99,3 +99,32 @@ it("o relógio não atrapalha o tutorial da fase 1", () => {
   open({ turnTimer: true, tutorialDone: false });
   expect(screen.queryByRole("timer")).toBeNull();
 });
+
+it("‘Pular’ mostra a jogada inteira do rival na hora e devolve a vez", () => {
+  vi.useFakeTimers();
+  open();
+  pass();
+  expect(session().versus?.turn).toBe("ai");
+  const before = session().versus?.rngCount ?? 0;
+  fireEvent.click(screen.getByRole("button", { name: /^Pular a jogada/ }));
+  expect(session().versus?.turn).toBe("p");
+  expect(session().versus?.rngCount).toBe(before + 1);
+  expect(document.querySelectorAll(".cell.bot-reveal")).toHaveLength(0);
+  expect(screen.queryByRole("button", { name: /^Pular a jogada/ })).toBeNull();
+  // Os relógios antigos foram limpos: nada mais muda depois.
+  const snap = JSON.stringify(session());
+  act(() => {
+    vi.advanceTimersByTime(6000);
+  });
+  expect(JSON.stringify(session())).toBe(snap);
+});
+
+it("depois da vez do rival fica claro o que ele fez: casas piscando ou rosto balançando", () => {
+  vi.useFakeTimers();
+  open();
+  pass();
+  fireEvent.click(screen.getByRole("button", { name: /^Pular a jogada/ }));
+  const placed = document.querySelectorAll(".letter.last-bot.ping").length;
+  const shook = document.querySelector('[data-testid="duelist-rival"].missed');
+  expect(placed > 0 || !!shook).toBe(true);
+});

@@ -37,5 +37,9 @@ export function useFitGrid(
     (mode === "auto" && measured && fit(rows, cols) > fit(cols, rows));
   // jsdom has no layout: fall back to a fixed cell so tests can render the grid.
   const cell = measured ? (rotated ? fit(rows, cols) : fit(cols, rows)) : 40;
-  return { ref, cell, rotated };
+  // Altura que sobra abaixo e acima da grade (a grade costuma ser limitada pela largura).
+  const slack = measured
+    ? Math.max(0, size.h - border - (rotated ? cols : rows) * cell)
+    : 0;
+  return { ref, cell, rotated, slack };
 }

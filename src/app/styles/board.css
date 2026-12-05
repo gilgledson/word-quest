@@ -896,6 +896,46 @@
   text-overflow: ellipsis;
 }
 
+/* Vez do computador: "Pular ›" no mesmo vão da etiqueta da última jogada (as duas nunca coexistem). */
+.app-playing .selected-word .skip-rival {
+  position: absolute;
+  top: -19px;
+  right: 10px;
+  z-index: 1;
+  padding: 3px 12px;
+  border: 1px solid #c9a6e2;
+  border-radius: 999px;
+  background: #fff;
+  color: #5b2c7d;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 18px;
+  box-shadow: 0 2px 6px #5b2c7d33;
+}
+/* Área de toque maior que o desenho (44 px de altura). */
+.app-playing .selected-word .skip-rival::before {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
+/* O rival errou ou passou: o rosto balança uma vez. */
+@media (prefers-reduced-motion: no-preference) {
+  .app-playing .duelist.missed .duelist-frame {
+    animation: rival-miss 0.45s ease-in-out;
+  }
+}
+@keyframes rival-miss {
+  20% {
+    transform: translateX(-4px) rotate(-6deg);
+  }
+  45% {
+    transform: translateX(4px) rotate(5deg);
+  }
+  70% {
+    transform: translateX(-2px) rotate(-3deg);
+  }
+}
+
 /* Alto contraste (Perfil): pistas escuras com texto branco, linhas pretas, letras pretas e grossas. */
 .app-playing .high-contrast .board {
   --grid-line: #000;
@@ -1931,4 +1971,35 @@ button.duelist-frame.claim {
     0 0 0 4px #fffaf0,
     0 0 0 6px #fff8e0,
     0 5px 0 6px #c3b280;
+}
+
+/* Grade limitada pela largura (sobra altura em volta dela): a sobra vai para a pista, as letras e
+   os botões, que crescem um pouco em vez de deixar uma faixa vazia em cima e embaixo da grade. */
+.app-playing .puzzle-page.roomy .selected-word h2 {
+  font-size: 22px;
+}
+.app-playing .puzzle-page.roomy .letter-bank {
+  min-height: 62px;
+}
+.app-playing .puzzle-page.roomy .letter-bank button {
+  height: 58px;
+  min-width: 52px;
+  font-size: 26px;
+}
+.app-playing .puzzle-page.roomy .puzzle-tools button {
+  min-height: 66px;
+}
+
+/* De quem é a vez: a pílula diz o nome ("sua vez" / "vez de Bolota", sem a seta que se confundia
+   com voltar) e o lado de quem espera fica um pouco apagado. A pílula segue no meio: embaixo de um
+   dos lados ela cobria o placar nas telas de 360 px. */
+.versus-score .turn-arrow {
+  white-space: nowrap;
+}
+.versus-score:has(.duelist.turn) .duelist:not(.turn) {
+  opacity: 0.72;
+  filter: saturate(0.7);
+  transition:
+    opacity 0.25s,
+    filter 0.25s;
 }

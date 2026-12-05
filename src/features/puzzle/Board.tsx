@@ -9,7 +9,7 @@ import type {
   positions,
 } from "../../game/crossword-engine";
 import { MT } from "../../i18n/match";
-import { clueFontSize } from "./clueFit";
+import { fitClue } from "./clueFit";
 
 interface Props {
   puzzle: Puzzle;
@@ -81,25 +81,23 @@ export function Board({
     (arrow === "right") !== rotated ? "right" : "down";
   const place = (r: number, c: number): CSSProperties | undefined =>
     rotated ? { gridRow: c + 1, gridColumn: r + 1 } : undefined;
-  /** Letra da pista: a maior que cabe na casa (ou na metade, na casa dupla), sem partir palavra. */
-  const clueStyle = (
-    w: PuzzleWord,
-    double: boolean,
-  ): CSSProperties | undefined =>
+  /**
+   * Letra da pista: a maior que cabe na casa (ou na metade, na casa dupla), sem partir palavra e
+   * sem deixar palavrinha sozinha na linha.
+   */
+  const clueFit = (w: PuzzleWord, double: boolean) =>
     w.icon || !cellSize
       ? undefined
-      : {
-          fontSize: `${clueFontSize(
-            w.clue,
-            cellSize - 6,
-            double ? cellSize / 2 - 3 : cellSize - 5,
-            double
-              ? Math.min(cellSize * 0.2, 12.5)
-              : Math.min(cellSize * 0.22, 15),
-            double ? 6.5 : 7,
-            double ? 1 : 1.05,
-          )}px`,
-        };
+      : fitClue(
+          w.clue,
+          cellSize - 6,
+          double ? cellSize / 2 - 3 : cellSize - 5,
+          double
+            ? Math.min(cellSize * 0.2, 12.5)
+            : Math.min(cellSize * 0.22, 15),
+          double ? 6.5 : 7,
+          double ? 1 : 1.05,
+        );
   const clueHalf = (w: PuzzleWord, double: boolean) => (
     <button
       key={w.id}
@@ -110,7 +108,14 @@ export function Board({
       {w.icon && (
         <span className={`game-art art-${w.icon}`} aria-hidden="true" />
       )}
-      <span style={clueStyle(w, double)}>{w.clue}</span>
+      {(() => {
+        const fit = clueFit(w, double);
+        return (
+          <span style={fit && { fontSize: `${fit.size}px` }}>
+            {fit?.text ?? w.clue}
+          </span>
+        );
+      })()}
       <i className={`clue-arrow to-${arrowTo(w.arrow)}`} aria-hidden="true" />
     </button>
   );
