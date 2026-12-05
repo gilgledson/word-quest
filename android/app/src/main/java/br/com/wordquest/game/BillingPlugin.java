@@ -171,6 +171,8 @@ public class BillingPlugin extends Plugin {
       code == BillingClient.BillingResponseCode.OK
     ) {
       ret.put("cancelled", true);
+      // O jogo registra o motivo: o jogador fechou a tela ou o pagamento ficou pendente.
+      ret.put("reason", code == BillingClient.BillingResponseCode.USER_CANCELED ? "user" : "pending");
       call.resolve(ret);
     } else {
       call.reject("play " + code);
