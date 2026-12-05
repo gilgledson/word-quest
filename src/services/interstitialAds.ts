@@ -10,12 +10,7 @@
  */
 import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { today } from "../data/catalog";
-import {
-  adBreakDue,
-  adBreakSoon,
-  countDuel,
-  markShown,
-} from "../game/adBreak";
+import { adBreakDue, adBreakSoon, countDuel, markShown } from "../game/adBreak";
 import { usePlayer } from "../stores/player";
 import { interstitialEnabled, interstitialUnit } from "./adsConfig";
 import { startRewarded } from "./rewardedAds";
