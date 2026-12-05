@@ -1,69 +1,90 @@
 /**
- * Teste de tolerância a anúncio (intersticial do AdMob): depois do 3º duelo terminado no dia, um
- * vídeo de tela cheia, no máximo uma vez por dia, ao sair da tela de resultado. Metade dos jogadores
- * (grupo "video") vê o vídeo e a outra metade (grupo "controle") não, para comparar se quem vê
- * continua jogando e volta nos dias seguintes. O grupo é sorteado uma vez e fica guardado.
+ * Vídeo de tela cheia (intersticial do AdMob) entre partidas: a cada 3 partidas terminadas (duelos
+ * de qualquer modo e fases da aventura), ao sair da tela de resultado, até 4 por dia e com pelo menos
+ * 3 minutos entre um e outro. Vale para todos os jogadores desde 4/12/2026; antes era um teste A/B
+ * (1 vídeo por dia, só para o grupo "video"). O campo `group` ficou guardado de quem já tinha sido
+ * sorteado, mas não decide mais nada.
  *
  * Regra pura: o dia é a data do jogo (`today()`, AAAA-MM-DD), a mesma da recompensa diária.
  */
 
 export const AD_BREAK = {
-  /** Duelos terminados no dia antes do vídeo. */
+  /** Partidas terminadas entre um vídeo e o próximo. */
   afterDuels: 3,
   /** Vídeos por dia. */
-  maxPerDay: 1,
+  maxPerDay: 4,
+  /** Intervalo mínimo entre dois vídeos (ms). */
+  minGapMs: 3 * 60_000,
 } as const;
 
-/** Grupo do teste: vê o vídeo ou não (comparação). */
+/** Grupo do antigo teste A/B (só leitura: não muda mais quem vê o vídeo). */
 export type AdTestGroup = "video" | "controle";
 
 export interface AdBreakState {
-  /** Grupo sorteado na primeira vez (não muda depois). */
-  group: AdTestGroup;
+  /** Grupo do antigo teste A/B, de quem foi sorteado antes do fim do teste. */
+  group?: AdTestGroup;
   /** Dia (AAAA-MM-DD) da contagem abaixo. */
   date: string;
-  /** Duelos terminados nesse dia. */
+  /** Partidas terminadas nesse dia. */
   duels: number;
   /** Vídeos mostrados nesse dia. */
   shown: number;
+  /** Partidas terminadas desde o último vídeo (sem o campo: as do dia). */
+  since?: number;
+  /** Quando o último vídeo foi mostrado (ms). */
+  lastAt?: number;
 }
 
-/** Sorteia o grupo do teste (metade para cada lado). */
-export const drawGroup = (rand: () => number = Math.random): AdTestGroup =>
-  rand() < 0.5 ? "video" : "controle";
-
-/** Estado de hoje: outro dia volta a contagem a zero; sem estado, sorteia o grupo. */
-function forToday(
-  s: AdBreakState | undefined,
-  today: string,
-  rand?: () => number,
-): AdBreakState {
-  const group = s?.group ?? drawGroup(rand);
-  return s?.date === today
-    ? { ...s, group }
-    : { group, date: today, duels: 0, shown: 0 };
+/** Estado de hoje: outro dia volta a contagem a zero (guarda a hora do último vídeo). */
+function forToday(s: AdBreakState | undefined, today: string): AdBreakState {
+  if (s?.date === today) return s;
+  return {
+    ...(s?.group ? { group: s.group } : {}),
+    date: today,
+    duels: 0,
+    shown: 0,
+    since: 0,
+    ...(s?.lastAt ? { lastAt: s.lastAt } : {}),
+  };
 }
 
-/** Conta um duelo terminado hoje. */
+/** Partidas desde o último vídeo (estado antigo, sem `since`: as do dia). */
+const sinceLast = (s: AdBreakState) => s.since ?? s.duels;
+
+/** Conta uma partida terminada hoje. */
 export function countDuel(
   s: AdBreakState | undefined,
   today: string,
-  rand?: () => number,
 ): AdBreakState {
-  const t = forToday(s, today, rand);
-  return { ...t, duels: t.duels + 1 };
+  const t = forToday(s, today);
+  return { ...t, duels: t.duels + 1, since: sinceLast(t) + 1 };
 }
 
-/** É hora do vídeo: grupo "video", já fez os duelos do dia e ainda não viu o vídeo de hoje. */
-export const adBreakDue = (s: AdBreakState | undefined, today: string) =>
+/** É hora do vídeo: 3 partidas desde o último, abaixo do limite do dia e longe do anterior. */
+export const adBreakDue = (
+  s: AdBreakState | undefined,
+  today: string,
+  now: number = Date.now(),
+) =>
   !!s &&
-  s.group === "video" &&
   s.date === today &&
-  s.duels >= AD_BREAK.afterDuels &&
+  sinceLast(s) >= AD_BREAK.afterDuels &&
+  s.shown < AD_BREAK.maxPerDay &&
+  (!s.lastAt || now - s.lastAt >= AD_BREAK.minGapMs);
+
+/** Falta uma partida para o próximo vídeo (ou já é a hora): vale carregar o vídeo antes. */
+export const adBreakSoon = (s: AdBreakState | undefined, today: string) =>
+  !!s &&
+  s.date === today &&
+  sinceLast(s) >= AD_BREAK.afterDuels - 1 &&
   s.shown < AD_BREAK.maxPerDay;
 
-/** Anota o vídeo mostrado hoje (mesmo se a pessoa fechar rápido: o limite é de exibição). */
-export function markShown(s: AdBreakState, today: string): AdBreakState {
+/** Anota o vídeo mostrado (mesmo se a pessoa fechar rápido: o limite é de exibição). */
+export function markShown(
+  s: AdBreakState,
+  today: string,
+  now: number = Date.now(),
+): AdBreakState {
   const t = forToday(s, today);
-  return { ...t, shown: t.shown + 1 };
+  return { ...t, shown: t.shown + 1, since: 0, lastAt: now };
 }
