@@ -112,9 +112,12 @@ export function Home() {
     <>
       {/* O título fica só para leitores de tela: a arte do mundo já abre a tela. */}
       <h1 className="sr-only">{wins ? homeT.titleGoing : homeT.titleStart}</h1>
-      {onlineAvailable() && <DuelCard />}
+      {/* Um botão principal por vez: quem ainda não venceu fase começa pela Aventura (o tutorial
+          está na fase 1); depois, o duelo online, que é o que o jogo quer popularizar. */}
+      {!wins && <WorldCard primary />}
+      {onlineAvailable() && <DuelCard primary={!!wins} />}
       {onlineAvailable() && <LeagueHomeCard />}
-      <WorldCard />
+      {!!wins && <WorldCard />}
       {/* Vídeo premiado: banner abaixo do mundo quando cabe; senão, botão flutuante. */}
       <HomeVideo />
       <DailyRewardFlow />
