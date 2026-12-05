@@ -16,6 +16,7 @@ import {
   HomeVideo,
   dropSpot,
   fabPoint,
+  freeSpot,
   flingSpot,
 } from "../features/HomeCards";
 import { ResultSheet } from "../features/puzzle/ResultSheet";
@@ -672,5 +673,39 @@ describe("Fim do duelo", () => {
     });
     render(sheet(0));
     expect(screen.queryByRole("button", { name: /dobrar/i })).toBeNull();
+  });
+});
+
+describe("Botão flutuante do vídeo não cobre os botões da tela", () => {
+  const size = { w: 60, h: 60 };
+  const screen = { w: 360, h: 800 };
+  // "Continuar aventura" embaixo, à direita, onde fica o lugar padrão (y 0,78 → 594–654 px).
+  const cta = { left: 110, top: 600, right: 340, bottom: 650 };
+  it("sem nada embaixo, fica onde foi posto", () => {
+    expect(freeSpot({ side: "right", y: 0.78 }, size, screen, [])).toEqual({
+      side: "right",
+      y: 0.78,
+    });
+  });
+  it("em cima de um botão, escorrega no mesmo lado até o espaço livre mais perto", () => {
+    const s = freeSpot({ side: "right", y: 0.78 }, size, screen, [cta]);
+    expect(s.side).toBe("right");
+    const top = s.y * 800 - 30;
+    expect(top + 60 <= 600 - 6 || top >= 650 + 6).toBe(true);
+    expect(s.y).toBeGreaterThanOrEqual(0.14);
+    expect(s.y).toBeLessThanOrEqual(0.8);
+  });
+  it("sem lugar livre no lado, vai para o outro", () => {
+    const wall = { left: 200, top: 0, right: 360, bottom: 800 };
+    expect(
+      freeSpot({ side: "right", y: 0.78 }, size, screen, [wall]).side,
+    ).toBe("left");
+  });
+  it("sem lugar livre nenhum, fica onde estava", () => {
+    const all = { left: 0, top: 0, right: 360, bottom: 800 };
+    expect(freeSpot({ side: "right", y: 0.5 }, size, screen, [all])).toEqual({
+      side: "right",
+      y: 0.5,
+    });
   });
 });
