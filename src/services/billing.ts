@@ -34,10 +34,21 @@ export interface Purchase {
   token: string;
   orderId: string;
 }
+/**
+ * Por que a tela de pagamento voltou sem compra: `user` = o jogador fechou a tela da Play;
+ * `pending` = pagamento pendente (boleto, dinheiro), entregue depois por `resumePurchases`.
+ */
+export type CancelReason = "user" | "pending";
+export interface BuyCancelled {
+  cancelled: CancelReason;
+}
 export interface BillingDriver {
   products(ids: string[]): Promise<PackProduct[]>;
-  /** Abre a tela de pagamento. `undefined` quando o jogador desistiu. */
-  buy(id: string): Promise<Purchase | undefined>;
+  /**
+   * Abre a tela de pagamento. Sem compra: `{ cancelled }` com o motivo, ou `undefined` quando o
+   * app nativo é antigo e não diz o motivo.
+   */
+  buy(id: string): Promise<Purchase | BuyCancelled | undefined>;
   /** Compras pagas e ainda não consumidas (o app fechou antes de entregar). */
   pending(): Promise<Purchase[]>;
   consume(token: string): Promise<void>;
@@ -47,7 +58,11 @@ export interface BillingDriver {
 
 interface BillingPlugin {
   products(o: { ids: string[] }): Promise<{ products: PackProduct[] }>;
-  buy(o: { id: string }): Promise<{ purchase?: Purchase; cancelled?: boolean }>;
+  buy(o: { id: string }): Promise<{
+    purchase?: Purchase;
+    cancelled?: boolean;
+    reason?: CancelReason;
+  }>;
   pending(): Promise<{ purchases: Purchase[] }>;
   consume(o: { token: string }): Promise<void>;
 }
@@ -57,7 +72,8 @@ const nativeDriver: BillingDriver = {
   products: async (ids) => (await Billing.products({ ids })).products ?? [],
   buy: async (id) => {
     const r = await Billing.buy({ id });
-    return r.cancelled ? undefined : r.purchase;
+    if (!r.cancelled) return r.purchase;
+    return r.reason ? { cancelled: r.reason } : undefined;
   },
   pending: async () => (await Billing.pending()).purchases ?? [],
   consume: (token) => Billing.consume({ token }),
@@ -143,17 +159,23 @@ export async function buyPack(id: PackId): Promise<PurchaseResult> {
   buying = true;
   track("coins_purchase_start", { product: id });
   try {
-    let purchase: Purchase | undefined;
+    let got: Purchase | BuyCancelled | undefined;
     try {
-      purchase = await d.buy(id);
-    } catch {
-      track("coins_purchase_fail", { product: id, reason: "play" });
+      got = await d.buy(id);
+    } catch (e) {
+      // A mensagem do plugin traz o código da Play (ex.: "play 6"), para saber o que falhou.
+      const code = e instanceof Error ? e.message.slice(0, 40) : "";
+      track("coins_purchase_fail", { product: id, reason: "play", code });
       return { ok: false, reason: "failed" };
     }
-    if (!purchase) {
-      track("coins_purchase_cancel", { product: id });
+    if (!got || "cancelled" in got) {
+      track("coins_purchase_cancel", {
+        product: id,
+        reason: got?.cancelled ?? "unknown",
+      });
       return { ok: false, reason: "cancelled" };
     }
+    const purchase = got;
     const coins = await deliver(d, purchase);
     if (coins === undefined) {
       track("coins_purchase_fail", { product: id, reason: "verify" });

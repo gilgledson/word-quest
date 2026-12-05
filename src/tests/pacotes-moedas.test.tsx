@@ -7,7 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PACK_COINS, purchaseKey, purchaseValid } from "../../functions/iap.js";
 import { COIN_PACKS, creditPack, packsFor } from "../game/coinPacks";
 import { mergeCloud, parseCloud, toCloud } from "../game/cloudSave";
@@ -29,6 +29,18 @@ import {
 } from "../features/CoinPacks";
 import { Wallet } from "../components/Layout";
 import { today } from "../data/catalog";
+
+const tracked = vi.hoisted(() => [] as { name: string; params?: object }[]);
+vi.mock("../services/telemetry", async (importOriginal) => {
+  const mod = await importOriginal<typeof import("../services/telemetry")>();
+  return {
+    ...mod,
+    track: (name: string, params?: object) => tracked.push({ name, params }),
+  };
+});
+afterEach(() => {
+  tracked.length = 0;
+});
 
 // Pacotes de moedas pagos pela Google Play: o servidor confere a compra, o jogo soma as moedas uma
 // vez só por pedido e só então consome o produto.
@@ -125,6 +137,48 @@ describe("Compra", () => {
     });
     expect(usePlayer.getState().player.coins).toBe(100);
     expect(play.consumed).toEqual([]);
+    // App nativo antigo não diz o motivo.
+    expect(
+      tracked.find((e) => e.name === "coins_purchase_cancel")?.params,
+    ).toEqual({
+      product: "moedas_400",
+      reason: "unknown",
+    });
+  });
+  it.each(["user", "pending"] as const)(
+    "sem compra, registra o motivo que a Play deu (%s)",
+    async (why) => {
+      fakePlay({ buy: async () => ({ cancelled: why }) });
+      expect(await buyPack("moedas_1000")).toEqual({
+        ok: false,
+        reason: "cancelled",
+      });
+      expect(usePlayer.getState().player.coins).toBe(100);
+      expect(
+        tracked.find((e) => e.name === "coins_purchase_cancel")?.params,
+      ).toEqual({
+        product: "moedas_1000",
+        reason: why,
+      });
+    },
+  );
+  it("erro da Play: registra o código", async () => {
+    fakePlay({
+      buy: async () => {
+        throw new Error("play 6");
+      },
+    });
+    expect(await buyPack("moedas_400")).toEqual({
+      ok: false,
+      reason: "failed",
+    });
+    expect(
+      tracked.find((e) => e.name === "coins_purchase_fail")?.params,
+    ).toEqual({
+      product: "moedas_400",
+      reason: "play",
+      code: "play 6",
+    });
   });
   it("o servidor não confirmou: sem moedas e sem consumir (volta na próxima abertura)", async () => {
     const play = fakePlay({
