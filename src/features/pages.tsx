@@ -1,3 +1,4 @@
+import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import { FriendsPanel } from "./Friends";
 import { useInbox } from "./inbox";
@@ -608,41 +609,28 @@ export function Profile() {
           </p>
         </div>
       </section>
+      <GameTabs
+        className="game-tabs-many"
+        ariaLabel={profileT.tabList}
+        panelId="profile-panel"
+        idPrefix="profile-tab"
+        value={tab}
+        onChange={setTab}
+        tabs={PROFILE_TABS.map((id) => ({
+          id,
+          label: profileT.tabs[id],
+          ...(id === "amigos" && {
+            badge: friendRequests,
+            badgeLabel: `${playerT.requestsTitle}: ${friendRequests}`,
+          }),
+          ...(id === "conquistas" && {
+            badge: ready,
+            badgeLabel: profileT.ready(ready),
+          }),
+        }))}
+      />
       <div
-        className="profile-tabs"
-        role="tablist"
-        aria-label={profileT.tabList}
-      >
-        {PROFILE_TABS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            id={`profile-tab-${id}`}
-            aria-selected={tab === id}
-            aria-controls="profile-panel"
-            className={tab === id ? "selected" : ""}
-            onClick={() => setTab(id)}
-          >
-            {profileT.tabs[id]}
-            {id === "amigos" && friendRequests > 0 && (
-              <span
-                className="tab-badge"
-                aria-label={`${playerT.requestsTitle}: ${friendRequests}`}
-              >
-                {friendRequests}
-              </span>
-            )}
-            {id === "conquistas" && ready > 0 && (
-              <span className="tab-badge" aria-label={profileT.ready(ready)}>
-                {ready}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
-      <div
-        className="profile-panel"
+        className="profile-panel page-scroll"
         role="tabpanel"
         id="profile-panel"
         aria-label={profileT.tabPanel(profileT.tabs[tab])}

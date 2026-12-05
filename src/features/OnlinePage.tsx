@@ -1,3 +1,4 @@
+import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import {
   useEffect,
@@ -223,138 +224,133 @@ export function OnlineLobby() {
         </button>
         <p className="online-hint">{T.findOpponentHint}</p>
       </section>
-      <div className="profile-tabs online-tabs" role="tablist">
-        {(
-          [
-            ["criar", T.createMatch],
-            ["entrar", T.joinWithCode],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={mode === id}
-            aria-controls="online-panel"
-            className={mode === id ? "selected" : ""}
-            onClick={() => {
-              setMode(id);
-              setError("");
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <section
-        className="online-card"
-        role="tabpanel"
-        id="online-panel"
-        aria-label={mode === "criar" ? T.createMatch : T.joinWithCode}
-      >
-        {mode === "criar" ? (
-          <>
-            <h2 id="online-theme-title">{T.chooseTheme}</h2>
-            <div
-              className="online-themes"
-              role="radiogroup"
-              aria-labelledby="online-theme-title"
-            >
-              {onlineThemes().map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={theme === t.id}
-                  className={theme === t.id ? "selected" : ""}
-                  onClick={() => setTheme(t.id)}
-                >
-                  {t.id === SURPRISE_THEME ? (
-                    <span className="online-theme-art surprise">
-                      <Dices size={30} aria-hidden="true" />
-                    </span>
-                  ) : (
-                    <AssetImage
-                      className="online-theme-art"
-                      src={themeArt(t)}
-                      alt=""
-                      width={96}
-                      height={96}
-                      draggable={false}
-                    />
-                  )}
-                  {t.nome.split(" ")[0]}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className="button primary"
-              onClick={() =>
-                navigate(`/online/nova?tema=${encodeURIComponent(theme)}`)
-              }
-            >
-              {T.setupMatch} <ArrowRight size={20} aria-hidden="true" />
-            </button>
-          </>
-        ) : preview ? (
-          <RulesPreview
-            room={preview}
-            coins={player.coins}
-            busy={busy}
-            onJoin={() => void confirmJoin()}
-            onBack={() => setPreview(null)}
-          />
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (code.length === CODE_LENGTH) void join();
-            }}
-          >
-            <span className="online-mail" aria-hidden="true">
-              <MailOpen size={44} />
-            </span>
-            <label className="online-code-field">
-              {T.matchCode}
-              <span className="online-code-boxes">
-                <input
-                  value={code}
-                  inputMode="text"
-                  autoCapitalize="characters"
-                  autoComplete="off"
-                  autoFocus
-                  maxLength={CODE_LENGTH + 2}
-                  onChange={(e) => setCode(cleanCode(e.target.value))}
-                />
-                {Array.from({ length: CODE_LENGTH }, (_, i) => (
-                  <i
-                    key={i}
-                    aria-hidden="true"
-                    className={
-                      i === Math.min(code.length, CODE_LENGTH - 1) ? "next" : ""
-                    }
+      <GameTabs
+        className="online-tabs"
+        panelId="online-panel"
+        value={mode}
+        onChange={(id) => {
+          setMode(id);
+          setError("");
+        }}
+        tabs={[
+          { id: "criar", label: T.createMatch },
+          { id: "entrar", label: T.joinWithCode },
+        ]}
+      />
+      {/* Título, partidas, "Procurar oponente" e abas ficam parados; só a aba rola. */}
+      <div className="page-scroll online-scroll">
+        <section
+          className="online-card"
+          role="tabpanel"
+          id="online-panel"
+          aria-label={mode === "criar" ? T.createMatch : T.joinWithCode}
+        >
+          {mode === "criar" ? (
+            <>
+              <h2 id="online-theme-title">{T.chooseTheme}</h2>
+              <div
+                className="online-themes"
+                role="radiogroup"
+                aria-labelledby="online-theme-title"
+              >
+                {onlineThemes().map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={theme === t.id}
+                    className={theme === t.id ? "selected" : ""}
+                    onClick={() => setTheme(t.id)}
                   >
-                    {code[i] ?? ""}
-                  </i>
+                    {t.id === SURPRISE_THEME ? (
+                      <span className="online-theme-art surprise">
+                        <Dices size={30} aria-hidden="true" />
+                      </span>
+                    ) : (
+                      <AssetImage
+                        className="online-theme-art"
+                        src={themeArt(t)}
+                        alt=""
+                        width={96}
+                        height={96}
+                        draggable={false}
+                      />
+                    )}
+                    {t.nome.split(" ")[0]}
+                  </button>
                 ))}
-              </span>
-            </label>
-            <p className="online-hint">{T.codeHint}</p>
-            <button
-              type="submit"
-              className="button primary"
-              disabled={busy || code.length !== CODE_LENGTH}
+              </div>
+              <button
+                type="button"
+                className="button primary"
+                onClick={() =>
+                  navigate(`/online/nova?tema=${encodeURIComponent(theme)}`)
+                }
+              >
+                {T.setupMatch} <ArrowRight size={20} aria-hidden="true" />
+              </button>
+            </>
+          ) : preview ? (
+            <RulesPreview
+              room={preview}
+              coins={player.coins}
+              busy={busy}
+              onJoin={() => void confirmJoin()}
+              onBack={() => setPreview(null)}
+            />
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (code.length === CODE_LENGTH) void join();
+              }}
             >
-              <Users size={20} aria-hidden="true" /> {T.join}
-            </button>
-          </form>
-        )}
-        <p className="online-error" role="alert">
-          {error}
-        </p>
-        <RecaptchaNotice />
-      </section>
+              <span className="online-mail" aria-hidden="true">
+                <MailOpen size={44} />
+              </span>
+              <label className="online-code-field">
+                {T.matchCode}
+                <span className="online-code-boxes">
+                  <input
+                    value={code}
+                    inputMode="text"
+                    autoCapitalize="characters"
+                    autoComplete="off"
+                    autoFocus
+                    maxLength={CODE_LENGTH + 2}
+                    onChange={(e) => setCode(cleanCode(e.target.value))}
+                  />
+                  {Array.from({ length: CODE_LENGTH }, (_, i) => (
+                    <i
+                      key={i}
+                      aria-hidden="true"
+                      className={
+                        i === Math.min(code.length, CODE_LENGTH - 1)
+                          ? "next"
+                          : ""
+                      }
+                    >
+                      {code[i] ?? ""}
+                    </i>
+                  ))}
+                </span>
+              </label>
+              <p className="online-hint">{T.codeHint}</p>
+              <button
+                type="submit"
+                className="button primary"
+                disabled={busy || code.length !== CODE_LENGTH}
+              >
+                <Users size={20} aria-hidden="true" /> {T.join}
+              </button>
+            </form>
+          )}
+          <p className="online-error" role="alert">
+            {error}
+          </p>
+          <RecaptchaNotice />
+        </section>
+      </div>
     </>
   );
 }

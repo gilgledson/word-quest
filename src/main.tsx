@@ -15,6 +15,7 @@ import { currentStreak } from "./game/dailyShare";
 import { today } from "./data/catalog";
 import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
+import { KonstaProvider } from "konsta/react";
 import "@fontsource/nunito/latin-400.css";
 import "@fontsource/nunito/latin-600.css";
 import "@fontsource/nunito/latin-700.css";
@@ -256,8 +257,11 @@ trackLanguage();
 watchCoins(usePlayer);
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
+    {/* Konsta UI no estilo iOS (abas em pílula) e sempre claro; a classe k-ios fica no <html>. */}
+    <KonstaProvider theme="ios" dark={false}>
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    </KonstaProvider>
   </React.StrictMode>,
 );

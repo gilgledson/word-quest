@@ -1,4 +1,4 @@
-import { NavLink, Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { BOARD_SCENERY, currentBoard } from "../game/boards";
 import { isPlayPath } from "../game/routes";
 import { Scenery } from "./Scenery";
@@ -11,6 +11,7 @@ import {
   useActiveOnlineCheck,
 } from "../features/onlineCleanup";
 import { WebAppBar } from "./WebAppBar";
+import { BottomTabBar } from "./ui/bottom-tab-bar";
 import { InboxWatcher } from "../features/inbox";
 import { NotificationsButton } from "../features/Notifications";
 import {
@@ -80,6 +81,24 @@ export function MusicButton() {
     </button>
   );
 }
+/** Barra de baixo (Uxelith Bottom Tab Bar): os links usam o roteador do app, não um <a> comum. */
+function RouterLink({
+  href,
+  ...rest
+}: { href: string } & Omit<Parameters<typeof Link>[0], "to">) {
+  return <Link to={href} {...rest} />;
+}
+const NAV_TABS = ["/casual", "/daily", "/loja", "/profile"];
+/** Aba acesa pelo endereço; fora das cinco (Liga, Duelo, Créditos…) nenhuma fica acesa. */
+const navTab = (path: string) =>
+  path === "/" ? "/" : (NAV_TABS.find((tab) => path.startsWith(tab)) ?? "");
+/** Tocar de novo na aba atual volta a página (ou a parte que rola) para o topo. */
+function scrollPageToTop() {
+  document
+    .querySelectorAll(".app > main, .page-scroll")
+    .forEach((el) => el.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
 export function Layout() {
   const error = usePlayer((s) => s.error);
   const { pathname } = useLocation();
@@ -184,33 +203,49 @@ export function Layout() {
             <span>{t.footer1}</span>
             <span>{t.footer2}</span>
           </footer>
-          <nav className="bottom-nav" aria-label={t.mainNav}>
-            <NavLink to="/" end>
-              <Compass />
-              {t.navAdventure}
-            </NavLink>
-            <NavLink to="/casual">
-              <Shapes />
-              {t.navCasual}
-            </NavLink>
-            <NavLink to="/daily">
-              <CalendarDays />
-              {t.navDaily}
-            </NavLink>
-            <NavLink to="/loja">
-              <Store />
-              {t.navShop}
-            </NavLink>
-            <NavLink to="/profile">
-              <UserRound />
-              {t.navProfile}
-              {toClaim > 0 && (
-                <span className="nav-badge" aria-label={t.toClaim(toClaim)}>
-                  {toClaim}
-                </span>
-              )}
-            </NavLink>
-          </nav>
+          <BottomTabBar
+            className="game-tabbar"
+            look="floating"
+            indicator="pill"
+            label={t.mainNav}
+            linkComponent={RouterLink}
+            value={navTab(pathname)}
+            onReselect={scrollPageToTop}
+            items={[
+              {
+                value: "/",
+                href: "/",
+                label: t.navAdventure,
+                icon: <Compass />,
+              },
+              {
+                value: "/casual",
+                href: "/casual",
+                label: t.navCasual,
+                icon: <Shapes />,
+              },
+              {
+                value: "/daily",
+                href: "/daily",
+                label: t.navDaily,
+                icon: <CalendarDays />,
+              },
+              {
+                value: "/loja",
+                href: "/loja",
+                label: t.navShop,
+                icon: <Store />,
+              },
+              {
+                value: "/profile",
+                href: "/profile",
+                label: t.navProfile,
+                icon: <UserRound />,
+                badge: toClaim > 0 ? toClaim : undefined,
+                badgeLabel: t.toClaim(toClaim),
+              },
+            ]}
+          />
         </>
       )}
     </div>
