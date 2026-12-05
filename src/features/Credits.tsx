@@ -4,13 +4,7 @@ import { Link } from "react-router-dom";
 import { Deck } from "../components/Deck";
 import { creditsT as t } from "../i18n/screens";
 
-const software = (): [string, string][] => [
-  ["React, React Router, Vite, Motion, Zustand", "MIT"],
-  [t.capacitor, "MIT"],
-  ["Dexie", "Apache 2.0"],
-  ["Lucide, canvas-confetti", "ISC"],
-];
-/** Créditos e licenças do que o jogo usa (vocabulário, música, arte, fonte e software livre). */
+/** Créditos e licenças do que o jogo usa (vocabulário, música, arte e fonte). */
 const cards = (): { title: string; body: ReactNode }[] => [
   {
     title: t.studio,
@@ -34,20 +28,8 @@ const cards = (): { title: string; body: ReactNode }[] => [
   { title: t.music, body: <p>{t.musicText}</p> },
   { title: t.art, body: <p>{t.artText}</p> },
   { title: t.font, body: <p>{t.fontText}</p> },
-  {
-    title: t.software,
-    body: (
-      <ul>
-        {software().map(([nome, licenca]) => (
-          <li key={nome}>
-            {nome} <small>· {licenca}</small>
-          </li>
-        ))}
-      </ul>
-    ),
-  },
 ];
-/** Créditos e licenças do que o jogo usa (vocabulário, música, arte, fonte e software livre), um card por assunto. */
+/** Créditos e licenças do que o jogo usa (vocabulário, música, arte e fonte), um card por assunto. */
 export function Credits() {
   return (
     <>

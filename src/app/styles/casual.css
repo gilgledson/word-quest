@@ -137,11 +137,7 @@ a.campaign-start {
   text-decoration: none;
   box-shadow: 0 3px 0 #b9cdea;
 }
-/* Lobby do duelo ao vivo: duas abas, tema da partida e o confronto "Você VS Amigo". */
-.app-secondary .online-tabs {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 440px;
-}
+
 .online-card {
   display: flex;
   flex-direction: column;

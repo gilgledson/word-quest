@@ -24,8 +24,10 @@
     "@capgo/capacitor-updater": "8.54.2",
     "@fontsource/nunito": "5.3.0",
     "canvas-confetti": "1.9.3",
+    "clsx": "2.1.1",
     "dexie": "4.4.7",
     "firebase": "13.3.0",
+    "konsta": "5.6.0",
     "lucide-react": "1.61.0",
     "motion": "14.6.0",
     "pixi.js": "8.22.0",
@@ -34,6 +36,7 @@
     "react-joyride": "3.2.0",
     "react-router-dom": "7.18.4",
     "react-toastify": "11.0.5",
+    "tailwind-merge": "3.7.3",
     "zustand": "5.0.16"
   },
   "devDependencies": {
