@@ -127,10 +127,12 @@ export function TutorialCoach({
     geo && holes.length ? complementRects(geo.w, geo.h, holes) : [];
   // Balão encostado acima do banco (ou do ✓), dentro da tela.
   const anchor = confirmStep ? geo?.confirm : geo?.bank;
-  const from = geo?.tile && center(geo.tile);
-  const to = geo?.next && center(geo.next);
-  const tap = confirmStep && geo?.confirm && center(geo.confirm);
-  const showHand = !pressing && (tap || (from && to));
+  // A mão toca onde o texto manda tocar: a próxima letra do banco (a casa de destino fica só com o
+  // anel) e, no fim, o ✓. Antes ela "arrastava" até a grade enquanto o texto dizia "Toque".
+  const tap = confirmStep
+    ? geo?.confirm && center(geo.confirm)
+    : geo?.tile && center(geo.tile);
+  const showHand = !pressing && !!tap;
   // A mãozinha some no gesto e volta depois de uma pausa (sem competir com o dedo).
   const [handKey, setHandKey] = useState(0);
   useEffect(() => {
@@ -206,29 +208,18 @@ export function TutorialCoach({
           aria-hidden="true"
           initial={false}
           style={{ left: 0, top: 0 }}
-          animate={
-            tap
-              ? {
-                  x: tap.x,
-                  y: tap.y,
-                  scale: animated ? [1, 0.82, 1] : 1,
-                  opacity: 1,
-                }
-              : animated
-                ? {
-                    x: [from!.x, from!.x, to!.x, to!.x],
-                    y: [from!.y, from!.y, to!.y, to!.y],
-                    opacity: [0, 1, 1, 0],
-                  }
-                : { x: from!.x, y: from!.y, opacity: 1 }
-          }
+          animate={{
+            x: tap!.x,
+            y: tap!.y,
+            scale: animated ? [1, 0.82, 1] : 1,
+            opacity: 1,
+          }}
           transition={
             animated
               ? {
-                  duration: tap ? 0.9 : 1.6,
-                  times: tap ? undefined : [0, 0.15, 0.8, 1],
+                  duration: 0.9,
                   repeat: Infinity,
-                  repeatDelay: 1.8,
+                  repeatDelay: 1.4,
                   delay: 0.6,
                 }
               : { duration: 0 }
