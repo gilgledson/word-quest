@@ -726,6 +726,12 @@ export function Duel({
   // Na vez do rival, a pista escolhida pelo jogador aparece no painel; sem escolha, vale o último aviso.
   const waitingPreview = botTurn && chosenWhileWaiting && !!word && !wordClosed;
   const showMessage = feedback || !word || (botTurn && !waitingPreview);
+  // Casa 2×/3× ainda vazia na palavra escolhida: até o jogador pontuar numa, a linha explica o que é.
+  const multHere = player.tipsSeen.includes("mult")
+    ? undefined
+    : active
+        .map((c) => (session.letters[c.key] ? 0 : engine.rack.bonus[c.key]))
+        .find((m) => m && m > 1);
   const current =
     active.find((c) => c.key === target && !session.letters[c.key]) ??
     active.find((c) => !session.letters[c.key]);
@@ -1135,6 +1141,12 @@ export function Duel({
     if (r.gained) {
       popScore(fresh, r.gained, r.bonus, "p", closed);
       popMultipliers(fresh, engine.rack.bonus);
+      // Pontuou numa casa 2×/3×: a legenda dos multiplicadores já cumpriu o papel.
+      if (
+        fresh.some((k) => engine.rack.bonus[k]) &&
+        !player.tipsSeen.includes("mult")
+      )
+        update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "mult"] }));
     }
     popPenalty(r.wrongCells, r.penalty);
     if (r.passed) sfx("pass");
@@ -1583,7 +1595,9 @@ export function Duel({
                         ? MT.confirmWithCheck
                         : ` · ${MT.left(active.length - filled)}`}
                       {/* Valor da palavra, com as casas 2× letra e 2× palavra. */}
-                      {MT.onComplete(engine.wordValue(session, word))}
+                      {multHere
+                        ? MT.multHint(multHere)
+                        : MT.onComplete(engine.wordValue(session, word))}
                     </>
                   )}
                 </p>

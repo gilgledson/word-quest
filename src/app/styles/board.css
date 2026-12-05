@@ -1989,3 +1989,23 @@ button.duelist-frame.claim {
 .app-playing .puzzle-page.roomy .puzzle-tools button {
   min-height: 66px;
 }
+
+/* De quem é a vez: a pílula ("sua vez" / "vez de Bolota") fica embaixo de quem joga, e o outro lado
+   fica um pouco apagado. Antes a pílula ficava no meio, com uma seta que se confundia com voltar. */
+.versus-score .turn-arrow.p {
+  left: 25%;
+}
+.versus-score .turn-arrow.ai {
+  left: 75%;
+}
+.versus-score .turn-arrow {
+  transition: left 0.25s ease;
+  white-space: nowrap;
+}
+.versus-score:has(.duelist.turn) .duelist:not(.turn) {
+  opacity: 0.72;
+  filter: saturate(0.7);
+  transition:
+    opacity 0.25s,
+    filter 0.25s;
+}

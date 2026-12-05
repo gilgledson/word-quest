@@ -93,6 +93,8 @@ export const MT = texts({
     confirmWithCheck: " · confirme com ✓",
     left: (n: number) => (n === 1 ? "resta 1" : `restam ${n}`),
     onComplete: (n: number) => ` · +${n} ao completar`,
+    multHint: (m: number): string =>
+      m === 3 ? " · 3× triplica a letra" : " · 2× dobra a letra",
     // Resumo da confirmação (messages.ts)
     points: (n: number) => `${n} ${n === 1 ? "ponto" : "pontos"}`,
     noRightLetter: "Nenhuma letra certa",
@@ -159,8 +161,8 @@ export const MT = texts({
     pts: "pts",
     scoreboard: "Placar",
     end: "FIM",
-    yourTurn: "◀ sua vez",
-    rivalTurnArrow: "vez do rival ▶",
+    yourTurn: "sua vez",
+    rivalTurnArrow: (name: string) => `vez de ${name}`,
     turnClock: (s: number) => `Relógio do turno: ${s} segundos`,
     // Baralho (Deck)
     previousIn: (label: string) => `Anterior em ${label}`,
@@ -263,6 +265,8 @@ export const MT = texts({
     confirmWithCheck: " · confirm with ✓",
     left: (n: number) => `${n} left`,
     onComplete: (n: number) => ` · +${n} when complete`,
+    multHint: (m: number): string =>
+      m === 3 ? " · 3× triples the letter" : " · 2× doubles the letter",
     points: (n: number) => `${n} ${n === 1 ? "point" : "points"}`,
     noRightLetter: "No right letters",
     returned: (n: number) =>
@@ -325,8 +329,8 @@ export const MT = texts({
     pts: "pts",
     scoreboard: "Score",
     end: "END",
-    yourTurn: "◀ your turn",
-    rivalTurnArrow: "rival's turn ▶",
+    yourTurn: "your turn",
+    rivalTurnArrow: (name: string) => `${name}'s turn`,
     turnClock: (s: number) => `Turn timer: ${s} seconds`,
     previousIn: (label: string) => `Previous in ${label}`,
     nextIn: (label: string) => `Next in ${label}`,
@@ -427,6 +431,8 @@ export const MT = texts({
     confirmWithCheck: " · confirma con ✓",
     left: (n: number) => (n === 1 ? "queda 1" : `quedan ${n}`),
     onComplete: (n: number) => ` · +${n} al completar`,
+    multHint: (m: number): string =>
+      m === 3 ? " · 3× triplica la letra" : " · 2× duplica la letra",
     points: (n: number) => `${n} ${n === 1 ? "punto" : "puntos"}`,
     noRightLetter: "Ninguna letra correcta",
     returned: (n: number) =>
@@ -493,8 +499,8 @@ export const MT = texts({
     pts: "pts",
     scoreboard: "Marcador",
     end: "FIN",
-    yourTurn: "◀ tu turno",
-    rivalTurnArrow: "turno del rival ▶",
+    yourTurn: "tu turno",
+    rivalTurnArrow: (name: string) => `turno de ${name}`,
     turnClock: (s: number) => `Reloj del turno: ${s} segundos`,
     previousIn: (label: string) => `Anterior en ${label}`,
     nextIn: (label: string) => `Siguiente en ${label}`,
