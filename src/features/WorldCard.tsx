@@ -97,7 +97,8 @@ export const worldArt = (w: Pick<WorldMapInfo, "id" | "art">) =>
  * mundo atual (toque abre o mapa), o nome, a trilha das fases do mundo com o baú no fim, o total da
  * Aventura e o botão que continua de onde parou.
  */
-export function WorldCard() {
+/** `primary`: o botão do card é o principal da tela (amarelo); sem ele, fica discreto. */
+export function WorldCard({ primary = false }: { primary?: boolean }) {
   const p = usePlayer((s) => s.player);
   const progress = worldProgress(p.stars);
   const { world, number, steps, next, wins, total } = progress;
@@ -178,7 +179,7 @@ export function WorldCard() {
           <ChestHint words={words} />
         </p>
         <Link
-          className="button primary continue-button"
+          className={`button continue-button ${primary ? "cta-main" : "cta-soft"}`}
           to={next ? `/play/${next.id}` : (maps[0]?.path ?? "/map")}
         >
           {action} <ArrowRight size={24} aria-hidden="true" />
