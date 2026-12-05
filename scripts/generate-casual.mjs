@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROWS, COLS, makeMold, solve, rng } from "./lib/arrowword.mjs";
 import { validateClues } from "./check-clues.mjs";
+import { usableEntries } from "./lib/filtro.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => {
@@ -36,7 +37,7 @@ const wanted = args.themes
   ? String(args.themes).split(",")
   : Object.keys(themes);
 const OBSCURE = new Set("URU GNU IPE OSA OVA FEL AVO UAI HUM EGO".split(" "));
-const { valid } = validateClues();
+const valid = usableEntries(validateClues().valid, "pt");
 const all = new Map(
   valid
     .filter((e) => !OBSCURE.has(e.word) && e.tier === 1)

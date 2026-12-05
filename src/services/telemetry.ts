@@ -90,11 +90,13 @@ export function screenOf(pathname: string) {
   if (pathname === "/credits") return "creditos";
   if (pathname === "/loja") return "loja";
   if (pathname === "/liga") return "liga";
+  if (pathname === "/torre") return "torre";
   if (pathname === "/online") return "online_lobby";
   if (pathname === "/online/nova") return "online_configurar";
   if (pathname.startsWith("/online/")) return "partida_online";
   if (pathname === "/play/daily") return "partida_diario";
   if (pathname.startsWith("/play/casual-")) return "partida_casual";
+  if (pathname.startsWith("/play/torre-")) return "partida_torre";
   if (pathname.startsWith("/play/")) return "partida_aventura";
   return "outra";
 }

@@ -170,10 +170,14 @@ it("a trilha mostra as fases do mundo atual: vencidas, a de agora e as que falta
   const nine = Object.fromEntries(levels.slice(0, 9).map((l) => [l.id, 1]));
   expect(worldProgress(nine).steps.at(-1)?.state).toBe("current");
 });
-it("com a Aventura toda vencida não aparece fase inexistente: o último mundo completo e o botão do mapa", () => {
+it("com a Aventura toda vencida o card vira a Torre das Palavras, sem fase inexistente", () => {
   const stars = Object.fromEntries(levels.map((l) => [l.id, 3]));
   usePlayer.setState({
-    player: { ...structuredClone(initialPlayer), stars },
+    player: {
+      ...structuredClone(initialPlayer),
+      stars,
+      tower: { best: 6, attempts: 0, seed: 1 },
+    },
     ready: true,
   });
   render(
@@ -182,15 +186,13 @@ it("com a Aventura toda vencida não aparece fase inexistente: o último mundo c
     </MemoryRouter>,
   );
   expect(screen.getByText("Aventura completa!")).toBeInTheDocument();
-  expect(screen.getByText("Aventura: 50/50 fases")).toBeInTheDocument();
   expect(
-    screen
-      .getAllByRole("listitem", { name: /^Fase \d/ })
-      .every((s) => s.classList.contains("done")),
-  ).toBe(true);
-  expect(screen.getByRole("link", { name: /Rever o mapa/ })).toHaveAttribute(
+    screen.getByRole("heading", { name: "Torre das Palavras" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("ANDAR 7")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Subir/ })).toHaveAttribute(
     "href",
-    "/map",
+    "/torre",
   );
   expect(screen.queryByText(/Fase \d de/)).toBeNull();
 });

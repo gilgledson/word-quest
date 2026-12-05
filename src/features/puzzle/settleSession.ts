@@ -12,6 +12,7 @@ import {
   type Player,
 } from "../../services/repository";
 import { addLeagueXp, xpFor } from "../../game/league";
+import { applyTowerResult } from "../../game/tower";
 
 interface Context {
   engine: PuzzleEngine;
@@ -24,6 +25,8 @@ interface Context {
   date: string;
   /** Instante da jogada (ms), para a semana da liga; padrão: agora. */
   now?: number;
+  /** Andar da Torre das Palavras (a partida é da torre): vencer sobe o andar. */
+  towerFloor?: number;
 }
 /**
  * Grava a sessão no jogador, cobra `cost` moedas e, quando a grade acaba pela primeira vez,
@@ -34,7 +37,17 @@ export function settleSession(
   p: Player,
   next: Session,
   cost: number,
-  { engine, puzzleId, sessionKey, daily, casual, online, date, now }: Context,
+  {
+    engine,
+    puzzleId,
+    sessionKey,
+    daily,
+    casual,
+    online,
+    date,
+    now,
+    towerFloor,
+  }: Context,
 ): Player {
   const settled = { ...next };
   if (p.coins < cost) return p;
@@ -44,6 +57,7 @@ export function settleSession(
   let duels = p.duels;
   let history = p.history ?? [];
   let cleanWins = p.cleanWins ?? 0;
+  let tower = p.tower;
   const wordsFound = discover(p, next, engine, puzzleId, sessionKey);
   if (engine.complete(settled) && !settled.claimed) {
     const { p: mine, ai } = settled.scores;
@@ -66,6 +80,13 @@ export function settleSession(
         ...stars,
         [puzzleId]: Math.max(stars[puzzleId] ?? 0, duelStars(settled.scores)),
       };
+    // Torre: vencer o andar atual sobe um andar (e paga o baú dos múltiplos de 5); perder conta
+    // mais uma tentativa no mesmo andar.
+    if (towerFloor !== undefined) {
+      const r = applyTowerResult(tower, towerFloor, result);
+      tower = r.tower;
+      coins += r.chest;
+    }
     // Partidas começadas antes deste contador não têm `misses` e não contam como limpas.
     if (result === "win" && settled.misses === 0) cleanWins++;
     history = [
@@ -89,6 +110,7 @@ export function settleSession(
     duels,
     history,
     cleanWins,
+    ...(tower ? { tower } : {}),
     wordsFound,
     sessions: { ...p.sessions, [sessionKey]: settled },
   };

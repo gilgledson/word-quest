@@ -7,7 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROWS, COLS, setSize, makeMold, solve, rng } from "./lib/arrowword.mjs";
 import { validateClues } from "./check-clues.mjs";
-import { LANG, appData, scriptData } from "./lib/lang.mjs";
+import { LANG, appData } from "./lib/lang.mjs";
+import { usableEntries } from "./lib/filtro.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => {
@@ -108,21 +109,11 @@ const WORLD_IDS = {
 }[LANG];
 const worldOf = (n) =>
   WORLD_IDS[Math.min(WORLD_IDS.length - 1, Math.floor((n - 1) / 5))];
-// Palavras que o gerador não sorteia: as obscuras abaixo e as da lista do idioma (scripts/data[/<idioma>]/
-// evitar.txt, uma por linha), marcadas na revisão de vocabulário por serem raras ou impróprias. Elas
-// continuam no catálogo: as grades antigas que já as usam seguem com pista e dica.
-const avoidFile = path.join(scriptData, "evitar.txt");
-const OBSCURE = new Set([
-  ..."URU GNU IPE OSA OVA FEL AVO UAI HUM EGO".split(" "),
-  ...(fs.existsSync(avoidFile)
-    ? fs
-        .readFileSync(avoidFile, "utf8")
-        .split("\n")
-        .map((w) => w.trim().toUpperCase())
-        .filter(Boolean)
-    : []),
-]);
-const { valid } = validateClues();
+// Palavras que o gerador não sorteia: as obscuras abaixo e as do filtro do idioma (scripts/lib/filtro.mjs):
+// as impróprias de bloqueadas.txt, as com termo proibido na pista ou na dica e as raras de evitar.txt.
+// Elas continuam no catálogo: as grades antigas que já as usam seguem com pista e dica.
+const OBSCURE = new Set("URU GNU IPE OSA OVA FEL AVO UAI HUM EGO".split(" "));
+const valid = usableEntries(validateClues().valid, LANG);
 // --dica-only: só palavras que já têm a pista completa (revisadas), para refazer uma fase sem trazer
 // palavras novas sem revisão.
 const all = new Map(

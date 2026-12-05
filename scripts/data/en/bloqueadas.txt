@@ -1,0 +1,52 @@
+# Answers that never go into a grid (see scripts/lib/filtro.mjs). Rare words stay in evitar.txt.
+# Violence, weapons and war
+ATTACK
+BATTLE
+BOMB
+BOUT
+CHARIOT
+FIGHT
+FOE
+GUN
+KILL
+MURDER
+SOLDIER
+SWORD
+VIOLENT
+WAR
+WOUND
+# Crime and prison
+CRIME
+PRISON
+ROB
+STEAL
+THIEF
+WARDEN
+# Death
+BLOOD
+CORPSE
+DEAD
+DEATH
+GRAVE
+HEMLOCK
+POISON
+SKULL
+# Sex
+NUDE
+SCREW
+SEX
+SEXY
+# Alcohol, tobacco and drugs
+ALE
+BEER
+CIGAR
+DRUG
+DRUNK
+GIN
+LIQUOR
+RUM
+VODKA
+WINE
+# Insults and religion
+DEVIL
+HELL

@@ -31,6 +31,8 @@ export const duelMode = (m: {
   bot?: boolean;
   daily?: boolean;
   casual?: boolean;
+  /** Partida da Torre das Palavras. */
+  tower?: boolean;
 }) =>
   m.online
     ? m.bot
@@ -38,6 +40,8 @@ export const duelMode = (m: {
       : "online"
     : m.daily
       ? "diario"
-      : m.casual
-        ? "casual"
-        : "aventura";
+      : m.tower
+        ? "torre"
+        : m.casual
+          ? "casual"
+          : "aventura";

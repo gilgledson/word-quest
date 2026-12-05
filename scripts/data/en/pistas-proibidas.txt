@@ -1,0 +1,17 @@
+# Terms that cannot appear in a clue or dica (see scripts/lib/filtro.mjs). "*" at the end matches a prefix.
+SEX
+SEXUAL*
+SEXY
+NUDE*
+NAKED
+VIOLEN*
+MURDER*
+KILL*
+CORPSE*
+BEER*
+WINE
+DRUNK*
+DRUGS
+MARIJUANA
+COCAINE
+CIGAR*

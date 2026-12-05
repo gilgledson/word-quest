@@ -15,7 +15,8 @@ import path from "node:path";
 import * as grid from "./lib/arrowword.mjs";
 import { rng, setSize } from "./lib/arrowword.mjs";
 import { validateClues } from "./check-clues.mjs";
-import { appData, scriptData } from "./lib/lang.mjs";
+import { LANG, appData, scriptData } from "./lib/lang.mjs";
+import { usableEntries } from "./lib/filtro.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => {
@@ -45,7 +46,8 @@ const themes = JSON.parse(
 const wanted = args.themes
   ? String(args.themes).split(",")
   : Object.keys(themes);
-const { valid } = validateClues();
+// Filtro único (scripts/lib/filtro.mjs): fora as impróprias e as raras de evitar.txt.
+const valid = usableEntries(validateClues().valid, LANG);
 const rand = rng(seed * 6151);
 let themeSet = null; // palavras do tema atual (para as que surgem por acaso)
 const pick = (list) => list[Math.floor(rand() * list.length)];
