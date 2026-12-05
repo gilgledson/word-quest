@@ -896,6 +896,46 @@
   text-overflow: ellipsis;
 }
 
+/* Vez do computador: "Pular ›" no mesmo vão da etiqueta da última jogada (as duas nunca coexistem). */
+.app-playing .selected-word .skip-rival {
+  position: absolute;
+  top: -19px;
+  right: 10px;
+  z-index: 1;
+  padding: 3px 12px;
+  border: 1px solid #c9a6e2;
+  border-radius: 999px;
+  background: #fff;
+  color: #5b2c7d;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 18px;
+  box-shadow: 0 2px 6px #5b2c7d33;
+}
+/* Área de toque maior que o desenho (44 px de altura). */
+.app-playing .selected-word .skip-rival::before {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
+/* O rival errou ou passou: o rosto balança uma vez. */
+@media (prefers-reduced-motion: no-preference) {
+  .app-playing .duelist.missed .duelist-frame {
+    animation: rival-miss 0.45s ease-in-out;
+  }
+}
+@keyframes rival-miss {
+  20% {
+    transform: translateX(-4px) rotate(-6deg);
+  }
+  45% {
+    transform: translateX(4px) rotate(5deg);
+  }
+  70% {
+    transform: translateX(-2px) rotate(-3deg);
+  }
+}
+
 /* Alto contraste (Perfil): pistas escuras com texto branco, linhas pretas, letras pretas e grossas. */
 .app-playing .high-contrast .board {
   --grid-line: #000;

@@ -19,6 +19,8 @@ interface Side {
   onClaim?: () => void;
   /** Moldura de perfil em volta do rosto (a do jogador; no duelo online, também a do rival). */
   frame?: FrameId;
+  /** Errou ou passou a vez agora: o rosto balança de leve (a chave repete o balanço). */
+  missKey?: number;
 }
 
 /**
@@ -67,7 +69,8 @@ export function VersusPanel({
   );
   const side = (s: Side, who: "p" | "ai") => (
     <div
-      className={`duelist ${who === "p" ? "player" : "rival"} ${!finished && turn === who ? "turn" : ""} ${s.offline ? "offline" : ""}`}
+      key={s.missKey ? `miss-${s.missKey}` : undefined}
+      className={`duelist ${who === "p" ? "player" : "rival"} ${!finished && turn === who ? "turn" : ""} ${s.offline ? "offline" : ""} ${s.missKey && animate ? "missed" : ""}`}
       data-testid={who === "p" ? "duelist-player" : "duelist-rival"}
     >
       {s.onClaim ? (

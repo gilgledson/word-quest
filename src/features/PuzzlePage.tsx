@@ -300,6 +300,9 @@ export function Duel({
   useEffect(() => setLastBot(null), [sessionKey]);
   // Tocar no resumo faz as casas do rival piscarem de novo.
   const [botPing, setBotPing] = useState(false);
+  // Fora do online: o rival errou/passou (o rosto balança) e o atalho para pular a jogada dele.
+  const [rivalMiss, setRivalMiss] = useState(0);
+  const botSkip = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!botPing) return;
     const t = window.setTimeout(() => setBotPing(false), 1300);
@@ -562,6 +565,7 @@ export function Duel({
     return () => {
       botTimers.current.forEach((t) => window.clearTimeout(t));
       botTimers.current = [];
+      botSkip.current = null;
       setBotReveal(null);
     };
   }, [botTurn, session?.versus?.rngCount, sessionKey, player.animations]);
@@ -735,6 +739,8 @@ export function Duel({
             : undefined
       : undefined;
   const hasPending = pendingCount > 0;
+  // A vez do computador pode ser pulada (não no online: lá o tempo é do amigo ou imita uma pessoa).
+  const canSkipRival = botTurn && !online && player.animations;
   // Uma camada de orientação por vez: janela aberta > tutorial guiado > dica > curinga > faixa.
   const layer = activeLayer({
     modalOpen: swapping !== null || itemsOpen,
@@ -826,7 +832,11 @@ export function Duel({
       (k) => !session.locked.includes(k),
     );
     const animated = player.animations && fresh.length > 0;
+    let done = false;
     const finish = () => {
+      if (done) return;
+      done = true;
+      botSkip.current = null;
       setBotReveal(null);
       commit(turn.session);
       const total = turn.gained + turn.bonus;
@@ -856,6 +866,11 @@ export function Duel({
         rounds.round === rounds.rounds &&
         rounds.rounds > 1 &&
         !engine.complete(turn.session);
+      if (!online) {
+        // A jogada fica clara: as casas novas piscam sozinhas; no erro, o rosto do rival balança.
+        if (fresh.length) setBotPing(true);
+        else setRivalMiss((k) => k + 1);
+      }
       setMessage(
         (turn.passed
           ? MT.botPassed(rival.name)
@@ -872,6 +887,13 @@ export function Duel({
       at(human, finish);
       return;
     }
+    // Contra o computador dá para pular a espera: tocar mostra a jogada inteira na hora.
+    if (!online)
+      botSkip.current = () => {
+        botTimers.current.forEach((t) => window.clearTimeout(t));
+        botTimers.current = [];
+        finish();
+      };
     // O rival "pensa" mais quando a jogada é maior e coloca as letras uma a uma. Ao vivo o amigo
     // já pensou: as letras entram logo.
     const think = online?.bot
@@ -1439,6 +1461,7 @@ export function Duel({
             score: session.scores.ai,
             mood: reaction.mood,
             moodKey: reaction.key,
+            missKey: online ? undefined : rivalMiss || undefined,
             offline: !!online?.rivalOffline && !complete,
             frame: online?.rivalFrame,
             onClaim: complete ? undefined : online?.onClaimWin,
@@ -1502,9 +1525,7 @@ export function Duel({
             )}
             <span className="eyebrow">
               {botTurn
-                ? online
-                  ? MT.turnOf(shortName(rival).toUpperCase())
-                  : MT.rivalTurn
+                ? MT.turnOf(shortName(rival).toUpperCase())
                 : word
                   ? `${(word.direction === "horizontal") !== grid.rotated ? MT.across : MT.down} · ${MT.nLetters(normalize(word.answer).length)}`
                   : MT.tapAClue}
@@ -1517,6 +1538,16 @@ export function Duel({
                 : (word?.clue ?? MT.pickStart)}
               {botTurn && prefs.enabled && <TurnThinkingEffect />}
             </h2>
+            {canSkipRival && (
+              <button
+                type="button"
+                className="skip-rival"
+                aria-label={MT.skipRivalLabel(rival.name)}
+                onClick={() => botSkip.current?.()}
+              >
+                {MT.skipRival} ›
+              </button>
+            )}
             <div className="message-slot">
               <p
                 aria-live="polite"
