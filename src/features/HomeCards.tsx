@@ -129,6 +129,64 @@ export function fabPoint(
   };
 }
 
+/** Retângulo na tela (px). */
+export interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+/** O que o botão flutuante não pode cobrir: botões e títulos da tela inicial, o topo e a barra. */
+const FAB_AVOID =
+  ".app-home main a, .app-home main button, .app-home main h2, .app-home .bottom-nav, .app-home > header";
+/** Folga mínima entre o botão flutuante e um botão da tela. */
+const FAB_GAP_PX = 6;
+const overlaps = (a: Box, b: Box) =>
+  a.left < b.right + FAB_GAP_PX &&
+  a.right > b.left - FAB_GAP_PX &&
+  a.top < b.bottom + FAB_GAP_PX &&
+  a.bottom > b.top - FAB_GAP_PX;
+
+/**
+ * Lugar livre mais perto de `spot`: se o botão ali cobriria um botão da tela (o "Continuar aventura"
+ * em 360×800), ele escorrega para cima ou para baixo no mesmo lado até o espaço livre mais perto,
+ * dentro da faixa permitida; sem espaço nesse lado, tenta o outro. Sem lugar livre, fica onde estava.
+ */
+export function freeSpot(
+  spot: FabSpot,
+  size: { w: number; h: number },
+  screen: { w: number; h: number },
+  obstacles: Box[],
+): FabSpot {
+  const clear = (s: FabSpot) => {
+    const at = fabPoint(s, size, screen);
+    const box = {
+      left: at.x,
+      top: at.y,
+      right: at.x + size.w,
+      bottom: at.y + size.h,
+    };
+    return !obstacles.some((o) => overlaps(box, o));
+  };
+  if (clear(spot) || screen.h <= 0) return spot;
+  const step = 4 / screen.h;
+  const other = spot.side === "left" ? "right" : "left";
+  for (const side of [spot.side, other] as const)
+    for (let d = 0; d <= FAB_MAX_Y - FAB_MIN_Y; d += step)
+      for (const y of [spot.y - d, spot.y + d]) {
+        if (y < FAB_MIN_Y || y > FAB_MAX_Y) continue;
+        if (clear({ side, y })) return { side, y };
+      }
+  return spot;
+}
+/** Retângulos dos botões da tela inicial (menos o próprio botão flutuante). */
+function homeObstacles(self: HTMLElement | null): Box[] {
+  return [...document.querySelectorAll<HTMLElement>(FAB_AVOID)]
+    .filter((el) => !self?.contains(el) && el.offsetParent !== null)
+    .map((el) => el.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.height > 0);
+}
+
 function useFabDrag(shown: boolean) {
   const [spot, setSpot] = useState(loadSpot);
   const ref = useRef<HTMLDivElement>(null);
@@ -141,10 +199,13 @@ function useFabDrag(shown: boolean) {
   const place = (s: FabSpot, animated: boolean) => {
     const el = ref.current;
     if (!el) return;
+    const size = { w: el.offsetWidth, h: el.offsetHeight };
+    const screen = { w: window.innerWidth, h: window.innerHeight };
+    // O lugar escolhido (ou o padrão) é guardado como está; só a posição na tela desvia dos botões.
     const to = fabPoint(
-      s,
-      { w: el.offsetWidth, h: el.offsetHeight },
-      { w: window.innerWidth, h: window.innerHeight },
+      freeSpot(s, size, screen, homeObstacles(el)),
+      size,
+      screen,
     );
     if (animated) {
       void animate(x, to.x, FAB_SPRING);
@@ -160,7 +221,20 @@ function useFabDrag(shown: boolean) {
     place(spotRef.current, false);
     const onResize = () => place(spotRef.current, false);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    // Os cards mudam de altura depois (rivais da liga, arte): o botão confere de novo o lugar.
+    const main = document.querySelector(".app-home main");
+    const watch =
+      main && typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => place(spotRef.current, true))
+        : undefined;
+    if (main) {
+      watch?.observe(main);
+      for (const child of main.children) watch?.observe(child);
+    }
+    return () => {
+      window.removeEventListener("resize", onResize);
+      watch?.disconnect();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown]);
   return {
