@@ -20,7 +20,6 @@ import {
 import {
   OFFER_MS,
   countdown,
-  offerExpired,
   startOffer,
   starterDeal,
 } from "../game/starterOffer";
@@ -246,16 +245,15 @@ export function CoinPacksHost() {
                       draggable={false}
                     />
                     <div className="coin-pack-text">
-                      <strong>{t.coins(pack.coins)}</strong>
-                      {pack.once && (
-                        <small
-                          className={left !== undefined ? "offer-timer" : ""}
-                        >
-                          {left !== undefined
-                            ? t.endsIn(countdown(left))
-                            : t.tagOfferNote}
-                        </small>
-                      )}
+                      <strong>
+                        <PackCoins label={t.coins(pack.coins)} />
+                      </strong>
+                      {pack.once &&
+                        (left !== undefined ? (
+                          <OfferTimer left={left} />
+                        ) : (
+                          <small>{t.tagOfferNote}</small>
+                        ))}
                     </div>
                     <button
                       type="button"
@@ -295,6 +293,35 @@ export function CoinPacksHost() {
         </BottomSheet>
       )}
     </AnimatePresence>
+  );
+}
+
+/** Tempo que a oferta ainda vale: relógio + "47:59:59" (o leitor de tela ouve "Termina em …"). */
+function OfferTimer({ left }: { left: number }) {
+  const time = countdown(left);
+  return (
+    <small className="offer-timer" aria-label={t.endsIn(time)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 9v4l2.5 2.5M9.5 3h5" />
+      </svg>
+      {time}
+    </small>
+  );
+}
+
+/**
+ * "1.000 moedas" em duas linhas: o número grande em cima e a palavra menor embaixo. Assim todas as
+ * linhas da lista ficam iguais e o nome não passa por baixo do botão quando o preço é longo.
+ */
+function PackCoins({ label }: { label: string }) {
+  const cut = label.indexOf(" ");
+  if (cut < 0) return <>{label}</>;
+  return (
+    <>
+      <span className="coin-pack-n">{label.slice(0, cut)}</span>{" "}
+      <span className="coin-pack-unit">{label.slice(cut + 1)}</span>
+    </>
   );
 }
 
@@ -356,14 +383,7 @@ export function StarterOfferBanner() {
           {deal && <b className="offer-off">{t.off(deal.off)}</b>}
         </strong>
         {left !== undefined ? (
-          // No banner o espaço é curto: só o relógio e o tempo (o leitor de tela ouve "Termina em …").
-          <small className="offer-timer" aria-label={t.endsIn(countdown(left))}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="13" r="8" />
-              <path d="M12 9v4l2.5 2.5M9.5 3h5" />
-            </svg>
-            {countdown(left)}
-          </small>
+          <OfferTimer left={left} />
         ) : (
           <small>{t.tagOffer}</small>
         )}

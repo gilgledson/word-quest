@@ -1241,18 +1241,18 @@ button.wallet-shop {
 .coin-pack-valor .coin-pack-tag {
   background: #2b8a3e;
 }
+/* Todas as artes na mesma largura (56 px): o texto começa no mesmo ponto em toda linha; só a altura
+   muda com o tamanho do pacote. */
 .coin-pack-art {
   flex: none;
-  width: 44px;
+  width: 56px;
   height: 44px;
   object-fit: contain;
 }
 .coin-pack-art.size-2 {
-  width: 52px;
   height: 52px;
 }
 .coin-pack-art.size-3 {
-  width: 56px;
   height: 56px;
 }
 .coin-pack-text {
@@ -1261,10 +1261,17 @@ button.wallet-shop {
   min-width: 0;
 }
 .coin-pack-text strong {
+  display: grid;
   color: #12264a;
-  white-space: nowrap;
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 900;
+  line-height: 1.05;
+}
+/* Número em cima, "moedas" embaixo (CoinPacks/PackCoins): cabe ao lado de preços longos. */
+.coin-pack-unit {
+  color: #5b6b86;
+  font-size: 13px;
+  font-weight: 800;
 }
 .coin-pack-text small {
   color: #9a5b00;
@@ -4154,4 +4161,23 @@ small.offer-timer svg {
 .home-offer-buy .offer-regular {
   color: #5c1a00;
   text-shadow: none;
+}
+
+/* Celular estreito (320 px) com preço longo (ARS 2.850,00): arte e botão menores para a linha caber. */
+@media (max-width: 359px) {
+  .coin-pack {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+  .coin-pack-art {
+    width: 44px;
+  }
+  .coin-pack-text strong {
+    font-size: 20px;
+  }
+  .coin-pack-buy {
+    min-width: 0;
+    padding: 10px 10px;
+    font-size: 14px;
+  }
 }

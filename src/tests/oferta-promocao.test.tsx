@@ -157,7 +157,7 @@ describe("Na tela", () => {
     await settle();
     const sheet = screen.getByRole("dialog", { name: "Pacotes de moedas" });
     expect(sheet).toHaveTextContent("-71%");
-    expect(sheet).toHaveTextContent(/Termina em/);
+    expect(within(sheet).getByLabelText(/^Termina em/)).toBeTruthy();
     expect(usePlayer.getState().player.offerUntil).toBeDefined();
   });
   it("depois do prazo a oferta some do banner e da lista", async () => {
