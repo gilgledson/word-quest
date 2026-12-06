@@ -3,6 +3,7 @@ import {
   REMIND_BEFORE_MS,
   ROOM_TIMEOUT,
   TURN_DEADLINE_MS,
+  broadcastMessage,
   messageFor,
   noticesFor,
   sweepAction,
@@ -122,5 +123,42 @@ describe("avisos do duelo por turnos (Cloud Functions)", () => {
   });
   it("chave do token sem caracteres proibidos no banco", () => {
     expect(tokenKey("a.b#c$d[e]f/g:h_i-j")).toBe("a_b_c_d_e_f_g:h_i-j");
+  });
+});
+
+describe("aviso para todos (broadcasts)", () => {
+  const liga = {
+    title: { pt: "🏆 A liga fecha hoje!", es: "🏆 ¡La liga cierra hoy!" },
+    body: { pt: "Jogue um duelo.", es: "Juega un duelo." },
+    route: "/liga",
+    kind: "leagueEnd",
+  };
+
+  it("usa o texto do idioma e a rota pedida", () => {
+    expect(broadcastMessage(liga, "es")).toEqual({
+      title: "🏆 ¡La liga cierra hoy!",
+      body: "Juega un duelo.",
+      route: "/liga",
+      kind: "leagueEnd",
+    });
+  });
+
+  it("idioma sem texto não recebe o aviso", () => {
+    expect(broadcastMessage(liga, "en")).toBeNull();
+  });
+
+  it("rota desconhecida volta para a tela inicial", () => {
+    expect(broadcastMessage({ ...liga, route: "https://x" }, "pt").route).toBe(
+      "/",
+    );
+  });
+
+  it("sem título e texto continua sendo o presente do jogo", () => {
+    const natal = broadcastMessage(true, "pt");
+    expect(natal).toEqual({
+      ...messageFor({ kind: "seasonGift" }, "pt"),
+      route: "/",
+      kind: "seasonGift",
+    });
   });
 });

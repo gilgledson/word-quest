@@ -360,6 +360,42 @@ export function messageFor(notice, lang) {
   return t[notice.kind](notice.rival, notice.result);
 }
 
+/** Rotas que um aviso para todos pode abrir (as mesmas que o app aceita num toque de push). */
+const BROADCAST_ROUTES = new Set(["/", LEAGUE_ROUTE, FRIENDS_ROUTE]);
+const shortText = (v, max) =>
+  typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined;
+
+/**
+ * O aviso para todos gravado em `broadcasts/<id>`. Com `title` e `body` por idioma ({ pt, es, en })
+ * é um aviso livre (ex.: "último dia da liga"); sem eles, é o presente do jogo (texto fixo). No aviso
+ * livre, idioma sem texto não recebe nada (`null`: ex.: madrugada na Índia); rota fora da lista volta
+ * para a tela inicial.
+ */
+export function broadcastMessage(value, lang) {
+  const l = lang === "en" || lang === "es" ? lang : "pt";
+  const v = value && typeof value === "object" ? value : {};
+  const pick = (field, max) =>
+    v[field] && typeof v[field] === "object"
+      ? shortText(v[field][l], max)
+      : undefined;
+  const custom = !!v.title || !!v.body;
+  const title = pick("title", 80);
+  const body = pick("body", 200);
+  if (custom && (!title || !body)) return null;
+  if (!custom)
+    return {
+      ...messageFor({ kind: "seasonGift" }, l),
+      route: SEASON_GIFT_ROUTE,
+      kind: "seasonGift",
+    };
+  return {
+    title,
+    body,
+    route: BROADCAST_ROUTES.has(v.route) ? v.route : "/",
+    kind: shortText(v.kind, 30) ?? "broadcast",
+  };
+}
+
 /**
  * O que a checagem de hora em hora faz com uma sala: encerrar por prazo (quem está na vez perde),
  * encerrar a espera sem ninguém, lembrar quem está na vez (uma vez por jogada) ou nada.
