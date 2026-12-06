@@ -48,6 +48,11 @@ import { initialPlayer, type Player } from "../services/repository";
 import { usePlayer } from "../stores/player";
 import { LeagueHomeCard, refreshLeague, useLeague } from "../features/League";
 import { setLeagueBackend, type LeagueBackend } from "../services/league";
+import {
+  loadPacks,
+  resetBillingForTests,
+  setBillingDriver,
+} from "../services/billing";
 
 vi.mock("../services/repository", async (importOriginal) => {
   const mod = await importOriginal<typeof import("../services/repository")>();
@@ -477,6 +482,37 @@ describe("Banner do vídeo na tela inicial (quando cabe)", () => {
     await waitFor(() =>
       expect(container.querySelector(".home-video-card")).toBeNull(),
     );
+  });
+  it("oferta de início no ar: ela fica com o banner e o vídeo vai para o botão flutuante", async () => {
+    fakeLayout(560);
+    flagOn();
+    setAdDriver(fakeDriver());
+    resetBillingForTests();
+    setBillingDriver({
+      products: async (ids) => ids.map((id) => ({ id, price: "R$ 4,99" })),
+      buy: async () => undefined,
+      pending: async () => [],
+      consume: async () => {},
+      verify: async () => undefined,
+    });
+    await loadPacks();
+    usePlayer.setState({
+      player: { ...base(0), firstDay: "2026-01-01" },
+      ready: true,
+    });
+    try {
+      const { container } = renderHome();
+      expect(
+        await screen.findByRole("region", { name: "Oferta de início" }),
+      ).toBeTruthy();
+      await screen.findByRole("button", { name: /Assistir vídeo: \+30/ });
+      expect(container.querySelector(".home-video-fab")).not.toBeNull();
+      expect(
+        screen.queryByRole("region", { name: "Ganhe moedas grátis" }),
+      ).toBeNull();
+    } finally {
+      setBillingDriver(undefined);
+    }
   });
   it("não cabe: o banner fica escondido e o vídeo vira o botão flutuante", async () => {
     fakeLayout(640);

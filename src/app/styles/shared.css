@@ -1241,18 +1241,18 @@ button.wallet-shop {
 .coin-pack-valor .coin-pack-tag {
   background: #2b8a3e;
 }
+/* Todas as artes na mesma largura (56 px): o texto começa no mesmo ponto em toda linha; só a altura
+   muda com o tamanho do pacote. */
 .coin-pack-art {
   flex: none;
-  width: 44px;
+  width: 56px;
   height: 44px;
   object-fit: contain;
 }
 .coin-pack-art.size-2 {
-  width: 52px;
   height: 52px;
 }
 .coin-pack-art.size-3 {
-  width: 56px;
   height: 56px;
 }
 .coin-pack-text {
@@ -1261,10 +1261,17 @@ button.wallet-shop {
   min-width: 0;
 }
 .coin-pack-text strong {
+  display: grid;
   color: #12264a;
-  white-space: nowrap;
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 900;
+  line-height: 1.05;
+}
+/* Número em cima, "moedas" embaixo (CoinPacks/PackCoins): cabe ao lado de preços longos. */
+.coin-pack-unit {
+  color: #5b6b86;
+  font-size: 13px;
+  font-weight: 800;
 }
 .coin-pack-text small {
   color: #9a5b00;
@@ -4098,5 +4105,79 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
   .sent-challenge-status,
   .sent-challenge-times {
     font-size: 12px;
+  }
+}
+
+/* Oferta de início como promoção (game/starterOffer): selo de desconto, tempo que falta e o preço
+   normal riscado em cima do preço da oferta, no banner da tela inicial e na lista de pacotes. */
+.offer-off {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #e03131;
+  color: #fff;
+  font-size: 0.72em;
+  font-weight: 900;
+  line-height: 1.2;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.coin-pack-tag .offer-off {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-width: 1px;
+  font-size: 1em;
+}
+small.offer-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #c92a2a;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+small.offer-timer svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.offer-price {
+  display: grid;
+  justify-items: center;
+  line-height: 1.05;
+}
+.offer-regular {
+  font-size: 0.66em;
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+}
+/* No botão laranja do banner, o branco riscado some: marrom escuro lê melhor. */
+.home-offer-buy .offer-regular {
+  color: #5c1a00;
+  text-shadow: none;
+}
+
+/* Celular estreito (320 px) com preço longo (ARS 2.850,00): arte e botão menores para a linha caber. */
+@media (max-width: 359px) {
+  .coin-pack {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+  .coin-pack-art {
+    width: 44px;
+  }
+  .coin-pack-text strong {
+    font-size: 20px;
+  }
+  .coin-pack-buy {
+    min-width: 0;
+    padding: 10px 10px;
+    font-size: 14px;
   }
 }
