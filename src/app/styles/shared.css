@@ -4100,3 +4100,58 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
     font-size: 12px;
   }
 }
+
+/* Oferta de início como promoção (game/starterOffer): selo de desconto, tempo que falta e o preço
+   normal riscado em cima do preço da oferta, no banner da tela inicial e na lista de pacotes. */
+.offer-off {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #e03131;
+  color: #fff;
+  font-size: 0.72em;
+  font-weight: 900;
+  line-height: 1.2;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.coin-pack-tag .offer-off {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-width: 1px;
+  font-size: 1em;
+}
+small.offer-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #c92a2a;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+small.offer-timer svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.offer-price {
+  display: grid;
+  justify-items: center;
+  line-height: 1.05;
+}
+.offer-regular {
+  font-size: 0.66em;
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+}
+/* No botão laranja do banner, o branco riscado some: marrom escuro lê melhor. */
+.home-offer-buy .offer-regular {
+  color: #5c1a00;
+  text-shadow: none;
+}

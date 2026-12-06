@@ -4,7 +4,7 @@
  * da oferta de início na tela inicial. Só aparece no app Android com os produtos ativos na Play
  * Console; no navegador, ou antes de os produtos existirem, tudo fica como antes.
  */
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence } from "motion/react";
 import { Plus, X } from "lucide-react";
@@ -17,6 +17,13 @@ import {
   type CoinPack,
   type PackId,
 } from "../game/coinPacks";
+import {
+  OFFER_MS,
+  countdown,
+  offerExpired,
+  startOffer,
+  starterDeal,
+} from "../game/starterOffer";
 import { today } from "../data/catalog";
 import { coinPacksT as t } from "../i18n/screens";
 import {
@@ -76,10 +83,76 @@ export async function buyFromPacks(id: PackId, source: PacksSource) {
 export function usePacks(): CoinPack[] {
   const products = useBilling((s) => s.products);
   const starter = usePlayer((s) => s.player.starterBought);
+  const until = usePlayer((s) => s.player.offerUntil);
+  const [, rerender] = useState(0);
   useEffect(() => void loadPacks(), []);
+  // No fim do prazo a oferta sai da lista (mesmo com a tela aberta).
+  useEffect(() => {
+    if (until === undefined || Date.now() >= until) return;
+    const id = setTimeout(
+      () => rerender((n) => n + 1),
+      Math.min(until - Date.now() + 50, 2 ** 31 - 1),
+    );
+    return () => clearTimeout(id);
+  }, [until]);
+  const expired = until !== undefined && Date.now() >= until;
   return useMemo(
-    () => COIN_PACKS.filter((p) => products[p.id] && !(p.once && starter)),
-    [products, starter],
+    () =>
+      COIN_PACKS.filter(
+        (p) => products[p.id] && !(p.once && (starter || expired)),
+      ),
+    [products, starter, expired],
+  );
+}
+
+/** Quanto falta para a oferta de início acabar (atualiza a cada segundo; sem prazo, `undefined`). */
+function useOfferLeft(): number | undefined {
+  const until = usePlayer((s) => s.player.offerUntil);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (until === undefined) return;
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [until]);
+  return until === undefined
+    ? undefined
+    : Math.min(OFFER_MS, Math.max(0, until - now));
+}
+
+/** Começa o prazo da oferta de início (na primeira vez que ela aparece). */
+const markOfferSeen = () => {
+  const { player, update } = usePlayer.getState();
+  if (player.offerUntil === undefined && !player.starterBought) {
+    update((p) => startOffer(p));
+    track("starter_offer_started");
+  }
+};
+
+/** O preço normal (riscado) e o desconto da oferta, no formato da Play. */
+function useStarterDeal() {
+  const products = useBilling((s) => s.products);
+  const offer = packOf("oferta_inicio")!;
+  const base = packOf("moedas_400")!;
+  return starterDeal(
+    products[offer.id],
+    offer.coins,
+    products[base.id],
+    base.coins,
+  );
+}
+
+/** Botão de compra da oferta: o preço normal riscado em cima do preço da oferta. */
+function OfferPrice({ price, regular }: { price: string; regular?: string }) {
+  return (
+    <span className="offer-price">
+      {regular && (
+        <s className="offer-regular" aria-label={t.regular(regular)}>
+          {regular}
+        </s>
+      )}
+      <span>{price}</span>
+    </span>
   );
 }
 
@@ -112,6 +185,13 @@ export function CoinPacksHost() {
   const products = useBilling((s) => s.products);
   const packs = usePacks();
   const inShop = useLocation().pathname === "/loja";
+  const deal = useStarterDeal();
+  const left = useOfferLeft();
+  const offerListed =
+    open && !result && packs.some((p) => p.id === "oferta_inicio");
+  useEffect(() => {
+    if (offerListed) markOfferSeen();
+  }, [offerListed]);
   return (
     <AnimatePresence>
       {open && (
@@ -151,7 +231,12 @@ export function CoinPacksHost() {
                     className={`coin-pack coin-pack-${pack.tag ?? "plain"}`}
                   >
                     {pack.tag && (
-                      <span className="coin-pack-tag">{TAGS[pack.tag]()}</span>
+                      <span className="coin-pack-tag">
+                        {TAGS[pack.tag]()}
+                        {pack.once && deal && (
+                          <b className="offer-off">{t.off(deal.off)}</b>
+                        )}
+                      </span>
                     )}
                     <img
                       className={`coin-pack-art size-${COIN_PACKS.indexOf(pack)}`}
@@ -162,7 +247,15 @@ export function CoinPacksHost() {
                     />
                     <div className="coin-pack-text">
                       <strong>{t.coins(pack.coins)}</strong>
-                      {pack.once && <small>{t.tagOfferNote}</small>}
+                      {pack.once && (
+                        <small
+                          className={left !== undefined ? "offer-timer" : ""}
+                        >
+                          {left !== undefined
+                            ? t.endsIn(countdown(left))
+                            : t.tagOfferNote}
+                        </small>
+                      )}
                     </div>
                     <button
                       type="button"
@@ -172,7 +265,16 @@ export function CoinPacksHost() {
                       aria-label={t.buyLabel(pack.coins, products[pack.id])}
                       onClick={() => void buyFromPacks(pack.id, source)}
                     >
-                      {busy === pack.id ? "…" : products[pack.id]}
+                      {busy === pack.id ? (
+                        "…"
+                      ) : pack.once ? (
+                        <OfferPrice
+                          price={products[pack.id]}
+                          regular={deal?.regular}
+                        />
+                      ) : (
+                        products[pack.id]
+                      )}
                     </button>
                   </li>
                 ))}
@@ -197,25 +299,40 @@ export function CoinPacksHost() {
 }
 
 /**
- * Banner "Oferta de início" da tela inicial, no lugar do banner do vídeo quando não há vídeo. Só a
- * partir do segundo dia de jogo, para quem ainda não comprou, e some no dia em que é dispensado.
- * Só aparece onde cabe sem rolar a tela.
+ * A oferta de início pode aparecer na tela inicial: está à venda (e no prazo), o jogador já está
+ * no 2º dia ou depois, e não a fechou hoje. Quando sim, ela fica no lugar do banner do vídeo.
  */
-export function StarterOfferBanner() {
+export function useStarterOfferUp(): boolean {
   const packs = usePacks();
-  const products = useBilling((s) => s.products);
   const firstDay = usePlayer((s) => s.player.firstDay);
   const hidden = usePlayer((s) => s.player.offerHidden);
-  const busy = usePacksUi((s) => s.busy);
   const day = today();
-  const show =
+  return (
     packs.some((p) => p.id === "oferta_inicio") &&
     !!firstDay &&
     firstDay < day &&
-    hidden !== day;
+    hidden !== day
+  );
+}
+
+/**
+ * Banner "Oferta de início" da tela inicial, no lugar do banner do vídeo quando não há vídeo. Só a
+ * partir do segundo dia de jogo, para quem ainda não comprou, e some no dia em que é dispensado.
+ * Só aparece onde cabe sem rolar a tela. Como promoção: desconto, preço normal riscado e o tempo
+ * que falta (o prazo começa na primeira vez que a oferta aparece; game/starterOffer).
+ */
+export function StarterOfferBanner() {
+  const products = useBilling((s) => s.products);
+  const busy = usePacksUi((s) => s.busy);
+  const deal = useStarterDeal();
+  const left = useOfferLeft();
+  const show = useStarterOfferUp();
   const { ref, fits } = useBannerFits(show);
   useEffect(() => {
-    if (show && fits) track("starter_offer_shown");
+    if (!show || !fits) return;
+    markOfferSeen();
+    track("starter_offer_shown", deal ? { off: deal.off } : undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- uma vez por exibição
   }, [show, fits]);
   if (!show) return null;
   const pack = packOf("oferta_inicio")!;
@@ -234,8 +351,22 @@ export function StarterOfferBanner() {
         draggable={false}
       />
       <span className="home-card-text">
-        <strong>{t.coins(pack.coins)}</strong>
-        <small>{t.tagOffer}</small>
+        <strong>
+          {t.coins(pack.coins)}
+          {deal && <b className="offer-off">{t.off(deal.off)}</b>}
+        </strong>
+        {left !== undefined ? (
+          // No banner o espaço é curto: só o relógio e o tempo (o leitor de tela ouve "Termina em …").
+          <small className="offer-timer" aria-label={t.endsIn(countdown(left))}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 2.5M9.5 3h5" />
+            </svg>
+            {countdown(left)}
+          </small>
+        ) : (
+          <small>{t.tagOffer}</small>
+        )}
       </span>
       <button
         type="button"
@@ -244,7 +375,11 @@ export function StarterOfferBanner() {
         aria-label={t.buyLabel(pack.coins, products[pack.id])}
         onClick={() => void buyFromPacks(pack.id, "home")}
       >
-        {busy === pack.id ? "…" : products[pack.id]}
+        {busy === pack.id ? (
+          "…"
+        ) : (
+          <OfferPrice price={products[pack.id]} regular={deal?.regular} />
+        )}
       </button>
       <button
         type="button"
@@ -252,7 +387,7 @@ export function StarterOfferBanner() {
         aria-label={t.offerHide}
         disabled={!fits}
         onClick={() => {
-          usePlayer.getState().update((p) => ({ ...p, offerHidden: day }));
+          usePlayer.getState().update((p) => ({ ...p, offerHidden: today() }));
           track("starter_offer_hidden");
         }}
       >

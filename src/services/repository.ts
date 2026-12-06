@@ -71,6 +71,11 @@ export interface Player {
   firstDay?: string;
   /** Dia em que o banner da oferta de início foi dispensado (some só nesse dia). */
   offerHidden?: string;
+  /**
+   * Fim do prazo da oferta de início (ms desde 1970): marcado na primeira vez que ela aparece; depois
+   * disso ela some (game/starterOffer).
+   */
+  offerUntil?: number;
   /** Apostas reservadas em duelos ao vivo ainda não acertados (código da sala → moedas). */
   wagers?: Record<string, number>;
   /**

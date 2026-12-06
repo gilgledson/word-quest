@@ -5,7 +5,7 @@ import {
   useState,
   type MouseEvent,
 } from "react";
-import { StarterOfferBanner } from "./CoinPacks";
+import { StarterOfferBanner, useStarterOfferUp } from "./CoinPacks";
 import {
   animate,
   motion,
@@ -340,12 +340,16 @@ export function HomeVideo() {
     homeLoading &&
     (videoUp || (loading && canOffer(true, left)));
   const offered = videoUp && !pending;
-  const { ref: bannerRef, fits } = useBannerFits(offered || !!note || pending);
+  // A oferta de início tem a vez no banner; o vídeo vai para o botão flutuante.
+  const offerFirst = useStarterOfferUp();
+  const { ref: bannerRef, fits } = useBannerFits(
+    !offerFirst && (offered || !!note || pending),
+  );
   const onResult = (o: AdOutcome, coins: number) => {
     setNote(o.earned ? t.videoEarned(coins) : rewardedMessage(o, coins));
     if (o.earned) playSfx(sound, "buy");
   };
-  const fab = fits === false;
+  const fab = offerFirst || fits === false;
   const {
     ref: fabRef,
     spot,
@@ -353,8 +357,53 @@ export function HomeVideo() {
     drag,
     onClickCapture,
   } = useFabDrag(fab && (offered || !!note));
-  // Sem vídeo: no lugar dele pode entrar a oferta de início (pacotes de moedas).
-  if (!offered && !note && !pending) return <StarterOfferBanner />;
+  // Botão flutuante do vídeo (quando o banner não cabe ou a oferta de início ocupa o lugar dele).
+  const videoFab = (offered || !!note) && (
+    <motion.div
+      ref={fabRef}
+      className={`home-video-fab ${spot.side}`}
+      style={fabStyle as MotionStyle}
+      {...drag}
+      onClickCapture={onClickCapture}
+    >
+      <p className="home-video-note" role="status">
+        {note}
+      </p>
+      {offered && (
+        <RewardedButton
+          place="home"
+          coins={REWARDED.coins}
+          label=""
+          busyLabel=""
+          ariaLabel={rewardedT.watch(REWARDED.coins)}
+          className="home-video-fab-button"
+          icon={
+            <>
+              <img
+                className="home-video-fab-art"
+                src="/art/loja/video-moedas.webp"
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+              />
+              <span className="home-video-fab-coins" aria-hidden="true">
+                {t.videoFab(REWARDED.coins)}
+              </span>
+            </>
+          }
+          onResult={onResult}
+        />
+      )}
+    </motion.div>
+  );
+  // Oferta de início no ar, ou sem vídeo: o banner é o da oferta (pacotes de moedas).
+  if (offerFirst || (!offered && !note && !pending))
+    return (
+      <>
+        <StarterOfferBanner />
+        {fab && !pending && videoFab}
+      </>
+    );
   return (
     <>
       <section
@@ -397,44 +446,7 @@ export function HomeVideo() {
           </span>
         )}
       </section>
-      {fab && !pending && (
-        <motion.div
-          ref={fabRef}
-          className={`home-video-fab ${spot.side}`}
-          style={fabStyle as MotionStyle}
-          {...drag}
-          onClickCapture={onClickCapture}
-        >
-          <p className="home-video-note" role="status">
-            {note}
-          </p>
-          {offered && (
-            <RewardedButton
-              place="home"
-              coins={REWARDED.coins}
-              label=""
-              busyLabel=""
-              ariaLabel={rewardedT.watch(REWARDED.coins)}
-              className="home-video-fab-button"
-              icon={
-                <>
-                  <img
-                    className="home-video-fab-art"
-                    src="/art/loja/video-moedas.webp"
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                  />
-                  <span className="home-video-fab-coins" aria-hidden="true">
-                    {t.videoFab(REWARDED.coins)}
-                  </span>
-                </>
-              }
-              onResult={onResult}
-            />
-          )}
-        </motion.div>
-      )}
+      {fab && !pending && videoFab}
     </>
   );
 }

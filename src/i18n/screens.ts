@@ -826,6 +826,9 @@ export const coinPacksT = texts({
     paidBy: "Pagamento seguro pela Google Play.",
     toShop: "Ver a loja",
     offerHide: "Dispensar a oferta por hoje",
+    endsIn: (time: string) => `Termina em ${time}`,
+    regular: (price: string) => `Preço normal: ${price}`,
+    off: (n: number) => `-${n}%`,
     ok: "Continuar",
     done: (n: number) =>
       `+${n.toLocaleString("pt-BR")} moedas! Obrigado por apoiar o WordQuest.`,
@@ -849,6 +852,9 @@ export const coinPacksT = texts({
     paidBy: "Secure payment through Google Play.",
     toShop: "Go to the shop",
     offerHide: "Hide the offer for today",
+    endsIn: (time: string) => `Ends in ${time}`,
+    regular: (price: string) => `Regular price: ${price}`,
+    off: (n: number) => `-${n}%`,
     ok: "Continue",
     done: (n: number) =>
       `+${n.toLocaleString("en-US")} coins! Thanks for supporting WordQuest.`,
@@ -872,6 +878,9 @@ export const coinPacksT = texts({
     paidBy: "Pago seguro con Google Play.",
     toShop: "Ver la tienda",
     offerHide: "Ocultar la oferta por hoy",
+    endsIn: (time: string) => `Termina en ${time}`,
+    regular: (price: string) => `Precio normal: ${price}`,
+    off: (n: number) => `-${n}%`,
     ok: "Continuar",
     done: (n: number) =>
       `¡+${n.toLocaleString("es")} monedas! Gracias por apoyar WordQuest.`,
