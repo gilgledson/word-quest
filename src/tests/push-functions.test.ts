@@ -149,7 +149,7 @@ describe("aviso para todos (broadcasts)", () => {
   });
 
   it("rota desconhecida volta para a tela inicial", () => {
-    expect(broadcastMessage({ ...liga, route: "https://x" }, "pt").route).toBe(
+    expect(broadcastMessage({ ...liga, route: "https://x" }, "pt")?.route).toBe(
       "/",
     );
   });
