@@ -6,6 +6,7 @@ import {
   broadcastMessage,
   messageFor,
   noticesFor,
+  type Notice,
   sweepAction,
   tokenKey,
   turnUid,
@@ -156,7 +157,7 @@ describe("aviso para todos (broadcasts)", () => {
   it("sem título e texto continua sendo o presente do jogo", () => {
     const natal = broadcastMessage(true, "pt");
     expect(natal).toEqual({
-      ...messageFor({ kind: "seasonGift" }, "pt"),
+      ...messageFor({ kind: "seasonGift" } as Notice, "pt"),
       route: "/",
       kind: "seasonGift",
     });

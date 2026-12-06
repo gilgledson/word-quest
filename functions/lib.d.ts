@@ -59,6 +59,11 @@ export function messageFor(
   notice: Notice,
   lang: string | undefined,
 ): { title: string; body: string };
+/** Aviso para todos (`broadcasts/<id>`): texto livre por idioma ou o presente do jogo; `null` = não envia. */
+export function broadcastMessage(
+  value: unknown,
+  lang: string | undefined,
+): { title: string; body: string; route: string; kind: string } | null;
 export function sweepAction(
   room: Room,
   now: number,
