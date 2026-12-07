@@ -2204,3 +2204,7 @@ button.duelist-frame.claim {
   width: 100% !important;
   height: 100% !important;
 }
+/* O rosto do jogador não fica colado no botão de voltar. */
+.app-playing .puzzle-top .duelist.player {
+  margin-left: 10px;
+}
