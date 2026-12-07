@@ -29,8 +29,10 @@ export interface ReminderPlayer {
   loginReward?: LoginRewardState;
   /** Dias (AAAA-MM-DD) em que o Desafio do Dia foi vencido. */
   daily: string[];
-  /** Sequência atual do Desafio do Dia. */
+  /** Sequência de dias jogados (🔥 do topo, game/streak) que segue viva hoje. */
   streak: number;
+  /** Hoje já contou na sequência (não precisa lembrar de mantê-la). */
+  streakDone?: boolean;
 }
 
 const shift = (date: string, days: number) => {
@@ -64,7 +66,7 @@ export function reminderPlan(
     // Dia do ciclo da recompensa nessa data, se o jogador for pegando todo dia (hoje é `reward.day`).
     const day = ((reward.day - 1 + i) % LOGIN_REWARDS.length) + 1;
     const coins = LOGIN_REWARDS[day - 1];
-    const streak = i === 0 ? p.streak : 0;
+    const streak = i === 0 && !p.streakDone ? p.streak : 0;
     const body =
       day === LOGIN_REWARDS.length
         ? reminderText.day7(coins)

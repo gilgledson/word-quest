@@ -87,6 +87,7 @@ import { settleSession } from "./puzzle/settleSession";
 import { doubleableCoins } from "../game/rewarded";
 import { track } from "../services/telemetry";
 import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
+import { noteStreakPlay } from "../services/streak";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
@@ -559,6 +560,7 @@ export function Duel({
         });
       // Vídeo de tela cheia: conta a partida do dia (o tutorial não conta).
       if (!pay.tutorial) {
+        noteStreakPlay();
         noteDuelEnd();
         leftResult.current = true;
       }

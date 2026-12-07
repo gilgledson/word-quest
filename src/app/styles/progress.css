@@ -393,3 +393,238 @@
 .feedback-error {
   color: #b3261e;
 }
+
+/* Sequência de dias: o 🔥 ao lado das moedas (apagado até a partida do dia) e a janela da sequência,
+   no mesmo estilo da recompensa diária. */
+.wallet-streak {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 34px;
+  padding: 5px 9px 5px 7px;
+  border: 2px solid #87b9e9;
+  border-radius: 22px;
+  background: #294e79;
+  color: white;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.wallet .wallet-streak svg {
+  width: 17px;
+  height: 17px;
+}
+.wallet-streak.lit {
+  border-color: #ffb547;
+  background: linear-gradient(#ff8a1f, #e8590c);
+}
+.wallet-streak.lit svg {
+  color: #fff1a8;
+  fill: #ffd23f;
+}
+.wallet-streak.unlit svg {
+  color: #b9c9dc;
+}
+.app-playing .wallet-streak {
+  display: none;
+}
+.app-home .wallet-streak {
+  min-height: 30px;
+  padding: 4px 7px 4px 6px;
+}
+@media (max-width: 380px) {
+  .app > header .wallet-streak {
+    min-height: 30px;
+    padding: 3px 6px 3px 5px;
+  }
+}
+@media (min-width: 600px) {
+  .wallet-streak {
+    font-size: 18px;
+    padding: 8px 13px 8px 11px;
+  }
+  .wallet .wallet-streak svg {
+    width: 23px;
+    height: 23px;
+  }
+}
+.streak-dialog {
+  width: min(100%, 360px);
+  padding-top: 0;
+}
+.streak-flame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: -46px auto 0;
+  filter: drop-shadow(0 6px 10px #b8400055);
+}
+.streak-flame svg {
+  width: 92px;
+  height: 92px;
+  color: #e8590c;
+  fill: #ff9f1c;
+  stroke-width: 1.6;
+}
+.streak-dialog.unlit .streak-flame svg {
+  color: #8a96a8;
+  fill: #c9d2de;
+}
+.streak-flame b {
+  position: absolute;
+  bottom: 14px;
+  color: white;
+  font-size: 26px;
+  font-weight: 900;
+  text-shadow:
+    0 2px 0 #9a3200,
+    1px 0 #9a3200,
+    -1px 0 #9a3200;
+}
+.streak-dialog.unlit .streak-flame b {
+  text-shadow:
+    0 2px 0 #4f5b6d,
+    1px 0 #4f5b6d,
+    -1px 0 #4f5b6d;
+}
+.streak-count {
+  margin: -4px 0 0;
+  color: #6b5520;
+  font-size: 15px;
+  font-weight: 800;
+}
+.streak-week {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+.streak-week li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.streak-day-name {
+  color: #6b5520;
+  font-size: 12px;
+  font-weight: 900;
+}
+.streak-day-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #eadfc4;
+  border-radius: 50%;
+  background: #f3efe6;
+}
+.streak-week li.done .streak-day-mark {
+  border-color: #e8590c;
+  background: linear-gradient(#ff9f1c, #e8590c);
+  color: white;
+}
+.streak-day-mark svg {
+  width: 16px;
+  height: 16px;
+}
+.streak-week li.today .streak-day-mark {
+  box-shadow: 0 0 0 3px #ffe58a;
+}
+.streak-reward {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  border: 2px solid #f5c518;
+  border-radius: 14px;
+  background: #fff6cf;
+  color: #4a3a12;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: left;
+}
+.streak-sub {
+  margin-top: 6px;
+}
+.streak-next {
+  margin: 0;
+  color: #b04a00;
+  font-size: 14px;
+  font-weight: 900;
+}
+.streak-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 2px 0 0;
+  color: #4a3a12;
+  font-size: 13px;
+  font-weight: 800;
+}
+.streak-meta span,
+.streak-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.streak-meta svg,
+.streak-note svg {
+  width: 16px;
+  height: 16px;
+  color: #2f7fd1;
+}
+.streak-note {
+  margin: 0;
+  color: #1e5a96;
+  font-size: 14px;
+  font-weight: 800;
+}
+.streak-freeze-info {
+  margin: 0 0 4px;
+  color: #7a6a44;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+/* Celulares bem estreitos (320–340): com o 🔥 na linha, o logo encolhe um pouco mais. */
+@media (max-width: 340px) {
+  .app > header .brand-wordmark {
+    width: 84px;
+  }
+  .app > header .wallet {
+    gap: 3px;
+  }
+  .app > header .wallet-streak {
+    padding: 3px 5px 3px 4px;
+  }
+  .app > header .wallet .wallet-streak svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+/* Com o 🔥 na linha, o nome do jogo encolhe para caber no espaço que sobra (com som e sino, em
+   telas estreitas ele fica menor em vez de passar por baixo do 🔥); abaixo de 360 px com o sino,
+   sai do topo (o livro continua levando à tela inicial). */
+.app > header:has(.wallet-streak) .brand {
+  min-width: 0;
+}
+.app > header:has(.wallet-streak) .brand-wordmark {
+  min-width: 0;
+  flex-shrink: 1;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 359px) {
+  .app > header:has(.bell-button):has(.wallet-streak) .brand-wordmark {
+    display: none;
+  }
+}
