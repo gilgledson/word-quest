@@ -13,6 +13,7 @@ import { addLeagueXp, LEAGUE_XP } from "../game/league";
 import { FramedAvatar } from "../components/FrameArt";
 import type { Player } from "../services/repository";
 import { currentFrame, isFrameId } from "../game/frames";
+import { isPlus } from "../game/premium";
 import {
   Link,
   useNavigate,
@@ -134,6 +135,7 @@ const seatOf = (uid: string, p: Player): OnlineSeat => {
     name: p.name.trim() || T.defaultPlayer,
     avatar: p.avatar,
     ...(frame ? { frame } : {}),
+    ...(isPlus(p) ? { plus: true } : {}),
   };
 };
 
@@ -1068,6 +1070,7 @@ function LiveMatch({ code }: { code: string }) {
         online={{
           rival: rivalProfile(rival),
           rivalFrame: isFrameId(rival?.frame) ? rival.frame : undefined,
+          rivalPlus: rival?.plus === true,
           incoming: view,
           onTurn: send,
           source: roomSource(room),
@@ -1304,6 +1307,7 @@ export function OnlineSearch() {
             opponent={avatarOf(player.avatar)}
             size={84}
             frame={currentFrame(player)}
+            plus={isPlus(player)}
           />
           <b>{player.name.trim() || T.you}</b>
         </span>
@@ -1314,6 +1318,7 @@ export function OnlineSearch() {
               opponent={avatarOf(found.avatar)}
               size={84}
               frame={isFrameId(found.frame) ? found.frame : undefined}
+              plus={found.plus === true}
             />
           ) : (
             <span className="search-radar">

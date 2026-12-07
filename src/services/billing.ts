@@ -7,7 +7,7 @@
  * fica pendente na Play e é entregue na próxima abertura (`resumePurchases`); se nunca for
  * consumida, a Google devolve o dinheiro sozinha em 3 dias.
  */
-import { Capacitor, registerPlugin } from "@capacitor/core";
+import { Capacitor } from "@capacitor/core";
 import { getFunctions, httpsCallable } from "firebase/functions";
 import { create } from "zustand";
 import {
@@ -19,6 +19,7 @@ import {
 } from "../game/coinPacks";
 import { usePlayer } from "../stores/player";
 import { coinSource } from "./coinFlow";
+import { billingPlugin } from "./billingPlugin";
 import { firebaseApp } from "./firebaseApp";
 import { firebaseUid } from "./firebaseUser";
 import { track } from "./telemetry";
@@ -66,7 +67,7 @@ interface BillingPlugin {
   pending(): Promise<{ purchases: Purchase[] }>;
   consume(o: { token: string }): Promise<void>;
 }
-const Billing = registerPlugin<BillingPlugin>("Billing");
+const Billing = billingPlugin as BillingPlugin;
 
 const nativeDriver: BillingDriver = {
   products: async (ids) => (await Billing.products({ ids })).products ?? [],

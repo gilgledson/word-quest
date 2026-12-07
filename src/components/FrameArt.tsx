@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { FRAME_HOLE, frameArt, type FrameId } from "../game/frames";
 import type { OpponentProfile } from "../game/opponents";
 import { OpponentAvatar } from "./OpponentAvatar";
@@ -21,25 +22,54 @@ export function FrameArt({ frame }: { frame: FrameId }) {
   );
 }
 
-/** Avatar redondo de `size` px com a moldura em uso (ou sem nenhuma). */
+/**
+ * Selo "PLUS" no canto do rosto de quem assina o WordQuest Plus (arte do ChatGPT,
+ * docs/referencias/plus-selo-chatgpt.png). Vai dentro do elemento do avatar, como a moldura.
+ */
+export function PlusStamp() {
+  return (
+    <img
+      className="plus-stamp"
+      src="/art/plus/selo.webp"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
+  );
+}
+
+/**
+ * Avatar redondo de `size` px com a moldura em uso (ou sem nenhuma) e, para quem assina o Plus, o
+ * selo e um aro roxo com fio dourado (sem moldura comprada; com ela, vale a moldura).
+ */
 export function FramedAvatar({
   opponent,
   size,
   frame,
+  plus,
   className = "",
 }: {
   opponent: Pick<OpponentProfile, "id">;
   size: number;
   frame?: FrameId;
+  /** Assinante do WordQuest Plus: mostra o selo no canto. */
+  plus?: boolean;
   className?: string;
 }) {
   return (
     <span
-      className={`framed-avatar ${frame ? "has-frame" : ""} ${className}`}
-      style={{ width: size, height: size }}
+      className={`framed-avatar ${frame ? "has-frame" : ""} ${plus ? "has-stamp" : ""} ${plus && !frame ? "plus-ring" : ""} ${className}`}
+      style={
+        {
+          width: size,
+          height: size,
+          "--plus-ring": `${Math.max(2, Math.round(size * 0.06))}px`,
+        } as CSSProperties
+      }
     >
       <OpponentAvatar opponent={opponent} size={size} />
       {frame && <FrameArt frame={frame} />}
+      {plus && <PlusStamp />}
     </span>
   );
 }

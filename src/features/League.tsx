@@ -26,6 +26,7 @@ import {
 } from "../../functions/league.js";
 import { CoinIcon } from "../components/CoinIcon";
 import { FramedAvatar } from "../components/FrameArt";
+import { isPlus } from "../game/premium";
 import { today } from "../data/catalog";
 import { videosLeft } from "../game/rewarded";
 import { canOffer, useRewarded } from "../services/rewardedAds";
@@ -226,12 +227,15 @@ export function standings(
     mine.avatar = p.avatar;
     if (p.frame) mine.frame = p.frame;
     else delete mine.frame;
+    if (isPlus(p, now)) mine.plus = true;
+    else delete mine.plus;
   } else if (cur.xp > 0)
     rows.push({
       uid: me ?? "me",
       name: p.name,
       avatar: p.avatar,
       ...(p.frame ? { frame: p.frame } : {}),
+      ...(isPlus(p, now) ? { plus: true } : {}),
       xp: cur.xp,
       at: Infinity,
       mine: true,
@@ -453,6 +457,7 @@ export function LeaguePage() {
                           // Com moldura, o rosto encolhe para a arte (maior que ele) caber na coluna.
                           size={frame ? 30 : 40}
                           frame={frame}
+                          plus={r.plus === true}
                         />
                         <span className="league-name">
                           {r.mine ? t.you : r.name}
@@ -765,6 +770,7 @@ function LeagueRivals({ rows, week }: { rows: Row[]; week: string }) {
                   opponent={avatarOf(r.avatar)}
                   size={frame ? 22 : 28}
                   frame={frame}
+                  plus={r.plus === true}
                 />
                 <span className="rival-name">{r.name}</span>
                 <small className="rival-xp">{playerT.rivalXp(r.xp)}</small>

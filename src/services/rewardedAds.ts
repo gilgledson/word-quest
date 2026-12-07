@@ -12,6 +12,7 @@ import { create } from "zustand";
 import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { today } from "../data/catalog";
 import { creditVideo, videosLeft, type RewardedPlace } from "../game/rewarded";
+import { isPlus } from "../game/premium";
 import { usePlayer } from "../stores/player";
 import { track } from "./telemetry";
 import { rewardedEnabled, rewardedUnit } from "./adsConfig";
@@ -345,9 +346,14 @@ export function startRewarded() {
   })());
 }
 
-/** Pode oferecer o vídeo agora: opção ligada, vídeo carregado e limite do dia não alcançado. */
+/**
+ * Pode oferecer o vídeo agora: opção ligada, vídeo carregado (ou jogador Plus, que pega as moedas
+ * sem assistir) e limite do dia não alcançado.
+ */
 export const canOffer = (ready: boolean, left: number) =>
-  rewardedEnabled() && ready && left > 0;
+  rewardedEnabled() &&
+  (ready || isPlus(usePlayer.getState().player)) &&
+  left > 0;
 
 /**
  * Toca o vídeo e, só se ele for assistido até o fim, credita `coins` moedas (com `doubleKey`, marca
@@ -364,9 +370,19 @@ export async function watchRewarded(
   };
   const { ready, busy } = useRewarded.getState();
   if (busy) return { earned: false, reason: "busy" };
-  if (!driver || !ready || !rewardedEnabled()) return fail("not_ready");
+  if (!rewardedEnabled()) return fail("not_ready");
   if (videosLeft(usePlayer.getState().player.rewarded, today()) <= 0)
     return fail("limit");
+  // Plus: as moedas entram sem vídeo (o limite do dia continua).
+  if (isPlus(usePlayer.getState().player)) {
+    coinSource("plus_video");
+    usePlayer
+      .getState()
+      .update((p) => creditVideo(p, today(), coins, doubleKey));
+    track("plus_video_claimed", { place, coins });
+    return { earned: true };
+  }
+  if (!driver || !ready) return fail("not_ready");
   useRewarded.setState({ busy: true, ready: false });
   track("rewarded_started", { place });
   let outcome: AdOutcome;
