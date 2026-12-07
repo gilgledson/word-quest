@@ -8,7 +8,6 @@
  */
 import { useEffect, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { Check, Crown } from "lucide-react";
 import { BottomSheet } from "../components/BottomSheet";
 import {
   isPlus,
@@ -44,6 +43,26 @@ function periodText(iso: string | undefined) {
 const unitOf = (offer: PlanOffer) =>
   t.unit[parsePeriod(offer.period)?.unit ?? "M"];
 
+/** Artes do Plus (geradas no ChatGPT: docs/referencias/plus-icones-chatgpt.png). */
+const ART = "/art/plus";
+/** Ícone de cada benefício, na ordem de `premiumT.benefits`. */
+const BENEFIT_ICONS = [
+  "sem-anuncios",
+  "video-moedas",
+  "mais-moedas",
+  "presente",
+  "lampada",
+];
+const Art = ({ name, className }: { name: string; className: string }) => (
+  <img
+    className={className}
+    src={`${ART}/${name}.webp`}
+    alt=""
+    aria-hidden="true"
+    draggable={false}
+  />
+);
+
 const dateText = (ms: number) =>
   new Date(ms).toLocaleDateString(locale(), {
     day: "numeric",
@@ -64,17 +83,22 @@ export function PremiumShopCard() {
     <button
       type="button"
       className={`plus-card${plus ? " active" : ""}`}
+      aria-label={`${t.shopTitle}: ${t.shopSub}`}
       onClick={() => openPremium("loja")}
     >
-      <span className="plus-card-icon" aria-hidden="true">
-        <Crown size={26} strokeWidth={2.4} />
+      <span className="plus-tag">
+        <Art name="coroa" className="plus-tag-icon" />
+        {t.newTag}
       </span>
-      <span className="plus-card-text">
-        <strong>{t.shopTitle}</strong>
-        <small>{t.shopSub}</small>
-      </span>
+      <Art name="plus-coroa" className="plus-card-art" />
+      <span className="plus-ribbon">{t.shopTitle}</span>
+      <span className="plus-card-sub">{t.shopSub}</span>
       <span className="plus-card-cta">
-        {!plus && days?.unit === "D" ? t.shopTrial(days.n) : t.shopOpen}
+        {plus
+          ? t.shopActive
+          : days?.unit === "D"
+            ? t.shopTrial(days.n)
+            : t.shopOpen}
       </span>
     </button>
   );
@@ -116,9 +140,7 @@ export function PremiumHost() {
               role="status"
             >
               {(result.kind === "plus" || result.kind === "noads") && (
-                <span className="plus-done-icon" aria-hidden="true">
-                  <Crown size={56} strokeWidth={2.2} />
-                </span>
+                <Art name="plus-coroa" className="plus-done-art" />
               )}
               <p>
                 {result.kind === "plus"
@@ -139,10 +161,15 @@ export function PremiumHost() {
             </div>
           ) : (
             <>
+              <div className="plus-hero">
+                <Art name="plus-coroa" className="plus-hero-art" />
+                <span className="plus-ribbon">{t.title}</span>
+                <span className="plus-tagline">{t.tagline}</span>
+              </div>
               <ul className="plus-benefits">
-                {t.benefits.map((b) => (
+                {t.benefits.map((b, i) => (
                   <li key={b}>
-                    <Check size={18} strokeWidth={3} aria-hidden="true" />
+                    <Art name={BENEFIT_ICONS[i]} className="plus-benefit-art" />
                     {b}
                   </li>
                 ))}
@@ -177,6 +204,12 @@ export function PremiumHost() {
                           className={`plus-plan${plan === id ? " on" : ""}`}
                           onClick={() => setPlan(id)}
                         >
+                          {id === "anual" && (
+                            <span className="plus-tag plus-plan-tag">
+                              <Art name="coroa" className="plus-tag-icon" />
+                              {t.popular}
+                            </span>
+                          )}
                           {id === "anual" && saving && (
                             <span className="plus-plan-save">
                               {t.save(saving)}
@@ -221,6 +254,7 @@ export function PremiumHost() {
               )}
               {noAdsPrice && !plus && (
                 <div className="plus-noads">
+                  <Art name="escudo-sem-anuncios" className="plus-noads-art" />
                   <span className="plus-noads-text">
                     <strong>{t.noAdsTitle}</strong>
                     <small>
@@ -240,8 +274,7 @@ export function PremiumHost() {
                   )}
                 </div>
               )}
-              <p className="coin-packs-note">
-                {t.paidBy}{" "}
+              <p className="plus-foot">
                 <button
                   type="button"
                   className="plus-restore"
@@ -253,6 +286,7 @@ export function PremiumHost() {
                 >
                   {t.restore}
                 </button>
+                <span>{t.paidBy}</span>
               </p>
               {note && (
                 <p className="plus-note" role="status">

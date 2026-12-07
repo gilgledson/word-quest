@@ -1587,6 +1587,10 @@ export const premiumT = texts({
     shopSub: "Sem anúncios, mais moedas e dica grátis",
     shopTrial: (days: number) => `${days} dias grátis`,
     shopOpen: "Ver o Plus",
+    shopActive: "Você é Plus",
+    newTag: "Novo",
+    tagline: "A experiência premium do WordQuest",
+    popular: "Mais popular",
     benefits: [
       "Sem vídeos de tela cheia entre as partidas",
       "Moedas do vídeo na hora, sem assistir",
@@ -1610,7 +1614,7 @@ export const premiumT = texts({
       `${trial ? `Grátis por ${trial}, depois ` : ""}${price} por ${unit}. Renova sozinho; cancele quando quiser na Google Play.`,
     noAdsTitle: "Só tirar os anúncios",
     noAdsSub: (coins: number) =>
-      `Compra única: sem tela cheia para sempre e +${coins} moedas de presente.`,
+      `Compra única, para sempre, e +${coins} moedas de presente.`,
     noAdsOwned: "Você já está sem anúncios. Obrigado!",
     restore: "Restaurar compras",
     restored: "Compras restauradas.",
@@ -1635,6 +1639,10 @@ export const premiumT = texts({
     shopSub: "No ads, more coins and a free hint",
     shopTrial: (days: number) => `${days} days free`,
     shopOpen: "See Plus",
+    shopActive: "You're Plus",
+    newTag: "New",
+    tagline: "The premium WordQuest experience",
+    popular: "Most popular",
     benefits: [
       "No full-screen videos between matches",
       "Video coins right away, no watching",
@@ -1658,7 +1666,7 @@ export const premiumT = texts({
       `${trial ? `Free for ${trial}, then ` : ""}${price} per ${unit}. Renews automatically; cancel anytime on Google Play.`,
     noAdsTitle: "Just remove ads",
     noAdsSub: (coins: number) =>
-      `One-time purchase: no full-screen ads forever and +${coins} bonus coins.`,
+      `One-time, forever, plus ${coins} bonus coins.`,
     noAdsOwned: "You're already ad-free. Thank you!",
     restore: "Restore purchases",
     restored: "Purchases restored.",
@@ -1683,6 +1691,10 @@ export const premiumT = texts({
     shopSub: "Sin anuncios, más monedas y ayuda gratis",
     shopTrial: (days: number) => `${days} días gratis`,
     shopOpen: "Ver Plus",
+    shopActive: "Eres Plus",
+    newTag: "Nuevo",
+    tagline: "La experiencia premium de WordQuest",
+    popular: "Más popular",
     benefits: [
       "Sin videos de pantalla completa entre partidas",
       "Monedas del video al instante, sin mirarlo",
@@ -1706,7 +1718,7 @@ export const premiumT = texts({
       `${trial ? `Gratis por ${trial}, luego ` : ""}${price} por ${unit}. Se renueva solo; cancela cuando quieras en Google Play.`,
     noAdsTitle: "Solo quitar los anuncios",
     noAdsSub: (coins: number) =>
-      `Compra única: sin pantalla completa para siempre y +${coins} monedas de regalo.`,
+      `Compra única, para siempre, y +${coins} monedas de regalo.`,
     noAdsOwned: "Ya estás sin anuncios. ¡Gracias!",
     restore: "Restaurar compras",
     restored: "Compras restauradas.",

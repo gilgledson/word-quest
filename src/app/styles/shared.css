@@ -4182,65 +4182,179 @@ small.offer-timer svg {
   }
 }
 
-/* WordQuest Plus e "Sem anúncios" (features/Premium): roxo com dourado, para se destacar dos
-   cartões verdes do vídeo e amarelos das moedas. */
-.plus-card {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  max-width: 460px;
-  margin: 8px auto 0;
-  padding: 8px 12px;
+/* WordQuest Plus e "Sem anúncios" (features/Premium). Referências do ChatGPT:
+   docs/referencias/plus-sheet-chatgpt.png e plus-loja-chatgpt.png; artes em public/art/plus. */
+.plus-ribbon {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 6px 30px 8px;
   border: 3px solid #f5c542;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #4b2a9a, #7a3fc8);
-  box-shadow: 0 6px 16px #2a134f40;
+  border-radius: 14px;
+  background: linear-gradient(#8c4fe0, #5f25b5);
+  box-shadow:
+    inset 0 2px 0 #ffffff40,
+    0 4px 0 #3b1580;
   color: #fff;
-  text-align: left;
-  cursor: pointer;
-}
-.plus-card-icon,
-.plus-done-icon {
-  display: grid;
-  place-items: center;
-  color: #ffd75a;
-  filter: drop-shadow(0 2px 3px #1d0b3d66);
-}
-.plus-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #ffffff1f;
-}
-.plus-card-text {
-  display: grid;
-  min-width: 0;
-}
-.plus-card-text strong {
-  font-size: 17px;
+  font-size: 24px;
   font-weight: 900;
+  line-height: 1.1;
+  text-shadow: 0 2px 0 #3b1580;
+  white-space: nowrap;
 }
-.plus-card-text small {
-  color: #e8dcff;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.2;
+/* Pontas da fita. */
+.plus-ribbon::before,
+.plus-ribbon::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  z-index: -1;
+  width: 26px;
+  height: 100%;
+  background: #4b1f8f;
 }
-.plus-card-cta {
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: #ffd75a;
-  color: #3a1d78;
-  font-size: 13px;
+.plus-ribbon::before {
+  left: -16px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+}
+.plus-ribbon::after {
+  right: -16px;
+  clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+}
+.plus-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px 3px 6px;
+  border: 2px solid #f5c542;
+  border-radius: 8px;
+  background: linear-gradient(#8c4fe0, #6a2fc0);
+  color: #fff;
+  font-size: 11px;
   font-weight: 900;
   white-space: nowrap;
 }
+.plus-tag-icon {
+  width: 18px;
+  height: 14px;
+  object-fit: contain;
+}
+
+/* Cartão da loja: banner roxo com a coroa, a fita e o botão do teste grátis. */
+.plus-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 460px;
+  margin: 8px auto 0;
+  padding: 12px 14px 14px;
+  border: 3px solid #f5c542;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 30%, #b57bff 0, transparent 60%),
+    linear-gradient(160deg, #6a2fc0, #3f1a8a);
+  box-shadow:
+    inset 0 0 0 2px #ffffff26,
+    0 6px 0 #c99a1e,
+    0 10px 20px #2a134f40;
+  color: #fff;
+  cursor: pointer;
+}
+.plus-card > .plus-tag {
+  position: absolute;
+  top: -10px;
+  left: 14px;
+}
+.plus-card-art {
+  width: 140px;
+  height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px #1d0b3d80);
+}
+.plus-card .plus-ribbon {
+  margin-top: -14px;
+  font-size: 22px;
+}
+.plus-card-sub {
+  margin-top: -2px;
+  padding: 6px 16px 4px;
+  border-radius: 0 0 12px 12px;
+  background: #fff4d6;
+  color: #3a1d78;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+.plus-card-cta {
+  margin-top: 10px;
+  padding: 8px 26px;
+  border: 3px solid #f5c542;
+  border-radius: 999px;
+  background: linear-gradient(#9a5cf0, #6a2fc0);
+  box-shadow: 0 3px 0 #3b1580;
+  font-size: 18px;
+  font-weight: 900;
+  text-shadow: 0 2px 0 #3b1580;
+}
+.plus-card-cta::before,
+.plus-card-cta::after {
+  content: "✦";
+  margin: 0 8px;
+  color: #ffe58a;
+  font-size: 14px;
+}
+
+/* Sheet do Plus: a arte e a fita no lugar do título. */
+.bottom-sheet.plus-sheet {
+  max-height: 94dvh;
+}
+.plus-sheet .bottom-sheet-head {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  margin: 0;
+}
+.plus-sheet .bottom-sheet-head h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.plus-sheet {
+  position: relative;
+}
+.plus-hero {
+  display: grid;
+  justify-items: center;
+  margin: 0 0 8px;
+}
+.plus-hero-art {
+  width: 120px;
+  height: 86px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px #3b158040);
+}
+.plus-hero .plus-ribbon {
+  margin-top: -16px;
+}
+.plus-tagline {
+  margin-top: -2px;
+  padding: 5px 14px 3px;
+  border: 2px solid #f0d27a;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: #fff4d6;
+  color: #3a1d78;
+  font-size: 12px;
+  font-weight: 800;
+}
 .plus-benefits {
   display: grid;
-  gap: 8px;
-  margin: 0 0 14px;
+  gap: 4px;
+  margin: 0 0 10px;
   padding: 0;
   list-style: none;
 }
@@ -4248,28 +4362,32 @@ small.offer-timer svg {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #fff1d2;
   color: #12264a;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
+  line-height: 1.2;
 }
-.plus-benefits svg {
+.plus-benefit-art {
   flex: none;
-  padding: 3px;
-  border-radius: 50%;
-  background: #7a3fc8;
-  color: #fff;
+  width: 34px;
+  height: 30px;
+  object-fit: contain;
 }
 .plus-plans {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+  padding-top: 8px;
 }
 .plus-plan {
   position: relative;
   display: grid;
   justify-items: center;
   gap: 2px;
-  padding: 14px 8px 10px;
+  padding: 16px 8px 10px;
   border: 3px solid #dcd2f2;
   border-radius: 18px;
   background: #fff;
@@ -4278,11 +4396,20 @@ small.offer-timer svg {
 }
 .plus-plan.on {
   border-color: #7a3fc8;
-  background: #f4eeff;
-  box-shadow: 0 4px 0 #c9b4ef;
+  background:
+    radial-gradient(circle at 50% 0, #fff 0, transparent 70%),
+    linear-gradient(#f6efff, #e9dcff);
+  box-shadow:
+    0 0 0 3px #f5c54299,
+    0 4px 0 #c9b4ef;
+}
+.plus-plan-tag {
+  position: absolute;
+  top: -12px;
+  left: 8px;
 }
 .plus-plan strong {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 900;
 }
 .plus-plan-price {
@@ -4290,25 +4417,46 @@ small.offer-timer svg {
   font-weight: 800;
 }
 .plus-plan small {
+  margin-top: 4px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #e8f5e0;
   color: #2b8a3e;
   font-size: 12px;
   font-weight: 900;
 }
 .plus-plan-save {
   position: absolute;
-  top: -11px;
-  padding: 2px 8px;
-  border-radius: 999px;
+  top: -14px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #fff;
+  border-radius: 50%;
   background: #2b8a3e;
+  box-shadow: 0 2px 4px #0003;
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 900;
+  transform: rotate(-10deg);
 }
-.plus-buy {
+.button.plus-buy {
   width: 100%;
-  margin-top: 14px;
-  background: linear-gradient(#8c4fe0, #6a2fc0);
-  box-shadow: 0 4px 0 #4b1f8f;
+  margin-top: 12px;
+  border: 3px solid #f5c542;
+  background: linear-gradient(#9a5cf0, #6a2fc0);
+  box-shadow: 0 4px 0 #3b1580;
+  font-size: 19px;
+  text-shadow: 0 2px 0 #3b1580;
+}
+.button.plus-buy::before,
+.button.plus-buy::after {
+  content: "✦";
+  margin: 0 10px;
+  color: #ffe58a;
+  font-size: 15px;
 }
 .plus-terms {
   margin: 8px 0 0;
@@ -4320,11 +4468,18 @@ small.offer-timer svg {
 .plus-noads {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-  padding: 12px 14px;
-  border: 2px solid #dcd2f2;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 2px solid #f0d27a;
   border-radius: 18px;
+  background: linear-gradient(#fffdf5, #fff4d6);
+}
+.plus-noads-art {
+  flex: none;
+  width: 40px;
+  height: 44px;
+  object-fit: contain;
 }
 .plus-noads-text {
   display: grid;
@@ -4332,7 +4487,7 @@ small.offer-timer svg {
   min-width: 0;
 }
 .plus-noads-text strong {
-  color: #12264a;
+  color: #3a1d78;
   font-size: 15px;
   font-weight: 900;
 }
@@ -4341,9 +4496,17 @@ small.offer-timer svg {
   font-size: 12px;
   line-height: 1.3;
 }
-.plus-noads-buy {
+.button.plus-noads-buy {
   flex: none;
-  min-width: 90px;
+  min-width: 86px;
+  padding: 8px 12px;
+  border: 2px solid #7a3fc8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 0 #c9b4ef;
+  color: #3a1d78;
+  font-size: 16px;
+  font-weight: 900;
 }
 .plus-active {
   display: grid;
@@ -4359,13 +4522,22 @@ small.offer-timer svg {
   font-weight: 900;
   text-align: center;
 }
+.plus-foot {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 8px 0 0;
+  color: #5b6b85;
+  font-size: 11px;
+}
 .plus-restore {
   padding: 0;
   border: 0;
   background: none;
   color: #6a2fc0;
   font: inherit;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 900;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -4376,8 +4548,10 @@ small.offer-timer svg {
   font-weight: 800;
   text-align: center;
 }
-.plus-done-icon {
-  color: #f5b400;
+.plus-done-art {
+  width: 150px;
+  height: 112px;
+  object-fit: contain;
 }
 .plus-chip {
   justify-self: center;
@@ -4392,4 +4566,15 @@ small.offer-timer svg {
 .plus-free {
   color: #2b8a3e;
   font-weight: 900;
+}
+/* Telas baixas: arte menor para tudo caber sem rolar. */
+@media (max-height: 740px) {
+  .plus-hero-art {
+    width: 110px;
+    height: 80px;
+  }
+  .plus-benefits li {
+    padding: 2px 10px;
+    font-size: 13px;
+  }
 }
