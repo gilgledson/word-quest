@@ -668,7 +668,7 @@ export function OnlineSetup() {
         <div className="online-versus" aria-hidden="true">
           <span>
             <OpponentAvatar opponent={avatarOf(player.avatar)} size={60} />
-            <b>{player.name.trim() || T.you}</b>
+            <b {...CLARITY_MASK}>{player.name.trim() || T.you}</b>
           </span>
           <i>VS</i>
           <span>
@@ -1368,7 +1368,7 @@ export function OnlineSearch() {
             frame={currentFrame(player)}
             plus={isPlus(player)}
           />
-          <b>{player.name.trim() || T.you}</b>
+          <b {...CLARITY_MASK}>{player.name.trim() || T.you}</b>
         </span>
         <i>VS</i>
         <span className={found ? "found" : "searching"}>
@@ -1545,6 +1545,7 @@ export function OnlineProfileGate({
         <label className="profile-dialog-name">
           {T.yourName}
           <input
+            {...CLARITY_MASK}
             value={name}
             maxLength={NAME_MAX}
             placeholder={T.namePlaceholder}

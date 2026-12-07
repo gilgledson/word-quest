@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Dices, Swords } from "lucide-react";
@@ -84,7 +85,7 @@ export function CasualSetup() {
         <div className="online-versus" aria-hidden="true">
           <span>
             <OpponentAvatar opponent={avatarOf(player.avatar)} size={60} />
-            <b>{player.name.trim() || t.you}</b>
+            <b {...CLARITY_MASK}>{player.name.trim() || t.you}</b>
           </span>
           <i>VS</i>
           <span>
