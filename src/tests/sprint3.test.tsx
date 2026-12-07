@@ -66,7 +66,7 @@ describe("páginas secundárias", () => {
   it("Diário diz que só a vitória rende e marca os dias passados sem vitória", () => {
     const [, , d] = today().split("-").map(Number);
     open(<Daily />, { daily: [] });
-    expect(screen.getByText("+70 ao vencer")).toBeInTheDocument();
+    expect(screen.getByText("+40 ao vencer")).toBeInTheDocument();
     if (d > 1)
       expect(screen.getByLabelText(`Dia ${d - 1}: não vencido`)).toHaveClass(
         "missed",

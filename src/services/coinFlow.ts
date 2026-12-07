@@ -23,6 +23,7 @@ export type CoinSource =
   | "loja_avatar"
   | "loja_moldura"
   | "loja_tabuleiro"
+  | "bau_sorte"
   | "dobro_xp"
   | "presente"
   | "presente_enviado"

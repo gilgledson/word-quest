@@ -811,6 +811,52 @@ export const shopT = texts({
   },
 });
 
+/** Baú da sorte (aba Itens da loja; game/luckyChest). */
+export const luckyT = texts({
+  pt: {
+    name: "Baú da sorte",
+    text: "Um avatar, moldura ou tabuleiro que você ainda não tem.",
+    left: (n: number) =>
+      `${n} ${n === 1 ? "prêmio possível" : "prêmios possíveis"}`,
+    allOwned: "Você já tem todos os cosméticos!",
+    open: "Abrir",
+    openLabel: (price: number) => `Abrir o Baú da sorte por ${price} moedas`,
+    title: "Você ganhou!",
+    kind: { avatar: "Avatar", frame: "Moldura", board: "Tabuleiro" },
+    use: "Usar agora",
+    keep: "Continuar",
+    using: (name: string) => `Agora você usa ${name}.`,
+  },
+  en: {
+    name: "Lucky chest",
+    text: "An avatar, frame or board you don't have yet.",
+    left: (n: number) => `${n} possible ${n === 1 ? "prize" : "prizes"}`,
+    allOwned: "You already own every cosmetic!",
+    open: "Open",
+    openLabel: (price: number) => `Open the Lucky chest for ${price} coins`,
+    title: "You won!",
+    kind: { avatar: "Avatar", frame: "Frame", board: "Board" },
+    use: "Use now",
+    keep: "Continue",
+    using: (name: string) => `You're now using ${name}.`,
+  },
+  es: {
+    name: "Cofre de la suerte",
+    text: "Un avatar, marco o tablero que aún no tienes.",
+    left: (n: number) =>
+      `${n} ${n === 1 ? "premio posible" : "premios posibles"}`,
+    allOwned: "¡Ya tienes todos los cosméticos!",
+    open: "Abrir",
+    openLabel: (price: number) =>
+      `Abrir el Cofre de la suerte por ${price} monedas`,
+    title: "¡Ganaste!",
+    kind: { avatar: "Avatar", frame: "Marco", board: "Tablero" },
+    use: "Usar ahora",
+    keep: "Continuar",
+    using: (name: string) => `Ahora usas ${name}.`,
+  },
+});
+
 /** Pacotes de moedas pagos (bottom sheet da loja; services/billing). */
 export const coinPacksT = texts({
   pt: {

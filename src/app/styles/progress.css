@@ -393,3 +393,60 @@
 .feedback-error {
   color: #b3261e;
 }
+
+/* Baú da sorte (aba Itens da loja). */
+.shop-lucky {
+  border-color: #d9a52e;
+  background: linear-gradient(#fff6dc, #ffe7a8);
+}
+.shop-art.lucky .game-art {
+  width: 72px;
+  height: 84px;
+}
+.lucky-dialog {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.lucky-dialog h2 {
+  margin: 0;
+}
+.lucky-prize {
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  padding: 30px 8px;
+}
+.lucky-dialog.animated .lucky-prize {
+  animation: lucky-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes lucky-pop {
+  from {
+    transform: scale(0.3) rotate(-12deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.lucky-dialog .lucky-kind {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9a6a10;
+}
+.lucky-dialog .lucky-name {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #3b2600;
+}
+.lucky-actions {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}

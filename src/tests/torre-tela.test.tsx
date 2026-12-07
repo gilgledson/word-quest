@@ -37,7 +37,7 @@ it("mostra dois andares acima e dois abaixo do atual, com baú e o card do andar
     .getAllByRole("listitem")
     .map((li) => li.getAttribute("aria-label"));
   expect(floors).toEqual([
-    "Andar 15 · Baú de 80 moedas",
+    "Andar 15 · Baú de 60 moedas",
     "Andar 14",
     "Andar 13",
     "Andar 12 · Vencido",
@@ -57,7 +57,7 @@ it("andar de chefe ganha a marca no card e na lista", () => {
   show({ stars: { [last]: 3 }, tower: { best: 9, attempts: 0, seed: 1 } });
   expect(
     screen.getByRole("listitem", { current: "step" }),
-  ).toHaveAccessibleName("Andar 10 · Chefe · Baú de 70 moedas");
+  ).toHaveAccessibleName("Andar 10 · Chefe · Baú de 50 moedas");
   expect(
     screen.getByRole("heading", { name: /Andar 10.*Chefe/ }),
   ).toBeVisible();

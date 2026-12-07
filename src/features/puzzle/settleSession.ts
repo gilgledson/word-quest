@@ -58,6 +58,7 @@ export function settleSession(
   let history = p.history ?? [];
   let cleanWins = p.cleanWins ?? 0;
   let tower = p.tower;
+  let paidWins = p.paidWins;
   const wordsFound = discover(p, next, engine, puzzleId, sessionKey);
   if (engine.complete(settled) && !settled.claimed) {
     const { p: mine, ai } = settled.scores;
@@ -68,11 +69,16 @@ export function settleSession(
       // Desafio do dia: só a vitória conta, uma vez por dia.
       if (result === "win" && !days.includes(date)) {
         coins += economy.daily;
+        settled.paid = economy.daily;
         days = [...days, date];
       }
     } else if (!(sessionKey in duels)) {
-      coins = Math.max(0, coins + duelCoins(result, online));
+      const winsToday = paidWins?.date === date ? paidWins.count : 0;
+      const pay = duelCoins(result, online, winsToday);
+      coins = Math.max(0, coins + pay);
+      settled.paid = pay;
       duels = { ...duels, [sessionKey]: result };
+      if (result === "win") paidWins = { date, count: winsToday + 1 };
     }
     // Vencer o oponente conclui a fase e libera a próxima (o modo casual não tem progresso).
     if (result === "win" && !daily && !casual)
@@ -111,6 +117,7 @@ export function settleSession(
     history,
     cleanWins,
     ...(tower ? { tower } : {}),
+    ...(paidWins ? { paidWins } : {}),
     wordsFound,
     sessions: { ...p.sessions, [sessionKey]: settled },
   };
