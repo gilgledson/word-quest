@@ -6033,8 +6033,8 @@
       },
       {
         "id": "set",
-        "clue": "Parte de tenis",
-        "dica": "Cada una de las partes en que se divide un partido de tenis.",
+        "clue": "Etapa del vóley",
+        "dica": "Cada una de las partes en que se divide un partido de vóley.",
         "answer": "SET",
         "direction": "horizontal",
         "startRow": 3,
@@ -7355,8 +7355,8 @@
       },
       {
         "id": "set",
-        "clue": "Parte de tenis",
-        "dica": "Cada una de las partes en que se divide un partido de tenis.",
+        "clue": "Etapa del vóley",
+        "dica": "Cada una de las partes en que se divide un partido de vóley.",
         "answer": "SET",
         "direction": "vertical",
         "startRow": 5,
@@ -8355,8 +8355,8 @@
       },
       {
         "id": "set",
-        "clue": "Parte de tenis",
-        "dica": "Cada una de las partes en que se divide un partido de tenis.",
+        "clue": "Etapa del vóley",
+        "dica": "Cada una de las partes en que se divide un partido de vóley.",
         "answer": "SET",
         "direction": "vertical",
         "startRow": 2,
@@ -9747,8 +9747,8 @@
       },
       {
         "id": "set",
-        "clue": "Parte de tenis",
-        "dica": "Cada una de las partes en que se divide un partido de tenis.",
+        "clue": "Etapa del vóley",
+        "dica": "Cada una de las partes en que se divide un partido de vóley.",
         "answer": "SET",
         "direction": "horizontal",
         "startRow": 4,

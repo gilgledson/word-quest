@@ -10245,8 +10245,8 @@
       },
       {
         "id": "set",
-        "clue": "Parte do tênis",
-        "dica": "Cada parte de uma partida de tênis ou de vôlei",
+        "clue": "Etapa do vôlei",
+        "dica": "Cada parte de uma partida de vôlei, que vai até 25 pontos",
         "answer": "SET",
         "direction": "vertical",
         "startRow": 1,
