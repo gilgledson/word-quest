@@ -232,13 +232,21 @@ export class PuzzleEngine {
   }
   /**
    * ✓ do jogador ou do bot. Sem peças pendentes é "passar". Palavras que ficam completas
-   * nesta jogada valem o tamanho inteiro; a Dica também rende o ponto e o bônus quando confirmada.
+   * nesta jogada valem o tamanho inteiro; a letra da Dica não rende ponto nem esse bônus.
    */
   confirm(s: Session, who: Owner = "p") {
     const before = new Set(this.solved(s).map((w) => w.id));
     const result = this.rack.confirm(s, who);
     delete result.session.swapped;
-    const done = this.solved(result.session).filter((w) => !before.has(w.id));
+    // Palavra fechada com uma letra da Dica desta jogada não rende o bônus de palavra inteira.
+    const helped = new Set(
+      (result.session.hinted ?? []).filter(
+        (k) => result.session.locked.includes(k) && !s.locked.includes(k),
+      ),
+    );
+    const done = this.solved(result.session).filter(
+      (w) => !before.has(w.id) && !positions(w).some((c) => helped.has(c.key)),
+    );
     const completion = this.completionBonus(
       s,
       result.session,

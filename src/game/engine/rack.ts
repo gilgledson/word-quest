@@ -380,6 +380,7 @@ export class RackManager {
     s.letters[target.key] = target.letter;
     s.history.push(target.key);
     s.hinted = [...(s.hinted ?? []), target.key];
+    s.hints = (s.hints ?? 0) + 1;
     return s;
   }
   /**
@@ -406,6 +407,8 @@ export class RackManager {
       if (s.letters[k] === this.solution[k]) {
         s.locked.push(k);
         s.owners[k] = who;
+        // A letra da Dica trava, mas não pontua (nem o extra da casa 2×/3×).
+        if (s.hinted?.includes(k)) continue;
         fresh.push(k);
         gained++;
       } else {

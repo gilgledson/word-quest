@@ -1,4 +1,4 @@
-import { coinSource } from "../services/coinFlow";
+import { coinSource, type CoinSource } from "../services/coinFlow";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { currentFrame, type FrameId } from "../game/frames";
 import { BOARD_FRAME_INSET, boardArt, currentBoard } from "../game/boards";
@@ -20,6 +20,7 @@ import {
   PuzzleEngine,
   PuzzleValidator,
   duelCoins,
+  hintCost,
   duelStars,
   easyDuel,
   economy,
@@ -813,8 +814,9 @@ export function Duel({
     next: Session,
     cost = 0,
     before: (p: typeof player) => typeof player = (p) => p,
+    source: CoinSource = "partida",
   ) => {
-    coinSource("partida");
+    coinSource(source);
     return update((p) =>
       settleSession(before(p), next, cost, {
         engine,
@@ -1231,8 +1233,13 @@ export function Duel({
   };
   const hint = () => {
     const target = firstOpen();
-    if (coachOn || !mine || !target || complete || !afford(economy.hint))
+    const cost = hintCost(session);
+    if (cost === undefined) {
+      setMessage(MT.hintLimit);
+      sfx("error");
       return;
+    }
+    if (coachOn || !mine || !target || complete || !afford(cost)) return;
     const next = engine.hint(session, target.id);
     if (!next) {
       setMessage(MT.noHint);
@@ -1245,7 +1252,15 @@ export function Duel({
     );
     setSelected((hintWord ?? target).id);
     setTarget(null);
-    commit(next, economy.hint);
+    commit(next, cost, undefined, "dica");
+    track("hint_used", {
+      ...sourceParam,
+      n: next.hints ?? 1,
+      price: cost,
+      mode,
+      level: session.versus.level,
+      ...(campaign && puzzle ? { level_number: puzzle.number } : {}),
+    });
     sfx("hint");
     setMessage(MT.hintPlaced);
   };
@@ -1647,6 +1662,7 @@ export function Duel({
             }}
             onConfirm={confirm}
             onHint={hint}
+            hintCost={hintCost(session) ?? null}
             confirmLocked={coachOn && !guide?.complete}
             toolsLocked={coachOn}
           />

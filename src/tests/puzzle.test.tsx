@@ -226,7 +226,7 @@ it("tocar numa peça pendente a devolve ao banco, sem cobrar", () => {
   expect(rackLetters().sort()).toEqual(before);
   expect(player().coins).toBe(100);
 });
-it("Dica custa 20 moedas e põe a letra certa, pendente; só ao confirmar vale ponto", () => {
+it("Dica custa 20 moedas e põe a letra certa, pendente; ao confirmar trava sem pontuar", () => {
   open();
   fireEvent.click(screen.getByRole("button", { name: "Dica" }));
   expect(player().coins).toBe(80);
@@ -239,7 +239,22 @@ it("Dica custa 20 moedas e põe a letra certa, pendente; só ao confirmar vale p
   fireEvent.click(screen.getByRole("button", { name: /^Confirmar/ }));
   expect(session().locked).toContain(hinted);
   expect(session().owners[hinted]).toBe("p");
-  expect(session().scores.p).toBe(1);
+  expect(session().scores.p).toBe(0);
+});
+it("Dica fica mais cara a cada uso (20, 40, 80) e acaba depois da 3ª", () => {
+  open(500);
+  const hintBtn = () => screen.getByRole("button", { name: "Dica" });
+  expect(hintBtn()).toHaveTextContent("20");
+  fireEvent.click(hintBtn());
+  expect(player().coins).toBe(480);
+  expect(hintBtn()).toHaveTextContent("40");
+  fireEvent.click(hintBtn());
+  expect(player().coins).toBe(440);
+  expect(hintBtn()).toHaveTextContent("80");
+  fireEvent.click(hintBtn());
+  expect(player().coins).toBe(360);
+  expect(session().hints).toBe(3);
+  expect(hintBtn()).toBeDisabled();
 });
 it("Trocar mostra o custo total, cobra 10 por peça e mantém o banco", () => {
   open();
