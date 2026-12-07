@@ -22,6 +22,7 @@ import {
 } from "../game/temaIA";
 import type { Lang } from "../i18n";
 import { usePlayer } from "../stores/player";
+import { currentMode } from "./appCheckMode";
 import { coinSource } from "./coinFlow";
 import { onlineConfigured } from "./firebaseConfig";
 import { track } from "./telemetry";
@@ -104,8 +105,12 @@ const setSaved = (fn: (s: Store) => Partial<Store>) => {
   save();
 };
 
-/** O recurso aparece quando o app fala com o Firebase (a Function precisa dele). */
-export const temaIAAvailable = () => onlineConfigured || fake() !== null;
+/**
+ * O recurso aparece quando o app fala com o Firebase e tem App Check (a Function só aceita o jogo
+ * verificado; o jogo web sem chave do reCAPTCHA fica sem o recurso, em vez de dar erro sempre).
+ */
+export const temaIAAvailable = () =>
+  (onlineConfigured && currentMode() !== "off") || fake() !== null;
 
 /** Temas do idioma em uso (as pistas são do idioma em que o tema foi criado). */
 export const temasDoIdioma = (temas: TemaIA[]) =>

@@ -15,6 +15,7 @@ import {
   useTemasIA,
   videoGratisDisponivel,
 } from "../services/temaIA";
+import { appCheckMode } from "../services/appCheckMode";
 import { usePlayer } from "../stores/player";
 import { PuzzleEngine } from "../game/crossword-engine";
 import {
@@ -220,5 +221,17 @@ describe("Crie seu tema: aviso na tela inicial", () => {
     act(() => useTemasIA.setState({ homeVisto: false, temas: [tema()] }));
     rerender();
     expect(result.current).toBe(false);
+  });
+});
+
+describe("Crie seu tema: só onde há App Check", () => {
+  it("a Function só aceita o jogo verificado: sem App Check, o modo fica 'off'", () => {
+    const base = { plugin: true, siteKey: "", debugToken: "" };
+    expect(appCheckMode({ ...base, native: true, host: "localhost" })).toBe(
+      "native",
+    );
+    expect(
+      appCheckMode({ ...base, native: false, host: "jogar.wordquest.com.br" }),
+    ).toBe("off");
   });
 });
