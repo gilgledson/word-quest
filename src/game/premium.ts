@@ -134,6 +134,26 @@ export const plusNudgeDue = (
   now: number = Date.now(),
 ) => !adFree(p, now) && p.plusNudge !== today;
 
+/** Abertura do app em que o Plus aparece sozinho (uma vez só). */
+export const PLUS_OPEN_AT = 2;
+
+/**
+ * Convite do Plus ao entrar no jogo: a partir da 2ª abertura, uma vez só, depois do tutorial e só
+ * para quem ainda vê anúncios.
+ */
+export const plusOpenDue = (
+  p: WithPremium & {
+    appOpens?: number;
+    plusOpenShown?: boolean;
+    tutorialDone?: boolean;
+  },
+  now: number = Date.now(),
+) =>
+  (p.appOpens ?? 0) >= PLUS_OPEN_AT &&
+  !p.plusOpenShown &&
+  !!p.tutorialDone &&
+  !adFree(p, now);
+
 /** Período da Play ("P1M", "P1Y", "P3D") em partes, para o texto do plano. */
 export function parsePeriod(iso: string | undefined) {
   const m = /^P(\d+)([DWMY])$/.exec(iso ?? "");

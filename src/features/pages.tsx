@@ -96,6 +96,7 @@ import { DuelCard } from "./DuelCard";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
 import { WorldCard } from "./WorldCard";
 import { HomeVideo } from "./HomeCards";
+import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
@@ -135,6 +136,7 @@ export function Home() {
       <LeagueResultFlow />
       <SeasonGiftFlow />
       <FeedbackFlow />
+      <PlusOpenFlow />
     </>
   );
 }

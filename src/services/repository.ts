@@ -72,6 +72,10 @@ export interface Player {
   premium?: PremiumState;
   /** Dia (AAAA-MM-DD) em que o Plus foi oferecido depois de um vídeo de tela cheia (1 vez por dia). */
   plusNudge?: string;
+  /** Quantas vezes o app foi aberto (contado a partir da versão com o Plus). */
+  appOpens?: number;
+  /** O convite do Plus da 2ª abertura do jogo já apareceu (uma vez só). */
+  plusOpenShown?: boolean;
   /** Primeiro dia de jogo neste aparelho (AAAA-MM-DD): a oferta de início aparece a partir do dia seguinte. */
   firstDay?: string;
   /** Dia em que o banner da oferta de início foi dispensado (some só nesse dia). */

@@ -209,7 +209,8 @@ const current = () =>
       : undefined);
 
 /** De onde a tela do Plus foi aberta (vai para a medição). */
-export type PremiumSource = "loja" | "pacotes" | "tela_cheia" | "perfil";
+export type PremiumSource =
+  "loja" | "pacotes" | "tela_cheia" | "perfil" | "abertura";
 
 interface PremiumStore {
   /** Preços carregados (vazio: nada de Plus nesta versão do app). */

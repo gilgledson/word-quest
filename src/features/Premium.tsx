@@ -9,9 +9,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { BottomSheet } from "../components/BottomSheet";
+import { today } from "../data/catalog";
+import { rewardOf } from "../game/loginReward";
 import {
   isPlus,
   parsePeriod,
+  plusOpenDue,
   PREMIUM,
   yearlySaving,
   type PlusPlan,
@@ -301,13 +304,54 @@ export function PremiumHost() {
   );
 }
 
-/** Na abertura do app: preços do Plus e as compras da conta Google. Não desenha nada. */
+let counted = false;
+
+/** Na abertura do app: conta a abertura, busca os preços do Plus e confere as compras da conta Google. Não desenha nada. */
 export function PremiumResume() {
   const ready = usePlayer((s) => s.ready);
   useEffect(() => {
     if (!ready) return;
+    // Uma vez por abertura (o efeito pode rodar duas vezes no modo de desenvolvimento).
+    if (!counted) {
+      counted = true;
+      usePlayer
+        .getState()
+        .update((p) => ({ ...p, appOpens: (p.appOpens ?? 0) + 1 }));
+    }
     void loadPremium();
     void restorePremium();
   }, [ready]);
+  return null;
+}
+
+/** Espera entre olhar se a tela inicial está livre (sem outra janela aberta). */
+const OPEN_CHECK_MS = 1500;
+/** Quantas vezes olhar antes de desistir nesta abertura (tenta de novo na próxima). */
+const OPEN_CHECKS = 20;
+
+/**
+ * Convite do Plus ao entrar no jogo pela 2ª vez (uma vez só; game/premium `plusOpenDue`). Espera a
+ * recompensa diária e as outras janelas da tela inicial saírem, para não abrir uma em cima da outra.
+ */
+export function PlusOpenFlow() {
+  const onSale = usePremium(premiumOnSale);
+  const due = usePlayer((s) => plusOpenDue(s.player));
+  const claimed = usePlayer(
+    (s) => rewardOf(s.player.loginReward, today()).claimed,
+  );
+  useEffect(() => void loadPremium(), []);
+  useEffect(() => {
+    if (!onSale || !due || !claimed) return;
+    let tries = 0;
+    const id = window.setInterval(() => {
+      if (++tries > OPEN_CHECKS) return window.clearInterval(id);
+      // Outra janela (liga, presente, sugestões) ainda na tela: tenta de novo depois.
+      if (document.querySelector('[aria-modal="true"]')) return;
+      window.clearInterval(id);
+      usePlayer.getState().update((p) => ({ ...p, plusOpenShown: true }));
+      openPremium("abertura");
+    }, OPEN_CHECK_MS);
+    return () => window.clearInterval(id);
+  }, [onSale, due, claimed]);
   return null;
 }

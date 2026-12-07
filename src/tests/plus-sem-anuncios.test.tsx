@@ -416,3 +416,52 @@ describe("anúncios e moedas de quem pagou", () => {
     expect(usePlayer.getState().player.coins).toBe(350);
   });
 });
+
+describe("convite do Plus na 2ª abertura", () => {
+  it("a partir da 2ª abertura, uma vez, depois do tutorial e só para quem vê anúncios", async () => {
+    const { plusOpenDue } = await import("../game/premium");
+    expect(plusOpenDue(player({ appOpens: 1 }), NOW)).toBe(false);
+    expect(plusOpenDue(player({ appOpens: 2 }), NOW)).toBe(true);
+    expect(plusOpenDue(player({ appOpens: 5 }), NOW)).toBe(true);
+    expect(plusOpenDue(player({ appOpens: 2, plusOpenShown: true }), NOW)).toBe(
+      false,
+    );
+    expect(plusOpenDue(player({ appOpens: 2, tutorialDone: false }), NOW)).toBe(
+      false,
+    );
+    expect(plusOpenDue({ ...plusPlayer(), appOpens: 2 }, NOW)).toBe(false);
+    expect(plusOpenDue({ ...grantNoAds(player()), appOpens: 2 }, NOW)).toBe(
+      false,
+    );
+  });
+
+  it("abre sozinho na tela inicial quando não há outra janela", async () => {
+    vi.useFakeTimers();
+    try {
+      setPremiumDriver(fakePlay().d);
+      usePlayer.setState({
+        player: player({
+          appOpens: 2,
+          loginReward: { last: today(), day: 1 },
+        }),
+        ready: true,
+      });
+      const { PlusOpenFlow } = await import("../features/Premium");
+      await act(async () => {
+        await loadPremium();
+        render(<PlusOpenFlow />);
+      });
+      await act(async () => {
+        vi.advanceTimersByTime(1600);
+      });
+      expect(usePremium.getState()).toMatchObject({
+        open: true,
+        source: "abertura",
+      });
+      expect(usePlayer.getState().player.plusOpenShown).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      setPremiumDriver(undefined);
+    }
+  });
+});

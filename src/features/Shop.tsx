@@ -85,29 +85,13 @@ export function Shop() {
   };
   return (
     <>
-      {/* Topo fixo (título, saldo e abas); só o conteúdo da aba rola por baixo. */}
+      {/* Topo fixo (título e abas); só o conteúdo da aba rola por baixo. O saldo fica só na pílula
+          de moedas do topo do app (o cartão grande "Seu saldo" saiu em 7/12/2026 para ganhar espaço). */}
       <div className="shop-fixed">
         <div className="page-heading shop-heading">
           <h1>{t.title}</h1>
           <CoinPacksButton />
         </div>
-        {tab === "itens" && (
-          <p className="shop-balance">
-            <img
-              className="shop-balance-coins"
-              src="/art/loja/moedas.webp"
-              alt=""
-              aria-hidden="true"
-              draggable={false}
-            />
-            <span>
-              {t.balance}
-              <b>
-                {player.coins} <small>{t.coins}</small>
-              </b>
-            </span>
-          </p>
-        )}
         <GameTabs
           className="shop-tabs"
           ariaLabel={framesT.tabsLabel}
