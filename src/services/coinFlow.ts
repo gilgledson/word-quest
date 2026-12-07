@@ -29,7 +29,8 @@ export type CoinSource =
   | "presente"
   | "presente_enviado"
   | "nuvem"
-  | "compra";
+  | "compra"
+  | "tema_ia";
 
 let pending: CoinSource | undefined;
 /** Marca a origem da próxima mudança de moedas. */

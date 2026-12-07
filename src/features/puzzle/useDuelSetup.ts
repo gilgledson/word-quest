@@ -26,6 +26,8 @@ import {
 import { loadTowerStock, useTowerStock } from "../../data/tower";
 import { lang } from "../../i18n";
 import { usePlayer } from "../../stores/player";
+import { gradeTemaIA, temaDaGradeIA } from "../../services/temaIA";
+import { TEMA_IA_PREFIX } from "../../game/temaIA";
 
 /** Descobre qual grade e qual oponente a rota pede e retoma (ou cria) a sessão do duelo. */
 export function useDuelSetup() {
@@ -61,17 +63,22 @@ export function useDuelSetup() {
     : tower
       ? towerPuzzle
       : casual
-        ? casualGrid(id)
+        ? (casualGrid(id) ?? gradeTemaIA(id))
         : levelGrid(id, player.variants?.[id ?? ""]);
   const backTo = daily
     ? "/daily"
     : towerAt
       ? "/torre"
-      : casual
-        ? "/casual"
-        : mapOf(puzzle?.world).path;
+      : id?.startsWith(TEMA_IA_PREFIX)
+        ? "/casual/tema"
+        : casual
+          ? "/casual"
+          : mapOf(puzzle?.world).path;
+  // Tema da IA (Crie seu tema): o nome é o do tema criado; as grades são as guardadas no aparelho.
+  const temaIA = casual ? temaDaGradeIA(puzzle?.id) : undefined;
   const theme = casual
-    ? casualThemes.find((t) => t.puzzles.some((p) => p.id === puzzle?.id))
+    ? (casualThemes.find((t) => t.puzzles.some((p) => p.id === puzzle?.id)) ??
+      (temaIA && { id: temaIA.id, nome: temaIA.nome, puzzles: temaIA.grades }))
     : undefined;
   // Quem enfrenta: a fase fixa o oponente (chefe na última do mundo); casual e diário sorteiam.
   // O parâmetro `vs` da URL força um oponente (ou nível); o app nunca o gera na campanha.
@@ -144,6 +151,7 @@ export function useDuelSetup() {
     puzzle,
     backTo,
     theme,
+    temaIA,
     botLevel,
     engine,
     sessionKey,

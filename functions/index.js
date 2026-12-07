@@ -24,6 +24,15 @@
  * - `playLink`: confirma o jogador do Play Games pelo código de servidor e mantém um uid só por
  *   jogador, ficando a conta de maior progresso quando aparecem duas.
  *
+ * Crie seu tema (temaIA.js):
+ * - `temaIA`: pede à IA (OpenAI) a lista de palavras, nomes, pistas e dicas do tema que o jogador
+ *   digitou e devolve só as entradas que servem no jogo; a grade é montada no aparelho. Guarda a lista
+ *   por idioma e tema (`temaIA/cache`, o mesmo tema não chama a IA de novo), limita TEMAS_POR_DIA
+ *   temas por jogador e dia, do cache ou não (`temaIA/uso`), e registra cada pedido (`temaIA/log`).
+ *   Exige App Check (Play Integrity no app, reCAPTCHA Enterprise na web): pedido sem token válido
+ *   é recusado antes de rodar. As denúncias do
+ *   jogador ficam em `temaIA/denuncias/{uid}` (gravadas pelo app).
+ *
  * Pacotes de moedas pagos (iap.js):
  * - `coinPurchase`: confere a compra na API da Google Play e devolve as moedas do pacote; guarda o
  *   registro em `coinPurchases/{pedido}` (só o servidor lê e escreve).
@@ -68,6 +77,21 @@ import {
 } from "./league.js";
 import { keepAccount } from "./account.js";
 import { PACK_COINS, purchaseKey, purchaseValid } from "./iap.js";
+import {
+  CACHE_MS,
+  MIN_ENTRADAS,
+  TEMAS_POR_DIA,
+  dayKey,
+  langOf,
+  lerResposta,
+  limparTema,
+  pedidoIA,
+  pedidoCurtas,
+  juntarCurtas,
+  pedidoRevisao,
+  aplicarRevisao,
+  slugTema,
+} from "./temaIA.js";
 
 setGlobalOptions({ region: "us-central1", maxInstances: 5 });
 initializeApp();
@@ -682,3 +706,176 @@ export const coinPurchase = onCall(async (request) => {
   });
   return { coins };
 });
+
+// ---- Crie seu tema ----
+const OPENAI_API_KEY = defineSecret("OPENAI_API_KEY");
+
+/** Faz um pedido à API Responses da OpenAI; devolve o texto JSON da resposta. */
+async function askOpenAI(pedido, ms = 110_000) {
+  const res = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${OPENAI_API_KEY.value()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(pedido),
+    signal: AbortSignal.timeout(ms),
+  });
+  if (!res.ok) {
+    logger.error("tema: OpenAI recusou", { status: res.status });
+    throw new HttpsError("unavailable", "ia");
+  }
+  const body = await res.json();
+  if (body.status === "incomplete") {
+    logger.warn("tema: resposta incompleta", {
+      reason: body.incomplete_details?.reason,
+    });
+    throw new HttpsError("unavailable", "ia");
+  }
+  const text = (body.output ?? [])
+    .flatMap((o) => o.content ?? [])
+    .filter((c) => c.type === "output_text")
+    .map((c) => c.text)
+    .join("");
+  const usage = body.usage ?? {};
+  return {
+    text,
+    input: usage.input_tokens ?? 0,
+    output: usage.output_tokens ?? 0,
+  };
+}
+
+export const temaIA = onCall(
+  {
+    secrets: [OPENAI_API_KEY],
+    timeoutSeconds: 240,
+    memory: "256MiB",
+    // Trava contra robôs: só o jogo verdadeiro (App Check) chama a IA, que custa por pedido.
+    enforceAppCheck: true,
+  },
+  async (request) => {
+    const uid = request.auth?.uid;
+    if (!uid) throw new HttpsError("unauthenticated", "login");
+    const pedido = limparTema(request.data?.tema);
+    if (pedido.length < 2) throw new HttpsError("invalid-argument", "tema");
+    const lang = langOf(request.data?.lang);
+    const slug = slugTema(pedido);
+    const db = getDatabase();
+    const log = (extra) =>
+      db
+        .ref("temaIA/log")
+        .push({ uid, pedido, lang, at: Date.now(), ...extra });
+    // Limite de temas por dia, contando também os que vêm do cache. Se falhar, devolve a vez.
+    const usoRef = db.ref(`temaIA/uso/${uid}/${dayKey()}`);
+    const tx = await usoRef.transaction((n) =>
+      (n ?? 0) >= TEMAS_POR_DIA ? undefined : (n ?? 0) + 1,
+    );
+    if (!tx.committed) throw new HttpsError("resource-exhausted", "limite");
+    const restantes = Math.max(0, TEMAS_POR_DIA - (tx.snapshot.val() ?? 0));
+    const giveBack = () => usoRef.transaction((n) => Math.max(0, (n ?? 1) - 1));
+    const cacheRef = db.ref(`temaIA/cache/${lang}/${slug}`);
+    const cached = (await cacheRef.get()).val();
+    if (
+      cached &&
+      Date.now() - (cached.at ?? 0) < CACHE_MS &&
+      (cached.palavras?.length ?? 0) >= MIN_ENTRADAS
+    ) {
+      await log({ tema: cached.tema, cache: true, n: cached.palavras.length });
+      return {
+        tema: cached.tema,
+        aviso: cached.aviso ?? "",
+        palavras: cached.palavras,
+        restantes,
+      };
+    }
+    const t0 = Date.now();
+    let result = null;
+    let tokens = { input: 0, output: 0 };
+    // As palavras curtas (2 e 3 letras, com pista do tema) vêm num pedido à parte, feito junto com o
+    // principal: são elas que fecham a grade. Se falhar, segue só com a lista principal.
+    const curtas = askOpenAI(pedidoCurtas(pedido, lang)).catch((e) => {
+      logger.warn("tema: curtas falhou", { message: String(e?.message ?? e) });
+      return null;
+    });
+    try {
+      // Uma nova tentativa quando a lista vem curta demais para montar grades.
+      for (let attempt = 0; attempt < 2 && !result; attempt++) {
+        const reply = await askOpenAI(pedidoIA(pedido, lang));
+        tokens = {
+          input: tokens.input + reply.input,
+          output: tokens.output + reply.output,
+        };
+        const read = lerResposta(reply.text, lang);
+        if (read && read.palavras.length >= MIN_ENTRADAS) result = read;
+        else
+          logger.warn("tema: lista curta", {
+            pedido,
+            n: read?.palavras.length ?? 0,
+          });
+      }
+    } catch (e) {
+      await giveBack();
+      if (e instanceof HttpsError) throw e;
+      logger.error("tema: falha", { message: String(e?.message ?? e) });
+      throw new HttpsError("unavailable", "ia");
+    }
+    if (!result) {
+      await giveBack();
+      throw new HttpsError("unavailable", "lista");
+    }
+    const extra = await curtas;
+    if (extra) {
+      tokens = {
+        input: tokens.input + extra.input,
+        output: tokens.output + extra.output,
+      };
+      result.palavras = juntarCurtas(
+        result.palavras,
+        lerResposta(extra.text, lang)?.palavras,
+        lang,
+      );
+    }
+    const tema = result.tema || pedido;
+    // Revisão: tira o que estiver fora do tema ou com pista errada. Se falhar, segue sem ela.
+    let removidas = [];
+    try {
+      const rev = await askOpenAI(
+        pedidoRevisao(tema, result.palavras, lang),
+        70_000,
+      );
+      tokens = {
+        input: tokens.input + rev.input,
+        output: tokens.output + rev.output,
+      };
+      const revisada = aplicarRevisao(result.palavras, rev.text);
+      if (revisada) {
+        result.palavras = revisada.palavras;
+        removidas = revisada.removidas;
+      }
+    } catch (e) {
+      logger.warn("tema: revisão falhou", { message: String(e?.message ?? e) });
+    }
+    await cacheRef.set({
+      tema,
+      aviso: result.aviso,
+      palavras: result.palavras,
+      pedido,
+      at: Date.now(),
+    });
+    await log({
+      tema,
+      cache: false,
+      n: result.palavras.length,
+      removidas: removidas.join(" "),
+      seconds: Math.round((Date.now() - t0) / 1000),
+      ...tokens,
+    });
+    logger.info("tema: criado", {
+      pedido,
+      tema,
+      n: result.palavras.length,
+      ...tokens,
+    });
+    return { tema, aviso: result.aviso, palavras: result.palavras, restantes };
+  },
+);

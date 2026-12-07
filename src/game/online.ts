@@ -56,6 +56,11 @@ export interface OnlineRoom {
    */
   grid?: Puzzle;
   /**
+   * Nome do tema quando a grade não é do catálogo (Crie seu tema): o amigo vê o nome sem ter o tema
+   * no aparelho. Nas outras salas o tema sai da grade (`themeOfPuzzle`).
+   */
+  themeName?: string;
+  /**
    * Idioma da grade (o de quem criou a sala). Os dois jogam a mesma grade, então as pistas ficam nesse
    * idioma para os dois; salas antigas não têm e são em português.
    */
@@ -277,6 +282,10 @@ export const pickOnlinePuzzle = (
 /** Tema de uma grade (as da Aventura não têm tema). A sala não guarda o tema: ele sai da grade. */
 export const themeOfPuzzle = (id: string | undefined) =>
   casualThemes.find((t) => t.puzzles.some((p) => p.id === id));
+/** Nome do tema da sala: o que veio nela (tema da IA) ou o do catálogo pela grade. */
+export const roomThemeName = (
+  room: Pick<OnlineRoom, "puzzleId" | "themeName">,
+) => room.themeName ?? themeOfPuzzle(room.puzzleId)?.nome;
 
 /** Sem I, O, 0 e 1: o código é ditado e digitado, não pode confundir. */
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

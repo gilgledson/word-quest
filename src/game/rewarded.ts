@@ -15,8 +15,12 @@ export const REWARDED = {
   maxPerDay: 5,
 } as const;
 
-/** Onde o botão apareceu: card da loja, atalho de quem não tem moedas, fim do duelo. */
-export type RewardedPlace = "home" | "shop" | "shop_short" | "duel_end";
+/**
+ * Onde o botão apareceu: card da loja, atalho de quem não tem moedas, fim do duelo e o tema grátis
+ * do Crie seu tema (esse não paga moedas: libera um tema por dia).
+ */
+export type RewardedPlace =
+  "home" | "shop" | "shop_short" | "duel_end" | "tema_ia";
 
 export interface RewardedState {
   /** Dia (AAAA-MM-DD) da contagem abaixo. */
