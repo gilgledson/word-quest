@@ -66,8 +66,14 @@ export interface VersusState {
 }
 export const economy = {
   hint: 20,
-  /** Moedas ao fim do duelo: vencer e empatar pagam; perder tira (o saldo não fica negativo). */
-  duel: { win: 50, draw: 25, loss: -10 },
+  /** Moedas ao fim do duelo: vencer e empatar pagam; perder não paga nem tira. */
+  duel: { win: 30, draw: 15, loss: 0 },
+  /**
+   * Vitórias pagas por inteiro no dia (data do jogo); a partir daí cada vitória paga `extraWin`,
+   * para quem joga muito não acumular moedas sem fim.
+   */
+  fullWinsPerDay: 10,
+  extraWin: 10,
   /**
    * Estrelas ao vencer, pela parte dos pontos do duelo que foi do jogador: vencer dá 1; com pelo
    * menos `starShare[0]` dos pontos, 2; com `starShare[1]`, 3.
@@ -83,7 +89,7 @@ export const economy = {
   invite: 30,
   inviteMax: 5,
   /** Baús da tela inicial: um a cada 25 palavras descobertas (sem repetir fases); prêmio crescente, em moedas, na ordem de abertura (o último vale para os seguintes). */
-  chest: [50, 75, 100, 125, 150],
+  chest: [30, 45, 60, 80, 100],
   chestWords: 25,
   rackStart: 5,
   rackMax: 5,
@@ -107,7 +113,11 @@ export const economy = {
 export function duelCoins(
   result: "win" | "draw" | "loss",
   online = false,
+  /** Vitórias já pagas hoje antes desta (ver `economy.fullWinsPerDay`). */
+  winsToday = 0,
 ): number {
+  if (result === "win" && winsToday >= economy.fullWinsPerDay)
+    return economy.extraWin;
   return online && result === "loss" ? 0 : economy.duel[result];
 }
 /** Estrelas de uma vitória (0 se não venceu), pela parte dos pontos que o jogador fez. */
@@ -146,6 +156,8 @@ export interface Session {
   letters: Record<string, string>;
   locked: string[];
   claimed: boolean;
+  /** Moedas que o fim desta partida pagou (gravado ao pagar; partidas antigas não têm). */
+  paid?: number;
   tiles: Record<string, Tile>;
   /** Peças ainda não distribuídas (reserva virtual), em ordem de entrega. */
   supply: string[];

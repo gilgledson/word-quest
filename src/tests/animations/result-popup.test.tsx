@@ -46,13 +46,13 @@ describe("Cartão de resultado (bottom sheet)", () => {
     // A melhor palavra saiu do cartão (sobra espaço para o vídeo de dobrar).
     expect(card).not.toHaveTextContent("Melhor palavra");
   });
-  it("derrota: diz quem venceu e quantas moedas saíram, sem próxima fase", () => {
+  it("derrota: diz quem venceu, sem moedas nem próxima fase", () => {
     finish(true);
     const card = sheet()!;
     expect(
       within(card).getByRole("heading", { name: /venceu$/ }),
     ).toBeInTheDocument();
-    expect(card).toHaveTextContent(`−${-economy.duel.loss} moedas`);
+    expect(card).not.toHaveTextContent("moedas");
     expect(
       within(card).queryByRole("link", { name: /Próxima fase/ }),
     ).toBeNull();

@@ -3,7 +3,7 @@
  * longo de 7 dias seguidos. Pular um dia volta ao dia 1; depois do 7º o ciclo recomeça. As datas
  * são as do jogo (`today()`, fuso de São Paulo), no formato AAAA-MM-DD.
  */
-export const LOGIN_REWARDS = [20, 30, 40, 50, 60, 80, 150] as const;
+export const LOGIN_REWARDS = [10, 15, 20, 25, 30, 40, 100] as const;
 
 export interface LoginRewardState {
   /** Último dia em que a recompensa foi pega. */

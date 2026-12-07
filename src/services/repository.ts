@@ -105,6 +105,8 @@ export interface Player {
   achievements: string[];
   /** Vitórias sem nenhuma letra errada (alimenta a conquista "Mão certeira"). */
   cleanWins: number;
+  /** Vitórias de duelo pagas no dia do jogo (`date`), para o limite de vitórias cheias (ver `economy.fullWinsPerDay`). */
+  paidWins?: { date: string; count: number };
   /** Torre das Palavras (game/tower): maior andar vencido, tentativas no atual e a semente da ordem. */
   tower?: TowerState;
   /** Tentativas em cada fase da Aventura (id da fase → quantas vezes começou), para a medição. */

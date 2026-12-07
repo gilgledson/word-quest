@@ -107,11 +107,11 @@ afterEach(() => {
 const flagOff = () => vi.stubEnv("VITE_REWARDED_ADS", "0");
 
 describe("Regra do vídeo premiado", () => {
-  it("30 moedas por vídeo e até 5 por dia", () => {
-    expect(REWARDED).toEqual({ coins: 30, maxPerDay: 5 });
+  it("50 moedas por vídeo e até 5 por dia", () => {
+    expect(REWARDED).toEqual({ coins: 50, maxPerDay: 5 });
     let p = base(10);
     for (let i = 0; i < 5; i++) p = creditVideo(p, D1);
-    expect(p.coins).toBe(10 + 5 * 30);
+    expect(p.coins).toBe(10 + 5 * 50);
     expect(videosLeft(p.rewarded, D1)).toBe(0);
     // O sexto do dia não paga nem conta.
     expect(creditVideo(p, D1)).toBe(p);
@@ -122,7 +122,7 @@ describe("Regra do vídeo premiado", () => {
     expect(videosLeft(p.rewarded, D2)).toBe(5);
     p = creditVideo(p, D2);
     expect(p.rewarded).toEqual({ date: D2, count: 1 });
-    expect(p.coins).toBe(6 * 30);
+    expect(p.coins).toBe(6 * 50);
   });
   it("moedas inválidas não creditam", () => {
     const p = base(5);
@@ -390,7 +390,7 @@ describe("Botões na loja", () => {
     setAdDriver(fakeDriver());
     usePlayer.setState({ player: base(100) });
     renderShop();
-    await screen.findByRole("button", { name: /Assistir vídeo: \+30/ });
+    await screen.findByRole("button", { name: /Assistir vídeo: \+50/ });
     expect(
       screen.getByRole("heading", { name: "Moedas grátis" }),
     ).toBeVisible();
@@ -402,7 +402,7 @@ describe("Botões na loja", () => {
     setAdDriver(fakeDriver({ earned: true }));
     renderShop();
     const watch = await screen.findByRole("button", {
-      name: /Assistir vídeo: \+30/,
+      name: /Assistir vídeo: \+50/,
     });
     expect(screen.getByRole("heading", { name: "Sem moedas?" })).toBeVisible();
     // Um botão só (nada de linha a mais em cada item).
@@ -413,12 +413,12 @@ describe("Botões na loja", () => {
     await act(async () => {
       fireEvent.click(watch);
     });
-    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(30));
+    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(50));
     expect(events("rewarded_earned")[0].params).toEqual({
       place: "shop_short",
-      coins: 30,
+      coins: 50,
     });
-    expect(screen.getByText(/\+30 moedas! Obrigado/)).toBeInTheDocument();
+    expect(screen.getByText(/\+50 moedas! Obrigado/)).toBeInTheDocument();
     expect(await screen.findByText(/restam 4 hoje/)).toBeInTheDocument();
   });
   it("some quando o limite do dia acaba", async () => {
@@ -467,7 +467,7 @@ describe("Banner do vídeo na tela inicial (quando cabe)", () => {
     setAdDriver(fakeDriver({ earned: true }));
     const { container } = renderHome();
     const watch = await screen.findByRole("button", {
-      name: /Assistir vídeo: \+30/,
+      name: /Assistir vídeo: \+50/,
     });
     expect(watch).toHaveTextContent("Assistir");
     expect(container.querySelector(".home-video-card.measuring")).toBeNull();
@@ -476,8 +476,8 @@ describe("Banner do vídeo na tela inicial (quando cabe)", () => {
     await act(async () => {
       fireEvent.click(watch);
     });
-    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(30));
-    expect(await screen.findByRole("status")).toHaveTextContent("+30 moedas!");
+    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(50));
+    expect(await screen.findByRole("status")).toHaveTextContent("+50 moedas!");
   });
   it("enquanto o vídeo carrega, o banner aparece em shimmer no lugar dele", async () => {
     fakeLayout(560);
@@ -499,7 +499,7 @@ describe("Banner do vídeo na tela inicial (quando cabe)", () => {
     expect(container.querySelector(".home-video-fab")).toBeNull();
     await act(async () => loaded(true));
     expect(
-      await screen.findByRole("button", { name: /Assistir vídeo: \+30/ }),
+      await screen.findByRole("button", { name: /Assistir vídeo: \+50/ }),
     ).toBeInTheDocument();
     expect(
       container.querySelector(".home-video-card.video-loading"),
@@ -549,7 +549,7 @@ describe("Banner do vídeo na tela inicial (quando cabe)", () => {
       await act(async () => loaded(true));
       expect(league).not.toHaveAttribute("aria-busy");
       expect(
-        await screen.findByRole("button", { name: /Assistir vídeo: \+30/ }),
+        await screen.findByRole("button", { name: /Assistir vídeo: \+50/ }),
       ).toBeInTheDocument();
     } finally {
       setLeagueBackend(undefined);
@@ -587,7 +587,7 @@ describe("Banner do vídeo na tela inicial (quando cabe)", () => {
       expect(
         await screen.findByRole("region", { name: "Oferta de início" }),
       ).toBeTruthy();
-      await screen.findByRole("button", { name: /Assistir vídeo: \+30/ });
+      await screen.findByRole("button", { name: /Assistir vídeo: \+50/ });
       expect(container.querySelector(".home-video-fab")).not.toBeNull();
       expect(
         screen.queryByRole("region", { name: "Ganhe moedas grátis" }),
@@ -601,7 +601,7 @@ describe("Banner do vídeo na tela inicial (quando cabe)", () => {
     flagOn();
     setAdDriver(fakeDriver());
     const { container } = renderHome();
-    await screen.findByRole("button", { name: /Assistir vídeo: \+30/ });
+    await screen.findByRole("button", { name: /Assistir vídeo: \+50/ });
     expect(
       container.querySelector(".home-video-card.measuring"),
     ).not.toBeNull();
@@ -628,24 +628,24 @@ describe("Botão flutuante do vídeo na tela inicial", () => {
     await act(async () => {});
     expect(container.querySelector("main")).toBeEmptyDOMElement();
   });
-  it("com vídeo pronto: '+30' credita (place home) e o balão avisa", async () => {
+  it("com vídeo pronto: '+50' credita (place home) e o balão avisa", async () => {
     flagOn();
     setAdDriver(fakeDriver({ earned: true }));
     renderButton();
     const watch = await screen.findByRole("button", {
-      name: /Assistir vídeo: \+30/,
+      name: /Assistir vídeo: \+50/,
     });
-    expect(watch).toHaveTextContent("+30");
+    expect(watch).toHaveTextContent("+50");
     expect(events("rewarded_offer_shown")[0].params).toEqual({ place: "home" });
     await act(async () => {
       fireEvent.click(watch);
     });
-    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(30));
+    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(50));
     expect(events("rewarded_earned")[0].params).toEqual({
       place: "home",
-      coins: 30,
+      coins: 50,
     });
-    expect(await screen.findByRole("status")).toHaveTextContent("+30 moedas!");
+    expect(await screen.findByRole("status")).toHaveTextContent("+50 moedas!");
   });
   it("solto em qualquer ponto, gruda na borda mais perto, longe do topo e da barra", () => {
     expect(dropSpot(50, 400, 360, 800)).toEqual({ side: "left", y: 0.5 });
@@ -685,7 +685,7 @@ describe("Botão flutuante do vídeo na tela inicial", () => {
     setAdDriver(fakeDriver({ earned: true }));
     const { container } = renderButton();
     const watch = await screen.findByRole("button", {
-      name: /Assistir vídeo: \+30/,
+      name: /Assistir vídeo: \+50/,
     });
     const fab = container.querySelector<HTMLElement>(".home-video-fab")!;
     expect(fab).toHaveClass("left");
@@ -716,13 +716,13 @@ describe("Quanto o fim do duelo pode dobrar", () => {
     unpaid: true,
     tutorial: false,
   };
-  it("Aventura e Casual: o que o duelo pagou (vitória 50, empate 25)", () => {
-    expect(doubleableCoins(base)).toBe(50);
-    expect(doubleableCoins({ ...base, result: "draw" })).toBe(25);
+  it("Aventura e Casual: o que o duelo pagou (vitória 30, empate 15)", () => {
+    expect(doubleableCoins(base)).toBe(30);
+    expect(doubleableCoins({ ...base, result: "draw" })).toBe(15);
   });
   it("duelo ao vivo (pessoa ou rival da busca) também dobra", () => {
-    expect(doubleableCoins({ ...base, online: true })).toBe(50);
-    expect(doubleableCoins({ ...base, online: true, result: "draw" })).toBe(25);
+    expect(doubleableCoins({ ...base, online: true })).toBe(30);
+    expect(doubleableCoins({ ...base, online: true, result: "draw" })).toBe(15);
   });
   it("derrota não oferece vídeo (não pagou, ou tirou moedas)", () => {
     expect(doubleableCoins({ ...base, result: "loss" })).toBe(0);

@@ -523,6 +523,7 @@ export function Duel({
           online: !!online,
           unpaid: pay.key === sessionKey && pay.unpaid,
           tutorial: pay.tutorial,
+          paid: session.paid,
         }),
       );
       reach("first_duel_end", {
@@ -1729,11 +1730,12 @@ export function Duel({
           moodKey={reaction.key}
           scores={session.scores}
           coins={
-            daily
+            session.paid ??
+            (daily
               ? winner === "win"
                 ? economy.daily
                 : 0
-              : duelCoins(winner, !!online)
+              : duelCoins(winner, !!online))
           }
           stars={
             !daily && !casual && winner === "win"

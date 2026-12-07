@@ -56,7 +56,7 @@ const player = () => usePlayer.getState().player;
 
 describe("regras do baú", () => {
   it("um baú a cada 25 palavras, com prêmio crescente que se repete no fim", () => {
-    expect(economy.chest).toEqual([50, 75, 100, 125, 150]);
+    expect(economy.chest).toEqual([30, 45, 60, 80, 100]);
     expect(economy.chestWords).toBe(25);
     expect([0, 24, 25, 49, 50, 125, 250].map(chestsEarned)).toEqual([
       0, 0, 1, 1, 2, 5, 10,
@@ -65,7 +65,7 @@ describe("regras do baú", () => {
     expect(chestsReady(50, 2)).toBe(0);
     expect(chestsReady(10, 5)).toBe(0);
     expect([0, 1, 2, 3, 4, 5, 9].map(chestPrize)).toEqual([
-      50, 75, 100, 125, 150, 150, 150,
+      30, 45, 60, 80, 100, 100, 100,
     ]);
   });
   it("palavras que faltam para o próximo baú", () => {
@@ -90,12 +90,12 @@ describe("baú na tela inicial", () => {
     open(25);
     expect(screen.getByText("Baú pronto! Toque nele")).toBeInTheDocument();
     expect(chestButton()).toBeEnabled();
-    expect(chestButton()).toHaveAccessibleName("Abrir baú: 50 moedas");
+    expect(chestButton()).toHaveAccessibleName("Abrir baú: 30 moedas");
     const before = player().coins;
     fireEvent.click(chestButton());
     const dialog = screen.getByRole("dialog", { name: "Baú aberto" });
-    expect(dialog).toHaveTextContent("+50 moedas");
-    expect(player().coins).toBe(before + 50);
+    expect(dialog).toHaveTextContent("+30 moedas");
+    expect(player().coins).toBe(before + 30);
     expect(player().chestsOpened).toBe(1);
     fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -112,12 +112,12 @@ describe("baú na tela inicial", () => {
     expect(player().coins).toBe(coins);
     expect(player().chestsOpened).toBe(1);
   });
-  it("o prêmio cresce a cada baú: o segundo vale 75 moedas", () => {
+  it("o prêmio cresce a cada baú: o segundo vale 45 moedas", () => {
     open(50, { chestsOpened: 1 });
-    expect(chestButton()).toHaveAccessibleName("Abrir baú: 75 moedas");
+    expect(chestButton()).toHaveAccessibleName("Abrir baú: 45 moedas");
     const before = player().coins;
     fireEvent.click(chestButton());
-    expect(player().coins).toBe(before + 75);
+    expect(player().coins).toBe(before + 45);
     expect(player().chestsOpened).toBe(2);
   });
   it("vários baús prontos: mostra a quantidade e abre um por vez", () => {
@@ -129,9 +129,9 @@ describe("baú na tela inicial", () => {
     expect(chestButton()).toBeEnabled();
     expect(screen.getByText("Baú pronto! Toque nele")).toBeInTheDocument();
   });
-  it("depois do quinto baú o prêmio segue em 150 e os baús continuam", () => {
+  it("depois do quinto baú o prêmio segue em 100 e os baús continuam", () => {
     open(150, { chestsOpened: 5 });
-    expect(chestButton()).toHaveAccessibleName("Abrir baú: 150 moedas");
+    expect(chestButton()).toHaveAccessibleName("Abrir baú: 100 moedas");
     act(() => void fireEvent.click(chestButton()));
     expect(player().chestsOpened).toBe(6);
   });
