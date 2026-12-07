@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import {
@@ -420,7 +421,7 @@ function MyMatches() {
                   ?
                 </em>
               )}
-              <span>
+              <span {...CLARITY_MASK}>
                 <b>
                   {m.rival
                     ? rivalProfile(m.rival).name
@@ -511,7 +512,7 @@ function RulesPreview({
   const short = coins < bet;
   return (
     <div className="online-preview">
-      <h2>{T.matchOf(room.host.name)}</h2>
+      <h2 {...CLARITY_MASK}>{T.matchOf(room.host.name)}</h2>
       <RulesSummary room={room} />
       {roomLang(room) !== lang() && (
         <p className="online-hint">{T.otherLang(T.langName[roomLang(room)])}</p>

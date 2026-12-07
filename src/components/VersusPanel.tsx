@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { WifiOff } from "lucide-react";
@@ -95,7 +96,9 @@ export function VersusPanel({
         </span>
       )}
       <span className="duelist-info">
-        <span className="duelist-name">{s.name}</span>
+        <span className="duelist-name" {...CLARITY_MASK}>
+          {s.name}
+        </span>
         <span
           key={glow?.owner === who ? glow.key : undefined}
           className={`duelist-score ${glow?.owner === who ? "glow" : ""}`}

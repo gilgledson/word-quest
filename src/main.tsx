@@ -65,6 +65,8 @@ const PuzzlePage = lazy(() =>
 import { usePlayer } from "./stores/player";
 import { watchCoins } from "./services/coinFlow";
 import { lang, setLang } from "./i18n";
+import { startClarity } from "./services/clarity";
+import { reached } from "./game/funnel";
 import { shellT } from "./i18n/screens";
 import { refreshContent, startContent } from "./content/content";
 import {
@@ -181,6 +183,14 @@ function App() {
     // O app abriu e carregou o progresso: esta versão do pacote está boa (senão o plugin a desfaz).
     void confirmBundle();
     trackAppReady(bundleVersion());
+    // Gravação de sessão (só no Android com o plugin): etiquetas para achar os novatos no painel.
+    startClarity({
+      lang: lang(),
+      bundle: bundleVersion(),
+      novato: reached(usePlayer.getState().player, "first_duel_end")
+        ? "nao"
+        : "sim",
+    });
     // Novidades do servidor (conteúdo e versão do app) ficam para a próxima abertura; a
     // conferência espera o app assentar.
     const t = window.setTimeout(() => {

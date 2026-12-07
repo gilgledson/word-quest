@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
@@ -184,7 +185,7 @@ export function PlayerProfilePage() {
               />
             </span>
             <div className="player-id">
-              <h2>{name}</h2>
+              <h2 {...CLARITY_MASK}>{name}</h2>
               {profile && (
                 <span className="player-league">
                   <img
