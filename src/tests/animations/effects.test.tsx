@@ -175,7 +175,7 @@ describe("Feedback das jogadas", () => {
     expect(wordFx().some((w) => w.classList.contains("assisted"))).toBe(false);
     advance(1500);
     expect(document.querySelector(".fx-star")).toBeNull();
-    expect(usePlayer.getState().player.coins).toBe(before - economy.hint);
+    expect(usePlayer.getState().player.coins).toBe(before - economy.hint[0]);
   });
   it("Trocar: as peças trocadas saem do banco com animação própria", () => {
     const sc = crossScenario();

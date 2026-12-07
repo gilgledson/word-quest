@@ -65,7 +65,11 @@ export interface VersusState {
   rounds?: number;
 }
 export const economy = {
-  hint: 20,
+  /**
+   * Preço de cada Dica na mesma partida, na ordem (a 1ª é barata para quem travou; as seguintes
+   * dobram). O tamanho da lista é o limite de dicas por partida.
+   */
+  hint: [20, 40, 80] as readonly number[],
   /** Moedas ao fim do duelo: vencer e empatar pagam; perder não paga nem tira. */
   duel: { win: 30, draw: 15, loss: 0 },
   /**
@@ -120,6 +124,10 @@ export function duelCoins(
     return economy.extraWin;
   return online && result === "loss" ? 0 : economy.duel[result];
 }
+/** Preço da próxima Dica nesta partida; `undefined` quando o limite acabou. */
+export function hintCost(s: Pick<Session, "hints">): number | undefined {
+  return economy.hint[s.hints ?? 0];
+}
 /** Estrelas de uma vitória (0 se não venceu), pela parte dos pontos que o jogador fez. */
 export function duelStars(scores: Record<Owner, number>) {
   const { p, ai } = scores;
@@ -167,8 +175,10 @@ export interface Session {
   history: string[];
   /** Quem confirmou cada casa. */
   owners: Record<string, Owner>;
-  /** Casas travadas pela Dica (pontuam para o jogador, mas contam como ajuda). */
+  /** Casas colocadas pela Dica: ao confirmar não pontuam nem fecham palavra com bônus. */
   hinted?: string[];
+  /** Dicas já usadas nesta partida (preço crescente e limite em `economy.hint`). */
+  hints?: number;
   scores: Record<Owner, number>;
   /** Letras que o jogador confirmou no lugar errado nesta partida. */
   misses?: number;

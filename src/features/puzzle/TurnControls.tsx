@@ -28,6 +28,8 @@ interface Props {
   onSwap: () => void;
   onConfirm: () => void;
   onHint: () => void;
+  /** Preço da próxima Dica; `null` quando as dicas da partida acabaram. */
+  hintCost?: number | null;
   /** Usos de itens da loja no inventário (contador no botão "Loja"). */
   itemsCount?: number;
   /** Mostra o botão redondo "Loja" ao lado do banco (fora do tutorial): compra e usa itens. */
@@ -55,6 +57,7 @@ export function TurnControls({
   onSwap,
   onConfirm,
   onHint,
+  hintCost = economy.hint[0],
   itemsCount = 0,
   showItems = itemsCount > 0,
   onItems,
@@ -154,13 +157,14 @@ export function TurnControls({
         </motion.button>
         <button
           className={hinting ? "fx-hint-btn" : ""}
-          disabled={!mine || toolsLocked}
+          disabled={!mine || toolsLocked || hintCost === null}
           onClick={onHint}
           aria-label={MT.hintButton}
+          title={hintCost === null ? MT.hintLimit : MT.hintLabel(hintCost)}
           data-hint-button=""
         >
           <Lightbulb />
-          {MT.hintButton} <span>{economy.hint} ◉</span>
+          {MT.hintButton} {hintCost !== null && <span>{hintCost} ◉</span>}
         </button>
       </div>
     </>

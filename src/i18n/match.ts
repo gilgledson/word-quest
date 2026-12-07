@@ -51,7 +51,7 @@ export const MT = texts({
     vowelAdded: (letter: string) => `A vogal ${letter} chegou ao seu banco.`,
     noHint: "Nenhuma das suas letras serve para uma dica agora.",
     hintPlaced:
-      "Dica colocou uma letra sua. Confirme com ✓ quando terminar a jogada.",
+      "Dica colocou uma letra sua (ela não vale ponto). Confirme com ✓ quando terminar a jogada.",
     noSwap: "Não há letras diferentes e úteis para trocar.",
     swapped: "Letras trocadas. Boa sorte!",
     timeUp: (m: string) => `Tempo esgotado. ${m}`,
@@ -109,6 +109,8 @@ export const MT = texts({
     onePerTurn: "1 por vez",
     pass: "Passar a vez",
     hintButton: "Dica",
+    hintLabel: (n: number) => `Dica por ${n} moedas`,
+    hintLimit: "As 3 dicas desta partida já foram usadas.",
     // Troca (SwapDialog)
     swapTitle: "Trocar letras",
     swapRules: (max: number, prices: string) =>
@@ -225,7 +227,7 @@ export const MT = texts({
     vowelAdded: (letter: string) => `The vowel ${letter} is on your rack.`,
     noHint: "None of your letters fit a hint right now.",
     hintPlaced:
-      "Hint placed one of your letters. Tap ✓ when your move is ready.",
+      "Hint placed one of your letters (it scores no points). Tap ✓ when your move is ready.",
     noSwap: "No new useful letters to swap for.",
     swapped: "Letters swapped. Good luck!",
     timeUp: (m: string) => `Time's up. ${m}`,
@@ -281,6 +283,8 @@ export const MT = texts({
     onePerTurn: "1 per turn",
     pass: "Pass",
     hintButton: "Hint",
+    hintLabel: (n: number) => `Hint for ${n} coins`,
+    hintLimit: "You've used all 3 hints in this match.",
     swapTitle: "Swap letters",
     swapRules: (max: number, prices: string) =>
       `Up to ${max} tiles: ${prices} coins. You get new letters and keep your turn.`,
@@ -391,7 +395,7 @@ export const MT = texts({
     vowelAdded: (letter: string) => `La vocal ${letter} llegó a tu atril.`,
     noHint: "Ninguna de tus letras sirve para una ayuda ahora.",
     hintPlaced:
-      "La ayuda colocó una de tus letras. Confirma con ✓ cuando termines tu jugada.",
+      "La ayuda colocó una de tus letras (no suma puntos). Confirma con ✓ cuando termines tu jugada.",
     noSwap: "No hay letras nuevas y útiles para cambiar.",
     swapped: "Letras cambiadas. ¡Buena suerte!",
     timeUp: (m: string) => `Se acabó el tiempo. ${m}`,
@@ -447,6 +451,8 @@ export const MT = texts({
     onePerTurn: "1 por turno",
     pass: "Pasar turno",
     hintButton: "Ayuda",
+    hintLabel: (n: number) => `Ayuda por ${n} monedas`,
+    hintLimit: "Ya usaste las 3 ayudas de esta partida.",
     swapTitle: "Cambiar letras",
     swapRules: (max: number, prices: string) =>
       `Hasta ${max} fichas: ${prices} monedas. Recibes letras nuevas y sigues en tu turno.`,
