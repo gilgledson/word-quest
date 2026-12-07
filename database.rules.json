@@ -42,6 +42,9 @@
           "$other": {
             ".validate": false
           }
+        },
+        "themeName": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
         }
       },
       ".indexOn": ["status"]
@@ -280,6 +283,43 @@
           },
           "$other": {
             ".validate": false
+          }
+        }
+      }
+    },
+    "temaIA": {
+      "denuncias": {
+        "$uid": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists()",
+            ".validate": "newData.hasChildren(['tema', 'pedido', 'motivo', 'lang', 'at']) && newData.child('at').val() === now",
+            "tema": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "pedido": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "motivo": {
+              ".validate": "newData.isString() && newData.val().matches(/^(errada|impropria|outro)$/)"
+            },
+            "texto": {
+              ".validate": "newData.isString() && newData.val().length <= 300"
+            },
+            "puzzleId": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "palavras": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "lang": {
+              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         }
       }

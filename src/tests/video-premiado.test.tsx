@@ -48,6 +48,7 @@ import {
 } from "../services/rewardedAds";
 import { initialPlayer, type Player } from "../services/repository";
 import { usePlayer } from "../stores/player";
+import { useTemasIA } from "../services/temaIA";
 import { LeagueHomeCard, refreshLeague, useLeague } from "../features/League";
 import { setLeagueBackend, type LeagueBackend } from "../services/league";
 import {
@@ -98,6 +99,8 @@ beforeEach(() => {
   localStorage.removeItem(DEV_FLAG_KEY);
   setAdDriver(undefined);
   usePlayer.setState({ player: base(0), ready: true });
+  // o banner do "Crie seu tema" tomaria o lugar do vídeo na tela inicial
+  useTemasIA.setState({ homeVisto: true });
 });
 afterEach(() => {
   cleanup();

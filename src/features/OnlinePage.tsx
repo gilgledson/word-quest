@@ -28,6 +28,7 @@ import {
   MailOpen,
   Search,
   Share2,
+  Sparkles,
   Swords,
   Timer,
   Users,
@@ -67,6 +68,7 @@ import {
   newCode,
   roomPuzzle,
   pickOnlinePuzzle,
+  roomThemeName,
   rivalProfile,
   rivalSeat,
   roleOf,
@@ -106,6 +108,9 @@ import {
 import { CoinIcon } from "../components/CoinIcon";
 import { RecaptchaNotice } from "../components/RecaptchaNotice";
 import { BoardSizePicker } from "./BoardSizePicker";
+import { gradeParaJogar, temasDoIdioma, useTemasIA } from "../services/temaIA";
+import { TEMA_IA_SIZES, type TemaIASize } from "../game/temaIA";
+import { temaIAT } from "../i18n/temaIA";
 import { Choices } from "./Choices";
 import { onlineText as T } from "../i18n/online";
 import { lang } from "../i18n";
@@ -146,6 +151,8 @@ export function OnlineLobby() {
   const [code, setCode] = useState("");
   const [mode, setMode] = useState<"criar" | "entrar">("criar");
   const [theme, setTheme] = useState(SURPRISE_THEME);
+  // Temas criados com a IA (Crie seu tema) entram na lista com o id "ia:<tema>".
+  const temasIA = temasDoIdioma(useTemasIA((s) => s.temas));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<OnlineRoom | null>(null);
@@ -281,12 +288,32 @@ export function OnlineLobby() {
                     {t.nome.split(" ")[0]}
                   </button>
                 ))}
+                {temasIA.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={theme === `ia:${t.id}`}
+                    aria-label={`${temaIAT.friendThemeOption}: ${t.nome}`}
+                    className={theme === `ia:${t.id}` ? "selected" : ""}
+                    onClick={() => setTheme(`ia:${t.id}`)}
+                  >
+                    <span className="online-theme-art tema-ia-art">
+                      <Sparkles size={28} aria-hidden="true" />
+                    </span>
+                    {t.nome.split(" ")[0]}
+                  </button>
+                ))}
               </div>
               <button
                 type="button"
                 className="button primary"
                 onClick={() =>
-                  navigate(`/online/nova?tema=${encodeURIComponent(theme)}`)
+                  navigate(
+                    theme.startsWith("ia:")
+                      ? `/online/nova?temaIA=${encodeURIComponent(theme.slice(3))}`
+                      : `/online/nova?tema=${encodeURIComponent(theme)}`,
+                  )
                 }
               >
                 {T.setupMatch} <ArrowRight size={20} aria-hidden="true" />
@@ -432,7 +459,7 @@ function RulesSummary({
   return (
     <ul className="online-rules" aria-label={T.rulesAria}>
       <li>
-        {T.themeLabel} <b>{themeOfPuzzle(room.puzzleId)?.nome ?? T.surprise}</b>
+        {T.themeLabel} <b>{roomThemeName(room) ?? T.surprise}</b>
       </li>
       {size && (
         <li>
@@ -517,6 +544,12 @@ export function OnlineSetup() {
   const navigate = useNavigate();
   const [search] = useSearchParams();
   const chosenTheme = search.get("tema") ?? SURPRISE_THEME;
+  // Tema criado com a IA: a grade é montada no aparelho e vai inteira na sala (o amigo não precisa
+  // ter o tema). Só 6×6 e 7×7.
+  const temaIA = useTemasIA((s) =>
+    s.temas.find((t) => t.id === search.get("temaIA")),
+  );
+  const [boardIA, setBoardIA] = useState<TemaIASize>("6x6");
   // Desafio direto (do perfil de outro jogador): só ele pode entrar na sala.
   const inviteUid = search.get("desafio")?.trim() || undefined;
   const inviteName = (search.get("nome")?.trim() || "?").slice(0, 30);
@@ -534,7 +567,9 @@ export function OnlineSetup() {
   );
   const theme = themeFits ? chosenTheme : SURPRISE_THEME;
   const themeName =
-    onlineThemes().find((t) => t.id === theme)?.nome ?? T.surprise;
+    temaIA?.nome ??
+    onlineThemes().find((t) => t.id === theme)?.nome ??
+    T.surprise;
   // Por turnos: sem relógio por jogada (vale o prazo de 48 h, igual para todas as salas).
   const turnSeconds = 0;
   const [bet, setBet] = useState(0);
@@ -564,7 +599,18 @@ export function OnlineSetup() {
         inviteUid && inviteUid !== uid
           ? { uid: inviteUid, name: inviteName }
           : undefined;
-      const puzzle = pickOnlinePuzzle(theme, Math.random, board);
+      const iaGrid = temaIA ? gradeParaJogar(temaIA.id, boardIA) : undefined;
+      if (temaIA && !iaGrid) {
+        setError(temaIAT.errGrid);
+        return;
+      }
+      const puzzle =
+        (iaGrid &&
+          useTemasIA
+            .getState()
+            .temas.find((t) => t.id === temaIA?.id)
+            ?.grades.find((g) => g.id === iaGrid)) ||
+        pickOnlinePuzzle(theme, Math.random, board);
       // O código é sorteado; se já existir uma sala com ele, sorteia outro.
       for (let attempt = 0; attempt < 5; attempt++) {
         const fresh = newCode();
@@ -572,6 +618,7 @@ export function OnlineSetup() {
           code: fresh,
           puzzleId: puzzle.id,
           grid: puzzle,
+          ...(temaIA ? { themeName: temaIA.nome } : {}),
           lang: lang(),
           host: seatOf(uid, player),
           status: "waiting",
@@ -588,8 +635,10 @@ export function OnlineSetup() {
           return { ...p, sessions };
         });
         track("online_room_created", {
-          theme: themeOfPuzzle(puzzle.id)?.id ?? "aventura",
-          theme_choice: chosenTheme,
+          theme: temaIA
+            ? "tema_ia"
+            : (themeOfPuzzle(puzzle.id)?.id ?? "aventura"),
+          theme_choice: temaIA ? "tema_ia" : chosenTheme,
           board: sizeOf(puzzle) ?? board,
           turn_seconds: turnSeconds,
           bet,
@@ -636,7 +685,15 @@ export function OnlineSetup() {
             </>
           )}
         </p>
-        <BoardSizePicker value={board} onChange={setBoard} />
+        {temaIA ? (
+          <BoardSizePicker
+            value={boardIA}
+            onChange={(s) => setBoardIA(s as TemaIASize)}
+            only={TEMA_IA_SIZES.map((s) => s.id)}
+          />
+        ) : (
+          <BoardSizePicker value={board} onChange={setBoard} />
+        )}
         <Choices
           title={T.bet}
           options={BET_OPTIONS}
@@ -1059,6 +1116,7 @@ function LiveMatch({ code }: { code: string }) {
           puzzle,
           backTo: "/online",
           theme: undefined,
+          temaIA: undefined,
           botLevel: "medio",
           engine,
           // Duelo ao vivo não tem tutorial.
@@ -1405,6 +1463,7 @@ function BotMatch({ code, room }: { code: string; room: BotRoom }) {
           puzzle,
           backTo: "/online",
           theme: undefined,
+          temaIA: undefined,
           botLevel: session.versus.level,
           engine,
           guidedWord: undefined,

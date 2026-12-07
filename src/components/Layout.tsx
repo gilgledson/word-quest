@@ -39,6 +39,7 @@ import { claimableCount } from "../game/achievements";
 import { shellT as t } from "../i18n/screens";
 import { logoSrc } from "../i18n";
 import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
+import { TemaIABanner } from "../features/TemaIAPage";
 import { PremiumHost } from "../features/Premium";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
@@ -195,6 +196,9 @@ export function Layout() {
       )}
       <MatchesWatcher />
       <InboxWatcher />
+      <TemaIABanner
+        hidden={playing || map || pathname.startsWith("/casual/tema")}
+      />
       <ResumeMatchToast
         code={activeOnline}
         visible={!playing && !map}

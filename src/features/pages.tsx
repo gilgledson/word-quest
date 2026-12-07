@@ -45,7 +45,10 @@ import {
   Backpack,
   Languages,
   MessageCircleHeart,
+  WandSparkles,
 } from "lucide-react";
+import { temaIAT } from "../i18n/temaIA";
+import { temaIAAvailable } from "../services/temaIA";
 import {
   achievementStatus,
   claimAchievement,
@@ -373,6 +376,18 @@ export function Casual() {
         <h1>{casualT.title}</h1>
         <p>{casualT.sub}</p>
       </div>
+      {temaIAAvailable() && (
+        <Link className="tema-ia-entry" to="/casual/tema">
+          <span className="tema-ia-entry-icon" aria-hidden="true">
+            <WandSparkles size={26} />
+          </span>
+          <span>
+            <b>{temaIAT.entry}</b>
+            <small>{temaIAT.entrySub}</small>
+          </span>
+          <ArrowRight size={20} aria-hidden="true" />
+        </Link>
+      )}
       <Deck
         className="theme-deck"
         label={casualT.themes}
