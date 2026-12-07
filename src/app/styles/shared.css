@@ -4225,21 +4225,6 @@ small.offer-timer svg {
   line-height: 1.15;
   text-align: center;
 }
-/* Ramos em pé dos dois lados da fita (o desenho é o esquerdo; o direito é espelhado). */
-.plus-laurel {
-  position: absolute;
-  top: 14px;
-  width: 38px;
-  height: 80px;
-  object-fit: contain;
-}
-.plus-laurel.left {
-  left: -38px;
-}
-.plus-laurel.right {
-  right: -38px;
-  transform: scaleX(-1);
-}
 .plus-tag {
   display: inline-flex;
   align-items: center;
@@ -4285,21 +4270,12 @@ small.offer-timer svg {
   top: -10px;
   left: 14px;
 }
-.plus-card-art {
-  width: 96px;
-  height: 66px;
+.plus-card-banner {
+  width: min(320px, 100%);
+  aspect-ratio: 640 / 368;
+  margin-top: 6px;
   object-fit: contain;
-  filter: drop-shadow(0 6px 8px #1d0b3d80);
-}
-.plus-card .plus-title {
-  margin-top: -14px;
-}
-.plus-card .plus-ribbon {
-  width: min(250px, 66vw);
-  font-size: 20px;
-}
-.plus-card .plus-scroll {
-  width: min(244px, 64vw);
+  filter: drop-shadow(0 6px 8px #1d0b3d66);
 }
 .plus-card-cta {
   margin-top: 2px;

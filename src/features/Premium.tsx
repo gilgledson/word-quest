@@ -20,7 +20,7 @@ import {
   type PlusPlan,
 } from "../game/premium";
 import { premiumT as t } from "../i18n/screens";
-import { locale } from "../i18n";
+import { lang, locale } from "../i18n";
 import {
   buyPremium,
   closePremium,
@@ -67,23 +67,12 @@ const Art = ({ name, className }: { name: string; className: string }) => (
 );
 
 /**
- * Título do Plus: a fita roxa com o nome e o pergaminho com a frase embaixo (artes do ChatGPT,
- * docs/referencias/plus-fita-chatgpt.png; o texto é do app, por cima). Com `laurels`, ramos de
- * louro dos dois lados.
+ * Título do Plus na folha: a fita roxa com o nome e o pergaminho com a frase embaixo (artes do
+ * ChatGPT, docs/referencias/plus-fita-chatgpt.png; o texto é do app, por cima).
  */
-function PlusTitle({
-  title,
-  sub,
-  laurels,
-}: {
-  title: string;
-  sub: string;
-  laurels?: boolean;
-}) {
+function PlusTitle({ title, sub }: { title: string; sub: string }) {
   return (
     <span className="plus-title">
-      {laurels && <Art name="louro" className="plus-laurel left" />}
-      {laurels && <Art name="louro" className="plus-laurel right" />}
       <span className="plus-ribbon">{title}</span>
       <span className="plus-scroll">{sub}</span>
     </span>
@@ -117,8 +106,8 @@ export function PremiumShopCard() {
         <Art name="coroa" className="plus-tag-icon" />
         {t.newTag}
       </span>
-      <Art name="plus-coroa" className="plus-card-art" />
-      <PlusTitle title={t.shopTitle} sub={t.shopSub} laurels />
+      {/* Banner inteiro desenhado no ChatGPT, com o texto já na arte (um por idioma). */}
+      <Art name={`banner-${lang()}`} className="plus-card-banner" />
       <span className="plus-card-cta">
         {plus
           ? t.shopActive
