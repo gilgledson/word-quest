@@ -4184,42 +4184,60 @@ small.offer-timer svg {
 
 /* WordQuest Plus e "Sem anúncios" (features/Premium). Referências do ChatGPT:
    docs/referencias/plus-sheet-chatgpt.png e plus-loja-chatgpt.png; artes em public/art/plus. */
+/* Título do Plus (features/Premium PlusTitle): fita e pergaminho são artes (public/art/plus),
+   o texto vai por cima. */
+.plus-title {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
 .plus-ribbon {
   position: relative;
   z-index: 1;
-  display: inline-block;
-  padding: 6px 30px 8px;
-  border: 3px solid #f5c542;
-  border-radius: 14px;
-  background: linear-gradient(#8c4fe0, #5f25b5);
-  box-shadow:
-    inset 0 2px 0 #ffffff40,
-    0 4px 0 #3b1580;
+  display: grid;
+  place-items: center;
+  width: min(280px, 82vw);
+  aspect-ratio: 1236 / 351;
+  padding-bottom: 8%;
+  background: url("/art/plus/fita.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 3px #2a134f55);
   color: #fff;
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 900;
-  line-height: 1.1;
-  text-shadow: 0 2px 0 #3b1580;
+  line-height: 1;
+  text-shadow:
+    0 2px 0 #3b1580,
+    0 0 6px #3b158099;
   white-space: nowrap;
 }
-/* Pontas da fita. */
-.plus-ribbon::before,
-.plus-ribbon::after {
-  content: "";
+.plus-scroll {
+  display: grid;
+  place-items: center;
+  width: min(250px, 72vw);
+  min-height: 60px;
+  margin-top: -26px;
+  padding: 22px 44px 8px;
+  background: url("/art/plus/pergaminho.webp") center / 100% 100% no-repeat;
+  color: #3a1d78;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+.plus-laurel {
   position: absolute;
-  top: 10px;
-  z-index: -1;
-  width: 26px;
-  height: 100%;
-  background: #4b1f8f;
+  bottom: 6px;
+  width: 38px;
+  height: 44px;
+  object-fit: contain;
 }
-.plus-ribbon::before {
-  left: -16px;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+.plus-laurel.left {
+  left: -6px;
+  transform: rotate(-12deg);
 }
-.plus-ribbon::after {
-  right: -16px;
-  clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+.plus-laurel.right {
+  right: -6px;
+  transform: scaleX(-1) rotate(-12deg);
 }
 .plus-tag {
   display: inline-flex;
@@ -4267,33 +4285,16 @@ small.offer-timer svg {
   left: 14px;
 }
 .plus-card-art {
-  width: 86px;
-  height: 60px;
+  width: 96px;
+  height: 66px;
   object-fit: contain;
   filter: drop-shadow(0 6px 8px #1d0b3d80);
 }
-.plus-card .plus-ribbon {
-  margin-top: -10px;
-  padding: 3px 22px 5px;
-  font-size: 18px;
-}
-.plus-card .plus-ribbon::before,
-.plus-card .plus-ribbon::after {
-  top: 7px;
-  width: 20px;
-}
-.plus-card-sub {
-  margin-top: -2px;
-  padding: 4px 12px 3px;
-  border-radius: 0 0 10px 10px;
-  background: #fff4d6;
-  color: #3a1d78;
-  font-size: 12px;
-  font-weight: 800;
-  text-align: center;
+.plus-card .plus-title {
+  margin-top: -14px;
 }
 .plus-card-cta {
-  margin-top: 7px;
+  margin-top: 2px;
   padding: 4px 18px;
   border: 3px solid #f5c542;
   border-radius: 999px;
@@ -4343,19 +4344,8 @@ small.offer-timer svg {
   object-fit: contain;
   filter: drop-shadow(0 6px 8px #3b158040);
 }
-.plus-hero .plus-ribbon {
-  margin-top: -16px;
-}
-.plus-tagline {
-  margin-top: -2px;
-  padding: 5px 14px 3px;
-  border: 2px solid #f0d27a;
-  border-top: 0;
-  border-radius: 0 0 12px 12px;
-  background: #fff4d6;
-  color: #3a1d78;
-  font-size: 12px;
-  font-weight: 800;
+.plus-hero .plus-title {
+  margin-top: -14px;
 }
 .plus-benefits {
   display: grid;

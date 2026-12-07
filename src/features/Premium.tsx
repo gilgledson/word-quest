@@ -66,6 +66,30 @@ const Art = ({ name, className }: { name: string; className: string }) => (
   />
 );
 
+/**
+ * Título do Plus: a fita roxa com o nome e o pergaminho com a frase embaixo (artes do ChatGPT,
+ * docs/referencias/plus-fita-chatgpt.png; o texto é do app, por cima). Com `laurels`, ramos de
+ * louro dos dois lados.
+ */
+function PlusTitle({
+  title,
+  sub,
+  laurels,
+}: {
+  title: string;
+  sub: string;
+  laurels?: boolean;
+}) {
+  return (
+    <span className="plus-title">
+      {laurels && <Art name="louro" className="plus-laurel left" />}
+      {laurels && <Art name="louro" className="plus-laurel right" />}
+      <span className="plus-ribbon">{title}</span>
+      <span className="plus-scroll">{sub}</span>
+    </span>
+  );
+}
+
 const dateText = (ms: number) =>
   new Date(ms).toLocaleDateString(locale(), {
     day: "numeric",
@@ -94,8 +118,7 @@ export function PremiumShopCard() {
         {t.newTag}
       </span>
       <Art name="plus-coroa" className="plus-card-art" />
-      <span className="plus-ribbon">{t.shopTitle}</span>
-      <span className="plus-card-sub">{t.shopSub}</span>
+      <PlusTitle title={t.shopTitle} sub={t.shopSub} laurels />
       <span className="plus-card-cta">
         {plus
           ? t.shopActive
@@ -166,8 +189,7 @@ export function PremiumHost() {
             <>
               <div className="plus-hero">
                 <Art name="plus-coroa" className="plus-hero-art" />
-                <span className="plus-ribbon">{t.title}</span>
-                <span className="plus-tagline">{t.tagline}</span>
+                <PlusTitle title={t.title} sub={t.tagline} />
               </div>
               <ul className="plus-benefits">
                 {t.benefits.map((b, i) => (
