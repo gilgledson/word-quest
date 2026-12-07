@@ -3675,7 +3675,7 @@
 {"palavra":"SERVIR","pista":"Atender","nivel":"facil","tipo":"geral","dica":"Atender alguém, como o garçom faz no restaurante"},
 {"palavra":"SESSAO","pista":"Exibição no cinema","nivel":"facil","tipo":"geral"},
 {"palavra":"SESTA","pista":"Cochilo da tarde","nivel":"dificil","tipo":"geral"},
-{"palavra":"SET","pista":"Parte do tênis","nivel":"facil","tipo":"geral","dica":"Cada parte de uma partida de tênis ou de vôlei"},
+{"palavra":"SET","pista":"Etapa do vôlei","nivel":"facil","tipo":"geral","dica":"Cada parte de uma partida de vôlei, que vai até 25 pontos"},
 {"palavra":"SETOR","pista":"Parte da firma","nivel":"facil","tipo":"profissoes","dica":"Divisão de uma empresa"},
 {"palavra":"SEU","pista":"É de você","nivel":"facil","tipo":"geral","dica":"Pronome de posse: este lápis é ___?"},
 {"palavra":"SHOW","pista":"Música e luzes","nivel":"facil","tipo":"animes","dica":"Espetáculo com música e luzes"},
