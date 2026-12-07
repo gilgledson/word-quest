@@ -195,7 +195,7 @@ describe("Conteúdo baixado na abertura", () => {
       `${HOST}/art/rivais/brasa-v1-happy.webp`,
     );
     // Totais lidos na hora: o chefe novo entra na conquista "todos os chefes".
-    expect(ACHIEVEMENTS.find((a) => a.id === "chefes-todos")?.goal).toBe(6);
+    expect(ACHIEVEMENTS.find((a) => a.id === "chefes-todos")?.goal).toBe(11);
     // O resto continua igual.
     expect(levelGrid(levels[1].id, 1)).toBeDefined();
     expect(dailyPuzzle("2027-01-01")).toBeDefined();

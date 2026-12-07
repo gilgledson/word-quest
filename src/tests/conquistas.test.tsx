@@ -66,7 +66,7 @@ describe("regras das conquistas", () => {
     expect(status(p, "chefes-todos")).toMatchObject({
       done: false,
       progress: 1,
-      goal: 5,
+      goal: 10,
     });
     // Quatro fases não bastam para o chefe nem para o mundo.
     const q = player({ stars: won(4) });

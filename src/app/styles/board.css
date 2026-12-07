@@ -370,16 +370,6 @@
   background: linear-gradient(#35b3ff, #1678ee);
   color: white;
 }
-.puzzle-top .round-button.rotate-board {
-  width: 34px;
-  height: 34px;
-  margin-left: 8px;
-  flex-shrink: 0;
-}
-.puzzle-top .rotate-board svg {
-  width: 18px;
-  height: 18px;
-}
 .opponent-setting {
   display: grid;
   gap: 6px;
@@ -1935,6 +1925,73 @@ button.duelist-frame.claim {
   --blocked-a: #b9a9d8;
   --blocked-b: #ad9ccf;
 }
+/* Tabuleiros dos mundos 5 a 10 (7/12/2026): as cores puxam do cenário de cada mundo. */
+[data-board="ilhas"] {
+  --board-line: #5a3d12;
+  --board-grid: #a7803f;
+  --clue-top: #c9f1ec;
+  --clue-bottom: #93ded4;
+  --clue-ink: #06312c;
+  --clue-mark: #0b6a5e;
+  --clue-divider: #3ea597;
+  --blocked-a: #e3cf9c;
+  --blocked-b: #d8c28c;
+}
+[data-board="montanhas"] {
+  --board-line: #24405e;
+  --board-grid: #5d7fa3;
+  --clue-top: #e6f3ff;
+  --clue-bottom: #c4e0fb;
+  --clue-ink: #0c2540;
+  --clue-mark: #1c5591;
+  --clue-divider: #78a6d3;
+  --blocked-a: #b7c8da;
+  --blocked-b: #a9bccf;
+}
+[data-board="vulcao"] {
+  --board-line: #3b1a12;
+  --board-grid: #7a3c26;
+  --clue-top: #ffe0c4;
+  --clue-bottom: #ffb98a;
+  --clue-ink: #3d1003;
+  --clue-mark: #a33a0c;
+  --clue-divider: #d0703a;
+  --blocked-a: #8c766c;
+  --blocked-b: #7e6960;
+}
+[data-board="oceano"] {
+  --board-line: #0e3a4f;
+  --board-grid: #2f7390;
+  --clue-top: #d2f4fb;
+  --clue-bottom: #9fe2f2;
+  --clue-ink: #052a36;
+  --clue-mark: #0b6584;
+  --clue-divider: #45a7c4;
+  --blocked-a: #8fb7c2;
+  --blocked-b: #81aab6;
+}
+[data-board="nuvens"] {
+  --board-line: #3e4e86;
+  --board-grid: #8495cc;
+  --clue-top: #fff6dc;
+  --clue-bottom: #ffe6a6;
+  --clue-ink: #2b2a55;
+  --clue-mark: #8a5d00;
+  --clue-divider: #d6b45a;
+  --blocked-a: #c8d1ef;
+  --blocked-b: #bbc5e8;
+}
+[data-board="estrelas"] {
+  --board-line: #241a4d;
+  --board-grid: #4f4391;
+  --clue-top: #e7e1ff;
+  --clue-bottom: #c8bbff;
+  --clue-ink: #17104a;
+  --clue-mark: #4a2fb8;
+  --clue-divider: #7f6ad6;
+  --blocked-a: #6d6696;
+  --blocked-b: #625b8a;
+}
 /* A moldura: uma camada por cima da grade, que avança --frame-inset para fora dela. A arte é
    cortada em 9 fatias (32% de cada lado): os cantos enfeitados ficam inteiros e as bordas esticam
    para qualquer grade. Não recebe toques. */
@@ -2002,4 +2059,91 @@ button.duelist-frame.claim {
   transition:
     opacity 0.25s,
     filter 0.25s;
+}
+
+/* Diagramação de 7/12/2026 (desenho do dono): uma linha só no topo da partida — voltar, os dois
+   jogadores com o VS no meio e o contador de palavras. O título da fase fica só para leitor de tela,
+   a pílula de vez some (o lado de quem espera já fica apagado e o anel pulsa) e o botão de girar o
+   tabuleiro sobe para a barra, ao lado da engrenagem. A altura que sobra vai para a grade. */
+.header-tools {
+  display: contents;
+}
+.settings-button.restart-match:disabled {
+  opacity: 0.5;
+}
+.app-playing > header .restart-match svg {
+  width: 20px;
+  height: 20px;
+}
+.app-playing .puzzle-status {
+  padding: 5px 6px;
+}
+.app-playing .puzzle-status .puzzle-top {
+  gap: 6px;
+}
+.app-playing .puzzle-top .versus-score {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.app-playing .puzzle-top .versus-center {
+  align-self: center;
+  margin: 0;
+}
+.app-playing .puzzle-top .versus-score .turn-arrow {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.app-playing .puzzle-top .words-pill {
+  margin-left: 0;
+}
+.app-playing .puzzle-top .duelist-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-playing .puzzle-page {
+  grid-template-columns: minmax(0, 1fr);
+}
+.app-playing .puzzle-top .versus-score {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.app-playing .puzzle-top .duelist {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+/* Com o botão Loja ao lado, as peças grandes (roomy) não podem passar por baixo dele. */
+.app-playing .puzzle-page.roomy .bank-row.with-shop .letter-bank button {
+  min-width: 0;
+}
+/* Grade maior: o cartão do tabuleiro não tem mais folga própria; a moldura passa um pouco dele. */
+.app-playing .board-card {
+  padding: 0;
+  border-width: 0;
+  overflow: visible;
+}
+.app-playing .puzzle-top .duelist {
+  gap: 4px;
+}
+.app-playing .puzzle-top .versus-score {
+  gap: 3px;
+}
+.app-playing .puzzle-top .words-pill {
+  padding: 3px 6px;
+}
+.app-playing .puzzle-top .duelist-name {
+  font-size: 11px;
+  letter-spacing: -0.01em;
 }

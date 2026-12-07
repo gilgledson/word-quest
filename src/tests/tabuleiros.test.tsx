@@ -9,6 +9,7 @@ import {
   BOARD_PRICES,
   BOARD_SCENERY,
   boardArt,
+  boardInPlay,
   buyBoard,
   currentBoard,
   wearBoard,
@@ -44,14 +45,35 @@ const base = (coins = 0, patch: Partial<Player> = {}): Player => ({
 });
 
 describe("Regras dos tabuleiros", () => {
-  it("4 temas do mockup, de 200 a 550 moedas, cada um com moldura; a Vila usa o cenário de sempre", () => {
-    expect(BOARD_IDS).toEqual(["vila", "floresta", "deserto", "reino"]);
+  it("um tabuleiro por mundo, na ordem do mapa, cada um com moldura; a Vila usa o cenário de sempre", () => {
+    expect(BOARD_IDS).toEqual([
+      "vila",
+      "floresta",
+      "deserto",
+      "reino",
+      "ilhas",
+      "montanhas",
+      "vulcao",
+      "oceano",
+      "nuvens",
+      "estrelas",
+    ]);
     expect(BOARD_IDS.map((id) => BOARD_PRICES[id])).toEqual([
-      200, 300, 400, 550,
+      200, 300, 400, 550, 400, 450, 500, 500, 550, 600,
     ]);
     expect(boardArt("reino")).toBe("/art/tabuleiros/temas/reino.webp");
     expect(BOARD_SCENERY.vila).toBeUndefined();
     expect(BOARD_SCENERY.deserto).toBe("/art/mundos/deserto.webp");
+    expect(BOARD_SCENERY.estrelas).toBe("/art/mundos/estrelas.webp");
+  });
+  it("na fase do mundo vale o tabuleiro do mundo; o comprado em uso vence", () => {
+    expect(boardInPlay(base(0), "vulcao")).toBe("vulcao");
+    // Fora da Aventura (sem mundo) ou mundo desconhecido: o de sempre.
+    expect(boardInPlay(base(0))).toBeUndefined();
+    expect(boardInPlay(base(0), "xpto")).toBeUndefined();
+    const p = buyBoard(base(900), "reino");
+    expect(boardInPlay(p, "vulcao")).toBe("reino");
+    expect(boardInPlay(wearBoard(p, undefined), "vulcao")).toBe("vulcao");
   });
   it("comprar desconta, guarda e já usa; sem moedas ou já comprado, nada muda", () => {
     const p = buyBoard(base(350), "floresta");
@@ -98,14 +120,14 @@ describe("Aba Tabuleiros da loja", () => {
       </MemoryRouter>,
     );
   };
-  it("mostra os 4, compra, passa a usar e mede; dá para voltar ao padrão", () => {
+  it("mostra os 10, compra, passa a usar e mede; dá para voltar ao padrão", () => {
     open(350);
     expect(screen.getByRole("tab", { name: "Tabuleiros" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
     const list = screen.getByRole("list", { name: "Tabuleiros" });
-    expect(list.querySelectorAll("li")).toHaveLength(4);
+    expect(list.querySelectorAll("li")).toHaveLength(10);
     // Sem moedas para o Deserto (400).
     expect(
       screen.getByRole("button", {
@@ -173,11 +195,14 @@ describe("Tabuleiro na partida", () => {
     );
     expect(container.querySelector(".board-frame-art")).toBeInTheDocument();
   });
-  it("sem tabuleiro (ou sem a compra), a grade de sempre", () => {
+  it("sem tabuleiro (ou sem a compra), a fase usa o tabuleiro do mundo dela", () => {
     const { container } = play({ board: "reino" });
-    expect(container.querySelector(".board-card")).not.toHaveAttribute(
+    expect(container.querySelector(".board-card")).toHaveAttribute(
       "data-board",
+      "vila",
     );
-    expect(container.querySelector(".board-frame-art")).toBeNull();
+    expect(
+      container.querySelector(".board-wrap")?.getAttribute("style"),
+    ).toContain("/art/tabuleiros/temas/vila.webp");
   });
 });
