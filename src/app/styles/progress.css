@@ -611,9 +611,19 @@
     height: 14px;
   }
 }
-/* Com 🔥, moedas, som e sino na mesma linha, em telas de até 400 px o nome do jogo sai do topo
-   (o livro continua levando à tela inicial); sem o sino, ele cabe. */
-@media (max-width: 400px) {
+/* Com o 🔥 na linha, o nome do jogo encolhe para caber no espaço que sobra (com som e sino, em
+   telas estreitas ele fica menor em vez de passar por baixo do 🔥); abaixo de 360 px com o sino,
+   sai do topo (o livro continua levando à tela inicial). */
+.app > header:has(.wallet-streak) .brand {
+  min-width: 0;
+}
+.app > header:has(.wallet-streak) .brand-wordmark {
+  min-width: 0;
+  flex-shrink: 1;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 359px) {
   .app > header:has(.bell-button):has(.wallet-streak) .brand-wordmark {
     display: none;
   }
