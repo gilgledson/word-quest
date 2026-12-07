@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import { FriendsPanel } from "./Friends";
@@ -617,7 +618,7 @@ export function Profile() {
         </button>
         <div className="profile-who">
           <span className="eyebrow">{profileT.eyebrow}</span>
-          <h1>{p.name.trim() || profileT.defaultName}</h1>
+          <h1 {...CLARITY_MASK}>{p.name.trim() || profileT.defaultName}</h1>
           <p>
             {profileT.summary(
               Object.keys(p.stars).length,
@@ -705,6 +706,7 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
         <label className="profile-dialog-name">
           {profileT.nameLabel}
           <input
+            {...CLARITY_MASK}
             value={p.name}
             maxLength={30}
             onChange={(e) => update((s) => ({ ...s, name: e.target.value }))}
