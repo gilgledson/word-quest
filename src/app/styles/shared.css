@@ -4247,10 +4247,10 @@ small.offer-timer svg {
   justify-items: center;
   width: 100%;
   max-width: 460px;
-  margin: 8px auto 0;
-  padding: 12px 14px 14px;
+  margin: 14px auto 0;
+  padding: 6px 12px 10px;
   border: 3px solid #f5c542;
-  border-radius: 24px;
+  border-radius: 22px;
   background:
     radial-gradient(circle at 50% 30%, #b57bff 0, transparent 60%),
     linear-gradient(160deg, #6a2fc0, #3f1a8a);
@@ -4267,33 +4267,39 @@ small.offer-timer svg {
   left: 14px;
 }
 .plus-card-art {
-  width: 140px;
-  height: 100px;
+  width: 86px;
+  height: 60px;
   object-fit: contain;
   filter: drop-shadow(0 6px 8px #1d0b3d80);
 }
 .plus-card .plus-ribbon {
-  margin-top: -14px;
-  font-size: 22px;
+  margin-top: -10px;
+  padding: 3px 22px 5px;
+  font-size: 18px;
+}
+.plus-card .plus-ribbon::before,
+.plus-card .plus-ribbon::after {
+  top: 7px;
+  width: 20px;
 }
 .plus-card-sub {
   margin-top: -2px;
-  padding: 6px 16px 4px;
-  border-radius: 0 0 12px 12px;
+  padding: 4px 12px 3px;
+  border-radius: 0 0 10px 10px;
   background: #fff4d6;
   color: #3a1d78;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   text-align: center;
 }
 .plus-card-cta {
-  margin-top: 10px;
-  padding: 8px 26px;
+  margin-top: 7px;
+  padding: 4px 18px;
   border: 3px solid #f5c542;
   border-radius: 999px;
   background: linear-gradient(#9a5cf0, #6a2fc0);
   box-shadow: 0 3px 0 #3b1580;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 900;
   text-shadow: 0 2px 0 #3b1580;
 }
