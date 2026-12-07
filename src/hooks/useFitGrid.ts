@@ -1,5 +1,8 @@
 import { useCallback, useRef, useState } from "react";
 
+/** Altura máxima da casa em relação à largura. */
+const TALLEST = 1.3;
+
 export type BoardMode = "auto" | "upright" | "rotated";
 
 /**
@@ -41,5 +44,17 @@ export function useFitGrid(
   const slack = measured
     ? Math.max(0, size.h - border - (rotated ? cols : rows) * cell)
     : 0;
-  return { ref, cell, rotated, slack };
+  // Em celular comprido sobra muita altura e o cenário aparece em faixas largas acima e abaixo da
+  // grade (pedido do dono em 7/12/2026). As casas crescem para baixo até TALLEST vezes a largura e
+  // ocupam essa sobra. O slack continua medido com casas quadradas, para o "roomy" não oscilar.
+  const cellH = measured
+    ? Math.max(
+        cell,
+        Math.min(
+          Math.floor(cell * TALLEST),
+          Math.floor((size.h - border) / (rotated ? cols : rows)),
+        ),
+      )
+    : cell;
+  return { ref, cell, cellH, rotated, slack };
 }
