@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../../services/clarity";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, type PanInfo } from "motion/react";
@@ -252,7 +253,7 @@ export function ResultSheet(props: Props) {
                   />
                   {result === "loss" && <WinnerFrame />}
                 </span>
-                <b>{rival.name}</b>
+                <b {...CLARITY_MASK}>{rival.name}</b>
                 <strong className="pts rival">
                   {scores.ai} <small>{t.pts}</small>
                 </strong>

@@ -4,6 +4,7 @@
  * (rosto e nome de quem foi desafiado). Cada um tem "Cancelar",
  * com confirmação. Referência: docs/referencias/desafios-enviados-chatgpt.png.
  */
+import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -112,7 +113,7 @@ function SentRow({
       </span>
       <span className="sent-challenge-body">
         <span className="sent-challenge-top">
-          <b>{invite.name}</b>
+          <b {...CLARITY_MASK}>{invite.name}</b>
           <button
             type="button"
             className="sent-challenge-cancel"

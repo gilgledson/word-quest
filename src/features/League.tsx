@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { coinSource } from "../services/coinFlow";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -460,7 +461,9 @@ export function LeaguePage() {
                           plus={r.plus === true}
                         />
                         <span className="league-name">
-                          {r.mine ? t.you : r.name}
+                          <span {...(r.mine ? {} : CLARITY_MASK)}>
+                            {r.mine ? t.you : r.name}
+                          </span>
                           {r.mine && boostMin > 0 && (
                             <span className="league-boost-tag">
                               <Zap
@@ -750,7 +753,10 @@ function LeagueRivals({ rows, week }: { rows: Row[]; week: string }) {
   return (
     <div className="league-rivals">
       {lead && (
-        <p className={`rivals-lead ${view.passed ? "passed" : ""}`}>
+        <p
+          className={`rivals-lead ${view.passed ? "passed" : ""}`}
+          {...CLARITY_MASK}
+        >
           <Swords size={15} aria-hidden="true" /> {lead}
         </p>
       )}
@@ -772,7 +778,9 @@ function LeagueRivals({ rows, week }: { rows: Row[]; week: string }) {
                   frame={frame}
                   plus={r.plus === true}
                 />
-                <span className="rival-name">{r.name}</span>
+                <span className="rival-name" {...CLARITY_MASK}>
+                  {r.name}
+                </span>
                 <small className="rival-xp">{playerT.rivalXp(r.xp)}</small>
               </Link>
               <Link

@@ -25,6 +25,8 @@
     "@fontsource/nunito": "5.3.0",
     "canvas-confetti": "1.9.3",
     "clsx": "2.1.1",
+    "cordova-clarity": "^3.0.0",
+    "cordova-plugin-device": "^3.0.0",
     "dexie": "4.4.7",
     "firebase": "13.3.0",
     "konsta": "5.6.0",
