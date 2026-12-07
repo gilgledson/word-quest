@@ -50,6 +50,8 @@ import { setAdDriver, watchRewarded } from "../services/rewardedAds";
 import { initialPlayer, type Player } from "../services/repository";
 import { usePlayer } from "../stores/player";
 import { PremiumHost, PremiumShopCard } from "../features/Premium";
+import { FramedAvatar } from "../components/FrameArt";
+import { profileOf } from "../services/profile";
 
 const tracked = vi.hoisted(() => [] as { name: string; params?: object }[]);
 vi.mock("../services/telemetry", async (importOriginal) => {
@@ -463,5 +465,24 @@ describe("convite do Plus na 2ª abertura", () => {
       vi.useRealTimers();
       setPremiumDriver(undefined);
     }
+  });
+});
+
+describe("selo do Plus no avatar", () => {
+  it("o rosto de quem assina leva o selo; o de quem não assina, não", () => {
+    const { container, rerender } = render(
+      <FramedAvatar opponent={{ id: "jogador" }} size={60} plus />,
+    );
+    expect(container.querySelector(".plus-stamp")).not.toBeNull();
+    rerender(<FramedAvatar opponent={{ id: "jogador" }} size={60} />);
+    expect(container.querySelector(".plus-stamp")).toBeNull();
+  });
+
+  it("o perfil público diz que é Plus só enquanto a assinatura vale", () => {
+    expect(profileOf(plusPlayer(), NOW).plus).toBe(true);
+    expect(
+      profileOf(plusPlayer(NOW - 5 * DAY, false), NOW).plus,
+    ).toBeUndefined();
+    expect(profileOf(player(), NOW).plus).toBeUndefined();
   });
 });

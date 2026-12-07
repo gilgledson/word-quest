@@ -21,25 +21,45 @@ export function FrameArt({ frame }: { frame: FrameId }) {
   );
 }
 
-/** Avatar redondo de `size` px com a moldura em uso (ou sem nenhuma). */
+/**
+ * Selo "PLUS" no canto do rosto de quem assina o WordQuest Plus (arte do ChatGPT,
+ * docs/referencias/plus-selo-chatgpt.png). Vai dentro do elemento do avatar, como a moldura.
+ */
+export function PlusStamp() {
+  return (
+    <img
+      className="plus-stamp"
+      src="/art/plus/selo.webp"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
+  );
+}
+
+/** Avatar redondo de `size` px com a moldura em uso (ou sem nenhuma) e o selo do Plus. */
 export function FramedAvatar({
   opponent,
   size,
   frame,
+  plus,
   className = "",
 }: {
   opponent: Pick<OpponentProfile, "id">;
   size: number;
   frame?: FrameId;
+  /** Assinante do WordQuest Plus: mostra o selo no canto. */
+  plus?: boolean;
   className?: string;
 }) {
   return (
     <span
-      className={`framed-avatar ${frame ? "has-frame" : ""} ${className}`}
+      className={`framed-avatar ${frame ? "has-frame" : ""} ${plus ? "has-stamp" : ""} ${className}`}
       style={{ width: size, height: size }}
     >
       <OpponentAvatar opponent={opponent} size={size} />
       {frame && <FrameArt frame={frame} />}
+      {plus && <PlusStamp />}
     </span>
   );
 }

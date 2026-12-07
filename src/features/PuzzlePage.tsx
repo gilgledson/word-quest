@@ -172,6 +172,8 @@ export interface OnlineDuel {
   turnSeconds?: number;
   /** Moldura de perfil do amigo (o jogador vê a dele no placar). */
   rivalFrame?: FrameId;
+  /** O amigo assina o WordQuest Plus (selo no rosto dele). */
+  rivalPlus?: boolean;
 }
 /** O jogo é um confronto: o oponente vem da fase (ou do sorteio no casual e no diário). */
 export function PuzzlePage() {
@@ -1486,6 +1488,7 @@ export function Duel({
               mood: playerMood.mood,
               moodKey: playerMood.key,
               frame: currentFrame(player),
+              plus,
             }}
             rival={{
               face: rival,
@@ -1496,6 +1499,7 @@ export function Duel({
               missKey: online ? undefined : rivalMiss || undefined,
               offline: !!online?.rivalOffline && !complete,
               frame: online?.rivalFrame,
+              plus: online?.rivalPlus,
               onClaim: complete ? undefined : online?.onClaimWin,
             }}
             turn={versus.turn}

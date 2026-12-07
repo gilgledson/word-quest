@@ -156,6 +156,9 @@
         "frame": {
           ".validate": "newData.isString() && newData.val().length <= 40"
         },
+        "plus": {
+          ".validate": "newData.isBoolean()"
+        },
         "tier": {
           ".validate": "newData.isString() && newData.val().matches(/^(bronze|prata|ouro|cristal|diamante)$/)"
         },
@@ -213,6 +216,9 @@
               },
               "frame": {
                 ".validate": "newData.isString() && newData.val().length <= 40"
+              },
+              "plus": {
+                ".validate": "newData.isBoolean()"
               },
               "xp": {
                 ".validate": "newData.isNumber()"

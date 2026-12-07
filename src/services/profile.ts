@@ -7,6 +7,7 @@ import { weekOf } from "../../functions/league.js";
 import { levels } from "../data/catalog";
 import { wordsFoundCount } from "../game/chest";
 import { leagueNow } from "../game/league";
+import { isPlus } from "../game/premium";
 import { deviceCountry } from "../game/region";
 import { lang } from "../i18n";
 import {
@@ -28,6 +29,7 @@ export function profileOf(p: Player, now = Date.now()): PublicProfileInput {
     name: (p.name.trim() || "?").slice(0, 30),
     avatar: p.avatar.slice(0, 40),
     ...(p.frame ? { frame: p.frame.slice(0, 40) } : {}),
+    ...(isPlus(p, now) ? { plus: true } : {}),
     tier: cur.seat?.tier ?? p.leagueTier ?? "bronze",
     week: cur.week,
     xp: cur.xp,

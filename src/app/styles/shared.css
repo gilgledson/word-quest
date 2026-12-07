@@ -1741,6 +1741,25 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
   position: relative;
   overflow: visible;
 }
+/* Selo "PLUS" de quem assina o WordQuest Plus (components/FrameArt PlusStamp): no canto de baixo à
+   esquerda do rosto (o da direita é do lápis do perfil e do selo de sem conexão), por cima da
+   moldura, num tamanho proporcional ao avatar. */
+.has-stamp {
+  position: relative;
+  overflow: visible;
+}
+.plus-stamp {
+  position: absolute;
+  left: -10%;
+  bottom: -8%;
+  z-index: 3;
+  width: 44%;
+  min-width: 14px;
+  max-width: 40px;
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #1d0b3d73);
+}
 /* A margem lateral padrão do rosto (animations.css) o tiraria do centro da moldura. */
 .framed-avatar > .opponent-avatar {
   margin: 0;

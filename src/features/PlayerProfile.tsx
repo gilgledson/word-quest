@@ -141,6 +141,7 @@ export function PlayerProfilePage() {
   const avatar = profile?.avatar ?? row?.avatar;
   const frameId = profile?.frame ?? row?.frame;
   const frame = isFrameId(frameId) ? frameId : undefined;
+  const plus = (profile?.plus ?? row?.plus) === true;
   const xp = profile ? profileWeekXp(profile) : (row?.xp ?? 0);
   const country = countryLabel(profile?.country);
   const back = () =>
@@ -179,6 +180,7 @@ export function PlayerProfilePage() {
                 opponent={avatarOf(avatar)}
                 size={frame ? 96 : 116}
                 frame={frame}
+                plus={plus}
               />
             </span>
             <div className="player-id">
