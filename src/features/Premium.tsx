@@ -66,19 +66,6 @@ const Art = ({ name, className }: { name: string; className: string }) => (
   />
 );
 
-/**
- * Título do Plus na folha: a fita roxa com o nome e o pergaminho com a frase embaixo (artes do
- * ChatGPT, docs/referencias/plus-fita-chatgpt.png; o texto é do app, por cima).
- */
-function PlusTitle({ title, sub }: { title: string; sub: string }) {
-  return (
-    <span className="plus-title">
-      <span className="plus-ribbon">{title}</span>
-      <span className="plus-scroll">{sub}</span>
-    </span>
-  );
-}
-
 const dateText = (ms: number) =>
   new Date(ms).toLocaleDateString(locale(), {
     day: "numeric",
@@ -177,8 +164,8 @@ export function PremiumHost() {
           ) : (
             <>
               <div className="plus-hero">
-                <Art name="plus-coroa" className="plus-hero-art" />
-                <PlusTitle title={t.title} sub={t.tagline} />
+                {/* Topo inteiro desenhado no ChatGPT, com o texto já na arte (um por idioma). */}
+                <Art name={`topo-${lang()}`} className="plus-hero-art" />
               </div>
               <ul className="plus-benefits">
                 {t.benefits.map((b, i) => (

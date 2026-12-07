@@ -4184,47 +4184,6 @@ small.offer-timer svg {
 
 /* WordQuest Plus e "Sem anúncios" (features/Premium). Referências do ChatGPT:
    docs/referencias/plus-sheet-chatgpt.png e plus-loja-chatgpt.png; artes em public/art/plus. */
-/* Título do Plus (features/Premium PlusTitle): fita e pergaminho são artes (public/art/plus),
-   o texto vai por cima. */
-.plus-title {
-  position: relative;
-  display: grid;
-  justify-items: center;
-}
-.plus-ribbon {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: min(280px, 82vw);
-  aspect-ratio: 1236 / 351;
-  padding-bottom: 8%;
-  background: url("/art/plus/fita.webp") center / 100% 100% no-repeat;
-  filter: drop-shadow(0 3px 3px #2a134f55);
-  color: #fff;
-  font-size: 21px;
-  font-weight: 900;
-  line-height: 1;
-  text-shadow:
-    0 2px 0 #3b1580,
-    0 0 6px #3b158099;
-  white-space: nowrap;
-}
-.plus-scroll {
-  display: grid;
-  place-items: center;
-  width: min(268px, 78vw);
-  min-height: 70px;
-  margin-top: -16px;
-  padding: 18px 10% 14px;
-  background: url("/art/plus/pergaminho.webp") center / 100% 100% no-repeat;
-  filter: drop-shadow(0 2px 2px #2a134f40);
-  color: #3a1d78;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.15;
-  text-align: center;
-}
 .plus-tag {
   display: inline-flex;
   align-items: center;
@@ -4323,13 +4282,10 @@ small.offer-timer svg {
   margin: 0 0 8px;
 }
 .plus-hero-art {
-  width: 100px;
-  height: 72px;
+  width: min(300px, 86%);
+  aspect-ratio: 640 / 367;
   object-fit: contain;
   filter: drop-shadow(0 6px 8px #3b158040);
-}
-.plus-hero .plus-title {
-  margin-top: -14px;
 }
 .plus-benefits {
   display: grid;
@@ -4594,8 +4550,7 @@ small.offer-timer svg {
 /* Telas baixas: arte menor para tudo caber sem rolar. */
 @media (max-height: 740px) {
   .plus-hero-art {
-    width: 92px;
-    height: 66px;
+    width: min(260px, 80%);
   }
   .plus-benefits li {
     padding: 2px 10px;
