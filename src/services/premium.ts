@@ -8,7 +8,7 @@
  * devolve o dinheiro em 3 dias). A cada abertura do app, as compras da conta Google voltam
  * (`restorePremium`): renovação, cancelamento e troca de aparelho se acertam sozinhos.
  */
-import { Capacitor, registerPlugin } from "@capacitor/core";
+import { Capacitor } from "@capacitor/core";
 import { getFunctions, httpsCallable } from "firebase/functions";
 import { create } from "zustand";
 import {
@@ -21,6 +21,7 @@ import {
 } from "../game/premium";
 import { usePlayer } from "../stores/player";
 import { coinSource } from "./coinFlow";
+import { billingPlugin } from "./billingPlugin";
 import { firebaseApp } from "./firebaseApp";
 import { firebaseUid } from "./firebaseUser";
 import { track } from "./telemetry";
@@ -80,7 +81,7 @@ interface BillingPlugin {
   acknowledge(o: { token: string }): Promise<void>;
   manage(o: { id: string }): Promise<void>;
 }
-const Billing = registerPlugin<BillingPlugin>("Billing");
+const Billing = billingPlugin as BillingPlugin;
 
 const isPremium = (id: string) => id === NO_ADS_ID || id === PLUS_ID;
 
