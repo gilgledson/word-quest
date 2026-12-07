@@ -2224,3 +2224,28 @@ button.duelist-frame.claim {
     gap: 1px;
   }
 }
+/* VS no meio do placar: o voltar (30 px) e o contador de palavras ocupam a mesma largura dos dois
+   lados (--side). Sem isso o VS ficava ~9 px à esquerda (o contador é mais largo que o voltar). A
+   folga que sobra ao lado do voltar faz o papel do afastamento do rosto do jogador. */
+.app-playing .puzzle-top {
+  --side: 48px;
+}
+.app-playing .puzzle-top > .round-button {
+  margin-right: calc(var(--side) - 30px);
+}
+.app-playing .puzzle-top .words-pill {
+  box-sizing: border-box;
+  width: var(--side);
+  padding-inline: 2px;
+}
+.app-playing .puzzle-top .duelist.player {
+  margin-left: 0;
+}
+@media (max-width: 380px) {
+  .app-playing .puzzle-top {
+    --side: 44px;
+  }
+  .app-playing .puzzle-top .duelist.player {
+    margin-left: 0;
+  }
+}
