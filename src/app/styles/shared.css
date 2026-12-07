@@ -4216,7 +4216,7 @@ small.offer-timer svg {
   width: min(268px, 78vw);
   min-height: 70px;
   margin-top: -16px;
-  padding: 18px 15% 10px;
+  padding: 18px 10% 14px;
   background: url("/art/plus/pergaminho.webp") center / 100% 100% no-repeat;
   filter: drop-shadow(0 2px 2px #2a134f40);
   color: #3a1d78;
