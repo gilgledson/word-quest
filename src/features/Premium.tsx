@@ -190,12 +190,25 @@ export function PremiumHost() {
               </ul>
               {plus && until ? (
                 <div className="plus-active">
-                  <p>
-                    {player.premium?.plusRenews
-                      ? t.renews(dateText(until))
-                      : t.activeUntil(dateText(until))}
-                  </p>
-                  <button type="button" className="button" onClick={managePlus}>
+                  <Art name="coroa" className="plus-active-art" />
+                  <div className="plus-active-info">
+                    <span className="plus-active-badge">✓ {t.activeBadge}</span>
+                    <strong>{t.shopActive}</strong>
+                    <span>
+                      {player.premium?.plusPlan === "anual"
+                        ? t.yearly
+                        : t.monthly}
+                      {" · "}
+                      {player.premium?.plusRenews
+                        ? t.renews(dateText(until))
+                        : t.activeUntil(dateText(until))}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="button plus-manage"
+                    onClick={managePlus}
+                  >
                     {t.manage}
                   </button>
                 </div>
