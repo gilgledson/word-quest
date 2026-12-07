@@ -729,7 +729,7 @@ describe("Quanto o fim do duelo pode dobrar", () => {
     expect(doubleableCoins({ ...base, online: true, result: "loss" })).toBe(0);
   });
   it("Diário: só a vitória do dia", () => {
-    expect(doubleableCoins({ ...base, daily: true })).toBe(70);
+    expect(doubleableCoins({ ...base, daily: true })).toBe(40);
     expect(doubleableCoins({ ...base, daily: true, result: "draw" })).toBe(0);
   });
   it("partida já paga (reaberta ou revanche) e tutorial ficam sem oferta", () => {

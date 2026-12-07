@@ -84,7 +84,7 @@ export const economy = {
   wrongLetter: 1,
   /** Preço de cada peça trocada, na ordem: a terceira custa mais, para a troca não virar sorteio da mão toda. */
   swap: [10, 10, 15],
-  daily: 70,
+  daily: 40,
   /** Moedas para quem criou a sala quando um amigo novo termina um duelo ao vivo com ele (até `inviteMax` amigos). */
   invite: 30,
   inviteMax: 5,
