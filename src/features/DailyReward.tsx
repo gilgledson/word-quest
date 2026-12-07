@@ -18,7 +18,8 @@ import {
   askReminderPermission,
   remindersSupported,
 } from "../services/reminders";
-import { dailyRewardT as t } from "../i18n/screens";
+import { dailyRewardT as t, premiumT } from "../i18n/screens";
+import { isPlus, PREMIUM } from "../game/premium";
 
 type Stage = "reward" | "reminder" | null;
 
@@ -36,12 +37,18 @@ export function DailyRewardFlow() {
     player.tutorialDone && !reward.claimed ? "reward" : null,
   );
   const animated = player.animations;
+  // Plus: a recompensa do dia vem em dobro.
+  const boost = isPlus(player) ? PREMIUM.dailyBoost : 1;
   const claim = () => {
     coinSource("diario_login");
-    update((p) => claimReward(p, date));
+    update((p) => claimReward(p, date, boost));
     playSfx(player.sound, "win");
     buzz(player.vibration, "win");
-    track("daily_reward_claimed", { day: reward.day, coins: reward.coins });
+    track("daily_reward_claimed", {
+      day: reward.day,
+      coins: reward.coins * boost,
+      ...(boost > 1 && { plus: true }),
+    });
     setStage(
       remindersSupported() && player.reminders === undefined
         ? "reminder"
@@ -74,6 +81,7 @@ export function DailyRewardFlow() {
           />
           <h2>{t.title}</h2>
           <p className="daily-sub">{t.sub}</p>
+          {boost > 1 && <p className="plus-chip">{premiumT.dailyDouble}</p>}
           <ol className="daily-days">
             {LOGIN_REWARDS.map((coins, i) => {
               const day = i + 1;
@@ -88,7 +96,7 @@ export function DailyRewardFlow() {
                 <li
                   key={day}
                   className={`daily-day ${state} ${last ? "big" : ""}`}
-                  aria-label={t.dayLabel(day, coins, state)}
+                  aria-label={t.dayLabel(day, coins * boost, state)}
                 >
                   <span className="daily-day-name">{t.day(day)}</span>
                   {last ? (
@@ -99,7 +107,7 @@ export function DailyRewardFlow() {
                       <CoinIcon size={22} />
                     </span>
                   )}
-                  <b>{coins}</b>
+                  <b>{coins * boost}</b>
                   {state === "got" && (
                     <span className="daily-mark got" aria-hidden="true">
                       <Check size={14} strokeWidth={3.5} />
@@ -120,10 +128,10 @@ export function DailyRewardFlow() {
             autoFocus
             onClick={claim}
           >
-            {t.claim(reward.coins)}
+            {t.claim(reward.coins * boost)}
           </button>
           <p className="daily-next">
-            {t.tomorrow(tomorrowCoins(player.loginReward, date))}
+            {t.tomorrow(tomorrowCoins(player.loginReward, date) * boost)}
           </p>
         </motion.div>
       ) : (

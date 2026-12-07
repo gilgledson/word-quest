@@ -36,6 +36,8 @@
  * Pacotes de moedas pagos (iap.js):
  * - `coinPurchase`: confere a compra na API da Google Play e devolve as moedas do pacote; guarda o
  *   registro em `coinPurchases/{pedido}` (só o servidor lê e escreve).
+ * - `premiumPurchase`: confere "Sem anúncios" ou a assinatura Plus e devolve o direito (até quando
+ *   o Plus vale); guarda em `premiumPurchases/{pedido}` (só o servidor lê e escreve).
  */
 import { setGlobalOptions } from "firebase-functions/v2";
 import { onValueCreated, onValueWritten } from "firebase-functions/v2/database";
@@ -76,7 +78,15 @@ import {
   weekOf,
 } from "./league.js";
 import { keepAccount } from "./account.js";
-import { PACK_COINS, purchaseKey, purchaseValid } from "./iap.js";
+import {
+  NO_ADS_ID,
+  PACK_COINS,
+  PLUS_ID,
+  noAdsValid,
+  plusEntitlement,
+  purchaseKey,
+  purchaseValid,
+} from "./iap.js";
 import {
   CACHE_MS,
   MIN_ENTRADAS,
@@ -879,3 +889,73 @@ export const temaIA = onCall(
     return { tema, aviso: result.aviso, palavras: result.palavras, restantes };
   },
 );
+
+/**
+ * "Sem anúncios" ou a assinatura Plus: confere a compra na Google Play e devolve o direito. O app
+ * chama na compra e a cada abertura (renovação, cancelamento e reembolso aparecem aqui).
+ * Resposta: `{ noAds: true }` ou `{ plusUntil, plan }`; sem direito, erro `failed-precondition`.
+ */
+export const premiumPurchase = onCall(async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "login");
+  const productId = request.data?.productId;
+  const token = request.data?.token;
+  if (productId !== NO_ADS_ID && productId !== PLUS_ID)
+    throw new HttpsError("invalid-argument", "produto");
+  if (typeof token !== "string" || !token || token.length > 4096)
+    throw new HttpsError("invalid-argument", "token");
+  const base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases`;
+  const url =
+    productId === PLUS_ID
+      ? `${base}/subscriptionsv2/tokens/${encodeURIComponent(token)}`
+      : `${base}/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${await playApiToken()}` },
+  });
+  if (res.status === 401 || res.status === 403) {
+    logger.error("premium: sem acesso à API da Play", { status: res.status });
+    throw new HttpsError("failed-precondition", "play");
+  }
+  if (!res.ok) {
+    logger.warn("premium: não encontrada", { status: res.status, productId });
+    throw new HttpsError("not-found", "compra");
+  }
+  const body = await res.json();
+  const db = getDatabase();
+  if (productId === NO_ADS_ID) {
+    if (!noAdsValid(body)) {
+      logger.warn("premium: sem anúncios não vale", {
+        purchaseState: body.purchaseState,
+      });
+      throw new HttpsError("failed-precondition", "compra");
+    }
+    const order = body.orderId || token;
+    await db.ref(`premiumPurchases/${purchaseKey(order)}`).set({
+      uid,
+      productId,
+      at: Date.now(),
+      test: body.purchaseType === 0,
+      country: body.regionCode ?? null,
+    });
+    return { noAds: true };
+  }
+  const plus = plusEntitlement(body, Date.now());
+  if (!plus) {
+    logger.info("premium: plus sem direito", {
+      state: body.subscriptionState,
+    });
+    throw new HttpsError("failed-precondition", "expirada");
+  }
+  const order = body.latestOrderId || token;
+  await db.ref(`premiumPurchases/${purchaseKey(order)}`).set({
+    uid,
+    productId,
+    plan: plus.plan ?? null,
+    until: plus.until,
+    state: body.subscriptionState,
+    at: Date.now(),
+    test: plus.test,
+    country: body.regionCode ?? null,
+  });
+  return { plusUntil: plus.until, plan: plus.plan ?? null };
+});

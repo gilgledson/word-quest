@@ -30,7 +30,9 @@ export type CoinSource =
   | "presente_enviado"
   | "nuvem"
   | "compra"
-  | "tema_ia";
+  | "tema_ia"
+  | "plus_video"
+  | "sem_anuncios";
 
 let pending: CoinSource | undefined;
 /** Marca a origem da próxima mudança de moedas. */

@@ -40,6 +40,7 @@ import { shellT as t } from "../i18n/screens";
 import { logoSrc } from "../i18n";
 import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
 import { TemaIABanner } from "../features/TemaIAPage";
+import { PremiumHost } from "../features/Premium";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
   // Com os pacotes de moedas à venda, o "+" abre os pacotes (que têm o atalho para a loja).
@@ -228,6 +229,7 @@ export function Layout() {
       >
         <Outlet />
         <CoinPacksHost />
+        <PremiumHost />
       </motion.main>
       {!playing && !map && (
         <>

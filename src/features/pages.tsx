@@ -6,6 +6,7 @@ import { playerT } from "../i18n/player";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FramedAvatar } from "../components/FrameArt";
 import { currentFrame } from "../game/frames";
+import { isPlus } from "../game/premium";
 import {
   Link,
   useNavigate,
@@ -99,6 +100,7 @@ import { DuelCard } from "./DuelCard";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
 import { WorldCard } from "./WorldCard";
 import { HomeVideo } from "./HomeCards";
+import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
@@ -138,6 +140,7 @@ export function Home() {
       <LeagueResultFlow />
       <SeasonGiftFlow />
       <FeedbackFlow />
+      <PlusOpenFlow />
     </>
   );
 }
@@ -606,6 +609,7 @@ export function Profile() {
             opponent={avatarOf(p.avatar)}
             size={currentFrame(p) ? 46 : 84}
             frame={currentFrame(p)}
+            plus={isPlus(p)}
           />
           <span className="profile-avatar-edit" aria-hidden="true">
             <Pencil size={15} />

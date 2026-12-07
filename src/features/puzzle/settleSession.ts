@@ -13,6 +13,7 @@ import {
 } from "../../services/repository";
 import { addLeagueXp, xpFor } from "../../game/league";
 import { applyTowerResult } from "../../game/tower";
+import { boostDuel, isPlus } from "../../game/premium";
 
 interface Context {
   engine: PuzzleEngine;
@@ -74,7 +75,11 @@ export function settleSession(
       }
     } else if (!(sessionKey in duels)) {
       const winsToday = paidWins?.date === date ? paidWins.count : 0;
-      const pay = duelCoins(result, online, winsToday);
+      // Plus: +50% nas moedas de vitória e empate (perder continua sem pagar).
+      const pay = boostDuel(
+        duelCoins(result, online, winsToday),
+        isPlus(p, now ?? Date.now()),
+      );
       coins = Math.max(0, coins + pay);
       settled.paid = pay;
       duels = { ...duels, [sessionKey]: result };

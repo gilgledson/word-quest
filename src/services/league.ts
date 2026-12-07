@@ -13,6 +13,7 @@ import {
   type WeekResult,
 } from "../../functions/league.js";
 import { leagueNow, markLeagueSent } from "../game/league";
+import { isPlus } from "../game/premium";
 import { lang } from "../i18n";
 import type { Player } from "./repository";
 import { onlineConfigured } from "./firebaseConfig";
@@ -30,6 +31,8 @@ export interface LeagueEntry {
   name: string;
   avatar: string;
   frame?: string;
+  /** Assinante do WordQuest Plus (selo no rosto). */
+  plus?: boolean;
   xp: number;
   at: number;
 }
@@ -66,6 +69,8 @@ export interface PublicProfile {
   name: string;
   avatar: string;
   frame?: string;
+  /** Assinante do WordQuest Plus (selo no rosto). */
+  plus?: boolean;
   tier: Tier;
   /** Semana do XP (o de uma semana passada vale zero). */
   week: string;
@@ -108,6 +113,7 @@ const rowOf = (p: Player, xp: number): LeagueRowInput => ({
   name: (p.name.trim() || "?").slice(0, 30),
   avatar: p.avatar.slice(0, 40),
   ...(p.frame ? { frame: p.frame.slice(0, 40) } : {}),
+  ...(isPlus(p) ? { plus: true } : {}),
   xp,
 });
 

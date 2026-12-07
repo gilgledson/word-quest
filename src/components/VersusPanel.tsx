@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { WifiOff } from "lucide-react";
 import { OpponentPortrait } from "./OpponentPortrait";
-import { FrameArt } from "./FrameArt";
+import { FrameArt, PlusStamp } from "./FrameArt";
 import type { FrameId } from "../game/frames";
 import type { Mood, OpponentProfile } from "../game/opponents";
 import { MT } from "../i18n/match";
@@ -19,6 +19,8 @@ interface Side {
   onClaim?: () => void;
   /** Moldura de perfil em volta do rosto (a do jogador; no duelo online, também a do rival). */
   frame?: FrameId;
+  /** Assinante do WordQuest Plus: selo no canto do rosto. */
+  plus?: boolean;
   /** Errou ou passou a vez agora: o rosto balança de leve (a chave repete o balanço). */
   missKey?: number;
 }
@@ -60,6 +62,7 @@ export function VersusPanel({
         animate={animate}
       />
       {s.frame && <FrameArt frame={s.frame} />}
+      {s.plus && <PlusStamp />}
       {s.offline && (
         <span className="offline-badge" aria-hidden="true">
           <WifiOff strokeWidth={3} />
@@ -76,7 +79,7 @@ export function VersusPanel({
       {s.onClaim ? (
         <button
           type="button"
-          className={`duelist-frame claim ${s.frame ? "has-frame" : ""}`}
+          className={`duelist-frame claim ${s.frame ? "has-frame" : ""} ${s.plus ? "has-stamp" : ""}`}
           aria-label={MT.offlineClaim(s.name)}
           onClick={s.onClaim}
         >
@@ -84,7 +87,7 @@ export function VersusPanel({
         </button>
       ) : (
         <span
-          className={`duelist-frame ${s.frame ? "has-frame" : ""}`}
+          className={`duelist-frame ${s.frame ? "has-frame" : ""} ${s.plus ? "has-stamp" : ""}`}
           aria-label={s.offline ? MT.offline(s.name) : undefined}
           role={s.offline ? "img" : undefined}
         >

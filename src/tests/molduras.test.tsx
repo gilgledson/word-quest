@@ -129,7 +129,7 @@ describe("Loja em 3 abas", () => {
       "aria-selected",
       "true",
     );
-    // Fora da aba Itens, o saldo grande some (a pílula do topo já mostra as moedas).
+    // O saldo fica só na pílula do topo do app.
     expect(screen.queryByText("Seu saldo")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: "Molduras" }));
     expect(
@@ -177,11 +177,11 @@ describe("Loja em 3 abas", () => {
     fireEvent.click(screen.getByRole("button", { name: "Tirar moldura" }));
     expect(currentFrame(usePlayer.getState().player)).toBeUndefined();
   });
-  it("a aba Itens continua com os itens da partida e o saldo", () => {
+  it("a aba Itens continua com os itens da partida, sem o cartão grande do saldo", () => {
     open(300);
     fireEvent.click(screen.getByRole("tab", { name: "Itens" }));
     expect(screen.getByRole("list", { name: "Itens à venda" })).toBeVisible();
-    expect(screen.getByText("Seu saldo")).toBeInTheDocument();
+    expect(screen.queryByText("Seu saldo")).not.toBeInTheDocument();
   });
 });
 

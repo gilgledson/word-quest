@@ -45,6 +45,8 @@ export interface OnlineSeat {
   avatar: string;
   /** Moldura de perfil em uso (id de game/frames); o rival a vê no placar. */
   frame?: string;
+  /** Assinante do WordQuest Plus: o rival vê o selo no rosto. */
+  plus?: boolean;
 }
 export type OnlineStatus = "waiting" | "playing" | "finished" | "abandoned";
 export interface OnlineRoom {

@@ -11,6 +11,8 @@
 import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { today } from "../data/catalog";
 import { adBreakDue, adBreakSoon, countDuel, markShown } from "../game/adBreak";
+import { adFree, plusNudgeDue } from "../game/premium";
+import { openPremium, premiumOnSale, usePremium } from "./premium";
 import { usePlayer } from "../stores/player";
 import { interstitialEnabled, interstitialUnit } from "./adsConfig";
 import { startRewarded } from "./rewardedAds";
@@ -135,6 +137,8 @@ export function noteDuelEnd() {
     .update((p) => ({ ...p, adBreak: countDuel(p.adBreak, day) }));
   // Fim do teste A/B: todos veem o vídeo (os relatórios separam o antes e o depois).
   setUserProperty("ad_test", "todos");
+  // "Sem anúncios" e Plus: nada de vídeo de tela cheia.
+  if (adFree(usePlayer.getState().player)) return;
   if (adBreakSoon(usePlayer.getState().player.adBreak, day)) preload();
 }
 
@@ -145,6 +149,7 @@ export function noteDuelEnd() {
  */
 export async function playAdBreakIfDue() {
   if (busy || !interstitialEnabled()) return;
+  if (adFree(usePlayer.getState().player)) return;
   const day = today();
   const s = usePlayer.getState().player.adBreak;
   if (!adBreakDue(s, day)) return;
@@ -173,6 +178,12 @@ export async function playAdBreakIfDue() {
     track("ad_break_closed", {
       seconds: Math.round((Date.now() - started) / 1000),
     });
+    // Depois do vídeo, uma vez por dia: o convite do Plus (sem anúncios).
+    const pl = usePlayer.getState().player;
+    if (premiumOnSale(usePremium.getState()) && plusNudgeDue(pl, day)) {
+      usePlayer.getState().update((p) => ({ ...p, plusNudge: day }));
+      openPremium("tela_cheia");
+    }
   } else
     track("ad_break_unavailable", { step: "show", code: r.reason ?? "none" });
 }
