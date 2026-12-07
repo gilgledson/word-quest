@@ -4279,10 +4279,11 @@ small.offer-timer svg {
 .plus-hero {
   display: grid;
   justify-items: center;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
+/* A largura também segue a altura da tela (dvh): em celular baixo a arte encolhe e nada rola. */
 .plus-hero-art {
-  width: min(300px, 86%);
+  width: min(260px, 76%, 34dvh);
   aspect-ratio: 640 / 367;
   object-fit: contain;
   filter: drop-shadow(0 6px 8px #3b158040);
@@ -4290,7 +4291,7 @@ small.offer-timer svg {
 .plus-benefits {
   display: grid;
   gap: 3px;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   padding: 0;
   list-style: none;
 }
@@ -4302,14 +4303,14 @@ small.offer-timer svg {
   border-radius: 12px;
   background: #fff1d2;
   color: #12264a;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.2;
 }
 .plus-benefit-art {
   flex: none;
-  width: 32px;
-  height: 28px;
+  width: 28px;
+  height: 25px;
   object-fit: contain;
 }
 .plus-plans {
@@ -4322,8 +4323,8 @@ small.offer-timer svg {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 2px;
-  padding: 16px 8px 10px;
+  gap: 1px;
+  padding: 12px 6px 8px;
   border: 3px solid #dcd2f2;
   border-radius: 18px;
   background: #fff;
@@ -4345,15 +4346,15 @@ small.offer-timer svg {
   left: 8px;
 }
 .plus-plan strong {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 900;
 }
 .plus-plan-price {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
 }
 .plus-plan small {
-  margin-top: 4px;
+  margin-top: 2px;
   padding: 2px 12px;
   border-radius: 999px;
   background: #e8f5e0;
@@ -4380,41 +4381,42 @@ small.offer-timer svg {
 }
 .button.plus-buy {
   width: 100%;
-  margin-top: 12px;
+  margin-top: 10px;
+  white-space: nowrap;
   border: 3px solid #f5c542;
   background: linear-gradient(#9a5cf0, #6a2fc0);
   box-shadow: 0 4px 0 #3b1580;
-  font-size: 19px;
+  font-size: 17px;
   text-shadow: 0 2px 0 #3b1580;
 }
 .button.plus-buy::before,
 .button.plus-buy::after {
   content: "✦";
-  margin: 0 10px;
+  margin: 0 8px;
   color: #ffe58a;
   font-size: 15px;
 }
 .plus-terms {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: #5b6b85;
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 11px;
+  line-height: 1.3;
   text-align: center;
 }
 .plus-noads {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 10px;
-  padding: 8px 12px;
+  margin-top: 8px;
+  padding: 6px 10px;
   border: 2px solid #f0d27a;
   border-radius: 18px;
   background: linear-gradient(#fffdf5, #fff4d6);
 }
 .plus-noads-art {
   flex: none;
-  width: 40px;
-  height: 44px;
+  width: 34px;
+  height: 38px;
   object-fit: contain;
 }
 .plus-noads-text {
@@ -4424,24 +4426,25 @@ small.offer-timer svg {
 }
 .plus-noads-text strong {
   color: #3a1d78;
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.2;
   font-weight: 900;
 }
 .plus-noads-text small {
   color: #5b6b85;
-  font-size: 12px;
-  line-height: 1.3;
+  font-size: 11.5px;
+  line-height: 1.25;
 }
 .button.plus-noads-buy {
   flex: none;
-  min-width: 86px;
-  padding: 8px 12px;
+  min-width: 78px;
+  padding: 6px 10px;
   border: 2px solid #7a3fc8;
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 3px 0 #c9b4ef;
   color: #3a1d78;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 900;
 }
 /* Quem já é Plus: cartão roxo com a coroa, o plano, a data e o botão de gerenciar na Play. */
@@ -4506,7 +4509,7 @@ small.offer-timer svg {
   display: grid;
   justify-items: center;
   gap: 2px;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: #5b6b85;
   font-size: 11px;
 }
@@ -4547,13 +4550,32 @@ small.offer-timer svg {
   color: #2b8a3e;
   font-weight: 900;
 }
-/* Telas baixas: arte menor para tudo caber sem rolar. */
-@media (max-height: 740px) {
+/* Telas baixas (celulares de 640–700 px de altura): tudo mais justo para caber sem rolar. */
+@media (max-height: 700px) {
   .plus-hero-art {
-    width: min(260px, 80%);
+    width: min(230px, 72%, 30dvh);
   }
   .plus-benefits li {
-    padding: 2px 10px;
-    font-size: 13px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .plus-benefit-art {
+    width: 24px;
+    height: 22px;
+  }
+  .plus-plan {
+    padding: 14px 6px 6px;
+  }
+  .plus-plan strong {
+    font-size: 16px;
+  }
+  .plus-plan small {
+    padding: 1px 10px;
+    font-size: 11px;
+  }
+  .button.plus-buy {
+    min-height: 0;
+    padding-block: 8px;
+    font-size: 16px;
   }
 }

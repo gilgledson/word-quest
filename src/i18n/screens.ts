@@ -1592,7 +1592,7 @@ export const premiumT = texts({
     tagline: "A experiência premium do WordQuest",
     popular: "Mais popular",
     benefits: [
-      "Sem vídeos de tela cheia entre as partidas",
+      "Sem vídeos entre as partidas",
       "Moedas do vídeo na hora, sem assistir",
       "+50% de moedas em cada vitória",
       "Recompensa diária em dobro",
@@ -1645,7 +1645,7 @@ export const premiumT = texts({
     tagline: "The premium WordQuest experience",
     popular: "Most popular",
     benefits: [
-      "No full-screen videos between matches",
+      "No videos between matches",
       "Video coins right away, no watching",
       "+50% coins on every win",
       "Double daily reward",
@@ -1698,8 +1698,8 @@ export const premiumT = texts({
     tagline: "La experiencia premium de WordQuest",
     popular: "Más popular",
     benefits: [
-      "Sin videos de pantalla completa entre partidas",
-      "Monedas del video al instante, sin mirarlo",
+      "Sin videos entre partidas",
+      "Monedas del video sin verlo",
       "+50% de monedas en cada victoria",
       "Recompensa diaria doble",
       "1.ª ayuda de cada partida gratis",
@@ -1718,7 +1718,7 @@ export const premiumT = texts({
     subscribe: "Suscribirme",
     terms: (trial: string | undefined, price: string, unit: string) =>
       `${trial ? `Gratis por ${trial}, luego ` : ""}${price} por ${unit}. Se renueva solo; cancela cuando quieras en Google Play.`,
-    noAdsTitle: "Solo quitar los anuncios",
+    noAdsTitle: "Solo quitar anuncios",
     noAdsSub: (coins: number) =>
       `Compra única, para siempre, y +${coins} monedas de regalo.`,
     noAdsOwned: "Ya estás sin anuncios. ¡Gracias!",
