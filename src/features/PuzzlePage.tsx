@@ -95,6 +95,7 @@ import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
 import { doubleableCoins } from "../game/rewarded";
 import { track } from "../services/telemetry";
+import { clarityScreen } from "../services/clarity";
 import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
@@ -623,6 +624,33 @@ export function Duel({
     session?.versus?.turn === "p" &&
     !!engine &&
     !engine.complete(session);
+  // Funil do tutorial no Clarity: cada fase da palavra guiada vira uma "tela" (as dicas 1/4 a 4/4
+  // marcam a delas em `TutorialTip`); a primeira letra colocada vira marco. Ao sair do tutorial a
+  // tela volta a ser a da partida.
+  const coachPhase =
+    coachOn && guide
+      ? guide.filled === 0
+        ? "tutorial_1_palavra"
+        : guide.complete
+          ? "tutorial_3_confirmar"
+          : "tutorial_2_letras"
+      : null;
+  useEffect(() => {
+    if (coachPhase) clarityScreen(coachPhase);
+  }, [coachPhase]);
+  const letterSent = useRef(false);
+  const guideStarted = inTutorial && (guide?.filled ?? 0) > 0;
+  useEffect(() => {
+    if (!guideStarted || letterSent.current) return;
+    letterSent.current = true;
+    track("tutorial_letter", { word_length: guide?.cells.length ?? 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [guideStarted]);
+  const wasTutorial = useRef(inTutorial);
+  useEffect(() => {
+    if (wasTutorial.current && !inTutorial) clarityScreen("partida_aventura");
+    wasTutorial.current = inTutorial;
+  }, [inTutorial]);
   // A palavra guiada foi confirmada: conta uma vez só (fica marcada em `tipsSeen`).
   const guideConfirmed = !!guide?.confirmed;
   useEffect(() => {

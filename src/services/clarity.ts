@@ -8,7 +8,7 @@
  * que o jogador escreve levam `data-clarity-mask` (ver `CLARITY_MASK`). Nenhum dado pessoal vai nas
  * etiquetas (só idioma, versão do pacote e se ainda é novato).
  */
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 
 export const CLARITY_PROJECT = "zpj6dkcal1";
 
@@ -35,7 +35,48 @@ export const clarityAvailable = () =>
   Capacitor.getPlatform() === "android" && !!plugin();
 
 let started = false;
+
+/**
+ * Nome de tela e evento personalizado (plugin nativo do próprio app, a partir da 6.9 (68)): são as
+ * etapas dos funis no painel do Clarity. Em versões da loja sem ele a chamada falha e é ignorada.
+ */
+const Funnel = registerPlugin<{
+  screen(o: { name: string }): Promise<void>;
+  event(o: { name: string }): Promise<void>;
+}>("ClarityFunnel");
+
 const ignore: Done = () => {};
+let ready = false;
+let lastScreen = "";
+let pendingScreen = "";
+const pendingEvents: string[] = [];
+/** Tela atual nas gravações (cada troca abre uma "página" nova no Clarity). */
+export function clarityScreen(name: string) {
+  if (!ready) {
+    pendingScreen = name;
+    return;
+  }
+  if (name === lastScreen) return;
+  lastScreen = name;
+  void Funnel.screen({ name }).catch(() => {});
+}
+
+/** Marco da sessão (ex.: `first_move`), para funis e filtros no Clarity. */
+export function clarityEvent(name: string) {
+  if (!ready) {
+    // Guarda os da abertura até o Clarity iniciar (onde ele não existe, nunca inicia).
+    if (pendingEvents.length < 20) pendingEvents.push(name);
+    return;
+  }
+  void Funnel.event({ name }).catch(() => {});
+}
+
+/** O Clarity iniciou: manda a tela e os marcos que chegaram antes. */
+function flush() {
+  ready = true;
+  if (pendingScreen) clarityScreen(pendingScreen);
+  for (const e of pendingEvents.splice(0)) clarityEvent(e);
+}
 
 /** O plugin Cordova só fica pronto depois do `deviceready` (ele lê `device.platform`). */
 function whenDeviceReady(run: () => void) {
@@ -51,7 +92,7 @@ export function startClarity(tags: Record<string, string>) {
     const c = plugin();
     if (!c) return;
     try {
-      c.initialize(CLARITY_PROJECT, ignore, ignore, {
+      c.initialize(CLARITY_PROJECT, flush, ignore, {
         isIonic: true,
         logLevel: import.meta.env.DEV ? c.LogLevel.Verbose : c.LogLevel.None,
       });

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { tipText as t } from "../../i18n/tutorial";
+import { clarityScreen } from "../../services/clarity";
 
 const LAST = 4;
 interface Props {
@@ -37,6 +38,10 @@ export function TutorialTip({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [botTurn, sawRival, step]);
   const shown = back ? LAST : step;
+  // Cada dica vira uma "tela" no Clarity (etapas do funil do tutorial).
+  useEffect(() => {
+    clarityScreen(`tutorial_dica_${shown}`);
+  }, [shown]);
   return (
     <div
       className={`tutorial-tip ${shown === 3 || hidden ? "quiet" : ""}`}
