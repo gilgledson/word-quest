@@ -11,7 +11,7 @@ import {
 import { followLinks } from "./services/links";
 import { followReminderTaps, syncReminders } from "./services/reminders";
 import { followPushTaps } from "./services/push";
-import { currentStreak } from "./game/dailyShare";
+import { streakOf } from "./game/streak";
 import { today } from "./data/catalog";
 import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
@@ -155,13 +155,22 @@ function ReminderSync() {
   const reminders = usePlayer((s) => s.player.reminders);
   const loginReward = usePlayer((s) => s.player.loginReward);
   const daily = usePlayer((s) => s.player.daily);
+  const streak = usePlayer((s) => s.player.streak);
   useEffect(() => {
     const date = today();
+    // A sequência do lembrete é a de dias jogados (🔥 do topo), a mesma que o jogador vê.
+    const now = streakOf(streak, date);
     void syncReminders(
-      { reminders, loginReward, daily, streak: currentStreak(daily, date) },
+      {
+        reminders,
+        loginReward,
+        daily,
+        streak: now.count,
+        streakDone: now.doneToday,
+      },
       date,
     );
-  }, [reminders, loginReward, daily]);
+  }, [reminders, loginReward, daily, streak]);
   return null;
 }
 function Guarded({ children }: { children: React.ReactNode }) {

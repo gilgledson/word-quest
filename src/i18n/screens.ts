@@ -1514,3 +1514,88 @@ export const feedbackT = texts({
     settingsButton: "Enviar sugerencia",
   },
 });
+
+/** Sequência de dias (🔥 no topo e a janela da sequência; ver game/streak). */
+export const streakT = texts({
+  pt: {
+    pill: (n: number, done: boolean) =>
+      `Sequência: ${n} ${n === 1 ? "dia" : "dias"}${done ? "" : ", jogue hoje para manter"}`,
+    title: "Sequência de dias",
+    celebrate: (n: number) =>
+      n === 1 ? "Sequência iniciada!" : `${n} dias seguidos!`,
+    count: (n: number): string => (n === 1 ? "dia seguido" : "dias seguidos"),
+    sub: "Termine uma partida por dia para manter seu fogo aceso.",
+    keep: "Volte amanhã e jogue uma partida para não perder a sequência.",
+    todo: "Termine uma partida hoje para manter a sequência!",
+    start: "Termine uma partida para começar uma sequência.",
+    week: ["D", "S", "T", "Q", "Q", "S", "S"],
+    dayDone: (d: string) => `${d}: jogou`,
+    dayMissed: (d: string) => `${d}: não jogou`,
+    milestone: (days: number, coins: number) =>
+      `Marco de ${days} dias: +${coins} moedas!`,
+    milestoneFreeze: "Você também ganhou um protetor!",
+    next: (left: number, coins: number) =>
+      `${left === 1 ? "Falta 1 dia" : `Faltam ${left} dias`} para ganhar +${coins} moedas`,
+    freezes: (n: number) =>
+      n === 1 ? "1 protetor guardado" : `${n} protetores guardados`,
+    freezeInfo:
+      "O protetor salva sua sequência se você ficar um dia sem jogar.",
+    freezeUsed: "Seu protetor salvou a sequência de ontem!",
+    best: (n: number) => `Recorde: ${n} ${n === 1 ? "dia" : "dias"}`,
+    ok: "Continuar",
+    play: "Jogar agora",
+  },
+  en: {
+    pill: (n: number, done: boolean) =>
+      `Streak: ${n} ${n === 1 ? "day" : "days"}${done ? "" : ", play today to keep it"}`,
+    title: "Daily streak",
+    celebrate: (n: number) =>
+      n === 1 ? "Streak started!" : `${n}-day streak!`,
+    count: (n: number) => (n === 1 ? "day in a row" : "days in a row"),
+    sub: "Finish one match a day to keep your fire burning.",
+    keep: "Come back tomorrow and play a match to keep your streak.",
+    todo: "Finish a match today to keep your streak!",
+    start: "Finish a match to start a streak.",
+    week: ["S", "M", "T", "W", "T", "F", "S"],
+    dayDone: (d: string) => `${d}: played`,
+    dayMissed: (d: string) => `${d}: not played`,
+    milestone: (days: number, coins: number) =>
+      `${days}-day milestone: +${coins} coins!`,
+    milestoneFreeze: "You also got a streak shield!",
+    next: (left: number, coins: number) =>
+      `${left} more ${left === 1 ? "day" : "days"} to earn +${coins} coins`,
+    freezes: (n: number) => (n === 1 ? "1 shield saved" : `${n} shields saved`),
+    freezeInfo: "A shield saves your streak if you skip a day.",
+    freezeUsed: "Your shield saved yesterday's streak!",
+    best: (n: number) => `Best: ${n} ${n === 1 ? "day" : "days"}`,
+    ok: "Continue",
+    play: "Play now",
+  },
+  es: {
+    pill: (n: number, done: boolean) =>
+      `Racha: ${n} ${n === 1 ? "día" : "días"}${done ? "" : ", juega hoy para mantenerla"}`,
+    title: "Racha de días",
+    celebrate: (n: number) =>
+      n === 1 ? "¡Racha iniciada!" : `¡${n} días seguidos!`,
+    count: (n: number) => (n === 1 ? "día seguido" : "días seguidos"),
+    sub: "Termina una partida al día para mantener tu fuego encendido.",
+    keep: "Vuelve mañana y juega una partida para no perder la racha.",
+    todo: "¡Termina una partida hoy para mantener la racha!",
+    start: "Termina una partida para empezar una racha.",
+    week: ["D", "L", "M", "X", "J", "V", "S"],
+    dayDone: (d: string) => `${d}: jugó`,
+    dayMissed: (d: string) => `${d}: no jugó`,
+    milestone: (days: number, coins: number) =>
+      `Meta de ${days} días: ¡+${coins} monedas!`,
+    milestoneFreeze: "¡También ganaste un protector!",
+    next: (left: number, coins: number) =>
+      `${left === 1 ? "Falta 1 día" : `Faltan ${left} días`} para ganar +${coins} monedas`,
+    freezes: (n: number) =>
+      n === 1 ? "1 protector guardado" : `${n} protectores guardados`,
+    freezeInfo: "El protector salva tu racha si pasas un día sin jugar.",
+    freezeUsed: "¡Tu protector salvó la racha de ayer!",
+    best: (n: number) => `Récord: ${n} ${n === 1 ? "día" : "días"}`,
+    ok: "Continuar",
+    play: "Jugar ahora",
+  },
+});

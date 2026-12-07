@@ -8,6 +8,7 @@ import {
 } from "../services/repository";
 import { mergeRewarded } from "./rewarded";
 import { mergeTower } from "./tower";
+import { mergeStreak, type StreakState } from "./streak";
 
 /**
  * Progresso guardado na conta do jogador (Jogos salvos do Google Play Games). Vai só o que é
@@ -47,6 +48,8 @@ export interface CloudSave {
   offerUntil?: number;
   /** Torre das Palavras: o maior andar vencido. */
   towerBest?: number;
+  /** Sequência de dias (trocar de aparelho não zera a sequência). */
+  streak?: StreakState;
 }
 
 export function toCloud(p: Player): CloudSave {
@@ -78,6 +81,7 @@ export function toCloud(p: Player): CloudSave {
     ...(p.starterBought ? { starterBought: true } : {}),
     ...(p.offerUntil ? { offerUntil: p.offerUntil } : {}),
     ...(p.tower?.best ? { towerBest: p.tower.best } : {}),
+    ...(p.streak ? { streak: p.streak } : {}),
   };
 }
 
@@ -133,6 +137,23 @@ export function parseCloud(text: string | null | undefined) {
   if (typeof raw.offerUntil === "number" && raw.offerUntil > 0)
     save.offerUntil = raw.offerUntil;
   if (count(raw.towerBest) > 0) save.towerBest = count(raw.towerBest);
+  if (
+    isRecord(raw.streak) &&
+    typeof raw.streak.last === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(raw.streak.last) &&
+    count(raw.streak.count) > 0
+  )
+    save.streak = {
+      last: raw.streak.last,
+      count: count(raw.streak.count),
+      best: Math.max(count(raw.streak.best), count(raw.streak.count)),
+      ...(count(raw.streak.freezes) > 0
+        ? { freezes: count(raw.streak.freezes) }
+        : {}),
+      ...(raw.streak.seen !== undefined
+        ? { seen: count(raw.streak.seen) }
+        : {}),
+    };
   const avatars = strings(raw.avatars).filter(isPremiumAvatar);
   if (avatars.length) save.avatars = avatars;
   const frames = strings(raw.frames).filter(isFrameId);
@@ -256,6 +277,10 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
     // Torre: vale o maior andar (a semente da ordem das grades é a do aparelho).
     ...(local.tower || cloud.towerBest
       ? { tower: mergeTower(local.tower, cloud.towerBest) }
+      : {}),
+    // Sequência: vale a mais recente (e, no mesmo dia, a maior); o recorde é o maior dos dois.
+    ...(local.streak || cloud.streak
+      ? { streak: mergeStreak(local.streak, cloud.streak) }
       : {}),
   };
 }

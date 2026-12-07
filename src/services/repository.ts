@@ -5,6 +5,7 @@ import { defaultName } from "../game/avatars";
 import type { BotRoom } from "../game/matchmaking";
 import type { RewardedState } from "../game/rewarded";
 import type { AdBreakState } from "../game/adBreak";
+import type { StreakState } from "../game/streak";
 export interface Player {
   name: string;
   /** Id de `PLAYER_AVATARS`. */
@@ -113,6 +114,8 @@ export interface Player {
   milestones?: string[];
   /** O jogador confirmou nome e avatar (pedidos antes do primeiro duelo ao vivo). */
   profileSet?: boolean;
+  /** Sequência de dias com partida terminada, protetores e marcos (ver game/streak). */
+  streak?: StreakState;
   /** Recompensa por voltar: último dia pego e o dia do ciclo de 7 (ver game/loginReward). */
   loginReward?: { last: string; day: number };
   /** Vídeos premiados que pagaram hoje e partidas já dobradas (ver game/rewarded). */

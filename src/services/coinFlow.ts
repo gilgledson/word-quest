@@ -14,6 +14,7 @@ export type CoinSource =
   | "online"
   | "aposta"
   | "diario_login"
+  | "sequencia"
   | "video"
   | "bau"
   | "conquista"

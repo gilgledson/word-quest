@@ -33,6 +33,7 @@ import { claimableCount } from "../game/achievements";
 import { shellT as t } from "../i18n/screens";
 import { logoSrc } from "../i18n";
 import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
+import { StreakButton, StreakHost } from "../features/Streak";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
   // Com os pacotes de moedas à venda, o "+" abre os pacotes (que têm o atalho para a loja).
@@ -41,6 +42,7 @@ export function Wallet() {
     // Só as moedas: as estrelas saíram do topo para sobrar espaço para o logo (elas continuam no
     // Perfil e no mapa).
     <div className="wallet">
+      <StreakButton />
       <span className="wallet-coins">
         <CoinIcon />
         {p.coins}
@@ -197,6 +199,7 @@ export function Layout() {
         <Outlet />
         <CoinPacksHost />
       </motion.main>
+      <StreakHost />
       {!playing && !map && (
         <>
           <footer>
