@@ -26,31 +26,34 @@ describe.each([
   ["pt", pt],
   ["es", es],
   ["en", en],
-] as [string, Level[]][])("repetição de palavras na Aventura (%s)", (_, levels) => {
-  const at = usage(levels);
+] as [string, Level[]][])(
+  "repetição de palavras na Aventura (%s)",
+  (_, levels) => {
+    const at = usage(levels);
 
-  it(`a mesma palavra não volta antes de ${GAP} fases`, () => {
-    const close: string[] = [];
-    for (const [w, list] of at) {
-      const sorted = [...list].sort((a, b) => a.number - b.number);
-      for (let i = 1; i < sorted.length; i++)
-        if (sorted[i].number - sorted[i - 1].number < GAP)
-          close.push(`${w}: ${sorted[i - 1].id} e ${sorted[i].id}`);
-    }
-    expect(close).toEqual([]);
-  });
+    it(`a mesma palavra não volta antes de ${GAP} fases`, () => {
+      const close: string[] = [];
+      for (const [w, list] of at) {
+        const sorted = [...list].sort((a, b) => a.number - b.number);
+        for (let i = 1; i < sorted.length; i++)
+          if (sorted[i].number - sorted[i - 1].number < GAP)
+            close.push(`${w}: ${sorted[i - 1].id} e ${sorted[i].id}`);
+      }
+      expect(close).toEqual([]);
+    });
 
-  it(`nenhuma palavra em mais de ${MAX_USES} fases`, () => {
-    const many = [...at]
-      .filter(([, list]) => list.length > MAX_USES)
-      .map(([w, list]) => `${w}: ${list.length} fases`);
-    expect(many).toEqual([]);
-  });
+    it(`nenhuma palavra em mais de ${MAX_USES} fases`, () => {
+      const many = [...at]
+        .filter(([, list]) => list.length > MAX_USES)
+        .map(([w, list]) => `${w}: ${list.length} fases`);
+      expect(many).toEqual([]);
+    });
 
-  it(`nenhuma palavra de 4 letras ou mais em mais de ${MAX_LONG} fases`, () => {
-    const many = [...at]
-      .filter(([w, list]) => w.length >= 4 && list.length > MAX_LONG)
-      .map(([w, list]) => `${w}: ${list.map((l) => l.id).join(", ")}`);
-    expect(many).toEqual([]);
-  });
-});
+    it(`nenhuma palavra de 4 letras ou mais em mais de ${MAX_LONG} fases`, () => {
+      const many = [...at]
+        .filter(([w, list]) => w.length >= 4 && list.length > MAX_LONG)
+        .map(([w, list]) => `${w}: ${list.map((l) => l.id).join(", ")}`);
+      expect(many).toEqual([]);
+    });
+  },
+);
