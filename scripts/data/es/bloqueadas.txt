@@ -38,3 +38,7 @@ INFIERNO
 
 # Revisão de 7/12/2026 (PR #103): pista com "arma" e veneno
 AGUIJON
+
+# Revisão de 7/12/2026 (PR #103): sentido ofensivo ou duplo sentido
+LOCO
+PECHUGA
