@@ -1,5 +1,5 @@
 // Uso: node scripts/generate-levels.mjs [--only 2,3] [--seed 1] [--molds 4000] [--nodes 3000] [--pool 10]
-//        [--out src/data/levels.json] [--dry] [--report] [--reuse] [--gap 4 --max-uses 4]
+//        [--out src/data/levels.json] [--dry] [--report] [--reuse] [--gap 4 --max-uses 4 --max-long 3]
 // Só usa palavras com pista revisada (scripts/data/clues*.txt, formato PALAVRA|Pista|nível) que existam
 // no dicionário. Publica apenas grades completas e válidas. Com --only regenera só essas fases e
 // preserva as demais (as palavras delas ficam fora do sorteio, para não repetir entre fases).
@@ -141,12 +141,17 @@ const uses = new Map();
 // com a mesma palavra ficam pelo menos G fases distantes (G = 4: a da fase 1 só volta na 5).
 const GAP = args.gap !== undefined ? Number(args.gap) : null;
 const MAX_USES = Number(args["max-uses"] ?? 4);
+// --max-long L: limite próprio para palavras de 4 letras ou mais (padrão: o mesmo de --max-uses).
+const MAX_LONG = Number(args["max-long"] ?? MAX_USES);
 const usage = new Map(); // palavra -> números das fases que a usam
 const addUsage = (w, n) => usage.set(w, [...(usage.get(w) ?? []), n]);
 const allowed = (w, n) => {
   const at = usage.get(w);
   if (!at) return true;
-  return at.length < MAX_USES && at.every((m) => Math.abs(m - n) >= GAP);
+  return (
+    at.length < (w.length >= 4 ? MAX_LONG : MAX_USES) &&
+    at.every((m) => Math.abs(m - n) >= GAP)
+  );
 };
 for (const l of levels)
   if (!only.includes(l.number))

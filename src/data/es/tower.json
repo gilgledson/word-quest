@@ -5414,9 +5414,9 @@
       "cols": 7,
       "words": [
         {
-          "id": "atleta",
-          "clue": "Corredor",
-          "answer": "ATLETA",
+          "id": "castor",
+          "clue": "Hace diques",
+          "answer": "CASTOR",
           "direction": "horizontal",
           "startRow": 1,
           "startCol": 1,
@@ -5425,9 +5425,9 @@
           "arrow": "right"
         },
         {
-          "id": "miel",
-          "clue": "Hecha por abejas",
-          "answer": "MIEL",
+          "id": "abuelo",
+          "clue": "Padre del papá",
+          "answer": "ABUELO",
           "direction": "horizontal",
           "startRow": 2,
           "startCol": 1,
@@ -5436,9 +5436,9 @@
           "arrow": "right"
         },
         {
-          "id": "oro",
-          "clue": "Metal amarillo",
-          "answer": "ORO",
+          "id": "sustos",
+          "clue": "Miedos súbitos",
+          "answer": "SUSTOS",
           "direction": "horizontal",
           "startRow": 3,
           "startCol": 1,
@@ -5447,20 +5447,9 @@
           "arrow": "right"
         },
         {
-          "id": "le",
-          "clue": "A él, a ella",
-          "answer": "LE",
-          "direction": "horizontal",
-          "startRow": 3,
-          "startCol": 5,
-          "clueRow": 3,
-          "clueCol": 4,
-          "arrow": "right"
-        },
-        {
-          "id": "rincon",
-          "clue": "Ángulo interior",
-          "answer": "RINCON",
+          "id": "ce",
+          "clue": "Letra C",
+          "answer": "CE",
           "direction": "horizontal",
           "startRow": 4,
           "startCol": 1,
@@ -5469,31 +5458,42 @@
           "arrow": "right"
         },
         {
-          "id": "aca",
-          "clue": "Aquí cerca",
-          "answer": "ACA",
+          "id": "era",
+          "clue": "Época larga",
+          "answer": "ERA",
           "direction": "horizontal",
-          "startRow": 5,
+          "startRow": 4,
           "startCol": 4,
-          "clueRow": 5,
+          "clueRow": 4,
           "clueCol": 3,
           "arrow": "right"
         },
         {
-          "id": "paseos",
-          "clue": "Caminatas",
-          "answer": "PASEOS",
+          "id": "oler",
+          "clue": "Usar la nariz",
+          "answer": "OLER",
           "direction": "horizontal",
-          "startRow": 6,
+          "startRow": 5,
           "startCol": 1,
-          "clueRow": 6,
+          "clueRow": 5,
           "clueCol": 0,
           "arrow": "right"
         },
         {
-          "id": "amor",
-          "clue": "Cariño profundo",
-          "answer": "AMOR",
+          "id": "asado",
+          "clue": "A la parrilla",
+          "answer": "ASADO",
+          "direction": "horizontal",
+          "startRow": 6,
+          "startCol": 2,
+          "clueRow": 6,
+          "clueCol": 1,
+          "arrow": "right"
+        },
+        {
+          "id": "casco",
+          "clue": "Protege la cabeza",
+          "answer": "CASCO",
           "direction": "vertical",
           "startRow": 1,
           "startCol": 1,
@@ -5502,9 +5502,9 @@
           "arrow": "down"
         },
         {
-          "id": "tirita",
-          "clue": "Venda adhesiva",
-          "answer": "TIRITA",
+          "id": "abuela",
+          "clue": "Madre de mamá",
+          "answer": "ABUELA",
           "direction": "vertical",
           "startRow": 1,
           "startCol": 2,
@@ -5513,9 +5513,9 @@
           "arrow": "down"
         },
         {
-          "id": "leon",
-          "clue": "Rey de la selva",
-          "answer": "LEON",
+          "id": "sus",
+          "clue": "De ellos",
+          "answer": "SUS",
           "direction": "vertical",
           "startRow": 1,
           "startCol": 3,
@@ -5524,9 +5524,20 @@
           "arrow": "down"
         },
         {
-          "id": "el",
-          "clue": "Artículo masculino",
-          "answer": "EL",
+          "id": "es",
+          "clue": "Existe, está",
+          "answer": "ES",
+          "direction": "vertical",
+          "startRow": 5,
+          "startCol": 3,
+          "clueRow": 4,
+          "clueCol": 3,
+          "arrow": "down"
+        },
+        {
+          "id": "tetera",
+          "clue": "Para el té",
+          "answer": "TETERA",
           "direction": "vertical",
           "startRow": 1,
           "startCol": 4,
@@ -5535,31 +5546,20 @@
           "arrow": "down"
         },
         {
-          "id": "cae",
-          "clue": "Se va al suelo",
-          "answer": "CAE",
+          "id": "olor",
+          "clue": "Lo capta la nariz",
+          "answer": "OLOR",
           "direction": "vertical",
-          "startRow": 4,
-          "startCol": 4,
-          "clueRow": 3,
-          "clueCol": 4,
-          "arrow": "down"
-        },
-        {
-          "id": "loco",
-          "clue": "Sin juicio",
-          "answer": "LOCO",
-          "direction": "vertical",
-          "startRow": 3,
+          "startRow": 1,
           "startCol": 5,
-          "clueRow": 2,
+          "clueRow": 0,
           "clueCol": 5,
           "arrow": "down"
         },
         {
-          "id": "apenas",
-          "clue": "Casi nada",
-          "answer": "APENAS",
+          "id": "rosado",
+          "clue": "Color rosa",
+          "answer": "ROSADO",
           "direction": "vertical",
           "startRow": 1,
           "startCol": 6,
