@@ -4214,9 +4214,9 @@ small.offer-timer svg {
   display: grid;
   place-items: center;
   width: min(268px, 78vw);
-  min-height: 54px;
+  min-height: 70px;
   margin-top: -16px;
-  padding: 14px 15% 8px;
+  padding: 18px 15% 10px;
   background: url("/art/plus/pergaminho.webp") center / 100% 100% no-repeat;
   filter: drop-shadow(0 2px 2px #2a134f40);
   color: #3a1d78;
@@ -4347,8 +4347,8 @@ small.offer-timer svg {
   margin: 0 0 8px;
 }
 .plus-hero-art {
-  width: 120px;
-  height: 86px;
+  width: 100px;
+  height: 72px;
   object-fit: contain;
   filter: drop-shadow(0 6px 8px #3b158040);
 }
@@ -4357,7 +4357,7 @@ small.offer-timer svg {
 }
 .plus-benefits {
   display: grid;
-  gap: 4px;
+  gap: 3px;
   margin: 0 0 10px;
   padding: 0;
   list-style: none;
@@ -4366,7 +4366,7 @@ small.offer-timer svg {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 2px 10px;
+  padding: 1px 10px;
   border-radius: 12px;
   background: #fff1d2;
   color: #12264a;
@@ -4376,8 +4376,8 @@ small.offer-timer svg {
 }
 .plus-benefit-art {
   flex: none;
-  width: 34px;
-  height: 30px;
+  width: 32px;
+  height: 28px;
   object-fit: contain;
 }
 .plus-plans {
@@ -4574,8 +4574,8 @@ small.offer-timer svg {
 /* Telas baixas: arte menor para tudo caber sem rolar. */
 @media (max-height: 740px) {
   .plus-hero-art {
-    width: 110px;
-    height: 80px;
+    width: 92px;
+    height: 66px;
   }
   .plus-benefits li {
     padding: 2px 10px;
