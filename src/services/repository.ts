@@ -1,3 +1,4 @@
+import type { PremiumState } from "../game/premium";
 import type { TowerState } from "../game/tower";
 import Dexie, { type Table } from "dexie";
 import type { BotLevel, Session } from "../game/crossword-engine";
@@ -67,6 +68,10 @@ export interface Player {
   iapOrders?: string[];
   /** A oferta de início (pacote de moedas que só sai uma vez) já foi comprada. */
   starterBought?: boolean;
+  /** "Sem anúncios" e a assinatura Plus (game/premium), conferidos com a Play. */
+  premium?: PremiumState;
+  /** Dia (AAAA-MM-DD) em que o Plus foi oferecido depois de um vídeo de tela cheia (1 vez por dia). */
+  plusNudge?: string;
   /** Primeiro dia de jogo neste aparelho (AAAA-MM-DD): a oferta de início aparece a partir do dia seguinte. */
   firstDay?: string;
   /** Dia em que o banner da oferta de início foi dispensado (some só nesse dia). */

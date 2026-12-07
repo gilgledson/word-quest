@@ -31,3 +31,54 @@ export function purchaseValid(p) {
 export function purchaseKey(id) {
   return id.replace(/[.#$/[\]]/g, "_").slice(0, 700);
 }
+
+/**
+ * "Sem anúncios" (compra única que não se consome) e a assinatura WordQuest Plus. Mesmos ids da
+ * Play Console e de src/game/premium.ts.
+ */
+export const NO_ADS_ID = "sem_anuncios";
+export const PLUS_ID = "plus";
+
+/**
+ * "Sem anúncios" vale: compra paga (`purchaseState` 0). Não é consumida, então não se olha o
+ * consumo; reembolsada ou cancelada, a Play muda o estado e deixa de valer.
+ * @param {{ purchaseState?: number } | null | undefined} p
+ */
+export function noAdsValid(p) {
+  return !!p && (p.purchaseState ?? 0) === 0;
+}
+
+/** Estados da assinatura (API subscriptionsv2) em que o jogador ainda tem o Plus. */
+const PLUS_STATES = new Set([
+  "SUBSCRIPTION_STATE_ACTIVE",
+  // Pagamento recusado, mas a Play ainda tenta cobrar: os benefícios continuam.
+  "SUBSCRIPTION_STATE_IN_GRACE_PERIOD",
+  // Cancelada: não renova, mas vale até o fim do período já pago.
+  "SUBSCRIPTION_STATE_CANCELED",
+]);
+
+/**
+ * Até quando a assinatura vale (ms desde 1970) e o plano (mensal, anual), pela resposta da API
+ * `purchases.subscriptionsv2.get`. Sem direito agora (expirada, suspensa, pendente): `undefined`.
+ * @param {any} sub
+ * @param {number} now
+ */
+export function plusEntitlement(sub, now) {
+  if (!sub || !PLUS_STATES.has(sub.subscriptionState)) return undefined;
+  let until = 0;
+  let plan;
+  for (const item of sub.lineItems ?? []) {
+    if (item.productId !== PLUS_ID) continue;
+    const t = Date.parse(item.expiryTime ?? "");
+    if (Number.isFinite(t) && t > until) {
+      until = t;
+      plan = item.offerDetails?.basePlanId;
+    }
+  }
+  if (until <= now) return undefined;
+  return {
+    until,
+    plan: typeof plan === "string" ? plan : undefined,
+    test: !!sub.testPurchase,
+  };
+}

@@ -40,6 +40,7 @@ import { OPPONENT_LEVELS, opponentTurn } from "../game/opponent";
 import { humanThinkMs } from "../game/matchmaking";
 import type { MatchSource } from "../game/online";
 import { usePlayer } from "../stores/player";
+import { isPlus, plusHintCost } from "../game/premium";
 import { useMatchRestart } from "../stores/matchRestart";
 import {
   buyItem,
@@ -184,6 +185,10 @@ export function Duel({
   online?: OnlineDuel;
 }) {
   const { player, update } = usePlayer();
+  // Plus: a 1ª dica de cada partida sai grátis.
+  const plus = isPlus(player);
+  const hintPrice = (s: Session) =>
+    plusHintCost(hintCost(s), s.hints ?? 0, plus);
   const sfx = (name: EffectName, count?: number) => {
     playSfx(player.sound, name, count);
     buzz(player.vibration, name);
@@ -1249,7 +1254,7 @@ export function Duel({
   };
   const hint = () => {
     const target = firstOpen();
-    const cost = hintCost(session);
+    const cost = hintPrice(session);
     if (cost === undefined) {
       setMessage(MT.hintLimit);
       sfx("error");
@@ -1671,7 +1676,7 @@ export function Duel({
             }}
             onConfirm={confirm}
             onHint={hint}
-            hintCost={hintCost(session) ?? null}
+            hintCost={hintPrice(session) ?? null}
             confirmLocked={coachOn && !guide?.complete}
             toolsLocked={coachOn}
           />

@@ -164,7 +164,12 @@ export function TurnControls({
           data-hint-button=""
         >
           <Lightbulb />
-          {MT.hintButton} {hintCost !== null && <span>{hintCost} ◉</span>}
+          {MT.hintButton}{" "}
+          {hintCost === 0 ? (
+            <span className="plus-free">{MT.hintFree}</span>
+          ) : (
+            hintCost !== null && <span>{hintCost} ◉</span>
+          )}
         </button>
       </div>
     </>

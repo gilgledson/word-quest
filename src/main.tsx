@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import { PurchaseResume } from "./features/CoinPacks";
+import { PremiumResume } from "./features/Premium";
 import ReactDOM from "react-dom/client";
 import {
   BrowserRouter,
@@ -207,6 +208,7 @@ function App() {
             <LinkFollower />
             <ReminderSync />
             <PurchaseResume />
+            <PremiumResume />
             <Guarded>
               <Routes>
                 <Route element={<Layout />}>

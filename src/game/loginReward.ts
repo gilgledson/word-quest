@@ -48,12 +48,12 @@ export function tomorrowCoins(
  */
 export function claimReward<
   P extends { coins: number; loginReward?: LoginRewardState },
->(p: P, today: string): P {
+>(p: P, today: string, boost = 1): P {
   const r = rewardOf(p.loginReward, today);
   if (r.claimed) return p;
   return {
     ...p,
-    coins: p.coins + r.coins,
+    coins: p.coins + r.coins * boost,
     loginReward: { last: today, day: r.day },
   };
 }

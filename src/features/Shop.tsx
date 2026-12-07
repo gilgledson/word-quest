@@ -1,3 +1,4 @@
+import { PremiumShopCard } from "./Premium";
 import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import { useEffect, useState } from "react";
@@ -131,6 +132,8 @@ export function Shop() {
         />
       </div>
       <div className="shop-scroll page-scroll">
+        {/* WordQuest Plus e "Sem anúncios": primeiro da aba Itens (só no app com a Play). */}
+        {tab === "itens" && <PremiumShopCard />}
         {/* Vídeo premiado em todas as abas, logo abaixo delas (antes só em Itens). */}
         {offerVideo && (
           <section
