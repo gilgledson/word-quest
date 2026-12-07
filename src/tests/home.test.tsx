@@ -56,7 +56,7 @@ it("o perfil mostra os rivais (sem seletor): cada fase tem o seu e o último de 
   fireEvent.click(screen.getByRole("tab", { name: "Rivais" }));
   expect(screen.queryAllByRole("radio")).toHaveLength(0);
   const list = screen.getByRole("list", { name: "Rivais" });
-  expect(list.querySelectorAll("li")).toHaveLength(11);
+  expect(list.querySelectorAll("li")).toHaveLength(31);
   expect(list).toHaveTextContent("Bolota");
   expect(list).toHaveTextContent("Chefe · Médio · Cuidadoso");
   expect(list).toHaveTextContent("Capitão Polvo");

@@ -1,14 +1,20 @@
 import { coinSource, type CoinSource } from "../services/coinFlow";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { currentFrame, type FrameId } from "../game/frames";
-import { BOARD_FRAME_INSET, boardArt, currentBoard } from "../game/boards";
+import {
+  BOARD_FRAME_INSET,
+  BOARD_FRAME_OVERHANG,
+  boardArt,
+  boardInPlay,
+} from "../game/boards";
 import { createPortal } from "react-dom";
 import { useLetterDrag } from "../hooks/useLetterDrag";
 import { TileFlights, useTileFlights } from "../hooks/useTileFlights";
-import { useFitGrid, type BoardMode } from "../hooks/useFitGrid";
+import { useFitGrid } from "../hooks/useFitGrid";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, RotateCw } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import {
+  adventureWorld,
   levelGrid,
   levels,
   maps,
@@ -34,6 +40,7 @@ import { OPPONENT_LEVELS, opponentTurn } from "../game/opponent";
 import { humanThinkMs } from "../game/matchmaking";
 import type { MatchSource } from "../game/online";
 import { usePlayer } from "../stores/player";
+import { useMatchRestart } from "../stores/matchRestart";
 import {
   buyItem,
   itemCount,
@@ -118,15 +125,6 @@ const FEEDBACK_MS = 4500;
 /** Sobra (px) que liga o modo de letras e botões maiores, e a que o desliga. */
 const ROOMY_ON = 90;
 const ROOMY_OFF = 12;
-const BOARD_KEY = "wordquest-board";
-const readMode = (): BoardMode => {
-  try {
-    const saved = localStorage.getItem(BOARD_KEY);
-    return saved === "upright" || saved === "rotated" ? saved : "auto";
-  } catch {
-    return "auto";
-  }
-};
 interface LastBotMove {
   cells: string[];
   gained: number;
@@ -186,8 +184,6 @@ export function Duel({
   online?: OnlineDuel;
 }) {
   const { player, update } = usePlayer();
-  // Tabuleiro comprado na loja: moldura, cores da grade e cenário (game/boards).
-  const board = currentBoard(player);
   const sfx = (name: EffectName, count?: number) => {
     playSfx(player.sound, name, count);
     buzz(player.vibration, name);
@@ -208,6 +204,12 @@ export function Duel({
     session,
     guidedWord,
   } = setup;
+  // Tabuleiro da partida (game/boards): moldura, cores da grade e cenário. O comprado na loja vence;
+  // sem ele, nas fases da Aventura, o do mundo da fase.
+  const board = boardInPlay(
+    player,
+    online || daily || casual || tower ? undefined : adventureWorld(puzzle?.id),
+  );
   const mode = duelMode({
     online: !!online,
     bot: online?.bot,
@@ -271,28 +273,19 @@ export function Duel({
     return () => window.clearTimeout(t);
   }, [message]);
   const [swapping, setSwapping] = useState<string[] | null>(null);
-  const [boardMode, setBoardMode] = useState<BoardMode>(readMode);
-  // Com tabuleiro comprado, a grade encolhe para a moldura caber em volta (BOARD_FRAME_INSET de cada lado).
+  // Com moldura, a grade encolhe para ela caber em volta (BOARD_FRAME_INSET de cada lado, menos o
+  // pedaço que pode passar do cartão por cima da margem da tela).
   const grid = useFitGrid(
     puzzle?.cols ?? 8,
     puzzle?.rows ?? 10,
-    boardMode,
-    board ? 2 + 2 * BOARD_FRAME_INSET : 2,
+    "auto",
+    board ? 2 + 2 * (BOARD_FRAME_INSET - BOARD_FRAME_OVERHANG) : 2,
   );
   // Sobra de altura em volta da grade vira letras e botões maiores. Liga com folga e só desliga
   // quando a sobra acaba, para não ficar ligando e desligando (aumentar os botões diminui a sobra).
   const [roomy, setRoomy] = useState(false);
   if (!roomy && grid.slack >= ROOMY_ON) setRoomy(true);
   else if (roomy && grid.slack < ROOMY_OFF) setRoomy(false);
-  const turnBoard = () => {
-    const next = grid.rotated ? "upright" : "rotated";
-    setBoardMode(next);
-    try {
-      localStorage.setItem(BOARD_KEY, next);
-    } catch {
-      /* Preference is optional. */
-    }
-  };
   const drop = useRef<(tileId: string, cell: string | null) => boolean>(
     () => false,
   );
@@ -689,6 +682,20 @@ export function Duel({
     const t = window.setTimeout(() => expireTurn.current(), turnSeconds * 1000);
     return () => window.clearTimeout(t);
   }, [timerActive, session?.versus?.rngCount, sessionKey, turnSeconds]);
+  // Reiniciar na barra de cima (Layout): só nas partidas contra o computador fora da Torre e do
+  // Desafio do Dia (lá seria uma tentativa a mais) e fora do tutorial. A ação é a da revanche.
+  const restartRef = useRef<() => void>(() => {});
+  const setRestart = useMatchRestart((r) => r.set);
+  const canRestart =
+    !!session && !online && !daily && !tower && !inTutorial && !finished;
+  useEffect(() => {
+    setRestart(
+      canRestart
+        ? { disabled: botTurn, onRestart: () => restartRef.current() }
+        : undefined,
+    );
+  }, [canRestart, botTurn, setRestart]);
+  useEffect(() => () => setRestart(undefined), [setRestart]);
   if (towerLoading)
     return (
       <div className="page-heading">
@@ -809,6 +816,15 @@ export function Duel({
     }));
     setSelected("");
     setMessage(grid ? MT.newGrid : MT.startOver);
+  };
+  restartRef.current = () => {
+    track("match_restart", {
+      level_id: puzzle.id,
+      round: session.versus.rngCount,
+      score_player: session.scores.p,
+      score_rival: session.scores.ai,
+    });
+    replay();
   };
   const commit = (
     next: Session,
@@ -1423,7 +1439,8 @@ export function Duel({
           >
             <ArrowLeft />
           </Link>
-          <div>
+          {/* Título só para leitor de tela: a linha de cima fica com os dois jogadores (tabuleiro maior). */}
+          <div className="sr-only">
             <span className="eyebrow">
               {online ? (
                 MT.liveDuel
@@ -1456,6 +1473,39 @@ export function Duel({
                       : MT.levelN(puzzle.number)}
             </h2>
           </div>
+          <VersusPanel
+            player={{
+              face: avatarOf(player.avatar),
+              name: player.name || MT.you,
+              score: session.scores.p,
+              mood: playerMood.mood,
+              moodKey: playerMood.key,
+              frame: currentFrame(player),
+            }}
+            rival={{
+              face: rival,
+              name: shortName(rival),
+              score: session.scores.ai,
+              mood: reaction.mood,
+              moodKey: reaction.key,
+              missKey: online ? undefined : rivalMiss || undefined,
+              offline: !!online?.rivalOffline && !complete,
+              frame: online?.rivalFrame,
+              onClaim: complete ? undefined : online?.onClaimWin,
+            }}
+            turn={versus.turn}
+            finished={complete}
+            animate={prefs.enabled}
+            glow={glow}
+            clock={
+              clockOn
+                ? {
+                    seconds: turnSeconds,
+                    key: `${sessionKey}:${session.versus.turn}:${session.versus.rngCount}`,
+                  }
+                : undefined
+            }
+          />
           {shortDuel ? (
             // Duelo curto: o que importa é quantas rodadas faltam, não a grade inteira.
             <span
@@ -1474,48 +1524,7 @@ export function Duel({
               <small aria-hidden="true">{MT.words}</small>
             </span>
           )}
-          <button
-            className="round-button rotate-board"
-            aria-label={MT.rotateBoard}
-            aria-pressed={grid.rotated}
-            onClick={turnBoard}
-          >
-            <RotateCw />
-          </button>
         </div>
-        <VersusPanel
-          player={{
-            face: avatarOf(player.avatar),
-            name: player.name || MT.you,
-            score: session.scores.p,
-            mood: playerMood.mood,
-            moodKey: playerMood.key,
-            frame: currentFrame(player),
-          }}
-          rival={{
-            face: rival,
-            name: shortName(rival),
-            score: session.scores.ai,
-            mood: reaction.mood,
-            moodKey: reaction.key,
-            missKey: online ? undefined : rivalMiss || undefined,
-            offline: !!online?.rivalOffline && !complete,
-            frame: online?.rivalFrame,
-            onClaim: complete ? undefined : online?.onClaimWin,
-          }}
-          turn={versus.turn}
-          finished={complete}
-          animate={prefs.enabled}
-          glow={glow}
-          clock={
-            clockOn
-              ? {
-                  seconds: turnSeconds,
-                  key: `${sessionKey}:${session.versus.turn}:${session.versus.rngCount}`,
-                }
-              : undefined
-          }
-        />
       </section>
       <div className="board-card" ref={cardRef} data-board={board}>
         <ScoreFloats floats={floats} bursts={bursts} trails={trails} />

@@ -32,20 +32,26 @@ afterEach(cleanup);
 const LEVELS: BotLevel[] = ["facil", "medio", "dificil"];
 
 describe("Elenco de oponentes", () => {
-  it("são onze: seis base (dois por nível, um cuidadoso e um agressivo) e cinco chefes", () => {
-    expect(OPPONENTS).toHaveLength(11);
-    expect(new Set(OPPONENTS.map((o) => o.id)).size).toBe(11);
-    expect(new Set(OPPONENTS.map((o) => o.name)).size).toBe(11);
+  it("são 31: um chefe por mundo e, no resto, os dois estilos em cada nível", () => {
+    expect(OPPONENTS).toHaveLength(31);
+    expect(new Set(OPPONENTS.map((o) => o.id)).size).toBe(31);
+    expect(new Set(OPPONENTS.map((o) => o.name)).size).toBe(31);
     const base = OPPONENTS.filter((o) => !o.boss);
-    expect(base).toHaveLength(6);
+    expect(base).toHaveLength(21);
     for (const level of LEVELS)
       expect(
-        base
-          .filter((o) => o.level === level)
-          .map((o) => o.style)
-          .sort(),
+        [
+          ...new Set(base.filter((o) => o.level === level).map((o) => o.style)),
+        ].sort(),
       ).toEqual(["agressivo", "cuidadoso"]);
-    expect(OPPONENTS.filter((o) => o.boss)).toHaveLength(5);
+    expect(OPPONENTS.filter((o) => o.boss)).toHaveLength(10);
+  });
+  it("cada mundo tem o seu elenco: ninguém aparece em dois mundos", () => {
+    const worldOf: Record<string, Set<number>> = {};
+    for (let n = 1; n <= 50; n++)
+      (worldOf[OPPONENT_BY_LEVEL[n]] ??= new Set()).add(Math.ceil(n / 5));
+    for (const [id, worlds] of Object.entries(worldOf))
+      expect(worlds.size, id).toBe(1);
   });
   it("cada um tem rosto em todos os humores, frase e falas de vitória e derrota", () => {
     expect(MOODS).toEqual([

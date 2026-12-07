@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { BOARD_SCENERY, currentBoard } from "../game/boards";
+import { BOARD_SCENERY, boardInPlay } from "../game/boards";
+import { adventureWorld } from "../data/catalog";
 import { isPlayPath } from "../game/routes";
 import { Scenery } from "./Scenery";
 import { ResumeMatchToast } from "./ResumeMatchToast";
@@ -25,9 +27,13 @@ import {
   Volume2,
   VolumeX,
   Plus,
+  RotateCcw,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { usePlayer } from "../stores/player";
+import { useMatchRestart } from "../stores/matchRestart";
+import { RestartDialog } from "./RestartDialog";
+import { MT } from "../i18n/match";
 import { CoinIcon } from "./CoinIcon";
 import { claimableCount } from "../game/achievements";
 import { shellT as t } from "../i18n/screens";
@@ -117,11 +123,14 @@ export function Layout() {
   const myTurn = pathname.startsWith("/online")
     ? undefined
     : turns.find((m) => m.state === "yourTurn");
-  // Cenário do tabuleiro comprado (game/boards), só na partida.
+  // Cenário do tabuleiro da partida (game/boards): o comprado ou, nas fases da Aventura, o do mundo.
+  const world = adventureWorld(/^\/play\/([^/]+)$/.exec(pathname)?.[1]);
   const themeScenery = usePlayer((s) => {
-    const b = currentBoard(s.player);
+    const b = boardInPlay(s.player, world);
     return b ? BOARD_SCENERY[b] : undefined;
   });
+  const restart = useMatchRestart((r) => r.restart);
+  const [asking, setAsking] = useState(false);
   const home = pathname === "/";
   const playing = isPlayPath(pathname);
   const map = pathname.startsWith("/map");
@@ -154,6 +163,16 @@ export function Layout() {
         <Wallet />
         {!playing && <MusicButton />}
         {!playing && <NotificationsButton />}
+        {playing && restart && (
+          <button
+            className="settings-button restart-match"
+            aria-label={MT.restartMatch}
+            disabled={restart.disabled}
+            onClick={() => setAsking(true)}
+          >
+            <RotateCcw />
+          </button>
+        )}
         {playing && (
           <Link
             className="settings-button"
@@ -164,6 +183,15 @@ export function Layout() {
           </Link>
         )}
       </header>
+      {asking && restart && (
+        <RestartDialog
+          onCancel={() => setAsking(false)}
+          onConfirm={() => {
+            setAsking(false);
+            restart.onRestart();
+          }}
+        />
+      )}
       <MatchesWatcher />
       <InboxWatcher />
       <ResumeMatchToast
