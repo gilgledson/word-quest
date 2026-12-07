@@ -23,7 +23,7 @@
 }
 .app-playing .cell {
   width: var(--cell);
-  height: var(--cell);
+  height: var(--cell-h, var(--cell));
   min-height: 0;
   aspect-ratio: auto;
   padding: 0;

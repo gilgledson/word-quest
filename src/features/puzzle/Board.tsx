@@ -67,6 +67,7 @@ export function Board({
   boardFrame,
 }: Props) {
   const { ref: gridRef, cell: cellSize, rotated } = grid;
+  const cellH = grid.cellH ?? cellSize;
   const pending = (cell: string) =>
     !!session.letters[cell] && !session.locked.includes(cell);
   /** Curinga ainda pendente: mostra a estrela, não a letra (que só aparece ao confirmar). */
@@ -91,7 +92,7 @@ export function Board({
       : fitClue(
           w.clue,
           cellSize - 6,
-          double ? cellSize / 2 - 3 : cellSize - 5,
+          double ? cellH / 2 - 3 : cellH - 5,
           double
             ? Math.min(cellSize * 0.2, 12.5)
             : Math.min(cellSize * 0.22, 15),
@@ -134,8 +135,9 @@ export function Board({
           style={
             {
               "--cell": `${cellSize}px`,
+              "--cell-h": `${cellH}px`,
               gridTemplateColumns: `repeat(${rotated ? puzzle.rows : puzzle.cols}, ${cellSize}px)`,
-              gridTemplateRows: `repeat(${rotated ? puzzle.cols : puzzle.rows}, ${cellSize}px)`,
+              gridTemplateRows: `repeat(${rotated ? puzzle.cols : puzzle.rows}, ${cellH}px)`,
             } as CSSProperties
           }
         >
