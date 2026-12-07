@@ -1,5 +1,5 @@
 /**
- * Vídeo de tela cheia (intersticial do AdMob) entre partidas: a cada 3 partidas terminadas, até 4
+ * Vídeo de tela cheia (intersticial do AdMob) entre partidas: a cada 2 partidas terminadas, até 4
  * por dia, com 3 min entre um e outro, para todos (regra em game/adBreak). O SDK (consentimento e início)
  * é o mesmo do vídeo premiado (`startRewarded`). No navegador de desenvolvimento o vídeo é
  * simulado; na web publicada não há vídeo.
