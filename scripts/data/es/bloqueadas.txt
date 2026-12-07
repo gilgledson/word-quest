@@ -35,3 +35,6 @@ VINO
 # Ofensas y religión
 DIABLO
 INFIERNO
+
+# Revisão de 7/12/2026 (PR #103): pista com "arma" e veneno
+AGUIJON

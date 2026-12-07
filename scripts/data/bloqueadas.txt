@@ -83,3 +83,7 @@ OBESO
 VEADO
 VEADOS
 VENIAL
+
+# Revisão de 7/12/2026 (PR #103): duplo sentido sexual e restos mortais
+PAU
+OSSADA
