@@ -2147,3 +2147,105 @@ button.duelist-frame.claim {
   font-size: 11px;
   letter-spacing: -0.01em;
 }
+
+/* Topo mais baixo (pedido do dono, 7/12/2026): em telas onde a grade é limitada pela altura, o
+   placar alto empurrava a moldura para cima dele. Rostos, pontos e contador menores, e uma folga
+   em cima e embaixo da grade do tamanho do pedaço da moldura que passa do cartão. */
+.app-playing .puzzle-status {
+  padding: 3px 6px;
+  border-radius: 14px;
+}
+.app-playing .puzzle-status .round-button {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+.app-playing .puzzle-status .round-button svg {
+  width: 18px;
+  height: 18px;
+}
+.app-playing .puzzle-top .duelist-frame {
+  width: 34px;
+  height: 34px;
+}
+.app-playing .puzzle-top .duelist-info {
+  gap: 0;
+}
+.app-playing .puzzle-top .duelist-score {
+  padding: 0 6px;
+  border-radius: 7px;
+}
+.app-playing .puzzle-top .duelist-score strong {
+  font-size: 13px;
+  line-height: 16px;
+}
+.app-playing .puzzle-top .duelist-score small {
+  font-size: 9px;
+}
+.app-playing .puzzle-top .vs-badge {
+  width: 20px;
+  height: 20px;
+  font-size: 8.5px;
+}
+.app-playing .puzzle-top .words-pill {
+  font-size: 12px;
+  padding: 2px 6px;
+}
+.app-playing .puzzle-top .words-pill small {
+  font-size: 8px;
+}
+.app-playing .board-card {
+  padding-block: 6px;
+}
+/* O retrato vem com 38 px fixos (OpponentPortrait size): no topo compacto ele cabe na moldura. */
+.app-playing .puzzle-top .duelist-frame .opponent-portrait,
+.app-playing .puzzle-top .duelist-frame .portrait-face,
+.app-playing .puzzle-top .duelist-frame .opponent-avatar {
+  width: 100% !important;
+  height: 100% !important;
+}
+/* O rosto do jogador não fica colado no botão de voltar. */
+.app-playing .puzzle-top .duelist.player {
+  margin-left: 10px;
+}
+/* A moldura de perfil é desenhada maior que o rosto: nome e pontos ficam um pouco mais longe dela. */
+.app-playing .puzzle-top .duelist:has(.duelist-frame.has-frame) {
+  gap: 11px;
+}
+/* Telas estreitas (360 px): folgas um pouco menores para o nome não ser cortado. */
+@media (max-width: 380px) {
+  .app-playing .puzzle-top .duelist.player {
+    margin-left: 5px;
+  }
+  .app-playing .puzzle-top .duelist:has(.duelist-frame.has-frame) {
+    gap: 9px;
+  }
+  .app-playing .puzzle-top .versus-score {
+    gap: 1px;
+  }
+}
+/* VS no meio do placar: o voltar (30 px) e o contador de palavras ocupam a mesma largura dos dois
+   lados (--side). Sem isso o VS ficava ~9 px à esquerda (o contador é mais largo que o voltar). A
+   folga que sobra ao lado do voltar faz o papel do afastamento do rosto do jogador. */
+.app-playing .puzzle-top {
+  --side: 48px;
+}
+.app-playing .puzzle-top > .round-button {
+  margin-right: calc(var(--side) - 30px);
+}
+.app-playing .puzzle-top .words-pill {
+  box-sizing: border-box;
+  width: var(--side);
+  padding-inline: 2px;
+}
+.app-playing .puzzle-top .duelist.player {
+  margin-left: 0;
+}
+@media (max-width: 380px) {
+  .app-playing .puzzle-top {
+    --side: 44px;
+  }
+  .app-playing .puzzle-top .duelist.player {
+    margin-left: 0;
+  }
+}
