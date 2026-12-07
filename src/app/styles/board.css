@@ -2208,3 +2208,19 @@ button.duelist-frame.claim {
 .app-playing .puzzle-top .duelist.player {
   margin-left: 10px;
 }
+/* A moldura de perfil é desenhada maior que o rosto: nome e pontos ficam um pouco mais longe dela. */
+.app-playing .puzzle-top .duelist:has(.duelist-frame.has-frame) {
+  gap: 11px;
+}
+/* Telas estreitas (360 px): folgas um pouco menores para o nome não ser cortado. */
+@media (max-width: 380px) {
+  .app-playing .puzzle-top .duelist.player {
+    margin-left: 5px;
+  }
+  .app-playing .puzzle-top .duelist:has(.duelist-frame.has-frame) {
+    gap: 9px;
+  }
+  .app-playing .puzzle-top .versus-score {
+    gap: 1px;
+  }
+}
