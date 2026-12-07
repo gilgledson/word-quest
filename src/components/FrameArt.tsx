@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { FRAME_HOLE, frameArt, type FrameId } from "../game/frames";
 import type { OpponentProfile } from "../game/opponents";
 import { OpponentAvatar } from "./OpponentAvatar";
@@ -37,7 +38,10 @@ export function PlusStamp() {
   );
 }
 
-/** Avatar redondo de `size` px com a moldura em uso (ou sem nenhuma) e o selo do Plus. */
+/**
+ * Avatar redondo de `size` px com a moldura em uso (ou sem nenhuma) e, para quem assina o Plus, o
+ * selo e um aro roxo com fio dourado (sem moldura comprada; com ela, vale a moldura).
+ */
 export function FramedAvatar({
   opponent,
   size,
@@ -54,8 +58,14 @@ export function FramedAvatar({
 }) {
   return (
     <span
-      className={`framed-avatar ${frame ? "has-frame" : ""} ${plus ? "has-stamp" : ""} ${className}`}
-      style={{ width: size, height: size }}
+      className={`framed-avatar ${frame ? "has-frame" : ""} ${plus ? "has-stamp" : ""} ${plus && !frame ? "plus-ring" : ""} ${className}`}
+      style={
+        {
+          width: size,
+          height: size,
+          "--plus-ring": `${Math.max(2, Math.round(size * 0.06))}px`,
+        } as CSSProperties
+      }
     >
       <OpponentAvatar opponent={opponent} size={size} />
       {frame && <FrameArt frame={frame} />}

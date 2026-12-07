@@ -1748,6 +1748,23 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
   position: relative;
   overflow: visible;
 }
+/* Aro do Plus em volta do rosto (sem moldura comprada): roxo com um fio dourado por fora. */
+.framed-avatar.plus-ring > .opponent-avatar {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 var(--plus-ring, 3px) #7a3fc8,
+    0 0 0 calc(var(--plus-ring, 3px) + 2px) #f5c542;
+}
+/* No placar da partida o rosto já tem um anel: para quem assina, ele fica roxo com fio dourado. */
+.duelist-frame.has-stamp:not(.has-frame) {
+  border: 3px solid #7a3fc8;
+  box-shadow: 0 0 0 2px #f5c542;
+}
+.duelist.turn .duelist-frame.has-stamp:not(.has-frame) {
+  box-shadow:
+    0 0 0 2px #f5c542,
+    0 0 10px 3px #9a5cf0;
+}
 .plus-stamp {
   position: absolute;
   left: -10%;
