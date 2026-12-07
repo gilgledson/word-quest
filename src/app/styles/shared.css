@@ -4213,31 +4213,32 @@ small.offer-timer svg {
 .plus-scroll {
   display: grid;
   place-items: center;
-  width: min(250px, 72vw);
-  min-height: 60px;
-  margin-top: -26px;
-  padding: 22px 44px 8px;
+  width: min(268px, 78vw);
+  min-height: 54px;
+  margin-top: -16px;
+  padding: 14px 15% 8px;
   background: url("/art/plus/pergaminho.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px #2a134f40);
   color: #3a1d78;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 1.15;
   text-align: center;
 }
+/* Ramos em pé dos dois lados da fita (o desenho é o esquerdo; o direito é espelhado). */
 .plus-laurel {
   position: absolute;
-  bottom: 6px;
+  top: 14px;
   width: 38px;
-  height: 44px;
+  height: 80px;
   object-fit: contain;
 }
 .plus-laurel.left {
-  left: -6px;
-  transform: rotate(-12deg);
+  left: -38px;
 }
 .plus-laurel.right {
-  right: -6px;
-  transform: scaleX(-1) rotate(-12deg);
+  right: -38px;
+  transform: scaleX(-1);
 }
 .plus-tag {
   display: inline-flex;
@@ -4292,6 +4293,13 @@ small.offer-timer svg {
 }
 .plus-card .plus-title {
   margin-top: -14px;
+}
+.plus-card .plus-ribbon {
+  width: min(250px, 66vw);
+  font-size: 20px;
+}
+.plus-card .plus-scroll {
+  width: min(244px, 64vw);
 }
 .plus-card-cta {
   margin-top: 2px;
