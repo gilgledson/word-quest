@@ -1,0 +1,5 @@
+
+# Gerados (scripts/gerar-banco-tema.mjs e npm run build:grade-servidor)
+src/game/bancoTema/
+functions/bancoTema/
+functions/gradeTema.js

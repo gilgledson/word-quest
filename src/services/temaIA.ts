@@ -11,6 +11,8 @@ import { today } from "../data/catalog";
 import { lang } from "../i18n";
 import {
   TEMA_IA_PRICE,
+  bancoDe,
+  bancoDoTema,
   limparTema,
   novaGrade,
   novoTemaId,
@@ -32,6 +34,29 @@ const KEY = "wordquest.temasIA";
 const MAX_TEMAS = 20;
 /** Tentativas de montagem por grade no aparelho (cada uma leva alguns milissegundos). */
 const TRIES = 30;
+
+/**
+ * Banco do idioma (palavras curtas do jogo com pista revisada) que completa as grades do tema.
+ * Carrega à parte (fora do pacote principal) assim que este módulo abre; enquanto não chega, a
+ * grade sai só com as palavras do tema.
+ */
+const bancos: Partial<Record<Lang, TemaEntrada[]>> = {};
+const carregando: Partial<Record<Lang, Promise<TemaEntrada[]>>> = {};
+const arquivosBanco = import.meta.glob<{ default: [string, string][] }>(
+  "../game/bancoTema/*.json",
+);
+export function carregarBanco(l: Lang = lang()): Promise<TemaEntrada[]> {
+  return (carregando[l] ??= (
+    arquivosBanco[`../game/bancoTema/${l}.json`]?.() ??
+    Promise.resolve({ default: [] })
+  )
+    .then((m) => (bancos[l] = bancoDe(m.default)))
+    .catch(() => {
+      delete carregando[l];
+      return [];
+    }));
+}
+void carregarBanco().catch(() => {});
 
 export type TemaErro = "limite" | "verificacao" | "offline" | "falha" | "grade";
 export type Criacao =
@@ -267,10 +292,20 @@ export async function criarTema(
     aviso: resposta.aviso,
     lang: lang(),
     palavras: resposta.palavras,
+    ...(Array.isArray(resposta.banco) && {
+      banco: resposta.banco.filter((w) => typeof w === "string").slice(0, 400),
+    }),
     criadoEm: Date.now(),
     grades: [],
   };
-  const r = novaGrade(tema, size, Date.now() >>> 0, TRIES);
+  const banco = await carregarBanco(tema.lang);
+  const r = novaGrade(
+    tema,
+    size,
+    Date.now() >>> 0,
+    TRIES,
+    bancoDoTema(banco, tema.banco),
+  );
   if (!r) return fail("grade");
   setSaved((s) => ({
     temas: [r.tema, ...s.temas].slice(0, MAX_TEMAS),
@@ -324,7 +359,13 @@ export function gradeParaJogar(
   const primeira = tema.grades[0];
   if (!nova && primeira) id = primeira.id;
   else {
-    const r = novaGrade(tema, size, Date.now() >>> 0, TRIES);
+    const r = novaGrade(
+      tema,
+      size,
+      Date.now() >>> 0,
+      TRIES,
+      bancoDoTema(bancos[tema.lang], tema.banco),
+    );
     if (!r) return null;
     id = r.grade.id;
     temas = s.temas.map((t) => (t.id === temaId ? r.tema : t));

@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "build:android": "tsc -b && vite build --mode capacitor && cap sync android",
     "test": "vitest run",
+    "build:grade-servidor": "rolldown src/game/temaIA.ts --format esm --platform node --file functions/gradeTema.js --banner \"// Gerado de src/game/temaIA.ts (npm run build:grade-servidor). Não edite.\"",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "oxlint",
     "format:check": "prettier --check src e2e playwright.config.ts scripts/*.mjs scripts/lib",
