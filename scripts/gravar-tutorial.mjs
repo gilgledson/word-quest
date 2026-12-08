@@ -196,13 +196,23 @@ await page.waitForTimeout(3500);
 // casas da pista escolhida, e o resto fica guardado no banco.
 const levels = JSON.parse(
   readFileSync(
-    new URL(`../src/data/${lang === "pt" ? "" : lang + "/"}levels.json`, import.meta.url),
+    new URL(
+      `../src/data/${lang === "pt" ? "" : lang + "/"}levels.json`,
+      import.meta.url,
+    ),
     "utf8",
   ),
 );
-const strip = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+const strip = (w) =>
+  w
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase();
 const clueNow = async () =>
-  ((await page.locator(".selected-clue").first().getAttribute("aria-label")) ?? "")
+  (
+    (await page.locator(".selected-clue").first().getAttribute("aria-label")) ??
+    ""
+  )
     .replace(/^[^:]*:\s*/, "")
     .replace(/,[^,]*$/, "")
     .trim();
@@ -230,6 +240,79 @@ await page.waitForTimeout(2600);
 await tap(page.locator(".confirm-button"));
 mark("confirmou-2");
 await page.waitForTimeout(2500);
+
+// Cena — "sei a palavra, mas não tenho todas as letras": na 3ª vez o jogador conhece a resposta
+// da pista, joga só as letras que tem (em duas palavras ao mesmo tempo) e confirma.
+// Casas por idioma: [pista, casas da 1ª palavra, casa da 2ª palavra] (conferir com o banco da gravação).
+const INCOMPLETA = {
+  pt: {
+    clue: "Bebê de mosca",
+    // LARVA sem o L (o banco A A I R V não tem L) e o I de VISTA ("Paisagem").
+    first: [
+      ["1,2", "A"],
+      ["1,3", "R"],
+      ["1,4", "V"],
+      ["1,5", "A"],
+    ],
+    second: [["3,2", "I"]],
+  },
+}[lang];
+// Espera a vez voltar (o rival joga depois do confirmar).
+await page
+  .locator(".board .cell.last-bot")
+  .first()
+  .waitFor({ timeout: 20_000 })
+  .catch(() => {});
+await page.waitForTimeout(2500);
+if (INCOMPLETA) {
+  const tileFor = (letter) =>
+    page
+      .locator(".letter-bank")
+      .getByRole("button", { name: new RegExp(` ${letter}$`) })
+      .first();
+  const cell = (k) => page.locator(`.board [data-cell="${k}"]`);
+  mark("sei-a-palavra");
+  await tap(page.locator(`[aria-label^="Pista: ${INCOMPLETA.clue},"]`));
+  await page.waitForTimeout(400);
+  await ring(".selected-clue", 3400, 2);
+  await ring(".board .cell.letter.active", 3400, 0);
+  await page.waitForTimeout(3800);
+  mark("sem-a-letra");
+  await ring(".letter-bank", 3000, 4);
+  await page.waitForTimeout(3600);
+  mark("joga-as-que-tem");
+  // Arrasta a peça até a casa: a pista escolhida continua valendo (tocar na casa trocaria a direção).
+  const drag = async (letter, k) => {
+    const from = await tileFor(letter).boundingBox();
+    const to = await cell(k).boundingBox();
+    if (!from || !to) return;
+    const a = { x: from.x + from.width / 2, y: from.y + from.height / 2 };
+    const b = { x: to.x + to.width / 2, y: to.y + to.height / 2 };
+    await page.evaluate(
+      ([x, y]) => {
+        const d = document.createElement("div");
+        d.className = "rec-tap";
+        Object.assign(d.style, { left: `${x}px`, top: `${y}px` });
+        document.body.append(d);
+        setTimeout(() => d.remove(), 700);
+      },
+      [a.x, a.y],
+    );
+    await page.mouse.move(a.x, a.y);
+    await page.mouse.down();
+    await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 8 });
+    await page.mouse.move(b.x, b.y, { steps: 8 });
+    await page.mouse.up();
+  };
+  for (const [k, letter] of [...INCOMPLETA.first, ...INCOMPLETA.second]) {
+    await drag(letter, k);
+    await page.waitForTimeout(650);
+  }
+  await page.waitForTimeout(700);
+  mark("confirma-incompleta");
+  await tap(page.locator(".confirm-button"));
+  await page.waitForTimeout(3000);
+}
 
 // Cena 6 — casas 2× e 3×.
 mark("multiplicadores");

@@ -1,8 +1,8 @@
 # Vídeo tutorial narrado — roteiro
 
 Apresentadora: **Lia** (personagem do Google Flow, voz Autonoe personalizada).
-Formato: 8 falas de até 8 s (um clipe do Veo cada). A Lia aparece em tela cheia na abertura e no
-fechamento e num balão redondo sobre a partida real gravada nas falas 2 a 7.
+Formato: 10 falas de até 8 s (um clipe do Veo cada). A Lia aparece em tela cheia na abertura e no
+fechamento e num balão redondo sobre a partida real gravada nas falas 2 a 9.
 
 | # | Tela (partida real) | pt | es | en |
 |---|---|---|---|---|
@@ -12,8 +12,10 @@ fechamento e num balão redondo sobre a partida real gravada nas falas 2 a 7.
 | 4 | Toca ✓, pontos sobem | Depois toque em confirmar. Letra certa vale um ponto. Letra errada tira um ponto e volta pra você. | Luego toca confirmar. Letra correcta suma un punto. Letra incorrecta resta un punto y vuelve a ti. | Then tap confirm. A right letter scores a point. A wrong one loses a point and comes back to you. |
 | 5 | Rival joga (letras roxas) | Agora é a vez do rival. Vocês jogam um de cada vez, e as letras roxas são dele. | Ahora juega el rival. Juegan por turnos, y las letras moradas son suyas. | Now it's your rival's turn. You take turns, and the purple letters are theirs. |
 | 6 | Sua vez de novo: banco O S M A T, só O e S entram em "Plural de o"; M A T ficam | Atenção: nem sempre suas letras formam uma palavra. Use só as que encaixam e guarde o resto pra depois. | Ojo: tus letras no siempre forman una palabra. Usa solo las que encajan y guarda el resto para después. | Heads up: your letters won't always spell a word. Use only the ones that fit and save the rest for later. |
-| 7 | Palavras completas (+2, +3) e casas 2×/3× | Casas com dois ou três vezes multiplicam a letra. E quem fecha uma palavra leva todas as letras dela! | Las casillas de dos o tres veces multiplican la letra. ¡Y quien cierra una palabra se lleva todas sus letras! | Squares marked two or three times multiply the letter. And closing a word scores every letter in it! |
-| 8 | Lia em tela cheia | Sem letra boa? Use Trocar ou Dica. No fim, quem tiver mais pontos vence. Bora jogar? | ¿Sin buenas letras? Usa Cambiar o Pista. Al final, gana quien tenga más puntos. ¿Vamos a jugar? | No good letters? Use Swap or Hint. In the end, whoever has the most points wins. Let's play! |
+| 7 | 3ª vez: pista "Bebê de mosca" acesa, banco A A I R V (sem L) | Olha a pista: "Bebê de mosca". Eu sei que é LARVA, mas não tenho o L para completar. | Mira la pista: … Sé que es …, pero no tengo la … para completarla. | Look at the clue: … I know it's …, but I don't have the … to finish it. |
+| 8 | Arrasta A R V A para LARVA e I para VISTA ("Paisagem"), confirma | Então eu jogo as letras que tenho, até em duas palavras de uma vez, e confirmo. Cada letra certa vale ponto! | Entonces juego las letras que tengo, incluso en dos palabras a la vez, y confirmo. ¡Cada letra correcta suma! | So I play the letters I have, even in two words at once, and confirm. Every right letter scores! |
+| 9 | Rival põe o L, fecha LARVA (+5); depois casas 2×/3× | Viu? O rival fechou LARVA e levou a palavra inteira! E as casas 2× e 3× multiplicam a letra. | ¿Viste? ¡El rival cerró … y se llevó la palabra entera! Y las casillas 2× y 3× multiplican la letra. | See? Your rival finished … and took the whole word! And 2× and 3× squares multiply the letter. |
+| 10 | Lia em tela cheia | Sem letra boa? Use Trocar ou Dica. No fim, quem tiver mais pontos vence. Bora jogar? | ¿Sin buenas letras? Usa Cambiar o Pista. Al final, gana quien tenga más puntos. ¿Vamos a jugar? | No good letters? Use Swap or Hint. In the end, whoever has the most points wins. Let's play! |
 
 Regras conferidas no código (8/12/2026): certa +1, errada −1 e volta ao banco, fechar a palavra
 vale todas as letras dela (inclusive as do rival), 2×/3× multiplicam a letra posta na casa, vence
@@ -30,7 +32,7 @@ quem tiver mais pontos. A pista e a palavra guiada de es/en seguem a fase 1 de c
    9:16, Omni 1.2 Flash, 720p, 8 s, x1 (24 créditos). Comando: `@Lia` + "medium close-up, vertical, facing the
    camera, plain soft cream background, warm studio light, same framing as before. <gesto>, speaking in
    <idioma>, clear and relaxed, natural lip sync: “<fala>” No subtitles, no on-screen text, no background music."
-   Baixe as 8 falas como `<pasta>/lia/01.mp4` … `08.mp4`.
+   Baixe as 10 falas como `<pasta>/lia/01.mp4` … `10.mp4`. A cena das falas 7 a 9 depende do banco da 3ª vez: confira as casas em `INCOMPLETA` (scripts/gravar-tutorial.mjs) para cada idioma.
 3. **Legendas:** `node scripts/legendas-tutorial.mjs <lang> <pasta>/lia/leg-<lang>` (textos em `falas.json`).
 4. **Montagem:** `python3 scripts/montar-video-tutorial.py <lang> <pasta>/lia <pasta>/gravacao content/hosting/video/como-jogar-<lang>-v1.mp4`.
 5. **App:** acrescente o idioma em `READY` (src/features/puzzle/TutorialVideo.tsx) com a duração. O vídeo vai ao ar

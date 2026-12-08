@@ -3,11 +3,11 @@
 
 Uso: python3 scripts/montar-video-tutorial.py <lang> <pasta-lia> <pasta-gravacao> <saida.mp4>
 
-<pasta-lia>: 01.mp4 … 08.mp4 (falas do Google Flow, 720×1280, 8 s) e leg-<lang>/legenda-N.png
+<pasta-lia>: 01.mp4 … 10.mp4 (falas do Google Flow, 720×1280, 8 s) e leg-<lang>/legenda-N.png
   (scripts/legendas-tutorial.mjs).
 <pasta-gravacao>/<lang>: partida.mp4 e eventos.json (scripts/gravar-tutorial.mjs).
 
-Falas 1 e 8: Lia em tela cheia. Falas 2 a 7: a partida (sem a barra do topo) no centro, com o fundo
+Falas 1 e 10: Lia em tela cheia. Falas 2 a 9: a partida (sem a barra do topo) no centro, com o fundo
 desfocado dela, a Lia num círculo no alto e a legenda ao lado.
 """
 import json
@@ -31,10 +31,14 @@ cuts = {
     5: (rival_from, rival_from + 8.0),
     # Sua vez de novo: o banco não forma a palavra, só as letras que encaixam vão para as casas.
     6: (ev["sua-vez"] + 0.2, ev["sua-vez"] + 8.2),
-    # Palavras completas (+2 sua, depois a do rival) e as casas 2×/3×.
-    7: (ev["confirmou-2"] + 0.3, ev["fim"] + 1.4),
+    # Sei a palavra (LARVA), mas não tenho o L: a pista acesa e depois o banco.
+    7: (ev["sei-a-palavra"] - 0.3, ev["sei-a-palavra"] + 7.7),
+    # Jogo só as letras que tenho, em duas palavras, e confirmo.
+    8: (ev["joga-as-que-tem"] - 0.2, ev["confirma-incompleta"] + 0.75),
+    # O rival fecha a palavra e leva tudo (+5); depois as casas 2×/3×.
+    9: (ev["confirma-incompleta"] + 0.75, ev["fim"] + 1.4),
 }
-LAST = 8
+LAST = 10
 DUR = 8.0
 W, H = 720, 1280
 TOP = 250  # faixa da Lia e da legenda

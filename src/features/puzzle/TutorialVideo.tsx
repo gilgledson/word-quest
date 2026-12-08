@@ -14,7 +14,7 @@ const BASE: string =
   import.meta.env.VITE_VIDEO_BASE ?? "https://wordquest-online.web.app/video/";
 /** Idiomas com vídeo pronto (os outros seguem só com o tutorial guiado). */
 const READY: Partial<Record<Lang, { file: string; seconds: number }>> = {
-  pt: { file: "como-jogar-pt-v1.mp4", seconds: 64 },
+  pt: { file: "como-jogar-pt-v1.mp4", seconds: 80 },
 };
 export const tutorialVideo = () => {
   const v = READY[lang()];
