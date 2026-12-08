@@ -45,12 +45,12 @@
         },
         "chat": {
           "$uid": {
-            ".validate": "$uid === auth.uid && newData.hasChildren(['m', 'at']) && (newData.parent().parent().child('host/uid').val() === auth.uid || newData.parent().parent().child('guest/uid').val() === auth.uid)",
+            ".validate": "(data.exists() && newData.child('m').val() === data.child('m').val() && newData.child('at').val() === data.child('at').val()) || ($uid === auth.uid && newData.hasChildren(['m', 'at']) && (newData.parent().parent().child('host/uid').val() === auth.uid || newData.parent().parent().child('guest/uid').val() === auth.uid))",
             "m": {
               ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}$/)"
             },
             "at": {
-              ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+              ".validate": "newData.isNumber() && (newData.val() === data.val() || newData.val() <= now + 60000)"
             },
             "$other": {
               ".validate": false
