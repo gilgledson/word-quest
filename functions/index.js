@@ -27,7 +27,9 @@
  * Crie seu tema (temaIA.js):
  * - `temaIA`: pede à IA (OpenAI) a lista de palavras, nomes, pistas e dicas do tema que o jogador
  *   digitou e devolve só as entradas que servem no jogo; a grade é montada no aparelho. Guarda a lista
- *   por idioma e tema (`temaIA/cache`, o mesmo tema não chama a IA de novo), limita TEMAS_POR_DIA
+ *   por idioma e tema (`temaIA/cache`, chave sem acento nem plural, também pelo nome que a IA deu:
+ *   o mesmo tema não chama a IA de novo; `pedidos` conta quantas vezes veio de lá). Cada lista nova
+ *   precisa fechar GRADES_MIN tabuleiros por tamanho (senão pede mais palavras curtas). Limita TEMAS_POR_DIA
  *   temas por jogador e dia, do cache ou não (`temaIA/uso`), e registra cada pedido (`temaIA/log`).
  *   Exige App Check (Play Integrity no app, reCAPTCHA Enterprise na web): pedido sem token válido
  *   é recusado antes de rodar. As denúncias do
@@ -47,7 +49,7 @@ import { logger } from "firebase-functions";
 import { defineSecret, defineString } from "firebase-functions/params";
 import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getDatabase } from "firebase-admin/database";
+import { getDatabase, ServerValue } from "firebase-admin/database";
 import { getMessaging } from "firebase-admin/messaging";
 import {
   CHALLENGES_PER_DAY,
@@ -93,14 +95,12 @@ import {
   TEMAS_POR_DIA,
   dayKey,
   langOf,
-  lerResposta,
   limparTema,
-  pedidoIA,
-  pedidoCurtas,
-  juntarCurtas,
-  pedidoRevisao,
-  aplicarRevisao,
-  slugTema,
+  gerarTema,
+  chaveTema,
+  chavesTema,
+  bancoDoTemaJev,
+  JEV_URL,
 } from "./temaIA.js";
 
 setGlobalOptions({ region: "us-central1", maxInstances: 5 });
@@ -719,6 +719,23 @@ export const coinPurchase = onCall(async (request) => {
 
 // ---- Crie seu tema ----
 const OPENAI_API_KEY = defineSecret("OPENAI_API_KEY");
+const JEV_API_KEY = defineSecret("JEV_API_KEY");
+
+/** Uma chamada ao Jev (TypeSafe); devolve o corpo da resposta. */
+async function askJev(pedido) {
+  const res = await fetch(JEV_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${JEV_API_KEY.value()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(pedido),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok)
+    throw new Error(`Jev ${res.status}: ${(await res.text()).slice(0, 150)}`);
+  return res.json();
+}
 
 /** Faz um pedido à API Responses da OpenAI; devolve o texto JSON da resposta. */
 async function askOpenAI(pedido, ms = 110_000) {
@@ -757,9 +774,11 @@ async function askOpenAI(pedido, ms = 110_000) {
 
 export const temaIA = onCall(
   {
-    secrets: [OPENAI_API_KEY],
+    secrets: [OPENAI_API_KEY, JEV_API_KEY],
     timeoutSeconds: 240,
-    memory: "256MiB",
+    // A conferência das grades (contarGrades) monta até 10 tabuleiros: precisa de 1 CPU inteira.
+    memory: "512MiB",
+    cpu: 1,
     // Trava contra robôs: só o jogo verdadeiro (App Check) chama a IA, que custa por pedido.
     enforceAppCheck: true,
   },
@@ -769,7 +788,7 @@ export const temaIA = onCall(
     const pedido = limparTema(request.data?.tema);
     if (pedido.length < 2) throw new HttpsError("invalid-argument", "tema");
     const lang = langOf(request.data?.lang);
-    const slug = slugTema(pedido);
+    const chaves = chavesTema(pedido, lang);
     const db = getDatabase();
     const log = (extra) =>
       db
@@ -783,100 +802,96 @@ export const temaIA = onCall(
     if (!tx.committed) throw new HttpsError("resource-exhausted", "limite");
     const restantes = Math.max(0, TEMAS_POR_DIA - (tx.snapshot.val() ?? 0));
     const giveBack = () => usoRef.transaction((n) => Math.max(0, (n ?? 1) - 1));
-    const cacheRef = db.ref(`temaIA/cache/${lang}/${slug}`);
-    const cached = (await cacheRef.get()).val();
-    if (
-      cached &&
-      Date.now() - (cached.at ?? 0) < CACHE_MS &&
-      (cached.palavras?.length ?? 0) >= MIN_ENTRADAS
-    ) {
+    // Cache: o mesmo tema (sem acento, maiúsculas nem plural) não chama a IA de novo.
+    const cacheDe = (chave) => db.ref(`temaIA/cache/${lang}/${chave}`);
+    let cached = null;
+    let chaveHit = null;
+    for (const chave of chaves) {
+      const c = (await cacheDe(chave).get()).val();
+      if (
+        c &&
+        Date.now() - (c.at ?? 0) < CACHE_MS &&
+        (c.palavras?.length ?? 0) >= MIN_ENTRADAS
+      ) {
+        cached = c;
+        chaveHit = chave;
+        break;
+      }
+    }
+    if (cached) {
+      await cacheDe(chaveHit).child("pedidos").set(ServerValue.increment(1));
+      // Tema guardado antes do banco do Jev: escolhe agora e guarda (uma vez por tema).
+      // (`bancoJev` marca que já foi escolhido: lista vazia não fica gravada no banco de dados.)
+      let banco = cached.bancoJev ? (cached.banco ?? []) : null;
+      if (!banco) {
+        const r = await bancoDoTemaJev(
+          cached.tema,
+          lang,
+          askJev,
+          cached.palavras.map((p) => p.palavra),
+          (msg, data) => logger.warn(msg, data),
+        ).catch(() => null);
+        if (r) {
+          banco = r.palavras;
+          await cacheDe(chaveHit).update({ banco, bancoJev: true });
+        }
+      }
       await log({ tema: cached.tema, cache: true, n: cached.palavras.length });
       return {
         tema: cached.tema,
         aviso: cached.aviso ?? "",
         palavras: cached.palavras,
+        banco,
         restantes,
       };
     }
     const t0 = Date.now();
-    let result = null;
-    let tokens = { input: 0, output: 0 };
-    // As palavras curtas (2 e 3 letras, com pista do tema) vêm num pedido à parte, feito junto com o
-    // principal: são elas que fecham a grade. Se falhar, segue só com a lista principal.
-    const curtas = askOpenAI(pedidoCurtas(pedido, lang)).catch((e) => {
-      logger.warn("tema: curtas falhou", { message: String(e?.message ?? e) });
-      return null;
-    });
+    let result;
     try {
-      // Uma nova tentativa quando a lista vem curta demais para montar grades.
-      for (let attempt = 0; attempt < 2 && !result; attempt++) {
-        const reply = await askOpenAI(pedidoIA(pedido, lang));
-        tokens = {
-          input: tokens.input + reply.input,
-          output: tokens.output + reply.output,
-        };
-        const read = lerResposta(reply.text, lang);
-        if (read && read.palavras.length >= MIN_ENTRADAS) result = read;
-        else
-          logger.warn("tema: lista curta", {
-            pedido,
-            n: read?.palavras.length ?? 0,
-          });
-      }
+      result = await gerarTema(
+        pedido,
+        lang,
+        askOpenAI,
+        (msg, data) => logger.warn(msg, data),
+        null,
+        askJev,
+      );
     } catch (e) {
       await giveBack();
       if (e instanceof HttpsError) throw e;
+      if (e?.message === "lista") throw new HttpsError("unavailable", "lista");
       logger.error("tema: falha", { message: String(e?.message ?? e) });
       throw new HttpsError("unavailable", "ia");
     }
-    if (!result) {
-      await giveBack();
-      throw new HttpsError("unavailable", "lista");
-    }
-    const extra = await curtas;
-    if (extra) {
-      tokens = {
-        input: tokens.input + extra.input,
-        output: tokens.output + extra.output,
-      };
-      result.palavras = juntarCurtas(
-        result.palavras,
-        lerResposta(extra.text, lang)?.palavras,
-        lang,
-      );
-    }
-    const tema = result.tema || pedido;
-    // Revisão: tira o que estiver fora do tema ou com pista errada. Se falhar, segue sem ela.
-    let removidas = [];
-    try {
-      const rev = await askOpenAI(
-        pedidoRevisao(tema, result.palavras, lang),
-        70_000,
-      );
-      tokens = {
-        input: tokens.input + rev.input,
-        output: tokens.output + rev.output,
-      };
-      const revisada = aplicarRevisao(result.palavras, rev.text);
-      if (revisada) {
-        result.palavras = revisada.palavras;
-        removidas = revisada.removidas;
-      }
-    } catch (e) {
-      logger.warn("tema: revisão falhou", { message: String(e?.message ?? e) });
-    }
-    await cacheRef.set({
+    const { tema, tokens, removidas, corrigidas } = result;
+    // Guarda pelo que o jogador digitou e pelo nome do tema que a IA usou ("time do flamengo" e
+    // "Flamengo" dão no mesmo). Tema adaptado (com aviso) fica só pelo pedido.
+    const entrada = {
       tema,
       aviso: result.aviso,
       palavras: result.palavras,
       pedido,
+      grades: result.grades,
+      ...(result.banco && { banco: result.banco, bancoJev: true }),
+      pedidos: 1,
       at: Date.now(),
-    });
+    };
+    const salvarEm = new Set([chaveTema(pedido, lang)]);
+    if (!result.aviso) salvarEm.add(chaveTema(tema, lang));
+    await Promise.all([...salvarEm].map((k) => cacheDe(k).set(entrada)));
     await log({
       tema,
       cache: false,
       n: result.palavras.length,
-      removidas: removidas.join(" "),
+      geradas: result.geradas,
+      removidas: removidas
+        .map((r) => (typeof r === "string" ? r : `${r.palavra}:${r.motivo}`))
+        .join(" "),
+      corrigidas: corrigidas.map((c) => `${c.palavra}:${c.pista}`).join(" | "),
+      grades: Object.values(result.grades).join("/"),
+      completadas: result.completadas,
+      banco: result.banco?.length ?? -1,
+      jevInput: result.jevBanco?.input ?? 0,
       seconds: Math.round((Date.now() - t0) / 1000),
       ...tokens,
     });
@@ -886,7 +901,13 @@ export const temaIA = onCall(
       n: result.palavras.length,
       ...tokens,
     });
-    return { tema, aviso: result.aviso, palavras: result.palavras, restantes };
+    return {
+      tema,
+      aviso: result.aviso,
+      palavras: result.palavras,
+      banco: result.banco,
+      restantes,
+    };
   },
 );
 

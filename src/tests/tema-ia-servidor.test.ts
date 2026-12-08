@@ -1,10 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   MAX_LEN,
   TEMA_MODEL,
   filtrarEntradas,
   juntarCurtas,
   aplicarRevisao,
+  gerarTema,
   pedidoRevisao,
   pedidoCurtas,
   langOf,
@@ -90,13 +91,96 @@ describe("Crie seu tema no servidor: filtro das entradas da IA", () => {
     const r = aplicarRevisao(
       lista,
       JSON.stringify({
-        problemas: [{ palavra: "Rua", motivo: "pista_nao_define" }],
+        problemas: [
+          { palavra: "Rua", motivo: "pista_nao_define", pista_nova: "" },
+        ],
       }),
+      "pt",
     );
-    expect(r).toEqual({ palavras: [lista[0]], removidas: ["RUA"] });
-    expect(aplicarRevisao(lista, "lixo")).toBeNull();
-    expect(aplicarRevisao(lista, "{}")).toBeNull();
+    expect(r).toEqual({
+      palavras: [lista[0]],
+      removidas: [{ palavra: "RUA", motivo: "pista_nao_define" }],
+      corrigidas: [],
+    });
+    expect(aplicarRevisao(lista, "lixo", "pt")).toBeNull();
+    expect(aplicarRevisao(lista, "{}", "pt")).toBeNull();
   });
+  it("a revisão conserta a pista de palavra boa em vez de tirar", () => {
+    const lista = filtrarEntradas(
+      [
+        e("ola", "Agua del mar"),
+        e("pera", "Postre dulce"),
+        e("alga", "Planta"),
+        e("cabra", "Animal"),
+        e("sal", "Sabor del mar"),
+      ],
+      "es",
+    );
+    const r = aplicarRevisao(
+      lista,
+      JSON.stringify({
+        problemas: [
+          { palavra: "OLA", motivo: "pista_errada", pista_nova: "Onda grande" },
+          {
+            palavra: "PERA",
+            motivo: "pista_nao_define",
+            pista_nova: "Fruta con forma de gota",
+          }, // longa
+          {
+            palavra: "ALGA",
+            motivo: "pista_errada",
+            pista_nova: "Sabor del mar",
+          }, // repetida
+          { palavra: "CABRA", motivo: "fora_do_tema", pista_nova: "Da leche" }, // não conserta
+        ],
+      }),
+      "es",
+    )!;
+    expect(r.palavras.map((p) => `${p.palavra}:${p.pista}`)).toEqual([
+      "OLA:Onda grande",
+      "SAL:Sabor del mar",
+    ]);
+    expect(r.corrigidas).toEqual([
+      { palavra: "OLA", antes: "Agua del mar", pista: "Onda grande" },
+    ]);
+    expect(r.removidas).toEqual([
+      { palavra: "PERA", motivo: "pista_nao_define" },
+      { palavra: "ALGA", motivo: "pista_errada" },
+      { palavra: "CABRA", motivo: "fora_do_tema" },
+    ]);
+  });
+  it("gerarTema junta lista, curtas e revisão e soma os tokens", async () => {
+    const lista = Array.from({ length: 30 }, (_, i) => ({
+      palavra:
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[i % 26] +
+        "AR" +
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(i / 26)],
+      tipo: "palavra",
+      pista: `Pista numero ${i}`,
+      dica: "",
+    }));
+    type Pedido = { instructions: string; text: { format: { name: string } } };
+    const ask = vi.fn(async (pedido: unknown) => {
+      const p = pedido as Pedido;
+      const text =
+        p.text.format.name === "revisao_tema"
+          ? JSON.stringify({
+              problemas: [
+                { palavra: "AARA", motivo: "fora_do_tema", pista_nova: "" },
+              ],
+            })
+          : p.instructions === pedidoIA("x", "pt").instructions
+            ? JSON.stringify({ tema: "Teste", aviso: "", palavras: lista })
+            : JSON.stringify({ tema: "", aviso: "", palavras: [] });
+      return { text, input: 10, output: 5 };
+    });
+    const r = await gerarTema("teste", "pt", ask);
+    expect(r.tema).toBe("Teste");
+    expect(r.geradas).toBe(30);
+    expect(r.palavras).toHaveLength(29);
+    expect(r.removidas).toEqual([{ palavra: "AARA", motivo: "fora_do_tema" }]);
+    expect(r.tokens.input).toBe(ask.mock.calls.length * 10);
+  }, 30_000);
   it("o pedido de revisão leva o tema e cada palavra com a pista", () => {
     const b = pedidoRevisao(
       "Família",

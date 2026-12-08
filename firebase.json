@@ -4,6 +4,7 @@
       "source": "functions",
       "codebase": "default",
       "runtime": "nodejs22",
+      "predeploy": ["npm --prefix \"$RESOURCE_DIR/..\" run build:grade-servidor"],
       "ignore": ["node_modules", ".git", "*.log"]
     }
   ],
