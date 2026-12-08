@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { savedField } from "./storage";
 
 /**
  * Grava um jogador com `words` palavras descobertas e `chestsOpened` baús abertos. A recompensa
@@ -13,6 +14,11 @@ const seed = async (
   rewardPending = false,
 ) => {
   await page.goto("/");
+  // Espera o app criar o banco e gravar o jogador dele; depois grava o nosso numa página estática
+  // do mesmo site, onde o app não roda e não pode salvar o jogador padrão por cima (corrida que
+  // aparecia na esteira, mais lenta).
+  await expect.poll(() => savedField(page, "name")).not.toBeUndefined();
+  await page.goto("/icon.svg");
   await page.evaluate(
     async ({ words, chestsOpened, rewardPending }) => {
       // Mesmo dia do jogo (today() em src/data/catalog.ts): fuso de São Paulo.
