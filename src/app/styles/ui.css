@@ -209,6 +209,16 @@ main:has(> .page-scroll) > :not(.page-scroll) {
   font-weight: 900;
   line-height: 1.2;
 }
+/* Teclado aberto (useKeyboardOpen): a barra subia junto com ele e cobria o código do duelo e o
+   botão Entrar. Some enquanto o jogador digita, com o rodapé. */
+.keyboard-open .game-tabbar,
+.keyboard-open .app > footer {
+  display: none;
+}
+/* O espaço guardado para a barra (padding de .app) volta para a tela. */
+.keyboard-open .app {
+  padding-bottom: 8px;
+}
 /* A pílula da aba atual (o marcador que desliza). */
 .game-tabbar > ul > span[aria-hidden] > span {
   max-width: none;

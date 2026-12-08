@@ -41,6 +41,7 @@ import { logoSrc } from "../i18n";
 import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
 import { TemaIABanner } from "../features/TemaIAPage";
 import { PremiumHost } from "../features/Premium";
+import { useKeyboardOpen } from "./useKeyboardOpen";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
   // Com os pacotes de moedas à venda, o "+" abre os pacotes (que têm o atalho para a loja).
@@ -108,6 +109,8 @@ function scrollPageToTop() {
 }
 
 export function Layout() {
+  // Teclado aberto esconde a barra de baixo (ela subia junto e cobria o campo e o botão).
+  useKeyboardOpen();
   const error = usePlayer((s) => s.error);
   const { pathname } = useLocation();
   const enabled = usePlayer((s) => s.player.animations);
