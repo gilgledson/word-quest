@@ -4615,3 +4615,308 @@ small.offer-timer svg {
     font-size: 16px;
   }
 }
+
+/* Rivais recentes (docs/referencias/rivais-recentes-mensagens-chatgpt.png). */
+.rr-rivals {
+  display: grid;
+  gap: 10px;
+}
+.rivals-sub {
+  margin: -4px 0 2px;
+  color: #50607a;
+  font-size: 14px;
+  font-weight: 700;
+}
+.rivals-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 2px solid #ead9a8;
+  border-radius: 999px;
+  background: #fffdf6;
+  color: #6b778c;
+}
+.rivals-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #12264a;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+}
+.rivals-search:focus-within {
+  border-color: #e7b928;
+}
+.rr-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rr-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid #f0d27a;
+  border-radius: 18px;
+  background: linear-gradient(#fffdf5, #fff4d6);
+  box-shadow:
+    inset 0 0 0 2px #fffdf6,
+    0 3px 0 #ecd497;
+  color: #12264a;
+}
+.rr-who {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.rr-face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 3px solid #e7b928;
+  border-radius: 16px;
+  background: linear-gradient(#ffe9a6, #f6c84a);
+  box-shadow:
+    inset 0 0 0 2px #fff2c2,
+    0 2px 0 #c9971a;
+}
+.rr-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.rr-text b {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rr-text small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #50607a;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rr-challenge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 2px solid #c98a00;
+  border-radius: 999px;
+  background: linear-gradient(#ffe48a, #f4b81c);
+  box-shadow: 0 3px 0 #c9971a;
+  color: #3b2600;
+  font-size: 15px;
+  font-weight: 900;
+  text-decoration: none;
+}
+.rr-challenge:active,
+.rr-add:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.rr-add {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid #e5c98f;
+  border-radius: 50%;
+  background: #fffdf6;
+  box-shadow: 0 2px 0 #ecd497;
+  color: #8a5a1a;
+  cursor: pointer;
+}
+.rr-add.sent {
+  border-color: #9fd8a6;
+  color: #1f7a2b;
+}
+.rr-add.failed {
+  border-color: #d9473a;
+  color: #a5241a;
+}
+.rr-friend-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #3fae4a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+.rivals-empty {
+  margin: 8px 0;
+  color: #50607a;
+  font-weight: 700;
+  text-align: center;
+}
+@media (max-width: 370px) {
+  .rr-face {
+    width: 50px;
+    height: 50px;
+  }
+  .rr-challenge {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .rr-challenge svg {
+    display: none;
+  }
+}
+
+/* Mensagens rápidas do duelo. */
+.puzzle-status {
+  position: relative;
+}
+/* Embaixo, à direita do banco de letras (mais usado que a Loja, que passa para a esquerda). O visual
+   é o do botão Loja (.quick-shop-button), que já fica à direita. */
+.bank-row.with-chat .quick-shop-button:not(.duel-chat-button) {
+  right: auto;
+  left: 2px;
+}
+.duel-chat-icon {
+  width: 26px;
+  height: 26px;
+  margin-top: -2px;
+  filter: drop-shadow(0 1px 1px #0004);
+}
+.duel-chat-button {
+  cursor: pointer;
+}
+/* A ponta do balão não encosta na palavra "Chat". */
+.quick-shop-button.duel-chat-button span {
+  margin-top: 1px;
+}
+.duel-balloons {
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: 30;
+  height: 0;
+  pointer-events: none;
+}
+.duel-balloon {
+  position: absolute;
+  top: 2px;
+  max-width: 62%;
+  margin: 0;
+  padding: 8px 14px;
+  border: 2px solid #e7d6a6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(18 38 74 / 22%);
+  color: #12264a;
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.duel-balloon.emoji {
+  padding: 4px 12px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.duel-balloon::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid #e7d6a6;
+  border-left: 2px solid #e7d6a6;
+  background: #fff;
+  transform: rotate(45deg);
+}
+/* A ponta do balão fica embaixo do rosto de quem mandou. */
+.duel-balloon.me {
+  left: 12%;
+  transform-origin: 20% 0;
+}
+.duel-balloon.me::before {
+  left: 22px;
+}
+.duel-balloon.rival {
+  right: 14%;
+  transform-origin: 80% 0;
+}
+.duel-balloon.rival::before {
+  right: 22px;
+}
+.duel-chat-phrases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.duel-chat-chip {
+  min-height: 46px;
+  padding: 0 6px;
+  border: 2px solid #ead9a8;
+  border-radius: 999px;
+  background: linear-gradient(#fffdf6, #fff3d4);
+  box-shadow: 0 3px 0 #ecd497;
+  color: #12264a;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.duel-chat-emojis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid #f0e3bf;
+}
+.duel-chat-emoji {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  font-size: 32px;
+  cursor: pointer;
+}
+.duel-chat-chip:active,
+.duel-chat-emoji:active {
+  transform: translateY(2px) scale(0.96);
+  box-shadow: none;
+}
+.duel-chat-note {
+  margin: 10px 0 0;
+  color: #a5241a;
+  font-weight: 800;
+  text-align: center;
+}
+@media (max-width: 370px) {
+  .duel-chat-phrases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

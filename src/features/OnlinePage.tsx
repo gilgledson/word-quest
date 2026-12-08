@@ -1,4 +1,11 @@
 import { CLARITY_MASK } from "../services/clarity";
+import { canSay, type ChatId, type ChatLine } from "../game/duelChat";
+import {
+  withRival,
+  withRivalResult,
+  type RivalBook,
+  type RivalResult,
+} from "../game/rivals";
 import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import {
@@ -936,6 +943,47 @@ function LiveMatch({ code }: { code: string }) {
     setBetResult(payout - reserved);
   }, [bet, role, room, uid, code, update]);
 
+  // Rivais recentes: a pessoa do outro lado entra na lista da tela inicial e o resultado vai para o
+  // placar contra ela (uma vez por sala).
+  useEffect(() => {
+    if (!room || !role || !uid || !rival || rival.uid === uid) return;
+    if (room.status === "waiting") return;
+    let result: RivalResult | undefined;
+    if (room.status === "finished") {
+      const s = toView(room.state, role).scores;
+      result = s.p > s.ai ? "win" : s.p === s.ai ? "draw" : "loss";
+    }
+    if (
+      room.status === "abandoned" &&
+      room.left &&
+      !endedWithoutMatch(room.endedBy)
+    )
+      result = room.left === uid ? "loss" : "win";
+    const record = (book: RivalBook | undefined) => {
+      const next = withRival(book, rival, room.updatedAt ?? Date.now());
+      return result ? withRivalResult(next, rival.uid, code, result) : next;
+    };
+    const now = usePlayer.getState().player.rivals;
+    if (record(now) === now) return;
+    update((p) => ({ ...p, rivals: record(p.rivals) }));
+  }, [room, role, uid, rival, code, update]);
+
+  // Mensagens rápidas da sala (a última de cada um).
+  const [chat, setChat] = useState<Record<string, ChatLine>>({});
+  useEffect(() => {
+    if (!backend?.hear || !role) return;
+    return backend.hear(code, setChat);
+  }, [backend, code, role]);
+  const lastSaid = useRef(0);
+  const say = (id: ChatId) => {
+    if (!backend?.say || !uid || !canSay(lastSaid.current)) return false;
+    lastSaid.current = Date.now();
+    track("duel_chat_sent", { message: id });
+    setChat((c) => ({ ...c, [uid]: { m: id, at: Date.now() } }));
+    void backend.say(code, uid, id).catch(() => {});
+    return true;
+  };
+
   const heading = (
     title: string,
     text: string,
@@ -1130,6 +1178,9 @@ function LiveMatch({ code }: { code: string }) {
           rival: rivalProfile(rival),
           rivalFrame: isFrameId(rival?.frame) ? rival.frame : undefined,
           rivalPlus: rival?.plus === true,
+          chat: rival
+            ? { mine: chat[uid], theirs: chat[rival.uid], say }
+            : undefined,
           incoming: view,
           onTurn: send,
           source: roomSource(room),

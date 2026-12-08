@@ -494,6 +494,63 @@ describe("telas do duelo ao vivo", () => {
     expect(writeText).toHaveBeenLastCalledWith(code);
   });
 
+  it("o amigo vira rival recente e as mensagens rápidas vão e voltam", async () => {
+    const code = await createRoom();
+    await act(async () => {
+      await mem.as("guest").join(code, bia);
+    });
+    await screen.findByRole("heading", { name: "Contra Bia" });
+    expect(usePlayer.getState().player.rivals?.guest).toMatchObject({
+      name: "Bia",
+      avatar: "panda",
+      w: 0,
+      l: 0,
+    });
+    // Id desconhecido (versão mais nova do app, ou alguém mexendo): nada aparece.
+    await act(async () => {
+      await mem.as("guest").say!(code, "guest", "texto livre");
+    });
+    expect(screen.queryByRole("status", { name: /^Bia:/ })).toBeNull();
+    // Bia manda "Boa jogada!": o balão aparece do lado dela.
+    await act(async () => {
+      await mem.as("guest").say!(code, "guest", "boa");
+    });
+    expect(
+      await screen.findByRole("status", { name: "Bia: Boa jogada!" }),
+    ).toBeInTheDocument();
+    // O jogador manda um emoji pelo botão do topo.
+    fireEvent.click(screen.getByRole("button", { name: "Mensagens rápidas" }));
+    const sheet = await screen.findByRole("dialog", {
+      name: "Mensagens rápidas",
+    });
+    fireEvent.click(within(sheet).getByRole("button", { name: "Fogo" }));
+    expect(
+      await screen.findByRole("status", { name: "Você: 🔥" }),
+    ).toBeInTheDocument();
+    let heard: Record<string, { m: string }> = {};
+    mem.as("guest").hear!(code, (lines) => (heard = lines));
+    await waitFor(() => expect(heard.host?.m).toBe("fogo"));
+    // Logo em seguida não dá para mandar outra (intervalo mínimo).
+    fireEvent.click(screen.getByRole("button", { name: "Mensagens rápidas" }));
+    const again = await screen.findByRole("dialog", {
+      name: "Mensagens rápidas",
+    });
+    fireEvent.click(within(again).getByRole("button", { name: "Valeu! 🙂" }));
+    expect(
+      within(again).getByText("Espere um pouquinho para mandar outra."),
+    ).toBeInTheDocument();
+    // Bia sai: a vitória entra no placar contra ela, uma vez só.
+    await act(async () => {
+      await mem.as("guest").abandon(code, "guest");
+    });
+    await waitFor(() =>
+      expect(usePlayer.getState().player.rivals?.guest).toMatchObject({
+        w: 1,
+        l: 0,
+      }),
+    );
+  });
+
   it("quando o amigo entra a partida começa (ele joga primeiro), e as jogadas vão e voltam", async () => {
     const code = await createRoom();
     await act(async () => {
