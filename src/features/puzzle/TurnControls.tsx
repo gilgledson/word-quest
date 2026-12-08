@@ -1,4 +1,5 @@
 import { Check, Lightbulb, Shuffle, SkipForward } from "lucide-react";
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { economy, type Tile } from "../../game/crossword-engine";
 import { useRackSlots } from "../../hooks/useRackSlots";
@@ -39,6 +40,11 @@ interface Props {
   confirmLocked?: boolean;
   /** Tutorial: Trocar e Dica desligados durante a jogada guiada. */
   toolsLocked?: boolean;
+  /**
+   * Botão de mensagens rápidas (duelo entre pessoas): fica à direita do banco, onde o polegar
+   * alcança, e a Loja passa para a esquerda.
+   */
+  chat?: ReactNode;
 }
 /** Banco de letras e a barra de ações (trocar, confirmar/passar, dica). */
 export function TurnControls({
@@ -63,6 +69,7 @@ export function TurnControls({
   onItems,
   confirmLocked = false,
   toolsLocked = false,
+  chat,
 }: Props) {
   const slots = useRackSlots(
     rack.map((t) => t.id),
@@ -74,7 +81,10 @@ export function TurnControls({
   const byId = new Map(rack.map((t) => [t.id, t]));
   return (
     <>
-      <div className={`bank-row ${showItems ? "with-shop" : ""}`}>
+      <div
+        className={`bank-row ${showItems || chat ? "with-shop" : ""} ${chat ? "with-chat" : ""}`}
+      >
+        {chat}
         <div className="letter-bank" role="group" aria-label={MT.rackLetters}>
           {slots.map((id, slot) => {
             const t = id ? byId.get(id) : undefined;

@@ -1,4 +1,9 @@
 import { coinSource, type CoinSource } from "../services/coinFlow";
+import {
+  DuelBalloons,
+  DuelChatButton,
+  type DuelChatProps,
+} from "./puzzle/DuelChat";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { currentFrame, type FrameId } from "../game/frames";
 import {
@@ -175,6 +180,8 @@ export interface OnlineDuel {
   rivalFrame?: FrameId;
   /** O amigo assina o WordQuest Plus (selo no rosto dele). */
   rivalPlus?: boolean;
+  /** Mensagens rápidas (só entre pessoas): últimas de cada um e como mandar. */
+  chat?: DuelChatProps;
 }
 /** O jogo é um confronto: o oponente vem da fase (ou do sorteio no casual e no diário). */
 export function PuzzlePage() {
@@ -1565,6 +1572,9 @@ export function Duel({
             </span>
           )}
         </div>
+        {online?.chat && (
+          <DuelBalloons chat={online.chat} rivalName={shortName(rival)} />
+        )}
       </section>
       <div className="board-card" ref={cardRef} data-board={board}>
         <ScoreFloats floats={floats} bursts={bursts} trails={trails} />
@@ -1688,6 +1698,7 @@ export function Duel({
             </div>
           </section>
           <TurnControls
+            chat={online?.chat && <DuelChatButton chat={online.chat} />}
             rack={rack}
             letterDrag={letterDrag}
             mine={mine}

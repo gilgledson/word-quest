@@ -1,4 +1,5 @@
 import type { PremiumState } from "../game/premium";
+import type { RivalBook } from "../game/rivals";
 import type { TowerState } from "../game/tower";
 import Dexie, { type Table } from "dexie";
 import type { BotLevel, Session } from "../game/crossword-engine";
@@ -106,6 +107,8 @@ export interface Player {
   friendsSeen?: string[];
   /** Amigos (uid do duelo ao vivo) que já renderam moedas de convite. */
   invitedFriends?: string[];
+  /** Pessoas com quem duelou (game/rivals): a lista "Rivais recentes" da tela inicial. */
+  rivals?: RivalBook;
   /** Grade em uso em cada fase (índice da variante); ausente = a original. Muda a cada revanche. */
   variants?: Record<string, number>;
   /** Últimas partidas concluídas (a mais recente primeiro). */
