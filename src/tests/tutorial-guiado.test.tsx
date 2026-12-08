@@ -23,8 +23,14 @@ vi.mock("../services/telemetry", async (importOriginal) => {
     track: (name: string, params?: object) => tracked.push({ name, params }),
   };
 });
+const screens = vi.hoisted(() => [] as string[]);
+vi.mock("../services/clarity", async (importOriginal) => {
+  const mod = await importOriginal<typeof import("../services/clarity")>();
+  return { ...mod, clarityScreen: (name: string) => screens.push(name) };
+});
 beforeEach(() => {
   tracked.length = 0;
+  screens.length = 0;
 });
 afterEach(() => {
   cleanup();
@@ -149,6 +155,25 @@ describe("primeira jogada guiada do tutorial", () => {
       1,
     );
     expect(usePlayer.getState().player.tipsSeen).toContain("palavra");
+  });
+  it("funil no Clarity: cada fase da palavra guiada uma vez, sem voltar depois de confirmar", () => {
+    open();
+    for (const c of cells) fireEvent.click(tileOf(c.letter));
+    fireEvent.click(screen.getByRole("button", { name: /^Confirmar/ }));
+    const guided = screens.filter((n) => /^tutorial_[123]_/.test(n));
+    expect(guided).toEqual([
+      "tutorial_1_palavra",
+      "tutorial_2_letras",
+      "tutorial_3_confirmar",
+    ]);
+    expect(screens).not.toContain("partida_aventura");
+    expect(tracked.filter((t) => t.name === "tutorial_letter")).toHaveLength(1);
+  });
+  it("Pular nas dicas volta a tela do Clarity para a partida, uma vez", () => {
+    open({ tipsSeen: ["palavra"] });
+    fireEvent.click(screen.getByRole("button", { name: "Pular" }));
+    expect(screens.filter((n) => n === "partida_aventura")).toHaveLength(1);
+    expect(screens.at(-1)).toBe("partida_aventura");
   });
   it("reabrir no meio retoma do estado salvo, sem mexer no banco nem duplicar peças", () => {
     open();
