@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { tipText as t } from "../../i18n/tutorial";
-import { clarityScreen } from "../../services/clarity";
 
 const LAST = 4;
 interface Props {
@@ -15,6 +14,8 @@ interface Props {
   onDone: () => void;
   /** "Pular" antes do fim; sem ele, vale `onDone`. */
   onSkip?: () => void;
+  /** A dica mostrada mudou (1 a 4): vira etapa do funil do tutorial no Clarity. */
+  onShown?: (step: number) => void;
 }
 /**
  * Dica contextual da fase 1: acompanha a primeira rodada em 4 passos. Depois que o rival joga, o
@@ -27,6 +28,7 @@ export function TutorialTip({
   hidden,
   onDone,
   onSkip,
+  onShown,
 }: Props) {
   const [sawRival, setSawRival] = useState(false);
   const back = sawRival && !botTurn;
@@ -38,9 +40,10 @@ export function TutorialTip({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [botTurn, sawRival, step]);
   const shown = back ? LAST : step;
-  // Cada dica vira uma "tela" no Clarity (etapas do funil do tutorial).
   useEffect(() => {
-    clarityScreen(`tutorial_dica_${shown}`);
+    onShown?.(shown);
+    // Só quando a dica muda; a função nova a cada render não conta.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown]);
   return (
     <div

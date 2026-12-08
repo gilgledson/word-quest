@@ -628,7 +628,7 @@ export function Duel({
   // marcam a delas em `TutorialTip`); a primeira letra colocada vira marco. Ao sair do tutorial a
   // tela volta a ser a da partida.
   const coachPhase =
-    coachOn && guide
+    coachOn && guide && !guide.confirmed
       ? guide.filled === 0
         ? "tutorial_1_palavra"
         : guide.complete
@@ -646,11 +646,14 @@ export function Duel({
     track("tutorial_letter", { word_length: guide?.cells.length ?? 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [guideStarted]);
-  const wasTutorial = useRef(inTutorial);
+  // Volta à tela da partida só quando o tutorial termina de fato (concluído ou pulado), não a cada
+  // render em que a fase some por um instante (isso repetia etapas no funil).
+  const tutorialDone = player.tutorialDone;
+  const wasDone = useRef(tutorialDone);
   useEffect(() => {
-    if (wasTutorial.current && !inTutorial) clarityScreen("partida_aventura");
-    wasTutorial.current = inTutorial;
-  }, [inTutorial]);
+    if (!wasDone.current && tutorialDone) clarityScreen("partida_aventura");
+    wasDone.current = tutorialDone;
+  }, [tutorialDone]);
   // A palavra guiada foi confirmada: conta uma vez só (fica marcada em `tipsSeen`).
   const guideConfirmed = !!guide?.confirmed;
   useEffect(() => {
@@ -1666,6 +1669,11 @@ export function Duel({
               )}
               {tutorial && !coachOn && (
                 <TutorialTip
+                  onShown={(n) => {
+                    // Depois de concluído, uma dica que ainda pisca não volta ao funil.
+                    if (!usePlayer.getState().player.tutorialDone)
+                      clarityScreen(`tutorial_dica_${n}`);
+                  }}
                   hidden={layer !== "strip"}
                   step={tutorialStep}
                   letter={spotlight?.letter}
