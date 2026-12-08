@@ -18,6 +18,7 @@ import {
   ArrowRight,
   CalendarDays,
   Sparkles,
+  Clapperboard,
   LockKeyhole,
   Flag,
   Volume2,
@@ -86,6 +87,8 @@ import { avatarOf, pickableAvatars } from "../game/avatars";
 import { DailyRewardFlow } from "./DailyReward";
 import { SeasonGiftFlow } from "./Gifts";
 import { FeedbackDialog, FeedbackFlow } from "./Feedback";
+import { hasTutorialVideo, TutorialVideo } from "./puzzle/TutorialVideo";
+import { videoText } from "../i18n/tutorialVideo";
 import { feedbackAvailable } from "../services/feedback";
 import {
   askReminderPermission,
@@ -751,6 +754,7 @@ function ProfileRivals() {
 function ProfileSettings() {
   const { player: p, update } = usePlayer();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   return (
     <section className="profile-card" aria-label={profileT.settings}>
       <LanguageSetting />
@@ -876,6 +880,11 @@ function ProfileSettings() {
           <Sparkles size={18} />{" "}
           {p.tutorialDone ? profileT.replayTutorial : profileT.tutorialOn}
         </button>
+        {hasTutorialVideo() && (
+          <button className="test-sound" onClick={() => setVideoOpen(true)}>
+            <Clapperboard size={18} /> {videoText.settingsButton}
+          </button>
+        )}
         {canRateInStore() && (
           <button
             className="test-sound rate-game"
@@ -893,6 +902,13 @@ function ProfileSettings() {
           </button>
         )}
       </div>
+      {videoOpen && (
+        <TutorialVideo
+          start="play"
+          source="settings"
+          onDone={() => setVideoOpen(false)}
+        />
+      )}
       {feedbackOpen && (
         <FeedbackDialog
           source="settings"

@@ -8,7 +8,8 @@ import { waitSaved } from "./storage";
  * então a reabertura começa a partida normal.
  */
 export async function dismissTour(page: Page) {
-  await page.getByRole("button", { name: "Pular" }).click();
+  await skipVideoOffer(page);
+  await page.getByRole("button", { name: "Pular", exact: true }).click();
   await expect(page.getByRole("region", { name: "Tutorial" })).toHaveCount(0);
   await page
     .locator(".tutorial-tip")
@@ -17,4 +18,11 @@ export async function dismissTour(page: Page) {
   await waitSaved(page, "tutorialDone", true);
   await page.reload();
   await expect(page.locator(".board .cell").first()).toBeVisible();
+}
+
+/** Antes da jogada guiada vem a oferta do vídeo da Lia: os testes do tutorial seguem sem ele. */
+export async function skipVideoOffer(page: Page) {
+  const skip = page.getByRole("button", { name: "Pular, quero jogar" });
+  await skip.click();
+  await expect(skip).toHaveCount(0);
 }
