@@ -2255,6 +2255,8 @@ button.duelist-frame.claim {
    Rostos, nomes, pontos, VS, voltar e contador voltam a um tamanho confortável. A grade perde só
    ~16 px de altura, bem menos que a sobra que liga o roomy (ROOMY_ON = 90 px). */
 .app-playing .puzzle-page.roomy .puzzle-status {
+  /* Folga entre o placar e a logo do topo (pedido do dono, 8/12/2026). */
+  margin-top: 8px;
   padding: 6px 8px;
   border-radius: 16px;
 }
