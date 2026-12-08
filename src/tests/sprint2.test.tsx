@@ -4,6 +4,7 @@ import {
   fireEvent,
   cleanup,
   act,
+  within,
 } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, describe, it, expect, vi } from "vitest";
@@ -99,6 +100,8 @@ describe("tutorial da fase 1", () => {
     vi.useFakeTimers();
     open(false);
     const guide = screen.getByRole("region", { name: "Tutorial" });
+    expect(guide).toHaveTextContent("Esta é a pista");
+    fireEvent.click(within(guide).getByRole("button", { name: "Entendi" }));
     expect(guide).toHaveTextContent("Monte sua primeira palavra!");
     expect(guide).toHaveTextContent(/0 de \d letras/);
     // O passo de rival ainda não aparece; o ✓ espera a palavra inteira.
@@ -117,7 +120,7 @@ describe("tutorial da fase 1", () => {
     // A vez voltou: o último passo fica até o "Entendi" (ou a próxima letra).
     expect(usePlayer.getState().player.tutorialDone).toBe(false);
     expect(screen.getByRole("note")).toHaveTextContent(
-      "4/4Sua vez de novo: mais pontos vence",
+      "4/4Sua vez: use só as letras que encaixam",
     );
     fireEvent.click(screen.getByRole("button", { name: "Entendi" }));
     expect(usePlayer.getState().player.tutorialDone).toBe(true);

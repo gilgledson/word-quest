@@ -5,10 +5,14 @@ import { waitSaved } from "./storage";
 const dialog = (page: Page) =>
   page.locator("#react-joyride-portal [role=alertdialog]");
 const guide = (page: Page) => page.getByRole("region", { name: "Tutorial" });
+/** Abre a fase 1 e passa o primeiro passo do guia (a pista), que segura o banco até o "Entendi". */
 const open = async (page: Page) => {
   await page.goto("/play/vila-1");
   await expect(page.locator(".board .cell")).toHaveCount(36);
-  await expect(guide(page)).toBeVisible();
+  await expect(guide(page)).toContainText("Esta é a pista");
+  await expect(guide(page)).toContainText('"Cai da chuva" é AGUA');
+  await guide(page).getByRole("button", { name: "Entendi" }).click();
+  await expect(guide(page)).toContainText("Monte sua primeira palavra!");
 };
 const center = async (l: Locator) => {
   const b = (await l.boundingBox())!;

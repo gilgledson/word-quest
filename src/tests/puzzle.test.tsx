@@ -19,6 +19,7 @@ import {
 } from "../game/crossword-engine";
 import { initialPlayer } from "../services/repository";
 import { usePlayer } from "../stores/player";
+import { withMilestone } from "../game/funnel";
 vi.mock("../services/repository", async (importOriginal) => {
   const mod = await importOriginal<typeof import("../services/repository")>();
   return {
@@ -201,6 +202,34 @@ it("letra errada confirmada custa 1 ponto, avisa na mensagem e não pinta nada d
   fireEvent.click(confirmButton());
   expect(document.querySelector(".incorrect, .word-error")).toBeNull();
   expect(session().scores.p).toBe(2);
+  // Antes do fim do primeiro duelo, a mensagem lembra que nem toda letra do banco serve.
+  expect(
+    screen.getByText(
+      "Nenhuma letra certa · −1 ponto · 1 letra voltou ao banco · Nem toda letra serve: use só as que encaixam",
+    ),
+  ).toBeInTheDocument();
+});
+it("depois do primeiro duelo, letra errada não repete o lembrete das letras úteis", () => {
+  const key = "vs:vila-1:medio";
+  const started = new PuzzleEngine(level).start(key, "medio");
+  usePlayer.setState({
+    player: withMilestone(
+      {
+        ...structuredClone(initialPlayer),
+        tutorialDone: true,
+        sessions: { [key]: { ...started, scores: { p: 3, ai: 0 } } },
+      },
+      "first_duel_end",
+    ),
+    ready: true,
+  });
+  mount();
+  const [letter] = rackLetters();
+  const wrongCell = positions(firstWord).find((c) => c.letter !== letter)!.key;
+  const [r, c] = wrongCell.split(",").map(Number);
+  const tile = dragTo(letter, cell(r, c, "vazia"));
+  fireEvent.click(tile, { detail: 1 });
+  fireEvent.click(confirmButton());
   expect(
     screen.getByText(
       "Nenhuma letra certa · −1 ponto · 1 letra voltou ao banco",
