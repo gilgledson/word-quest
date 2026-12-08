@@ -20,6 +20,7 @@ import {
   Sparkles,
   Clapperboard,
   LockKeyhole,
+  X,
   Flag,
   Volume2,
   Activity,
@@ -101,6 +102,8 @@ import { playSfx } from "../services/sound";
 import { buzz } from "../services/haptics";
 import { PlayGamesCard } from "./PlayGamesCard";
 import { DuelCard } from "./DuelCard";
+import { MT } from "../i18n/match";
+import { track } from "../services/telemetry";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
 import { WorldCard } from "./WorldCard";
 import { HomeVideo } from "./HomeCards";
@@ -177,6 +180,18 @@ export function Campaign({ world = "vila" }: { world?: string }) {
   const unlockedLevel = (l: (typeof list)[number]) =>
     l.number === 1 || !!p.stars[levels[l.number - 2].id];
   const worldDone = list.every((l) => p.stars[l.id]);
+  const navigate = useNavigate();
+  // Toque numa fase bloqueada: aviso com atalho para a fase que o jogador pode jogar agora (antes o
+  // toque era ignorado e, no Clarity, jogadores tocavam várias vezes e desistiam).
+  const [lockedTap, setLockedTap] = useState(false);
+  const playable = levels.find(
+    (l) =>
+      !p.stars[l.id] && (l.number === 1 || !!p.stars[levels[l.number - 2].id]),
+  );
+  const tapLocked = (level: number) => {
+    setLockedTap(true);
+    track("map_locked_tap", { level, playable: playable?.number ?? 0 });
+  };
   const remaining = list.filter((l) => !p.stars[l.id]).length;
   const worldStars = list.reduce((n, l) => n + (p.stars[l.id] ?? 0), 0);
   const rivalOf = (number: number) => opponentById(OPPONENT_BY_LEVEL[number]);
@@ -315,7 +330,11 @@ export function Campaign({ world = "vila" }: { world?: string }) {
                   p.stars[l.id] ?? 0,
                   unlocked,
                 )}
-                onClick={(e) => !unlocked && e.preventDefault()}
+                onClick={(e) => {
+                  if (unlocked) return;
+                  e.preventDefault();
+                  tapLocked(l.number);
+                }}
                 className={`level-node ${state}`}
                 to={`/play/${l.id}`}
               >
@@ -324,7 +343,14 @@ export function Campaign({ world = "vila" }: { world?: string }) {
                   <Crown className="boss-crown" size={18} aria-hidden="true" />
                 )}
               </Link>
-              <strong className="stop-tag">
+              {/* A etiqueta também leva à fase (jogadores tocavam no "Você está aqui"). */}
+              <strong
+                className="stop-tag"
+                aria-hidden="true"
+                onClick={() =>
+                  unlocked ? navigate(`/play/${l.id}`) : tapLocked(l.number)
+                }
+              >
                 {state === "complete"
                   ? "★".repeat(p.stars[l.id])
                   : state === "current"
@@ -346,6 +372,26 @@ export function Campaign({ world = "vila" }: { world?: string }) {
       ) : (
         <div className="campaign-start">
           <Flag size={16} /> {map.start}
+        </div>
+      )}
+      {lockedTap && (
+        <div className="map-locked" role="alert">
+          <button
+            type="button"
+            className="map-locked-close"
+            aria-label={campaignT.close}
+            onClick={() => setLockedTap(false)}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+          <LockKeyhole size={22} aria-hidden="true" />
+          <strong>{MT.lockedTitle}</strong>
+          <p>{MT.lockedText}</p>
+          {playable && (
+            <Link className="button primary" to={`/play/${playable.id}`}>
+              {campaignT.playLevel(playable.number)}
+            </Link>
+          )}
         </div>
       )}
     </section>

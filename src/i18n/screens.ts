@@ -336,6 +336,8 @@ export const campaignT = texts({
     here: "Você está aqui",
     boss: "Chefe",
     locked: "Bloqueada",
+    playLevel: (n: number) => `Jogar fase ${n}`,
+    close: "Fechar",
   },
   en: {
     enter: "Enter",
@@ -354,6 +356,8 @@ export const campaignT = texts({
     here: "You're here",
     boss: "Boss",
     locked: "Locked",
+    playLevel: (n: number) => `Play level ${n}`,
+    close: "Close",
   },
   es: {
     enter: "Entrar",
@@ -372,6 +376,8 @@ export const campaignT = texts({
     here: "Estás aquí",
     boss: "Jefe",
     locked: "Bloqueado",
+    playLevel: (n: number) => `Jugar nivel ${n}`,
+    close: "Cerrar",
   },
 });
 
