@@ -34,12 +34,10 @@ for (const [i, text] of falas.entries()) {
       text-align: ${wide ? "center" : "left"}; }
   </style><p>${text}</p>`);
   await page.evaluate(() => document.fonts.ready);
-  await page
-    .locator("p")
-    .screenshot({
-      path: join(out, `legenda-${i + 1}.png`),
-      omitBackground: true,
-    });
+  await page.locator("p").screenshot({
+    path: join(out, `legenda-${i + 1}.png`),
+    omitBackground: true,
+  });
 }
 await browser.close();
 console.log(`${falas.length} legendas em ${out}`);

@@ -91,7 +91,9 @@ const tap = async (locator) => {
   await locator.click();
 };
 
-await page.goto(`${base}/play/${{ pt: "vila-1", es: "aldea-1", en: "village-1" }[lang]}`);
+await page.goto(
+  `${base}/play/${{ pt: "vila-1", es: "aldea-1", en: "village-1" }[lang]}`,
+);
 await page.locator(".board .cell").first().waitFor();
 // A própria oferta do vídeo aparece na 1ª partida: a gravação segue sem ela.
 const offer = page.locator(".tutorial-video-skip");
