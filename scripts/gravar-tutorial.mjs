@@ -91,7 +91,7 @@ const tap = async (locator) => {
   await locator.click();
 };
 
-await page.goto(`${base}/play/vila-1`);
+await page.goto(`${base}/play/${{ pt: "vila-1", es: "aldea-1", en: "village-1" }[lang]}`);
 await page.locator(".board .cell").first().waitFor();
 // A própria oferta do vídeo aparece na 1ª partida: a gravação segue sem ela.
 const offer = page.locator(".tutorial-video-skip");
@@ -256,6 +256,26 @@ const INCOMPLETA = {
     ],
     second: [["3,2", "I"]],
   },
+  // AHORA sem o A do começo (banco L H E O R) e o E de ÉPOCA ("Era, período").
+  es: {
+    clue: "En este momento",
+    first: [
+      ["2,5", "H"],
+      ["3,5", "O"],
+      ["4,5", "R"],
+    ],
+    second: [["1,1", "E"]],
+  },
+  // REACH sem o A e o C (banco E X T H R) e o T de STEED ("Rider's horse").
+  en: {
+    clue: "Stretch to",
+    first: [
+      ["1,1", "R"],
+      ["1,2", "E"],
+      ["1,5", "H"],
+    ],
+    second: [["3,2", "T"]],
+  },
 }[lang];
 // Espera a vez voltar (o rival joga depois do confirmar).
 await page
@@ -272,7 +292,7 @@ if (INCOMPLETA) {
       .first();
   const cell = (k) => page.locator(`.board [data-cell="${k}"]`);
   mark("sei-a-palavra");
-  await tap(page.locator(`[aria-label^="Pista: ${INCOMPLETA.clue},"]`));
+  await tap(page.locator(`[aria-label*=": ${INCOMPLETA.clue},"]`).first());
   await page.waitForTimeout(400);
   await ring(".selected-clue", 3400, 2);
   await ring(".board .cell.letter.active", 3400, 0);

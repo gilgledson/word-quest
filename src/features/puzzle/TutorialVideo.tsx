@@ -15,6 +15,8 @@ const BASE: string =
 /** Idiomas com vídeo pronto (os outros seguem só com o tutorial guiado). */
 const READY: Partial<Record<Lang, { file: string; seconds: number }>> = {
   pt: { file: "como-jogar-pt-v1.mp4", seconds: 80 },
+  es: { file: "como-jogar-es-v1.mp4", seconds: 80 },
+  en: { file: "como-jogar-en-v1.mp4", seconds: 80 },
 };
 export const tutorialVideo = () => {
   const v = READY[lang()];
