@@ -634,10 +634,19 @@ export function Duel({
   // Funil do tutorial no Clarity: cada fase da palavra guiada vira uma "tela" (as dicas 1/4 a 4/4
   // marcam a delas em `TutorialTip`); a primeira letra colocada vira marco. Ao sair do tutorial a
   // tela volta a ser a da partida.
+  // Primeiro passo do guia: a pista. Só na memória da tela (voltar à fase mostra de novo).
+  const [clueSeen, setClueSeen] = useState(false);
+  // Uma letra posta (até retomando a fase no meio) já passou da pista: devolver a letra não a reabre.
+  const guideFilled = guide?.filled ?? 0;
+  useEffect(() => {
+    if (guideFilled > 0) setClueSeen(true);
+  }, [guideFilled]);
   const coachPhase =
     coachOn && guide && !guide.confirmed
       ? guide.filled === 0
-        ? "tutorial_1_palavra"
+        ? clueSeen
+          ? "tutorial_1_palavra"
+          : "tutorial_0_pista"
         : guide.complete
           ? "tutorial_3_confirmar"
           : "tutorial_2_letras"
@@ -802,9 +811,17 @@ export function Duel({
           // (se sumisse com a vez dele, o jogador não chegava a fechá-la e ela não era marcada).
           (botTurn || session.versus.rngCount > 0) && !seen.includes("duelo")
           ? "duelo"
-          : mine && seen.includes("duelo") && !seen.includes("trocar")
-            ? "trocar"
-            : undefined
+          : mine && seen.includes("duelo") && !seen.includes("pista")
+            ? "pista"
+            : mine && seen.includes("pista") && !seen.includes("letras")
+              ? "letras"
+              : // Trocar e Dica esperam a vez seguinte: três balões seguidos era demais.
+                mine &&
+                  seen.includes("letras") &&
+                  !seen.includes("trocar") &&
+                  session.versus.rngCount >= 4
+                ? "trocar"
+                : undefined
       : undefined;
   const hasPending = pendingCount > 0;
   // A vez do computador pode ser pulada (não no online: lá o tempo é do amigo ou imita uma pessoa).
@@ -1218,12 +1235,17 @@ export function Duel({
     else sfx("wrong");
     if (r.passed) setMessage(MT.youPassed);
     else {
+      const result = confirmMessage({
+        won: r.gained + r.bonus,
+        penalty: r.penalty,
+        returned: r.returned,
+      });
+      // Até o fim do primeiro duelo, letra errada lembra a regra: o banco não forma a resposta inteira.
       setMessage(
-        confirmMessage({
-          won: r.gained + r.bonus,
-          penalty: r.penalty,
-          returned: r.returned,
-        }),
+        r.wrongCells.length &&
+          (inTutorial || !reached(player, "first_duel_end"))
+          ? `${result} · ${MT.onlyFitting}`
+          : result,
       );
     }
   };
@@ -1738,6 +1760,9 @@ export function Duel({
         <TutorialCoach
           guide={guide}
           word={guideName}
+          clue={guidedWord?.clue ?? ""}
+          clueSeen={clueSeen}
+          onClueSeen={() => setClueSeen(true)}
           rack={rack}
           gained={
             guide.complete
@@ -1751,6 +1776,11 @@ export function Duel({
       )}
       <TipTour
         tip={layer === "tip" ? tip : undefined}
+        example={
+          word
+            ? { clue: word.clue, answer: normalize(word.answer).toUpperCase() }
+            : undefined
+        }
         onSeen={(id) =>
           update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, id] }))
         }
