@@ -2318,8 +2318,9 @@ button.duelist-frame.claim {
   font-size: 9px;
 }
 /* A largura é o limite: o --side e o rosto crescem pouco para o nome (ex.: "Explorador") caber.
-   Em 360 px o nome fica do tamanho de antes (11 px) e voltar, rosto e contador crescem menos. */
-@media (max-width: 380px) {
+   Até 410 px (360, 384, 390, 393…) voltar, rosto e contador crescem menos; o nome fica com 12 px
+   e, em 360 px, do tamanho de antes (11 px). */
+@media (max-width: 410px) {
   .app-playing .puzzle-page.roomy .puzzle-top {
     --side: 42px;
   }
@@ -2335,10 +2336,39 @@ button.duelist-frame.claim {
     height: 36px;
   }
   .app-playing .puzzle-page.roomy .puzzle-top .duelist-name {
-    font-size: 11px;
+    font-size: 12px;
   }
   .app-playing .puzzle-page.roomy .puzzle-top .words-pill {
     font-size: 13px;
+  }
+  .app-playing
+    .puzzle-page.roomy
+    .puzzle-top
+    .duelist:has(.duelist-frame.has-frame) {
+    gap: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-name {
+    font-size: 11px;
+  }
+}
+/* Com moldura de perfil a arte passa do rosto e pede mais folga até o nome: o rosto cresce menos
+   para "Explorador" ainda caber (411–414 px e 360 px cortavam). */
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-frame.has-frame {
+  width: 38px;
+  height: 38px;
+}
+.app-playing
+  .puzzle-page.roomy
+  .puzzle-top
+  .duelist:has(.duelist-frame.has-frame) {
+  gap: 11px;
+}
+@media (max-width: 410px) {
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-frame.has-frame {
+    width: 34px;
+    height: 34px;
   }
   .app-playing
     .puzzle-page.roomy
