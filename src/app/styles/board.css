@@ -2249,3 +2249,131 @@ button.duelist-frame.claim {
     margin-left: 0;
   }
 }
+
+/* Topo que cresce quando sobra altura (pedido do dono em 8/12/2026): em celular comprido a grade é
+   limitada pela largura (.roomy) e o topo compacto ficava miúdo com espaço livre embaixo dele.
+   Rostos, nomes, pontos, VS, voltar e contador voltam a um tamanho confortável. A grade perde só
+   ~16 px de altura, bem menos que a sobra que liga o roomy (ROOMY_ON = 90 px). */
+.app-playing .puzzle-page.roomy .puzzle-status {
+  /* Folga entre o placar e a logo do topo (pedido do dono, 8/12/2026). */
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 16px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top {
+  --side: 48px;
+}
+.app-playing .puzzle-page.roomy .puzzle-status .round-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top > .round-button {
+  margin-right: calc(var(--side) - 36px);
+}
+.app-playing .puzzle-page.roomy .puzzle-status .round-button svg {
+  width: 21px;
+  height: 21px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-frame {
+  width: 42px;
+  height: 42px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist {
+  gap: 6px;
+}
+.app-playing
+  .puzzle-page.roomy
+  .puzzle-top
+  .duelist:has(.duelist-frame.has-frame) {
+  gap: 13px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-info {
+  gap: 2px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-name {
+  font-size: 13px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-score {
+  padding: 1px 8px;
+  border-radius: 8px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-score strong {
+  font-size: 16px;
+  line-height: 19px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-score small {
+  font-size: 10px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .vs-badge {
+  width: 26px;
+  height: 26px;
+  font-size: 10.5px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .words-pill {
+  font-size: 15px;
+  padding-block: 3px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .words-pill small {
+  font-size: 9px;
+}
+/* A largura é o limite: o --side e o rosto crescem pouco para o nome (ex.: "Explorador") caber.
+   Até 410 px (360, 384, 390, 393…) voltar, rosto e contador crescem menos; o nome fica com 12 px
+   e, em 360 px, do tamanho de antes (11 px). */
+@media (max-width: 410px) {
+  .app-playing .puzzle-page.roomy .puzzle-top {
+    --side: 42px;
+  }
+  .app-playing .puzzle-page.roomy .puzzle-status .round-button {
+    width: 32px;
+    height: 32px;
+  }
+  .app-playing .puzzle-page.roomy .puzzle-top > .round-button {
+    margin-right: calc(var(--side) - 32px);
+  }
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-frame {
+    width: 36px;
+    height: 36px;
+  }
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-name {
+    font-size: 12px;
+  }
+  .app-playing .puzzle-page.roomy .puzzle-top .words-pill {
+    font-size: 13px;
+  }
+  .app-playing
+    .puzzle-page.roomy
+    .puzzle-top
+    .duelist:has(.duelist-frame.has-frame) {
+    gap: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-name {
+    font-size: 11px;
+  }
+}
+/* Com moldura de perfil a arte passa do rosto e pede mais folga até o nome: o rosto cresce menos
+   para "Explorador" ainda caber (411–414 px e 360 px cortavam). */
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-frame.has-frame {
+  width: 38px;
+  height: 38px;
+}
+.app-playing
+  .puzzle-page.roomy
+  .puzzle-top
+  .duelist:has(.duelist-frame.has-frame) {
+  gap: 11px;
+}
+@media (max-width: 410px) {
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-frame.has-frame {
+    width: 34px;
+    height: 34px;
+  }
+  .app-playing
+    .puzzle-page.roomy
+    .puzzle-top
+    .duelist:has(.duelist-frame.has-frame) {
+    gap: 9px;
+  }
+}
