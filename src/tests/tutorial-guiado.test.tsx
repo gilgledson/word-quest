@@ -1,4 +1,10 @@
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  cleanup,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PuzzlePage } from "../features/PuzzlePage";
@@ -73,6 +79,9 @@ function dragTo(letter: string, target: Element | null) {
   fireEvent.pointerUp(tile, { pointerId: 1, clientX: 100, clientY: 250 });
 }
 const letterAt = (k: string) => session()?.letters[k];
+/** Primeiro passo do guia: a pista. "Entendi" libera o banco. */
+const passClue = () =>
+  fireEvent.click(within(guide()!).getByRole("button", { name: "Entendi" }));
 
 describe("primeira jogada guiada do tutorial", () => {
   it("o banco tem as letras da palavra e o balão diz qual é e quantas faltam", () => {
@@ -87,6 +96,19 @@ describe("primeira jogada guiada do tutorial", () => {
         .map((c) => c.letter)
         .sort()
         .join(""),
+    );
+    // Começa pela pista: o que ela pede e onde vai a resposta; o banco espera o "Entendi".
+    expect(document.querySelector(".coach")).toHaveAttribute(
+      "data-step",
+      "clue",
+    );
+    expect(guide()).toHaveTextContent("Esta é a pista");
+    expect(guide()).toHaveTextContent(`"${word.clue}" é ${word.answer}`);
+    expect(screens).toContain("tutorial_0_pista");
+    passClue();
+    expect(document.querySelector(".coach")).toHaveAttribute(
+      "data-step",
+      "word",
     );
     expect(guide()).toHaveTextContent(`formar ${word.answer}`);
     expect(guide()).toHaveTextContent(`Próxima letra: ${cells[0].letter}`);
@@ -158,10 +180,12 @@ describe("primeira jogada guiada do tutorial", () => {
   });
   it("funil no Clarity: cada fase da palavra guiada uma vez, sem voltar depois de confirmar", () => {
     open();
+    passClue();
     for (const c of cells) fireEvent.click(tileOf(c.letter));
     fireEvent.click(screen.getByRole("button", { name: /^Confirmar/ }));
-    const guided = screens.filter((n) => /^tutorial_[123]_/.test(n));
+    const guided = screens.filter((n) => /^tutorial_[0123]_/.test(n));
     expect(guided).toEqual([
+      "tutorial_0_pista",
       "tutorial_1_palavra",
       "tutorial_2_letras",
       "tutorial_3_confirmar",

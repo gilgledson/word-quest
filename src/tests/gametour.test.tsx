@@ -19,7 +19,7 @@ vi.mock("../services/repository", async (importOriginal) => {
 });
 type JoyProps = {
   run: boolean;
-  steps: { target: string; title?: string }[];
+  steps: { target: string; title?: string; content?: unknown }[];
   locale: Record<string, string>;
   options: { buttons: string[]; skipBeacon: boolean };
   onEvent: (e: { status: string }) => void;
@@ -81,7 +81,7 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Confirmar/ }));
   };
   /** O rival terminou a jogada: a vez volta ao jogador (a dica do duelo espera por isso). */
-  const backToPlayer = () =>
+  const backToPlayer = (rounds = 1) =>
     act(() =>
       usePlayer.setState((st) => {
         const key = Object.keys(st.player.sessions)[0];
@@ -96,7 +96,7 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
                 versus: {
                   ...sess.versus,
                   turn: "p",
-                  rngCount: Math.max(1, sess.versus.rngCount),
+                  rngCount: Math.max(rounds, sess.versus.rngCount),
                 },
               },
             },
@@ -120,7 +120,7 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     );
     expect(anyRunning()).toBe(false);
   });
-  it("a dica do duelo surge na primeira vez do rival, com um só passo em português; trocar e Dica na vez seguinte", () => {
+  it("a dica do duelo surge na primeira vez do rival, com um só passo em português; depois a da charada e a das letras úteis", () => {
     open();
     playGuidedAndReturn();
     const tip = tipAt(".versus-score");
@@ -130,6 +130,29 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     expect(tip.options.skipBeacon).toBe(true);
     act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
     expect(seen()).toContain("duelo");
+    // Primeira vez livre: a pista é uma charada, com o exemplo da pista em jogo.
+    const pista = tipAt(".selected-word");
+    expect(pista.run).toBe(true);
+    expect(pista.steps[0].title).toBe("Descubra a charada");
+    expect(String(pista.steps[0].content)).toMatch(
+      /^Cada pista é uma charada\. Aqui, ".+" é [A-Z]+\./,
+    );
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    expect(seen()).toContain("pista");
+    // Depois: o banco não forma a resposta inteira (no tutorial ele formava AGUA).
+    expect(tipAt(".letter-bank").run).toBe(true);
+    expect(tipAt(".letter-bank").steps[0].title).toBe("Nem toda letra serve");
+  });
+  it("Trocar e Dica só aparecem na vez seguinte, depois da dica das letras úteis", () => {
+    open();
+    playGuidedAndReturn();
+    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    act(() => tipAt(".letter-bank").onEvent({ status: "finished" }));
+    expect(seen()).toContain("letras");
+    expect(currentTip().run).toBe(false);
+    // O jogador confirmou e o rival jogou: a vez volta e entra Trocar e Dica.
+    backToPlayer(4);
     expect(tipAt(".puzzle-tools").run).toBe(true);
   });
   it("‘Entendi’ marca só essa dica como vista; passos intermediários não a encerram", () => {
@@ -141,8 +164,8 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
     expect(seen()).toContain("duelo");
     expect(usePlayer.getState().player.tourDone).toBe(false);
-    // Já é a vez do jogador: a próxima da fila (Trocar e Dica) entra no lugar.
-    expect(currentTip().steps[0].target).toBe(".puzzle-tools");
+    // Já é a vez do jogador: a próxima da fila (a charada) entra no lugar.
+    expect(currentTip().steps[0].target).toBe(".selected-word");
   });
   it("a faixa de passos some enquanto a dica do duelo está aberta", () => {
     open();
@@ -150,7 +173,8 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     expect(tipAt(".versus-score").run).toBe(true);
     expect(document.querySelector(".tutorial-tip")?.className).toMatch(/quiet/);
     act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
-    act(() => tipAt(".puzzle-tools").onEvent({ status: "finished" }));
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    act(() => tipAt(".letter-bank").onEvent({ status: "finished" }));
     expect(document.querySelector(".tutorial-tip")?.className).not.toMatch(
       /quiet/,
     );
@@ -159,6 +183,9 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     open();
     playGuidedAndReturn();
     act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    act(() => tipAt(".letter-bank").onEvent({ status: "finished" }));
+    backToPlayer(4);
     expect(tipAt(".puzzle-tools").run).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /^Trocar/ }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();

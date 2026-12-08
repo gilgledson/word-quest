@@ -17,6 +17,11 @@ interface Props {
   guide: GuidedState;
   /** A palavra guiada por extenso (ex.: "JOGO"). */
   word: string;
+  /** Pista da palavra guiada, mostrada antes de pedir as letras. */
+  clue: string;
+  /** O jogador já viu a pista (o primeiro passo); antes disso o banco fica escuro. */
+  clueSeen: boolean;
+  onClueSeen: () => void;
   /** Peças do banco agora (a mãozinha procura uma com a próxima letra). */
   rack: Tile[];
   /** Pontos reais do ✓ quando a palavra está inteira (prévia do motor). */
@@ -31,6 +36,7 @@ type Geo = {
   w: number;
   h: number;
   word?: Box;
+  clue?: Box;
   bank?: Box;
   confirm?: Box;
   next?: Box;
@@ -59,6 +65,9 @@ const center = (b: Box) => ({
 export function TutorialCoach({
   guide,
   word,
+  clue,
+  clueSeen,
+  onClueSeen,
   rack,
   gained,
   animated,
@@ -66,8 +75,11 @@ export function TutorialCoach({
   onSkip,
 }: Props) {
   const confirmStep = guide.complete;
+  // Primeiro passo: a pista e as casas, antes de qualquer letra (antes o tutorial já abria pedindo
+  // as letras, e o jogador copiava AGUA sem ligar a palavra à pista).
+  const clueStep = !confirmStep && !clueSeen && guide.filled === 0;
   const nextTile =
-    !confirmStep && guide.next
+    !confirmStep && !clueStep && guide.next
       ? rack.find((t) => !t.joker && t.letter === guide.next!.letter)
       : undefined;
   const [geo, setGeo] = useState<Geo | null>(null);
@@ -78,7 +90,7 @@ export function TutorialCoach({
   useLayoutEffect(() => {
     const h = bubble.current?.offsetHeight;
     if (h) setBubbleH(h);
-  }, [confirmStep, guide.filled, geo?.w, geo?.h]);
+  }, [confirmStep, clueStep, guide.filled, geo?.w, geo?.h]);
   const measure = useCallback(() => {
     const cells = guide.cells
       .map((c) => boxOf(`.board [data-cell="${c.key}"]`))
@@ -87,6 +99,7 @@ export function TutorialCoach({
       w: window.innerWidth,
       h: window.innerHeight,
       word: unionBox(cells),
+      clue: boxOf(".board .selected-clue"),
       bank: boxOf(".letter-bank"),
       confirm: boxOf(".confirm-button"),
       next: guide.next && boxOf(`.board [data-cell="${guide.next.key}"]`),
@@ -119,7 +132,11 @@ export function TutorialCoach({
   }, [measure, guide.filled, rack.length]);
   // Sem medida ainda (ou grade fora da tela): só o balão, sem escurecer nada.
   const holes = (
-    confirmStep ? [geo?.word, geo?.confirm] : [geo?.word, geo?.bank]
+    confirmStep
+      ? [geo?.word, geo?.confirm]
+      : clueStep
+        ? [geo?.clue, geo?.word]
+        : [geo?.word, geo?.bank]
   )
     .filter((b): b is Box => !!b)
     .map((b) => padBox(b, PAD, geo!.w, geo!.h));
@@ -129,9 +146,11 @@ export function TutorialCoach({
   const anchor = confirmStep ? geo?.confirm : geo?.bank;
   // A mão toca onde o texto manda tocar: a próxima letra do banco (a casa de destino fica só com o
   // anel) e, no fim, o ✓. Antes ela "arrastava" até a grade enquanto o texto dizia "Toque".
-  const tap = confirmStep
-    ? geo?.confirm && center(geo.confirm)
-    : geo?.tile && center(geo.tile);
+  const tap = clueStep
+    ? undefined
+    : confirmStep
+      ? geo?.confirm && center(geo.confirm)
+      : geo?.tile && center(geo.tile);
   const showHand = !pressing && !!tap;
   // A mãozinha some no gesto e volta depois de uma pausa (sem competir com o dedo).
   const [handKey, setHandKey] = useState(0);
@@ -140,7 +159,10 @@ export function TutorialCoach({
   }, [pressing, guide.filled]);
   if (typeof document === "undefined") return null;
   return createPortal(
-    <div className="coach" data-step={confirmStep ? "confirm" : "word"}>
+    <div
+      className="coach"
+      data-step={confirmStep ? "confirm" : clueStep ? "clue" : "word"}
+    >
       {geo && (
         <svg
           className="coach-dim"
@@ -187,7 +209,14 @@ export function TutorialCoach({
           onClick={(e) => e.stopPropagation()}
         />
       ))}
-      {!confirmStep && geo?.next && (
+      {clueStep && geo?.clue && (
+        <span
+          className={`coach-ring ${animated ? "pulse" : ""}`}
+          style={ringStyle(geo.clue)}
+          aria-hidden="true"
+        />
+      )}
+      {!confirmStep && !clueStep && geo?.next && (
         <span
           className={`coach-ring ${animated ? "pulse" : ""}`}
           style={ringStyle(geo.next)}
@@ -236,7 +265,19 @@ export function TutorialCoach({
         ref={bubble}
         style={bubbleStyle(geo, anchor, geo?.word, bubbleH)}
       >
-        {confirmStep ? (
+        {clueStep ? (
+          <>
+            <b>{t.clueTitle}</b>
+            <p>
+              {t.clueBefore(clue)}
+              <strong>{word}</strong>
+              {t.clueAfter}
+            </p>
+            <button type="button" className="coach-go" onClick={onClueSeen}>
+              {t.clueGo}
+            </button>
+          </>
+        ) : confirmStep ? (
           <>
             <b>{t.complete}</b>
             <p>

@@ -101,6 +101,7 @@ export const MT = texts({
     // Resumo da confirmação (messages.ts)
     points: (n: number) => `${n} ${n === 1 ? "ponto" : "pontos"}`,
     noRightLetter: "Nenhuma letra certa",
+    onlyFitting: "Nem toda letra serve: use só as que encaixam",
     returned: (n: number) =>
       n === 1 ? "1 letra voltou ao banco" : `${n} letras voltaram ao banco`,
     // Banco e botões (TurnControls)
@@ -279,6 +280,7 @@ export const MT = texts({
       m === 3 ? " · 3× triples the letter" : " · 2× doubles the letter",
     points: (n: number) => `${n} ${n === 1 ? "point" : "points"}`,
     noRightLetter: "No right letters",
+    onlyFitting: "Not every letter fits: use only the ones that do",
     returned: (n: number) =>
       n === 1
         ? "1 letter went back to your rack"
@@ -452,6 +454,7 @@ export const MT = texts({
       m === 3 ? " · 3× triplica la letra" : " · 2× duplica la letra",
     points: (n: number) => `${n} ${n === 1 ? "punto" : "puntos"}`,
     noRightLetter: "Ninguna letra correcta",
+    onlyFitting: "No todas las letras sirven: usa solo las que encajan",
     returned: (n: number) =>
       n === 1
         ? "1 letra volvió a tu atril"
