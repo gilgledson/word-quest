@@ -106,6 +106,7 @@ import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
 import { activeLayer } from "./puzzle/overlayGate";
+import { hasTutorialVideo, TutorialVideo } from "./puzzle/TutorialVideo";
 import { towerT } from "../i18n/tower";
 import {
   chestCoins,
@@ -1734,6 +1735,24 @@ export function Duel({
         </>
       )}
       <TileFlights flights={tileFlights.flights} land={tileFlights.land} />
+      {/* Antes da 1ª jogada do tutorial: assistir o vídeo da Lia ou pular direto para o guia. */}
+      {coachOn &&
+        guide &&
+        guide.filled === 0 &&
+        !player.tipsSeen.includes("video") &&
+        hasTutorialVideo() && (
+          <TutorialVideo
+            start="offer"
+            source="first_match"
+            onDone={() =>
+              update((p) =>
+                p.tipsSeen.includes("video")
+                  ? p
+                  : { ...p, tipsSeen: [...p.tipsSeen, "video"] },
+              )
+            }
+          />
+        )}
       {coachOn && guide && (
         <TutorialCoach
           guide={guide}

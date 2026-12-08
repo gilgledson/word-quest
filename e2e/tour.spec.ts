@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { dismissTour } from "./tour";
+import { dismissTour, skipVideoOffer } from "./tour";
 import { waitSaved } from "./storage";
 
 const dialog = (page: Page) =>
@@ -8,6 +8,7 @@ const guide = (page: Page) => page.getByRole("region", { name: "Tutorial" });
 const open = async (page: Page) => {
   await page.goto("/play/vila-1");
   await expect(page.locator(".board .cell")).toHaveCount(36);
+  await skipVideoOffer(page);
   await expect(guide(page)).toBeVisible();
 };
 const center = async (l: Locator) => {
@@ -56,7 +57,7 @@ test("jogada guiada: arrasta as letras pela tela escura, confirma e segue para a
   // Se o rival já jogou, a próxima dica (trocar) pode abrir logo em seguida.
   await expect(dialog(page)).not.toContainText("Um de cada vez");
   // ÁGUA passa por uma casa 2×: pontuar nela também marca a legenda dos multiplicadores como vista.
-  await waitSaved(page, "tipsSeen", ["mult", "palavra", "duelo"]);
+  await waitSaved(page, "tipsSeen", ["video", "mult", "palavra", "duelo"]);
 });
 
 test("toques fora das letras e da palavra não chegam ao jogo", async ({
@@ -83,7 +84,7 @@ test.describe("em 360×640", () => {
     page,
   }) => {
     await open(page);
-    const skip = page.getByRole("button", { name: "Pular" });
+    const skip = page.getByRole("button", { name: "Pular", exact: true });
     await expect(skip).toBeInViewport();
     await dragSuggested(page);
     await page.setViewportSize({ width: 640, height: 360 });
@@ -110,7 +111,7 @@ test.describe("em 360×640", () => {
     await skip.click();
     await expect(guide(page)).toHaveCount(0);
     // Pula só a palavra guiada: as dicas de 4 passos continuam.
-    await waitSaved(page, "tipsSeen", ["palavra"]);
+    await waitSaved(page, "tipsSeen", ["video", "palavra"]);
     await expect(page.locator(".tutorial-tip")).toBeInViewport();
   });
 });
