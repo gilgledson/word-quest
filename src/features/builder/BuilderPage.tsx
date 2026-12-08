@@ -6,7 +6,13 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, Navigate, useParams } from "react-router-dom";
+import {
+  Link,
+  Navigate,
+  useLocation,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 import {
   ArrowLeft,
   Check,
@@ -71,6 +77,7 @@ import {
 import { tutorialBotMove, tutorialGame, tutorialTarget } from "./tutorial";
 import { useBuilderDictionary } from "./useBuilderDictionary";
 import { DictionaryGate } from "./DictionaryGate";
+import { afterTutorial, useTutorialGate } from "./tutorialGate";
 
 /** Tempo mínimo do rival "pensando" (a busca em si leva bem menos). */
 const BOT_THINK_MS = 900;
@@ -81,7 +88,10 @@ export function BuilderRoute() {
   const lang = currentLang() as BuilderLang;
   const game = usePlayer((s) => s.player.builderGames?.[key]);
   const { status, retry } = useBuilderDictionary(lang, game?.state.dictVersion);
+  const gate = useTutorialGate();
   if (!builderEnabled()) return <Navigate to="/" replace />;
+  // primeira vez: tutorial antes da partida (a partida do próprio tutorial não é desviada)
+  if (gate && key !== "tutorial") return gate;
   if (status.state !== "ready")
     return <DictionaryGate status={status} onRetry={retry} />;
   return (
@@ -186,6 +196,19 @@ export function MatchView({
   const world = level ? maps.find((m) => m.id === level.world) : undefined;
   const tutorial = game.kind === "tutorial";
   const step = game.tutorialStep ?? 0;
+  const location = useLocation();
+  const navigate = useNavigate();
+  /** Para onde o jogador ia antes do tutorial (1ª vez no Construtor). */
+  const tutorialNext = tutorial ? afterTutorial(location.search) : "/";
+  const skipTutorial = () => {
+    track("builder_tutorial_skip", { step });
+    update((p) => {
+      const games = { ...p.builderGames };
+      delete games.tutorial;
+      return { ...p, builderTutorialDone: true, builderGames: games };
+    });
+    navigate(tutorialNext, { replace: true });
+  };
   // Tabuleiro comprado na loja: a mesma moldura e as mesmas cores da partida clássica.
   const boardId = currentBoard(player);
 
@@ -693,7 +716,16 @@ export function MatchView({
           <section className="selected-word wb-info">
             <span className="eyebrow">{turnText}</span>
             {tutorial && (
-              <p className={`wb-tutorial step-${step}`}>{tutText}</p>
+              <div className="wb-tutorial-box">
+                <p className={`wb-tutorial step-${step}`}>{tutText}</p>
+                <button
+                  type="button"
+                  className="wb-tutorial-skip"
+                  onClick={skipTutorial}
+                >
+                  {BT.tutSkip}
+                </button>
+              </div>
             )}
             {mine && lastText && <p className="wb-last">{lastText}</p>}
             {message ? (
@@ -814,10 +846,13 @@ export function MatchView({
           coins={pay.coins}
           stars={pay.stars}
           nextTo={
-            nextLevel
-              ? `/construtor/${encodeURIComponent(`adv:${nextLevel.id}`)}`
-              : undefined
+            tutorial
+              ? tutorialNext
+              : nextLevel
+                ? `/construtor/${encodeURIComponent(`adv:${nextLevel.id}`)}`
+                : undefined
           }
+          nextLabel={tutorial ? BT.tutNext : undefined}
           nextRival={
             nextLevel ? opponentById(nextLevel.opponent)?.name : undefined
           }

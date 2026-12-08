@@ -66,7 +66,9 @@ test("tutorial do Construtor: arrastar, prévia, rival e fim com o saco vazio", 
   await page.addInitScript(() =>
     localStorage.setItem("wordquest.builder", "1"),
   );
-  await page.goto("/construtor/tutorial");
+  // primeira vez no Construtor: abrir o Casual leva ao tutorial
+  await page.goto("/construtor");
+  await expect(page).toHaveURL(/\/construtor\/tutorial\?depois=%2Fconstrutor/);
   await expect(page.locator(".wb-board .cell")).toHaveCount(49);
   await expect(
     page.getByRole("status", { name: /Saco de letras: 9 de 24/ }),
@@ -94,4 +96,7 @@ test("tutorial do Construtor: arrastar, prévia, rival e fim com o saco vazio", 
   // o saco esvazia: fim do tutorial com o resultado de sempre
   await expect(page.locator(".result-ribbon")).toBeVisible({ timeout: 8000 });
   await expect(page.locator(".wb-result-stats")).toContainText("RATO");
+  // terminado o tutorial, "Continuar" leva aonde o jogador ia (o Casual do Construtor)
+  await page.getByRole("link", { name: "Continuar" }).click();
+  await expect(page.getByRole("button", { name: "Começar" })).toBeVisible();
 });

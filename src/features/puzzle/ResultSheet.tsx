@@ -41,6 +41,8 @@ interface Props {
   stars: number;
   /** Rota e rival da próxima fase, quando há. */
   nextTo?: string;
+  /** Texto do botão de seguir (sem ele, "Próxima fase"). */
+  nextLabel?: string;
   nextRival?: string;
   nextRivalId?: string;
   /** Mundo aberto agora, se foi o caso. */
@@ -105,6 +107,7 @@ export function ResultSheet(props: Props) {
     coins,
     stars,
     nextTo,
+    nextLabel,
     nextRival,
     nextRivalId,
     unlocked,
@@ -344,13 +347,14 @@ export function ResultSheet(props: Props) {
                   to={nextTo}
                   onClick={onNext}
                   aria-label={
-                    nextRival ? t.nextLevelVs(nextRival) : t.nextLevel
+                    nextLabel ??
+                    (nextRival ? t.nextLevelVs(nextRival) : t.nextLevel)
                   }
                 >
                   {nextRivalId && (
                     <OpponentAvatar opponent={{ id: nextRivalId }} size={32} />
                   )}
-                  {t.nextLevel}
+                  {nextLabel ?? t.nextLevel}
                   <ArrowRight size={22} aria-hidden="true" />
                 </Link>
               ) : (

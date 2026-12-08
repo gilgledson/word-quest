@@ -47,6 +47,7 @@ import {
 import type { Player } from "../../services/repository";
 import { MatchView } from "./BuilderPage";
 import { DictionaryGate } from "./DictionaryGate";
+import { useTutorialGate } from "./tutorialGate";
 import { customGame, gamePath, saveGame } from "./localGames";
 import { onlineConfig } from "./onlineConfig";
 import { useBuilderDictionary } from "./useBuilderDictionary";
@@ -72,8 +73,10 @@ export function BuilderSearch() {
   const { status, retry } = useBuilderDictionary(lang);
   const [error, setError] = useState("");
   const started = useRef(false);
+  const gate = useTutorialGate();
   useEffect(() => {
-    if (status.state !== "ready" || started.current) return;
+    // primeira vez: o tutorial vem antes da busca (não abre sala no servidor à toa)
+    if (gate || status.state !== "ready" || started.current) return;
     started.current = true;
     let alive = true;
     let code = "";
@@ -138,6 +141,7 @@ export function BuilderSearch() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status.state]);
   if (!builderEnabled()) return <Navigate to="/online" replace />;
+  if (gate) return gate;
   if (status.state !== "ready")
     return <DictionaryGate status={status} onRetry={retry} />;
   return (

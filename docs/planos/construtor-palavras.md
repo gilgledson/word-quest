@@ -124,6 +124,8 @@ O WordQuest hoje só tem palavras cruzadas com respostas fixas. Os pontos são c
 
 22. **Bônus de combinação (2/12/2026):** a jogada que forma mais de uma palavra ao mesmo tempo (a principal e as cruzadas) ganha `multiWordBonus` (padrão 5) por palavra a mais: 2 palavras +5, 3 palavras +10. Vale no motor (humano, bot e servidor), aparece na prévia ("Combo de 2 palavras! +5") e na última jogada do rival. Partidas antigas sem o campo seguem sem o bônus.
 
+23. **Tutorial na primeira vez (8/12/2026):** quem ainda não fez o tutorial (`builderTutorialDone`) é levado a ele antes da primeira partida do Construtor: Aventura, Casual, solo, busca online e desafio a um amigo. Abrir um duelo online já criado não desvia (o amigo pode estar esperando). O destino fica em `?depois=` (só caminhos do app). "Pular tutorial" marca como feito e segue; ao terminar, "Continuar" leva ao destino. "Rever o tutorial" continua no Casual.
+
 ## Fatos do código que guiam o desenho (origin/main)
 - Rotas em `src/main.tsx`: `play/:id` leva ao `PuzzlePage` (~1540 linhas), e `online/*` leva ao `OnlinePage`. O estado fica na zustand `usePlayer` (`src/stores/player.ts`) e é salvo no Dexie (`src/services/repository.ts`, com o `Player` e o `initialPlayer`). O save na nuvem passa por `src/game/cloudSave.ts`.
 - O motor do modo clássico está em `src/game/engine/*`: `RackManager` em `rack.ts`, `normalize`/`key`/`multipliers` em `grid.ts` e `economy` em `types.ts`. Peças da interface que dá para reaproveitar: `hooks/useLetterDrag.ts`, `useTileFlights.tsx`, `useRackSlots.ts`, o visual de `features/puzzle/Board.tsx`, o banco em `TurnControls.tsx` e o `SwapDialog.tsx`.

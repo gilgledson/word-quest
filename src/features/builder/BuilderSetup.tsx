@@ -23,6 +23,7 @@ import { builderEnabled } from "../../services/featureFlags";
 import { track } from "../../services/telemetry";
 import { casualConfig, customGame, gamePath, saveGame } from "./localGames";
 import { DictionaryGate } from "./DictionaryGate";
+import { useTutorialGate } from "./tutorialGate";
 import { useBuilderDictionary } from "./useBuilderDictionary";
 
 const TILE_CHOICES: Record<number, number[]> = {
@@ -49,7 +50,9 @@ export function BuilderSetup() {
   const [tiles, setTiles] = useState(40);
   const [level, setLevel] = useState<BotLevel>("facil");
   const [timer, setTimer] = useState(false);
+  const gate = useTutorialGate();
   if (!builderEnabled()) return <Navigate to="/casual" replace />;
+  if (gate) return gate;
   const choices = TILE_CHOICES[size];
   const total = choices.includes(tiles) ? tiles : choices[0];
   const preset: PresetId =
@@ -170,7 +173,7 @@ export function BuilderSetup() {
         </button>
         <Link
           className="button wb-tutorial-link"
-          to={gamePath("tutorial")}
+          to={`${gamePath("tutorial")}?depois=${encodeURIComponent("/construtor")}`}
           onClick={() => replayTutorial(update)}
         >
           <GraduationCap size={18} aria-hidden="true" /> {BT.tutorialAgain}

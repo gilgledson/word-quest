@@ -14,6 +14,7 @@ import { BT } from "../../i18n/builder";
 import { inviteBuilderGame } from "../../services/builderOnline";
 import { track } from "../../services/telemetry";
 import { usePlayer } from "../../stores/player";
+import { useTutorialGate } from "./tutorialGate";
 
 function PresetChips({
   value,
@@ -118,6 +119,8 @@ export function BuilderChallenge({
   const [preset, setPreset] = useState<PresetId>("rapida");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // primeira vez no Construtor: tutorial antes de desafiar (e volta com o modo já escolhido)
+  const gate = useTutorialGate({ modo: "construtor" });
   const send = async () => {
     setBusy(true);
     setError("");
@@ -140,6 +143,7 @@ export function BuilderChallenge({
       setBusy(false);
     }
   };
+  if (gate) return gate;
   return (
     <section className="online-card online-setup wb-setup" aria-label={BT.mode}>
       <p>{BT.builderText}</p>

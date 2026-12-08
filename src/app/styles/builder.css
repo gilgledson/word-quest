@@ -577,3 +577,20 @@
   font-weight: 900;
   color: #b8620b;
 }
+
+/* Tutorial: a dica com o "Pular tutorial" logo abaixo. */
+.wb-tutorial-box {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.wb-tutorial-skip {
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: #5b6c73;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+}
