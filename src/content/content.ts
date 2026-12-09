@@ -6,11 +6,26 @@ import { contentStore, type Player } from "../services/repository";
 import { reportError, track } from "../services/telemetry";
 import { lang, type Lang } from "../i18n";
 import { prefetchAssets } from "./assets";
-import { CONTENT_SCHEMA, validateContent, type GameContent } from "./validate";
+import {
+  joinContent,
+  partFile,
+  partHash,
+  partsDir,
+  splitContent,
+  type ContentManifest,
+  type ContentPart,
+} from "./parts";
+import {
+  CONTENT_HOSTS,
+  CONTENT_SCHEMA,
+  validateContent,
+  type GameContent,
+} from "./validate";
 
 /**
- * Conteúdo do jogo: o que vem no app e o publicado no servidor (Realtime Database, em
- * `content/version` e `content/data`, este como texto JSON).
+ * Conteúdo do jogo: o que vem no app e o publicado no servidor. O app baixa do Firebase Hosting,
+ * em partes comprimidas, só as que mudaram (ver ./parts). O Realtime Database (`content/version` e
+ * `content/data`, este como texto JSON) continua publicado para os apps antigos e fica de reserva.
  *
  * - Na abertura, antes da primeira tela, o app põe em uso o último conteúdo baixado (se for válido
  *   e mais novo que o do app). Fases e rivais não mudam no meio de uma sessão.
@@ -143,6 +158,80 @@ async function getJson(url: string): Promise<unknown> {
   return res.json();
 }
 
+/** Endereço das partes do conteúdo no Hosting (comprimidas por ele). */
+const partsUrl = (l: Lang, file: string) =>
+  `${CONTENT_HOSTS[0]}${partsDir(l)}/${file}`;
+
+/**
+ * Versão recusada pela validação deste aparelho (app antigo demais para ela): não baixa de novo a
+ * cada abertura, só quando sair outra versão.
+ */
+const rejectedKey = (l: Lang) => `content-rejected-${l}`;
+const rejected = (l: Lang) => {
+  try {
+    return Number(localStorage.getItem(rejectedKey(l)) ?? 0);
+  } catch {
+    return 0;
+  }
+};
+const reject = (l: Lang, version: number) => {
+  try {
+    localStorage.setItem(rejectedKey(l), String(version));
+  } catch {
+    /* Sem armazenamento: tenta de novo na próxima abertura. */
+  }
+};
+
+/** Índice publicado no Hosting, ou undefined (sem rede ou ainda não publicado lá). */
+async function fetchManifest(l: Lang) {
+  const res = await fetch(partsUrl(l, "manifest.json"), { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const manifest = (await res.json()) as ContentManifest;
+  if (typeof manifest?.version !== "number" || !Array.isArray(manifest.parts))
+    throw new Error("Índice do conteúdo inválido");
+  return manifest;
+}
+
+/**
+ * Monta a versão do índice com as partes que o aparelho já tem (as de `base`, se a impressão digital
+ * bate) e baixa só as outras. Devolve o conteúdo e quantas partes vieram do servidor.
+ */
+async function fromParts(
+  l: Lang,
+  manifest: ContentManifest,
+  base: GameContent,
+) {
+  const local = new Map(splitContent(base));
+  let fetched = 0;
+  const parts = await Promise.all(
+    manifest.parts.map(async ([id, hash]): Promise<ContentPart> => {
+      if (local.has(id) && (await partHash(local.get(id))) === hash)
+        return [id, local.get(id)];
+      fetched++;
+      const res = await fetch(partsUrl(l, partFile(id, hash)));
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return [id, await res.json()];
+    }),
+  );
+  return {
+    content: joinContent(manifest.schema, manifest.version, parts),
+    fetched,
+  };
+}
+
+/** Conteúdo inteiro pelo caminho antigo (Realtime Database), quando o Hosting não responde. */
+async function fromDatabase(): Promise<{
+  latest: unknown;
+  load?: () => Promise<GameContent>;
+}> {
+  const latest = await getJson(`${contentUrl()}/version.json`);
+  return {
+    latest,
+    load: async () =>
+      JSON.parse(String(await getJson(`${contentUrl()}/data.json`))),
+  };
+}
+
 export type RefreshResult = "current" | "stored" | "invalid" | "offline";
 /**
  * Confere o servidor e guarda uma versão nova (para a próxima abertura). Também adianta as
@@ -150,29 +239,45 @@ export type RefreshResult = "current" | "stored" | "invalid" | "offline";
  */
 export async function refreshContent(player: Player): Promise<RefreshResult> {
   if (ONLY_BUNDLED) return "current";
-  let latest: unknown;
-  try {
-    latest = await getJson(`${contentUrl()}/version.json`);
-  } catch {
-    return "offline";
-  }
   const l = lang();
+  let manifest: ContentManifest | undefined;
+  let legacy: Awaited<ReturnType<typeof fromDatabase>> | undefined;
+  try {
+    manifest = await fetchManifest(l);
+  } catch {
+    try {
+      legacy = await fromDatabase();
+    } catch {
+      return "offline";
+    }
+  }
+  const latest = manifest ? manifest.version : legacy?.latest;
   const cached = (await contentStore.load(l).catch(() => undefined)) as
     GameContent | undefined;
   const have = Math.max(active.version, cached?.version ?? 0);
-  if (typeof latest !== "number" || latest <= have) {
+  if (typeof latest !== "number" || latest <= have || latest === rejected(l)) {
     void prefetchAssets(upcomingImages(cached ?? active, player));
     return "current";
   }
   let content: GameContent;
+  let fetched: number | undefined;
   try {
-    const textData = await getJson(`${contentUrl()}/data.json`);
-    content = JSON.parse(String(textData));
+    if (manifest) {
+      // Base: o conteúdo mais novo que o aparelho tem (o guardado, se válido, ou o em uso).
+      const base =
+        cached &&
+        cached.version > active.version &&
+        validateContent(cached).length === 0
+          ? cached
+          : active;
+      ({ content, fetched } = await fromParts(l, manifest, base));
+    } else content = await legacy!.load!();
   } catch {
     return "offline";
   }
   const errors = validateContent(content);
   if (errors.length || content.version !== latest) {
+    reject(l, latest);
     reportError(
       new Error(
         `Conteúdo ${latest} recusado: ${errors.slice(0, 5).join("; ") || "versão diferente"}`,
@@ -181,7 +286,11 @@ export async function refreshContent(player: Player): Promise<RefreshResult> {
     return "invalid";
   }
   await contentStore.save(content, l);
-  track("content_downloaded", { version: content.version });
+  track("content_downloaded", {
+    version: content.version,
+    via: manifest ? "partes" : "banco",
+    ...(manifest ? { parts: fetched, parts_total: manifest.parts.length } : {}),
+  });
   // Imagens que nenhuma das versões cita (a em uso, a nova e a guardada do outro idioma) não servem mais.
   const others = await Promise.all(
     (["pt", "en"] as const)
