@@ -30,6 +30,7 @@ import {
   levels,
   maps,
   mapOf,
+  today,
   variantCount,
   worldLevels,
 } from "../data/catalog";
@@ -66,6 +67,7 @@ import {
 import { ItemsDialog } from "./puzzle/ItemsDialog";
 import { askReviewIfGood } from "../services/review";
 import {
+  daysSinceFirstDuel,
   duelMode,
   reached,
   withMilestone,
@@ -584,6 +586,12 @@ export function Duel({
         score_rival: ai,
         duration_s: Math.round((Date.now() - levelOpened.current) / 1000),
       });
+      // Jogador fiel: terminou um duelo em outro dia que não o do primeiro (uma vez só por jogador).
+      const day = today();
+      const back = daysSinceFirstDuel(usePlayer.getState().player, day);
+      if (back) reach("second_day_duel", { mode, days_since_first: back });
+      else
+        update((pl) => (pl.firstDuelDay ? pl : { ...pl, firstDuelDay: day }));
       track("duel_end", {
         ...sourceParam,
         result: p > ai ? "win" : p === ai ? "draw" : "loss",
