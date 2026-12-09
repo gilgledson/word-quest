@@ -26,7 +26,7 @@
         ".write": "auth != null && (!data.exists() || data.child('host/uid').val() === auth.uid || data.child('guest/uid').val() === auth.uid || (!data.child('guest').exists() && data.child('status').val() === 'waiting' && (!data.child('invite').exists() || data.child('invite/uid').val() === auth.uid)))",
         ".validate": "$code.matches(/^[A-Z2-9]{6}$/) && newData.hasChildren(['code', 'puzzleId', 'host', 'status', 'rev', 'state'])",
         "state": {
-          ".validate": "newData.isString() && newData.val().length < 60000"
+          ".validate": "newData.isString() && newData.val().length < 60000 && (!data.exists() || newData.val() === data.val() || data.parent().child('status').val() === 'waiting' || (data.parent().child('status').val() === 'playing' && newData.parent().child('rev').val() === data.parent().child('rev').val() + 1))"
         },
         "grid": {
           ".validate": "newData.isString() && newData.val().length < 60000"
@@ -60,6 +60,12 @@
         "themeName": {
           ".validate": "newData.isString() && newData.val().length <= 60"
         }
+      },
+      ".indexOn": ["status"]
+    },
+    "roomInfo": {
+      "$code": {
+        ".read": "auth != null"
       },
       ".indexOn": ["status"]
     },
