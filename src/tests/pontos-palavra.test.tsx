@@ -1,6 +1,11 @@
-import { act, renderHook } from "@testing-library/react";
+import { act, render, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useScoreFloats } from "../features/puzzle/useScoreFloats";
+import { setLang, type Lang } from "../i18n";
+import { ScoreFloats } from "../features/puzzle/ScoreFloats";
+import {
+  useScoreFloats,
+  type WordBurst,
+} from "../features/puzzle/useScoreFloats";
 
 afterEach(() => vi.useRealTimers());
 
@@ -45,5 +50,29 @@ describe("Pontos flutuantes ao fechar uma palavra", () => {
     expect(result.current.floats[0]).toMatchObject({ text: "+2", kind: "ai" });
     expect(result.current.bursts).toEqual([]);
     expect(result.current.flash).toEqual(["0,1", "0,2"]);
+  });
+});
+
+describe("Fita 'Palavra completa!' no idioma do jogo", () => {
+  afterEach(() => setLang("pt"));
+  const ribbon = (l: Lang, owner: WordBurst["owner"]) => {
+    setLang(l);
+    const burst: WordBurst = { id: 1, points: 5, owner, x: 0, y: 0, scale: 1 };
+    const { container, unmount } = render(
+      <ScoreFloats floats={[]} bursts={[burst]} />,
+    );
+    const src = container
+      .querySelector(".word-burst-card > img")
+      ?.getAttribute("src");
+    unmount();
+    return src;
+  };
+  it("pt usa a fita original; es e en usam a fita com o texto traduzido", () => {
+    expect(ribbon("pt", "p")).toBe("/art/resultado/fita-jogador.webp");
+    expect(ribbon("pt", "ai")).toBe("/art/resultado/fita-rival.webp");
+    expect(ribbon("es", "p")).toBe("/art/resultado/fita-jogador-es.webp");
+    expect(ribbon("es", "ai")).toBe("/art/resultado/fita-rival-es.webp");
+    expect(ribbon("en", "p")).toBe("/art/resultado/fita-jogador-en.webp");
+    expect(ribbon("en", "ai")).toBe("/art/resultado/fita-rival-en.webp");
   });
 });

@@ -1,6 +1,7 @@
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
+import { lang } from "../../i18n";
 import {
   BURST_MS,
   TRAIL_MS,
@@ -8,6 +9,16 @@ import {
   type ScoreTrail,
   type WordBurst,
 } from "./useScoreFloats";
+
+/**
+ * Fita "PALAVRA COMPLETA!" com o texto gravado na arte: pt é a original do ChatGPT; es/en
+ * (docs/referencias/fita-pontos-idiomas.jpg) usam a mesma fita com o texto trocado.
+ */
+function ribbonSrc(owner: WordBurst["owner"]): string {
+  const who = owner === "p" ? "jogador" : "rival";
+  const l = lang();
+  return `/art/resultado/fita-${who}${l === "pt" ? "" : `-${l}`}.webp`;
+}
 
 /**
  * "+N" com algarismos 3D dourados (um arquivo por caractere, gerados no ChatGPT:
@@ -93,11 +104,7 @@ export function ScoreFloats({
             {/* O "+N" grande em cima e a fita "PALAVRA COMPLETA!" embaixo (fita gerada no ChatGPT,
                 docs/referencias/fita-pontos-chatgpt.png). */}
             <Number3D value={b.points} />
-            <img
-              src={`/art/resultado/fita-${b.owner === "p" ? "jogador" : "rival"}.webp`}
-              alt=""
-              draggable={false}
-            />
+            <img src={ribbonSrc(b.owner)} alt="" draggable={false} />
           </motion.span>
         </span>
       ))}
