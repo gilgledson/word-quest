@@ -41,7 +41,6 @@ let started = false;
  * etapas dos funis no painel do Clarity. Em versões da loja sem ele a chamada falha e é ignorada.
  */
 const Funnel = registerPlugin<{
-  screen(o: { name: string }): Promise<void>;
   event(o: { name: string }): Promise<void>;
 }>("ClarityFunnel");
 
@@ -50,7 +49,14 @@ let ready = false;
 let lastScreen = "";
 let pendingScreen = "";
 const pendingEvents: string[] = [];
-/** Tela atual nas gravações (cada troca abre uma "página" nova no Clarity). */
+/**
+ * Tela atual nas gravações, como evento `tela_<nome>` (funis e filtros no painel).
+ *
+ * Não usa `setCurrentScreenName`: cada troca de nome abre uma "página" nova no Clarity, e o app é
+ * uma WebView só; a cada página nova a reprodução perde o conteúdo da WebView e mostra quadros
+ * cinza/brancos ("Clarity is loading this web content") até recapturá-lo. Com o nome fixo, a
+ * sessão fica uma página contínua e a gravação não pisca.
+ */
 export function clarityScreen(name: string) {
   if (!ready) {
     pendingScreen = name;
@@ -58,7 +64,7 @@ export function clarityScreen(name: string) {
   }
   if (name === lastScreen) return;
   lastScreen = name;
-  void Funnel.screen({ name }).catch(() => {});
+  clarityEvent(`tela_${name}`);
 }
 
 /** Marco da sessão (ex.: `first_move`), para funis e filtros no Clarity. */
