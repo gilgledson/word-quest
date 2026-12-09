@@ -139,6 +139,8 @@ import {
 export const RIVAL_OFFLINE_MS = 120_000;
 /** Quanto a tela "Oponente encontrado!" fica antes de abrir a partida. */
 const FOUND_MS = 1_800;
+/** Quanto a procura espera o servidor apagar a própria sala antes de seguir com o rival do jogo. */
+const GIVE_UP_MS = 2_500;
 
 /** Assento do jogador na sala: nome, avatar e a moldura em uso (o amigo a vê no duelo). */
 const seatOf = (uid: string, p: Player): OnlineSeat => {
@@ -1198,14 +1200,13 @@ function LiveMatch({ code }: { code: string }) {
 
 /**
  * "Procurar oponente": entra na sala pública mais antiga do idioma ou abre uma e espera. Sem ninguém
- * em `searchWait()` (de 8 a 12 s), a partida segue contra o rival do jogo com cara de jogador (ver game/matchmaking).
+ * em `searchWait()` (de 8 a 12 s, contados do início, mesmo sem rede), a partida segue contra o rival do jogo com cara de jogador (ver game/matchmaking).
  * Sair da tela (Cancelar ou voltar) tira a sala da lista e a apaga.
  */
 export function OnlineSearch() {
   const navigate = useNavigate();
   const update = usePlayer((s) => s.update);
   const [found, setFound] = useState<OnlineSeat | null>(null);
-  const [error, setError] = useState("");
   useEffect(() => {
     let alive = true;
     const timers: number[] = [];
@@ -1287,6 +1288,28 @@ export function OnlineSearch() {
       return b.withdraw(code);
     };
     track("online_search_start", { lang: clang });
+    // Ninguém de verdade na espera sorteada (8 a 12 s): o rival do jogo entra sozinho. Conta desde
+    // o toque em procurar, e não depois de a sala ficar pronta: sem rede, o login, o lobby ou a
+    // criação da sala podem nunca responder, e a procura ficava girando para sempre (Clarity, 12/2026).
+    timers.push(
+      window.setTimeout(async () => {
+        if (!alive) return;
+        const code = mine;
+        if (code && backend) {
+          // Apagar a sala também pode ficar sem resposta: depois de GIVE_UP_MS, o rival entra assim mesmo.
+          const withdrawn = await Promise.race([
+            giveUp(backend, code).catch(() => true),
+            new Promise<boolean>((ok) =>
+              window.setTimeout(() => ok(true), GIVE_UP_MS),
+            ),
+          ]);
+          // Alguém entrou na sala neste instante: a partida é com essa pessoa (o `watch` leva até ela).
+          if (!withdrawn || !alive) return;
+        }
+        mine = undefined;
+        startBot();
+      }, searchWait()),
+    );
     void (async () => {
       try {
         const b = (backend = await onlineBackend());
@@ -1329,6 +1352,8 @@ export function OnlineSearch() {
         mine = code;
         if (!alive) return void giveUp(b, code).catch(() => {});
         await b.list(clang, { code, uid, createdAt });
+        // O rival do jogo entrou enquanto a sala ia para a lista: ela já foi apagada, tira da lista.
+        if (!alive) return void b.unlist(clang, code).catch(() => {});
         update((p) => {
           const sessions = { ...p.sessions };
           delete sessions[sessionKeyOf(code)];
@@ -1363,22 +1388,13 @@ export function OnlineSearch() {
             }, SEARCH_POLL_MS),
           );
         poll();
-        // Ninguém de verdade na espera sorteada (8 a 12 s): o rival do jogo entra sozinho.
-        timers.push(
-          window.setTimeout(async () => {
-            if (!alive) return;
-            try {
-              if (await giveUp(b, code)) {
-                mine = undefined;
-                startBot();
-              }
-            } catch {
-              startBot();
-            }
-          }, searchWait()),
-        );
       } catch (e) {
-        if (alive) setError(onlineErrorText(e));
+        // Sem servidor (sem rede, login ou verificação recusada): a procura segue e o rival do jogo
+        // entra no fim da espera; a partida contra ele fica só no aparelho.
+        if (alive)
+          track("online_search_error", {
+            error: String((e as Error)?.message ?? e).slice(0, 90),
+          });
       }
     })();
     return () => {
@@ -1395,10 +1411,10 @@ export function OnlineSearch() {
   // Tempo de espera no relógio (para de contar quando o oponente aparece).
   const [waited, setWaited] = useState(0);
   useEffect(() => {
-    if (found || error) return;
+    if (found) return;
     const t = window.setInterval(() => setWaited((n) => n + 1), 1000);
     return () => window.clearInterval(t);
-  }, [found, error]);
+  }, [found]);
   const clock = `${String(Math.floor(waited / 60)).padStart(2, "0")}:${String(waited % 60).padStart(2, "0")}`;
   // Rostos que giram em volta do "?" enquanto procura (referência: procurar-oponente-chatgpt.png).
   const orbit = useMemo(
@@ -1410,7 +1426,7 @@ export function OnlineSearch() {
       className={`page-heading online-state online-search ${found ? "is-found" : "is-searching"}`}
     >
       <span className="eyebrow">{T.eyebrow}</span>
-      <h1>{error ? T.cantJoin : found ? T.found : T.searching}</h1>
+      <h1>{found ? T.found : T.searching}</h1>
       <div className="online-versus search-versus" aria-hidden="true">
         <span>
           <FramedAvatar
@@ -1451,8 +1467,6 @@ export function OnlineSearch() {
       </div>
       {found ? (
         <p className="search-ribbon">{T.getReady}</p>
-      ) : error ? (
-        <p role="alert">{error}</p>
       ) : (
         <>
           <p className="search-clock">
