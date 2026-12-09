@@ -636,7 +636,11 @@ describe("telas do duelo ao vivo", () => {
       await mem.as("guest").abandon(code, "guest");
     });
     await screen.findByRole("heading", { name: "Vitória!" });
-    expect(usePlayer.getState().player.coins).toBe(before + economy.duel.win);
+    // As moedas entram num efeito depois do aviso: no CI, mais lento, a conferência direta às
+    // vezes chegava antes (100 em vez de 130).
+    await waitFor(() =>
+      expect(usePlayer.getState().player.coins).toBe(before + economy.duel.win),
+    );
     expect(usePlayer.getState().player.duels[sessionKeyOf(code)]).toBe("win");
   });
 
@@ -680,7 +684,10 @@ describe("telas do duelo ao vivo", () => {
     expect(screen.getByText(/Bia não jogou em 48 h/)).toBeInTheDocument();
     expect(mem.rooms.get(code)!.endedBy).toBe(ROOM_TIMEOUT);
     expect(mem.rooms.get(code)!.left).toBe("guest");
-    expect(usePlayer.getState().player.coins).toBe(before + economy.duel.win);
+    // As moedas entram num efeito depois do aviso (no CI a conferência direta falhava às vezes).
+    await waitFor(() =>
+      expect(usePlayer.getState().player.coins).toBe(before + economy.duel.win),
+    );
   });
   it("prazo: quem estava na vez e passou de 48 h vê que perdeu", async () => {
     const code = await createRoom();
