@@ -1,5 +1,5 @@
 import { CLARITY_MASK } from "../../services/clarity";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, type PanInfo } from "motion/react";
 import {
@@ -53,6 +53,8 @@ interface Props {
   backText?: string;
   /** Aviso extra do resultado (ex.: o baú do andar da torre). */
   note?: string;
+  /** Bloco extra abaixo dos avisos (ex.: a nota do tabuleiro do Crie seu tema). */
+  extra?: ReactNode;
   /** Mundo aberto agora, se foi o caso. */
   unlocked?: string;
   /** Conquistas que esta partida completou. */
@@ -120,6 +122,7 @@ export function ResultSheet(props: Props) {
     noRematch,
     backText,
     note,
+    extra,
     unlocked,
     achievements = [],
     daily,
@@ -330,6 +333,7 @@ export function ResultSheet(props: Props) {
                 <b>{note}</b>
               </p>
             )}
+            {extra}
             {unlocked && (
               <p className="result-sheet-note" role="status">
                 {t.newWorld}
