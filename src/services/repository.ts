@@ -152,6 +152,8 @@ export interface Player {
   levelAttempts?: Record<string, number>;
   /** Marcos do funil já medidos (primeira jogada, primeira palavra…; ver game/funnel). */
   milestones?: string[];
+  /** Dia do jogo (AAAA-MM-DD) do primeiro duelo terminado: base do marco `second_day_duel`. */
+  firstDuelDay?: string;
   /** O jogador confirmou nome e avatar (pedidos antes do primeiro duelo ao vivo). */
   profileSet?: boolean;
   /** Recompensa por voltar: último dia pego e o dia do ciclo de 7 (ver game/loginReward). */

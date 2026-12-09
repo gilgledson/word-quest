@@ -12,7 +12,8 @@ export type Milestone =
   | "first_duel_quit"
   | "first_free_word_started"
   | "first_free_word_completed"
-  | "second_duel_started";
+  | "second_duel_started"
+  | "second_day_duel";
 
 /**
  * Versão da primeira experiência (tutorial + 1ª palavra livre + ajuda). Vai em todos os eventos do
@@ -36,6 +37,7 @@ export const ONBOARDING_EVENTS = new Set([
   "first_free_word_completed",
   "first_free_word_abandoned",
   "second_duel_started",
+  "second_day_duel",
   "stuck_nudge_shown",
   "assist_followed",
   "hint_used",
@@ -54,6 +56,25 @@ export const withMilestone = <P extends WithMilestones>(
   m: Milestone,
 ): P =>
   reached(p, m) ? p : { ...p, milestones: [...(p.milestones ?? []), m] };
+
+/**
+ * Jogador que voltou: quantos dias depois do dia do primeiro duelo terminado (`firstDuelDay`, data
+ * do jogo AAAA-MM-DD) cai `today`. Sem primeiro dia anotado, ou ainda no mesmo dia, não há volta
+ * (`undefined`). É a base do marco `second_day_duel`: terminou um duelo em outro dia — o sinal de
+ * jogador fiel que os anúncios podem usar como meta.
+ */
+export function daysSinceFirstDuel(
+  p: { firstDuelDay?: string },
+  today: string,
+): number | undefined {
+  if (!p.firstDuelDay) return undefined;
+  const days = Math.round(
+    (Date.parse(`${today}T12:00:00Z`) -
+      Date.parse(`${p.firstDuelDay}T12:00:00Z`)) /
+      86_400_000,
+  );
+  return days > 0 ? days : undefined;
+}
 
 /** Nome do modo da partida nos eventos. */
 export const duelMode = (m: {
