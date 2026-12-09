@@ -70,6 +70,14 @@ export interface OnlineBackend {
   /** Acompanha a sala; `null` quando ela não existe. Devolve como parar. */
   watch(code: string, onRoom: (room: OnlineRoom | null) => void): () => void;
   /**
+   * Acompanha só o resumo da sala (`roomInfo`, centenas de bytes): situação, jogadores, vez e placar,
+   * sem a grade e sem o estado inteiro. Para a lista "Minhas partidas"; a tela da partida usa `watch`.
+   */
+  watchInfo?(
+    code: string,
+    onRoom: (room: OnlineRoom | null) => void,
+  ): () => void;
+  /**
    * Grava a jogada `room.rev`. Só vale se a sala ainda está na jogada anterior: dois envios ao
    * mesmo tempo não se atropelam. Devolve se gravou.
    */

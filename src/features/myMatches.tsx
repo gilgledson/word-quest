@@ -1,6 +1,7 @@
 /**
  * "Minhas partidas": os duelos por turnos que o jogador acompanha (`Player.onlineMatches`). Um
- * observador só (no layout) acompanha cada sala da lista e guarda o estado delas aqui, para o aviso
+ * observador só (no layout) acompanha o resumo de cada sala da lista (`watchInfo`: situação, vez e
+ * placar, sem a grade nem o estado inteiro) e guarda aqui, para o aviso
  * "Sua vez!", o cartão da tela inicial e a lista do lobby. Ele também arruma a lista: sala que sumiu
  * ou não é mais do jogador sai (com a aposta acertada), sala sem ninguém há 48 h expira e partida
  * em que quem estava na vez passou do prazo é encerrada (o outro vence).
@@ -133,16 +134,21 @@ export function MatchesWatcher() {
         const uid = await backend.uid();
         if (!alive) return;
         useMatches.setState({ uid });
-        for (const code of codes)
+        for (const code of codes) {
+          const onRoom = (room: OnlineRoom | null) => {
+            if (!alive) return;
+            useMatches.setState((s) => ({
+              rooms: { ...s.rooms, [code]: room },
+            }));
+            tidy(backend, uid, code, room);
+          };
+          // Só o resumo de cada sala: a lista não precisa da grade nem do estado inteiro.
           stops.push(
-            backend.watch(code, (room) => {
-              if (!alive) return;
-              useMatches.setState((s) => ({
-                rooms: { ...s.rooms, [code]: room },
-              }));
-              tidy(backend, uid, code, room);
-            }),
+            backend.watchInfo
+              ? backend.watchInfo(code, onRoom)
+              : backend.watch(code, onRoom),
           );
+        }
       } catch {
         // Sem internet: a lista fica como está e é conferida na próxima abertura.
       }

@@ -50,15 +50,47 @@ const parse = (state) => {
     return undefined;
   }
 };
-/** Quem está na vez (uid) numa partida em jogo. */
+/** Quem está na vez (uid) numa partida em jogo (sala inteira ou o resumo de `roomInfoOf`). */
 export function turnUid(room) {
   if (!room || room.status !== "playing") return undefined;
-  const turn = parse(room.state)?.versus?.turn;
+  const turn =
+    room.state === undefined ? room.turn : parse(room.state)?.versus?.turn;
   return turn === "p"
     ? room.host?.uid
     : turn === "ai"
       ? room.guest?.uid
       : undefined;
+}
+/** Campos da sala copiados para o resumo (`roomInfo/<código>`). */
+const INFO_FIELDS = [
+  "code",
+  "status",
+  "host",
+  "guest",
+  "invite",
+  "rules",
+  "source",
+  "lang",
+  "createdAt",
+  "updatedAt",
+  "left",
+  "endedBy",
+  "rev",
+];
+/**
+ * Resumo da sala (`roomInfo/<código>`, centenas de bytes): o que a lista "Minhas partidas" e a
+ * conferência de prazos precisam, sem a grade, o estado inteiro, o chat e a presença (KB por sala).
+ * Gravado pela Function a cada mudança da sala; `null` quando a sala some.
+ */
+export function roomInfoOf(room) {
+  if (!room?.state) return null;
+  const state = parse(room.state);
+  const info = { turn: state?.versus?.turn ?? null };
+  for (const key of INFO_FIELDS)
+    if (room[key] !== undefined) info[key] = room[key];
+  if (state?.scores)
+    info.scores = { p: state.scores.p ?? 0, ai: state.scores.ai ?? 0 };
+  return info;
 }
 const seatOf = (room, uid) =>
   room.host?.uid === uid

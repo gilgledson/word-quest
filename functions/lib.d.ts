@@ -54,6 +54,8 @@ export function challengeIndex(
   remove?: { uid: string; code: string };
 };
 export function turnUid(room: Room): string | undefined;
+/** Resumo da sala (`roomInfo/<código>`): sem grade, estado inteiro, chat e presença. */
+export function roomInfoOf(room: Room): Record<string, unknown> | null;
 export function noticesFor(before: Room, after: Room): Notice[];
 export function messageFor(
   notice: Notice,

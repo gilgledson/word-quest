@@ -65,6 +65,7 @@ import {
   friendLinkAction,
   messageFor,
   noticesFor,
+  roomInfoOf,
   sweepAction,
 } from "./lib.js";
 import {
@@ -165,6 +166,10 @@ export const roomNotices = onValueWritten(
     const after = event.data.after.val();
     let notices = noticesFor(before, after);
     const db = getDatabase();
+    // Resumo da sala para a lista e a conferência de prazos (não muda com chat nem presença).
+    const info = roomInfoOf(after);
+    if (JSON.stringify(info) !== JSON.stringify(roomInfoOf(before)))
+      await db.ref(`roomInfo/${event.params.code}`).set(info);
     const index = challengeIndex(before, after);
     if (index.add) {
       // Limite de desafios por dia de quem desafia.
@@ -374,12 +379,36 @@ export const seasonGiftNotice = onValueCreated(
   },
 );
 
+/**
+ * Uma vez só: grava o resumo das salas abertas de antes do `roomInfo` (depois disso, a Function
+ * `roomNotices` mantém o resumo a cada mudança).
+ */
+async function backfillRoomInfo(db) {
+  const done = db.ref("roomInfoReady");
+  if ((await done.get()).val() === true) return;
+  const [playing, waiting] = await Promise.all([
+    db.ref("rooms").orderByChild("status").equalTo("playing").get(),
+    db.ref("rooms").orderByChild("status").equalTo("waiting").get(),
+  ]);
+  const rooms = { ...(playing.val() ?? {}), ...(waiting.val() ?? {}) };
+  const updates = {};
+  for (const [code, room] of Object.entries(rooms))
+    updates[code] = roomInfoOf({ ...room, code: room.code ?? code });
+  if (Object.keys(updates).length) await db.ref("roomInfo").update(updates);
+  await done.set(true);
+  logger.info("resumo das salas gravado", {
+    rooms: Object.keys(updates).length,
+  });
+}
+
 export const turnSweep = onSchedule("every 60 minutes", async () => {
   const db = getDatabase();
   const now = Date.now();
+  await backfillRoomInfo(db);
+  // Só os resumos (centenas de bytes por sala): antes, as salas inteiras de hora em hora.
   const [playing, waiting, reminded] = await Promise.all([
-    db.ref("rooms").orderByChild("status").equalTo("playing").get(),
-    db.ref("rooms").orderByChild("status").equalTo("waiting").get(),
+    db.ref("roomInfo").orderByChild("status").equalTo("playing").get(),
+    db.ref("roomInfo").orderByChild("status").equalTo("waiting").get(),
     db.ref("reminders").get(),
   ]);
   const remindedRev = reminded.val() ?? {};
@@ -389,7 +418,7 @@ export const turnSweep = onSchedule("every 60 minutes", async () => {
     try {
       if (action.kind === "timeout" || action.kind === "expire") {
         // Na transação: se alguém jogou agora mesmo, não encerra.
-        await db.ref(`rooms/${code}`).transaction((current) => {
+        const result = await db.ref(`rooms/${code}`).transaction((current) => {
           // A 1ª chamada costuma vir com null (o Admin SDK ainda não tem a sala em cache): devolver
           // null faz o Firebase repetir com o valor do servidor. Antes, cancelar aqui fazia nenhuma
           // sala ser encerrada pelo prazo (duelos parados em "jogando" e salas esperando para sempre).
@@ -413,6 +442,9 @@ export const turnSweep = onSchedule("every 60 minutes", async () => {
                 updatedAt: now,
               };
         });
+        // A sala já não existe: o resumo que sobrou sai (senão volta a cada hora).
+        if (!result.snapshot.exists())
+          await db.ref(`roomInfo/${code}`).remove();
       } else if (action.kind === "remind") {
         await send(action.notice);
         await db.ref(`reminders/${code}`).set(room.rev ?? 0);
