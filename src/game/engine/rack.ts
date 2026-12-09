@@ -10,6 +10,7 @@ import {
 } from "./types";
 import { multipliers, positions, type Multiplier } from "./grid";
 import { hash, random } from "./random";
+import { lastResort, rankBefore, starterRank } from "./starterRank";
 export const JOKER_ID = "joker";
 export const JOKER_LETTER = "?";
 const copy = (s: Session): Session => ({
@@ -515,25 +516,32 @@ export class RackManager {
     return true;
   }
   /**
-   * Primeiro duelo: se nenhuma palavra fecha com o banco, ele passa a ter as letras de uma palavra
-   * curta (as peças voltam à reserva e saem dela; nenhuma é criada) e completa até cinco peças.
-   * Quem acabou de aprender a jogar não fica com um banco que não fecha palavra nenhuma.
+   * Primeiro duelo: se nenhuma palavra fecha com o banco (ou só fecham as de 2 letras), ele passa a
+   * ter as letras da melhor palavra pela ordem de `starterRank` (as peças voltam à reserva e saem
+   * dela; nenhuma é criada) e completa até cinco peças. Quem acabou de aprender a jogar não fica
+   * com um banco que não fecha palavra nenhuma, nem só com charadas de 2 letras.
    */
   keepCompletable(input: Session): Session {
     const open = this.puzzle.words
-      .map((w) => ({
-        w,
-        empty: positions(w).filter((c) => !input.letters[c.key]).length,
-      }))
+      .map((w) => {
+        const cells = positions(w);
+        const empty = cells.filter((c) => !input.letters[c.key]).length;
+        return { w, empty, rank: starterRank(cells.length, empty) };
+      })
       .filter((x) => x.empty > 0);
-    if (!open.length || open.some((x) => this.completes(input, x.w)))
-      return input;
-    // A mais curta que ainda pede mais de uma letra (fechar com uma só ensina pouco).
+    if (!open.length) return input;
+    // Já fecha uma palavra boa: fica como está. Se só fecham as de 2 letras (as charadas que mais
+    // travavam o jogador novo), tenta dar uma melhor; sem conseguir, mantém o banco.
+    const closing = open.filter((x) => this.completes(input, x.w));
+    if (closing.some((x) => !lastResort(x.rank))) return input;
     const order = open
-      .filter((x) => x.empty <= economy.rackStart)
-      .sort(
-        (a, b) =>
-          Number(a.empty < 2) - Number(b.empty < 2) || a.empty - b.empty,
+      .filter(
+        (x) =>
+          x.empty <= economy.rackStart &&
+          (!closing.length || !lastResort(x.rank)),
+      )
+      .sort((a, b) =>
+        rankBefore(a.rank, b.rank) ? -1 : rankBefore(b.rank, a.rank) ? 1 : 0,
       );
     for (const { w } of order) {
       const dealt = this.dealWord(input, w);

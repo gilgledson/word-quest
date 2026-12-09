@@ -9,7 +9,44 @@ export type Milestone =
   | "first_word"
   | "first_rival_turn"
   | "first_duel_end"
-  | "first_duel_quit";
+  | "first_duel_quit"
+  | "first_free_word_started"
+  | "first_free_word_completed"
+  | "second_duel_started";
+
+/**
+ * Versão da primeira experiência (tutorial + 1ª palavra livre + ajuda). Vai em todos os eventos do
+ * funil (`ONBOARDING_EVENTS`, posto em `track`), para comparar quem jogou cada versão. A v2
+ * (8/12/2026) tem 2 balões, 1ª palavra de 3–4 letras, dicas de boas-vindas e ajuda progressiva;
+ * a v3 troca a ajuda por assistência automática em toda a Aventura (uma letra por vez, intensidade
+ * por fase); eventos sem o campo são da v1.
+ */
+export const ONBOARDING_VERSION = "v3";
+export const ONBOARDING_EVENTS = new Set([
+  "tutorial_letter",
+  "tutorial_word_done",
+  "tutorial_complete",
+  "tutorial_skipped",
+  "tutorial_video_offer",
+  "tutorial_video_start",
+  "tutorial_video_complete",
+  "tutorial_video_skip_offer",
+  "tutorial_video_skip_playing",
+  "tutorial_video_error",
+  "first_move",
+  "first_word",
+  "first_rival_turn",
+  "first_duel_end",
+  "first_duel_quit",
+  "first_free_word_started",
+  "first_free_word_completed",
+  "first_free_word_abandoned",
+  "second_duel_started",
+  "stuck_nudge_shown",
+  "assist_followed",
+  "hint_used",
+  "duel_start",
+]);
 
 type WithMilestones = { milestones?: string[] };
 

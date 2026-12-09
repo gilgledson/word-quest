@@ -1,7 +1,7 @@
+import { moveSuggestion } from "../../game/engine/moveSuggestion";
 import {
   economy,
   positions,
-  PuzzleValidator,
   type Puzzle,
   type PuzzleWord,
   type Session,
@@ -79,48 +79,16 @@ export function guided(word: PuzzleWord, session: Session): GuidedState {
 
 /**
  * Palavra e casa para o tutorial e o primeiro duelo da fase 1: uma casa vazia cuja letra o jogador
- * TEM no banco. Primeiro as palavras que o banco fecha inteiras (a mais curta), depois a que ele
- * preenche em mais casas; o curinga não conta, porque o passo pede uma letra específica.
+ * TEM no banco. É a jogada da assistência automática (`moveSuggestion`, no motor) sem o limite de
+ * revelação: primeiro as palavras que o banco fecha inteiras (na ordem de `starterRank`), depois a
+ * que ele preenche em mais casas; o curinga não conta.
  */
 export function tutorialPick(
   puzzle: Puzzle,
   session: Session,
 ): { wordId: string; cell: string } | undefined {
-  const inBank = new Map<string, number>();
-  for (const id of session.rack) {
-    const t = session.tiles[id];
-    if (!t.joker) inBank.set(t.letter, (inBank.get(t.letter) ?? 0) + 1);
-  }
-  let best:
-    | { wordId: string; cell: string; covered: number; closes: boolean }
-    | undefined;
-  for (const w of puzzle.words) {
-    if (PuzzleValidator.correct(w, session)) continue;
-    const left = new Map(inBank);
-    let cell: string | undefined;
-    let covered = 0;
-    let empty = 0;
-    for (const c of positions(w)) {
-      if (session.letters[c.key]) continue;
-      empty++;
-      const n = left.get(c.letter) ?? 0;
-      if (!n) continue;
-      left.set(c.letter, n - 1);
-      covered++;
-      cell ??= c.key;
-    }
-    if (!cell) continue;
-    const closes = covered === empty;
-    const better = !best
-      ? true
-      : closes !== best.closes
-        ? closes
-        : closes
-          ? covered < best.covered
-          : covered > best.covered;
-    if (better) best = { wordId: w.id, cell, covered, closes };
-  }
-  return best && { wordId: best.wordId, cell: best.cell };
+  const s = moveSuggestion(puzzle, session, { revealed: null });
+  return s && { wordId: s.wordId, cell: s.cell };
 }
 
 /**

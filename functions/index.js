@@ -24,9 +24,22 @@
  * - `playLink`: confirma o jogador do Play Games pelo código de servidor e mantém um uid só por
  *   jogador, ficando a conta de maior progresso quando aparecem duas.
  *
+ * Crie seu tema (temaIA.js):
+ * - `temaIA`: pede à IA (OpenAI) a lista de palavras, nomes, pistas e dicas do tema que o jogador
+ *   digitou e devolve só as entradas que servem no jogo; a grade é montada no aparelho. Guarda a lista
+ *   por idioma e tema (`temaIA/cache`, chave sem acento nem plural, também pelo nome que a IA deu:
+ *   o mesmo tema não chama a IA de novo; `pedidos` conta quantas vezes veio de lá). Cada lista nova
+ *   precisa fechar GRADES_MIN tabuleiros por tamanho (senão pede mais palavras curtas). Limita TEMAS_POR_DIA
+ *   temas por jogador e dia, do cache ou não (`temaIA/uso`), e registra cada pedido (`temaIA/log`).
+ *   Exige App Check (Play Integrity no app, reCAPTCHA Enterprise na web): pedido sem token válido
+ *   é recusado antes de rodar. As denúncias do
+ *   jogador ficam em `temaIA/denuncias/{uid}` (gravadas pelo app).
+ *
  * Pacotes de moedas pagos (iap.js):
  * - `coinPurchase`: confere a compra na API da Google Play e devolve as moedas do pacote; guarda o
  *   registro em `coinPurchases/{pedido}` (só o servidor lê e escreve).
+ * - `premiumPurchase`: confere "Sem anúncios" ou a assinatura Plus e devolve o direito (até quando
+ *   o Plus vale); guarda em `premiumPurchases/{pedido}` (só o servidor lê e escreve).
  */
 import { setGlobalOptions } from "firebase-functions/v2";
 import { onValueCreated, onValueWritten } from "firebase-functions/v2/database";
@@ -36,7 +49,7 @@ import { logger } from "firebase-functions";
 import { defineSecret, defineString } from "firebase-functions/params";
 import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getDatabase } from "firebase-admin/database";
+import { getDatabase, ServerValue } from "firebase-admin/database";
 import { getMessaging } from "firebase-admin/messaging";
 import {
   CHALLENGES_PER_DAY,
@@ -67,7 +80,28 @@ import {
   weekOf,
 } from "./league.js";
 import { keepAccount } from "./account.js";
-import { PACK_COINS, purchaseKey, purchaseValid } from "./iap.js";
+import {
+  NO_ADS_ID,
+  PACK_COINS,
+  PLUS_ID,
+  noAdsValid,
+  plusEntitlement,
+  purchaseKey,
+  purchaseValid,
+} from "./iap.js";
+import {
+  CACHE_MS,
+  MIN_ENTRADAS,
+  TEMAS_POR_DIA,
+  dayKey,
+  langOf,
+  limparTema,
+  gerarTema,
+  chaveTema,
+  chavesTema,
+  bancoDoTemaJev,
+  JEV_URL,
+} from "./temaIA.js";
 
 setGlobalOptions({ region: "us-central1", maxInstances: 5 });
 initializeApp();
@@ -681,4 +715,268 @@ export const coinPurchase = onCall(async (request) => {
     test: purchase.purchaseType === 0,
   });
   return { coins };
+});
+
+// ---- Crie seu tema ----
+const OPENAI_API_KEY = defineSecret("OPENAI_API_KEY");
+const JEV_API_KEY = defineSecret("JEV_API_KEY");
+
+/** Uma chamada ao Jev (TypeSafe); devolve o corpo da resposta. */
+async function askJev(pedido) {
+  const res = await fetch(JEV_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${JEV_API_KEY.value()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(pedido),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok)
+    throw new Error(`Jev ${res.status}: ${(await res.text()).slice(0, 150)}`);
+  return res.json();
+}
+
+/** Faz um pedido à API Responses da OpenAI; devolve o texto JSON da resposta. */
+async function askOpenAI(pedido, ms = 110_000) {
+  const res = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${OPENAI_API_KEY.value()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(pedido),
+    signal: AbortSignal.timeout(ms),
+  });
+  if (!res.ok) {
+    logger.error("tema: OpenAI recusou", { status: res.status });
+    throw new HttpsError("unavailable", "ia");
+  }
+  const body = await res.json();
+  if (body.status === "incomplete") {
+    logger.warn("tema: resposta incompleta", {
+      reason: body.incomplete_details?.reason,
+    });
+    throw new HttpsError("unavailable", "ia");
+  }
+  const text = (body.output ?? [])
+    .flatMap((o) => o.content ?? [])
+    .filter((c) => c.type === "output_text")
+    .map((c) => c.text)
+    .join("");
+  const usage = body.usage ?? {};
+  return {
+    text,
+    input: usage.input_tokens ?? 0,
+    output: usage.output_tokens ?? 0,
+  };
+}
+
+export const temaIA = onCall(
+  {
+    secrets: [OPENAI_API_KEY, JEV_API_KEY],
+    timeoutSeconds: 240,
+    // A conferência das grades (contarGrades) monta até 10 tabuleiros: precisa de 1 CPU inteira.
+    memory: "512MiB",
+    cpu: 1,
+    // Trava contra robôs: só o jogo verdadeiro (App Check) chama a IA, que custa por pedido.
+    enforceAppCheck: true,
+  },
+  async (request) => {
+    const uid = request.auth?.uid;
+    if (!uid) throw new HttpsError("unauthenticated", "login");
+    const pedido = limparTema(request.data?.tema);
+    if (pedido.length < 2) throw new HttpsError("invalid-argument", "tema");
+    const lang = langOf(request.data?.lang);
+    const chaves = chavesTema(pedido, lang);
+    const db = getDatabase();
+    const log = (extra) =>
+      db
+        .ref("temaIA/log")
+        .push({ uid, pedido, lang, at: Date.now(), ...extra });
+    // Limite de temas por dia, contando também os que vêm do cache. Se falhar, devolve a vez.
+    const usoRef = db.ref(`temaIA/uso/${uid}/${dayKey()}`);
+    const tx = await usoRef.transaction((n) =>
+      (n ?? 0) >= TEMAS_POR_DIA ? undefined : (n ?? 0) + 1,
+    );
+    if (!tx.committed) throw new HttpsError("resource-exhausted", "limite");
+    const restantes = Math.max(0, TEMAS_POR_DIA - (tx.snapshot.val() ?? 0));
+    const giveBack = () => usoRef.transaction((n) => Math.max(0, (n ?? 1) - 1));
+    // Cache: o mesmo tema (sem acento, maiúsculas nem plural) não chama a IA de novo.
+    const cacheDe = (chave) => db.ref(`temaIA/cache/${lang}/${chave}`);
+    let cached = null;
+    let chaveHit = null;
+    for (const chave of chaves) {
+      const c = (await cacheDe(chave).get()).val();
+      if (
+        c &&
+        Date.now() - (c.at ?? 0) < CACHE_MS &&
+        (c.palavras?.length ?? 0) >= MIN_ENTRADAS
+      ) {
+        cached = c;
+        chaveHit = chave;
+        break;
+      }
+    }
+    if (cached) {
+      await cacheDe(chaveHit).child("pedidos").set(ServerValue.increment(1));
+      // Tema guardado antes do banco do Jev: escolhe agora e guarda (uma vez por tema).
+      // (`bancoJev` marca que já foi escolhido: lista vazia não fica gravada no banco de dados.)
+      let banco = cached.bancoJev ? (cached.banco ?? []) : null;
+      if (!banco) {
+        const r = await bancoDoTemaJev(
+          cached.tema,
+          lang,
+          askJev,
+          cached.palavras.map((p) => p.palavra),
+          (msg, data) => logger.warn(msg, data),
+        ).catch(() => null);
+        if (r) {
+          banco = r.palavras;
+          await cacheDe(chaveHit).update({ banco, bancoJev: true });
+        }
+      }
+      await log({ tema: cached.tema, cache: true, n: cached.palavras.length });
+      return {
+        tema: cached.tema,
+        aviso: cached.aviso ?? "",
+        palavras: cached.palavras,
+        banco,
+        restantes,
+      };
+    }
+    const t0 = Date.now();
+    let result;
+    try {
+      result = await gerarTema(
+        pedido,
+        lang,
+        askOpenAI,
+        (msg, data) => logger.warn(msg, data),
+        null,
+        askJev,
+      );
+    } catch (e) {
+      await giveBack();
+      if (e instanceof HttpsError) throw e;
+      if (e?.message === "lista") throw new HttpsError("unavailable", "lista");
+      logger.error("tema: falha", { message: String(e?.message ?? e) });
+      throw new HttpsError("unavailable", "ia");
+    }
+    const { tema, tokens, removidas, corrigidas } = result;
+    // Guarda pelo que o jogador digitou e pelo nome do tema que a IA usou ("time do flamengo" e
+    // "Flamengo" dão no mesmo). Tema adaptado (com aviso) fica só pelo pedido.
+    const entrada = {
+      tema,
+      aviso: result.aviso,
+      palavras: result.palavras,
+      pedido,
+      grades: result.grades,
+      ...(result.banco && { banco: result.banco, bancoJev: true }),
+      pedidos: 1,
+      at: Date.now(),
+    };
+    const salvarEm = new Set([chaveTema(pedido, lang)]);
+    if (!result.aviso) salvarEm.add(chaveTema(tema, lang));
+    await Promise.all([...salvarEm].map((k) => cacheDe(k).set(entrada)));
+    await log({
+      tema,
+      cache: false,
+      n: result.palavras.length,
+      geradas: result.geradas,
+      removidas: removidas
+        .map((r) => (typeof r === "string" ? r : `${r.palavra}:${r.motivo}`))
+        .join(" "),
+      corrigidas: corrigidas.map((c) => `${c.palavra}:${c.pista}`).join(" | "),
+      grades: Object.values(result.grades).join("/"),
+      completadas: result.completadas,
+      banco: result.banco?.length ?? -1,
+      jevInput: result.jevBanco?.input ?? 0,
+      seconds: Math.round((Date.now() - t0) / 1000),
+      ...tokens,
+    });
+    logger.info("tema: criado", {
+      pedido,
+      tema,
+      n: result.palavras.length,
+      ...tokens,
+    });
+    return {
+      tema,
+      aviso: result.aviso,
+      palavras: result.palavras,
+      banco: result.banco,
+      restantes,
+    };
+  },
+);
+
+/**
+ * "Sem anúncios" ou a assinatura Plus: confere a compra na Google Play e devolve o direito. O app
+ * chama na compra e a cada abertura (renovação, cancelamento e reembolso aparecem aqui).
+ * Resposta: `{ noAds: true }` ou `{ plusUntil, plan }`; sem direito, erro `failed-precondition`.
+ */
+export const premiumPurchase = onCall(async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "login");
+  const productId = request.data?.productId;
+  const token = request.data?.token;
+  if (productId !== NO_ADS_ID && productId !== PLUS_ID)
+    throw new HttpsError("invalid-argument", "produto");
+  if (typeof token !== "string" || !token || token.length > 4096)
+    throw new HttpsError("invalid-argument", "token");
+  const base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases`;
+  const url =
+    productId === PLUS_ID
+      ? `${base}/subscriptionsv2/tokens/${encodeURIComponent(token)}`
+      : `${base}/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${await playApiToken()}` },
+  });
+  if (res.status === 401 || res.status === 403) {
+    logger.error("premium: sem acesso à API da Play", { status: res.status });
+    throw new HttpsError("failed-precondition", "play");
+  }
+  if (!res.ok) {
+    logger.warn("premium: não encontrada", { status: res.status, productId });
+    throw new HttpsError("not-found", "compra");
+  }
+  const body = await res.json();
+  const db = getDatabase();
+  if (productId === NO_ADS_ID) {
+    if (!noAdsValid(body)) {
+      logger.warn("premium: sem anúncios não vale", {
+        purchaseState: body.purchaseState,
+      });
+      throw new HttpsError("failed-precondition", "compra");
+    }
+    const order = body.orderId || token;
+    await db.ref(`premiumPurchases/${purchaseKey(order)}`).set({
+      uid,
+      productId,
+      at: Date.now(),
+      test: body.purchaseType === 0,
+      country: body.regionCode ?? null,
+    });
+    return { noAds: true };
+  }
+  const plus = plusEntitlement(body, Date.now());
+  if (!plus) {
+    logger.info("premium: plus sem direito", {
+      state: body.subscriptionState,
+    });
+    throw new HttpsError("failed-precondition", "expirada");
+  }
+  const order = body.latestOrderId || token;
+  await db.ref(`premiumPurchases/${purchaseKey(order)}`).set({
+    uid,
+    productId,
+    plan: plus.plan ?? null,
+    until: plus.until,
+    state: body.subscriptionState,
+    at: Date.now(),
+    test: plus.test,
+    country: body.regionCode ?? null,
+  });
+  return { plusUntil: plus.until, plan: plus.plan ?? null };
 });

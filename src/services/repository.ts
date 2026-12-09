@@ -1,3 +1,6 @@
+import type { PremiumState } from "../game/premium";
+import type { MasteryState } from "../game/mastery";
+import type { RivalBook } from "../game/rivals";
 import type { TowerState } from "../game/tower";
 import Dexie, { type Table } from "dexie";
 import type { BotLevel, Session } from "../game/crossword-engine";
@@ -29,6 +32,27 @@ export interface Player {
   animations: boolean;
   /** Grade em alto contraste: pistas escuras com texto branco, linhas e letras mais fortes. */
   highContrast: boolean;
+  /**
+   * Assistência automática: sugestões de jogada quando o jogador fica parado (padrão: ligada;
+   * `undefined` = ligada). Preferência local, não vai para a nuvem.
+   */
+  assistAuto?: boolean;
+  /** Mão e destaques animados da assistência (padrão: ligados). */
+  assistMotion?: boolean;
+  /**
+   * Índice de Domínio do Jogador (game/mastery): amostras recentes e modo de assistência
+   * recomendado. Local (não vai para a nuvem), versionado.
+   */
+  mastery?: MasteryState;
+  /**
+   * Como o jogador estava quando a assistência automática chegou (uma vez, na carga): quem já tinha
+   * vitórias começa com ajuda mais leve (ver `normalizeAssistStart`). Local.
+   */
+  assistStart?: { wins: number; veteran: boolean; at: number };
+  /** O aviso "Sugestões automáticas ligadas" já apareceu (só para veteranos). Local. */
+  assistNoticeSeen?: boolean;
+  /** Ajuste da intensidade por desempenho (features/puzzle/assistanceConfig). Local. */
+  assist?: { shift: number; quiet: number; struggle: number };
   /** Relógio de 25 s no turno do jogador (padrão: desligado). */
   turnTimer: boolean;
   /** O tutorial da fase 1 já foi concluído ou pulado. */
@@ -67,6 +91,19 @@ export interface Player {
   iapOrders?: string[];
   /** A oferta de início (pacote de moedas que só sai uma vez) já foi comprada. */
   starterBought?: boolean;
+  /**
+   * Dicas de boas-vindas já usadas (0 a 5, só sobe; ver game/starterHints). Ausente até a migração
+   * (`normalizeStarterHints`) decidir entre jogador novo e quem já progrediu.
+   */
+  starterHintsUsed?: number;
+  /** "Sem anúncios" e a assinatura Plus (game/premium), conferidos com a Play. */
+  premium?: PremiumState;
+  /** Dia (AAAA-MM-DD) em que o Plus foi oferecido depois de um vídeo de tela cheia (1 vez por dia). */
+  plusNudge?: string;
+  /** Quantas vezes o app foi aberto (contado a partir da versão com o Plus). */
+  appOpens?: number;
+  /** O convite do Plus da 2ª abertura do jogo já apareceu (uma vez só). */
+  plusOpenShown?: boolean;
   /** Primeiro dia de jogo neste aparelho (AAAA-MM-DD): a oferta de início aparece a partir do dia seguinte. */
   firstDay?: string;
   /** Dia em que o banner da oferta de início foi dispensado (some só nesse dia). */
@@ -97,6 +134,8 @@ export interface Player {
   friendsSeen?: string[];
   /** Amigos (uid do duelo ao vivo) que já renderam moedas de convite. */
   invitedFriends?: string[];
+  /** Pessoas com quem duelou (game/rivals): a lista "Rivais recentes" da tela inicial. */
+  rivals?: RivalBook;
   /** Grade em uso em cada fase (índice da variante); ausente = a original. Muda a cada revanche. */
   variants?: Record<string, number>;
   /** Últimas partidas concluídas (a mais recente primeiro). */

@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import { FriendsPanel } from "./Friends";
@@ -6,6 +7,7 @@ import { playerT } from "../i18n/player";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FramedAvatar } from "../components/FrameArt";
 import { currentFrame } from "../game/frames";
+import { isPlus } from "../game/premium";
 import {
   Link,
   useNavigate,
@@ -16,10 +18,14 @@ import {
   ArrowRight,
   CalendarDays,
   Sparkles,
+  Clapperboard,
   LockKeyhole,
+  X,
   Flag,
   Volume2,
   Activity,
+  Lightbulb,
+  Hand,
   Timer,
   BellRing,
   Contrast,
@@ -44,7 +50,10 @@ import {
   Backpack,
   Languages,
   MessageCircleHeart,
+  WandSparkles,
 } from "lucide-react";
+import { temaIAT } from "../i18n/temaIA";
+import { temaIAAvailable } from "../services/temaIA";
 import {
   achievementStatus,
   claimAchievement,
@@ -81,6 +90,8 @@ import { avatarOf, pickableAvatars } from "../game/avatars";
 import { DailyRewardFlow } from "./DailyReward";
 import { SeasonGiftFlow } from "./Gifts";
 import { FeedbackDialog, FeedbackFlow } from "./Feedback";
+import { hasTutorialVideo, TutorialVideo } from "./puzzle/TutorialVideo";
+import { videoText } from "../i18n/tutorialVideo";
 import { feedbackAvailable } from "../services/feedback";
 import {
   askReminderPermission,
@@ -93,9 +104,12 @@ import { playSfx } from "../services/sound";
 import { buzz } from "../services/haptics";
 import { PlayGamesCard } from "./PlayGamesCard";
 import { DuelCard } from "./DuelCard";
+import { MT } from "../i18n/match";
+import { track } from "../services/telemetry";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
 import { WorldCard } from "./WorldCard";
 import { HomeVideo } from "./HomeCards";
+import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
@@ -135,6 +149,7 @@ export function Home() {
       <LeagueResultFlow />
       <SeasonGiftFlow />
       <FeedbackFlow />
+      <PlusOpenFlow />
     </>
   );
 }
@@ -167,6 +182,18 @@ export function Campaign({ world = "vila" }: { world?: string }) {
   const unlockedLevel = (l: (typeof list)[number]) =>
     l.number === 1 || !!p.stars[levels[l.number - 2].id];
   const worldDone = list.every((l) => p.stars[l.id]);
+  const navigate = useNavigate();
+  // Toque numa fase bloqueada: aviso com atalho para a fase que o jogador pode jogar agora (antes o
+  // toque era ignorado e, no Clarity, jogadores tocavam várias vezes e desistiam).
+  const [lockedTap, setLockedTap] = useState(false);
+  const playable = levels.find(
+    (l) =>
+      !p.stars[l.id] && (l.number === 1 || !!p.stars[levels[l.number - 2].id]),
+  );
+  const tapLocked = (level: number) => {
+    setLockedTap(true);
+    track("map_locked_tap", { level, playable: playable?.number ?? 0 });
+  };
   const remaining = list.filter((l) => !p.stars[l.id]).length;
   const worldStars = list.reduce((n, l) => n + (p.stars[l.id] ?? 0), 0);
   const rivalOf = (number: number) => opponentById(OPPONENT_BY_LEVEL[number]);
@@ -305,7 +332,11 @@ export function Campaign({ world = "vila" }: { world?: string }) {
                   p.stars[l.id] ?? 0,
                   unlocked,
                 )}
-                onClick={(e) => !unlocked && e.preventDefault()}
+                onClick={(e) => {
+                  if (unlocked) return;
+                  e.preventDefault();
+                  tapLocked(l.number);
+                }}
                 className={`level-node ${state}`}
                 to={`/play/${l.id}`}
               >
@@ -314,7 +345,14 @@ export function Campaign({ world = "vila" }: { world?: string }) {
                   <Crown className="boss-crown" size={18} aria-hidden="true" />
                 )}
               </Link>
-              <strong className="stop-tag">
+              {/* A etiqueta também leva à fase (jogadores tocavam no "Você está aqui"). */}
+              <strong
+                className="stop-tag"
+                aria-hidden="true"
+                onClick={() =>
+                  unlocked ? navigate(`/play/${l.id}`) : tapLocked(l.number)
+                }
+              >
                 {state === "complete"
                   ? "★".repeat(p.stars[l.id])
                   : state === "current"
@@ -336,6 +374,26 @@ export function Campaign({ world = "vila" }: { world?: string }) {
       ) : (
         <div className="campaign-start">
           <Flag size={16} /> {map.start}
+        </div>
+      )}
+      {lockedTap && (
+        <div className="map-locked" role="alert">
+          <button
+            type="button"
+            className="map-locked-close"
+            aria-label={campaignT.close}
+            onClick={() => setLockedTap(false)}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+          <LockKeyhole size={22} aria-hidden="true" />
+          <strong>{MT.lockedTitle}</strong>
+          <p>{MT.lockedText}</p>
+          {playable && (
+            <Link className="button primary" to={`/play/${playable.id}`}>
+              {campaignT.playLevel(playable.number)}
+            </Link>
+          )}
         </div>
       )}
     </section>
@@ -370,6 +428,18 @@ export function Casual() {
         <h1>{casualT.title}</h1>
         <p>{casualT.sub}</p>
       </div>
+      {temaIAAvailable() && (
+        <Link className="tema-ia-entry" to="/casual/tema">
+          <span className="tema-ia-entry-icon" aria-hidden="true">
+            <WandSparkles size={26} />
+          </span>
+          <span>
+            <b>{temaIAT.entry}</b>
+            <small>{temaIAT.entrySub}</small>
+          </span>
+          <ArrowRight size={20} aria-hidden="true" />
+        </Link>
+      )}
       <Deck
         className="theme-deck"
         label={casualT.themes}
@@ -591,6 +661,7 @@ export function Profile() {
             opponent={avatarOf(p.avatar)}
             size={currentFrame(p) ? 46 : 84}
             frame={currentFrame(p)}
+            plus={isPlus(p)}
           />
           <span className="profile-avatar-edit" aria-hidden="true">
             <Pencil size={15} />
@@ -598,7 +669,7 @@ export function Profile() {
         </button>
         <div className="profile-who">
           <span className="eyebrow">{profileT.eyebrow}</span>
-          <h1>{p.name.trim() || profileT.defaultName}</h1>
+          <h1 {...CLARITY_MASK}>{p.name.trim() || profileT.defaultName}</h1>
           <p>
             {profileT.summary(
               Object.keys(p.stars).length,
@@ -686,6 +757,7 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
         <label className="profile-dialog-name">
           {profileT.nameLabel}
           <input
+            {...CLARITY_MASK}
             value={p.name}
             maxLength={30}
             onChange={(e) => update((s) => ({ ...s, name: e.target.value }))}
@@ -730,6 +802,7 @@ function ProfileRivals() {
 function ProfileSettings() {
   const { player: p, update } = usePlayer();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   return (
     <section className="profile-card" aria-label={profileT.settings}>
       <LanguageSetting />
@@ -786,6 +859,42 @@ function ProfileSettings() {
           onChange={(e) =>
             update((s) => ({ ...s, animations: e.target.checked }))
           }
+        />
+      </label>
+      <label className="toggle">
+        <span>
+          <Lightbulb />
+          <span className="toggle-text">
+            {profileT.assistAuto}
+            <small>{profileT.assistAutoHint}</small>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={p.assistAuto !== false}
+          onChange={(e) => {
+            const on = e.target.checked;
+            update((s) => ({ ...s, assistAuto: on }));
+            track("assist_setting_changed", { setting: "auto", on });
+          }}
+        />
+      </label>
+      <label className="toggle">
+        <span>
+          <Hand />
+          <span className="toggle-text">
+            {profileT.assistMotion}
+            <small>{profileT.assistMotionHint}</small>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={p.assistMotion !== false}
+          onChange={(e) => {
+            const on = e.target.checked;
+            update((s) => ({ ...s, assistMotion: on }));
+            track("assist_setting_changed", { setting: "motion", on });
+          }}
         />
       </label>
       <label className="toggle">
@@ -855,6 +964,11 @@ function ProfileSettings() {
           <Sparkles size={18} />{" "}
           {p.tutorialDone ? profileT.replayTutorial : profileT.tutorialOn}
         </button>
+        {hasTutorialVideo() && (
+          <button className="test-sound" onClick={() => setVideoOpen(true)}>
+            <Clapperboard size={18} /> {videoText.settingsButton}
+          </button>
+        )}
         {canRateInStore() && (
           <button
             className="test-sound rate-game"
@@ -872,6 +986,13 @@ function ProfileSettings() {
           </button>
         )}
       </div>
+      {videoOpen && (
+        <TutorialVideo
+          start="play"
+          source="settings"
+          onDone={() => setVideoOpen(false)}
+        />
+      )}
       {feedbackOpen && (
         <FeedbackDialog
           source="settings"

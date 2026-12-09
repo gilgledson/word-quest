@@ -15,7 +15,8 @@ import {
   type AdOutcome,
 } from "../services/rewardedAds";
 import { track } from "../services/telemetry";
-import { rewardedT as t } from "../i18n/screens";
+import { premiumT, rewardedT as t } from "../i18n/screens";
+import { isPlus } from "../game/premium";
 
 interface Props {
   place: RewardedPlace;
@@ -52,6 +53,8 @@ export function RewardedButton({
   children,
 }: Props) {
   const state = usePlayer((s) => s.player.rewarded);
+  // Plus: as moedas entram sem vídeo; o botão diz isso no lugar de "assistir".
+  const plus = usePlayer((s) => isPlus(s.player));
   const { ready, busy } = useRewarded();
   const day = today();
   const left = videosLeft(state, day);
@@ -70,7 +73,7 @@ export function RewardedButton({
       type="button"
       className={className}
       disabled={busy}
-      aria-label={busy ? t.loading : ariaLabel}
+      aria-label={busy ? t.loading : plus ? premiumT.take(coins) : ariaLabel}
       onClick={async () => {
         const o = await watchRewarded(place, coins, doubleKey);
         onResult?.(o, coins);

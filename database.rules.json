@@ -42,6 +42,23 @@
           "$other": {
             ".validate": false
           }
+        },
+        "chat": {
+          "$uid": {
+            ".validate": "(data.exists() && newData.child('m').val() === data.child('m').val() && newData.child('at').val() === data.child('at').val()) || ($uid === auth.uid && newData.hasChildren(['m', 'at']) && (newData.parent().parent().child('host/uid').val() === auth.uid || newData.parent().parent().child('guest/uid').val() === auth.uid))",
+            "m": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && (newData.val() === data.val() || newData.val() <= now + 60000)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "themeName": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
         }
       },
       ".indexOn": ["status"]
@@ -156,6 +173,9 @@
         "frame": {
           ".validate": "newData.isString() && newData.val().length <= 40"
         },
+        "plus": {
+          ".validate": "newData.isBoolean()"
+        },
         "tier": {
           ".validate": "newData.isString() && newData.val().matches(/^(bronze|prata|ouro|cristal|diamante)$/)"
         },
@@ -213,6 +233,9 @@
               },
               "frame": {
                 ".validate": "newData.isString() && newData.val().length <= 40"
+              },
+              "plus": {
+                ".validate": "newData.isBoolean()"
               },
               "xp": {
                 ".validate": "newData.isNumber()"
@@ -274,6 +297,43 @@
           },
           "$other": {
             ".validate": false
+          }
+        }
+      }
+    },
+    "temaIA": {
+      "denuncias": {
+        "$uid": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists()",
+            ".validate": "newData.hasChildren(['tema', 'pedido', 'motivo', 'lang', 'at']) && newData.child('at').val() === now",
+            "tema": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "pedido": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "motivo": {
+              ".validate": "newData.isString() && newData.val().matches(/^(errada|impropria|outro)$/)"
+            },
+            "texto": {
+              ".validate": "newData.isString() && newData.val().length <= 300"
+            },
+            "puzzleId": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "palavras": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "lang": {
+              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         }
       }

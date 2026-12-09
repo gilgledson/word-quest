@@ -23,7 +23,7 @@
 }
 .app-playing .cell {
   width: var(--cell);
-  height: var(--cell);
+  height: var(--cell-h, var(--cell));
   min-height: 0;
   aspect-ratio: auto;
   padding: 0;
@@ -1791,6 +1791,21 @@
   font-weight: 700;
   cursor: pointer;
 }
+/* Botão do passo da pista: o único caminho adiante, então bem visível. */
+.coach-go {
+  justify-self: center;
+  margin-top: 6px;
+  min-height: 42px;
+  padding: 8px 26px;
+  border: 0;
+  border-radius: 12px;
+  background: #1263cf;
+  box-shadow: 0 4px 0 #0b4596;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
 @media (prefers-reduced-motion: reduce) {
   .coach-ring.pulse {
     animation: none;
@@ -2247,5 +2262,467 @@ button.duelist-frame.claim {
   }
   .app-playing .puzzle-top .duelist.player {
     margin-left: 0;
+  }
+}
+
+/* Topo que cresce quando sobra altura (pedido do dono em 8/12/2026): em celular comprido a grade é
+   limitada pela largura (.roomy) e o topo compacto ficava miúdo com espaço livre embaixo dele.
+   Rostos, nomes, pontos, VS, voltar e contador voltam a um tamanho confortável. A grade perde só
+   ~16 px de altura, bem menos que a sobra que liga o roomy (ROOMY_ON = 90 px). */
+.app-playing .puzzle-page.roomy .puzzle-status {
+  /* Folga entre o placar e a logo do topo (pedido do dono, 8/12/2026). */
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 16px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top {
+  --side: 48px;
+}
+.app-playing .puzzle-page.roomy .puzzle-status .round-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top > .round-button {
+  margin-right: calc(var(--side) - 36px);
+}
+.app-playing .puzzle-page.roomy .puzzle-status .round-button svg {
+  width: 21px;
+  height: 21px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-frame {
+  width: 42px;
+  height: 42px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist {
+  gap: 6px;
+}
+.app-playing
+  .puzzle-page.roomy
+  .puzzle-top
+  .duelist:has(.duelist-frame.has-frame) {
+  gap: 13px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-info {
+  gap: 2px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-name {
+  font-size: 13px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-score {
+  padding: 1px 8px;
+  border-radius: 8px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-score strong {
+  font-size: 16px;
+  line-height: 19px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-score small {
+  font-size: 10px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .vs-badge {
+  width: 26px;
+  height: 26px;
+  font-size: 10.5px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .words-pill {
+  font-size: 15px;
+  padding-block: 3px;
+}
+.app-playing .puzzle-page.roomy .puzzle-top .words-pill small {
+  font-size: 9px;
+}
+/* A largura é o limite: o --side e o rosto crescem pouco para o nome (ex.: "Explorador") caber.
+   Até 410 px (360, 384, 390, 393…) voltar, rosto e contador crescem menos; o nome fica com 12 px
+   e, em 360 px, do tamanho de antes (11 px). */
+@media (max-width: 410px) {
+  .app-playing .puzzle-page.roomy .puzzle-top {
+    --side: 42px;
+  }
+  .app-playing .puzzle-page.roomy .puzzle-status .round-button {
+    width: 32px;
+    height: 32px;
+  }
+  .app-playing .puzzle-page.roomy .puzzle-top > .round-button {
+    margin-right: calc(var(--side) - 32px);
+  }
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-frame {
+    width: 36px;
+    height: 36px;
+  }
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-name {
+    font-size: 12px;
+  }
+  .app-playing .puzzle-page.roomy .puzzle-top .words-pill {
+    font-size: 13px;
+  }
+  .app-playing
+    .puzzle-page.roomy
+    .puzzle-top
+    .duelist:has(.duelist-frame.has-frame) {
+    gap: 9px;
+  }
+}
+@media (max-width: 380px) {
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-name {
+    font-size: 11px;
+  }
+}
+/* Com moldura de perfil a arte passa do rosto e pede mais folga até o nome: o rosto cresce menos
+   para "Explorador" ainda caber (411–414 px e 360 px cortavam). */
+.app-playing .puzzle-page.roomy .puzzle-top .duelist-frame.has-frame {
+  width: 38px;
+  height: 38px;
+}
+.app-playing
+  .puzzle-page.roomy
+  .puzzle-top
+  .duelist:has(.duelist-frame.has-frame) {
+  gap: 11px;
+}
+@media (max-width: 410px) {
+  .app-playing .puzzle-page.roomy .puzzle-top .duelist-frame.has-frame {
+    width: 34px;
+    height: 34px;
+  }
+  .app-playing
+    .puzzle-page.roomy
+    .puzzle-top
+    .duelist:has(.duelist-frame.has-frame) {
+    gap: 9px;
+  }
+}
+
+/* Vídeo "Como jogar" com a Lia: oferta antes da 1ª partida e player em tela cheia. */
+.tutorial-video {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 40, 90, 0.72);
+}
+.tutorial-video.play {
+  padding: 0;
+  background: #0b2350;
+}
+.tutorial-video-card {
+  display: grid;
+  gap: 10px;
+  width: min(330px, 100%);
+  padding: 16px 16px 14px;
+  border: 3px solid #fff2c9;
+  border-radius: 22px;
+  background: #fffaf0;
+  color: #12264a;
+  text-align: center;
+  box-shadow:
+    0 6px 0 #c9b985,
+    0 14px 30px rgba(0, 0, 0, 0.35);
+}
+.tutorial-video-card h2 {
+  margin: 4px 0 0;
+  color: #124fb5;
+  font-size: 22px;
+  font-weight: 900;
+}
+.tutorial-video-card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.tutorial-video-thumb {
+  position: relative;
+  overflow: hidden;
+  height: 190px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #f3e7cf;
+  cursor: pointer;
+}
+.tutorial-video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.tutorial-video-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: rgba(18, 99, 207, 0.92);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.tutorial-video-len {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.tutorial-video-watch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: #1263cf;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #0b469a;
+  cursor: pointer;
+}
+.tutorial-video-skip {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #4a5c6b;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tutorial-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0b2350;
+}
+.tutorial-video-close {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.tutorial-video-tap {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(18, 99, 207, 0.92);
+  color: #fff;
+  cursor: pointer;
+}
+.tutorial-video-failed {
+  position: absolute;
+  inset: auto 20px 40% 20px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fffaf0;
+  color: #12264a;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Ajuda quando o jogador trava (useStuckHelp): nada empurra a tela, tudo é sobreposto. */
+.app-playing .selected-word.stuck-glow {
+  animation: stuck-glow 2.4s ease-in-out infinite;
+}
+@keyframes stuck-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 196, 64, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 196, 64, 0.55);
+  }
+}
+.puzzle-tools {
+  position: relative;
+}
+.puzzle-tools button.stuck-pulse {
+  position: relative;
+  animation: stuck-pulse 1.1s ease-in-out infinite;
+}
+@keyframes stuck-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 3px 0 #b07a00,
+      0 0 0 0 rgba(255, 200, 40, 0.7);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 3px 0 #b07a00,
+      0 0 0 8px rgba(255, 200, 40, 0);
+  }
+}
+.stuck-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  max-width: 70%;
+  padding: 6px 10px;
+  border: 2px solid #fff2c9;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #12264a;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 5;
+}
+.stuck-tip::after {
+  content: "";
+  position: absolute;
+  right: 18%;
+  top: 100%;
+  border: 7px solid transparent;
+  border-top-color: #fffaf0;
+}
+/* Etapas 3 e 4: a peça do banco e a casa onde ela encaixa brilham juntas (como nos jogos de
+   combinar), e a mão mostra o gesto de arrastar uma até a outra. */
+.stuck-drag-hand {
+  position: fixed;
+  z-index: 40;
+  /* Mão escura com contorno claro: aparece sobre a grade branca e sobre as casas coloridas. */
+  color: #12264a;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)
+    drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+.stuck-drag-hand svg {
+  display: block;
+  transform: translate(-28%, -8%);
+}
+.letter-bank button.stuck-tile {
+  animation: stuck-tile 1.1s ease-in-out infinite;
+  outline: 3px solid #ffc83a;
+  outline-offset: 1px;
+}
+@keyframes stuck-tile {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.06);
+  }
+}
+.cell.letter.stuck-cell {
+  animation: stuck-cell 1.1s ease-in-out infinite;
+  box-shadow: inset 0 0 0 3px #ffc83a;
+}
+@keyframes stuck-cell {
+  0%,
+  100% {
+    background-color: rgba(255, 220, 110, 0.35);
+  }
+  50% {
+    background-color: rgba(255, 200, 40, 0.75);
+  }
+}
+/* Assistência, etapa 1: as casas da pista sugerida ganham um brilho suave (sem mudar o tamanho). */
+.cell.letter.assist-word {
+  animation: assist-word 2.4s ease-in-out infinite;
+}
+@keyframes assist-word {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 0 rgba(255, 196, 64, 0);
+  }
+  50% {
+    box-shadow: inset 0 0 0 3px rgba(255, 196, 64, 0.65);
+  }
+}
+/* Etapa 2: só a peça sugerida pulsa de leve (uma letra por vez). */
+.letter-bank button.assist-tile {
+  animation: assist-tile 1.6s ease-in-out infinite;
+}
+@keyframes assist-tile {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 3px rgba(255, 200, 58, 0.6);
+  }
+}
+/* "Animações de ajuda" desligado (ou o sistema pede menos movimento): os destaques ficam parados. */
+.assist-still .cell.letter.assist-word {
+  animation: none;
+  box-shadow: inset 0 0 0 3px rgba(255, 196, 64, 0.65);
+}
+.assist-still .letter-bank button.assist-tile,
+.assist-still .letter-bank button.stuck-tile,
+.assist-still .cell.letter.stuck-cell,
+.assist-still .puzzle-tools button.stuck-pulse,
+.assist-still .selected-word.stuck-glow {
+  animation: none;
+}
+.assist-still .letter-bank button.assist-tile {
+  box-shadow: 0 0 0 3px rgba(255, 200, 58, 0.6);
+}
+.assist-still .cell.letter.stuck-cell {
+  background-color: rgba(255, 200, 40, 0.6);
+}
+.assist-still .selected-word.stuck-glow {
+  box-shadow: 0 0 0 3px rgba(255, 196, 64, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell.letter.assist-word {
+    animation: none;
+    box-shadow: inset 0 0 0 3px rgba(255, 196, 64, 0.65);
+  }
+  .letter-bank button.assist-tile {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(255, 200, 58, 0.6);
+  }
+  .app-playing .selected-word.stuck-glow {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(255, 196, 64, 0.55);
+  }
+  .puzzle-tools button.stuck-pulse {
+    animation: none;
+    box-shadow:
+      0 3px 0 #b07a00,
+      0 0 0 4px rgba(255, 200, 40, 0.6);
+  }
+  .letter-bank button.stuck-tile,
+  .cell.letter.stuck-cell {
+    animation: none;
+  }
+  .cell.letter.stuck-cell {
+    background-color: rgba(255, 200, 40, 0.6);
   }
 }

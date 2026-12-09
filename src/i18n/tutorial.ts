@@ -11,6 +11,10 @@ export const coachText = texts({
     complete: "Palavra completa!",
     tapConfirm: "Toque em ✓ para confirmar",
     points: (n: number) => `+${n} pontos`,
+    clueTitle: "Esta é a pista",
+    clueBefore: (clue: string) => `"${clue}" é `,
+    clueAfter: ". A resposta vai nas casas destacadas, no sentido da seta.",
+    clueGo: "Entendi",
     firstWord: "Monte sua primeira palavra!",
     dragBefore: "Toque nas letras para formar ",
     dragAfter: ".",
@@ -23,6 +27,11 @@ export const coachText = texts({
     complete: "Word completed!",
     tapConfirm: "Tap ✓ to confirm",
     points: (n: number) => `+${n} ${n === 1 ? "point" : "points"}`,
+    clueTitle: "This is the clue",
+    clueBefore: (clue: string) => `"${clue}" means `,
+    clueAfter:
+      ". The answer goes in the highlighted squares, following the arrow.",
+    clueGo: "Got it",
     firstWord: "Build your first word!",
     dragBefore: "Tap the letters to spell ",
     dragAfter: ".",
@@ -36,6 +45,11 @@ export const coachText = texts({
     complete: "¡Palabra completa!",
     tapConfirm: "Toca ✓ para confirmar",
     points: (n: number) => `+${n} ${n === 1 ? "punto" : "puntos"}`,
+    clueTitle: "Esta es la pista",
+    clueBefore: (clue: string) => `"${clue}" es `,
+    clueAfter:
+      ". La respuesta va en las casillas resaltadas, en el sentido de la flecha.",
+    clueGo: "Entendido",
     firstWord: "¡Arma tu primera palabra!",
     dragBefore: "Toca las letras para formar ",
     dragAfter: ".",
@@ -52,7 +66,7 @@ export const tipText = texts({
       1: "Toque numa letra do banco para jogar",
       2: "Toque em Confirmar: certa +1, errada −1",
       3: "Vez do rival: as letras roxas são dele",
-      4: "Sua vez de novo: mais pontos vence",
+      4: "Sua vez: use só as letras que encaixam",
     } as Record<number, string>,
     tapLetter: (letter: string) => `Toque no ${letter} que brilha para jogar`,
     gotIt: "Entendi",
@@ -63,7 +77,7 @@ export const tipText = texts({
       1: "Tap a letter in your rack to play",
       2: "Tap Confirm: right +1, wrong −1",
       3: "Rival's turn: the purple letters are theirs",
-      4: "Your turn again: most points wins",
+      4: "Your turn: use only the letters that fit",
     },
     tapLetter: (letter: string) => `Tap the glowing ${letter} to play`,
     gotIt: "Got it",
@@ -74,7 +88,7 @@ export const tipText = texts({
       1: "Toca una letra de tu atril para jugar",
       2: "Toca Confirmar: correcta +1, incorrecta −1",
       3: "Turno del rival: las letras moradas son suyas",
-      4: "Tu turno otra vez: gana quien tenga más puntos",
+      4: "Tu turno: usa solo las letras que encajan",
     } as Record<number, string>,
     tapLetter: (letter: string) => `Toca la ${letter} que brilla para jugar`,
     gotIt: "Entendido",
@@ -100,6 +114,11 @@ export const tourText = texts({
     dueloTitle: "Um de cada vez",
     duelo:
       "Vocês jogam vez a vez. Fechar uma palavra vale a palavra inteira. Quem tiver mais pontos no fim vence!",
+    pistaTitle: "Descubra a charada",
+    pista: (clue: string, answer: string) =>
+      `Cada pista é uma charada: "${clue}" é ${answer}. Coloque só as letras do banco que encaixam, mesmo que seja uma, e confirme. Letra errada tira 1 ponto.`,
+    pistaGeral:
+      "Cada pista é uma charada. Coloque só as letras do banco que encaixam, mesmo que seja uma, e confirme. Letra errada tira 1 ponto.",
     trocarTitle: "Trocar e Dica",
     trocar:
       "Sem letra útil? Trocar renova as letras do banco por moedas. A Dica coloca uma das suas letras na casa certa; confirme para valer ponto.",
@@ -123,6 +142,11 @@ export const tourText = texts({
     dueloTitle: "Taking turns",
     duelo:
       "You take turns. Finishing a word scores the whole word. Most points at the end wins!",
+    pistaTitle: "Solve the riddle",
+    pista: (clue: string, answer: string) =>
+      `Each clue is a riddle: "${clue}" means ${answer}. Place only the tiles that fit, even just one, and confirm. A wrong letter costs 1 point.`,
+    pistaGeral:
+      "Each clue is a riddle. Place only the tiles that fit, even just one, and confirm. A wrong letter costs 1 point.",
     trocarTitle: "Swap and Hint",
     trocar:
       "No useful letter? Swap gives you new tiles for a few coins. Hint puts one of your letters in the right square; confirm it to score.",
@@ -146,6 +170,11 @@ export const tourText = texts({
     dueloTitle: "Por turnos",
     duelo:
       "Juegan por turnos. Completar una palabra suma la palabra entera. ¡Gana quien tenga más puntos al final!",
+    pistaTitle: "Descubre el acertijo",
+    pista: (clue: string, answer: string) =>
+      `Cada pista es un acertijo: "${clue}" es ${answer}. Pon solo las letras de tu atril que encajan, aunque sea una, y confirma. Una letra incorrecta resta 1 punto.`,
+    pistaGeral:
+      "Cada pista es un acertijo. Pon solo las letras de tu atril que encajan, aunque sea una, y confirma. Una letra incorrecta resta 1 punto.",
     trocarTitle: "Cambiar y Ayuda",
     trocar:
       "¿Sin letras útiles? Cambiar renueva las letras de tu atril por unas monedas. La Ayuda pone una de tus letras en la casilla correcta; confirma para sumar el punto.",

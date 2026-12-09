@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { coinSource } from "../services/coinFlow";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Check } from "lucide-react";
@@ -62,7 +63,7 @@ function DuelPreview({ face, frame }: { face: string; frame?: FrameId }) {
       <div className="frames-preview-duel" aria-hidden="true">
         <span className="frames-preview-side">
           <FramedAvatar opponent={avatarOf(face)} size={50} frame={frame} />
-          <b>{name || t.you}</b>
+          <b {...CLARITY_MASK}>{name || t.you}</b>
         </span>
         <span className="frames-preview-vs">VS</span>
         <span className="frames-preview-side rival">

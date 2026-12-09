@@ -1,0 +1,32 @@
+iniciante partida 1 palavra 1: IDJ 42 modo full
+iniciante partida 1 palavra 2: IDJ 51 modo full
+iniciante partida 1 palavra 3: IDJ 58 modo full
+iniciante partida 2 palavra 1: IDJ 58 modo full
+iniciante partida 2 palavra 2: IDJ 58 modo full
+iniciante partida 2 palavra 3: IDJ 62 modo full
+independente partida 1 palavra 1: IDJ 42 modo full
+independente partida 1 palavra 2: IDJ 61 modo full
+independente partida 1 palavra 3: IDJ 65 modo full
+independente partida 1 palavra 4: IDJ 66 modo full
+independente partida 2 palavra 1: IDJ 93 modo moderate (full→moderate: score_rose)
+independente partida 2 palavra 2: IDJ 93 modo moderate
+independente partida 2 palavra 3: IDJ 93 modo moderate
+independente partida 2 palavra 4: IDJ 93 modo moderate
+independente partida 3 palavra 1: IDJ 99 modo light (moderate→light: score_rose)
+independente partida 3 palavra 2: IDJ 100 modo light
+independente partida 3 palavra 3: IDJ 100 modo light
+independente partida 3 palavra 4: IDJ 100 modo light
+independente partida 4 palavra 1: IDJ 100 modo minimal (light→minimal: score_rose)
+independente partida 4 palavra 2: IDJ 100 modo minimal
+independente partida 4 palavra 3: IDJ 100 modo minimal
+independente partida 4 palavra 4: IDJ 100 modo minimal
+independente partida 5 palavra 1: IDJ 100 modo standby (minimal→standby: mastery_reached)
+independente partida 5 palavra 2: IDJ 100 modo standby
+independente partida 5 palavra 3: IDJ 100 modo standby
+independente partida 5 palavra 4: IDJ 100 modo standby
+independente partida 6 palavra 1: IDJ 100 modo standby
+independente partida 6 palavra 2: IDJ 100 modo standby
+independente partida 6 palavra 3: IDJ 100 modo standby
+independente partida 6 palavra 4: IDJ 100 modo standby
+voltou-a-travar partida 1 palavra 1: IDJ 96 modo standby
+voltou-a-travar partida 1 palavra 2: IDJ 93 modo standby

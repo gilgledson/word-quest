@@ -4,6 +4,7 @@ import { track } from "../services/telemetry";
 import { homeT as t } from "../i18n/screens";
 import { onlineText as onlineT } from "../i18n/online";
 import { useMatchItems } from "./myMatches";
+import { RivalsStrip } from "./Rivals";
 import { SentChallengesStrip } from "./SentChallenges";
 
 /**
@@ -81,6 +82,8 @@ export function DuelCard({ primary = true }: { primary?: boolean }) {
       </span>
       {/* Desafios que o jogador mandou e ainda esperam resposta (abre a lista com "Cancelar"). */}
       <SentChallengesStrip />
+      {/* Quem já duelou com ele: desafiar de novo ou pedir amizade (busca pelo nome). */}
+      <RivalsStrip />
     </section>
   );
 }

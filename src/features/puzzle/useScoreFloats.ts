@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { getParticles } from "../../animations/particles";
 
 export interface ScoreFloat {
@@ -75,7 +75,22 @@ export function useScoreFloats(
       : (box?.height ?? 0) / 2;
     return { x, y };
   };
-  const later = (ms: number, fn: () => void) => window.setTimeout(fn, ms);
+  // Timers pendentes: saindo da partida eles são cancelados (nada atualiza uma tela desmontada).
+  const timers = useRef(new Set<number>());
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      for (const t of pending) window.clearTimeout(t);
+      pending.clear();
+    };
+  }, []);
+  const later = (ms: number, fn: () => void) => {
+    const t = window.setTimeout(() => {
+      timers.current.delete(t);
+      fn();
+    }, ms);
+    timers.current.add(t);
+  };
   /** Mostra "−N" sobre as casas das letras erradas devolvidas ao banco. */
   const popPenalty = (cells: string[], points: number) => {
     if (!animations || !cells.length || !points) return;

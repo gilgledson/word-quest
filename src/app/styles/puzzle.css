@@ -13,13 +13,14 @@
   inset: 0;
   opacity: 1;
 }
-/* Na partida o cenário fica desfocado e um pouco mais escuro (pedido do dono em 7/12/2026): ele
-   não disputa a atenção com a grade. O scale esconde a borda clara que o blur deixa nas beiradas.
+/* Na partida o cenário vira só uma cor de fundo: bem desfocado, mais escuro e com menos cor, para
+   não tirar a concentração da grade (pedido do dono em 7/12/2026; o blur de 5px ainda deixava casas,
+   árvores e água reconhecíveis). O scale esconde a borda clara que o blur deixa nas beiradas.
    Filtro parado (sem animação): é desenhado uma vez só. */
 .app-playing > .home-landscape > .scenery {
   object-position: center 28%;
-  filter: blur(5px) brightness(0.88) saturate(0.85);
-  transform: scale(1.06);
+  filter: blur(14px) brightness(0.74) saturate(0.55);
+  transform: scale(1.12);
 }
 .app-playing > header {
   min-height: 0;

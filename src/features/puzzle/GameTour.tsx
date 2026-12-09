@@ -38,9 +38,11 @@ const STYLES = {
  * Dicas curtas da fase 1, cada uma mostrada só quando a mecânica aparece pela primeira vez. As ações
  * (tocar a letra, confirmar) são guiadas pelo `TutorialTip`, passo a passo; aqui ficam só os conceitos.
  */
-export type TipId = "inicio" | "duelo" | "trocar";
+export type TipId = "inicio" | "duelo" | "pista" | "trocar";
+/** Pista em jogo, para a dica da charada mostrar um exemplo de verdade. */
+export type ClueExample = { clue: string; answer: string };
 /** Lidas a cada abertura, no idioma em uso. */
-const tips = (): Record<TipId, Step> => ({
+const tips = (example?: ClueExample): Record<TipId, Step> => ({
   inicio: {
     // Aponta a pista escolhida e fica sobre a grade, sem cobrir o banco nem os botões.
     target: ".selected-clue",
@@ -53,6 +55,15 @@ const tips = (): Record<TipId, Step> => ({
     title: t.dueloTitle,
     content: t.duelo,
     placement: "bottom",
+  },
+  // Na palavra guiada o jogador só copiava AGUA; aqui ele vê que a pista é uma charada a resolver e,
+  // no mesmo balão, que o banco não forma a palavra inteira (antes eram dois balões seguidos, e
+  // jogadores novos fechavam o app nessa sequência).
+  pista: {
+    target: ".selected-word",
+    title: t.pistaTitle,
+    content: example ? t.pista(example.clue, example.answer) : t.pistaGeral,
+    placement: "top",
   },
   trocar: {
     target: ".puzzle-tools",
@@ -112,10 +123,12 @@ function TipTooltip({
  */
 export function TipTour({
   tip,
+  example,
   onSeen,
   onDismissAll,
 }: {
   tip: TipId | undefined;
+  example?: ClueExample;
   onSeen: (tip: TipId) => void;
   onDismissAll: () => void;
 }) {
@@ -124,7 +137,9 @@ export function TipTour({
       key={tip ?? "nenhuma"}
       run={!!tip}
       continuous
-      steps={[{ ...tips()[tip ?? "inicio"], tooltipComponent: TipTooltip }]}
+      steps={[
+        { ...tips(example)[tip ?? "inicio"], tooltipComponent: TipTooltip },
+      ]}
       locale={t.locale}
       options={{ ...OPTIONS, buttons: ["skip", "primary"] }}
       styles={STYLES}

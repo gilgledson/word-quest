@@ -4,6 +4,7 @@
  * e objetos vazios e a partida depende deles.
  */
 import { Capacitor } from "@capacitor/core";
+import type { ChatLine } from "../game/duelChat";
 import { appCheckWorks } from "./appCheck";
 import { firebaseApp } from "./firebaseApp";
 import { firebaseUid } from "./firebaseUser";
@@ -214,6 +215,16 @@ export function firebaseBackend(): OnlineBackend {
         endedBy: ROOM_EXPIRED,
         updatedAt: Date.now(),
       });
+    },
+    async say(code, who, m) {
+      await set(ref(db, `rooms/${code}/chat/${who}`), { m, at: Date.now() });
+    },
+    hear(code, onChat) {
+      return onValue(
+        ref(db, `rooms/${code}/chat`),
+        (snap) => onChat((snap.val() as Record<string, ChatLine>) ?? {}),
+        () => onChat({}),
+      );
     },
     presence(code, who, onOnline) {
       const mine = ref(db, `rooms/${code}/online/${who}`);

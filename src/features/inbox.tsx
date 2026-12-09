@@ -3,6 +3,7 @@
  * de amizade e a lista de amigos. Um observador só (no layout) acompanha as três listas no
  * servidor; o sino do topo, a tela de notificações e a aba Amigos leem daqui.
  */
+import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, X } from "lucide-react";
@@ -198,7 +199,7 @@ function InboxRow({
     <li className="inbox-row">
       <Face avatar={avatar} frame={frame} />
       <span className="inbox-who" aria-label={label}>
-        <b>{name}</b>
+        <b {...CLARITY_MASK}>{name}</b>
         <small>{verb}</small>
       </span>
       {accept.to ? (

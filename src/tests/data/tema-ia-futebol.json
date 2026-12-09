@@ -1,0 +1,332 @@
+[
+  {
+    "palavra": "GOL",
+    "tipo": "palavra",
+    "pista": "Ponto",
+    "dica": "Marcação feita quando a bola entra na meta."
+  },
+  {
+    "palavra": "PE",
+    "tipo": "palavra",
+    "pista": "Chute",
+    "dica": "Parte do corpo usada para conduzir e chutar a bola."
+  },
+  {
+    "palavra": "BOLA",
+    "tipo": "palavra",
+    "pista": "Esférica",
+    "dica": "Objeto disputado pelos jogadores durante a partida."
+  },
+  {
+    "palavra": "TIME",
+    "tipo": "palavra",
+    "pista": "Equipe",
+    "dica": "Grupo que entra em campo para jogar junto."
+  },
+  {
+    "palavra": "JOGO",
+    "tipo": "palavra",
+    "pista": "Partida",
+    "dica": "Disputa entre duas equipes em campo."
+  },
+  {
+    "palavra": "CAMPO",
+    "tipo": "palavra",
+    "pista": "Gramado",
+    "dica": "Local retangular onde a partida acontece."
+  },
+  {
+    "palavra": "TRAVE",
+    "tipo": "palavra",
+    "pista": "Meta",
+    "dica": "Estrutura que sustenta o travessão e as redes."
+  },
+  {
+    "palavra": "REDE",
+    "tipo": "palavra",
+    "pista": "Malha",
+    "dica": "Fica presa à meta e segura a bola após o gol."
+  },
+  {
+    "palavra": "ZAGA",
+    "tipo": "palavra",
+    "pista": "Defesa",
+    "dica": "Setor que protege a área da equipe."
+  },
+  {
+    "palavra": "PASSE",
+    "tipo": "palavra",
+    "pista": "Toque",
+    "dica": "Envio da bola de um jogador para outro."
+  },
+  {
+    "palavra": "FINTA",
+    "tipo": "palavra",
+    "pista": "Engano",
+    "dica": "Movimento que ilude o adversário."
+  },
+  {
+    "palavra": "CHUTE",
+    "tipo": "palavra",
+    "pista": "Finaliza",
+    "dica": "Ação de bater na bola em direção à meta."
+  },
+  {
+    "palavra": "FALTA",
+    "tipo": "palavra",
+    "pista": "Infração",
+    "dica": "Infração marcada pelo árbitro durante o jogo."
+  },
+  {
+    "palavra": "META",
+    "tipo": "palavra",
+    "pista": "Alvo",
+    "dica": "Lugar que a equipe tenta acertar para marcar."
+  },
+  {
+    "palavra": "AREA",
+    "tipo": "palavra",
+    "pista": "Retângulo",
+    "dica": "Região diante da meta onde certas infrações geram pênalti."
+  },
+  {
+    "palavra": "MEIO",
+    "tipo": "palavra",
+    "pista": "Centro",
+    "dica": "Setor do campo entre defesa e ataque."
+  },
+  {
+    "palavra": "GOLPE",
+    "tipo": "palavra",
+    "pista": "Bicuda",
+    "dica": "Chute forte e pouco colocado na bola."
+  },
+  {
+    "palavra": "BICO",
+    "tipo": "palavra",
+    "pista": "Ponta",
+    "dica": "Chute dado com a parte dianteira da chuteira."
+  },
+  {
+    "palavra": "JUIZ",
+    "tipo": "palavra",
+    "pista": "Apito",
+    "dica": "Autoridade que conduz o jogo dentro de campo."
+  },
+  {
+    "palavra": "APITO",
+    "tipo": "palavra",
+    "pista": "Sopro",
+    "dica": "Instrumento usado pelo árbitro para interromper o jogo."
+  },
+  {
+    "palavra": "BANCO",
+    "tipo": "palavra",
+    "pista": "Reserva",
+    "dica": "Lugar onde ficam atletas que não começaram jogando."
+  },
+  {
+    "palavra": "MEIAO",
+    "tipo": "palavra",
+    "pista": "Perna",
+    "dica": "Peça comprida do uniforme que cobre a canela."
+  },
+  {
+    "palavra": "LUVA",
+    "tipo": "palavra",
+    "pista": "Mãos",
+    "dica": "Acessório usado pelo goleiro para proteger as mãos."
+  },
+  {
+    "palavra": "PONTA",
+    "tipo": "palavra",
+    "pista": "Extremo",
+    "dica": "Atacante que costuma jogar perto da lateral."
+  },
+  {
+    "palavra": "TACA",
+    "tipo": "palavra",
+    "pista": "Troféu",
+    "dica": "Prêmio em forma de copa dado ao campeão."
+  },
+  {
+    "palavra": "COPA",
+    "tipo": "palavra",
+    "pista": "Torneio",
+    "dica": "Competição eliminatória que pode premiar o campeão com uma taça."
+  },
+  {
+    "palavra": "LIGA",
+    "tipo": "palavra",
+    "pista": "Série",
+    "dica": "Competição em que equipes disputam uma classificação."
+  },
+  {
+    "palavra": "TURNO",
+    "tipo": "palavra",
+    "pista": "Metade",
+    "dica": "Parte inicial de um campeonato disputado em duas etapas."
+  },
+  {
+    "palavra": "FASE",
+    "tipo": "palavra",
+    "pista": "Etapa",
+    "dica": "Parte de uma competição, como a de grupos."
+  },
+  {
+    "palavra": "GRUPO",
+    "tipo": "palavra",
+    "pista": "Chave",
+    "dica": "Conjunto de equipes que se enfrentam numa etapa inicial."
+  },
+  {
+    "palavra": "FINAL",
+    "tipo": "palavra",
+    "pista": "Decisão",
+    "dica": "Última partida que define o campeão."
+  },
+  {
+    "palavra": "SERIE",
+    "tipo": "palavra",
+    "pista": "Divisão",
+    "dica": "Nível de uma liga, como A ou B no campeonato brasileiro."
+  },
+  {
+    "palavra": "RIVAL",
+    "tipo": "palavra",
+    "pista": "Oponente",
+    "dica": "Equipe que enfrenta a outra em uma disputa."
+  },
+  {
+    "palavra": "ZERO",
+    "tipo": "palavra",
+    "pista": "Nenhum",
+    "dica": "Resultado de gols de uma equipe que não marcou."
+  },
+  {
+    "palavra": "UM",
+    "tipo": "palavra",
+    "pista": "Número",
+    "dica": "Quantidade de ponto atribuída a uma vitória em muitas ligas."
+  },
+  {
+    "palavra": "DOIS",
+    "tipo": "palavra",
+    "pista": "Par",
+    "dica": "Quantidade de gols que forma uma dobradinha."
+  },
+  {
+    "palavra": "TRES",
+    "tipo": "palavra",
+    "pista": "Trinca",
+    "dica": "Quantidade de gols de quem faz um hat-trick."
+  },
+  {
+    "palavra": "CORTE",
+    "tipo": "palavra",
+    "pista": "Afastar",
+    "dica": "Ação defensiva que tira a bola de uma zona perigosa."
+  },
+  {
+    "palavra": "SAQUE",
+    "tipo": "palavra",
+    "pista": "Início",
+    "dica": "Cobrança que põe a bola em jogo no começo de cada tempo ou após gol."
+  },
+  {
+    "palavra": "BATER",
+    "tipo": "palavra",
+    "pista": "Chutar",
+    "dica": "Ação de golpear a bola com o pé."
+  },
+  {
+    "palavra": "PIQUE",
+    "tipo": "palavra",
+    "pista": "Arrancada",
+    "dica": "Corrida curta e rápida para ganhar espaço."
+  },
+  {
+    "palavra": "LANCE",
+    "tipo": "palavra",
+    "pista": "Jogada",
+    "dica": "Acontecimento ou ação dentro da partida."
+  },
+  {
+    "palavra": "PELE",
+    "tipo": "nome",
+    "pista": "Rei do futebol",
+    "dica": "Lenda brasileira conhecida como o Rei do Futebol."
+  },
+  {
+    "palavra": "ZICO",
+    "tipo": "nome",
+    "pista": "Galinho",
+    "dica": "Ídolo do Flamengo conhecido como Galinho de Quintino."
+  },
+  {
+    "palavra": "MARTA",
+    "tipo": "nome",
+    "pista": "Rainha",
+    "dica": "Craque brasileira chamada de Rainha do Futebol."
+  },
+  {
+    "palavra": "CAFU",
+    "tipo": "nome",
+    "pista": "Capitão",
+    "dica": "Lateral brasileiro que ergueu a taça da Copa de 2002."
+  },
+  {
+    "palavra": "DIDA",
+    "tipo": "nome",
+    "pista": "Goleiro",
+    "dica": "Goleiro brasileiro campeão mundial em 2002."
+  },
+  {
+    "palavra": "KAKA",
+    "tipo": "nome",
+    "pista": "Bola de Ouro",
+    "dica": "Meia brasileiro que ganhou o prêmio de melhor do mundo em 2007."
+  },
+  {
+    "palavra": "DUNGA",
+    "tipo": "nome",
+    "pista": "Volante",
+    "dica": "Capitão da seleção brasileira campeã mundial em 1994."
+  },
+  {
+    "palavra": "FIGO",
+    "tipo": "nome",
+    "pista": "Portugal",
+    "dica": "Craque português eleito melhor do mundo em 2001."
+  },
+  {
+    "palavra": "XAVI",
+    "tipo": "nome",
+    "pista": "Barcelona",
+    "dica": "Meio-campista espanhol símbolo do toque de bola do Barcelona."
+  },
+  {
+    "palavra": "MESSI",
+    "tipo": "nome",
+    "pista": "Canhoto",
+    "dica": "Craque argentino campeão mundial em 2022."
+  },
+  {
+    "palavra": "RAMOS",
+    "tipo": "nome",
+    "pista": "Zagueiro",
+    "dica": "Defensor espanhol que foi capitão do Real Madrid."
+  },
+  {
+    "palavra": "PUYOL",
+    "tipo": "nome",
+    "pista": "Cabelo",
+    "dica": "Zagueiro espanhol de longos cabelos, ídolo do Barcelona."
+  },
+  {
+    "palavra": "HENRY",
+    "tipo": "nome",
+    "pista": "Arsenal",
+    "dica": "Atacante francês que brilhou no Arsenal e na seleção."
+  }
+]
