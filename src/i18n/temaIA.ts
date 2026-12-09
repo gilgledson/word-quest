@@ -24,8 +24,7 @@ export const temaIAT = texts({
     size7: "7×7 · mais palavras",
     create: "Criar tabuleiro",
     createFree: "Criar tabuleiro grátis",
-    free: "Grátis hoje com vídeo",
-    freeReady: "Vídeo assistido: o próximo tema é grátis!",
+    freeReady: "Você tem 1 tema grátis por dia: o de hoje ainda está livre!",
     short: (missing: number) => `Faltam ${missing} moedas`,
     creatingTitle: "Criando seu tabuleiro…",
     creatingSub:
@@ -103,8 +102,7 @@ export const temaIAT = texts({
     size7: "7×7 · more words",
     create: "Create board",
     createFree: "Create board for free",
-    free: "Free today with a video",
-    freeReady: "Video watched: your next theme is free!",
+    freeReady: "You get 1 free theme a day: today's is still available!",
     short: (missing: number) => `${missing} coins short`,
     creatingTitle: "Creating your board…",
     creatingSub:
@@ -182,8 +180,7 @@ export const temaIAT = texts({
     size7: "7×7 · más palabras",
     create: "Crear tablero",
     createFree: "Crear tablero gratis",
-    free: "Gratis hoy con un video",
-    freeReady: "Video visto: ¡tu próximo tema es gratis!",
+    freeReady: "Tienes 1 tema gratis por día: ¡el de hoy sigue disponible!",
     short: (missing: number) => `Te faltan ${missing} monedas`,
     creatingTitle: "Creando tu tablero…",
     creatingSub:
