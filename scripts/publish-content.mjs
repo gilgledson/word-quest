@@ -6,6 +6,9 @@
 //   [--version N]                               # força o número da versão (padrão: a publicada + 1)
 //   [--lang en]                                 # conteúdo em inglês: src/data/en → /content-en
 //
+// O app baixa do Hosting, em partes comprimidas, só o que mudou (content/hosting/c/<idioma>); o banco
+// (/content, /content-<idioma>) continua recebendo o conteúdo inteiro para os apps antigos.
+//
 // O conteúdo sai dos mesmos arquivos que vão dentro do app (src/data/*.json). Imagens novas ficam em
 // content/hosting/art/... e são citadas pelo endereço https://wordquest-online.web.app/art/...
 // Nada é publicado se a conferência falhar: validação do app, cada grade jogada até o fim e cada
@@ -15,6 +18,13 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { keepLiveApp } from "./lib/live-app.mjs";
 import { LANG, appData } from "./lib/lang.mjs";
+// O Node roda TypeScript direto: as mesmas partes e impressões digitais que o app confere.
+import {
+  partFile,
+  partHash,
+  partsDir,
+  splitContent,
+} from "../src/content/parts.ts";
 
 const root = path.resolve(
   path.dirname(
@@ -112,7 +122,51 @@ try {
 const kb = Math.round(fs.statSync(contentFile).size / 1024);
 console.log(`✓ Conteúdo ${version} conferido (${kb} KB).`);
 
-// 5. Publicação: primeiro imagens e regras, depois o conteúdo (que cita as imagens).
+// 5. Partes para o Hosting (comprimidas por ele): o app baixa só as que mudaram (src/content/parts.ts).
+const partsRoot = path.join(root, "content", "hosting");
+const writeParts = async () => {
+  const dir = path.join(partsRoot, partsDir(LANG));
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const parts = splitContent(content);
+  const manifest = { schema: content.schema, version, parts: [] };
+  for (const [id, data] of parts) {
+    const hash = await partHash(data);
+    manifest.parts.push([id, hash]);
+    fs.writeFileSync(path.join(dir, partFile(id, hash)), JSON.stringify(data));
+  }
+  fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(manifest));
+  return parts.length;
+};
+/**
+ * O deploy do Hosting troca o site inteiro: as partes dos outros idiomas vão junto, baixadas do que
+ * está no ar quando não estão nesta máquina (sem isso, o outro idioma voltaria para o banco).
+ */
+const keepOtherLangs = async () => {
+  for (const other of ["pt", "es", "en"].filter((l) => l !== LANG)) {
+    const dir = path.join(partsRoot, partsDir(other));
+    const res = await fetch(`${HOST}${partsDir(other)}/manifest.json`);
+    if (res.status === 404) continue; // Ainda não publicado em partes.
+    if (!res.ok) throw new Error(`índice ${other}: HTTP ${res.status}`);
+    const manifest = await res.json();
+    fs.mkdirSync(dir, { recursive: true });
+    for (const [id, hash] of manifest.parts) {
+      const file = path.join(dir, partFile(id, hash));
+      if (fs.existsSync(file)) continue;
+      const part = await fetch(
+        `${HOST}${partsDir(other)}/${partFile(id, hash)}`,
+      );
+      if (!part.ok)
+        throw new Error(`parte ${other}/${id}: HTTP ${part.status}`);
+      fs.writeFileSync(file, await part.text());
+    }
+    fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(manifest));
+  }
+};
+const partCount = await writeParts();
+console.log(`✓ ${partCount} partes em content/hosting/${partsDir(LANG)}.`);
+
+// 6. Publicação: primeiro imagens, partes e regras (Hosting), depois o banco (apps antigos).
 const database = path.join(build, `database-${NODE}.json`);
 fs.writeFileSync(
   database,
@@ -132,6 +186,11 @@ try {
   });
 } catch (e) {
   fail(`Sem a versão do app em vigor; nada foi publicado (${e.message}).`);
+}
+try {
+  await keepOtherLangs();
+} catch (e) {
+  fail(`Sem as partes dos outros idiomas; nada foi publicado (${e.message}).`);
 }
 const firebase = (...cmd) =>
   execFileSync("npx", ["firebase-tools", ...cmd, "--project", PROJECT], {

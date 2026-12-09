@@ -33,3 +33,4 @@ content/hosting/app/
 scripts/data/en/dictionary.txt
 # Lista derivada do RLA-ES (GPLv3/LGPLv3/MPL): scripts/build-dictionary.mjs --lang es
 scripts/data/es/dictionary.txt
+content/hosting/c/

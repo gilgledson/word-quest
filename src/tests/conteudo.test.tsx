@@ -13,6 +13,13 @@ import {
 } from "../content/content";
 import { assetNow, prefetchAssets, resetAssets } from "../content/assets";
 import {
+  joinContent,
+  partFile,
+  partHash,
+  splitContent,
+  type ContentManifest,
+} from "../content/parts";
+import {
   validArt,
   validateContent,
   type GameContent,
@@ -117,12 +124,40 @@ function serve(content: GameContent | null, images: string[] = []) {
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
 }
+/** Publica `content` em partes no Hosting de mentira (índice + um arquivo por parte). */
+async function serveParts(content: GameContent) {
+  const parts = splitContent(content);
+  const hashes = await Promise.all(parts.map(([, data]) => partHash(data)));
+  const manifest: ContentManifest = {
+    schema: content.schema,
+    version: content.version,
+    parts: parts.map(([id], i) => [id, hashes[i]]),
+  };
+  const files = new Map(
+    parts.map(([id, data], i) => [
+      `${HOST}/c/pt/${partFile(id, hashes[i])}`,
+      data,
+    ]),
+  );
+  const fetchMock = vi.fn(async (url: string) => {
+    if (url === `${HOST}/c/pt/manifest.json`)
+      return { ok: true, status: 200, json: async () => manifest };
+    if (files.has(url))
+      return { ok: true, status: 200, json: async () => files.get(url) };
+    return { ok: false, status: 404 };
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  const partCalls = () =>
+    fetchMock.mock.calls.map(([u]) => u).filter((u) => files.has(u));
+  return { fetchMock, partCalls, total: parts.length };
+}
 const clearCache = async () => {
   await contentStore.save(undefined);
   await contentStore.pruneAssets(new Set());
 };
 
 beforeEach(async () => {
+  localStorage.clear();
   resetContent();
   resetAssets();
   await clearCache();
@@ -236,6 +271,54 @@ describe("Conferência do servidor", () => {
   it("sem internet, segue com o que tem", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
     expect(await refreshContent(player)).toBe("offline");
+  });
+});
+
+describe("Conteúdo em partes (Hosting, comprimido)", () => {
+  const player = structuredClone(initialPlayer);
+  it("separar e juntar devolve o mesmo conteúdo", () => {
+    for (const content of [BUNDLED_CONTENT, published(3)]) {
+      const parts = splitContent(content);
+      expect(joinContent(content.schema, content.version, parts)).toEqual(
+        content,
+      );
+    }
+  });
+  it("versão nova: baixa só as partes que mudaram e não toca no banco", async () => {
+    const next = published(5);
+    const { fetchMock, partCalls, total } = await serveParts(next);
+    expect(await refreshContent(player)).toBe("stored");
+    expect(await contentStore.load()).toEqual(next);
+    // O conteúdo do app já tem quase tudo: vêm só o mundo, o rival e o tema novos (e as fases).
+    expect(partCalls().length).toBeGreaterThan(0);
+    expect(partCalls().length).toBeLessThan(total / 2);
+    expect(partCalls().some((u) => u.includes("/casual.viagem."))).toBe(true);
+    expect(
+      fetchMock.mock.calls.some(([u]) => u.includes("firebaseio.com")),
+    ).toBe(false);
+  });
+  it("da guardada para a seguinte: mudar um tema baixa só esse tema", async () => {
+    await contentStore.save(published(5));
+    await startContent();
+    const next = published(6);
+    next.catalog.casual.at(-1)!.nome = "Viagem pelo mundo";
+    const { partCalls } = await serveParts(next);
+    expect(await refreshContent(player)).toBe("stored");
+    expect(partCalls()).toEqual([
+      expect.stringMatching(/\/c\/pt\/casual\.viagem\.[0-9a-f]{16}\.json$/),
+    ]);
+    expect(
+      ((await contentStore.load()) as GameContent).catalog.casual.at(-1)?.nome,
+    ).toBe("Viagem pelo mundo");
+  });
+  it("versão recusada por este app não é baixada de novo a cada abertura", async () => {
+    const bad = published(7);
+    bad.catalog.worlds = [];
+    const { partCalls } = await serveParts(bad);
+    expect(await refreshContent(player)).toBe("invalid");
+    const before = partCalls().length;
+    expect(await refreshContent(player)).toBe("current");
+    expect(partCalls().length).toBe(before);
   });
 });
 
