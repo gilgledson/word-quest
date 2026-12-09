@@ -308,6 +308,38 @@
       }
     },
     "temaIA": {
+      "notas": {
+        "$uid": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists()",
+            ".validate": "newData.hasChildren(['tema', 'pedido', 'nota', 'lang', 'at']) && newData.child('at').val() === now",
+            "tema": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "pedido": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "nota": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && newData.val() % 1 === 0"
+            },
+            "puzzleId": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "palavras": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "lang": {
+              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
       "denuncias": {
         "$uid": {
           "$id": {

@@ -88,6 +88,8 @@ interface Saved {
   restantes?: { dia: string; n: number };
   /** O jogador já abriu o Crie seu tema (ou fechou o aviso da tela inicial): o aviso some. */
   homeVisto?: boolean;
+  /** Nota (1 a 5) que o jogador deu a cada tema (id do tema → nota): pede uma vez por tema. */
+  notas?: Record<string, number>;
 }
 interface Store extends Saved {
   criacao?: Criacao;
@@ -107,8 +109,15 @@ function load(): Saved {
 export const useTemasIA = create<Store>(() => load());
 
 function save() {
-  const { temas, partidas, gratisDia, gratisUsado, restantes, homeVisto } =
-    useTemasIA.getState();
+  const {
+    temas,
+    partidas,
+    gratisDia,
+    gratisUsado,
+    restantes,
+    homeVisto,
+    notas,
+  } = useTemasIA.getState();
   try {
     localStorage.setItem(
       KEY,
@@ -119,6 +128,7 @@ function save() {
         gratisUsado,
         restantes,
         homeVisto,
+        notas,
       }),
     );
   } catch {
@@ -373,6 +383,58 @@ export function apagarTema(temaId: string) {
     delete partidas[temaId];
     return { temas: s.temas.filter((t) => t.id !== temaId), partidas };
   });
+}
+
+/** A nota que o jogador já deu a este tema (`undefined`: ainda não deu). */
+export const notaDoTema = (s: Saved, temaId: string) => s.notas?.[temaId];
+
+/**
+ * Nota do jogador ao tabuleiro do tema (1 a 5 estrelas), pedida no fim da partida: fica no aparelho
+ * (para não pedir de novo), vai para o Analytics e para `temaIA/notas` (com as palavras da grade,
+ * para revisar os temas com nota baixa). Falha de rede não atrapalha o jogador.
+ */
+export async function avaliarTema(
+  tema: TemaIA,
+  nota: number,
+  puzzleId?: string,
+) {
+  const n = Math.min(5, Math.max(1, Math.round(nota)));
+  setSaved((st) => ({ notas: { ...st.notas, [tema.id]: n } }));
+  track("tema_ia_rated", {
+    stars: n,
+    theme: tema.pedido.toLocaleLowerCase().slice(0, 100),
+  });
+  if (fake()) return;
+  try {
+    const [
+      { getDatabase, push, ref, serverTimestamp, set },
+      { firebaseApp },
+      { firebaseUid },
+    ] = await Promise.all([
+      import("firebase/database"),
+      import("./firebaseApp"),
+      import("./firebaseUser"),
+    ]);
+    const uid = await firebaseUid();
+    const grade = tema.grades.find((g) => g.id === puzzleId);
+    const node = push(ref(getDatabase(firebaseApp()), `temaIA/notas/${uid}`));
+    await set(node, {
+      tema: tema.nome.slice(0, 60),
+      pedido: tema.pedido.slice(0, 60),
+      nota: n,
+      ...(grade && {
+        puzzleId: grade.id.slice(0, 80),
+        palavras: grade.words
+          .map((w) => `${w.answer}=${w.clue}`)
+          .join("; ")
+          .slice(0, 400),
+      }),
+      lang: tema.lang,
+      at: serverTimestamp(),
+    });
+  } catch {
+    /* Sem rede ou sem Firebase: a nota fica no Analytics e no aparelho. */
+  }
 }
 
 export type Motivo = "errada" | "impropria" | "outro";

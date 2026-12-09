@@ -105,6 +105,7 @@ import { JokerTour, TipTour, type TipId } from "./puzzle/GameTour";
 import { confirmMessage } from "./puzzle/messages";
 import { TutorialTip } from "./puzzle/TutorialTip";
 import { ResultSheet } from "./puzzle/ResultSheet";
+import { TemaIANota } from "./puzzle/TemaIANota";
 import { TutorialCoach } from "./puzzle/TutorialCoach";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
@@ -254,6 +255,7 @@ export function Duel({
     puzzle,
     backTo,
     theme,
+    temaIA,
     botLevel,
     engine,
     sessionKey,
@@ -2351,6 +2353,11 @@ export function Duel({
             towerNext && chestCoins(tower!.floor)
               ? towerT.chestWon(chestCoins(tower!.floor))
               : undefined
+          }
+          extra={
+            temaIA && (
+              <TemaIANota key={puzzle.id} tema={temaIA} puzzleId={puzzle.id} />
+            )
           }
           unlocked={unlocked}
           achievements={achievementStatus(player)
