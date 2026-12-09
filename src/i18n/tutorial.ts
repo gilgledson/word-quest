@@ -116,12 +116,9 @@ export const tourText = texts({
       "Vocês jogam vez a vez. Fechar uma palavra vale a palavra inteira. Quem tiver mais pontos no fim vence!",
     pistaTitle: "Descubra a charada",
     pista: (clue: string, answer: string) =>
-      `Cada pista é uma charada. Aqui, "${clue}" é ${answer}. Ache a resposta e forme essa palavra com as letras do banco.`,
+      `Cada pista é uma charada: "${clue}" é ${answer}. Coloque só as letras do banco que encaixam, mesmo que seja uma, e confirme. Letra errada tira 1 ponto.`,
     pistaGeral:
-      "Cada pista é uma charada. Ache a resposta e forme essa palavra com as letras do banco.",
-    letrasTitle: "Nem toda letra serve",
-    letras:
-      "As letras do banco não formam uma palavra inteira. Coloque só as que encaixam na pista, mesmo que seja uma, e confirme. Letra errada tira 1 ponto.",
+      "Cada pista é uma charada. Coloque só as letras do banco que encaixam, mesmo que seja uma, e confirme. Letra errada tira 1 ponto.",
     trocarTitle: "Trocar e Dica",
     trocar:
       "Sem letra útil? Trocar renova as letras do banco por moedas. A Dica coloca uma das suas letras na casa certa; confirme para valer ponto.",
@@ -147,12 +144,9 @@ export const tourText = texts({
       "You take turns. Finishing a word scores the whole word. Most points at the end wins!",
     pistaTitle: "Solve the riddle",
     pista: (clue: string, answer: string) =>
-      `Each clue is a riddle. Here, "${clue}" means ${answer}. Find the answer and build that word with your tiles.`,
+      `Each clue is a riddle: "${clue}" means ${answer}. Place only the tiles that fit, even just one, and confirm. A wrong letter costs 1 point.`,
     pistaGeral:
-      "Each clue is a riddle. Find the answer and build that word with your tiles.",
-    letrasTitle: "Not every letter fits",
-    letras:
-      "Your tiles don't spell a whole word. Place only the ones that fit the clue, even just one, and confirm. A wrong letter costs 1 point.",
+      "Each clue is a riddle. Place only the tiles that fit, even just one, and confirm. A wrong letter costs 1 point.",
     trocarTitle: "Swap and Hint",
     trocar:
       "No useful letter? Swap gives you new tiles for a few coins. Hint puts one of your letters in the right square; confirm it to score.",
@@ -178,12 +172,9 @@ export const tourText = texts({
       "Juegan por turnos. Completar una palabra suma la palabra entera. ¡Gana quien tenga más puntos al final!",
     pistaTitle: "Descubre el acertijo",
     pista: (clue: string, answer: string) =>
-      `Cada pista es un acertijo. Aquí, "${clue}" es ${answer}. Encuentra la respuesta y forma esa palabra con las letras de tu atril.`,
+      `Cada pista es un acertijo: "${clue}" es ${answer}. Pon solo las letras de tu atril que encajan, aunque sea una, y confirma. Una letra incorrecta resta 1 punto.`,
     pistaGeral:
-      "Cada pista es un acertijo. Encuentra la respuesta y forma esa palabra con las letras de tu atril.",
-    letrasTitle: "No todas las letras sirven",
-    letras:
-      "Las letras de tu atril no forman una palabra entera. Pon solo las que encajan en la pista, aunque sea una, y confirma. Una letra incorrecta resta 1 punto.",
+      "Cada pista es un acertijo. Pon solo las letras de tu atril que encajan, aunque sea una, y confirma. Una letra incorrecta resta 1 punto.",
     trocarTitle: "Cambiar y Ayuda",
     trocar:
       "¿Sin letras útiles? Cambiar renueva las letras de tu atril por unas monedas. La Ayuda pone una de tus letras en la casilla correcta; confirma para sumar el punto.",

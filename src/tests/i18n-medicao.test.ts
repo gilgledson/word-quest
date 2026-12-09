@@ -24,8 +24,19 @@ describe("idioma na medição", () => {
     setLang("en");
     track("first_move");
     expect(logEvent.mock.calls).toEqual([
-      [{ name: "duel_start", params: { mode: "aventura", lang: "pt" } }],
-      [{ name: "first_move", params: { lang: "en" } }],
+      [
+        {
+          name: "duel_start",
+          params: { mode: "aventura", lang: "pt", tutorial_version: "v3" },
+        },
+      ],
+      [{ name: "first_move", params: { lang: "en", tutorial_version: "v3" } }],
+    ]);
+  });
+  it("fora do funil da primeira experiência, o evento não leva a versão do tutorial", () => {
+    track("item_bought", { item: "vogal" });
+    expect(logEvent.mock.calls).toEqual([
+      [{ name: "item_bought", params: { item: "vogal", lang: "pt" } }],
     ]);
   });
 });

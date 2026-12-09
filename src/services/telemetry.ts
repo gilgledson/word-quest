@@ -4,6 +4,7 @@
  * (tela aberta, partida iniciada ou terminada), nunca quem é o jogador nem o que ele digitou.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
+import { ONBOARDING_EVENTS, ONBOARDING_VERSION } from "../game/funnel";
 import { consumeLangChange, deviceLanguage, lang, langOrigin } from "../i18n";
 import { clarityEvent, clarityScreen } from "./clarity";
 
@@ -50,7 +51,13 @@ const CLARITY_EVENTS = new Set([
  */
 export function track(name: string, eventParams: Params = {}) {
   if (CLARITY_EVENTS.has(name)) clarityEvent(name);
-  const params: Params = { ...eventParams, lang: lang() };
+  const params: Params = {
+    ...eventParams,
+    lang: lang(),
+    ...(ONBOARDING_EVENTS.has(name)
+      ? { tutorial_version: ONBOARDING_VERSION }
+      : {}),
+  };
   if (native()) {
     void Telemetry.logEvent({ name, params }).catch(() => {});
     return;

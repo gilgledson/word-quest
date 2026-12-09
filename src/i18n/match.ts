@@ -39,6 +39,8 @@ export const MT = texts({
     wordFound: "Palavra descoberta! Escolha outra pista.",
     notInWord: (word: string) => `Essa letra não entra em ${word}.`,
     tapClue: "Toque em uma pista para começar.",
+    assistNotice:
+      "Sugestões automáticas ligadas. Você pode desligar em Ajustes.",
     dropOpen: "Solte em uma casa que ainda não foi confirmada.",
     squareNeeds: (letter: string) => `Essa casa pede o ${letter}.`,
     finishToConfirm: (word: string) => `Complete ${word} para confirmar.`,
@@ -114,8 +116,9 @@ export const MT = texts({
     pass: "Passar a vez",
     hintButton: "Dica",
     hintLabel: (n: number) =>
-      n === 0 ? "Dica grátis (Plus)" : `Dica por ${n} moedas`,
+      n === 0 ? "Dica grátis" : `Dica por ${n} moedas`,
     hintFree: "grátis",
+    stuckFree: "Travou? Sua primeira dica é grátis!",
     hintLimit: "As 3 dicas desta partida já foram usadas.",
     // Troca (SwapDialog)
     swapTitle: "Trocar letras",
@@ -222,6 +225,8 @@ export const MT = texts({
     wordFound: "Word found! Pick another clue.",
     notInWord: (word: string) => `That letter isn't in ${word}.`,
     tapClue: "Tap a clue to start.",
+    assistNotice:
+      "Automatic suggestions are on. You can turn them off in Settings.",
     dropOpen: "Drop it on a square that isn't confirmed yet.",
     squareNeeds: (letter: string) => `That square needs ${letter}.`,
     finishToConfirm: (word: string) => `Finish ${word} to confirm.`,
@@ -293,9 +298,9 @@ export const MT = texts({
     onePerTurn: "1 per turn",
     pass: "Pass",
     hintButton: "Hint",
-    hintLabel: (n: number) =>
-      n === 0 ? "Free hint (Plus)" : `Hint for ${n} coins`,
+    hintLabel: (n: number) => (n === 0 ? "Free hint" : `Hint for ${n} coins`),
     hintFree: "free",
+    stuckFree: "Stuck? Your first hint is free!",
     hintLimit: "You've used all 3 hints in this match.",
     swapTitle: "Swap letters",
     swapRules: (max: number, prices: string) =>
@@ -395,6 +400,8 @@ export const MT = texts({
     wordFound: "¡Palabra descubierta! Elige otra pista.",
     notInWord: (word: string) => `Esa letra no va en ${word}.`,
     tapClue: "Toca una pista para empezar.",
+    assistNotice:
+      "Sugerencias automáticas activadas. Puedes desactivarlas en Ajustes.",
     dropOpen: "Suéltala en una casilla que aún no esté confirmada.",
     squareNeeds: (letter: string) => `Esa casilla necesita la ${letter}.`,
     finishToConfirm: (word: string) => `Completa ${word} para confirmar.`,
@@ -468,8 +475,9 @@ export const MT = texts({
     pass: "Pasar turno",
     hintButton: "Ayuda",
     hintLabel: (n: number) =>
-      n === 0 ? "Ayuda gratis (Plus)" : `Ayuda por ${n} monedas`,
+      n === 0 ? "Ayuda gratis" : `Ayuda por ${n} monedas`,
     hintFree: "gratis",
+    stuckFree: "¿Te trabaste? ¡Tu primera ayuda es gratis!",
     hintLimit: "Ya usaste las 3 ayudas de esta partida.",
     swapTitle: "Cambiar letras",
     swapRules: (max: number, prices: string) =>

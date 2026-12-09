@@ -24,6 +24,8 @@ import {
   Flag,
   Volume2,
   Activity,
+  Lightbulb,
+  Hand,
   Timer,
   BellRing,
   Contrast,
@@ -857,6 +859,42 @@ function ProfileSettings() {
           onChange={(e) =>
             update((s) => ({ ...s, animations: e.target.checked }))
           }
+        />
+      </label>
+      <label className="toggle">
+        <span>
+          <Lightbulb />
+          <span className="toggle-text">
+            {profileT.assistAuto}
+            <small>{profileT.assistAutoHint}</small>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={p.assistAuto !== false}
+          onChange={(e) => {
+            const on = e.target.checked;
+            update((s) => ({ ...s, assistAuto: on }));
+            track("assist_setting_changed", { setting: "auto", on });
+          }}
+        />
+      </label>
+      <label className="toggle">
+        <span>
+          <Hand />
+          <span className="toggle-text">
+            {profileT.assistMotion}
+            <small>{profileT.assistMotionHint}</small>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={p.assistMotion !== false}
+          onChange={(e) => {
+            const on = e.target.checked;
+            update((s) => ({ ...s, assistMotion: on }));
+            track("assist_setting_changed", { setting: "motion", on });
+          }}
         />
       </label>
       <label className="toggle">
