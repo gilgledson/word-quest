@@ -8,6 +8,7 @@ import {
 } from "../services/repository";
 import { mergeRewarded } from "./rewarded";
 import { mergeTower } from "./tower";
+import { normalizeStarterHints, STARTER_HINTS } from "./starterHints";
 
 /**
  * Progresso guardado na conta do jogador (Jogos salvos do Google Play Games). Vai só o que é
@@ -47,6 +48,8 @@ export interface CloudSave {
   offerUntil?: number;
   /** Torre das Palavras: o maior andar vencido. */
   towerBest?: number;
+  /** Dicas de boas-vindas já usadas (só sobe: trocar de aparelho não devolve dicas). */
+  starterHintsUsed?: number;
 }
 
 export function toCloud(p: Player): CloudSave {
@@ -66,6 +69,9 @@ export function toCloud(p: Player): CloudSave {
     tourDone: p.tourDone,
     tipsSeen: p.tipsSeen,
     jokerTourDone: p.jokerTourDone,
+    ...(typeof p.starterHintsUsed === "number"
+      ? { starterHintsUsed: p.starterHintsUsed }
+      : {}),
     ...(p.rewarded
       ? { rewarded: { date: p.rewarded.date, count: p.rewarded.count } }
       : {}),
@@ -133,6 +139,11 @@ export function parseCloud(text: string | null | undefined) {
   if (typeof raw.offerUntil === "number" && raw.offerUntil > 0)
     save.offerUntil = raw.offerUntil;
   if (count(raw.towerBest) > 0) save.towerBest = count(raw.towerBest);
+  if (typeof raw.starterHintsUsed === "number")
+    save.starterHintsUsed = Math.min(
+      STARTER_HINTS,
+      count(raw.starterHintsUsed),
+    );
   const avatars = strings(raw.avatars).filter(isPremiumAvatar);
   if (avatars.length) save.avatars = avatars;
   const frames = strings(raw.frames).filter(isFrameId);
@@ -199,8 +210,18 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
   const chosen = cloud.name && cloud.name !== initialPlayer.name;
   const untouched =
     followsAccount(local) && local.avatar === initialPlayer.avatar;
-  return {
+  // Dicas de boas-vindas: o maior número de usadas. Um save antigo, de antes do campo, com fases
+  // vencidas conta como 5 usadas (veterano), para um aparelho novo não devolver as dicas.
+  const cloudStarter =
+    cloud.starterHintsUsed ??
+    (Object.values(cloud.stars).some((n) => n > 0) ? STARTER_HINTS : undefined);
+  const starterHintsUsed =
+    local.starterHintsUsed === undefined && cloudStarter === undefined
+      ? undefined
+      : Math.max(local.starterHintsUsed ?? 0, cloudStarter ?? 0);
+  return normalizeStarterHints({
     ...local,
+    ...(starterHintsUsed !== undefined ? { starterHintsUsed } : {}),
     name: followsAccount(local) && chosen ? cloud.name : local.name,
     avatar: untouched && cloud.avatar ? cloud.avatar : local.avatar,
     coins: Math.max(local.coins, cloud.coins),
@@ -257,7 +278,7 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
     ...(local.tower || cloud.towerBest
       ? { tower: mergeTower(local.tower, cloud.towerBest) }
       : {}),
-  };
+  });
 }
 
 /** Texto que vai para a nuvem (e que serve para saber se algo mudou desde o último envio). */

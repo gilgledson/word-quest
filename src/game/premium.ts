@@ -167,3 +167,33 @@ export function yearlySaving(monthlyMicros?: number, yearlyMicros?: number) {
   const off = Math.round((1 - yearlyMicros / (monthlyMicros * 12)) * 100);
   return off > 0 ? off : undefined;
 }
+
+/** Cotação da próxima Dica: preço, por que saiu grátis e se gasta uma dica de boas-vindas. */
+export type HintQuote = {
+  cost: number;
+  freeReason: "plus" | "starter" | null;
+  consumeStarterHint: boolean;
+};
+
+/**
+ * Regra única do preço da Dica (tela, débito, ajuda automática e medição usam esta): na 1ª dica da
+ * partida, o Plus sai grátis sem gastar o saldo de boas-vindas; senão, no duelo fácil fora do
+ * online, uma dica de boas-vindas (game/starterHints) paga a dica. `undefined` = limite de dicas.
+ */
+export function quoteHint(o: {
+  /** Preço normal (`hintCost`); `undefined` quando o limite acabou. */
+  baseCost: number | undefined;
+  hintsUsedInMatch: number;
+  plus: boolean;
+  easyDuel: boolean;
+  online: boolean;
+  starterLeft: number;
+}): HintQuote | undefined {
+  if (o.baseCost === undefined) return undefined;
+  const first = o.hintsUsedInMatch === 0;
+  if (first && o.plus)
+    return { cost: 0, freeReason: "plus", consumeStarterHint: false };
+  if (first && o.easyDuel && !o.online && o.starterLeft > 0)
+    return { cost: 0, freeReason: "starter", consumeStarterHint: true };
+  return { cost: o.baseCost, freeReason: null, consumeStarterHint: false };
+}

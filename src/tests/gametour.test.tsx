@@ -120,7 +120,7 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     );
     expect(anyRunning()).toBe(false);
   });
-  it("a dica do duelo surge na primeira vez do rival, com um só passo em português; depois a da charada e a das letras úteis", () => {
+  it("a dica do duelo surge na primeira vez do rival, com um só passo em português; depois a da charada, que já explica as letras úteis", () => {
     open();
     playGuidedAndReturn();
     const tip = tipAt(".versus-score");
@@ -135,21 +135,19 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     expect(pista.run).toBe(true);
     expect(pista.steps[0].title).toBe("Descubra a charada");
     expect(String(pista.steps[0].content)).toMatch(
-      /^Cada pista é uma charada\. Aqui, ".+" é [A-Z]+\./,
+      /^Cada pista é uma charada: ".+" é [A-Z]+\. Coloque só as letras do banco que encaixam/,
     );
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
     expect(seen()).toContain("pista");
-    // Depois: o banco não forma a resposta inteira (no tutorial ele formava AGUA).
-    expect(tipAt(".letter-bank").run).toBe(true);
-    expect(tipAt(".letter-bank").steps[0].title).toBe("Nem toda letra serve");
+    // Sem um terceiro balão seguido: a das letras úteis entrou na da charada.
+    expect(currentTip().run).toBe(false);
   });
-  it("Trocar e Dica só aparecem na vez seguinte, depois da dica das letras úteis", () => {
+  it("Trocar e Dica só aparecem na vez seguinte, depois da dica da charada", () => {
     open();
     playGuidedAndReturn();
     act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
-    act(() => tipAt(".letter-bank").onEvent({ status: "finished" }));
-    expect(seen()).toContain("letras");
+    expect(seen()).toContain("pista");
     expect(currentTip().run).toBe(false);
     // O jogador confirmou e o rival jogou: a vez volta e entra Trocar e Dica.
     backToPlayer(4);
@@ -174,7 +172,6 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     expect(document.querySelector(".tutorial-tip")?.className).toMatch(/quiet/);
     act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
-    act(() => tipAt(".letter-bank").onEvent({ status: "finished" }));
     expect(document.querySelector(".tutorial-tip")?.className).not.toMatch(
       /quiet/,
     );
@@ -184,7 +181,6 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     playGuidedAndReturn();
     act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
-    act(() => tipAt(".letter-bank").onEvent({ status: "finished" }));
     backToPlayer(4);
     expect(tipAt(".puzzle-tools").run).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /^Trocar/ }));

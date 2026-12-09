@@ -38,7 +38,7 @@ const STYLES = {
  * Dicas curtas da fase 1, cada uma mostrada só quando a mecânica aparece pela primeira vez. As ações
  * (tocar a letra, confirmar) são guiadas pelo `TutorialTip`, passo a passo; aqui ficam só os conceitos.
  */
-export type TipId = "inicio" | "duelo" | "pista" | "letras" | "trocar";
+export type TipId = "inicio" | "duelo" | "pista" | "trocar";
 /** Pista em jogo, para a dica da charada mostrar um exemplo de verdade. */
 export type ClueExample = { clue: string; answer: string };
 /** Lidas a cada abertura, no idioma em uso. */
@@ -56,19 +56,13 @@ const tips = (example?: ClueExample): Record<TipId, Step> => ({
     content: t.duelo,
     placement: "bottom",
   },
-  // Na palavra guiada o jogador só copiava AGUA; aqui ele vê que a pista é uma charada a resolver.
+  // Na palavra guiada o jogador só copiava AGUA; aqui ele vê que a pista é uma charada a resolver e,
+  // no mesmo balão, que o banco não forma a palavra inteira (antes eram dois balões seguidos, e
+  // jogadores novos fechavam o app nessa sequência).
   pista: {
     target: ".selected-word",
     title: t.pistaTitle,
     content: example ? t.pista(example.clue, example.answer) : t.pistaGeral,
-    placement: "top",
-  },
-  // Primeira vez livre depois da palavra guiada: no tutorial o banco tinha a palavra inteira, e
-  // jogadores passavam a montar anagramas com todas as letras (ex.: MATOS em "Paisagem").
-  letras: {
-    target: ".letter-bank",
-    title: t.letrasTitle,
-    content: t.letras,
     placement: "top",
   },
   trocar: {

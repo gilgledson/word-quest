@@ -668,6 +668,17 @@ footer {
   align-items: center;
   gap: 12px;
 }
+.toggle .toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.toggle .toggle-text small {
+  color: #5b6b7f;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+}
 /* Chave deslizante: a caixa de marcar continua sendo um checkbox, só muda de cara. */
 .toggle input {
   appearance: none;
