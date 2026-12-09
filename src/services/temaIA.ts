@@ -149,7 +149,6 @@ export const gradeTemaIA = (puzzleId: string | undefined) =>
 export const temaDaGradeIA = (puzzleId: string | undefined) =>
   temaDaGrade(useTemasIA.getState().temas, puzzleId);
 
-/** O vídeo do tema grátis ainda pode ser assistido hoje. */
 /** Dia do limite diário, em UTC (o servidor zera o contador nessa virada). */
 export const diaDoLimite = (now = Date.now()) =>
   new Date(now).toISOString().slice(0, 10);
@@ -158,17 +157,8 @@ export const diaDoLimite = (now = Date.now()) =>
 export const restantesHoje = (s: Saved, dia = diaDoLimite()) =>
   s.restantes?.dia === dia ? s.restantes.n : undefined;
 
-export const videoGratisDisponivel = (s: Saved, day = today()) =>
-  s.gratisUsado !== day && s.gratisDia !== day;
-/** Há um tema grátis (vídeo assistido hoje) esperando. */
-export const temGratis = (s: Saved, day = today()) =>
-  s.gratisDia === day && s.gratisUsado !== day;
-
-/** O vídeo foi assistido até o fim: o próximo tema de hoje é grátis. */
-export function ganharGratis() {
-  setSaved(() => ({ gratisDia: today() }));
-  track("tema_ia_free_video");
-}
+/** O tema grátis de hoje ainda não foi usado (1 por dia, sem vídeo). */
+export const temGratis = (s: Saved, day = today()) => s.gratisUsado !== day;
 
 // ---- Servidor ----
 type Backend = (tema: string, l: string) => Promise<TemaResposta>;

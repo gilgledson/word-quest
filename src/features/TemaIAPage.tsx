@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { BottomSheet } from "../components/BottomSheet";
 import { CoinIcon } from "../components/CoinIcon";
-import { RewardedButton } from "../components/RewardedButton";
 import {
   TEMA_IA_PRICE,
   TEMA_IA_SIZES,
@@ -29,14 +28,12 @@ import {
   apagarTema,
   criarTema,
   denunciarTema,
-  ganharGratis,
   gradeParaJogar,
   limparCriacao,
   marcarVisto,
   temGratis,
   temasDoIdioma,
   useTemasIA,
-  videoGratisDisponivel,
   type Motivo,
   type TemaErro,
   restantesHoje,
@@ -260,18 +257,8 @@ export function TemaIAPage() {
                 {esgotou ? t.errLimit : t.left(restam)}
               </p>
             )}
-            {gratis ? (
+            {gratis && (
               <p className="online-hint tema-ia-free-ok">{t.freeReady}</p>
-            ) : (
-              videoGratisDisponivel(store) && (
-                <RewardedButton
-                  place="tema_ia"
-                  coins={0}
-                  label={t.free}
-                  className="button rewarded-button tema-ia-video"
-                  onResult={(o) => o.earned && ganharGratis()}
-                />
-              )
             )}
             {aviso && (
               <p className="online-error" role="alert">

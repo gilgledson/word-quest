@@ -5,7 +5,6 @@ import { roomThemeName } from "../game/online";
 import { initialPlayer } from "../services/repository";
 import {
   criarTema,
-  ganharGratis,
   gradeParaJogar,
   gradeTemaIA,
   marcarHomeVisto,
@@ -13,10 +12,10 @@ import {
   setTemaBackend,
   temGratis,
   useTemasIA,
-  videoGratisDisponivel,
 } from "../services/temaIA";
 import { appCheckMode } from "../services/appCheckMode";
 import { usePlayer } from "../stores/player";
+import { today } from "../data/catalog";
 import { PuzzleEngine } from "../game/crossword-engine";
 import {
   TEMA_IA_PREFIX,
@@ -116,16 +115,17 @@ describe("Crie seu tema: montagem da grade", () => {
   });
 });
 
-describe("Crie seu tema no aparelho: cobrança, grátis do vídeo e sala com amigo", () => {
+describe("Crie seu tema no aparelho: cobrança, tema grátis do dia e sala com amigo", () => {
   const resposta = { tema: "Futebol", aviso: "", palavras: entradas };
-  const start = (coins: number) => {
+  /** Sem `gratis`, o tema grátis de hoje já foi usado (os testes de cobrança). */
+  const start = (coins: number, gratis = false) => {
     localStorage.clear();
     useTemasIA.setState({
       temas: [],
       partidas: {},
       criacao: undefined,
       gratisDia: undefined,
-      gratisUsado: undefined,
+      gratisUsado: gratis ? undefined : today(),
       restantes: undefined,
     });
     usePlayer.setState({ player: { ...initialPlayer, coins }, ready: true });
@@ -186,16 +186,15 @@ describe("Crie seu tema no aparelho: cobrança, grátis do vídeo e sala com ami
     expect(c).toMatchObject({ status: "erro", erro: "verificacao" });
     expect(usePlayer.getState().player.coins).toBe(500);
   });
-  it("sem moedas não cria; com o vídeo do dia sai de graça uma vez", async () => {
-    start(10);
+  it("o 1º tema do dia é grátis, sem vídeo; o 2º pede moedas", async () => {
+    start(10, true);
     setTemaBackend(async () => resposta);
-    await expect(criarTema("Futebol", "6x6")).rejects.toThrow();
-    ganharGratis();
     expect(temGratis(useTemasIA.getState())).toBe(true);
     expect((await criarTema("Futebol", "7x7")).status).toBe("pronto");
     expect(usePlayer.getState().player.coins).toBe(10);
     expect(temGratis(useTemasIA.getState())).toBe(false);
-    expect(videoGratisDisponivel(useTemasIA.getState())).toBe(false);
+    await expect(criarTema("Praia", "6x6")).rejects.toThrow();
+    expect(temGratis(useTemasIA.getState(), "2099-01-01")).toBe(true);
   });
   it("a sala leva o nome do tema da IA para o amigo", () => {
     expect(
