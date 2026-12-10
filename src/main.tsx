@@ -74,6 +74,7 @@ import {
   checkLiveUpdate,
   confirmBundle,
 } from "./services/liveUpdate";
+import { checkStoreUpdate } from "./services/storeUpdate";
 import "./app/styles.css";
 import "./animations/animations.css";
 // Depois das animações: refina a janela de resultado definida lá.
@@ -196,6 +197,7 @@ function App() {
     const t = window.setTimeout(() => {
       void refreshContent(usePlayer.getState().player);
       void checkLiveUpdate();
+      void checkStoreUpdate();
     }, 4000);
     return () => window.clearTimeout(t);
   }, [ready]);
