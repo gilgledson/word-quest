@@ -41,7 +41,9 @@ const seed = async (
               name: "Explorador",
               avatar: "jogador",
               coins: 100,
-              stars: {},
+              // Já venceu a primeira fase: quem ainda não venceu nada vê a tela inicial da primeira
+              // sessão (FirstHome), sem o baú.
+              stars: { "vila-1": 1 },
               wordsFound,
               sessions: {},
               daily: [],
