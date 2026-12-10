@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { keepLiveApp } from "./lib/live-app.mjs";
+import { keepLiveParts } from "./lib/live-parts.mjs";
 import { LANG, appData } from "./lib/lang.mjs";
 // O Node roda TypeScript direto: as mesmas partes e impressões digitais que o app confere.
 import {
@@ -142,27 +143,12 @@ const writeParts = async () => {
  * O deploy do Hosting troca o site inteiro: as partes dos outros idiomas vão junto, baixadas do que
  * está no ar quando não estão nesta máquina (sem isso, o outro idioma voltaria para o banco).
  */
-const keepOtherLangs = async () => {
-  for (const other of ["pt", "es", "en"].filter((l) => l !== LANG)) {
-    const dir = path.join(partsRoot, partsDir(other));
-    const res = await fetch(`${HOST}${partsDir(other)}/manifest.json`);
-    if (res.status === 404) continue; // Ainda não publicado em partes.
-    if (!res.ok) throw new Error(`índice ${other}: HTTP ${res.status}`);
-    const manifest = await res.json();
-    fs.mkdirSync(dir, { recursive: true });
-    for (const [id, hash] of manifest.parts) {
-      const file = path.join(dir, partFile(id, hash));
-      if (fs.existsSync(file)) continue;
-      const part = await fetch(
-        `${HOST}${partsDir(other)}/${partFile(id, hash)}`,
-      );
-      if (!part.ok)
-        throw new Error(`parte ${other}/${id}: HTTP ${part.status}`);
-      fs.writeFileSync(file, await part.text());
-    }
-    fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(manifest));
-  }
-};
+const keepOtherLangs = () =>
+  keepLiveParts({
+    host: HOST,
+    hostingDir: partsRoot,
+    langs: ["pt", "es", "en"].filter((l) => l !== LANG),
+  });
 const partCount = await writeParts();
 console.log(`✓ ${partCount} partes em content/hosting/${partsDir(LANG)}.`);
 
