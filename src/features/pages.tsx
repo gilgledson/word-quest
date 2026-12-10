@@ -106,6 +106,7 @@ import { track } from "../services/telemetry";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
 import { WorldCard } from "./WorldCard";
 import { HomeVideo } from "./HomeCards";
+import { FirstHome, newcomer } from "./FirstHome";
 import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
@@ -130,6 +131,9 @@ export function Home() {
   const wins = usePlayer(
     (s) => levels.filter((l) => s.player.stars[l.id]).length,
   );
+  // Quem ainda não venceu nada vê só o convite para a primeira fase.
+  const first = usePlayer((s) => newcomer(s.player));
+  if (first) return <FirstHome />;
   return (
     <>
       {/* O título fica só para leitores de tela: a arte do mundo já abre a tela. */}
