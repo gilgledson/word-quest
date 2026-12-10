@@ -1,0 +1,129 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  MEDIATION_LOAD_WAIT_MS,
+  mediationBreakDriver,
+  mediationRewardedDriver,
+  setMediationPlugin,
+  type MediationPlugin,
+} from "../services/mediation";
+import { AdUnavailable } from "../services/rewardedAds";
+
+type Listener = (e: { type: "rewarded" | "interstitial" }) => void;
+
+/** Plugin falso: guarda o que está pronto e deixa o teste avisar quando um vídeo carrega. */
+function fakePlugin() {
+  const ready = { rewarded: false, interstitial: false };
+  const listeners: Listener[] = [];
+  let inits = 0;
+  const p: MediationPlugin & {
+    ready: typeof ready;
+    fire(type: "rewarded" | "interstitial"): void;
+    inits(): number;
+    listeners: Listener[];
+  } = {
+    ready,
+    listeners,
+    inits: () => inits,
+    fire(type) {
+      ready[type] = true;
+      listeners.forEach((l) => l({ type }));
+    },
+    initialize: vi.fn(async () => {
+      inits++;
+      return { errors: [] };
+    }),
+    isLoaded: vi.fn(
+      async ({ type }: { type: "rewarded" | "interstitial" }) => ({
+        loaded: ready[type],
+      }),
+    ),
+    showRewarded: vi.fn(async () => ({ shown: true, earned: true })),
+    showInterstitial: vi.fn(async () => ({ shown: true, earned: false })),
+    addListener: vi.fn(async (_event, fn: Listener) => {
+      listeners.push(fn);
+      return {
+        remove: async () => {
+          listeners.splice(listeners.indexOf(fn), 1);
+        },
+      };
+    }),
+  };
+  return p;
+}
+
+describe("vídeos pela mediação (Appodeal)", () => {
+  let plugin: ReturnType<typeof fakePlugin>;
+  beforeEach(() => {
+    plugin = fakePlugin();
+    setMediationPlugin(plugin);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("inicia o SDK uma vez só", async () => {
+    const d = mediationRewardedDriver();
+    await d.setup();
+    await d.setup();
+    plugin.ready.rewarded = true;
+    plugin.ready.interstitial = true;
+    await d.load();
+    await mediationBreakDriver().load();
+    expect(plugin.inits()).toBe(1);
+  });
+
+  it("carga espera o aviso de vídeo pronto e larga o ouvinte", async () => {
+    const d = mediationRewardedDriver();
+    const loading = d.load();
+    await vi.waitFor(() => expect(plugin.listeners.length).toBe(1));
+    plugin.fire("interstitial"); // outro tipo: continua esperando
+    expect(plugin.listeners.length).toBe(1);
+    plugin.fire("rewarded");
+    await expect(loading).resolves.toBe(true);
+    await vi.waitFor(() => expect(plugin.listeners.length).toBe(0));
+  });
+
+  it("sem vídeo a tempo, a carga falha com motivo (o SDK segue tentando)", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const d = mediationRewardedDriver();
+    const loading = d.load().catch((e: unknown) => e);
+    await vi.advanceTimersByTimeAsync(MEDIATION_LOAD_WAIT_MS);
+    const err = await loading;
+    expect(err).toBeInstanceOf(AdUnavailable);
+    expect(err).toMatchObject({ stage: "load", code: "mediation" });
+  });
+
+  it("premiado: assistido até o fim paga; fechado antes, não", async () => {
+    const d = mediationRewardedDriver();
+    expect(await d.show()).toEqual({ earned: true });
+    plugin.showRewarded = vi.fn(async () => ({
+      shown: true,
+      earned: false,
+      reason: "closed_early",
+    }));
+    expect(await d.show()).toEqual({ earned: false, reason: "closed_early" });
+  });
+
+  it("tela cheia: diz se o vídeo apareceu", async () => {
+    const d = mediationBreakDriver();
+    plugin.ready.interstitial = true;
+    expect(await d.load()).toBe(true);
+    expect(await d.show()).toEqual({ shown: true });
+    plugin.showInterstitial = vi.fn(async () => ({
+      shown: false,
+      earned: false,
+      reason: "not_ready",
+    }));
+    expect(await d.show()).toEqual({ shown: false, reason: "not_ready" });
+  });
+
+  it("falha ao iniciar vira 'init' e deixa tentar de novo", async () => {
+    plugin.initialize = vi.fn(async () => {
+      throw new Error("no_activity");
+    });
+    const d = mediationRewardedDriver();
+    await expect(d.setup()).rejects.toMatchObject({ stage: "init" });
+    plugin.initialize = vi.fn(async () => ({ errors: [] }));
+    await expect(d.setup()).resolves.toBe(true);
+  });
+});

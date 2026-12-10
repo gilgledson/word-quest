@@ -20,8 +20,8 @@ android {
         applicationId "br.com.wordquest.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 72
-        versionName "7.2"
+        versionCode 76
+        versionName "7.3"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -84,6 +84,25 @@ dependencies {
     // depuração só entra no build de teste (.teste).
     implementation "com.google.firebase:firebase-appcheck-playintegrity"
     debugImplementation "com.google.firebase:firebase-appcheck-debug"
+    // Vídeos do jogo pelo Appodeal (AdMediationPlugin.java): o SDK e só as redes que mais pagam em
+    // jogos casuais na América Latina e na Ásia (cada rede a mais aumenta o app). Versões tiradas do
+    // exemplo oficial do Appodeal (appodeal-android-sdk, SDK 4.4.0; núcleo 4.4.1); atualizar todas juntas.
+    implementation "com.appodeal.ads.sdk:core:4.4.1"
+    implementation "com.appodeal.ads.sdk.adapters:admob:25.2.0.0"
+    implementation "com.appodeal.ads.sdk.adapters:applovin:13.6.3.0"
+    implementation "com.appodeal.ads.sdk.adapters:bidmachine:3.7.1.0"
+    implementation "com.appodeal.ads.sdk.adapters:bidon:0.14.0.0"
+    implementation "com.appodeal.ads.sdk.adapters:iab:1.8.1.1"
+    implementation "com.appodeal.ads.sdk.adapters:ironsource:9.4.4.0"
+    implementation "com.appodeal.ads.sdk.adapters:mintegral:17.1.61.0"
+    implementation "com.appodeal.ads.sdk.adapters:unity_ads:4.17.0.0"
+    // As mesmas redes também nos leilões do BidMachine e do Bidon (do próprio Appodeal).
+    implementation "io.bidmachine:ads.networks.mintegral:17.1.61.1"
+    implementation "org.bidon:applovin-adapter:13.6.3.0"
+    implementation "org.bidon:bidmachine-adapter:3.7.1.1"
+    implementation "org.bidon:ironsource-adapter:9.4.4.0"
+    implementation "org.bidon:mintegral-adapter:17.1.61.0"
+    implementation "org.bidon:unityads-adapter:4.17.0.0"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
