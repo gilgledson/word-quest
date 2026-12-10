@@ -39,6 +39,8 @@ const open = (words: number, patch = {}) => {
   usePlayer.setState({
     player: {
       ...structuredClone(initialPlayer),
+      // Já venceu uma fase: vê a tela inicial completa (quem acabou de chegar vê a simplificada).
+      stars: { "vila-1": 1 },
       wordsFound: found(words),
       ...patch,
     },
@@ -141,7 +143,11 @@ describe("baú na tela inicial", () => {
     >;
     delete antigo.chestsOpened;
     usePlayer.setState({
-      player: { ...(antigo as typeof initialPlayer), wordsFound: found(25) },
+      player: {
+        ...(antigo as typeof initialPlayer),
+        stars: { "vila-1": 1 },
+        wordsFound: found(25),
+      },
       ready: true,
     });
     render(
