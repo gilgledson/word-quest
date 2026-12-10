@@ -70,6 +70,20 @@ const session = (): Session =>
 const hintBtn = () => screen.getByRole("button", { name: "Dica" });
 const events = (name: string) =>
   track.mock.calls.filter((c) => c[0] === name).map((c) => c[1]);
+/** O app vai para segundo plano e volta: manda o `stuck_nudge_shown` guardado da sugestão atual. */
+function flushNudges() {
+  const hide = (hidden: boolean) => {
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      get: () => hidden,
+    });
+    act(() => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+  };
+  hide(true);
+  hide(false);
+}
 
 describe("dica grátis de boas-vindas na partida", () => {
   it("o 1º duelo é fácil e curto (onde a ajuda vale)", () => {
@@ -179,16 +193,13 @@ describe("assistência automática na partida", () => {
     // Nada colocado, nada gasto.
     expect(session()?.letters[key]).toBeUndefined();
     expect(player().coins).toBe(100);
+    // Um evento só para a sugestão, com a maior etapa e quantas apareceram.
+    flushNudges();
     const shown = events("stuck_nudge_shown");
-    expect(shown.map((e) => e.step)).toEqual([
-      "clue",
-      "letters",
-      "letter_cell",
-      "hand",
-      "free_hint",
-    ]);
-    expect(new Set(shown.map((e) => e.suggestion_id)).size).toBe(1);
+    expect(shown).toHaveLength(1);
     expect(shown[0]).toMatchObject({
+      step: "free_hint",
+      steps: 5,
       tier: "1-5",
       reason: "idle",
       free_available: true,
@@ -221,6 +232,7 @@ describe("assistência automática na partida", () => {
     advance(T[3]);
     const cellEl = document.querySelector(".cell.stuck-cell") as HTMLElement;
     const key = cellEl.dataset.cell!;
+    flushNudges();
     const first = events("stuck_nudge_shown")[0].suggestion_id;
     const tile = document.querySelector(".letter-bank button.stuck-tile")!;
     const [r, c] = key.split(",").map(Number);
@@ -261,11 +273,9 @@ describe("assistência automática na partida", () => {
     ).toBeNull();
     expect(document.querySelector(".stuck-drag-hand")).not.toBeNull();
     expect(player().coins).toBe(100);
-    expect(events("stuck_nudge_shown").map((e) => e.step)).toEqual([
-      "clue",
-      "letters",
-      "letter_cell",
-      "hand",
+    flushNudges();
+    expect(events("stuck_nudge_shown")).toMatchObject([
+      { step: "hand", steps: 4 },
     ]);
   });
 
@@ -274,6 +284,7 @@ describe("assistência automática na partida", () => {
     open();
     fireEvent.click(screen.getByRole("button", { name: "Trocar" }));
     advance(30_000);
+    flushNudges();
     expect(events("stuck_nudge_shown")).toEqual([]);
   });
 
@@ -282,6 +293,7 @@ describe("assistência automática na partida", () => {
     open({ assistAuto: false });
     advance(60_000);
     expect(document.querySelector(".assist-word")).toBeNull();
+    flushNudges();
     expect(events("stuck_nudge_shown")).toEqual([]);
     cleanup();
     track.mockClear();
@@ -290,9 +302,11 @@ describe("assistência automática na partida", () => {
     expect(document.querySelector(".puzzle-page.assist-still")).not.toBeNull();
     expect(document.querySelector(".stuck-cell")).not.toBeNull();
     expect(document.querySelector(".stuck-drag-hand")).toBeNull();
-    expect(events("stuck_nudge_shown").map((e) => e.step)).not.toContain(
-      "hand",
-    );
+    // Sem a mão: pista, peça, peça e casa, e a Dica grátis (4 etapas, nunca a 4).
+    flushNudges();
+    expect(events("stuck_nudge_shown")).toMatchObject([
+      { step: "free_hint", steps: 4 },
+    ]);
   });
 
   /** Fase N da Aventura, com as anteriores vencidas (veterano, sem dicas de boas-vindas). */
@@ -318,7 +332,10 @@ describe("assistência automática na partida", () => {
       </MemoryRouter>,
     );
   }
-  const stepsShown = () => events("stuck_nudge_shown").map((e) => e.step);
+  const stepsShown = () => {
+    flushNudges();
+    return events("stuck_nudge_shown").map((e) => e.step);
+  };
 
   it("a intensidade cai com a fase", () => {
     vi.useFakeTimers();
@@ -337,8 +354,11 @@ describe("assistência automática na partida", () => {
         cleanup();
         continue;
       }
-      expect(stepsShown()).toEqual(steps);
-      expect(events("stuck_nudge_shown")[0].tier).toBe(tier);
+      expect(stepsShown()).toEqual([steps[steps.length - 1]]);
+      expect(events("stuck_nudge_shown")[0]).toMatchObject({
+        tier,
+        steps: steps.length,
+      });
       expect(document.querySelector(".stuck-drag-hand")).toBeNull();
       expect(animated().length).toBeLessThanOrEqual(1);
       if (n === 15) expect(document.querySelector(".stuck-cell")).toBeNull();

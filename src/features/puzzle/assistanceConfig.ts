@@ -8,8 +8,8 @@ import {
 
 /**
  * Intensidade da assistência automática (a ajuda que aparece quando o jogador fica parado, como nos
- * jogos de combinar). As faixas e os tempos são hipóteses para medir (`stuck_nudge_shown`,
- * `assist_followed`), não valores comprovados.
+ * jogos de combinar). As faixas e os tempos são hipóteses para medir (`stuck_nudge_shown`, um por
+ * sugestão com a maior etapa e quantas apareceram; `assist_followed`), não valores comprovados.
  *
  * Etapas (sempre UMA letra correta por vez, e nunca colocada pela assistência):
  *   1 clue        brilho suave na pista que dá para resolver;

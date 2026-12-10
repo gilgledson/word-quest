@@ -893,6 +893,37 @@ export function Duel({
     at: number;
   } | null>(null);
   const nudgesSent = useRef(new Set<string>());
+  // `stuck_nudge_shown` vai UMA vez por sugestão, com a maior etapa que ela alcançou: as etapas
+  // ficam guardadas aqui e o evento sai quando vem outra sugestão, a partida muda, a página sai ou
+  // o app vai para segundo plano.
+  const pendingNudge = useRef<{
+    id: string;
+    step: StuckStep;
+    steps: number;
+    params: Record<string, string | number | boolean>;
+  } | null>(null);
+  const flushNudge = () => {
+    const n = pendingNudge.current;
+    if (!n) return;
+    pendingNudge.current = null;
+    track("stuck_nudge_shown", {
+      ...n.params,
+      step: ASSIST_STEP_NAMES[n.step],
+      steps: n.steps,
+    });
+  };
+  const flushNudgeRef = useRef(flushNudge);
+  useLayoutEffect(() => {
+    flushNudgeRef.current = flushNudge;
+  });
+  useEffect(() => () => flushNudgeRef.current(), [sessionKey]);
+  useEffect(() => {
+    const onHide = () => {
+      if (document.hidden) flushNudgeRef.current();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, []);
   const stuckHelp = useStuckHelp({
     enabled: !!assistance && assistSteps.length > 0,
     activeRef: stuckActive,
@@ -948,15 +979,26 @@ export function Duel({
           wins_before: fresh.assistStart.wins,
         });
       }
-      track("stuck_nudge_shown", {
-        step: ASSIST_STEP_NAMES[step],
-        reason,
-        tier: assistance?.tier ?? "",
-        free_available: hintFreeNow,
-        mode: assistMode,
-        suggestion_id: id,
-        ...(puzzle ? { level_number: puzzle.number } : {}),
-      });
+      const pending = pendingNudge.current;
+      if (pending?.id === id) {
+        pending.step = Math.max(pending.step, step) as StuckStep;
+        pending.steps += 1;
+        return;
+      }
+      flushNudge();
+      pendingNudge.current = {
+        id,
+        step,
+        steps: 1,
+        params: {
+          reason,
+          tier: assistance?.tier ?? "",
+          free_available: hintFreeNow,
+          mode: assistMode,
+          suggestion_id: id,
+          ...(puzzle ? { level_number: puzzle.number } : {}),
+        },
+      };
     },
   });
   // Começou a jogar (tocou numa peça ou numa casa): a ajuda some e a contagem recomeça.
