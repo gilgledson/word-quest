@@ -4,25 +4,31 @@ import {
   mediationBreakDriver,
   mediationRewardedDriver,
   setMediationPlugin,
+  type ConsentEvent,
   type MediationPlugin,
 } from "../services/mediation";
+import * as telemetry from "../services/telemetry";
 import { AdUnavailable } from "../services/rewardedAds";
 
 type Listener = (e: { type: "rewarded" | "interstitial" }) => void;
+type ConsentListener = (e: ConsentEvent) => void;
 
 /** Plugin falso: guarda o que está pronto e deixa o teste avisar quando um vídeo carrega. */
 function fakePlugin() {
   const ready = { rewarded: false, interstitial: false };
   const listeners: Listener[] = [];
+  const consent: ConsentListener[] = [];
   let inits = 0;
   const p: MediationPlugin & {
     ready: typeof ready;
     fire(type: "rewarded" | "interstitial"): void;
     inits(): number;
     listeners: Listener[];
+    consent: ConsentListener[];
   } = {
     ready,
     listeners,
+    consent,
     inits: () => inits,
     fire(type) {
       ready[type] = true;
@@ -39,7 +45,11 @@ function fakePlugin() {
     ),
     showRewarded: vi.fn(async () => ({ shown: true, earned: true })),
     showInterstitial: vi.fn(async () => ({ shown: true, earned: false })),
-    addListener: vi.fn(async (_event, fn: Listener) => {
+    addListener: vi.fn(async (event: string, fn: never) => {
+      if (event === "consent") {
+        consent.push(fn as ConsentListener);
+        return { remove: async () => {} };
+      }
       listeners.push(fn);
       return {
         remove: async () => {
@@ -125,5 +135,30 @@ describe("vídeos pela mediação (Appodeal)", () => {
     await expect(d.setup()).rejects.toMatchObject({ stage: "init" });
     plugin.initialize = vi.fn(async () => ({ errors: [] }));
     await expect(d.setup()).resolves.toBe(true);
+  });
+
+  it("mede o formulário de consentimento do Appodeal, sem repetir o ouvinte", async () => {
+    const track = vi.spyOn(telemetry, "track").mockImplementation(() => {});
+    const d = mediationRewardedDriver();
+    plugin.initialize = vi.fn(async () => {
+      throw new Error("falhou");
+    });
+    await expect(d.setup()).rejects.toBeInstanceOf(AdUnavailable);
+    plugin.initialize = vi.fn(async () => ({ errors: [] }));
+    await d.setup();
+    expect(plugin.consent.length).toBe(1);
+    const fire = plugin.consent[0];
+    fire({ stage: "not_required", status: "NotRequired" });
+    fire({ stage: "required", status: "Required" });
+    fire({ stage: "shown", status: "Required" });
+    fire({ stage: "closed", status: "Obtained" });
+    fire({ stage: "error", detail: "sem rede" });
+    expect(track.mock.calls).toEqual([
+      ["ad_consent_required"],
+      ["ad_consent_shown"],
+      ["ad_consent_closed", { status: "Obtained" }],
+      ["ad_consent_error", { reason: "sem rede" }],
+    ]);
+    track.mockRestore();
   });
 });
