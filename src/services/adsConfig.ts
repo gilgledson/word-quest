@@ -11,7 +11,7 @@ export const ADS_CONFIG = {
   /** Bloco de anúncio premiado do Android (ca-app-pub-XXXX/YYYY). Vazio = bloco de teste. */
   rewardedAndroid: "ca-app-pub-9508887934280684/7804245389",
   /**
-   * Vídeo de tela cheia a cada 2 partidas, até 4 por dia (ver game/adBreak). Para desligar, troque
+   * Vídeo de tela cheia a cada 3 partidas, até 4 por dia (ver game/adBreak). Para desligar, troque
    * para `false` e publique uma atualização ao vivo.
    */
   interstitialEnabled: true,

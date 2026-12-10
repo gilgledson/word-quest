@@ -29,7 +29,7 @@ const video = (o: Partial<AdBreakState> = {}): AdBreakState => ({
   ...o,
 });
 
-describe("regra do vídeo a cada 2 partidas", () => {
+describe("regra do vídeo a cada 3 partidas", () => {
   it("conta as partidas do dia e zera no dia seguinte", () => {
     let s = countDuel(undefined, DAY);
     s = countDuel(s, DAY);
@@ -38,14 +38,16 @@ describe("regra do vídeo a cada 2 partidas", () => {
     expect(next).toMatchObject({ date: "2026-12-03", duels: 1, shown: 0 });
   });
 
-  it("é hora a cada 2 partidas, até 4 por dia, com 3 min entre os vídeos", () => {
+  it("é hora a cada 3 partidas, até 4 por dia, com 3 min entre os vídeos", () => {
     const NOW = 10_000_000;
-    expect(AD_BREAK).toMatchObject({ afterDuels: 2, maxPerDay: 4 });
-    expect(adBreakDue(video({ duels: 1, since: 1 }), DAY, NOW)).toBe(false);
-    expect(adBreakDue(video({ duels: 2, since: 2 }), DAY, NOW)).toBe(true);
-    // Depois de um vídeo: mais 2 partidas e 3 minutos.
-    let s = markShown(video({ duels: 2, since: 2 }), DAY, NOW);
+    expect(AD_BREAK).toMatchObject({ afterDuels: 3, maxPerDay: 4 });
+    expect(adBreakDue(video({ duels: 2, since: 2 }), DAY, NOW)).toBe(false);
+    expect(adBreakDue(video({ duels: 3, since: 3 }), DAY, NOW)).toBe(true);
+    // Depois de um vídeo: mais 3 partidas e 3 minutos.
+    let s = markShown(video({ duels: 3, since: 3 }), DAY, NOW);
     for (let i = 0; i < 2; i++) s = countDuel(s, DAY);
+    expect(adBreakDue(s, DAY, NOW + AD_BREAK.minGapMs)).toBe(false);
+    s = countDuel(s, DAY);
     expect(adBreakDue(s, DAY, NOW + 60_000)).toBe(false);
     expect(adBreakDue(s, DAY, NOW + AD_BREAK.minGapMs)).toBe(true);
     // Limite do dia.
@@ -58,7 +60,7 @@ describe("regra do vídeo a cada 2 partidas", () => {
 
   it("quem era do grupo controle do teste antigo também vê", () => {
     expect(
-      adBreakDue({ ...video({ duels: 2 }), group: "controle" }, DAY, 0),
+      adBreakDue({ ...video({ duels: 3 }), group: "controle" }, DAY, 0),
     ).toBe(true);
   });
 
@@ -98,22 +100,24 @@ describe("vídeo ao sair do resultado", () => {
     setAdDriver(undefined);
   });
 
-  it("toca depois da 2ª partida e de novo 2 partidas e 3 min depois", async () => {
+  it("toca depois da 3ª partida e de novo 3 partidas e 3 min depois", async () => {
     const t0 = Date.now();
     const now = vi.spyOn(Date, "now").mockReturnValue(t0);
-    noteDuelEnd();
-    await playAdBreakIfDue();
+    for (let i = 0; i < 2; i++) {
+      noteDuelEnd();
+      await playAdBreakIfDue();
+    }
     expect(shows).toBe(0);
     noteDuelEnd();
     await playAdBreakIfDue();
     expect(shows).toBe(1);
     expect(usePlayer.getState().player.adBreak).toMatchObject({
       date: today(),
-      duels: 2,
+      duels: 3,
       shown: 1,
       since: 0,
     });
-    for (let i = 0; i < 2; i++) noteDuelEnd();
+    for (let i = 0; i < 3; i++) noteDuelEnd();
     await playAdBreakIfDue();
     expect(shows).toBe(1); // cedo demais
     now.mockReturnValue(t0 + AD_BREAK.minGapMs);
@@ -195,6 +199,7 @@ describe("vídeo de tela cheia pronto a tempo", () => {
       },
       show,
     });
+    noteDuelEnd();
     noteDuelEnd(); // falta uma partida: começa a carregar (e falha)
     await vi.advanceTimersByTimeAsync(0);
     expect(loads).toBe(1);
@@ -226,6 +231,7 @@ describe("vídeo de tela cheia pronto a tempo", () => {
       show,
     });
     noteDuelEnd();
+    noteDuelEnd();
     await vi.advanceTimersByTimeAsync(10 * 60_000);
     expect(loads).toBe(1 + BREAK_RETRY_MS.length);
   });
@@ -241,7 +247,7 @@ describe("vídeo de tela cheia pronto a tempo", () => {
         }),
       show,
     });
-    for (let i = 0; i < 2; i++) noteDuelEnd();
+    for (let i = 0; i < 3; i++) noteDuelEnd();
     const exit = playAdBreakIfDue();
     await vi.advanceTimersByTimeAsync(BREAK_WAIT_MS);
     await exit;
@@ -266,7 +272,7 @@ describe("vídeo de tela cheia pronto a tempo", () => {
       },
       show,
     });
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 12; i++) {
       noteDuelEnd();
       await playAdBreakIfDue();
       t += AD_BREAK.minGapMs;

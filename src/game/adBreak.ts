@@ -1,16 +1,17 @@
 /**
- * Vídeo de tela cheia (intersticial do AdMob) entre partidas: a cada 2 partidas terminadas (duelos
+ * Vídeo de tela cheia (intersticial do AdMob) entre partidas: a cada 3 partidas terminadas (duelos
  * de qualquer modo e fases da aventura), ao sair da tela de resultado, até 4 por dia e com pelo menos
  * 3 minutos entre um e outro. Vale para todos os jogadores desde 4/12/2026; antes era um teste A/B
- * (1 vídeo por dia, só para o grupo "video"); de 4/12 a 6/12/2026 era a cada 3 partidas. O campo `group` ficou guardado de quem já tinha sido
- * sorteado, mas não decide mais nada.
+ * (1 vídeo por dia, só para o grupo "video"). De 6/12 a 10/12/2026 foi a cada 2 partidas (voltou a
+ * 3 com a queda do D1). O campo `group` ficou guardado de quem já tinha sido sorteado, mas não
+ * decide mais nada.
  *
  * Regra pura: o dia é a data do jogo (`today()`, AAAA-MM-DD), a mesma da recompensa diária.
  */
 
 export const AD_BREAK = {
   /** Partidas terminadas entre um vídeo e o próximo. */
-  afterDuels: 2,
+  afterDuels: 3,
   /** Vídeos por dia. */
   maxPerDay: 4,
   /** Intervalo mínimo entre dois vídeos (ms). */
@@ -60,7 +61,7 @@ export function countDuel(
   return { ...t, duels: t.duels + 1, since: sinceLast(t) + 1 };
 }
 
-/** É hora do vídeo: 2 partidas desde o último, abaixo do limite do dia e longe do anterior. */
+/** É hora do vídeo: `afterDuels` partidas desde o último, abaixo do limite do dia e longe do anterior. */
 export const adBreakDue = (
   s: AdBreakState | undefined,
   today: string,
