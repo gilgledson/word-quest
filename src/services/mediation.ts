@@ -13,6 +13,7 @@ import { Capacitor, registerPlugin } from "@capacitor/core";
 import type { AdDriver, AdOutcome } from "./rewardedAds";
 import { AdUnavailable, askAdConsent } from "./rewardedAds";
 import type { BreakDriver } from "./interstitialAds";
+import { track } from "./telemetry";
 
 type AdType = "rewarded" | "interstitial";
 interface ShowResult {
@@ -29,6 +30,16 @@ export interface MediationPlugin {
     event: "loaded" | "failedToLoad",
     fn: (e: { type: AdType }) => void,
   ): Promise<{ remove(): Promise<void> }>;
+  addListener(
+    event: "consent",
+    fn: (e: ConsentEvent) => void,
+  ): Promise<{ remove(): Promise<void> }>;
+}
+/** Passo do formulário de consentimento do Appodeal (LGPD no Brasil), avisado pelo plugin. */
+export interface ConsentEvent {
+  stage: "required" | "shown" | "closed" | "not_required" | "error";
+  status?: string;
+  detail?: string;
 }
 
 let plugin: MediationPlugin = registerPlugin<MediationPlugin>("AdMediation");
@@ -37,6 +48,7 @@ let plugin: MediationPlugin = registerPlugin<MediationPlugin>("AdMediation");
 export function setMediationPlugin(p: MediationPlugin) {
   plugin = p;
   initialized = undefined;
+  consentHeard = false;
 }
 
 /** Esta versão do app traz a mediação. */
@@ -46,10 +58,36 @@ export const mediationAvailable = () =>
 /** Quanto se espera um vídeo ficar pronto antes de dar a carga como falha (o SDK segue tentando). */
 export const MEDIATION_LOAD_WAIT_MS = 30_000;
 
+/**
+ * Mede o formulário do Appodeal: `ad_consent_required` (precisa responder), `ad_consent_shown`
+ * (apareceu), `ad_consent_closed` (respondeu; o `status` do SDK nessa hora ainda é o antigo, por
+ * isso não vai no evento) e `ad_consent_error`.
+ * Quem tem `shown` sem `closed` saiu do jogo com o formulário na tela.
+ */
+function onConsent(e: ConsentEvent) {
+  if (e.stage === "required") track("ad_consent_required");
+  else if (e.stage === "shown") track("ad_consent_shown");
+  else if (e.stage === "closed") track("ad_consent_closed");
+  else if (e.stage === "error")
+    track("ad_consent_error", { reason: (e.detail ?? "").slice(0, 90) });
+}
+
+let consentHeard = false;
+/** Ouve o formulário uma vez só, mesmo que o início do SDK seja tentado de novo. */
+async function listenConsent() {
+  if (consentHeard) return;
+  consentHeard = true;
+  await plugin.addListener("consent", onConsent).catch(() => {
+    consentHeard = false;
+  });
+}
+
 let initialized: Promise<void> | undefined;
 /** Consentimento e início do SDK, uma vez; erros de uma rede não impedem as outras. */
 function init() {
   initialized ??= askAdConsent()
+    // Versões da loja sem o aviso simplesmente não o enviam; falha ao ouvir não impede os vídeos.
+    .then(() => listenConsent())
     .then(() => plugin.initialize())
     .then(
       () => undefined,

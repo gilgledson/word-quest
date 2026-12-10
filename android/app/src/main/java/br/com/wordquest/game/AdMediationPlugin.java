@@ -8,6 +8,11 @@ import com.appodeal.ads.InterstitialCallbacks;
 import com.appodeal.ads.RewardedVideoCallbacks;
 import com.appodeal.ads.initializing.ApdInitializationCallback;
 import com.appodeal.ads.initializing.ApdInitializationError;
+import com.appodeal.consent.ConsentInfoUpdateCallback;
+import com.appodeal.consent.ConsentManager;
+import com.appodeal.consent.ConsentManagerError;
+import com.appodeal.consent.ConsentStatus;
+import com.appodeal.consent.ConsentUpdateRequestParameters;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -22,10 +27,14 @@ import java.util.List;
  * plugin; as versões antigas continuam com o AdMob direto (o jogo escolhe pelo plugin disponível).
  *
  * Antes de iniciar, o jogo já pediu o consentimento pelo formulário do Google (UMP, só na Europa);
- * no Brasil (LGPD) é o Appodeal que mostra o formulário dele no `initialize`. Os vídeos ficam em cache automático: o SDK carrega o
- * próximo e tenta de novo sozinho.
+ * no Brasil (LGPD) é o Appodeal que mostra o formulário dele. Aqui o formulário é pedido pelo
+ * mesmo gerenciador de consentimento do Appodeal logo antes do `initialize` (o fluxo manual da
+ * documentação), só para o jogo saber quando ele aparece e quando fecha; com a resposta já dada,
+ * o `initialize` não mostra de novo. Os vídeos ficam em cache automático: o SDK carrega o próximo
+ * e tenta de novo sozinho.
  *
- * Eventos para o jogo: `loaded` e `failedToLoad`, com `type` ("rewarded" ou "interstitial").
+ * Eventos para o jogo: `loaded` e `failedToLoad`, com `type` ("rewarded" ou "interstitial"), e
+ * `consent`, com `stage` ("required", "shown", "closed", "not_required" ou "error") e `status`.
  */
 @CapacitorPlugin(name = "AdMediation")
 public class AdMediationPlugin extends Plugin {
@@ -73,6 +82,91 @@ public class AdMediationPlugin extends Plugin {
     if (debuggable) Appodeal.setLogLevel(com.appodeal.ads.utils.Log.LogLevel.verbose);
     Appodeal.setRewardedVideoCallbacks(rewardedCallbacks);
     Appodeal.setInterstitialCallbacks(interstitialCallbacks);
+    askConsent(activity, () -> startSdk(activity, call));
+  }
+
+  private void emitConsent(String stage, @Nullable String detail) {
+    JSObject data = new JSObject();
+    data.put("stage", stage);
+    String status = "unknown";
+    try {
+      status = ConsentManager.getStatus().getStatusName();
+    } catch (Exception ignored) {
+    }
+    data.put("status", status);
+    if (detail != null) data.put("detail", detail);
+    notifyListeners("consent", data);
+  }
+
+  /**
+   * Pede o formulário de consentimento do Appodeal e avisa o jogo de cada passo. Qualquer falha
+   * segue para o início do SDK, que cuida do consentimento como antes; `next` roda uma vez só.
+   */
+  private void askConsent(Activity activity, Runnable next) {
+    final boolean[] done = {false};
+    Runnable once =
+        () ->
+            activity.runOnUiThread(
+                () -> {
+                  if (done[0]) return;
+                  done[0] = true;
+                  next.run();
+                });
+    try {
+      ConsentManager.requestConsentInfoUpdate(
+          new ConsentUpdateRequestParameters(
+              activity, APP_KEY, false, "Appodeal", Appodeal.getVersion()),
+          new ConsentInfoUpdateCallback() {
+            @Override
+            public void onUpdated() {
+              if (ConsentManager.getStatus() != ConsentStatus.Required) {
+                emitConsent("not_required", null);
+                once.run();
+                return;
+              }
+              emitConsent("required", null);
+              ConsentManager.load(
+                  activity,
+                  form ->
+                      activity.runOnUiThread(
+                          () -> {
+                            try {
+                              emitConsent("shown", null);
+                              form.show(
+                                  activity,
+                                  error -> {
+                                    emitConsent(
+                                        error == null ? "closed" : "error", message(error));
+                                    once.run();
+                                  });
+                            } catch (Exception e) {
+                              emitConsent("error", String.valueOf(e.getMessage()));
+                              once.run();
+                            }
+                          }),
+                  error -> {
+                    emitConsent("error", message(error));
+                    once.run();
+                  });
+            }
+
+            @Override
+            public void onFailed(ConsentManagerError error) {
+              emitConsent("error", message(error));
+              once.run();
+            }
+          });
+    } catch (Exception e) {
+      emitConsent("error", String.valueOf(e.getMessage()));
+      once.run();
+    }
+  }
+
+  private static @Nullable String message(@Nullable ConsentManagerError error) {
+    return error == null ? null : String.valueOf(error.getMessage());
+  }
+
+  private void startSdk(Activity activity, PluginCall call) {
     Appodeal.initialize(
         activity,
         APP_KEY,
