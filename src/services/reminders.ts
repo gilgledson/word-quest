@@ -76,6 +76,10 @@ export function reminderPlan(
       title: reminderText.title,
       body,
       schedule: { at: when, allowWhileIdle: true },
+      // Sem alarme exato: o jogo não declara essa permissão (a Play a restringe) e, pedindo, o
+      // plugin joga o jogador na tela "Alarmes e lembretes" do Android com o botão travado, a
+      // cada abertura. O lembrete diário serve bem com o horário aproximado.
+      isExactNotification: false,
       extra: { route: "/" },
     });
   }
