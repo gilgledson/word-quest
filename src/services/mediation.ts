@@ -60,14 +60,14 @@ export const MEDIATION_LOAD_WAIT_MS = 30_000;
 
 /**
  * Mede o formulário do Appodeal: `ad_consent_required` (precisa responder), `ad_consent_shown`
- * (apareceu), `ad_consent_closed` (respondeu; `status` diz como ficou) e `ad_consent_error`.
+ * (apareceu), `ad_consent_closed` (respondeu; o `status` do SDK nessa hora ainda é o antigo, por
+ * isso não vai no evento) e `ad_consent_error`.
  * Quem tem `shown` sem `closed` saiu do jogo com o formulário na tela.
  */
 function onConsent(e: ConsentEvent) {
   if (e.stage === "required") track("ad_consent_required");
   else if (e.stage === "shown") track("ad_consent_shown");
-  else if (e.stage === "closed")
-    track("ad_consent_closed", { status: e.status ?? "unknown" });
+  else if (e.stage === "closed") track("ad_consent_closed");
   else if (e.stage === "error")
     track("ad_consent_error", { reason: (e.detail ?? "").slice(0, 90) });
 }

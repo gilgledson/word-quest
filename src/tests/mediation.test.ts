@@ -156,7 +156,7 @@ describe("vídeos pela mediação (Appodeal)", () => {
     expect(track.mock.calls).toEqual([
       ["ad_consent_required"],
       ["ad_consent_shown"],
-      ["ad_consent_closed", { status: "Obtained" }],
+      ["ad_consent_closed"],
       ["ad_consent_error", { reason: "sem rede" }],
     ]);
     track.mockRestore();
