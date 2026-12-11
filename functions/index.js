@@ -9,7 +9,8 @@
  *   GIFT_NOTICES_PER_DAY avisos por quem envia por dia (o presente chega do mesmo jeito);
  * - `seasonGiftNotice`: presente do próprio jogo para todos (ex.: moldura de Natal). Dispara quando
  *   o dono grava `broadcasts/<id>` pelo Firebase CLI (o app não escreve lá) e avisa todo aparelho
- *   com notificação ligada, uma vez por id. O presente em si é aberto no app (SEASON_GIFT).
+ *   com notificação ligada, uma vez por id. O presente em si é aberto no app (SEASON_GIFT). Com
+ *   `title`/`body` por idioma (e `route`), vira um aviso livre (ver broadcastMessage em lib.js).
  * - `turnSweep`: de hora em hora encerra partidas com o prazo de 48 h vencido (o aviso sai pela
  *   mudança da sala), encerra salas sem ninguém há 48 h e lembra quem está na vez a 12 h do fim.
  * Os tokens ficam em `push/<uid>/<chave>` ({ token, lang, at }), gravados pelo app (src/services/push.ts).
@@ -58,11 +59,11 @@ import {
   GIFT_NOTICES_PER_DAY,
   GIFTS_ROUTE,
   LEAGUE_ROUTE,
-  SEASON_GIFT_ROUTE,
   ROOM_EXPIRED,
   ROOM_TIMEOUT,
   challengeIndex,
   friendLinkAction,
+  broadcastMessage,
   messageFor,
   noticesFor,
   roomInfoOf,
@@ -332,6 +333,7 @@ export const seasonGiftNotice = onValueCreated(
       .ref(`broadcastsSent/${id}`)
       .transaction((v) => (v ? undefined : Date.now()));
     if (!lock.committed) return;
+    const value = event.data.val();
     const all = (await db.ref("push").get()).val() ?? {};
     const byLang = new Map();
     for (const [uid, keys] of Object.entries(all))
@@ -346,13 +348,15 @@ export const seasonGiftNotice = onValueCreated(
     let sent = 0;
     let failed = 0;
     for (const [lang, list] of byLang) {
-      const { title, body } = messageFor({ kind: "seasonGift" }, lang);
+      const message = broadcastMessage(value, lang);
+      if (!message) continue;
+      const { title, body, route, kind } = message;
       for (let i = 0; i < list.length; i += 500) {
         const chunk = list.slice(i, i + 500);
         const res = await getMessaging().sendEachForMulticast({
           tokens: chunk.map((t) => t.token),
           notification: { title, body },
-          data: { route: SEASON_GIFT_ROUTE, kind: "seasonGift", code: id },
+          data: { route, kind, code: id },
           android: {
             priority: "high",
             collapseKey: id,
