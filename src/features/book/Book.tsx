@@ -6,11 +6,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
-import {
-  CalendarDays,
-  ChevronLeft,
-  Search,
-} from "lucide-react";
+import { CalendarDays, ChevronLeft, Search } from "lucide-react";
 import { CollectionIcon, RARITY_CLASS, RarityPill } from "./bookIcons";
 import {
   bookReward,
@@ -40,7 +36,8 @@ const PAGE = 60;
 function rewardLabel(r: BookReward) {
   if (r.kind === "welcome") return t.rewardWelcome;
   if (r.kind === "m") return t.rewardCount(Number(r.value));
-  if (r.kind === "c") return t.rewardCollection(t.collections[r.value] ?? r.value);
+  if (r.kind === "c")
+    return t.rewardCollection(t.collections[r.value] ?? r.value);
   return r.value === "epic" ? t.rewardEpic : t.rewardLegendary;
 }
 
@@ -116,14 +113,20 @@ export function BookPage() {
   const book = usePlayer((s) => s.player.book);
   const { cat, failed } = useBookCatalog();
   const pending = usePending();
-  const stats = useMemo(() => (cat ? bookStats(book, cat) : undefined), [book, cat]);
-  const from = (useLocation().state as { from?: string } | null)?.from ?? "direto";
+  const stats = useMemo(
+    () => (cat ? bookStats(book, cat) : undefined),
+    [book, cat],
+  );
+  const from =
+    (useLocation().state as { from?: string } | null)?.from ?? "direto";
   const update = usePlayer((s) => s.update);
   const ready = enabled && !!stats;
   useEffect(() => {
     if (!ready || !stats) return;
     bookExposure("livro");
-    const first = !usePlayer.getState().player.book?.seen.includes("first_open");
+    const first = !usePlayer
+      .getState()
+      .player.book?.seen.includes("first_open");
     const params = {
       from,
       total: stats.found,
@@ -152,7 +155,7 @@ export function BookPage() {
   const next = nextCountMilestone(stats.found);
   const nextCoins = bookReward(`${cat.lang}:m:${next}`)?.coins ?? 0;
   return (
-    <div className="book-page">
+    <div className="book-page book-main">
       <header className="book-head">
         <BookCover title={t.title} />
         <h1>{t.title}</h1>
@@ -160,51 +163,54 @@ export function BookPage() {
           {t.level(lv.level)} · {t.readerTitles[lv.title]}
         </p>
       </header>
-      <section className="book-summary" aria-label={t.discovered}>
-        <p className="book-count">
-          <span>{t.discovered}</span>
-          <strong>{t.ofTotal(stats.found, stats.total)}</strong>
-        </p>
-        <Progress value={stats.found} max={stats.total} />
-        <p className="book-sub">{t.toNextLevel(lv.missing)}</p>
-        {nextCoins > 0 && stats.found < stats.total && (
-          <p className="book-next">
-            <CoinIcon size={16} /> {t.nextReward(next - stats.found, nextCoins)}
+      <div className="book-scroll">
+        <section className="book-summary" aria-label={t.discovered}>
+          <p className="book-count">
+            <span>{t.discovered}</span>
+            <strong>{t.ofTotal(stats.found, stats.total)}</strong>
           </p>
-        )}
-        {!stats.found && <p className="book-sub">{t.empty}</p>}
-      </section>
-      <RewardList rewards={pending} found={stats.found} />
-      <section className="book-collections" aria-label={t.collectionsTitle}>
-        <h2>{t.collectionsTitle}</h2>
-        <ul>
-          {stats.collections.map((c) => (
-            <li key={c.id}>
-              <Link
-                to={`/livro/${c.id}`}
-                className={`book-col ${c.completed ? "done" : ""}`}
-              >
-                <CollectionIcon id={c.id} />
-                <span className="book-col-text">
-                  <strong>{t.collections[c.id] ?? c.id}</strong>
-                  <small>
-                    {t.ofTotal(c.found, c.total)}
-                    {c.completed && <em> · {t.completed}</em>}
-                  </small>
-                  <Progress value={c.found} max={c.total} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-      {stats.others.length > 0 && (
-        <section className="book-others" aria-label={t.others}>
-          <h2>{t.others}</h2>
-          <p className="book-sub">{t.othersHint}</p>
-          <p className="book-others-list">{stats.others.join(" · ")}</p>
+          <Progress value={stats.found} max={stats.total} />
+          <p className="book-sub">{t.toNextLevel(lv.missing)}</p>
+          {nextCoins > 0 && stats.found < stats.total && (
+            <p className="book-next">
+              <CoinIcon size={16} />{" "}
+              {t.nextReward(next - stats.found, nextCoins)}
+            </p>
+          )}
+          {!stats.found && <p className="book-sub">{t.empty}</p>}
         </section>
-      )}
+        <RewardList rewards={pending} found={stats.found} />
+        <section className="book-collections" aria-label={t.collectionsTitle}>
+          <h2>{t.collectionsTitle}</h2>
+          <ul>
+            {stats.collections.map((c) => (
+              <li key={c.id}>
+                <Link
+                  to={`/livro/${c.id}`}
+                  className={`book-col ${c.completed ? "done" : ""}`}
+                >
+                  <CollectionIcon id={c.id} />
+                  <span className="book-col-text">
+                    <strong>{t.collections[c.id] ?? c.id}</strong>
+                    <small>
+                      {t.ofTotal(c.found, c.total)}
+                      {c.completed && <em> · {t.completed}</em>}
+                    </small>
+                    <Progress value={c.found} max={c.total} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {stats.others.length > 0 && (
+          <section className="book-others" aria-label={t.others}>
+            <h2>{t.others}</h2>
+            <p className="book-sub">{t.othersHint}</p>
+            <p className="book-others-list">{stats.others.join(" · ")}</p>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
@@ -314,13 +320,17 @@ export function BookCollectionPage() {
         ))}
         {!filtering &&
           shown.length <= limit &&
-          data.hidden.slice(0, Math.max(0, limit - shown.length)).map((n, i) => (
-            <li key={`h${i}`}>
-              <span className="book-word hidden" aria-label={t.hidden(n)}>
-                <strong aria-hidden="true">{"?".repeat(n).split("").join(" ")}</strong>
-              </span>
-            </li>
-          ))}
+          data.hidden
+            .slice(0, Math.max(0, limit - shown.length))
+            .map((n, i) => (
+              <li key={`h${i}`}>
+                <span className="book-word hidden" aria-label={t.hidden(n)}>
+                  <strong aria-hidden="true">
+                    {"?".repeat(n).split("").join(" ")}
+                  </strong>
+                </span>
+              </li>
+            ))}
       </ul>
       {filtering && !shown.length && <p className="book-sub">{t.noMatch}</p>}
       {(filtering ? shown.length : data.all.length) > limit && (
@@ -378,7 +388,13 @@ function WordSheet({
   onClose: () => void;
 }) {
   const where = whereFound(src);
-  const date = day > 0 ? new Date(`${dayDate(day)}T12:00:00`).toLocaleDateString(lang(), { day: "2-digit", month: "2-digit" }) : "";
+  const date =
+    day > 0
+      ? new Date(`${dayDate(day)}T12:00:00`).toLocaleDateString(lang(), {
+          day: "2-digit",
+          month: "2-digit",
+        })
+      : "";
   return (
     <BottomSheet title={word} onClose={onClose} className="book-sheet">
       <div className="book-sheet-head">
@@ -410,4 +426,3 @@ function WordSheet({
     </BottomSheet>
   );
 }
-

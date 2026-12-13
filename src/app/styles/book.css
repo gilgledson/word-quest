@@ -544,3 +544,35 @@
   color: #2a1a05;
   font-weight: 700;
 }
+
+/* Tela principal: capa, título e nível fixos; só o conteúdo abaixo rola. */
+.book-page.book-main {
+  flex: 1 1 auto;
+  align-self: stretch;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.book-scroll {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  padding: 2px 2px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Some suavemente ao passar por baixo do título. */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+}
+/* Telas do livro: o conteúdo rola por baixo do menu flutuante de baixo
+   (sem a reserva de 100px do .app-secondary; o espaço vai para dentro da rolagem). */
+.app-secondary:has(.book-page) {
+  padding-bottom: 0;
+}
+.app-secondary:has(.book-page) .book-page:not(.book-main),
+.book-scroll {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+}
