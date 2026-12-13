@@ -18,6 +18,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { keepLiveApp } from "./lib/live-app.mjs";
+import { keepLiveParts } from "./lib/live-parts.mjs";
 
 const root = path.resolve(
   path.dirname(
@@ -151,6 +152,31 @@ if (!args.includes("--deploy")) {
     "Sem --deploy: nada foi publicado (arquivos em content/hosting/app).",
   );
   process.exit(0);
+}
+// 6. As partes do conteúdo em vigor também vão no deploy (ver scripts/lib/live-parts.mjs).
+const CONTENT_LANGS = ["pt", "es", "en"];
+try {
+  const kept = await keepLiveParts({
+    host: HOST,
+    hostingDir: path.join(root, "content", "hosting"),
+    langs: CONTENT_LANGS,
+  });
+  const missing = CONTENT_LANGS.filter((l) => !(l in kept));
+  console.log(
+    `Partes do conteúdo mantidas: ${
+      Object.entries(kept)
+        .map(([l, v]) => `${l} v${v}`)
+        .join(", ") || "nenhuma"
+    }.`,
+  );
+  if (missing.length)
+    console.warn(
+      `⚠ Sem partes no ar para ${missing.join(", ")}: esses idiomas baixam do banco até o próximo publish-content.`,
+    );
+} catch (e) {
+  fail(
+    `Sem as partes do conteúdo em vigor; nada foi publicado (${e.message}).`,
+  );
 }
 try {
   // Versão fixa do CLI: a mesma aqui e no GitHub Actions. Lá a credencial vem da conta de
