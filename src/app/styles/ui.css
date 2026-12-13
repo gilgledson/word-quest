@@ -183,12 +183,17 @@ main:has(> .page-scroll) > :not(.page-scroll) {
 }
 /* Encostada no fim da tela (sem os 12px de folga embaixo); só a área segura do sistema fica. */
 .game-tabbar.game-tabbar {
-  padding-bottom: env(safe-area-inset-bottom);
+  padding: 0;
 }
+/* Barra na largura toda, presa embaixo: sem margens laterais nem folga; a área segura do
+   sistema fica por dentro da barra (o fundo creme cobre até a borda). */
 .game-tabbar.game-tabbar > ul {
+  max-width: none;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  border-right: 0;
   border-bottom: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-left: 0;
+  border-radius: 22px 22px 0 0;
 }
 .game-tabbar > ul {
   max-width: 680px;
