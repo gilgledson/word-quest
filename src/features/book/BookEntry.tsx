@@ -4,7 +4,6 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen } from "lucide-react";
 import {
   bookStats,
   claimableRewards,
@@ -25,6 +24,9 @@ import { bookEnabled } from "../../services/featureFlags";
 import { lang, type Lang } from "../../i18n";
 import { bookT as t } from "../../i18n/book";
 import "../../app/styles/book-entry.css";
+
+/** Ícone do livro (arte do ChatGPT: docs/referencias/livro/icone-chatgpt.png). */
+const BOOK_ICON = "/art/livro/icone.webp";
 
 /** Catálogo do idioma atual: o que já está em memória ou carregado sob demanda. */
 export function useBookCatalog(l: Lang = lang()) {
@@ -82,7 +84,7 @@ export function BookHomeButton() {
       className="book-home-button"
       aria-label={pending ? `${t.open} · ${t.pending(pending)}` : t.open}
     >
-      <BookOpen size={22} strokeWidth={2.6} aria-hidden="true" />
+      <img src={BOOK_ICON} alt="" width={44} height={44} decoding="async" />
       {pending > 0 && (
         <span className="book-badge" aria-hidden="true">
           {pending}
@@ -103,7 +105,7 @@ export function BookProfileCard() {
   return (
     <Link to="/livro" state={{ from: "perfil" }} className="book-profile-card">
       <span className="book-profile-icon" aria-hidden="true">
-        <BookOpen size={28} strokeWidth={2.4} />
+        <img src={BOOK_ICON} alt="" width={52} height={52} decoding="async" />
       </span>
       <span className="book-profile-text">
         <strong>{t.title}</strong>

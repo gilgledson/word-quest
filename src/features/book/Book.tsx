@@ -7,11 +7,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import {
-  BookOpen,
   CalendarDays,
   ChevronLeft,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { CollectionIcon, RARITY_CLASS, RarityPill } from "./bookIcons";
 import {
@@ -98,13 +96,17 @@ function RewardList({
   );
 }
 
+/** Capa do livro (arte do ChatGPT: docs/referencias/livro/capa-chatgpt.png). */
 function BookCover({ title }: { title: string }) {
   return (
-    <div className="book-cover" aria-hidden="true">
-      <BookOpen size={44} strokeWidth={2.4} />
-      <Sparkles className="book-cover-spark" size={20} />
-      <span className="sr-only">{title}</span>
-    </div>
+    <img
+      className="book-cover"
+      src="/art/livro/capa.webp"
+      alt={title}
+      width={150}
+      height={150}
+      decoding="async"
+    />
   );
 }
 
