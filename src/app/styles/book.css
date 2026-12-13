@@ -1,0 +1,327 @@
+/* Grande Livro das Palavras (features/book/Book.tsx). Capa provisória em CSS até a arte definitiva. */
+.book-page {
+  --book-ink: #3b2a12;
+  --book-paper: #fff8e8;
+  --book-edge: #e2c27a;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4px 2px 24px;
+  color: var(--book-ink);
+}
+.book-status {
+  margin: 24px 0;
+  text-align: center;
+  font-weight: 800;
+}
+.book-head {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.book-head h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  line-height: 1.05;
+  text-shadow:
+    0 3px 0 #6b4512,
+    0 0 3px #6b4512,
+    0 6px 14px #3a250a80;
+}
+.book-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border: 4px solid #f3d27a;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 35%, #a5622a, #6b3a14);
+  box-shadow:
+    inset 0 0 0 3px #c88a3a,
+    0 6px 0 #4a280c,
+    0 10px 22px #2a1a0559;
+  color: #ffe7a3;
+}
+.book-cover-spark {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: #fff3c4;
+}
+.book-title-chip {
+  margin: 0;
+  padding: 4px 16px;
+  border: 3px solid #e9b949;
+  border-radius: 999px;
+  background: linear-gradient(#fff6dc, #f7e2b0);
+  box-shadow: 0 3px 0 #c58f25;
+  color: #4a3416;
+  font-weight: 900;
+}
+.book-summary,
+.book-rewards,
+.book-collections,
+.book-others {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 3px solid var(--book-edge);
+  border-radius: 20px;
+  background: var(--book-paper);
+  box-shadow: 0 5px 14px #2a1d0526;
+}
+.book-page h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+.book-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-weight: 800;
+}
+.book-count strong {
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+.book-sub,
+.book-next {
+  margin: 0;
+  color: #6b5631;
+  font-size: 0.92rem;
+}
+.book-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8a5a00;
+  font-weight: 800;
+}
+.book-rewards ul,
+.book-collections ul,
+.book-words {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.book-rewards li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 800;
+}
+.book-claim {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(#ffd75e, #f2b21c);
+  box-shadow: 0 3px 0 #b97f0a;
+  color: #4a3005;
+  font: inherit;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.book-claimed {
+  margin: 0;
+  color: #2f7a2a;
+  font-weight: 900;
+}
+.book-collections ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.book-col {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 2px solid #ecd6a2;
+  border-radius: 14px;
+  background: #fffdf6;
+  color: inherit;
+  text-decoration: none;
+}
+.book-col strong {
+  overflow: hidden;
+  font-weight: 900;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.book-col small {
+  color: #6b5631;
+  font-weight: 800;
+}
+.book-col.done {
+  border-color: #e9b949;
+  background: linear-gradient(#fff6dc, #fdebc0);
+}
+.book-col.done em {
+  color: #2f7a2a;
+  font-style: normal;
+}
+.book-others-list {
+  margin: 0;
+  font-weight: 800;
+  word-break: break-word;
+}
+.book-col-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.book-col-head h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.5rem, 6.5vw, 2rem);
+  text-shadow:
+    0 3px 0 #6b4512,
+    0 0 3px #6b4512;
+}
+.book-col-head p {
+  margin: 0;
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 1px 2px #3a250a;
+}
+.book-back {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--book-paper);
+  box-shadow: 0 3px 0 #c9a85c;
+  color: var(--book-ink);
+}
+.book-filters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.book-filters button {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border: 2px solid #e2c27a;
+  border-radius: 999px;
+  background: #fffdf6;
+  color: var(--book-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+.book-filters button[aria-pressed="true"] {
+  border-color: #a36a12;
+  background: #f7d77d;
+}
+.book-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 2px solid #e2c27a;
+  border-radius: 14px;
+  background: #fffdf6;
+}
+.book-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  outline: none;
+}
+.book-words {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.book-word {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid #ecd6a2;
+  border-radius: 12px;
+  background: #fffdf6;
+  color: var(--book-ink);
+  font: inherit;
+  text-align: left;
+}
+.book-word strong {
+  overflow: hidden;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.book-word small {
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+.book-word.hidden {
+  border-style: dashed;
+  background: #f4ead4;
+  color: #a08a5d;
+}
+/* Cores das raridades: Comum cinza, Incomum verde, Rara azul, Épica roxa, Lendária dourada. */
+.common small,
+.book-rarity.common {
+  color: #6f7783;
+}
+.uncommon small,
+.book-rarity.uncommon {
+  color: #2f8a3a;
+}
+.rare small,
+.book-rarity.rare {
+  color: #2a6fd6;
+}
+.epic small,
+.book-rarity.epic {
+  color: #8a3fd1;
+}
+.legendary small,
+.book-rarity.legendary {
+  color: #c27c00;
+}
+.book-word.epic {
+  border-color: #c9a2ef;
+}
+.book-word.legendary {
+  border-color: #f0c454;
+  background: linear-gradient(#fffaf0, #fff0c8);
+}
+.book-more {
+  justify-self: center;
+}
+.book-sheet .book-rarity {
+  margin: 0 0 6px;
+  font-weight: 900;
+}
+.book-sheet dl {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+.book-sheet dt {
+  color: #6b5631;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.book-sheet dd {
+  margin: 0 0 6px;
+  font-weight: 800;
+}

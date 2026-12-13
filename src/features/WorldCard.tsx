@@ -11,6 +11,7 @@ import { BT } from "../i18n/builder";
 import { builderEnabled } from "../services/featureFlags";
 import { builderProgress } from "../game/builder/adventure";
 import { BuilderChest } from "./builder/BuilderChest";
+import { BookHomeButton } from "./book/BookEntry";
 import { towerT } from "../i18n/tower";
 import { currentFloor } from "../game/tower";
 
@@ -153,6 +154,7 @@ export function WorldCard({ primary = false }: { primary?: boolean }) {
         : t.continueAdventure;
   return (
     <section className="world-card" aria-labelledby="world-card-title">
+      <BookHomeButton />
       <Link
         className="world-card-art"
         to={world.path}
