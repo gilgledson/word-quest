@@ -144,3 +144,56 @@
   color: #1f5fc2;
   font-weight: 900;
 }
+/* Selo de raridade e ícone de coleção (comuns à tela do livro e ao resultado). */
+.book-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: #ffffffb3;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.book-pill.common { color: #6f7783; }
+.book-pill.uncommon { color: #2f8a3a; background: #e8f6e5; }
+.book-pill.rare { color: #2a6fd6; background: #e6effd; }
+.book-pill.epic { color: #8a3fd1; background: #f1e6fc; }
+.book-pill.legendary { color: #b06f00; background: #fff0c4; }
+.book-col-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.book-result-words {
+  display: grid !important;
+  gap: 6px !important;
+}
+.book-result-words li {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.book-result-words li b {
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.book-result-words .book-col-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+.book-result-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}

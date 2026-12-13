@@ -15,6 +15,8 @@ import {
   type BookGoal,
 } from "../../game/book";
 import { useBookSession } from "./bookSession";
+import { CollectionIcon, RARITY_CLASS, RarityPill } from "./bookIcons";
+import { CoinIcon } from "../../components/CoinIcon";
 import { bookExposure, trackSessionSummary } from "./bookTrack";
 import { track } from "../../services/telemetry";
 import { bookCatalog, loadBookCatalog } from "../../game/bookCatalog";
@@ -122,7 +124,6 @@ function goalText(g: BookGoal | undefined) {
     return t.goalCollection(t.collections[g.collection] ?? g.collection, g.remaining);
   return t.goalLevel(g.remaining, g.level);
 }
-const RARITY_CLASS = ["common", "uncommon", "rare", "epic", "legendary"];
 
 /**
  * Seção do Grande Livro no resultado da partida. Na primeira vez com descobertas, "Suas primeiras
@@ -192,13 +193,19 @@ export function BookResult({
       <ul className="book-result-words">
         {(known.length ? known : words).slice(0, 4).map((w) => (
           <li key={w} className={RARITY_CLASS[cat.words[w]?.[1] ?? 0]}>
-            {w}
-            {cat.words[w] && <em>{t.rarities[cat.words[w][1]]}</em>}
+            {cat.words[w] && (
+              <CollectionIcon id={cat.collections[cat.words[w][0]]} size={18} />
+            )}
+            <b>{w}</b>
+            {cat.words[w] && <RarityPill rarity={cat.words[w][1]} />}
           </li>
         ))}
       </ul>
       <small>{t.newWords(words.length)}</small>
-      <Progress value={found - base} max={next - base} />
+      <span className="book-result-bar">
+        <Progress value={found - base} max={next - base} />
+        <CoinIcon size={20} />
+      </span>
       <small className="book-result-goal">
         {reward ? t.reached(reward.coins) : goalText(goal)}
       </small>

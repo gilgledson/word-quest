@@ -6,7 +6,14 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
-import { BookOpen, ChevronLeft, Search, Sparkles } from "lucide-react";
+import {
+  BookOpen,
+  CalendarDays,
+  ChevronLeft,
+  Search,
+  Sparkles,
+} from "lucide-react";
+import { CollectionIcon, RARITY_CLASS, RarityPill } from "./bookIcons";
 import {
   bookReward,
   bookStats,
@@ -30,7 +37,6 @@ import { bookExposure } from "./bookTrack";
 import { track } from "../../services/telemetry";
 import "../../app/styles/book.css";
 
-const RARITY_CLASS = ["common", "uncommon", "rare", "epic", "legendary"];
 const PAGE = 60;
 
 function rewardLabel(r: BookReward) {
@@ -176,12 +182,15 @@ export function BookPage() {
                 to={`/livro/${c.id}`}
                 className={`book-col ${c.completed ? "done" : ""}`}
               >
-                <strong>{t.collections[c.id] ?? c.id}</strong>
-                <small>
-                  {t.ofTotal(c.found, c.total)}
-                  {c.completed && <em> · {t.completed}</em>}
-                </small>
-                <Progress value={c.found} max={c.total} />
+                <CollectionIcon id={c.id} />
+                <span className="book-col-text">
+                  <strong>{t.collections[c.id] ?? c.id}</strong>
+                  <small>
+                    {t.ofTotal(c.found, c.total)}
+                    {c.completed && <em> · {t.completed}</em>}
+                  </small>
+                  <Progress value={c.found} max={c.total} />
+                </span>
               </Link>
             </li>
           ))}
@@ -296,7 +305,7 @@ export function BookCollectionPage() {
               }}
             >
               <strong>{w}</strong>
-              <small>{t.rarities[e[1]]}</small>
+              <RarityPill rarity={e[1]} />
             </button>
           </li>
         ))}
@@ -325,6 +334,7 @@ export function BookCollectionPage() {
           word={open}
           info={cat.words[open]}
           collection={name}
+          collectionId={colecao}
           day={entry[0]}
           src={entry[1]}
           onClose={() => setOpen(undefined)}
@@ -351,6 +361,7 @@ function WordSheet({
   word,
   info,
   collection,
+  collectionId,
   day,
   src,
   onClose,
@@ -358,6 +369,7 @@ function WordSheet({
   word: string;
   info: [number, number, string];
   collection: string;
+  collectionId: string;
   day: number;
   src: string;
   onClose: () => void;
@@ -366,19 +378,28 @@ function WordSheet({
   const date = day > 0 ? new Date(`${dayDate(day)}T12:00:00`).toLocaleDateString(lang(), { day: "2-digit", month: "2-digit" }) : "";
   return (
     <BottomSheet title={word} onClose={onClose} className="book-sheet">
-      <p className={`book-rarity ${RARITY_CLASS[info[1]]}`}>
-        {t.rarities[info[1]]}
+      <div className="book-sheet-head">
+        <CollectionIcon id={collectionId} size={30} />
+        <div>
+          <RarityPill rarity={info[1]} />
+          <p className="book-sheet-col">
+            {t.collection}: <b>{collection}</b>
+          </p>
+        </div>
+      </div>
+      <p className="book-sheet-clue">
+        <Search size={18} aria-hidden="true" />
+        <span>
+          {t.clue}: <b>{info[2]}</b>
+        </span>
       </p>
-      <dl>
-        <dt>{t.collection}</dt>
-        <dd>{collection}</dd>
-        <dt>{t.clue}</dt>
-        <dd>{info[2]}</dd>
-        <dt>{t.foundIn}</dt>
-        <dd>
+      <p className="book-sheet-found">
+        <CalendarDays size={18} aria-hidden="true" />
+        <span>
+          {t.foundIn}:{" "}
           {day > 0 && where ? t.foundAt(where, date) : t.beforeUpdate}
-        </dd>
-      </dl>
+        </span>
+      </p>
     </BottomSheet>
   );
 }

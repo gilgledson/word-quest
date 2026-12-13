@@ -144,8 +144,10 @@
 }
 .book-col {
   display: grid;
-  gap: 4px;
-  padding: 10px 12px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 9px 9px;
   border: 2px solid #ecd6a2;
   border-radius: 14px;
   background: #fffdf6;
@@ -153,8 +155,20 @@
   text-decoration: none;
 }
 .book-col strong {
+  font-size: clamp(0.82rem, 3.6vw, 0.98rem);
   font-weight: 900;
   line-height: 1.15;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.book-col .book-col-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+.book-col .book-col-icon svg {
+  width: 18px;
+  height: 18px;
 }
 .book-col small {
   color: #6b5631;
@@ -209,9 +223,9 @@
 }
 .book-filters {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
 }
 .book-filters button {
   flex: 0 0 auto;
@@ -335,4 +349,59 @@
 .book-sheet dd {
   margin: 0 0 6px;
   font-weight: 800;
+}
+
+/* Ícones e selos (referência: docs/referencias/livro/telas-livro-chatgpt.png). */
+.book-col-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.book-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.book-sheet-head .book-col-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+.book-sheet-col {
+  margin: 6px 0 0;
+  font-weight: 800;
+}
+.book-sheet-col b {
+  color: #c0722d;
+}
+.book-sheet-clue,
+.book-sheet-found {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+.book-sheet-clue {
+  border: 2px solid #f0d58f;
+  background: #fff4d6;
+}
+.book-sheet-found {
+  color: #4a3a22;
+}
+.book-word {
+  gap: 4px;
+}
+.book-word .book-pill {
+  justify-self: start;
+}
+.book-filters .uncommon { color: #2f8a3a; background: #e8f6e5; border-color: #9fd39a; }
+.book-filters .rare { color: #2a6fd6; background: #e6effd; border-color: #9dbdf0; }
+.book-filters .epic { color: #8a3fd1; background: #f1e6fc; border-color: #c9a2ef; }
+.book-filters .legendary { color: #b06f00; background: #fff0c4; border-color: #f0c454; }
+.book-filters button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #a36a12 inset;
 }
