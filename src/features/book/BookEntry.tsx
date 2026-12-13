@@ -15,6 +15,8 @@ import {
   type BookGoal,
 } from "../../game/book";
 import { useBookSession } from "./bookSession";
+import { bookExposure, trackSessionSummary } from "./bookTrack";
+import { track } from "../../services/telemetry";
 import { bookCatalog, loadBookCatalog } from "../../game/bookCatalog";
 import { usePlayer } from "../../stores/player";
 import { bookEnabled } from "../../services/featureFlags";
@@ -66,10 +68,15 @@ export function Progress({ value, max }: { value: number; max: number }) {
 /** Atalho da tela inicial (no canto da arte do mundo), com selo quando há o que resgatar. */
 export function BookHomeButton() {
   const pending = usePending().length;
-  if (!bookEnabled()) return null;
+  const enabled = bookEnabled();
+  useEffect(() => {
+    if (enabled) bookExposure("home");
+  }, [enabled]);
+  if (!enabled) return null;
   return (
     <Link
       to="/livro"
+      state={{ from: "home" }}
       className="book-home-button"
       aria-label={pending ? `${t.open} · ${t.pending(pending)}` : t.open}
     >
@@ -92,7 +99,7 @@ export function BookProfileCard() {
   if (!bookEnabled() || !stats) return null;
   const lv = readerLevel(stats.found);
   return (
-    <Link to="/livro" className="book-profile-card">
+    <Link to="/livro" state={{ from: "perfil" }} className="book-profile-card">
       <span className="book-profile-icon" aria-hidden="true">
         <BookOpen size={28} strokeWidth={2.4} />
       </span>
@@ -122,7 +129,13 @@ const RARITY_CLASS = ["common", "uncommon", "rare", "epic", "legendary"];
  * descobertas!" com até 4 palavras, a barra até a próxima recompensa e o link para o livro (uma vez
  * só: `book.seen` "onboarding"). Depois, uma linha compacta. Sem descobertas, nada.
  */
-export function BookResult({ sessionKey }: { sessionKey: string }) {
+export function BookResult({
+  sessionKey,
+  mode = "adventure",
+}: {
+  sessionKey: string;
+  mode?: string;
+}) {
   const session = useBookSession();
   const book = usePlayer((s) => s.player.book);
   const update = usePlayer((s) => s.update);
@@ -132,6 +145,20 @@ export function BookResult({ sessionKey }: { sessionKey: string }) {
   // Decide uma vez por resultado se é a apresentação (marcar "visto" não troca a tela aberta).
   const [first] = useState(() => !book?.seen.includes("onboarding"));
   const show = bookEnabled() && words.length > 0 && !!cat;
+  const goalNow = show && cat ? nextBookGoal(book, cat) : undefined;
+  useEffect(() => {
+    if (!show || !cat) return;
+    bookExposure("resultado");
+    trackSessionSummary(sessionKey, mode, words, book, cat);
+    if (goalNow)
+      track("book_next_goal_shown", {
+        kind: goalNow.kind,
+        remaining: goalNow.remaining,
+      });
+    if (first) track("book_onboarding_shown", { mode, count: words.length });
+    // Uma vez por resultado aberto.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [show]);
   useEffect(() => {
     if (!show || !first) return;
     update((p) =>
@@ -146,7 +173,7 @@ export function BookResult({ sessionKey }: { sessionKey: string }) {
   const known = words.filter((w) => cat.words[w]);
   if (!first)
     return (
-      <Link to="/livro" className="book-result compact">
+      <Link to="/livro" state={{ from: "resultado" }} className="book-result compact">
         <span>
           <b>{t.compact(words.length)}</b> {words.slice(0, 3).join(" · ")}
           {words.length > 3 ? " …" : ""}
@@ -175,7 +202,7 @@ export function BookResult({ sessionKey }: { sessionKey: string }) {
       <small className="book-result-goal">
         {reward ? t.reached(reward.coins) : goalText(goal)}
       </small>
-      <Link to="/livro" className="book-result-link">
+      <Link to="/livro" state={{ from: "onboarding" }} className="book-result-link">
         {t.seeBook}
       </Link>
     </section>

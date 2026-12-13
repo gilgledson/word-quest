@@ -12,7 +12,9 @@ import { loadAllTowerStocks, loadBookCatalog } from "../game/bookCatalog";
 import { towerGrid } from "../game/tower";
 import type { Lang } from "../i18n";
 import { usePlayer } from "../stores/player";
-import { reportError } from "./telemetry";
+import { reportError, track } from "./telemetry";
+import { bookUserProps } from "../features/book/bookTrack";
+import { lang } from "../i18n";
 
 function refreshAll(
   book: BookState | undefined,
@@ -65,10 +67,21 @@ export async function syncBook() {
     }
     update((p) => {
       let book = p.book;
-      if (book && migrationDone(book)) book = finalizeMigration(book, cats);
+      if (book && migrationDone(book)) {
+        const had = book.gift;
+        book = finalizeMigration(book, cats);
+        if (!had && book.gift)
+          track("book_migrated", {
+            words: Object.values(book.gift.covers).reduce((a, n) => a + (n ?? 0), 0),
+            coins: book.gift.coins,
+          });
+      }
       book = refreshAll(book, cats);
       return book === p.book ? p : { ...p, book };
     });
+    const cat = cats[lang()];
+    const b = usePlayer.getState().player.book;
+    bookUserProps(cat ? Object.keys(b?.words[cat.lang] ?? {}).filter((w) => cat.words[w]).length : 0);
   } catch (error) {
     reportError(error);
   }

@@ -4,14 +4,15 @@
  * a flag `book` desligada (as rotas voltam para a tela inicial). A arte da capa é provisória
  * (CSS + ícone) até chegar a definitiva.
  */
-import { useMemo, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { BookOpen, ChevronLeft, Search, Sparkles } from "lucide-react";
 import {
   bookReward,
   bookStats,
   claimBookReward,
   dayDate,
+  emptyBook,
   nextCountMilestone,
   readerLevel,
   type BookReward,
@@ -25,6 +26,8 @@ import { coinSource } from "../../services/coinFlow";
 import { lang } from "../../i18n";
 import { bookT as t } from "../../i18n/book";
 import { Progress, useBookCatalog, usePending } from "./BookEntry";
+import { bookExposure } from "./bookTrack";
+import { track } from "../../services/telemetry";
 import "../../app/styles/book.css";
 
 const RARITY_CLASS = ["common", "uncommon", "rare", "epic", "legendary"];
@@ -37,7 +40,14 @@ function rewardLabel(r: BookReward) {
   return r.value === "epic" ? t.rewardEpic : t.rewardLegendary;
 }
 
-function RewardList({ rewards }: { rewards: BookReward[] }) {
+function RewardList({
+  rewards,
+  found,
+}: {
+  rewards: BookReward[];
+  /** Palavras descobertas (o `total` dos eventos do livro). */
+  found: number;
+}) {
   const update = usePlayer((s) => s.update);
   const [done, setDone] = useState<string>();
   if (!rewards.length && !done) return null;
@@ -58,7 +68,18 @@ function RewardList({ rewards }: { rewards: BookReward[] }) {
               className="book-claim"
               onClick={() => {
                 coinSource("livro");
-                update((p) => claimBookReward(p, r.id, bookEnabled()));
+                let paid = false;
+                update((p) => {
+                  const out = claimBookReward(p, r.id, bookEnabled());
+                  paid = out !== p;
+                  return out;
+                });
+                if (paid)
+                  track("book_reward_claimed", {
+                    kind: r.kind,
+                    coins: r.coins,
+                    total: found,
+                  });
                 setDone(t.claimed(r.coins));
               }}
             >
@@ -88,6 +109,30 @@ export function BookPage() {
   const { cat, failed } = useBookCatalog();
   const pending = usePending();
   const stats = useMemo(() => (cat ? bookStats(book, cat) : undefined), [book, cat]);
+  const from = (useLocation().state as { from?: string } | null)?.from ?? "direto";
+  const update = usePlayer((s) => s.update);
+  const ready = enabled && !!stats;
+  useEffect(() => {
+    if (!ready || !stats) return;
+    bookExposure("livro");
+    const first = !usePlayer.getState().player.book?.seen.includes("first_open");
+    const params = {
+      from,
+      total: stats.found,
+      level: readerLevel(stats.found).level,
+      pending: pending.length,
+    };
+    track(first ? "book_first_open" : "book_open", params);
+    if (first)
+      update((p) => {
+        const b = p.book ?? emptyBook();
+        return b.seen.includes("first_open")
+          ? p
+          : { ...p, book: { ...b, seen: [...b.seen, "first_open"].sort() } };
+      });
+    // Uma vez por visita à tela.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
   if (!enabled) return <Navigate to="/" replace />;
   if (!stats || !cat)
     return (
@@ -121,7 +166,7 @@ export function BookPage() {
         )}
         {!stats.found && <p className="book-sub">{t.empty}</p>}
       </section>
-      <RewardList rewards={pending} />
+      <RewardList rewards={pending} found={stats.found} />
       <section className="book-collections" aria-label={t.collectionsTitle}>
         <h2>{t.collectionsTitle}</h2>
         <ul>
@@ -241,7 +286,14 @@ export function BookCollectionPage() {
             <button
               type="button"
               className={`book-word ${RARITY_CLASS[e[1]]}`}
-              onClick={() => setOpen(w)}
+              onClick={() => {
+                setOpen(w);
+                track("book_word_detail_open", {
+                  rarity: e[1],
+                  collection: colecao,
+                  migrated: (book?.words[cat.lang]?.[w]?.[0] ?? 0) === 0,
+                });
+              }}
             >
               <strong>{w}</strong>
               <small>{t.rarities[e[1]]}</small>
