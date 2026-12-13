@@ -18,6 +18,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { keepLiveApp } from "./lib/live-app.mjs";
 import { keepLiveParts } from "./lib/live-parts.mjs";
+import { keepLiveDicts } from "./lib/live-dicts.mjs";
 import { LANG, appData } from "./lib/lang.mjs";
 // O Node roda TypeScript direto: as mesmas partes e impressões digitais que o app confere.
 import {
@@ -42,6 +43,7 @@ const option = (name) => {
 const PROJECT = "wordquest-online";
 const DATABASE = "https://wordquest-online-default-rtdb.firebaseio.com";
 const HOST = "https://wordquest-online.web.app/";
+const DICT_LANGS = ["pt", "es", "en"];
 const read = (file) =>
   JSON.parse(fs.readFileSync(path.join(appData, file), "utf8"));
 /** Nó do banco de cada idioma: o português no `content` de sempre, os outros em `content-<idioma>`. */
@@ -75,6 +77,11 @@ const content = {
   },
   cast: read("opponents.json"),
 };
+// Chaves de recursos, iguais nos três idiomas (content/flags.json). Ex.: { "builder": false }
+// desliga o Construtor de Palavras em todos os aparelhos sem publicar app novo.
+const flagsFile = path.join(root, "content", "flags.json");
+if (fs.existsSync(flagsFile))
+  content.flags = JSON.parse(fs.readFileSync(flagsFile, "utf8"));
 const build = path.join(root, "content", "build");
 fs.mkdirSync(build, { recursive: true });
 const contentFile = path.join(build, `${NODE}.json`);
@@ -177,6 +184,11 @@ try {
   await keepOtherLangs();
 } catch (e) {
   fail(`Sem as partes dos outros idiomas; nada foi publicado (${e.message}).`);
+}
+try {
+  await keepLiveDicts({ host: HOST, hostingDir: partsRoot, langs: DICT_LANGS });
+} catch (e) {
+  fail(`Sem os dicionários do Construtor; nada foi publicado (${e.message}).`);
 }
 const firebase = (...cmd) =>
   execFileSync("npx", ["firebase-tools", ...cmd, "--project", PROJECT], {

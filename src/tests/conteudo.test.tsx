@@ -277,7 +277,11 @@ describe("Conferência do servidor", () => {
 describe("Conteúdo em partes (Hosting, comprimido)", () => {
   const player = structuredClone(initialPlayer);
   it("separar e juntar devolve o mesmo conteúdo", () => {
-    for (const content of [BUNDLED_CONTENT, published(3)]) {
+    for (const content of [
+      BUNDLED_CONTENT,
+      published(3),
+      { ...published(4), flags: { builder: false } },
+    ]) {
       const parts = splitContent(content);
       expect(joinContent(content.schema, content.version, parts)).toEqual(
         content,

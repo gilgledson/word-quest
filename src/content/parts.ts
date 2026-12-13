@@ -53,6 +53,8 @@ export function splitContent(content: GameContent): ContentPart[] {
   for (const [world, group] of variantGroups)
     parts.push([`variants.${world}`, group]);
   for (const theme of casual) parts.push([`casual.${theme.id}`, theme]);
+  // Chaves de recursos (ex.: desligar o Construtor sem app novo). Apps antigos ignoram a parte.
+  if (content.flags) parts.push(["flags", content.flags]);
   return parts;
 }
 
@@ -69,6 +71,7 @@ export function joinContent(
     casual: [],
   } as unknown as Catalog;
   let cast: GameContent["cast"] | undefined;
+  let flags: GameContent["flags"] | undefined;
   for (const [id, data] of parts) {
     if (id === "worlds") catalog.worlds = data as Catalog["worlds"];
     else if (id === "cast") cast = data as GameContent["cast"];
@@ -78,8 +81,15 @@ export function joinContent(
       catalog.variants = { ...catalog.variants, ...(data as Variants) };
     else if (id.startsWith("casual."))
       catalog.casual = [...catalog.casual, data as Theme];
+    else if (id === "flags") flags = data as GameContent["flags"];
   }
-  return { schema, version, catalog, cast: cast as GameContent["cast"] };
+  return {
+    schema,
+    version,
+    catalog,
+    cast: cast as GameContent["cast"],
+    ...(flags && { flags }),
+  };
 }
 
 /** Impressão digital de uma parte: SHA-256 do texto JSON, 16 primeiros dígitos (hex). */
