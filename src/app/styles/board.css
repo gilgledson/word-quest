@@ -505,6 +505,20 @@
   -webkit-text-stroke-color: #4b1670;
   text-shadow: 0 2px 0 #4b1670;
 }
+/* Grande Livro: "📖 +N" (dourado na Épica, com brilho na Lendária). */
+.score-float.book {
+  font-size: 20px;
+  color: #fff3d0;
+  -webkit-text-stroke-color: #6b3a14;
+  text-shadow: 0 2px 0 #6b3a14;
+}
+.score-float.book.epic {
+  color: #ffd23c;
+}
+.score-float.book.legendary {
+  color: #ffd23c;
+  filter: drop-shadow(0 0 6px #ffe98a);
+}
 .score-float.penalty {
   color: #ff9d9d;
   -webkit-text-stroke-color: #7a1212;

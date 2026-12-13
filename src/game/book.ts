@@ -623,3 +623,33 @@ export function bookStats(
     legendary,
   };
 }
+
+// ---------------------------------------------------------------- próximo objetivo
+
+export type BookGoal =
+  | { kind: "m"; remaining: number; coins: number }
+  | { kind: "c"; collection: string; remaining: number }
+  | { kind: "level"; remaining: number; level: number };
+/**
+ * O objetivo mais próximo, nesta ordem: marco de palavras a até 10; coleção quase completa (≥ 80%
+ * ou até 5 faltando); próximo nível. Nunca devolve "faltam 0" (pula para o seguinte).
+ */
+export function nextBookGoal(
+  book: BookState | undefined,
+  cat: BookCatalog,
+): BookGoal | undefined {
+  const s = bookStats(book, cat);
+  if (s.found >= s.total) return undefined;
+  const m = nextCountMilestone(s.found);
+  const coins = bookReward(`${cat.lang}:m:${m}`)?.coins ?? 0;
+  if (coins > 0 && m - s.found <= 10 && m <= s.total)
+    return { kind: "m", remaining: m - s.found, coins };
+  const near = s.collections
+    .filter((c) => !c.completed && c.found < c.total)
+    .map((c) => ({ c, remaining: c.total - c.found }))
+    .filter(({ c, remaining }) => remaining <= 5 || c.found / c.total >= 0.8)
+    .sort((a, b) => a.remaining - b.remaining || a.c.id.localeCompare(b.c.id))[0];
+  if (near) return { kind: "c", collection: near.c.id, remaining: near.remaining };
+  const lv = readerLevel(s.found);
+  return { kind: "level", remaining: lv.missing, level: lv.level + 1 };
+}
