@@ -19,6 +19,7 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { keepLiveApp } from "./lib/live-app.mjs";
 import { keepLiveParts } from "./lib/live-parts.mjs";
+import { keepLiveDicts } from "./lib/live-dicts.mjs";
 
 const root = path.resolve(
   path.dirname(
@@ -177,6 +178,23 @@ try {
   fail(
     `Sem as partes do conteúdo em vigor; nada foi publicado (${e.message}).`,
   );
+}
+// 7. Os dicionários do Construtor em vigor também (ver scripts/lib/live-dicts.mjs).
+try {
+  const kept = await keepLiveDicts({
+    host: HOST,
+    hostingDir: path.join(root, "content", "hosting"),
+    langs: CONTENT_LANGS,
+  });
+  console.log(
+    `Dicionários do Construtor: ${
+      Object.entries(kept)
+        .map(([l, v]) => `${l} ${v}`)
+        .join(", ") || "nenhum"
+    }.`,
+  );
+} catch (e) {
+  fail(`Sem os dicionários do Construtor; nada foi publicado (${e.message}).`);
 }
 try {
   // Versão fixa do CLI: a mesma aqui e no GitHub Actions. Lá a credencial vem da conta de

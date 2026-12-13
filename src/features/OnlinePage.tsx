@@ -1678,11 +1678,14 @@ function BuilderRoomRedirect({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (mode !== undefined) return;
     let alive = true;
+    // Sem rede o login pode não responder: depois de 4 s segue como sala clássica.
+    const timer = setTimeout(() => alive && setMode(null), 4000);
     void roomMode(code)
       .then((m) => alive && setMode(m))
       .catch(() => alive && setMode(null));
     return () => {
       alive = false;
+      clearTimeout(timer);
     };
   }, [code, mode]);
   if (mode === undefined) return null;

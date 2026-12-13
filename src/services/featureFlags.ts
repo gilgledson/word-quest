@@ -1,12 +1,13 @@
 /**
- * Feature flags. O Construtor de Palavras começa DESLIGADO: só aparece quando o conteúdo publicado
- * diz `flags.builder: true` (liga e desliga sem publicar app novo) ou, num aparelho de teste, com
- * `localStorage["wordquest.builder"] = "1"` (e "0" força desligado).
+ * Feature flags. O Construtor de Palavras está LIGADO desde 13/12/2026 (lançado para todos). A chave
+ * de emergência é o conteúdo publicado: `flags.builder: false` (content/flags.json + publish-content)
+ * desliga sem publicar app novo. Num aparelho de teste, `localStorage["wordquest.builder"]` = "1"
+ * força ligado e "0" força desligado.
  */
 import { contentFlags } from "../content/content";
 
-/** Valor de fábrica do Construtor de Palavras (desligado até o dono autorizar). */
-export const BUILDER_DEFAULT = false;
+/** Valor de fábrica do Construtor de Palavras (lançado para todos em 13/12/2026). */
+export const BUILDER_DEFAULT = true;
 const KEY = "wordquest.builder";
 
 export function builderEnabled(): boolean {
