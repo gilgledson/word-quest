@@ -54,3 +54,8 @@ HELL
 # Revisão de 7/12/2026 (PR #103): morte e ódio
 DIE
 HATE
+
+# Revisão de 13/12/2026 (Grande Livro): pista errada ou imprópria para família
+SIN
+MM
+YE
