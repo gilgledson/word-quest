@@ -57,8 +57,23 @@ const COLLECTION_ICON: Record<string, { Icon: LucideIcon; color: string }> = {
   culture: { Icon: Palette, color: "#b44fc0" },
 };
 
-/** Ícone da coleção num círculo com a cor dela. */
+/** Coleções com ilustração própria (docs/referencias/livro/colecoes-chatgpt.png). */
+const COLLECTION_ART = new Set(Object.keys(COLLECTION_ICON));
+
+/** Ilustração da coleção; coleção nova sem arte cai no ícone com a cor dela. */
 export function CollectionIcon({ id, size = 22 }: { id: string; size?: number }) {
+  if (COLLECTION_ART.has(id)) {
+    return (
+      <img
+        className="book-col-icon art"
+        src={`/art/livro/colecoes/${id}.webp`}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        loading="lazy"
+      />
+    );
+  }
   const { Icon, color } = COLLECTION_ICON[id] ?? { Icon: Package, color: "#8a5a2b" };
   return (
     <span className="book-col-icon" style={{ background: `${color}22`, color }} aria-hidden="true">

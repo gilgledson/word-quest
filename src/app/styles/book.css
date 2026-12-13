@@ -390,3 +390,49 @@
 .book-filters button[aria-pressed="true"] {
   box-shadow: 0 0 0 2px #a36a12 inset;
 }
+
+/* Ilustrações das coleções: sem fundo, um pouco maiores que o ícone. */
+.book-col-icon.art {
+  background: none;
+  object-fit: contain;
+}
+.book-col .book-col-icon.art {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+}
+.book-sheet-head .book-col-icon.art {
+  width: 64px;
+  height: 64px;
+}
+/* Card da coleção: ilustração à esquerda do nome e da contagem; barra embaixo, na largura toda. */
+.book-col {
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-areas: "icon name" "icon count" "bar bar";
+  column-gap: 8px;
+  row-gap: 2px;
+}
+.book-col-text {
+  display: contents;
+}
+.book-col .book-col-icon {
+  grid-area: icon;
+}
+.book-col strong {
+  grid-area: name;
+  align-self: end;
+}
+.book-col small {
+  grid-area: count;
+  align-self: start;
+}
+.book-col .book-progress,
+.book-col > .book-col-text > :last-child {
+  grid-area: bar;
+  margin-top: 4px;
+}
+.book-col-head .book-col-icon.art {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 3px 4px #2a1a0559);
+}

@@ -255,6 +255,7 @@ export function BookCollectionPage() {
         <Link to="/livro" className="book-back" aria-label={t.back}>
           <ChevronLeft size={26} />
         </Link>
+        <CollectionIcon id={colecao} size={30} />
         <div>
           <h1>{name}</h1>
           <p>{t.ofTotal(data.found.length, data.all.length)}</p>

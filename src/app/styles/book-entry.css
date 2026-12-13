@@ -196,3 +196,10 @@
   align-items: center;
   gap: 6px;
 }
+.book-result-words .book-col-icon.art {
+  width: 34px;
+  height: 34px;
+  background: none;
+  border-radius: 0;
+  object-fit: contain;
+}
