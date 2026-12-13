@@ -21,6 +21,7 @@ import { BT } from "../../i18n/builder";
 import { usePlayer } from "../../stores/player";
 import { builderEnabled } from "../../services/featureFlags";
 import { track } from "../../services/telemetry";
+import { builderStarted } from "./builderTelemetry";
 import { casualConfig, customGame, gamePath, saveGame } from "./localGames";
 import { DictionaryGate } from "./DictionaryGate";
 import { useTutorialGate } from "./tutorialGate";
@@ -90,6 +91,7 @@ export function BuilderSetup() {
     );
     update((p) => saveGame(p, key, game));
     track("builder_setup", { solo, size, tiles: total, level, timer });
+    builderStarted({ kind: game.kind, size, tiles: total });
     navigate(gamePath(key));
   };
   if (status.state !== "ready")

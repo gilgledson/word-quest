@@ -32,7 +32,7 @@ import { usePlayer } from "../../stores/player";
 import { builderEnabled } from "../../services/featureFlags";
 import { firebaseUid } from "../../services/firebaseUser";
 import { coinSource } from "../../services/coinFlow";
-import { track } from "../../services/telemetry";
+import { setUserProperty, track } from "../../services/telemetry";
 import {
   actBuilder,
   cancelBuilderGame,
@@ -85,6 +85,7 @@ export function BuilderSearch() {
     void (async () => {
       try {
         track("builder_search", { preset });
+        setUserProperty("builder_player", "sim");
         const found = await findBuilderGame(lang, preset, seatOf(player));
         code = found.code;
         update((p) => withMatch(p, found.code));

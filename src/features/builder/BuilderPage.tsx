@@ -61,6 +61,7 @@ import { buzz } from "../../services/haptics";
 import { celebrate } from "../../services/confetti";
 import { coinSource } from "../../services/coinFlow";
 import { track } from "../../services/telemetry";
+import { builderStarted } from "./builderTelemetry";
 import { builderEnabled } from "../../services/featureFlags";
 import { BagMeter } from "./BagMeter";
 import { BuilderBoard } from "./BuilderBoard";
@@ -122,7 +123,7 @@ function BuilderMatch({
         : newGameFor(gameKey, lang, dict.version);
     if (fresh) {
       update((p) => saveGame(p, gameKey, fresh));
-      track("builder_start", {
+      builderStarted({
         kind: fresh.kind,
         size: fresh.state.config.boardSize,
         tiles: fresh.state.config.totalTiles,
@@ -526,9 +527,9 @@ export function MatchView({
     if (pay.coins > 0) coinSource("partida");
     update((p) => settleGame(p, gameKey));
     track("builder_end", {
-      kind: game.kind,
+      game_kind: game.kind,
       outcome: out,
-      reason: s.endReason ?? "",
+      end_reason: s.endReason ?? "",
       score: s.scores[me],
       // balanceamento: tamanho do tabuleiro × peças (endgame.ts endSummary)
       size: s.config.boardSize,
