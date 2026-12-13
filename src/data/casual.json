@@ -3515,97 +3515,86 @@
           "cols": 8,
           "words": [
             {
-              "id": "panqueca",
-              "clue": "Massa fina",
-              "answer": "PANQUECA",
+              "id": "pimentoes",
+              "clue": "Legumes coloridos",
+              "answer": "PIMENTOES",
               "direction": "vertical",
-              "startRow": 2,
-              "startCol": 3,
-              "clueRow": 1,
-              "clueCol": 3,
+              "startRow": 1,
+              "startCol": 6,
+              "clueRow": 0,
+              "clueCol": 6,
               "arrow": "down"
+            },
+            {
+              "id": "paes",
+              "clue": "Saem do forno",
+              "answer": "PAES",
+              "direction": "horizontal",
+              "startRow": 8,
+              "startCol": 4,
+              "clueRow": 8,
+              "clueCol": 3,
+              "arrow": "right"
             },
             {
               "id": "fatia",
               "clue": "Pedaço de pão",
               "answer": "FATIA",
               "direction": "horizontal",
+              "startRow": 2,
+              "startCol": 3,
+              "clueRow": 2,
+              "clueCol": 2,
+              "arrow": "right"
+            },
+            {
+              "id": "recheio",
+              "clue": "Parte de dentro",
+              "answer": "RECHEIO",
+              "direction": "vertical",
               "startRow": 3,
               "startCol": 2,
-              "clueRow": 3,
-              "clueCol": 1,
-              "arrow": "right"
-            },
-            {
-              "id": "taco",
-              "clue": "Pau da sinuca",
-              "answer": "TACO",
-              "direction": "horizontal",
-              "startRow": 9,
-              "startCol": 2,
-              "clueRow": 9,
-              "clueCol": 1,
-              "arrow": "right"
-            },
-            {
-              "id": "pimentao",
-              "clue": "Legume colorido",
-              "answer": "PIMENTAO",
-              "direction": "vertical",
-              "startRow": 2,
-              "startCol": 5,
-              "clueRow": 1,
-              "clueCol": 5,
+              "clueRow": 2,
+              "clueCol": 2,
               "arrow": "down"
             },
             {
-              "id": "moqueca",
-              "clue": "Ensopado de peixe",
-              "answer": "MOQUECA",
+              "id": "feijoes",
+              "clue": "Grãos de panela",
+              "answer": "FEIJOES",
               "direction": "horizontal",
-              "startRow": 5,
-              "startCol": 1,
-              "clueRow": 5,
-              "clueCol": 0,
-              "arrow": "right"
-            },
-            {
-              "id": "coentro",
-              "clue": "Erva cheirosa",
-              "answer": "COENTRO",
-              "direction": "horizontal",
-              "startRow": 7,
-              "startCol": 1,
-              "clueRow": 7,
-              "clueCol": 0,
-              "arrow": "right"
-            },
-            {
-              "id": "farofa",
-              "clue": "Mandioca torrada",
-              "answer": "FAROFA",
-              "direction": "vertical",
               "startRow": 4,
-              "startCol": 7,
-              "clueRow": 3,
-              "clueCol": 7,
-              "arrow": "down"
-            },
-            {
-              "id": "hortela",
-              "clue": "Folha do chá",
-              "answer": "HORTELA",
-              "direction": "horizontal",
-              "startRow": 0,
               "startCol": 1,
-              "clueRow": 0,
+              "clueRow": 4,
               "clueCol": 0,
               "arrow": "right"
             },
             {
-              "id": "jaca",
-              "clue": "Fruta gigante",
-              "answer": "JACA",
+              "id": "doce",
+              "clue": "Pudim ou bolo",
+              "answer": "DOCE",
+              "direction": "vertical",
+              "startRow": 5,
+              "startCol": 0,
+              "clueRow": 4,
+              "clueCol": 0,
+              "arrow": "down"
+            },
+            {
+              "id": "papa",
+              "clue": "Comida mole",
+              "answer": "PAPA",
+              "direction": "vertical",
+              "startRow": 6,
+              "startCol": 4,
+              "clueRow": 5,
+              "clueCol": 4,
+              "arrow": "down"
+            },
+            {
+              "id": "mel",
+              "clue": "Abelha faz",
+              "answer": "MEL",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
@@ -3614,15 +3603,37 @@
               "arrow": "down"
             },
             {
-              "id": "maca",
-              "clue": "Fruta de Adão",
-              "answer": "MACA",
-              "direction": "vertical",
-              "startRow": 5,
+              "id": "alhos",
+              "clue": "Temperos fortes",
+              "answer": "ALHOS",
+              "direction": "horizontal",
+              "startRow": 0,
               "startCol": 1,
-              "clueRow": 4,
-              "clueCol": 1,
-              "arrow": "down"
+              "clueRow": 0,
+              "clueCol": 0,
+              "arrow": "right"
+            },
+            {
+              "id": "pate",
+              "clue": "Creme de fígado",
+              "answer": "PATE",
+              "direction": "horizontal",
+              "startRow": 6,
+              "startCol": 4,
+              "clueRow": 6,
+              "clueCol": 3,
+              "arrow": "right"
+            },
+            {
+              "id": "sopa",
+              "clue": "Caldo quente",
+              "answer": "SOPA",
+              "direction": "horizontal",
+              "startRow": 9,
+              "startCol": 1,
+              "clueRow": 9,
+              "clueCol": 0,
+              "arrow": "right"
             }
           ]
         },
@@ -4050,9 +4061,9 @@
               "arrow": "right"
             },
             {
-              "id": "maca",
-              "clue": "Fruta de Adão",
-              "answer": "MACA",
+              "id": "bala",
+              "clue": "Doce de pacote",
+              "answer": "BALA",
               "direction": "vertical",
               "startRow": 6,
               "startCol": 1,
@@ -4724,9 +4735,9 @@
           "cols": 6,
           "words": [
             {
-              "id": "menu",
-              "clue": "Cardápio",
-              "answer": "MENU",
+              "id": "caju",
+              "clue": "Fruta com castanha",
+              "answer": "CAJU",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
@@ -4779,9 +4790,9 @@
               "arrow": "right"
             },
             {
-              "id": "maca",
-              "clue": "Fruta de Adão",
-              "answer": "MACA",
+              "id": "cana",
+              "clue": "Dá a garapa",
+              "answer": "CANA",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
@@ -5148,9 +5159,9 @@
               "arrow": "down"
             },
             {
-              "id": "almoco",
-              "clue": "Prato do meio-dia",
-              "answer": "ALMOCO",
+              "id": "assado",
+              "clue": "Feito no forno",
+              "answer": "ASSADO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 2,
@@ -5181,9 +5192,9 @@
               "arrow": "down"
             },
             {
-              "id": "maca",
-              "clue": "Fruta de Adão",
-              "answer": "MACA",
+              "id": "soda",
+              "clue": "Bebida com gás",
+              "answer": "SODA",
               "direction": "horizontal",
               "startRow": 3,
               "startCol": 2,
@@ -5430,9 +5441,9 @@
           "cols": 6,
           "words": [
             {
-              "id": "moela",
-              "clue": "Parte da galinha",
-              "answer": "MOELA",
+              "id": "aveia",
+              "clue": "Cereal de mingau",
+              "answer": "AVEIA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
@@ -5485,9 +5496,9 @@
               "arrow": "down"
             },
             {
-              "id": "maca",
-              "clue": "Fruta de Adão",
-              "answer": "MACA",
+              "id": "agua",
+              "clue": "Cai da chuva",
+              "answer": "AGUA",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
@@ -5704,9 +5715,9 @@
               "arrow": "right"
             },
             {
-              "id": "maca",
-              "clue": "Fruta de Adão",
-              "answer": "MACA",
+              "id": "bala",
+              "clue": "Doce de pacote",
+              "answer": "BALA",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 2,
@@ -5715,9 +5726,9 @@
               "arrow": "down"
             },
             {
-              "id": "roma",
-              "clue": "Fruta de grãos",
-              "answer": "ROMA",
+              "id": "agua",
+              "clue": "Cai da chuva",
+              "answer": "AGUA",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 3,
@@ -6211,9 +6222,9 @@
               "arrow": "right"
             },
             {
-              "id": "maca",
-              "clue": "Fruta de Adão",
-              "answer": "MACA",
+              "id": "erva",
+              "clue": "Tempero fresco",
+              "answer": "ERVA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 5,
@@ -6222,9 +6233,9 @@
               "arrow": "down"
             },
             {
-              "id": "salames",
-              "clue": "Embutidos curados",
-              "answer": "SALAMES",
+              "id": "pasteis",
+              "clue": "Salgados fritos",
+              "answer": "PASTEIS",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 1,
@@ -6572,9 +6583,9 @@
               "arrow": "down"
             },
             {
-              "id": "roma",
-              "clue": "Fruta de grãos",
-              "answer": "ROMA",
+              "id": "bolo",
+              "clue": "Doce de festa",
+              "answer": "BOLO",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 4,

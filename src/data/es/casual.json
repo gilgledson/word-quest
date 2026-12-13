@@ -639,20 +639,42 @@
           "cols": 8,
           "words": [
             {
-              "id": "pollito",
-              "clue": "Pío pío",
-              "answer": "POLLITO",
+              "id": "tortuga",
+              "clue": "Lleva caparazón",
+              "answer": "TORTUGA",
               "direction": "horizontal",
-              "startRow": 3,
+              "startRow": 4,
               "startCol": 1,
-              "clueRow": 3,
+              "clueRow": 4,
               "clueCol": 0,
               "arrow": "right"
             },
             {
-              "id": "oso",
-              "clue": "Hiberna",
-              "answer": "OSO",
+              "id": "rana",
+              "clue": "Hace croac",
+              "answer": "RANA",
+              "direction": "vertical",
+              "startRow": 4,
+              "startCol": 3,
+              "clueRow": 3,
+              "clueCol": 3,
+              "arrow": "down"
+            },
+            {
+              "id": "llama",
+              "clue": "Animal andino",
+              "answer": "LLAMA",
+              "direction": "vertical",
+              "startRow": 5,
+              "startCol": 0,
+              "clueRow": 4,
+              "clueCol": 0,
+              "arrow": "down"
+            },
+            {
+              "id": "toro",
+              "clue": "Macho bovino",
+              "answer": "TORO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 2,
@@ -661,9 +683,20 @@
               "arrow": "down"
             },
             {
-              "id": "piojo",
-              "clue": "Vive en el pelo",
-              "answer": "PIOJO",
+              "id": "orca",
+              "clue": "Delfín gigante",
+              "answer": "ORCA",
+              "direction": "horizontal",
+              "startRow": 2,
+              "startCol": 2,
+              "clueRow": 2,
+              "clueCol": 1,
+              "arrow": "right"
+            },
+            {
+              "id": "piton",
+              "clue": "Gran serpiente",
+              "answer": "PITON",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
@@ -672,75 +705,20 @@
               "arrow": "right"
             },
             {
-              "id": "piraña",
-              "clue": "Pez dientón",
-              "answer": "PIRAÑA",
+              "id": "raton",
+              "clue": "Come queso",
+              "answer": "RATON",
               "direction": "vertical",
-              "startRow": 4,
-              "startCol": 0,
-              "clueRow": 3,
-              "clueCol": 0,
-              "arrow": "down"
-            },
-            {
-              "id": "cisne",
-              "clue": "Ave elegante",
-              "answer": "CISNE",
-              "direction": "vertical",
-              "startRow": 2,
-              "startCol": 5,
-              "clueRow": 1,
-              "clueCol": 5,
-              "arrow": "down"
-            },
-            {
-              "id": "leona",
-              "clue": "Caza para todos",
-              "answer": "LEONA",
-              "direction": "horizontal",
-              "startRow": 5,
-              "startCol": 2,
-              "clueRow": 5,
-              "clueCol": 1,
-              "arrow": "right"
-            },
-            {
-              "id": "llama",
-              "clue": "Animal andino",
-              "answer": "LLAMA",
-              "direction": "vertical",
-              "startRow": 5,
-              "startCol": 2,
-              "clueRow": 4,
-              "clueCol": 2,
-              "arrow": "down"
-            },
-            {
-              "id": "antena",
-              "clue": "Sensor de insecto",
-              "answer": "ANTENA",
-              "direction": "horizontal",
-              "startRow": 9,
-              "startCol": 2,
-              "clueRow": 9,
-              "clueCol": 1,
-              "arrow": "right"
-            },
-            {
-              "id": "puma",
-              "clue": "Felino de América",
-              "answer": "PUMA",
-              "direction": "vertical",
-              "startRow": 6,
+              "startRow": 3,
               "startCol": 7,
-              "clueRow": 5,
+              "clueRow": 2,
               "clueCol": 7,
               "arrow": "down"
             },
             {
-              "id": "ave",
-              "clue": "Animal con alas",
-              "answer": "AVE",
+              "id": "salmon",
+              "clue": "Remonta ríos",
+              "answer": "SALMON",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 2,
@@ -749,14 +727,36 @@
               "arrow": "right"
             },
             {
-              "id": "boa",
-              "clue": "Serpiente grande",
-              "answer": "BOA",
+              "id": "abeja",
+              "clue": "Hace miel",
+              "answer": "ABEJA",
+              "direction": "horizontal",
+              "startRow": 9,
+              "startCol": 2,
+              "clueRow": 9,
+              "clueCol": 1,
+              "arrow": "right"
+            },
+            {
+              "id": "atun",
+              "clue": "Pez grande",
+              "answer": "ATUN",
               "direction": "vertical",
               "startRow": 2,
-              "startCol": 7,
+              "startCol": 5,
               "clueRow": 1,
-              "clueCol": 7,
+              "clueCol": 5,
+              "arrow": "down"
+            },
+            {
+              "id": "oso",
+              "clue": "Hiberna",
+              "answer": "OSO",
+              "direction": "vertical",
+              "startRow": 1,
+              "startCol": 0,
+              "clueRow": 0,
+              "clueCol": 0,
               "arrow": "down"
             }
           ]
@@ -1710,9 +1710,9 @@
               "arrow": "down"
             },
             {
-              "id": "lobo",
-              "clue": "Aúlla",
-              "answer": "LOBO",
+              "id": "foca",
+              "clue": "Mamífero polar",
+              "answer": "FOCA",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 2,
@@ -1721,9 +1721,9 @@
               "arrow": "right"
             },
             {
-              "id": "leona",
-              "clue": "Caza para todos",
-              "answer": "LEONA",
+              "id": "llama",
+              "clue": "Animal andino",
+              "answer": "LLAMA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 5,
@@ -3056,9 +3056,9 @@
               "arrow": "down"
             },
             {
-              "id": "leona",
-              "clue": "Caza para todos",
-              "answer": "LEONA",
+              "id": "araña",
+              "clue": "Teje su red",
+              "answer": "ARAÑA",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 3,
@@ -3067,9 +3067,9 @@
               "arrow": "right"
             },
             {
-              "id": "pavo",
-              "clue": "Ave de fiesta",
-              "answer": "PAVO",
+              "id": "pata",
+              "clue": "Pie animal",
+              "answer": "PATA",
               "direction": "vertical",
               "startRow": 4,
               "startCol": 5,

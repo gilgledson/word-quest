@@ -42,3 +42,7 @@ AGUIJON
 # Revisão de 7/12/2026 (PR #103): sentido ofensivo ou duplo sentido
 LOCO
 PECHUGA
+
+# Revisão de 13/12/2026 (Grande Livro): pista errada ou imprópria para família
+EX
+LEONA
