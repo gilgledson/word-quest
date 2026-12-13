@@ -256,92 +256,96 @@ export function BookCollectionPage() {
   const name = t.collections[colecao] ?? colecao;
   const entry = open ? book?.words[cat.lang]?.[open] : undefined;
   return (
-    <div className="book-page">
-      <header className="book-col-head">
-        <Link to="/livro" className="book-back" aria-label={t.back}>
-          <ChevronLeft size={26} />
-        </Link>
-        <CollectionIcon id={colecao} size={30} />
-        <div>
-          <h1>{name}</h1>
-          <p>{t.ofTotal(data.found.length, data.all.length)}</p>
-        </div>
-      </header>
-      <Progress value={data.found.length} max={data.all.length} />
-      <div className="book-filters" role="group" aria-label={t.rarity}>
-        <button
-          type="button"
-          aria-pressed={rarity === null}
-          onClick={() => setRarity(null)}
-        >
-          {t.all}
-        </button>
-        {t.rarities.map((r, i) => (
+    <div className="book-page book-main">
+      <div className="book-top">
+        <header className="book-col-head">
+          <Link to="/livro" className="book-back" aria-label={t.back}>
+            <ChevronLeft size={26} />
+          </Link>
+          <CollectionIcon id={colecao} size={30} />
+          <div>
+            <h1>{name}</h1>
+            <p>{t.ofTotal(data.found.length, data.all.length)}</p>
+          </div>
+        </header>
+        <Progress value={data.found.length} max={data.all.length} />
+        <div className="book-filters" role="group" aria-label={t.rarity}>
           <button
-            key={r}
             type="button"
-            className={RARITY_CLASS[i]}
-            aria-pressed={rarity === i}
-            onClick={() => setRarity(rarity === i ? null : i)}
+            aria-pressed={rarity === null}
+            onClick={() => setRarity(null)}
           >
-            {r}
+            {t.all}
           </button>
-        ))}
-      </div>
-      <label className="book-search">
-        <Search size={18} aria-hidden="true" />
-        <input
-          type="search"
-          value={query}
-          placeholder={t.search}
-          aria-label={t.search}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </label>
-      <ul className="book-words">
-        {shown.slice(0, limit).map(([w, e]) => (
-          <li key={w}>
+          {t.rarities.map((r, i) => (
             <button
+              key={r}
               type="button"
-              className={`book-word ${RARITY_CLASS[e[1]]}`}
-              onClick={() => {
-                setOpen(w);
-                track("book_word_detail_open", {
-                  rarity: e[1],
-                  collection: colecao,
-                  migrated: (book?.words[cat.lang]?.[w]?.[0] ?? 0) === 0,
-                });
-              }}
+              className={RARITY_CLASS[i]}
+              aria-pressed={rarity === i}
+              onClick={() => setRarity(rarity === i ? null : i)}
             >
-              <strong>{w}</strong>
-              <RarityPill rarity={e[1]} />
+              {r}
             </button>
-          </li>
-        ))}
-        {!filtering &&
-          shown.length <= limit &&
-          data.hidden
-            .slice(0, Math.max(0, limit - shown.length))
-            .map((n, i) => (
-              <li key={`h${i}`}>
-                <span className="book-word hidden" aria-label={t.hidden(n)}>
-                  <strong aria-hidden="true">
-                    {"?".repeat(n).split("").join(" ")}
-                  </strong>
-                </span>
-              </li>
-            ))}
-      </ul>
-      {filtering && !shown.length && <p className="book-sub">{t.noMatch}</p>}
-      {(filtering ? shown.length : data.all.length) > limit && (
-        <button
-          type="button"
-          className="book-more"
-          onClick={() => setLimit(limit + PAGE)}
-        >
-          {t.showMore}
-        </button>
-      )}
+          ))}
+        </div>
+        <label className="book-search">
+          <Search size={18} aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            placeholder={t.search}
+            aria-label={t.search}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+      </div>
+      <div className="book-scroll">
+        <ul className="book-words">
+          {shown.slice(0, limit).map(([w, e]) => (
+            <li key={w}>
+              <button
+                type="button"
+                className={`book-word ${RARITY_CLASS[e[1]]}`}
+                onClick={() => {
+                  setOpen(w);
+                  track("book_word_detail_open", {
+                    rarity: e[1],
+                    collection: colecao,
+                    migrated: (book?.words[cat.lang]?.[w]?.[0] ?? 0) === 0,
+                  });
+                }}
+              >
+                <strong>{w}</strong>
+                <RarityPill rarity={e[1]} />
+              </button>
+            </li>
+          ))}
+          {!filtering &&
+            shown.length <= limit &&
+            data.hidden
+              .slice(0, Math.max(0, limit - shown.length))
+              .map((n, i) => (
+                <li key={`h${i}`}>
+                  <span className="book-word hidden" aria-label={t.hidden(n)}>
+                    <strong aria-hidden="true">
+                      {"?".repeat(n).split("").join(" ")}
+                    </strong>
+                  </span>
+                </li>
+              ))}
+        </ul>
+        {filtering && !shown.length && <p className="book-sub">{t.noMatch}</p>}
+        {(filtering ? shown.length : data.all.length) > limit && (
+          <button
+            type="button"
+            className="book-more"
+            onClick={() => setLimit(limit + PAGE)}
+          >
+            {t.showMore}
+          </button>
+        )}
+      </div>
       {open && entry && (
         <WordSheet
           word={open}

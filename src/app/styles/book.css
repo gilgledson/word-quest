@@ -576,3 +576,8 @@
 .book-scroll {
   padding-bottom: calc(112px + env(safe-area-inset-bottom));
 }
+/* Coleção: cabeçalho, barra, filtros e busca fixos; só as palavras rolam. */
+.book-top {
+  display: grid;
+  gap: 12px;
+}
