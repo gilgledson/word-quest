@@ -567,14 +567,12 @@
   /* Some suavemente ao passar por baixo do título. */
   mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
 }
-/* Telas do livro: o conteúdo rola por baixo do menu flutuante de baixo
-   (sem a reserva de 100px do .app-secondary; o espaço vai para dentro da rolagem). */
-.app-secondary:has(.book-page) {
+/* Telas do livro: a área própria de rolagem termina com a folga do menu. */
+.app-secondary > main:has(> .book-main) {
   padding-bottom: 0;
 }
-.app-secondary:has(.book-page) .book-page:not(.book-main),
 .book-scroll {
-  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  padding-bottom: var(--tabbar-space);
 }
 /* Coleção: cabeçalho, barra, filtros e busca fixos; só as palavras rolam. */
 .book-top {

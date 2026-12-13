@@ -1,3 +1,8 @@
+/* Altura do menu de baixo (barra presa na borda, ~72px) + folga de 16px; usada como espaço no
+   fim de toda rolagem para o último item não ficar escondido atrás do menu. */
+:root {
+  --tabbar-space: calc(88px + env(safe-area-inset-bottom));
+}
 /* Phone is the base layout. Wider screens progressively add breathing room. */
 .app {
   position: relative;
@@ -6,7 +11,7 @@
   max-width: 760px;
   min-height: 100dvh;
   margin-inline: auto;
-  padding: 0 16px calc(112px + env(safe-area-inset-bottom));
+  padding: 0 16px var(--tabbar-space);
   background: #f5f7ee;
   overflow-wrap: anywhere;
   box-shadow: 0 0 70px #24365712;
