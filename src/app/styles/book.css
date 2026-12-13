@@ -436,3 +436,111 @@
   height: 64px;
   filter: drop-shadow(0 3px 4px #2a1a0559);
 }
+
+/* Folha da palavra no estilo da referência (docs/referencias/livro/telas-livro-chatgpt.png):
+   ilustração grande, palavra em destaque, selo maior, fechar no canto. */
+.book-sheet {
+  position: relative;
+  padding-top: 10px;
+}
+.book-sheet .bottom-sheet-head {
+  min-height: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+.book-sheet .bottom-sheet-head h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.book-sheet .bottom-sheet-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 1;
+  border: 2px solid #f0d27a;
+  background: #fffaf0;
+  box-shadow: 0 2px 0 #e2c88a;
+}
+.book-sheet .book-sheet-head {
+  gap: 16px;
+  margin: 4px 0 14px;
+  padding-right: 40px;
+}
+.book-sheet .book-sheet-head .book-col-icon.art {
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 6px 8px #2a1a0540);
+}
+.book-sheet-word {
+  margin: 0 0 6px;
+  color: #3a2410;
+  font-size: clamp(1.7rem, 8vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.book-sheet .book-pill {
+  gap: 6px;
+  padding: 4px 14px;
+  border: 0;
+  font-size: 1rem;
+  box-shadow: 0 2px 0 #00000026;
+}
+.book-sheet .book-pill svg {
+  width: 16px;
+  height: 16px;
+}
+.book-sheet .book-pill.legendary {
+  background: linear-gradient(#ffe27a, #f5b820);
+  color: #5a3300;
+}
+.book-sheet .book-pill.epic {
+  background: linear-gradient(#e4cbfb, #c59af0);
+  color: #4d1a85;
+}
+.book-sheet .book-pill.rare {
+  background: linear-gradient(#d6e6ff, #a9c8f7);
+  color: #164f9e;
+}
+.book-sheet .book-pill.uncommon {
+  background: linear-gradient(#ddf3d8, #b5e3ac);
+  color: #1f6a2a;
+}
+.book-sheet .book-pill.common {
+  background: #eceef1;
+  color: #4d5560;
+}
+.book-sheet .book-sheet-col {
+  margin-top: 10px;
+  color: #3a2410;
+  font-weight: 600;
+}
+.book-sheet .book-sheet-col b {
+  color: #12264a;
+  font-weight: 900;
+}
+.book-sheet .book-sheet-clue {
+  padding: 12px 14px;
+  border: 2px solid #f0d58f;
+  border-radius: 16px;
+  background: linear-gradient(#fff4d6, #ffeab8);
+  box-shadow: 0 2px 0 #e9cf8c;
+  color: #2a1a05;
+  font-size: 1.05rem;
+}
+.book-sheet .book-sheet-clue svg {
+  color: #a35a12;
+}
+.book-sheet .book-sheet-clue b {
+  font-weight: 900;
+}
+.book-sheet .book-sheet-found {
+  padding: 8px 4px 2px;
+  color: #2a1a05;
+  font-weight: 700;
+}

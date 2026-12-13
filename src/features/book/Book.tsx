@@ -384,6 +384,9 @@ function WordSheet({
       <div className="book-sheet-head">
         <CollectionIcon id={collectionId} size={30} />
         <div>
+          <p className="book-sheet-word" aria-hidden="true">
+            {word}
+          </p>
           <RarityPill rarity={info[1]} />
           <p className="book-sheet-col">
             {t.collection}: <b>{collection}</b>
@@ -399,8 +402,9 @@ function WordSheet({
       <p className="book-sheet-found">
         <CalendarDays size={18} aria-hidden="true" />
         <span>
-          {t.foundIn}:{" "}
-          {day > 0 && where ? t.foundAt(where, date) : t.beforeUpdate}
+          {day > 0 && where
+            ? `${t.foundPrefix(src.slice(0, 1))} ${t.foundAt(where, date)}`
+            : t.beforeUpdate}
         </span>
       </p>
     </BottomSheet>
