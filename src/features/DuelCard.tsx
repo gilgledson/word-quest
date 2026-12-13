@@ -1,4 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { builderEnabled } from "../services/featureFlags";
+import { ModeSheet } from "./builder/ModePicker";
+import { usePlayer } from "../stores/player";
 import { Play, UserPlus } from "lucide-react";
 import { track } from "../services/telemetry";
 import { homeT as t } from "../i18n/screens";
@@ -18,6 +22,9 @@ import { SentChallengesStrip } from "./SentChallenges";
  */
 export function DuelCard({ primary = true }: { primary?: boolean }) {
   const myTurns = useMatchItems().filter((m) => m.state === "yourTurn").length;
+  // Com o Construtor ligado, "Jogar agora" pergunta a modalidade (bottom sheet).
+  const [picking, setPicking] = useState(false);
+  const animated = usePlayer((s) => s.player.animations);
   return (
     <section className="duel-card" aria-label={t.duelTitle}>
       <span className="duel-card-faces" aria-hidden="true">
@@ -62,9 +69,13 @@ export function DuelCard({ primary = true }: { primary?: boolean }) {
               ? `${t.duelTitle}: ${onlineT.yourTurnCount(myTurns)}`
               : t.duelPlayLabel
           }
-          onClick={() =>
-            track("home_duel_card", { action: myTurns ? "turns" : "play" })
-          }
+          onClick={(e) => {
+            track("home_duel_card", { action: myTurns ? "turns" : "play" });
+            if (!myTurns && builderEnabled()) {
+              e.preventDefault();
+              setPicking(true);
+            }
+          }}
         >
           <Play size={20} fill="currentColor" aria-hidden="true" />{" "}
           {myTurns ? `${onlineT.play} (${myTurns})` : t.duelPlay}
@@ -82,6 +93,9 @@ export function DuelCard({ primary = true }: { primary?: boolean }) {
       </span>
       {/* Desafios que o jogador mandou e ainda esperam resposta (abre a lista com "Cancelar"). */}
       <SentChallengesStrip />
+      {picking && (
+        <ModeSheet onClose={() => setPicking(false)} animated={animated} />
+      )}
       {/* Quem já duelou com ele: desafiar de novo ou pedir amizade (busca pelo nome). */}
       <RivalsStrip />
     </section>

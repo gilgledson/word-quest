@@ -1,3 +1,7 @@
+import { BT } from "../i18n/builder";
+import { builderEnabled } from "../services/featureFlags";
+import { roomMode } from "../services/builderOnline";
+import { BuilderChallenge, ModeTabs } from "./builder/ModePicker";
 import { CLARITY_MASK } from "../services/clarity";
 import { canSay, type ChatId, type ChatLine } from "../game/duelChat";
 import {
@@ -24,6 +28,7 @@ import { currentFrame, isFrameId } from "../game/frames";
 import { isPlus } from "../game/premium";
 import {
   Link,
+  Navigate,
   useNavigate,
   useParams,
   useSearchParams,
@@ -421,7 +426,11 @@ function MyMatches() {
           <li key={m.code}>
             <Link
               className={`online-match ${m.state}`}
-              to={`/online/${m.code}`}
+              to={
+                (m.room as { mode?: string }).mode === "builder"
+                  ? `/construtor/online/${m.code}`
+                  : `/online/${m.code}`
+              }
             >
               {m.rival ? (
                 <OpponentAvatar opponent={avatarOf(m.rival.avatar)} size={40} />
@@ -438,7 +447,16 @@ function MyMatches() {
                       ? T.opponent
                       : T.yourFriend}
                 </b>
-                <small>{label(m)}</small>
+                <small>
+                  <span
+                    className={`mode-badge ${(m.room as { mode?: string }).mode === "builder" ? "" : "classic"}`}
+                  >
+                    {(m.room as { mode?: string }).mode === "builder"
+                      ? BT.modeBadge
+                      : BT.classicBadge}
+                  </span>{" "}
+                  {label(m)}
+                </small>
               </span>
               {m.state === "yourTurn" && (
                 <i className="online-match-play">{T.play}</i>
@@ -563,6 +581,10 @@ export function OnlineSetup() {
   // Desafio direto (do perfil de outro jogador): só ele pode entrar na sala.
   const inviteUid = search.get("desafio")?.trim() || undefined;
   const inviteName = (search.get("nome")?.trim() || "?").slice(0, 30);
+  // Desafio direto com o Construtor ligado: escolhe a modalidade antes.
+  const [builderMode, setBuilderMode] = useState(
+    search.get("modo") === "construtor",
+  );
   // Tamanho: começa no médio quando o tema tem (os temas do Casual têm todos). Qualquer tamanho
   // pode ser escolhido; se o tema não tiver aquele, a partida vira Surpresa (com aviso).
   const [board, setBoard] = useState<BoardSize>(() => {
@@ -673,70 +695,77 @@ export function OnlineSetup() {
         <span className="eyebrow">{T.eyebrow}</span>
         <h1>{T.setupMatch}</h1>
       </div>
-      <section className="online-card online-setup" aria-label={T.setupMatch}>
-        <div className="online-versus" aria-hidden="true">
-          <span>
-            <OpponentAvatar opponent={avatarOf(player.avatar)} size={60} />
-            <b {...CLARITY_MASK}>{player.name.trim() || T.you}</b>
-          </span>
-          <i>VS</i>
-          <span>
-            <em>?</em>
-            <b>{inviteUid ? inviteName : T.yourFriend}</b>
-          </span>
-        </div>
-        <p className="online-setup-theme">
-          {T.themeLabel} <b>{themeName}</b>
-          {/* No desafio, trocar o tema passaria pelo lobby e perderia o convidado. */}
-          {!inviteUid && (
-            <>
-              {" "}
-              · <Link to="/online">{T.change}</Link>
-            </>
+      {inviteUid && builderEnabled() && (
+        <ModeTabs builder={builderMode} onChange={setBuilderMode} />
+      )}
+      {inviteUid && builderEnabled() && builderMode ? (
+        <BuilderChallenge invite={{ uid: inviteUid, name: inviteName }} />
+      ) : (
+        <section className="online-card online-setup" aria-label={T.setupMatch}>
+          <div className="online-versus" aria-hidden="true">
+            <span>
+              <OpponentAvatar opponent={avatarOf(player.avatar)} size={60} />
+              <b {...CLARITY_MASK}>{player.name.trim() || T.you}</b>
+            </span>
+            <i>VS</i>
+            <span>
+              <em>?</em>
+              <b>{inviteUid ? inviteName : T.yourFriend}</b>
+            </span>
+          </div>
+          <p className="online-setup-theme">
+            {T.themeLabel} <b>{themeName}</b>
+            {/* No desafio, trocar o tema passaria pelo lobby e perderia o convidado. */}
+            {!inviteUid && (
+              <>
+                {" "}
+                · <Link to="/online">{T.change}</Link>
+              </>
+            )}
+          </p>
+          {temaIA ? (
+            <BoardSizePicker
+              value={boardIA}
+              onChange={(s) => setBoardIA(s as TemaIASize)}
+              only={TEMA_IA_SIZES.map((s) => s.id)}
+            />
+          ) : (
+            <BoardSizePicker value={board} onChange={setBoard} />
           )}
-        </p>
-        {temaIA ? (
-          <BoardSizePicker
-            value={boardIA}
-            onChange={(s) => setBoardIA(s as TemaIASize)}
-            only={TEMA_IA_SIZES.map((s) => s.id)}
+          <Choices
+            title={T.bet}
+            options={BET_OPTIONS}
+            value={bet}
+            label={(v) => (v ? String(v) : T.none)}
+            disabled={(v) => v > player.coins}
+            onChange={setBet}
           />
-        ) : (
-          <BoardSizePicker value={board} onChange={setBoard} />
-        )}
-        <Choices
-          title={T.bet}
-          options={BET_OPTIONS}
-          value={bet}
-          label={(v) => (v ? String(v) : T.none)}
-          disabled={(v) => v > player.coins}
-          onChange={setBet}
-        />
-        <p className="online-hint" role="status">
-          {bet
-            ? T.eachBets(bet, 2 * bet, player.coins)
-            : T.noBetMatch(player.coins)}
-        </p>
-        <button
-          type="button"
-          className="button primary"
-          disabled={busy || bet > player.coins || !!otherLang}
-          onClick={() => void create()}
-        >
-          <Swords size={20} aria-hidden="true" /> {T.createMatch}
-        </button>
-        {otherLang && (
-          <p className="online-error" role="alert">
-            {T.challengeOtherLang(inviteName, T.langName[otherLang])}
+          <p className="online-hint" role="status">
+            {bet
+              ? T.eachBets(bet, 2 * bet, player.coins)
+              : T.noBetMatch(player.coins)}
           </p>
-        )}
-        {error && (
-          <p className="online-error" role="alert">
-            {error}
-          </p>
-        )}
-        <RecaptchaNotice />
-      </section>
+          <button
+            type="button"
+            className="button primary"
+            disabled={busy || bet > player.coins || !!otherLang}
+            onClick={() => void create()}
+          >
+            <Swords size={20} aria-hidden="true" /> {T.createMatch}
+          </button>
+          {otherLang && (
+            <p className="online-error" role="alert">
+              {T.challengeOtherLang(inviteName, T.langName[otherLang])}
+            </p>
+          )}
+          {error && (
+            <p className="online-error" role="alert">
+              {error}
+            </p>
+          )}
+          <RecaptchaNotice />
+        </section>
+      )}
     </>
   );
 }
@@ -1630,10 +1659,36 @@ export function OnlineProfileGate({
 /** Rotas do duelo ao vivo com o pedido de nome e avatar na frente. */
 export function OnlineMatchRoute() {
   return (
-    <OnlineProfileGate joining>
-      <OnlineMatch />
-    </OnlineProfileGate>
+    <BuilderRoomRedirect>
+      <OnlineProfileGate joining>
+        <OnlineMatch />
+      </OnlineProfileGate>
+    </BuilderRoomRedirect>
   );
+}
+/**
+ * Sala do Construtor aberta por um link antigo (/online/<código>: lista, push, desafio): vai para a
+ * tela do Construtor. Sem o módulo ligado, segue o fluxo de sempre.
+ */
+function BuilderRoomRedirect({ children }: { children: React.ReactNode }) {
+  const { code = "" } = useParams();
+  const [mode, setMode] = useState<string | null | undefined>(
+    builderEnabled() ? undefined : null,
+  );
+  useEffect(() => {
+    if (mode !== undefined) return;
+    let alive = true;
+    void roomMode(code)
+      .then((m) => alive && setMode(m))
+      .catch(() => alive && setMode(null));
+    return () => {
+      alive = false;
+    };
+  }, [code, mode]);
+  if (mode === undefined) return null;
+  if (mode === "builder")
+    return <Navigate to={`/construtor/online/${code}`} replace />;
+  return <>{children}</>;
 }
 export function OnlineSearchRoute() {
   return (

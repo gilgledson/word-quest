@@ -3,6 +3,8 @@
  * de amizade e a lista de amigos. Um observador só (no layout) acompanha as três listas no
  * servidor; o sino do topo, a tela de notificações e a aba Amigos leem daqui.
  */
+import { cancelBuilderGame } from "../services/builderOnline";
+import { BT } from "../i18n/builder";
 import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -256,8 +258,11 @@ export function InboxList({ only }: { only?: "requests" }) {
   };
   const declineChallenge = (c: Challenge) =>
     run(c.code, async () => {
-      const backend = await onlineBackend();
-      await backend.decline?.(c.code);
+      if (c.mode === "builder") await cancelBuilderGame(c.code);
+      else {
+        const backend = await onlineBackend();
+        await backend.decline?.(c.code);
+      }
       track("challenge_declined");
       useInbox.setState((s) => ({
         challenges: s.challenges.filter((x) => x.code !== c.code),
@@ -286,12 +291,19 @@ export function InboxList({ only }: { only?: "requests" }) {
           name={c.name}
           avatar={c.avatar}
           frame={c.frame}
-          verb={T.challengeVerb}
+          verb={
+            c.mode === "builder"
+              ? `${T.challengeVerb} · ${BT.modeShort}`
+              : T.challengeVerb
+          }
           label={T.challengeFrom(c.name)}
           acceptLabel={T.acceptOf(c.name)}
           declineLabel={T.declineOf(c.name)}
           accept={{
-            to: `/online/${c.code}`,
+            to:
+              c.mode === "builder"
+                ? `/construtor/online/${c.code}`
+                : `/online/${c.code}`,
             onClick: () => track("challenge_accepted"),
           }}
           onDecline={() => void declineChallenge(c)}

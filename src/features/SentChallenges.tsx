@@ -4,6 +4,7 @@
  * (rosto e nome de quem foi desafiado). Cada um tem "Cancelar",
  * com confirmação. Referência: docs/referencias/desafios-enviados-chatgpt.png.
  */
+import { cancelBuilderGame } from "../services/builderOnline";
 import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -73,8 +74,15 @@ export async function cancelChallenge(
   code: string,
   from: "lista" | "espera" = "lista",
 ): Promise<boolean> {
-  const backend = await onlineBackend();
-  const ok = await backend.withdraw(code);
+  // Desafio do Construtor: quem cancela é a Function (o cliente não escreve nessas salas).
+  const room = useMatches.getState().rooms[code] as { mode?: string } | null;
+  let ok: boolean;
+  if (room?.mode === "builder")
+    ok = await cancelBuilderGame(code).then(
+      () => true,
+      () => false,
+    );
+  else ok = await (await onlineBackend()).withdraw(code);
   if (ok) {
     forget(code, "draw");
     track("room_canceled", { from });

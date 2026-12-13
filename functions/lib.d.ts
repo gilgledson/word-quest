@@ -44,6 +44,9 @@ export interface ChallengeEntry {
   name: string;
   avatar: string;
   frame?: string;
+  /** Desafio do Construtor de Palavras. */
+  mode?: "builder";
+  preset?: string;
   at: number;
 }
 export function challengeIndex(

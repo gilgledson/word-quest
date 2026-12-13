@@ -81,6 +81,19 @@ import {
   weekOf,
 } from "./league.js";
 import { keepAccount } from "./account.js";
+import crypto from "node:crypto";
+import {
+  LOBBY_FRESH_MS,
+  actNode,
+  cancelNode,
+  claimNode,
+  createNode,
+  isPreset,
+  joinNode,
+  mirrorOf,
+  timeoutNode,
+} from "./builderOnline.js";
+import { currentVersion, dictionary } from "./builderDict.js";
 import {
   NO_ADS_ID,
   PACK_COINS,
@@ -202,6 +215,11 @@ export const roomNotices = onValueWritten(
         .ref(`challenges/${index.remove.uid}/${index.remove.code}`)
         .remove();
     notices = notices.filter((n) => n.uid);
+    if (after?.mode === "builder")
+      notices = notices.map((n) => ({
+        ...n,
+        route: `/construtor/online/${n.code}`,
+      }));
     for (const notice of notices) {
       try {
         const sent = await send(notice);
@@ -416,7 +434,18 @@ export const turnSweep = onSchedule("every 60 minutes", async () => {
   for (const [code, room] of Object.entries(rooms)) {
     const action = sweepAction({ ...room, code }, now, remindedRev[code]);
     try {
-      if (action.kind === "timeout" || action.kind === "expire") {
+      if (room.mode === "builder" && action.kind === "timeout") {
+        // Construtor: o prazo é aplicado no nó autoritativo; o espelho segue pelo builderMirror.
+        await sweepBuilder(code);
+      } else if (room.mode === "builder" && action.kind === "expire") {
+        await getDatabase()
+          .ref(`builderGames/${code}`)
+          .transaction((current) => {
+            if (current === null) return null;
+            const r = cancelNode(current, current.meta?.host?.uid);
+            return r.error ? undefined : r.node;
+          });
+      } else if (action.kind === "timeout" || action.kind === "expire") {
         // Na transação: se alguém jogou agora mesmo, não encerra.
         const result = await db.ref(`rooms/${code}`).transaction((current) => {
           // A 1ª chamada costuma vir com null (o Admin SDK ainda não tem a sala em cache): devolver
@@ -446,7 +475,11 @@ export const turnSweep = onSchedule("every 60 minutes", async () => {
         if (!result.snapshot.exists())
           await db.ref(`roomInfo/${code}`).remove();
       } else if (action.kind === "remind") {
-        await send(action.notice);
+        await send(
+          room.mode === "builder"
+            ? { ...action.notice, route: `/construtor/online/${code}` }
+            : action.notice,
+        );
         await db.ref(`reminders/${code}`).set(room.rev ?? 0);
       }
     } catch (error) {
@@ -679,6 +712,221 @@ export const playLink = onCall(
   },
 );
 
+// ---------------------------------------------------------------------------------------------
+// Construtor de Palavras online (plano: docs/planos/construtor-palavras.md). Tudo o que muda uma
+// partida passa por aqui, numa transação sobre `builderGames/{code}` inteiro: o cliente não escreve
+// nada da partida (database.rules.json), só chama estas Functions.
+// ---------------------------------------------------------------------------------------------
+
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const newCode = () =>
+  Array.from(
+    crypto.randomBytes(6),
+    (b) => CODE_CHARS[b % CODE_CHARS.length],
+  ).join("");
+const gameRef = (code) => getDatabase().ref(`builderGames/${code}`);
+const validCode = (code) =>
+  typeof code === "string" && /^[A-Z2-9]{6}$/.test(code);
+
+function needAuth(request) {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "login");
+  return uid;
+}
+function seatFrom(uid, data) {
+  const s = data?.seat ?? {};
+  return {
+    uid,
+    name: String(s.name ?? "").slice(0, 30),
+    avatar: String(s.avatar ?? "jogador"),
+    frame: s.frame,
+  };
+}
+
+/**
+ * Aplica `fn(node)` numa transação sobre o nó da partida. `fn` devolve { node, reply } ou { error }.
+ * O Admin SDK chama primeiro com null (sem cache): devolver null faz repetir com o valor real.
+ */
+async function transact(code, fn) {
+  let outcome = null;
+  const res = await gameRef(code).transaction((current) => {
+    if (current === null) {
+      outcome = { error: "missing" };
+      return null;
+    }
+    outcome = fn(current);
+    if (outcome.error) return undefined; // nada muda
+    return outcome.repeated ? undefined : outcome.node;
+  });
+  if (!outcome) throw new HttpsError("internal", "sem resultado");
+  if (outcome.error) throw new HttpsError("failed-precondition", outcome.error);
+  if (!res.committed && !outcome.repeated)
+    throw new HttpsError("aborted", "conflito");
+  return outcome.reply ?? { ok: true };
+}
+
+/** Cria uma partida esperando o 2º jogador (busca ou convite de amigo). */
+async function createGame(uid, data) {
+  const lang = data?.lang;
+  const preset = data?.preset;
+  if (!["pt", "es", "en"].includes(lang) || !isPreset(preset))
+    throw new HttpsError("invalid-argument", "lang/preset");
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const code = newCode();
+    const made = createNode({
+      code,
+      host: seatFrom(uid, data),
+      lang,
+      preset,
+      invite: data?.invite,
+      dictVersion: currentVersion(lang),
+      seed: crypto.randomBytes(16).toString("hex"),
+    });
+    if (made.error) throw new HttpsError("invalid-argument", made.error);
+    const res = await gameRef(code).transaction((current) =>
+      current === null ? made.node : undefined,
+    );
+    if (res.committed) return code;
+  }
+  throw new HttpsError("resource-exhausted", "código");
+}
+
+/** Busca: entra numa partida esperando do MESMO idioma e tipo, ou abre uma nova no lobby. */
+export const builderFind = onCall(async (request) => {
+  const uid = needAuth(request);
+  const { lang, preset } = request.data ?? {};
+  if (!["pt", "es", "en"].includes(lang) || !isPreset(preset))
+    throw new HttpsError("invalid-argument", "lang/preset");
+  const lobby = getDatabase().ref(`builderLobby/${lang}/${preset}`);
+  // tenta pegar a vez de outro jogador (no máximo 3 entradas mortas seguidas)
+  for (let i = 0; i < 3; i++) {
+    let taken = null;
+    await lobby.transaction((entry) => {
+      taken = null;
+      if (!entry) return entry;
+      if (entry.uid === uid) return entry;
+      if (Date.now() - (entry.at ?? 0) > LOBBY_FRESH_MS) return null;
+      taken = entry;
+      return null;
+    });
+    if (!taken) break;
+    try {
+      await transact(taken.code, (node) =>
+        joinNode(node, seatFrom(uid, request.data)),
+      );
+      return { code: taken.code, joined: true };
+    } catch {
+      /* a partida sumiu ou foi cancelada: tenta a próxima */
+    }
+  }
+  const code = await createGame(uid, request.data);
+  await lobby.set({ code, uid, at: Date.now() });
+  return { code, joined: false };
+});
+
+/** Convite direto a um amigo (só se o app dele já tem o Construtor). */
+export const builderCreate = onCall(async (request) => {
+  const uid = needAuth(request);
+  const invite = request.data?.invite;
+  if (!invite?.uid || invite.uid === uid)
+    throw new HttpsError("invalid-argument", "convite");
+  const caps = (
+    await getDatabase().ref(`profiles/${invite.uid}/caps/builder`).get()
+  ).val();
+  if (caps !== true)
+    throw new HttpsError("failed-precondition", "rival_outdated");
+  return { code: await createGame(uid, request.data) };
+});
+
+export const builderJoin = onCall(async (request) => {
+  const uid = needAuth(request);
+  const code = request.data?.code;
+  if (!validCode(code)) throw new HttpsError("invalid-argument", "código");
+  return transact(code, (node) => joinNode(node, seatFrom(uid, request.data)));
+});
+
+export const builderCancel = onCall(async (request) => {
+  const uid = needAuth(request);
+  const code = request.data?.code;
+  if (!validCode(code)) throw new HttpsError("invalid-argument", "código");
+  const reply = await transact(code, (node) => cancelNode(node, uid));
+  const lobby = getDatabase().ref(
+    `builderLobby/${request.data?.lang}/${request.data?.preset}`,
+  );
+  if (
+    ["pt", "es", "en"].includes(request.data?.lang) &&
+    isPreset(request.data?.preset)
+  )
+    await lobby.transaction((entry) => (entry?.code === code ? null : entry));
+  return reply;
+});
+
+/** Jogada, troca, passar ou desistir. Validação definitiva aqui (o cliente só mostra a prévia). */
+export const builderAct = onCall(async (request) => {
+  const uid = needAuth(request);
+  const data = request.data ?? {};
+  if (!validCode(data.code)) throw new HttpsError("invalid-argument", "código");
+  const snap = await gameRef(data.code).child("meta/lang").get();
+  const lang = snap.val();
+  const version = (await gameRef(data.code).child("public/json").get()).val();
+  const dictVersion = version ? JSON.parse(version).dictVersion : null;
+  const dict = lang && dictVersion ? await dictionary(lang, dictVersion) : null;
+  if (!dict) throw new HttpsError("failed-precondition", "missing");
+  return transact(data.code, (node) =>
+    actNode(
+      node,
+      uid,
+      {
+        type: data.type,
+        moveId: data.moveId,
+        expectedRev: data.expectedRev,
+        seq: data.seq,
+        placements: data.placements,
+        tileIds: data.tileIds,
+      },
+      dict,
+    ),
+  );
+});
+
+/** Resgate idempotente do prêmio calculado pelo servidor. */
+export const builderClaim = onCall(async (request) => {
+  const uid = needAuth(request);
+  const { code, claimId } = request.data ?? {};
+  if (!validCode(code)) throw new HttpsError("invalid-argument", "código");
+  return transact(code, (node) => claimNode(node, uid, claimId));
+});
+
+/** Espelho em rooms/{code} (avisos, desafios, "Minhas partidas"): idempotente pela revisão. */
+export const builderMirror = onValueWritten(
+  { ref: "/builderGames/{code}/public", instance: INSTANCE },
+  async (event) => {
+    const pub = event.data.after.val();
+    if (!pub?.json) return;
+    const room = mirrorOf(pub);
+    await getDatabase()
+      .ref(`rooms/${event.params.code}`)
+      .transaction((current) => {
+        if (current && current.mode !== "builder") return undefined; // nunca mexe numa sala clássica
+        if (current && (current.rev ?? 0) > room.rev) return undefined;
+        if (
+          current &&
+          current.rev === room.rev &&
+          current.status === room.status
+        )
+          return undefined;
+        return room;
+      });
+  },
+);
+
+/** Prazo de 48 h das partidas do Construtor (chamado pelo turnSweep). */
+async function sweepBuilder(code) {
+  await gameRef(code).transaction((current) => {
+    if (current === null) return null;
+    return timeoutNode(current) ?? undefined;
+  });
+}
 /** Pacote do app na Play (para a API de compras). */
 const PACKAGE = "br.com.wordquest.game";
 

@@ -7,6 +7,7 @@ import type { BotLevel, Session } from "../game/crossword-engine";
 import { defaultName } from "../game/avatars";
 import type { BotRoom } from "../game/matchmaking";
 import type { RewardedState } from "../game/rewarded";
+import type { BuilderStats, LocalBuilderGame } from "../game/builder/progress";
 import type { AdBreakState } from "../game/adBreak";
 export interface Player {
   name: string;
@@ -189,6 +190,20 @@ export interface Player {
   leagueSeen?: string;
   /** Até quando (ms) vale o dobro de XP da liga comprado na liga (ver game/league). */
   xpBoostUntil?: number;
+  // --- Construtor de Palavras (todos opcionais: saves antigos continuam valendo sem migração) ---
+  /** Trilha escolhida no card da Aventura da home. */
+  adventureMode?: "crossword" | "builder";
+  /** Estrelas da trilha do Construtor (ids "c:<mundo>:<n>"), separadas das de palavras cruzadas. */
+  builderStars?: Record<string, number>;
+  builderChestsOpened?: number;
+  builderStats?: BuilderStats;
+  /** Partidas offline do Construtor em andamento (e as últimas terminadas). */
+  builderGames?: Record<string, LocalBuilderGame>;
+  builderTutorialDone?: boolean;
+  /** Duelos online do Construtor cujo prêmio já foi creditado (uma vez só). */
+  builderCredited?: Record<string, true>;
+  /** Resgates de prêmio em andamento: sala → claimId (refeitos se o app fechar no meio). */
+  builderPendingClaims?: Record<string, string>;
 }
 export interface PlayAccount {
   name: string;
@@ -251,14 +266,30 @@ export interface StoredAsset {
   blob: Blob;
   savedAt: number;
 }
+/** Dicionário do Construtor de Palavras (DAWG), guardado por versão (cada uma é imutável). */
+export interface StoredDictionary {
+  version: string;
+  lang: string;
+  sha256: string;
+  data: ArrayBuffer;
+  savedAt: number;
+}
 class Database extends Dexie {
   players!: Table<{ id: string; data: Player }, string>;
   content!: Table<StoredContent, string>;
   assets!: Table<StoredAsset, string>;
+  dictionaries!: Table<StoredDictionary, string>;
   constructor() {
     super("wordquest");
     this.version(1).stores({ players: "id" });
     this.version(2).stores({ players: "id", content: "id", assets: "url" });
+    // Só acrescenta a tabela dos dicionários: nada do que já está guardado muda.
+    this.version(3).stores({
+      players: "id",
+      content: "id",
+      assets: "url",
+      dictionaries: "version, lang",
+    });
   }
 }
 const db = new Database();
@@ -283,6 +314,22 @@ export const contentStore = {
   async pruneAssets(keep: Set<string>) {
     const urls = (await db.assets.toCollection().primaryKeys()) as string[];
     await db.assets.bulkDelete(urls.filter((u) => !keep.has(u)));
+  },
+};
+/** Dicionários do Construtor guardados no aparelho (services/builderDictionary). */
+export const dictionaryStore = {
+  get: (version: string) => db.dictionaries.get(version),
+  put: (d: StoredDictionary) => db.dictionaries.put(d),
+  async newest(lang: string) {
+    const all = await db.dictionaries.where("lang").equals(lang).toArray();
+    return all.sort((a, b) => b.savedAt - a.savedAt)[0];
+  },
+  /** Apaga as versões antigas de um idioma, menos as que `keep` lista (partidas em andamento). */
+  async prune(lang: string, keep: Set<string>) {
+    const all = await db.dictionaries.where("lang").equals(lang).toArray();
+    await db.dictionaries.bulkDelete(
+      all.filter((d) => !keep.has(d.version)).map((d) => d.version),
+    );
   },
 };
 export const repository: PlayerRepository = {

@@ -83,6 +83,8 @@ export interface PublicProfile {
   words: number;
   /** Fases da Aventura vencidas. */
   levels: number;
+  /** O que o app do jogador sabe abrir (convite do Construtor só para quem tem). */
+  caps?: { builder?: boolean };
   at: number;
 }
 /** O que vai no perfil (o servidor põe a hora). */

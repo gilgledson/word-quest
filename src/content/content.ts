@@ -54,6 +54,9 @@ let bundled: GameContent = BUNDLED_CONTENT;
 let active: GameContent = BUNDLED_CONTENT;
 /** Versão em uso (0 = a do app). */
 export const contentVersion = () => active.version;
+/** Flags publicadas com o conteúdo em uso (vazio no conteúdo do app). */
+export const contentFlags = (): NonNullable<GameContent["flags"]> =>
+  active.flags ?? {};
 
 /**
  * Onde o conteúdo de cada idioma é publicado: o português no `content` de sempre (os apps antigos

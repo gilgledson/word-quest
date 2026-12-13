@@ -28,6 +28,48 @@ export default defineConfig(({ mode }) => ({
         });
       },
     },
+    // Desenvolvimento: serve os dicionários do Construtor gerados em content/hosting/dict
+    // (scripts/build-builder-dict.mjs), como o Hosting faz em produção.
+    {
+      name: "builder-dict-dev",
+      apply: "serve" as const,
+      configureServer(server: {
+        middlewares: {
+          use: (
+            path: string,
+            fn: (
+              req: { url?: string },
+              res: {
+                statusCode: number;
+                setHeader: (k: string, v: string) => void;
+                end: (b?: Buffer | string) => void;
+              },
+              next: () => void,
+            ) => void,
+          ) => void;
+        };
+      }) {
+        server.middlewares.use("/dict/", async (req, res, next) => {
+          const { readFile } = await import("node:fs/promises");
+          const name = (req.url ?? "").split("?")[0].replace(/^\/+/, "");
+          if (!/^(pt|es|en)\/[\w.-]+$/.test(name)) return next();
+          try {
+            const body = await readFile(`content/hosting/dict/${name}`);
+            res.setHeader(
+              "Content-Type",
+              name.endsWith(".json")
+                ? "application/json"
+                : "application/octet-stream",
+            );
+            res.setHeader("Content-Length", String(body.length));
+            res.end(body);
+          } catch {
+            res.statusCode = 404;
+            res.end();
+          }
+        });
+      },
+    },
     react(),
     tailwindcss(),
     VitePWA({
