@@ -125,31 +125,36 @@ export function endPlus<P extends WithPremium>(p: P): P {
 }
 
 /**
- * Oferta do Plus depois de um vídeo de tela cheia: no máximo uma por dia e só para quem ainda vê
- * anúncios.
+ * Dias diferentes de jogo (`playDays` em services/review) para o Plus aparecer sozinho. Antes disso
+ * o jogador ainda não se envolveu com o jogo e quase ninguém assina (7 a 12/12/2026: 224 ofertas na
+ * 2ª abertura e depois da tela cheia, nenhuma assinatura). Na loja o Plus continua sempre à mão.
+ */
+export const PLUS_MIN_DAYS = 3;
+
+/**
+ * Oferta do Plus depois de um vídeo de tela cheia: no máximo uma por dia, só para quem já jogou em
+ * `PLUS_MIN_DAYS` dias diferentes e ainda vê anúncios.
  */
 export const plusNudgeDue = (
   p: WithPremium & { plusNudge?: string },
   today: string,
+  playedDays: number,
   now: number = Date.now(),
-) => !adFree(p, now) && p.plusNudge !== today;
-
-/** Abertura do app em que o Plus aparece sozinho (uma vez só). */
-export const PLUS_OPEN_AT = 2;
+) => playedDays >= PLUS_MIN_DAYS && !adFree(p, now) && p.plusNudge !== today;
 
 /**
- * Convite do Plus ao entrar no jogo: a partir da 2ª abertura, uma vez só, depois do tutorial e só
- * para quem ainda vê anúncios.
+ * Convite do Plus ao entrar no jogo: uma vez só, depois do tutorial, quando o jogador já jogou em
+ * `PLUS_MIN_DAYS` dias diferentes, e só para quem ainda vê anúncios.
  */
 export const plusOpenDue = (
   p: WithPremium & {
-    appOpens?: number;
     plusOpenShown?: boolean;
     tutorialDone?: boolean;
   },
+  playedDays: number,
   now: number = Date.now(),
 ) =>
-  (p.appOpens ?? 0) >= PLUS_OPEN_AT &&
+  playedDays >= PLUS_MIN_DAYS &&
   !p.plusOpenShown &&
   !!p.tutorialDone &&
   !adFree(p, now);

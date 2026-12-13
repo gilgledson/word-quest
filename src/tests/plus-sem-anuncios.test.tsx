@@ -131,12 +131,13 @@ describe("regras do Plus e do Sem anúncios", () => {
     expect(plusHintCost(undefined, 3, true)).toBeUndefined();
   });
 
-  it("o convite do Plus depois da tela cheia sai uma vez por dia e não para quem já pagou", () => {
-    expect(plusNudgeDue(player(), DAYSTR, NOW)).toBe(true);
-    expect(plusNudgeDue(player({ plusNudge: DAYSTR }), DAYSTR, NOW)).toBe(
+  it("o convite do Plus depois da tela cheia sai uma vez por dia, só para quem joga há 3 dias e não para quem já pagou", () => {
+    expect(plusNudgeDue(player(), DAYSTR, 3, NOW)).toBe(true);
+    expect(plusNudgeDue(player(), DAYSTR, 2, NOW)).toBe(false);
+    expect(plusNudgeDue(player({ plusNudge: DAYSTR }), DAYSTR, 3, NOW)).toBe(
       false,
     );
-    expect(plusNudgeDue(plusPlayer(), DAYSTR, NOW)).toBe(false);
+    expect(plusNudgeDue(plusPlayer(), DAYSTR, 3, NOW)).toBe(false);
   });
 
   it("economia do plano anual", () => {
@@ -363,6 +364,17 @@ describe("tela do Plus", () => {
       "true",
     );
     expect(screen.getByText("-52%")).toBeTruthy();
+    // O teste grátis vem em destaque: no topo e, no plano que tem, antes do preço.
+    expect(screen.getByText("Experimente 3 dias grátis")).toBeTruthy();
+    expect(
+      screen.getByText("Nada é cobrado agora. Cancele quando quiser."),
+    ).toBeTruthy();
+    const anual = screen.getByRole("radio", { name: /Anual/ });
+    expect(anual.textContent).toContain("3 dias grátis");
+    expect(anual.textContent).toContain("depois R$ 39,99/ano");
+    expect(screen.getByRole("radio", { name: /Mensal/ }).textContent).toContain(
+      "R$ 6,99/mês",
+    );
     expect(
       screen.getByRole("button", { name: "Começar 3 dias grátis" }),
     ).toBeTruthy();
@@ -419,22 +431,44 @@ describe("anúncios e moedas de quem pagou", () => {
   });
 });
 
-describe("convite do Plus na 2ª abertura", () => {
-  it("a partir da 2ª abertura, uma vez, depois do tutorial e só para quem vê anúncios", async () => {
+describe("convite do Plus para quem já joga há alguns dias", () => {
+  it("a partir de 3 dias de jogo, uma vez, depois do tutorial e só para quem vê anúncios", async () => {
     const { plusOpenDue } = await import("../game/premium");
-    expect(plusOpenDue(player({ appOpens: 1 }), NOW)).toBe(false);
-    expect(plusOpenDue(player({ appOpens: 2 }), NOW)).toBe(true);
-    expect(plusOpenDue(player({ appOpens: 5 }), NOW)).toBe(true);
-    expect(plusOpenDue(player({ appOpens: 2, plusOpenShown: true }), NOW)).toBe(
-      false,
-    );
-    expect(plusOpenDue(player({ appOpens: 2, tutorialDone: false }), NOW)).toBe(
-      false,
-    );
-    expect(plusOpenDue({ ...plusPlayer(), appOpens: 2 }, NOW)).toBe(false);
-    expect(plusOpenDue({ ...grantNoAds(player()), appOpens: 2 }, NOW)).toBe(
-      false,
-    );
+    expect(plusOpenDue(player(), 1, NOW)).toBe(false);
+    expect(plusOpenDue(player(), 2, NOW)).toBe(false);
+    expect(plusOpenDue(player(), 3, NOW)).toBe(true);
+    expect(plusOpenDue(player(), 9, NOW)).toBe(true);
+    expect(plusOpenDue(player({ plusOpenShown: true }), 3, NOW)).toBe(false);
+    expect(plusOpenDue(player({ tutorialDone: false }), 3, NOW)).toBe(false);
+    expect(plusOpenDue(plusPlayer(), 3, NOW)).toBe(false);
+    expect(plusOpenDue(grantNoAds(player()), 3, NOW)).toBe(false);
+  });
+
+  it("não abre sozinho para quem só jogou em 1 ou 2 dias", async () => {
+    vi.useFakeTimers();
+    try {
+      setPremiumDriver(fakePlay().d);
+      usePlayer.setState({
+        player: player({
+          appOpens: 5,
+          loginReward: { last: today(), day: 1 },
+        }),
+        ready: true,
+      });
+      const { PlusOpenFlow } = await import("../features/Premium");
+      await act(async () => {
+        await loadPremium();
+        render(<PlusOpenFlow />);
+      });
+      await act(async () => {
+        vi.advanceTimersByTime(1600);
+      });
+      expect(usePremium.getState().open).toBe(false);
+      expect(usePlayer.getState().player.plusOpenShown).toBeFalsy();
+    } finally {
+      vi.useRealTimers();
+      setPremiumDriver(undefined);
+    }
   });
 
   it("abre sozinho na tela inicial quando não há outra janela", async () => {
@@ -445,6 +479,10 @@ describe("convite do Plus na 2ª abertura", () => {
         player: player({
           appOpens: 2,
           loginReward: { last: today(), day: 1 },
+          history: [
+            { date: "2026-12-01T10:00:00Z" },
+            { date: "2026-12-02T10:00:00Z" },
+          ] as Player["history"],
         }),
         ready: true,
       });

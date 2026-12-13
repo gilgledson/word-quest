@@ -32,6 +32,7 @@ import {
   usePremium,
   type PlanOffer,
 } from "../services/premium";
+import { playDays } from "../services/review";
 import { playSfx } from "../services/sound";
 import { usePlayer } from "../stores/player";
 
@@ -127,6 +128,9 @@ export function PremiumHost() {
   const offer = plans[plan];
   const saving = yearlySaving(plans.mensal?.micros, plans.anual?.micros);
   const trial = offer?.trial ? periodText(offer.trialPeriod) : undefined;
+  /** Teste grátis de algum plano (o destaque no topo não depende do plano marcado). */
+  const trialOffer = Object.values(plans).find((o) => o?.trial);
+  const trialAny = trialOffer ? periodText(trialOffer.trialPeriod) : undefined;
   const until = player.premium?.plusUntil;
   return (
     <AnimatePresence>
@@ -201,6 +205,15 @@ export function PremiumHost() {
                 </div>
               ) : (
                 <>
+                  {trialAny && (
+                    <div className="plus-trial-hero" role="note">
+                      <Art name="presente" className="plus-trial-art" />
+                      <span>
+                        <strong>{t.trialHero(trialAny)}</strong>
+                        <small>{t.trialHeroSub}</small>
+                      </span>
+                    </div>
+                  )}
                   <div
                     className="plus-plans"
                     role="radiogroup"
@@ -232,13 +245,20 @@ export function PremiumHost() {
                           <strong>
                             {id === "anual" ? t.yearly : t.monthly}
                           </strong>
-                          <span className="plus-plan-price">
-                            {t.perPeriod(o.price, unitOf(o))}
-                          </span>
-                          {o.trial && periodText(o.trialPeriod) && (
-                            <small>
-                              {t.trialBadge(periodText(o.trialPeriod)!)}
-                            </small>
+                          {/* Com teste grátis, o grátis vem primeiro e o preço depois, menor. */}
+                          {o.trial && periodText(o.trialPeriod) ? (
+                            <>
+                              <span className="plus-plan-price plus-plan-free">
+                                {t.trialPlan(periodText(o.trialPeriod)!)}
+                              </span>
+                              <small>
+                                {t.thenPrice(t.perPeriod(o.price, unitOf(o)))}
+                              </small>
+                            </>
+                          ) : (
+                            <span className="plus-plan-price">
+                              {t.perPeriod(o.price, unitOf(o))}
+                            </span>
                           )}
                         </button>
                       );
@@ -341,12 +361,13 @@ const OPEN_CHECK_MS = 1500;
 const OPEN_CHECKS = 20;
 
 /**
- * Convite do Plus ao entrar no jogo pela 2ª vez (uma vez só; game/premium `plusOpenDue`). Espera a
- * recompensa diária e as outras janelas da tela inicial saírem, para não abrir uma em cima da outra.
+ * Convite do Plus ao entrar no jogo, para quem já joga há alguns dias (uma vez só; game/premium
+ * `plusOpenDue`). Espera a recompensa diária e as outras janelas da tela inicial saírem, para não
+ * abrir uma em cima da outra.
  */
 export function PlusOpenFlow() {
   const onSale = usePremium(premiumOnSale);
-  const due = usePlayer((s) => plusOpenDue(s.player));
+  const due = usePlayer((s) => plusOpenDue(s.player, playDays(s.player)));
   const claimed = usePlayer(
     (s) => rewardOf(s.player.loginReward, today()).claimed,
   );
