@@ -153,10 +153,8 @@
   text-decoration: none;
 }
 .book-col strong {
-  overflow: hidden;
   font-weight: 900;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.15;
 }
 .book-col small {
   color: #6b5631;
@@ -179,6 +177,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.book-col-head > div {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
 }
 .book-col-head h1 {
   margin: 0;
@@ -305,6 +308,14 @@
 }
 .book-more {
   justify-self: center;
+  padding: 8px 22px;
+  border: 2px solid #e2c27a;
+  border-radius: 999px;
+  background: #fffdf6;
+  box-shadow: 0 3px 0 #c9a85c;
+  color: var(--book-ink);
+  font: inherit;
+  font-weight: 900;
 }
 .book-sheet .book-rarity {
   margin: 0 0 6px;

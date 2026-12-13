@@ -144,7 +144,7 @@ export function BookPage() {
   const next = nextCountMilestone(stats.found);
   const nextCoins = bookReward(`${cat.lang}:m:${next}`)?.coins ?? 0;
   return (
-    <div className="book-page page-scroll">
+    <div className="book-page">
       <header className="book-head">
         <BookCover title={t.title} />
         <h1>{t.title}</h1>
@@ -239,7 +239,7 @@ export function BookCollectionPage() {
   const name = t.collections[colecao] ?? colecao;
   const entry = open ? book?.words[cat.lang]?.[open] : undefined;
   return (
-    <div className="book-page page-scroll">
+    <div className="book-page">
       <header className="book-col-head">
         <Link to="/livro" className="book-back" aria-label={t.back}>
           <ChevronLeft size={26} />
@@ -314,7 +314,7 @@ export function BookCollectionPage() {
       {(filtering ? shown.length : data.all.length) > limit && (
         <button
           type="button"
-          className="button book-more"
+          className="book-more"
           onClick={() => setLimit(limit + PAGE)}
         >
           {t.showMore}
