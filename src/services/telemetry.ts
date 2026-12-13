@@ -120,7 +120,27 @@ export function screenOf(pathname: string) {
   if (pathname.startsWith("/play/casual-")) return "partida_casual";
   if (pathname.startsWith("/play/torre-")) return "partida_torre";
   if (pathname.startsWith("/play/")) return "partida_aventura";
+  if (pathname.startsWith("/construtor")) return builderScreen(pathname);
   return "outra";
+}
+/** Telas do Construtor de Palavras, sem código de sala nem fase. */
+function builderScreen(pathname: string) {
+  if (pathname === "/construtor" || pathname === "/construtor/")
+    return "construtor";
+  if (pathname === "/construtor/online/buscar") return "construtor_busca";
+  if (pathname.startsWith("/construtor/online/"))
+    return "partida_construtor_online";
+  let key = pathname.slice("/construtor/".length);
+  try {
+    key = decodeURIComponent(key);
+  } catch {
+    // chave malformada: vale como partida comum
+  }
+  if (key === "tutorial") return "construtor_tutorial";
+  if (key.startsWith("adv:")) return "partida_construtor_aventura";
+  // busca sem oponente vira partida contra o robô (OnlineBuilder, chave `bot:<sala>`)
+  if (key.startsWith("bot:")) return "partida_construtor_bot";
+  return "partida_construtor";
 }
 /**
  * O app terminou de carregar e mostrou a primeira tela. Comparado com `first_open` e
