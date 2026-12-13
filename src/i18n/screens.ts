@@ -1629,6 +1629,10 @@ export const premiumT = texts({
     days: (n: number) => (n === 1 ? "1 dia" : `${n} dias`),
     save: (n: number) => `-${n}%`,
     trialBadge: (days: string) => `${days} grátis`,
+    trialHero: (days: string) => `Experimente ${days} grátis`,
+    trialHeroSub: "Nada é cobrado agora. Cancele quando quiser.",
+    trialPlan: (days: string) => `${days} grátis`,
+    thenPrice: (price: string) => `depois ${price}`,
     start: (days: string) => `Começar ${days} grátis`,
     subscribe: "Assinar",
     terms: (trial: string | undefined, price: string, unit: string) =>
@@ -1682,6 +1686,10 @@ export const premiumT = texts({
     days: (n: number) => (n === 1 ? "1 day" : `${n} days`),
     save: (n: number) => `-${n}%`,
     trialBadge: (days: string) => `${days} free`,
+    trialHero: (days: string) => `Try ${days} free`,
+    trialHeroSub: "Nothing is charged now. Cancel anytime.",
+    trialPlan: (days: string) => `${days} free`,
+    thenPrice: (price: string) => `then ${price}`,
     start: (days: string) => `Start ${days} free`,
     subscribe: "Subscribe",
     terms: (trial: string | undefined, price: string, unit: string) =>
@@ -1735,6 +1743,10 @@ export const premiumT = texts({
     days: (n: number) => (n === 1 ? "1 día" : `${n} días`),
     save: (n: number) => `-${n}%`,
     trialBadge: (days: string) => `${days} gratis`,
+    trialHero: (days: string) => `Prueba ${days} gratis`,
+    trialHeroSub: "No se cobra nada ahora. Cancela cuando quieras.",
+    trialPlan: (days: string) => `${days} gratis`,
+    thenPrice: (price: string) => `luego ${price}`,
     start: (days: string) => `Empezar ${days} gratis`,
     subscribe: "Suscribirme",
     terms: (trial: string | undefined, price: string, unit: string) =>

@@ -21,6 +21,7 @@ import {
 } from "../game/adBreak";
 import { adFree, plusNudgeDue } from "../game/premium";
 import { openPremium, premiumOnSale, usePremium } from "./premium";
+import { playDays } from "./review";
 import { usePlayer } from "../stores/player";
 import { interstitialEnabled, interstitialUnit } from "./adsConfig";
 import { startRewarded } from "./rewardedAds";
@@ -274,7 +275,10 @@ export async function playAdBreakIfDue() {
     });
     // Depois do vídeo, uma vez por dia: o convite do Plus (sem anúncios).
     const pl = usePlayer.getState().player;
-    if (premiumOnSale(usePremium.getState()) && plusNudgeDue(pl, day)) {
+    if (
+      premiumOnSale(usePremium.getState()) &&
+      plusNudgeDue(pl, day, playDays(pl))
+    ) {
       usePlayer.getState().update((p) => ({ ...p, plusNudge: day }));
       openPremium("tela_cheia");
     }
