@@ -113,10 +113,14 @@ export function WorldCard() {
           type="button"
           role="tab"
           aria-selected={(mode === "builder") === builder}
+          aria-label={mode === "builder" ? BT.mode : BT.classic}
           className={(mode === "builder") === builder ? "selected" : ""}
           onClick={() => update((q) => ({ ...q, adventureMode: mode }))}
         >
-          {mode === "builder" ? BT.mode : BT.classic}
+          {mode === "builder" ? BT.modeShort : BT.classic}
+          {mode === "builder" && !p.builderStats?.played && (
+            <em className="builder-new-tag corner">{BT.newTag}</em>
+          )}
         </button>
       ))}
     </div>

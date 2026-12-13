@@ -42,7 +42,6 @@ import {
   HeartPulse,
   Backpack,
   Languages,
-  Blocks,
 } from "lucide-react";
 import {
   achievementStatus,
@@ -92,6 +91,7 @@ import { PlayGamesCard } from "./PlayGamesCard";
 import { DuelCard } from "./DuelCard";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
 import { WorldCard } from "./WorldCard";
+import { BuilderPromo } from "./builder/BuilderPromo";
 import { builderEnabled } from "../services/featureFlags";
 import {
   builderLevels,
@@ -122,6 +122,7 @@ export function Home() {
       <h1 className="sr-only">{wins ? homeT.titleGoing : homeT.titleStart}</h1>
       {onlineAvailable() && <DuelCard />}
       {onlineAvailable() && <LeagueHomeCard />}
+      <BuilderPromo place="home" />
       <WorldCard />
       {/* Vídeo premiado: banner abaixo do mundo quando cabe; senão, botão flutuante. */}
       <HomeVideo />
@@ -428,15 +429,7 @@ export function Casual() {
           );
         }}
       />
-      {builderEnabled() && (
-        <Link className="online-entry builder-entry" to="/construtor">
-          <Blocks size={22} aria-hidden="true" />
-          <span>
-            <b>{BT.casualTitle}</b>
-            <small>{BT.casualText}</small>
-          </span>
-        </Link>
-      )}
+      <BuilderPromo place="casual" />
       {onlineAvailable() && (
         <Link className="online-entry" to="/online">
           <Swords size={22} aria-hidden="true" />

@@ -594,3 +594,99 @@
   font-weight: 800;
   text-decoration: underline;
 }
+
+/* --- Convite do Construtor (home e Casual), no formato do card da Liga --- */
+.builder-promo .builder-promo-icon {
+  width: clamp(40px, 11vw, 48px);
+  height: auto;
+  filter: drop-shadow(0 3px 4px #3b260040);
+}
+/* Mesma faixa baixa da Liga, também fora da home (Casual). */
+.builder-promo {
+  padding: 6px clamp(10px, 3.4vw, 16px);
+  border: 3px solid #f3d27a;
+  border-radius: 20px;
+  background: #fffaf0;
+  box-shadow:
+    inset 0 0 0 2px #fffdf6,
+    0 6px 16px #2a1d0526;
+  color: #15365e;
+}
+.builder-promo .league-card-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 3vw, 12px);
+}
+.builder-promo .league-card-text strong {
+  overflow: hidden;
+  font-size: clamp(14px, 4vw, 18px);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* O selo NOVO fica colado no ícone, como etiqueta (não disputa espaço com o título). */
+.builder-promo-art {
+  position: relative;
+  display: grid;
+}
+.builder-new-tag.sticker {
+  position: absolute;
+  top: -6px;
+  left: -10px;
+  transform: rotate(-10deg);
+  font-size: 9px;
+  padding: 1px 5px;
+}
+.builder-promo .league-card-text small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: clamp(11px, 3.1vw, 13px);
+}
+.builder-new-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: linear-gradient(#ffcf4a, #f59e1b);
+  box-shadow: 0 2px 0 #c2700a;
+  color: #5a2e00;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+/* No seletor da Aventura: etiqueta presa no canto da opção Construtor. */
+.track-switch button {
+  position: relative;
+}
+.track-switch:has(.builder-new-tag.corner) {
+  margin-top: 8px;
+}
+.builder-new-tag.corner {
+  position: absolute;
+  top: -12px;
+  right: -2px;
+  transform: rotate(6deg);
+  font-size: 8.5px;
+  padding: 1px 5px;
+}
+.builder-promo-cta {
+  padding: 5px 12px;
+  border: 2px solid #2f74e0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 3px 0 #b9cde8;
+  color: #1f5fc2;
+  font-size: clamp(13px, 3.8vw, 16px);
+  font-weight: 900;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.builder-promo.casual {
+  margin: 6px 0 12px;
+  background: linear-gradient(#fffaf0, #fff3d6);
+  box-shadow:
+    inset 0 0 0 2px #f2d68f,
+    0 6px 16px #2a1d0526;
+}
