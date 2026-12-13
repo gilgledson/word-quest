@@ -1,25 +1,45 @@
-import { coinSource } from "../services/coinFlow";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { coinSource, type CoinSource } from "../services/coinFlow";
+import {
+  DuelBalloons,
+  DuelChatButton,
+  type DuelChatProps,
+} from "./puzzle/DuelChat";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { currentFrame, type FrameId } from "../game/frames";
-import { BOARD_FRAME_INSET, boardArt, currentBoard } from "../game/boards";
+import {
+  BOARD_FRAME_INSET,
+  BOARD_FRAME_OVERHANG,
+  boardArt,
+  boardInPlay,
+} from "../game/boards";
 import { createPortal } from "react-dom";
 import { useLetterDrag } from "../hooks/useLetterDrag";
 import { TileFlights, useTileFlights } from "../hooks/useTileFlights";
-import { useFitGrid, type BoardMode } from "../hooks/useFitGrid";
-import { Link } from "react-router-dom";
-import { ArrowLeft, RotateCw } from "lucide-react";
+import { useFitGrid } from "../hooks/useFitGrid";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import {
+  adventureWorld,
   levelGrid,
   levels,
   maps,
   mapOf,
+  today,
   variantCount,
   worldLevels,
 } from "../data/catalog";
 import {
   PuzzleEngine,
   PuzzleValidator,
+  type PuzzleWord,
   duelCoins,
+  hintCost,
   duelStars,
   easyDuel,
   economy,
@@ -33,6 +53,9 @@ import { OPPONENT_LEVELS, opponentTurn } from "../game/opponent";
 import { humanThinkMs } from "../game/matchmaking";
 import type { MatchSource } from "../game/online";
 import { usePlayer } from "../stores/player";
+import { isPlus, quoteHint } from "../game/premium";
+import { spendStarterHint, starterHintsLeft } from "../game/starterHints";
+import { useMatchRestart } from "../stores/matchRestart";
 import {
   buyItem,
   itemCount,
@@ -44,6 +67,7 @@ import {
 import { ItemsDialog } from "./puzzle/ItemsDialog";
 import { askReviewIfGood } from "../services/review";
 import {
+  daysSinceFirstDuel,
   duelMode,
   reached,
   withMilestone,
@@ -81,14 +105,47 @@ import { JokerTour, TipTour, type TipId } from "./puzzle/GameTour";
 import { confirmMessage } from "./puzzle/messages";
 import { TutorialTip } from "./puzzle/TutorialTip";
 import { ResultSheet } from "./puzzle/ResultSheet";
+import { TemaIANota } from "./puzzle/TemaIANota";
 import { TutorialCoach } from "./puzzle/TutorialCoach";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
+import { freeWordParams, type FreeWordAttempt } from "./puzzle/freeWord";
+import { useStuckHelp, type StuckStep } from "./puzzle/useStuckHelp";
+import {
+  ASSIST_PROGRESS,
+  ASSIST_STEP_NAMES,
+  ASSIST_TURN_MARGIN_MS,
+  assistanceFor,
+  nextAssistProgress,
+  resolveAssistance,
+  type AssistMode,
+} from "./puzzle/assistanceConfig";
+import {
+  useAssistSuggestion,
+  type LiveSuggestion,
+} from "./puzzle/useAssistSuggestion";
+import { AssistanceOverlay } from "./puzzle/AssistanceOverlay";
+import {
+  masteryControl,
+  useMasteryTracker,
+  wordAccepted,
+} from "./puzzle/useMasteryTracker";
 import { doubleableCoins } from "../game/rewarded";
 import { track } from "../services/telemetry";
+import { clarityScreen } from "../services/clarity";
+import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
+import { activeLayer } from "./puzzle/overlayGate";
+import { towerT } from "../i18n/tower";
+import {
+  chestCoins,
+  currentFloor,
+  floorSpec,
+  towerId,
+  towerOpponent,
+} from "../game/tower";
 /** Duração do relógio opcional do turno do jogador. */
 const TURN_SECONDS = 25;
 /** Até esta fase da campanha, a vitória convida para o duelo online (quem ainda não chamou amigo). */
@@ -104,15 +161,9 @@ const isRoutineHint = (m: string) =>
   m.startsWith(MT.letterSwappedPrefix);
 /** Quanto tempo um aviso de resultado (pontos, erro, rival) fica visível antes de voltar ao progresso. */
 const FEEDBACK_MS = 4500;
-const BOARD_KEY = "wordquest-board";
-const readMode = (): BoardMode => {
-  try {
-    const saved = localStorage.getItem(BOARD_KEY);
-    return saved === "upright" || saved === "rotated" ? saved : "auto";
-  } catch {
-    return "auto";
-  }
-};
+/** Sobra (px) que liga o modo de letras e botões maiores, e a que o desliga. */
+const ROOMY_ON = 90;
+const ROOMY_OFF = 12;
 interface LastBotMove {
   cells: string[];
   gained: number;
@@ -159,6 +210,10 @@ export interface OnlineDuel {
   turnSeconds?: number;
   /** Moldura de perfil do amigo (o jogador vê a dele no placar). */
   rivalFrame?: FrameId;
+  /** O amigo assina o WordQuest Plus (selo no rosto dele). */
+  rivalPlus?: boolean;
+  /** Mensagens rápidas (só entre pessoas): últimas de cada um e como mandar. */
+  chat?: DuelChatProps;
 }
 /** O jogo é um confronto: o oponente vem da fase (ou do sorteio no casual e no diário). */
 export function PuzzlePage() {
@@ -172,26 +227,54 @@ export function Duel({
   online?: OnlineDuel;
 }) {
   const { player, update } = usePlayer();
-  // Tabuleiro comprado na loja: moldura, cores da grade e cenário (game/boards).
-  const board = currentBoard(player);
+  // Plus: a 1ª dica de cada partida sai grátis; no duelo fácil, o jogador novo tem 5 dicas de
+  // boas-vindas (game/starterHints). Tudo numa cotação só (`quoteHint`).
+  const plus = isPlus(player);
+  const hintQuote = (s: Session, p: typeof player = player) =>
+    quoteHint({
+      baseCost: hintCost(s),
+      hintsUsedInMatch: s.hints ?? 0,
+      plus,
+      easyDuel: easyDuel(s),
+      online: !!online,
+      starterLeft: starterHintsLeft(p),
+    });
+  // Trava síncrona da Dica: dois toques no mesmo quadro não aplicam (nem cobram) duas vezes.
+  const hintBusy = useRef(false);
   const sfx = (name: EffectName, count?: number) => {
     playSfx(player.sound, name, count);
     buzz(player.vibration, name);
   };
+  const navigate = useNavigate();
   const {
     daily,
     casual,
+    tower,
+    towerLoading,
     date,
     puzzle,
     backTo,
     theme,
+    temaIA,
     botLevel,
     engine,
     sessionKey,
     session,
     guidedWord,
   } = setup;
-  const mode = duelMode({ online: !!online, bot: online?.bot, daily, casual });
+  // Tabuleiro da partida (game/boards): moldura, cores da grade e cenário. O comprado na loja vence;
+  // sem ele, nas fases da Aventura, o do mundo da fase.
+  const board = boardInPlay(
+    player,
+    online || daily || casual || tower ? undefined : adventureWorld(puzzle?.id),
+  );
+  const mode = duelMode({
+    online: !!online,
+    bot: online?.bot,
+    daily,
+    casual,
+    tower: !!tower,
+  });
   // Duelo ao vivo: de onde veio (Procurar oponente ou código de amigo).
   const sourceParam: Record<string, string> = online
     ? { match_source: online.source ?? "codigo" }
@@ -248,23 +331,19 @@ export function Duel({
     return () => window.clearTimeout(t);
   }, [message]);
   const [swapping, setSwapping] = useState<string[] | null>(null);
-  const [boardMode, setBoardMode] = useState<BoardMode>(readMode);
-  // Com tabuleiro comprado, a grade encolhe para a moldura caber em volta (BOARD_FRAME_INSET de cada lado).
+  // Com moldura, a grade encolhe para ela caber em volta (BOARD_FRAME_INSET de cada lado, menos o
+  // pedaço que pode passar do cartão por cima da margem da tela).
   const grid = useFitGrid(
     puzzle?.cols ?? 8,
     puzzle?.rows ?? 10,
-    boardMode,
-    board ? 2 + 2 * BOARD_FRAME_INSET : 2,
+    "auto",
+    board ? 2 + 2 * (BOARD_FRAME_INSET - BOARD_FRAME_OVERHANG) : 2,
   );
-  const turnBoard = () => {
-    const next = grid.rotated ? "upright" : "rotated";
-    setBoardMode(next);
-    try {
-      localStorage.setItem(BOARD_KEY, next);
-    } catch {
-      /* Preference is optional. */
-    }
-  };
+  // Sobra de altura em volta da grade vira letras e botões maiores. Liga com folga e só desliga
+  // quando a sobra acaba, para não ficar ligando e desligando (aumentar os botões diminui a sobra).
+  const [roomy, setRoomy] = useState(false);
+  if (!roomy && grid.slack >= ROOMY_ON) setRoomy(true);
+  else if (roomy && grid.slack < ROOMY_OFF) setRoomy(false);
   const drop = useRef<(tileId: string, cell: string | null) => boolean>(
     () => false,
   );
@@ -281,6 +360,9 @@ export function Duel({
   useEffect(() => setLastBot(null), [sessionKey]);
   // Tocar no resumo faz as casas do rival piscarem de novo.
   const [botPing, setBotPing] = useState(false);
+  // Fora do online: o rival errou/passou (o rosto balança) e o atalho para pular a jogada dele.
+  const [rivalMiss, setRivalMiss] = useState(0);
+  const botSkip = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!botPing) return;
     const t = window.setTimeout(() => setBotPing(false), 1300);
@@ -412,6 +494,17 @@ export function Duel({
       opponent: session.versus.opponent ?? "",
       first: !reached(usePlayer.getState().player, "first_duel_end"),
     });
+    // Começou outra partida depois de terminar o 1º duelo: o jogador quis jogar a segunda.
+    if (reached(usePlayer.getState().player, "first_duel_end"))
+      reach("second_duel_started", { mode });
+    if (tower)
+      track("tower_start", {
+        floor: tower.floor,
+        attempt: tower.attempt + 1,
+        size: `${puzzle.cols}x${puzzle.rows}`,
+        bot_level: session.versus.level,
+        opponent: session.versus.opponent ?? "",
+      });
     // Uma vez por partida aberta (a revanche começa outra com outra semente).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionKey, session?.versus?.seed]);
@@ -458,6 +551,18 @@ export function Duel({
     },
     [sessionKey],
   );
+  // Duelo terminado nesta tela: ao sair do resultado (próxima fase, revanche, voltar ou outra tela),
+  // é a hora do vídeo de tela cheia, se for o caso (ver services/interstitialAds).
+  const leftResult = useRef(false);
+  useEffect(
+    () => () => {
+      if (!leftResult.current) return;
+      leftResult.current = false;
+      void playAdBreakIfDue();
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [sessionKey, session?.versus?.seed],
+  );
   useEffect(() => {
     // Toca o resultado só quando a partida termina agora, não ao reabrir uma já concluída.
     if (finished && !wasFinished.current && session) {
@@ -473,6 +578,7 @@ export function Duel({
           online: !!online,
           unpaid: pay.key === sessionKey && pay.unpaid,
           tutorial: pay.tutorial,
+          paid: session.paid,
         }),
       );
       reach("first_duel_end", {
@@ -482,18 +588,16 @@ export function Duel({
         score_rival: ai,
         duration_s: Math.round((Date.now() - levelOpened.current) / 1000),
       });
+      // Jogador fiel: terminou um duelo em outro dia que não o do primeiro (uma vez só por jogador).
+      const day = today();
+      const back = daysSinceFirstDuel(usePlayer.getState().player, day);
+      if (back) reach("second_day_duel", { mode, days_since_first: back });
+      else
+        update((pl) => (pl.firstDuelDay ? pl : { ...pl, firstDuelDay: day }));
       track("duel_end", {
         ...sourceParam,
         result: p > ai ? "win" : p === ai ? "draw" : "loss",
-        mode: online
-          ? online.bot
-            ? "online_bot"
-            : "online"
-          : daily
-            ? "diario"
-            : casual
-              ? "casual"
-              : "aventura",
+        mode,
         level: session.versus.level,
         score_player: p,
         score_rival: ai,
@@ -505,6 +609,21 @@ export function Duel({
             }
           : {}),
       });
+      if (tower)
+        track("tower_end", {
+          floor: tower.floor,
+          attempt: tower.attempt + 1,
+          result: p > ai ? "win" : p === ai ? "draw" : "loss",
+          duration_s: Math.round((Date.now() - levelOpened.current) / 1000),
+          ...(p > ai && chestCoins(tower.floor)
+            ? { chest: chestCoins(tower.floor) }
+            : {}),
+        });
+      // Vídeo de tela cheia: conta a partida do dia (o tutorial não conta).
+      if (!pay.tutorial) {
+        noteDuelEnd();
+        leftResult.current = true;
+      }
     }
     if (!finished) setDoubleCoins(0);
     wasFinished.current = finished;
@@ -516,6 +635,7 @@ export function Duel({
     return () => {
       botTimers.current.forEach((t) => window.clearTimeout(t));
       botTimers.current = [];
+      botSkip.current = null;
       setBotReveal(null);
     };
   }, [botTurn, session?.versus?.rngCount, sessionKey, player.animations]);
@@ -563,6 +683,45 @@ export function Duel({
     session?.versus?.turn === "p" &&
     !!engine &&
     !engine.complete(session);
+  // Funil do tutorial no Clarity: cada fase da palavra guiada vira uma "tela" (as dicas 1/4 a 4/4
+  // marcam a delas em `TutorialTip`); a primeira letra colocada vira marco. Ao sair do tutorial a
+  // tela volta a ser a da partida.
+  // Primeiro passo do guia: a pista. Só na memória da tela (voltar à fase mostra de novo).
+  const [clueSeen, setClueSeen] = useState(false);
+  // Uma letra posta (até retomando a fase no meio) já passou da pista: devolver a letra não a reabre.
+  const guideFilled = guide?.filled ?? 0;
+  useEffect(() => {
+    if (guideFilled > 0) setClueSeen(true);
+  }, [guideFilled]);
+  const coachPhase =
+    coachOn && guide && !guide.confirmed
+      ? guide.filled === 0
+        ? clueSeen
+          ? "tutorial_1_palavra"
+          : "tutorial_0_pista"
+        : guide.complete
+          ? "tutorial_3_confirmar"
+          : "tutorial_2_letras"
+      : null;
+  useEffect(() => {
+    if (coachPhase) clarityScreen(coachPhase);
+  }, [coachPhase]);
+  const letterSent = useRef(false);
+  const guideStarted = inTutorial && (guide?.filled ?? 0) > 0;
+  useEffect(() => {
+    if (!guideStarted || letterSent.current) return;
+    letterSent.current = true;
+    track("tutorial_letter", { word_length: guide?.cells.length ?? 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [guideStarted]);
+  // Volta à tela da partida só quando o tutorial termina de fato (concluído ou pulado), não a cada
+  // render em que a fase some por um instante (isso repetia etapas no funil).
+  const tutorialDone = player.tutorialDone;
+  const wasDone = useRef(tutorialDone);
+  useEffect(() => {
+    if (!wasDone.current && tutorialDone) clarityScreen("partida_aventura");
+    wasDone.current = tutorialDone;
+  }, [tutorialDone]);
   // A palavra guiada foi confirmada: conta uma vez só (fica marcada em `tipsSeen`).
   const guideConfirmed = !!guide?.confirmed;
   useEffect(() => {
@@ -624,11 +783,381 @@ export function Duel({
     !!session &&
     !engine.complete(session);
   const timerActive = clockOn && session?.versus.turn === "p";
+  // Início da vez com relógio (a assistência só mostra uma etapa se ainda sobrar tempo).
+  const turnStartedAt = useRef<number | null>(null);
+  useEffect(() => {
+    turnStartedAt.current = timerActive ? Date.now() : null;
+  }, [timerActive, session?.versus?.rngCount, sessionKey]);
   useEffect(() => {
     if (!timerActive) return;
     const t = window.setTimeout(() => expireTurn.current(), turnSeconds * 1000);
     return () => window.clearTimeout(t);
   }, [timerActive, session?.versus?.rngCount, sessionKey, turnSeconds]);
+  // Reiniciar na barra de cima (Layout): só nas partidas contra o computador fora da Torre e do
+  // Desafio do Dia (lá seria uma tentativa a mais) e fora do tutorial. A ação é a da revanche.
+  const restartRef = useRef<() => void>(() => {});
+  const setRestart = useMatchRestart((r) => r.set);
+  const canRestart =
+    !!session && !online && !daily && !tower && !inTutorial && !finished;
+  useEffect(() => {
+    setRestart(
+      canRestart
+        ? { disabled: botTurn, onRestart: () => restartRef.current() }
+        : undefined,
+    );
+  }, [canRestart, botTurn, setRestart]);
+  useEffect(() => () => setRestart(undefined), [setRestart]);
+  // Assistência automática quando o jogador fica parado (assistanceConfig, useAssistSuggestion,
+  // useStuckHelp). A condição de "ativa" (sem coach, janela, dica do tour ou vídeo) é posta mais
+  // abaixo, no render. Desligada no online e no Desafio do Dia; a intensidade cai com a fase.
+  const stuckActive = useRef(false);
+  const stuckQuote = session ? hintQuote(session) : undefined;
+  const hintFreeNow = !!stuckQuote && stuckQuote.freeReason !== null;
+  const assistMode: AssistMode = online
+    ? "online"
+    : daily
+      ? "daily"
+      : tower
+        ? "tower"
+        : casual
+          ? "casual"
+          : "campaign";
+  // Índice de Domínio (game/mastery): em "observe" (padrão) só calcula e grava; em "active" ele
+  // substitui o ajuste por desempenho da v3 (`player.assist`), sem dois sistemas ao mesmo tempo.
+  const [control] = useState(masteryControl);
+  const mastery = useMasteryTracker({
+    collect:
+      !!session &&
+      !!puzzle &&
+      assistMode !== "online" &&
+      assistMode !== "daily" &&
+      // Só a palavra guiada fica de fora: o resto da 1ª partida é jogo livre do iniciante.
+      !coachOn,
+    control,
+    puzzle,
+    session,
+    sessionKey,
+    selected,
+    activeRef: stuckActive,
+    finished,
+    assistEligible:
+      player.assistAuto !== false &&
+      assistMode !== "online" &&
+      assistMode !== "daily",
+  });
+  const phaseAssistance =
+    session && puzzle && !finished
+      ? assistanceFor({
+          mode: assistMode,
+          puzzleNumber: puzzle.number,
+          firstTry: !player.stars[puzzle.id],
+          prefs: {
+            auto: player.assistAuto !== false,
+            motion:
+              player.assistMotion !== false && prefs.enabled && !prefs.reduced,
+          },
+          progress: control === "active" ? undefined : player.assist,
+          freeHint: hintFreeNow,
+        })
+      : undefined;
+  const assistance = resolveAssistance({
+    base: phaseAssistance,
+    control,
+    mastery: player.mastery,
+    contextual: mastery.contextual,
+  });
+  // Palavra que o próprio jogador escolheu (tocando a pista ou a casa): a sugestão vai nela, se ela
+  // tiver jogada.
+  const [userWord, setUserWord] = useState<string>();
+  const assist = useAssistSuggestion({
+    enabled: !!assistance,
+    puzzle,
+    session,
+    sessionKey,
+    prefer: userWord && userWord === selected ? userWord : undefined,
+  });
+  const suggestion = assist.suggestion;
+  // Sem sugestão, nada para destacar (só a Dica grátis); palavra no limite de revelação: só a pista.
+  const assistSteps = !assistance
+    ? []
+    : assistance.steps.filter((st) =>
+        !suggestion ? st === 5 : suggestion.revealable || st === 1 || st === 5,
+      );
+  const stuckWord = puzzle?.words.find((w) => w.id === selected);
+  // Partida em andamento: maior etapa mostrada e erros, para o ajuste por desempenho no fim.
+  const assistMatch = useRef({ key: "", maxStep: 0, wrong: 0, live: false });
+  // Etapa mostrada da sugestão atual (para `assist_followed`).
+  const assistShown = useRef<{
+    s: LiveSuggestion;
+    step: StuckStep;
+    at: number;
+  } | null>(null);
+  const nudgesSent = useRef(new Set<string>());
+  // `stuck_nudge_shown` vai UMA vez por sugestão, com a maior etapa que ela alcançou: as etapas
+  // ficam guardadas aqui e o evento sai quando vem outra sugestão, a partida muda, a página sai ou
+  // o app vai para segundo plano.
+  const pendingNudge = useRef<{
+    id: string;
+    step: StuckStep;
+    steps: number;
+    params: Record<string, string | number | boolean>;
+  } | null>(null);
+  const flushNudge = () => {
+    const n = pendingNudge.current;
+    if (!n) return;
+    pendingNudge.current = null;
+    track("stuck_nudge_shown", {
+      ...n.params,
+      step: ASSIST_STEP_NAMES[n.step],
+      steps: n.steps,
+    });
+  };
+  const flushNudgeRef = useRef(flushNudge);
+  useLayoutEffect(() => {
+    flushNudgeRef.current = flushNudge;
+  });
+  useEffect(() => () => flushNudgeRef.current(), [sessionKey]);
+  useEffect(() => {
+    const onHide = () => {
+      if (document.hidden) flushNudgeRef.current();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, []);
+  const stuckHelp = useStuckHelp({
+    enabled: !!assistance && assistSteps.length > 0,
+    activeRef: stuckActive,
+    steps: assistSteps,
+    times: assistance?.times,
+    resetKey: `${sessionKey}|${selected ?? ""}`,
+    softKey: suggestion?.id,
+    letters: session?.letters,
+    cells: stuckWord
+      ? positions(stuckWord).map((c) => ({ key: c.key, letter: c.letter }))
+      : [],
+    canAdvance: () => {
+      const start = turnStartedAt.current;
+      return (
+        start === null ||
+        Date.now() - start <= turnSeconds * 1000 - ASSIST_TURN_MARGIN_MS
+      );
+    },
+    onWrong: () => {
+      assistMatch.current.wrong += 1;
+    },
+    onStep: (step, reason) => {
+      const s = suggestion;
+      const id = s?.id ?? `${sessionKey}:-`;
+      // Uma vez por etapa de cada sugestão.
+      const key = `${id}:${step}`;
+      if (nudgesSent.current.has(key)) return;
+      nudgesSent.current.add(key);
+      if (s && step >= 2) assist.reveal(s);
+      mastery.noteShown(s?.wordId ?? selected ?? "", step);
+      if (s && step <= 4)
+        assistShown.current = {
+          s,
+          step,
+          at:
+            assistShown.current?.s.id === s.id
+              ? assistShown.current.at
+              : Date.now(),
+        };
+      assistMatch.current.maxStep = Math.max(
+        assistMatch.current.maxStep,
+        step === 5 ? 0 : step,
+      );
+      if (freeWord.current) freeWord.current.nudge = true;
+      // Jogador antigo: na primeira ajuda que aparecer, um aviso único de que dá para desligar.
+      const fresh = usePlayer.getState().player;
+      if (fresh.assistStart?.veteran && !fresh.assistNoticeSeen) {
+        setMessage(MT.assistNotice);
+        update((p) => ({ ...p, assistNoticeSeen: true }));
+        track("assist_notice_shown", {
+          step: ASSIST_STEP_NAMES[step],
+          tier: assistance?.tier ?? "",
+          wins_before: fresh.assistStart.wins,
+        });
+      }
+      const pending = pendingNudge.current;
+      if (pending?.id === id) {
+        pending.step = Math.max(pending.step, step) as StuckStep;
+        pending.steps += 1;
+        return;
+      }
+      flushNudge();
+      pendingNudge.current = {
+        id,
+        step,
+        steps: 1,
+        params: {
+          reason,
+          tier: assistance?.tier ?? "",
+          free_available: hintFreeNow,
+          mode: assistMode,
+          suggestion_id: id,
+          ...(puzzle ? { level_number: puzzle.number } : {}),
+        },
+      };
+    },
+  });
+  // Começou a jogar (tocou numa peça ou numa casa): a ajuda some e a contagem recomeça.
+  const interactRef = useRef(stuckHelp.interact);
+  useLayoutEffect(() => {
+    interactRef.current = stuckHelp.interact;
+  });
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const el = e.target as Element | null;
+      if (el?.closest?.(".board-card, .letter-bank")) interactRef.current();
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
+  }, []);
+  // Seguiu a sugestão: pôs uma letra certa na palavra sugerida depois de alguma etapa (1 por
+  // sugestão).
+  const lettersForAssist = useRef(session?.letters);
+  useEffect(() => {
+    const before = lettersForAssist.current ?? {};
+    const now = session?.letters ?? {};
+    lettersForAssist.current = session?.letters;
+    const shown = assistShown.current;
+    if (!shown || !puzzle || before === now) return;
+    const w = puzzle.words.find((x) => x.id === shown.s.wordId);
+    if (!w) return;
+    const hit = positions(w).find(
+      (c) => now[c.key] === c.letter && before[c.key] !== c.letter,
+    );
+    if (!hit) return;
+    assistShown.current = null;
+    mastery.noteFollowed(shown.s.wordId, shown.step);
+    track("assist_followed", {
+      step: ASSIST_STEP_NAMES[shown.step],
+      same_cell: hit.key === shown.s.cell,
+      ms_since_nudge: Date.now() - shown.at,
+      tier: assistance?.tier ?? "",
+      suggestion_id: shown.s.id,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.letters]);
+  // Ajuste por desempenho ao fim de uma partida da Aventura jogada agora (não ao reabrir uma
+  // terminada): mais leve depois de vitórias fáceis, mais forte de volta quando ele trava.
+  useEffect(() => {
+    const m = assistMatch.current;
+    if (m.key !== sessionKey)
+      assistMatch.current = {
+        key: sessionKey,
+        maxStep: 0,
+        wrong: 0,
+        live: !finished,
+      };
+    else if (!finished) m.live = true;
+    if (!finished || !assistMatch.current.live || !session) return;
+    assistMatch.current.live = false;
+    if (
+      control === "active" ||
+      assistMode !== "campaign" ||
+      player.assistAuto === false ||
+      !puzzle
+    )
+      return;
+    const base = assistanceFor({
+      mode: "campaign",
+      puzzleNumber: puzzle.number,
+      firstTry: false,
+      prefs: { auto: true, motion: true },
+      progress: player.assist,
+      freeHint: false,
+    });
+    const cap = Math.max(0, ...(base?.steps ?? [0])) as StuckStep;
+    const result = nextAssistProgress(player.assist ?? ASSIST_PROGRESS, {
+      won: session.scores.p > session.scores.ai,
+      maxStep: assistMatch.current.maxStep as StuckStep,
+      cap,
+      wrong: assistMatch.current.wrong,
+    });
+    update((p) => ({ ...p, assist: result }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished, sessionKey]);
+  // Primeira palavra livre (depois da palavra guiada): começo, trocas de pista, erros e se saiu
+  // ou acertou. Só para quem ainda não terminou o primeiro duelo.
+  const freeWord = useRef<FreeWordAttempt | null>(null);
+  const freeWordReady =
+    !!session &&
+    !!puzzle &&
+    !online &&
+    !daily &&
+    !casual &&
+    !tower &&
+    !finished &&
+    !coachOn &&
+    session.versus.turn === "p" &&
+    (player.tutorialDone || player.tipsSeen.includes("palavra")) &&
+    !reached(player, "first_duel_end") &&
+    !reached(player, "first_free_word_completed");
+  useEffect(() => {
+    if (!freeWordReady || freeWord.current || !stuckWord || !session) return;
+    const cells = positions(stuckWord);
+    const empty = cells.filter((c) => !session.letters[c.key]).length;
+    freeWord.current = {
+      startedAt: Date.now(),
+      initialWordId: stuckWord.id,
+      initialLength: cells.length,
+      initialEmpty: empty,
+      otherWords: new Set(),
+      wrong: 0,
+      switches: 0,
+      hint: false,
+      nudge: false,
+    };
+    reach("first_free_word_started", {
+      initial_word_length: cells.length,
+      initial_empty_cells: empty,
+      level_number: puzzle?.number ?? 0,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [freeWordReady, stuckWord?.id]);
+  // Troca de pista = pôr letra numa pista diferente da sugerida (só tocar casas não conta: um toque
+  // pode alternar entre a horizontal e a vertical da mesma casa).
+  const lettersBefore = useRef(session?.letters);
+  useEffect(() => {
+    const before = lettersBefore.current ?? {};
+    const now = session?.letters ?? {};
+    lettersBefore.current = session?.letters;
+    const a = freeWord.current;
+    if (!a || !puzzle || session?.versus.turn !== "p") return;
+    const initial = puzzle.words.find((w) => w.id === a.initialWordId);
+    const inInitial = new Set(
+      initial ? positions(initial).map((c) => c.key) : [],
+    );
+    for (const [k, l] of Object.entries(now)) {
+      if (!l || before[k] === l || inInitial.has(k)) continue;
+      if (selected) a.otherWords.add(selected);
+    }
+    a.switches = a.otherWords.size;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.letters]);
+  // Saiu da partida sem acertar a 1ª palavra livre (pode não chegar se o app for fechado à força: o
+  // abandono principal é medido pelo funil, started sem completed).
+  useEffect(
+    () => () => {
+      const a = freeWord.current;
+      freeWord.current = null;
+      if (
+        !a ||
+        reached(usePlayer.getState().player, "first_free_word_completed")
+      )
+        return;
+      track("first_free_word_abandoned", freeWordParams(a));
+    },
+    [sessionKey],
+  );
+  if (towerLoading)
+    return (
+      <div className="page-heading">
+        <p>{towerT.loading}</p>
+      </div>
+    );
   if (!puzzle || !engine || !session)
     return (
       <div className="page-heading">
@@ -662,6 +1191,12 @@ export function Duel({
   // Na vez do rival, a pista escolhida pelo jogador aparece no painel; sem escolha, vale o último aviso.
   const waitingPreview = botTurn && chosenWhileWaiting && !!word && !wordClosed;
   const showMessage = feedback || !word || (botTurn && !waitingPreview);
+  // Casa 2×/3× ainda vazia na palavra escolhida: até o jogador pontuar numa, a linha explica o que é.
+  const multHere = player.tipsSeen.includes("mult")
+    ? undefined
+    : active
+        .map((c) => (session.letters[c.key] ? 0 : engine.rack.bonus[c.key]))
+        .find((m) => m && m > 1);
   const current =
     active.find((c) => c.key === target && !session.letters[c.key]) ??
     active.find((c) => !session.letters[c.key]);
@@ -678,11 +1213,40 @@ export function Duel({
           // (se sumisse com a vez dele, o jogador não chegava a fechá-la e ela não era marcada).
           (botTurn || session.versus.rngCount > 0) && !seen.includes("duelo")
           ? "duelo"
-          : mine && seen.includes("duelo") && !seen.includes("trocar")
-            ? "trocar"
-            : undefined
+          : mine && seen.includes("duelo") && !seen.includes("pista")
+            ? "pista"
+            : // Trocar e Dica esperam a vez seguinte: três balões seguidos era demais.
+              mine &&
+                seen.includes("pista") &&
+                !seen.includes("trocar") &&
+                session.versus.rngCount >= 4
+              ? "trocar"
+              : undefined
       : undefined;
   const hasPending = pendingCount > 0;
+  // A vez do computador pode ser pulada (não no online: lá o tempo é do amigo ou imita uma pessoa).
+  const canSkipRival = botTurn && !online && player.animations;
+  // Uma camada de orientação por vez: janela aberta > tutorial guiado > dica > curinga > faixa.
+  const layer = activeLayer({
+    modalOpen: swapping !== null || itemsOpen,
+    complete,
+    coach: coachOn,
+    tip: !!tip,
+    // Offline, a dica espera o rival terminar: o jogador vê a jogada antes de ler sobre ela.
+    tipHeld: botTurn && !online,
+    joker: hasJoker && mine && !player.jokerTourDone,
+    strip: inTutorial,
+  });
+  // A ajuda conta o tempo só na vez do jogador, sem nada na frente (janela, coach, dica do tour,
+  // curinga) e sem o vídeo do tutorial aberto.
+  stuckActive.current =
+    mine &&
+    !botTurn &&
+    !complete &&
+    !coachOn &&
+    layer !== "modal" &&
+    layer !== "tip" &&
+    layer !== "joker";
   const effectCells = (type: "LETTER_PLACED" | "HINT_REVEALED") =>
     new Set(
       fx.effects.flatMap(({ event }) =>
@@ -699,6 +1263,15 @@ export function Duel({
     : undefined;
   /** Revanche: na campanha troca de grade (quem perdeu não joga de novo as mesmas palavras). */
   const replay = () => {
+    // Torre: tentar de novo é outra tentativa no mesmo andar (outra grade, outro rival).
+    if (tower) {
+      const t = usePlayer.getState().player.tower;
+      if (tower.floor === currentFloor(t))
+        navigate(
+          `/play/${towerId(tower.floor, t?.attempts ?? tower.attempt + 1)}`,
+        );
+      return;
+    }
     // Na campanha a revanche troca de grade: quem perdeu não joga de novo as mesmas palavras.
     const count = variantCount(puzzle.id);
     const rotate = !daily && !casual && !online && count > 1;
@@ -716,12 +1289,22 @@ export function Duel({
     setSelected("");
     setMessage(grid ? MT.newGrid : MT.startOver);
   };
+  restartRef.current = () => {
+    track("match_restart", {
+      level_id: puzzle.id,
+      round: session.versus.rngCount,
+      score_player: session.scores.p,
+      score_rival: session.scores.ai,
+    });
+    replay();
+  };
   const commit = (
     next: Session,
     cost = 0,
     before: (p: typeof player) => typeof player = (p) => p,
+    source: CoinSource = "partida",
   ) => {
-    coinSource("partida");
+    coinSource(source);
     return update((p) =>
       settleSession(before(p), next, cost, {
         engine,
@@ -731,6 +1314,7 @@ export function Duel({
         casual,
         online: !!online,
         date,
+        towerFloor: tower?.floor,
       }),
     );
   };
@@ -753,7 +1337,11 @@ export function Duel({
       (k) => !session.locked.includes(k),
     );
     const animated = player.animations && fresh.length > 0;
+    let done = false;
     const finish = () => {
+      if (done) return;
+      done = true;
+      botSkip.current = null;
       setBotReveal(null);
       commit(turn.session);
       const total = turn.gained + turn.bonus;
@@ -783,6 +1371,11 @@ export function Duel({
         rounds.round === rounds.rounds &&
         rounds.rounds > 1 &&
         !engine.complete(turn.session);
+      if (!online) {
+        // A jogada fica clara: as casas novas piscam sozinhas; no erro, o rosto do rival balança.
+        if (fresh.length) setBotPing(true);
+        else setRivalMiss((k) => k + 1);
+      }
       setMessage(
         (turn.passed
           ? MT.botPassed(rival.name)
@@ -799,6 +1392,13 @@ export function Duel({
       at(human, finish);
       return;
     }
+    // Contra o computador dá para pular a espera: tocar mostra a jogada inteira na hora.
+    if (!online)
+      botSkip.current = () => {
+        botTimers.current.forEach((t) => window.clearTimeout(t));
+        botTimers.current = [];
+        finish();
+      };
     // O rival "pensa" mais quando a jogada é maior e coloca as letras uma a uma. Ao vivo o amigo
     // já pensou: as letras entram logo.
     const think = online?.bot
@@ -807,7 +1407,8 @@ export function Duel({
         ? 250
         : fresh.length
           ? 500 + 130 * Math.min(fresh.length, 4)
-          : 700 + (turn.passed ? 0 : 150);
+          : // Errar ou passar também leva um instante: dá tempo de ver que a vez é do rival.
+            1200 + (turn.passed ? 0 : 200);
     fresh.forEach((cell, i) =>
       at(think + BOT_LETTER_MS * i, () => {
         setBotReveal((r) => ({ ...r, [cell]: turn.session.letters[cell] }));
@@ -862,6 +1463,7 @@ export function Duel({
     }
     if (botTurn) setChosenWhileWaiting(true);
     setSelected(wordId);
+    setUserWord(wordId);
     setTarget(cell ?? null);
     setMessage(
       engine.solved(session).some((s) => s.id === wordId)
@@ -871,7 +1473,11 @@ export function Duel({
     return w;
   };
   const insert = (tileId: string, cellKey = current?.key) => {
-    if (!mine) return false;
+    if (!mine) {
+      // Tocou o banco na vez do rival: falha de interação (não entendeu a vez).
+      if (!complete) mastery.noteFailure();
+      return false;
+    }
     if (coachOn && guide) {
       // Tutorial: a letra vai para uma casa da palavra guiada que pede essa letra (qualquer ordem).
       const letter = session.tiles[tileId]?.letter;
@@ -892,6 +1498,7 @@ export function Duel({
     }
     if (!word) {
       setMessage(MT.tapClue);
+      mastery.noteFailure();
       return false;
     }
     if (!cellKey || complete) return false;
@@ -902,6 +1509,7 @@ export function Duel({
       cellKey,
     );
     if (next === session) return false;
+    mastery.notePlace();
     setMessage(MT.confirmWhenDone);
     setTarget(null);
     const from = rectOf(`[data-tile="${tileId}"]`);
@@ -926,6 +1534,7 @@ export function Duel({
         : [];
     if (!cell || !belongs.length || session.locked.includes(cell)) {
       setMessage(MT.dropOpen);
+      mastery.noteFailure();
       return false;
     }
     if (coachOn && guide) {
@@ -958,6 +1567,7 @@ export function Duel({
       setMessage(MT.dropOpen);
       return false;
     }
+    if (!from) mastery.notePlace();
     setSelected(w.id);
     setTarget(null);
     setMessage(pending(cell) ? MT.letterSwapped : MT.confirmWhenDone);
@@ -1015,6 +1625,46 @@ export function Duel({
       );
     const closed = closedCells(session, r.session);
     const fresh = r.session.locked.filter((k) => !session.locked.includes(k));
+    // Índice de Domínio: confirmação processada (erro de resposta não é falha de interação) e as
+    // palavras que o motor aceitou agora.
+    if (!r.passed)
+      mastery.noteConfirm(
+        r.wrongCells,
+        puzzle.words
+          .filter(
+            (w) =>
+              !wordAccepted(w, session) &&
+              wordAccepted(w, r.session) &&
+              positions(w).some((c) => fresh.includes(c.key)),
+          )
+          .map((w) => w.id),
+      );
+    // 1ª palavra livre: conta os erros e mede o acerto quando o motor aceita uma palavra do jogador.
+    const attempt = freeWord.current;
+    if (attempt) {
+      attempt.wrong += r.wrongCells.length;
+      // Palavra aceita = todas as casas certas e travadas agora, com alguma travada nesta jogada.
+      const accepted = (w: PuzzleWord, x: Session) =>
+        PuzzleValidator.correct(w, x) &&
+        positions(w).every((c) => x.locked.includes(c.key));
+      const doneWords = puzzle.words.filter(
+        (w) =>
+          !accepted(w, session) &&
+          accepted(w, r.session) &&
+          positions(w).some((c) => fresh.includes(c.key)),
+      );
+      if (doneWords.length) {
+        freeWord.current = null;
+        const initial = doneWords.find((w) => w.id === attempt.initialWordId);
+        reach("first_free_word_completed", {
+          ...freeWordParams(attempt, {
+            length: positions(initial ?? doneWords[0]).length,
+            initial: !!initial,
+          }),
+          level_number: puzzle.number,
+        });
+      }
+    }
     if (!r.passed)
       reach("first_move", {
         mode,
@@ -1031,6 +1681,12 @@ export function Duel({
     if (r.gained) {
       popScore(fresh, r.gained, r.bonus, "p", closed);
       popMultipliers(fresh, engine.rack.bonus);
+      // Pontuou numa casa 2×/3×: a legenda dos multiplicadores já cumpriu o papel.
+      if (
+        fresh.some((k) => engine.rack.bonus[k]) &&
+        !player.tipsSeen.includes("mult")
+      )
+        update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "mult"] }));
     }
     popPenalty(r.wrongCells, r.penalty);
     if (r.passed) sfx("pass");
@@ -1038,12 +1694,17 @@ export function Duel({
     else sfx("wrong");
     if (r.passed) setMessage(MT.youPassed);
     else {
+      const result = confirmMessage({
+        won: r.gained + r.bonus,
+        penalty: r.penalty,
+        returned: r.returned,
+      });
+      // Até o fim do primeiro duelo, letra errada lembra a regra: o banco não forma a resposta inteira.
       setMessage(
-        confirmMessage({
-          won: r.gained + r.bonus,
-          penalty: r.penalty,
-          returned: r.returned,
-        }),
+        r.wrongCells.length &&
+          (inTutorial || !reached(player, "first_duel_end"))
+          ? `${result} · ${MT.onlyFitting}`
+          : result,
       );
     }
   };
@@ -1113,24 +1774,58 @@ export function Duel({
     setMessage(MT.vowelAdded(letter));
   };
   const hint = () => {
-    const target = firstOpen();
-    if (coachOn || !mine || !target || complete || !afford(economy.hint))
-      return;
-    const next = engine.hint(session, target.id);
-    if (!next) {
-      setMessage(MT.noHint);
-      sfx("error");
-      return;
+    if (hintBusy.current) return;
+    hintBusy.current = true;
+    try {
+      // Sessão e jogador mais recentes (não os do render): um toque repetido já vê a dica anterior.
+      const fresh = usePlayer.getState().player;
+      const now = fresh.sessions[sessionKey] ?? session;
+      const target = firstOpen();
+      const quote = hintQuote(now, fresh);
+      if (!quote) {
+        setMessage(MT.hintLimit);
+        sfx("error");
+        return;
+      }
+      const cost = quote.cost;
+      if (coachOn || !mine || !target || complete || !afford(cost)) return;
+      const next = engine.hint(now, target.id);
+      if (!next) {
+        // Dica não aplicada: nada é cobrado nem gasto.
+        setMessage(MT.noHint);
+        sfx("error");
+        return;
+      }
+      const cell = (next.hinted ?? []).find((k) => !now.hinted?.includes(k));
+      const hintWord = puzzle.words.find((w) =>
+        positions(w).some((c) => c.key === cell),
+      );
+      setSelected((hintWord ?? target).id);
+      setTarget(null);
+      // Sessão nova, moedas e dica de boas-vindas gravadas juntas, numa atualização só.
+      commit(
+        next,
+        cost,
+        quote.consumeStarterHint ? spendStarterHint : undefined,
+        "dica",
+      );
+      track("hint_used", {
+        ...sourceParam,
+        n: next.hints ?? 1,
+        price: cost,
+        free_reason: quote.freeReason ?? "none",
+        mode,
+        level: session.versus.level,
+        ...(campaign && puzzle ? { level_number: puzzle.number } : {}),
+      });
+      sfx("hint");
+      setMessage(MT.hintPlaced);
+      if (freeWord.current) freeWord.current.hint = true;
+      mastery.noteHint((hintWord ?? target).id, cost === 0);
+      stuckHelp.progress();
+    } finally {
+      hintBusy.current = false;
     }
-    const cell = (next.hinted ?? []).find((k) => !session.hinted?.includes(k));
-    const hintWord = puzzle.words.find((w) =>
-      positions(w).some((c) => c.key === cell),
-    );
-    setSelected((hintWord ?? target).id);
-    setTarget(null);
-    commit(next, economy.hint);
-    sfx("hint");
-    setMessage(MT.hintPlaced);
   };
   const confirmSwap = () => {
     if (!swapping?.length) return;
@@ -1189,9 +1884,11 @@ export function Duel({
             streak: currentStreak(player.daily, date),
           })
         : boardShareText({
-            title: casual
-              ? MT.shareCasual(theme?.nome, puzzle.cols, puzzle.rows)
-              : MT.shareLevel(puzzle.number, mapOf(puzzle.world).nome),
+            title: tower
+              ? towerT.share(tower.floor)
+              : casual
+                ? MT.shareCasual(theme?.nome, puzzle.cols, puzzle.rows)
+                : MT.shareLevel(puzzle.number, mapOf(puzzle.world).nome),
             puzzle,
             session,
             rival: rival.name,
@@ -1234,6 +1931,22 @@ export function Duel({
           (t) => !t.joker && t.letter === engine.rack.solution[current.key],
         )
       : undefined;
+  // O que a assistência mostra agora (sempre uma letra só, e nada fora da vez do jogador):
+  // 1 a pista sugerida brilha; 2 a peça pulsa; 3 a peça e a casa brilham; 4 a mão arrasta;
+  // 5 a Dica grátis pulsa (a peça e a casa continuam, sem a mão).
+  const assistStep = mine && !coachOn && suggestion ? stuckHelp.step : 0;
+  const assistWordCells =
+    assistStep >= 1 && suggestion
+      ? positions(
+          puzzle.words.find((w) => w.id === suggestion.wordId) ??
+            puzzle.words[0],
+        ).map((c) => c.key)
+      : undefined;
+  const assistTile =
+    assistStep >= 2 && suggestion ? suggestion.tile : undefined;
+  const assistCell =
+    assistStep >= 3 && suggestion ? suggestion.cell : undefined;
+  const assistHand = assistStep === 4 && suggestion ? suggestion : undefined;
   // Vitória na campanha: rival seguinte e, se for o caso, mundo novo.
   const campaignWin = !daily && !casual && winner === "win";
   const world = mapOf(puzzle.world);
@@ -1251,13 +1964,26 @@ export function Duel({
     puzzle.number <= INVITE_UNTIL_LEVEL &&
     !player.invitedFriends?.length &&
     !player.activeOnline;
-  const nextTo =
-    !daily && !casual && winner === "win" && puzzle.number < levels.length
-      ? `/play/${levels[puzzle.number].id}`
+  // Torre: vencer o andar leva ao próximo (o rival dele aparece no botão).
+  const towerNext =
+    tower && winner === "win" && (player.tower?.best ?? 0) >= tower.floor
+      ? {
+          to: `/play/${towerId(tower.floor + 1, 0)}`,
+          rival: towerOpponent(tower.floor + 1, 0, player.tower?.seed ?? 0),
+        }
       : undefined;
+  // A última fase da Aventura vencida abre a torre: o botão leva para ela.
+  const toTower = !online && campaignWin && puzzle.number === levels.length;
+  const nextTo = towerNext
+    ? towerNext.to
+    : toTower
+      ? "/torre"
+      : !daily && !casual && winner === "win" && puzzle.number < levels.length
+        ? `/play/${levels[puzzle.number].id}`
+        : undefined;
   return (
     <div
-      className={`puzzle-page ${player.highContrast ? "high-contrast" : ""}`}
+      className={`puzzle-page ${player.highContrast ? "high-contrast" : ""} ${roomy ? "roomy" : ""} ${player.assistMotion === false ? "assist-still" : ""}`}
       ref={setFxHost}
       data-tutorial={tutorial && !complete ? tutorialStep : undefined}
       data-spotlight={spotlight ? "" : undefined}
@@ -1276,7 +2002,8 @@ export function Duel({
           >
             <ArrowLeft />
           </Link>
-          <div>
+          {/* Título só para leitor de tela: a linha de cima fica com os dois jogadores (tabuleiro maior). */}
+          <div className="sr-only">
             <span className="eyebrow">
               {online ? (
                 MT.liveDuel
@@ -1284,9 +2011,11 @@ export function Duel({
                 <>
                   {daily
                     ? MT.dailyChallenge
-                    : casual
-                      ? `CASUAL · ${theme ? theme.nome.toUpperCase() : `${puzzle.cols}×${puzzle.rows}`}`
-                      : MT.duel}{" "}
+                    : tower
+                      ? towerT.floorEyebrow(tower.floor)
+                      : casual
+                        ? `CASUAL · ${theme ? theme.nome.toUpperCase() : `${puzzle.cols}×${puzzle.rows}`}`
+                        : MT.duel}{" "}
                   · {OPPONENT_LEVELS[versus.level].label.toUpperCase()}
                 </>
               )}
@@ -1296,13 +2025,52 @@ export function Duel({
                 ? MT.against(shortName(rival))
                 : daily
                   ? MT.dailyTitle
-                  : casual
-                    ? theme
-                      ? MT.gridN(puzzle.number)
-                      : MT.freePlay
-                    : MT.levelN(puzzle.number)}
+                  : tower
+                    ? floorSpec(tower.floor).boss
+                      ? `${towerT.floor(tower.floor)} · ${towerT.boss}`
+                      : towerT.floor(tower.floor)
+                    : casual
+                      ? theme
+                        ? MT.gridN(puzzle.number)
+                        : MT.freePlay
+                      : MT.levelN(puzzle.number)}
             </h2>
           </div>
+          <VersusPanel
+            player={{
+              face: avatarOf(player.avatar),
+              name: player.name || MT.you,
+              score: session.scores.p,
+              mood: playerMood.mood,
+              moodKey: playerMood.key,
+              frame: currentFrame(player),
+              plus,
+            }}
+            rival={{
+              face: rival,
+              name: shortName(rival),
+              score: session.scores.ai,
+              mood: reaction.mood,
+              moodKey: reaction.key,
+              missKey: online ? undefined : rivalMiss || undefined,
+              offline: !!online?.rivalOffline && !complete,
+              frame: online?.rivalFrame,
+              plus: online?.rivalPlus,
+              onClaim: complete ? undefined : online?.onClaimWin,
+            }}
+            turn={versus.turn}
+            finished={complete}
+            animate={prefs.enabled}
+            glow={glow}
+            clock={
+              clockOn
+                ? {
+                    seconds: turnSeconds,
+                    key: `${sessionKey}:${session.versus.turn}:${session.versus.rngCount}`,
+                  }
+                : undefined
+            }
+          />
           {shortDuel ? (
             // Duelo curto: o que importa é quantas rodadas faltam, não a grade inteira.
             <span
@@ -1321,51 +2089,16 @@ export function Duel({
               <small aria-hidden="true">{MT.words}</small>
             </span>
           )}
-          <button
-            className="round-button rotate-board"
-            aria-label={MT.rotateBoard}
-            aria-pressed={grid.rotated}
-            onClick={turnBoard}
-          >
-            <RotateCw />
-          </button>
         </div>
-        <VersusPanel
-          player={{
-            face: avatarOf(player.avatar),
-            name: player.name || MT.you,
-            score: session.scores.p,
-            mood: playerMood.mood,
-            moodKey: playerMood.key,
-            frame: currentFrame(player),
-          }}
-          rival={{
-            face: rival,
-            name: shortName(rival),
-            score: session.scores.ai,
-            mood: reaction.mood,
-            moodKey: reaction.key,
-            offline: !!online?.rivalOffline && !complete,
-            frame: online?.rivalFrame,
-            onClaim: complete ? undefined : online?.onClaimWin,
-          }}
-          turn={versus.turn}
-          finished={complete}
-          animate={prefs.enabled}
-          glow={glow}
-          clock={
-            clockOn
-              ? {
-                  seconds: turnSeconds,
-                  key: `${sessionKey}:${session.versus.turn}:${session.versus.rngCount}`,
-                }
-              : undefined
-          }
-        />
+        {online?.chat && (
+          <DuelBalloons chat={online.chat} rivalName={shortName(rival)} />
+        )}
       </section>
       <div className="board-card" ref={cardRef} data-board={board}>
         <ScoreFloats floats={floats} bursts={bursts} trails={trails} />
         <Board
+          nudgeCell={assistCell}
+          assistCells={assistWordCells}
           boardFrame={board ? boardArt(board) : undefined}
           puzzle={puzzle}
           engine={engine}
@@ -1392,7 +2125,9 @@ export function Duel({
         <div className="result-sheet-space" aria-hidden="true" />
       ) : (
         <>
-          <section className="selected-word">
+          <section
+            className={`selected-word ${assistStep >= 1 && suggestion?.wordId === selected ? "stuck-glow" : ""}`}
+          >
             {mine && lastBot && (
               <button
                 type="button"
@@ -1408,9 +2143,7 @@ export function Duel({
             )}
             <span className="eyebrow">
               {botTurn
-                ? online
-                  ? MT.turnOf(shortName(rival).toUpperCase())
-                  : MT.rivalTurn
+                ? MT.turnOf(shortName(rival).toUpperCase())
                 : word
                   ? `${(word.direction === "horizontal") !== grid.rotated ? MT.across : MT.down} · ${MT.nLetters(normalize(word.answer).length)}`
                   : MT.tapAClue}
@@ -1423,6 +2156,16 @@ export function Duel({
                 : (word?.clue ?? MT.pickStart)}
               {botTurn && prefs.enabled && <TurnThinkingEffect />}
             </h2>
+            {canSkipRival && (
+              <button
+                type="button"
+                className="skip-rival"
+                aria-label={MT.skipRivalLabel(rival.name)}
+                onClick={() => botSkip.current?.()}
+              >
+                {MT.skipRival} ›
+              </button>
+            )}
             <div className="message-slot">
               <p
                 aria-live="polite"
@@ -1449,13 +2192,21 @@ export function Duel({
                         ? MT.confirmWithCheck
                         : ` · ${MT.left(active.length - filled)}`}
                       {/* Valor da palavra, com as casas 2× letra e 2× palavra. */}
-                      {MT.onComplete(engine.wordValue(session, word))}
+                      {multHere
+                        ? MT.multHint(multHere)
+                        : MT.onComplete(engine.wordValue(session, word))}
                     </>
                   )}
                 </p>
               )}
               {tutorial && !coachOn && (
                 <TutorialTip
+                  onShown={(n) => {
+                    // Depois de concluído, uma dica que ainda pisca não volta ao funil.
+                    if (!usePlayer.getState().player.tutorialDone)
+                      clarityScreen(`tutorial_dica_${n}`);
+                  }}
+                  hidden={layer !== "strip"}
                   step={tutorialStep}
                   letter={spotlight?.letter}
                   botTurn={botTurn}
@@ -1469,6 +2220,7 @@ export function Duel({
             </div>
           </section>
           <TurnControls
+            chat={online?.chat && <DuelChatButton chat={online.chat} />}
             rack={rack}
             letterDrag={letterDrag}
             mine={mine}
@@ -1488,19 +2240,46 @@ export function Duel({
             flying={tileFlights.flying}
             onInsert={insert}
             swapped={!!session.swapped}
-            onSwap={() => !coachOn && setSwapping([])}
+            onSwap={() => {
+              if (coachOn) return;
+              setSwapping([]);
+              // Quem já abriu a troca descobriu o botão: a dica "Trocar e Dica" não precisa aparecer.
+              if (tip === "trocar")
+                update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "trocar"] }));
+            }}
             onConfirm={confirm}
             onHint={hint}
+            hintCost={hintQuote(session)?.cost ?? null}
+            hintOffer={
+              hintFreeNow &&
+              mine &&
+              !coachOn &&
+              stuckHelp.step === 5 &&
+              assistSteps.includes(5)
+            }
+            assistTile={assistTile}
+            assistTileLevel={assistStep >= 3 ? "glow" : "pulse"}
             confirmLocked={coachOn && !guide?.complete}
             toolsLocked={coachOn}
           />
         </>
       )}
       <TileFlights flights={tileFlights.flights} land={tileFlights.land} />
+      {assistHand && layer !== "modal" && (
+        <AssistanceOverlay
+          key={assistHand.id}
+          tile={assistHand.tile}
+          cell={assistHand.cell}
+          animated
+        />
+      )}
       {coachOn && guide && (
         <TutorialCoach
           guide={guide}
           word={guideName}
+          clue={guidedWord?.clue ?? ""}
+          clueSeen={clueSeen}
+          onClueSeen={() => setClueSeen(true)}
           rack={rack}
           gained={
             guide.complete
@@ -1513,14 +2292,19 @@ export function Duel({
         />
       )}
       <TipTour
-        tip={tip}
+        tip={layer === "tip" ? tip : undefined}
+        example={
+          word
+            ? { clue: word.clue, answer: normalize(word.answer).toUpperCase() }
+            : undefined
+        }
         onSeen={(id) =>
           update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, id] }))
         }
         onDismissAll={() => update((p) => ({ ...p, tourDone: true }))}
       />
       <JokerTour
-        run={hasJoker && mine && !player.jokerTourDone}
+        run={layer === "joker"}
         onFinish={() => update((p) => ({ ...p, jokerTourDone: true }))}
       />
       {itemsOpen && (
@@ -1574,11 +2358,12 @@ export function Duel({
           moodKey={reaction.key}
           scores={session.scores}
           coins={
-            daily
+            session.paid ??
+            (daily
               ? winner === "win"
                 ? economy.daily
                 : 0
-              : duelCoins(winner, !!online)
+              : duelCoins(winner, !!online))
           }
           stars={
             !daily && !casual && winner === "win"
@@ -1587,12 +2372,34 @@ export function Duel({
           }
           nextTo={nextTo}
           nextRival={
-            nextTo
-              ? opponentById(OPPONENT_BY_LEVEL[puzzle.number + 1])?.name
-              : undefined
+            towerNext
+              ? towerNext.rival?.name
+              : nextTo
+                ? opponentById(OPPONENT_BY_LEVEL[puzzle.number + 1])?.name
+                : undefined
           }
           nextRivalId={
-            nextTo ? OPPONENT_BY_LEVEL[puzzle.number + 1] : undefined
+            towerNext
+              ? towerNext.rival?.id
+              : nextTo
+                ? OPPONENT_BY_LEVEL[puzzle.number + 1]
+                : undefined
+          }
+          nextLabel={
+            tower ? towerT.nextFloor : toTower ? towerT.goTower : undefined
+          }
+          nextLabelVs={tower ? towerT.nextFloorVs : undefined}
+          noRematch={!!towerNext}
+          backText={tower ? towerT.backToTower : undefined}
+          note={
+            towerNext && chestCoins(tower!.floor)
+              ? towerT.chestWon(chestCoins(tower!.floor))
+              : undefined
+          }
+          extra={
+            temaIA && (
+              <TemaIANota key={puzzle.id} tema={temaIA} puzzleId={puzzle.id} />
+            )
           }
           unlocked={unlocked}
           achievements={achievementStatus(player)

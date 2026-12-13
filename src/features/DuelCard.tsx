@@ -8,6 +8,7 @@ import { track } from "../services/telemetry";
 import { homeT as t } from "../i18n/screens";
 import { onlineText as onlineT } from "../i18n/online";
 import { useMatchItems } from "./myMatches";
+import { RivalsStrip } from "./Rivals";
 import { SentChallengesStrip } from "./SentChallenges";
 
 /**
@@ -16,9 +17,10 @@ import { SentChallengesStrip } from "./SentChallenges";
  * "Jogar agora" (abre direto a busca de oponente, que chama a IA se ninguém aparecer) e "Convidar
  * amigo" (o lobby, onde se cria a sala e se manda o código). Com duelo por turnos esperando a jogada
  * dele, o botão vira "Jogar (N)" e leva à lista de partidas. Com desafio enviado esperando resposta,
- * aparece a faixa "Desafios enviados (N)", que abre a lista num bottom sheet.
+ * aparece a faixa "Desafios enviados (N)", que abre a lista num bottom sheet. Sem `primary` (quem
+ * ainda não venceu a fase 1), o "Jogar agora" fica discreto: o principal é o da Aventura.
  */
-export function DuelCard() {
+export function DuelCard({ primary = true }: { primary?: boolean }) {
   const myTurns = useMatchItems().filter((m) => m.state === "yourTurn").length;
   // Com o Construtor ligado, "Jogar agora" pergunta a modalidade (bottom sheet).
   const [picking, setPicking] = useState(false);
@@ -60,7 +62,7 @@ export function DuelCard() {
       </span>
       <span className="duel-card-actions">
         <Link
-          className="duel-card-cta"
+          className={`duel-card-cta${primary ? "" : " secondary"}`}
           to={myTurns ? "/online" : "/online/procurar"}
           aria-label={
             myTurns
@@ -94,6 +96,8 @@ export function DuelCard() {
       {picking && (
         <ModeSheet onClose={() => setPicking(false)} animated={animated} />
       )}
+      {/* Quem já duelou com ele: desafiar de novo ou pedir amizade (busca pelo nome). */}
+      <RivalsStrip />
     </section>
   );
 }

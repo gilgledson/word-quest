@@ -183,6 +183,17 @@ export const ACHIEVEMENTS: Achievement[] = [
     goal: 7,
     value: (p) => bestDailyStreak(p.daily),
   }),
+  // Torre das Palavras: andares vencidos.
+  ...(
+    [
+      ["torre-10", 10, 100],
+      ["torre-25", 25, 200],
+      ["torre-50", 50, 400],
+      ["torre-100", 100, 800],
+    ] as const
+  ).map(([id, goal, coins]) =>
+    named({ id, coins, goal, value: (p) => p.tower?.best ?? 0 }),
+  ),
 ];
 
 /** Situação de cada conquista para este jogador, na ordem do catálogo. */

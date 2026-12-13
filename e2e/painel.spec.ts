@@ -46,21 +46,21 @@ test("o painel da palavra mostra o progresso e o bônus", async ({ page }) => {
   await open(page);
   // O tamanho da palavra vem da grade (muda quando a fase é regerada).
   const progress = page.getByTestId("word-progress");
-  // O valor de fechar é 1 por letra, mais o extra das casas 2×/3× da palavra.
+  // O valor de fechar é 1 por letra, mais o extra das casas 2×/3× da palavra. Enquanto o jogador
+  // não pontuou numa casa 2×/3×, a palavra que passa por uma explica o multiplicador no lugar.
   await expect(progress).toHaveText(
-    /^0\/(\d) · restam \1 · \+\d+ ao completar$/,
+    /^0\/(\d) · restam \1 · (\+\d+ ao completar|[23]× (dobra|triplica) a letra)$/,
   );
   const text = await progress.innerText();
   const n = Number(text.match(/\/(\d)/)![1]);
-  const value = Number(text.match(/\+(\d+) ao/)![1]);
-  expect(value).toBeGreaterThanOrEqual(n);
+  const tail = text.split(" · ").at(-1)!;
+  const value = text.match(/\+(\d+) ao/);
+  if (value) expect(Number(value[1])).toBeGreaterThanOrEqual(n);
   await page
     .getByRole("button", { name: /^Inserir letra/ })
     .first()
     .click();
-  await expect(progress).toHaveText(
-    `1/${n} · restam ${n - 1} · +${value} ao completar`,
-  );
+  await expect(progress).toHaveText(`1/${n} · restam ${n - 1} · ${tail}`);
 });
 
 test("telas pequenas (320×568) também cabem sem rolagem", async ({ page }) => {

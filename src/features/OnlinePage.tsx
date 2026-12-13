@@ -2,6 +2,15 @@ import { BT } from "../i18n/builder";
 import { builderEnabled } from "../services/featureFlags";
 import { roomMode } from "../services/builderOnline";
 import { BuilderChallenge, ModeTabs } from "./builder/ModePicker";
+import { CLARITY_MASK } from "../services/clarity";
+import { canSay, type ChatId, type ChatLine } from "../game/duelChat";
+import {
+  withRival,
+  withRivalResult,
+  type RivalBook,
+  type RivalResult,
+} from "../game/rivals";
+import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import {
   useEffect,
@@ -16,6 +25,7 @@ import { addLeagueXp, LEAGUE_XP } from "../game/league";
 import { FramedAvatar } from "../components/FrameArt";
 import type { Player } from "../services/repository";
 import { currentFrame, isFrameId } from "../game/frames";
+import { isPlus } from "../game/premium";
 import {
   Link,
   Navigate,
@@ -31,6 +41,7 @@ import {
   MailOpen,
   Search,
   Share2,
+  Sparkles,
   Swords,
   Timer,
   Users,
@@ -70,6 +81,7 @@ import {
   newCode,
   roomPuzzle,
   pickOnlinePuzzle,
+  roomThemeName,
   rivalProfile,
   rivalSeat,
   roleOf,
@@ -109,6 +121,9 @@ import {
 import { CoinIcon } from "../components/CoinIcon";
 import { RecaptchaNotice } from "../components/RecaptchaNotice";
 import { BoardSizePicker } from "./BoardSizePicker";
+import { gradeParaJogar, temasDoIdioma, useTemasIA } from "../services/temaIA";
+import { TEMA_IA_SIZES, type TemaIASize } from "../game/temaIA";
+import { temaIAT } from "../i18n/temaIA";
 import { Choices } from "./Choices";
 import { onlineText as T } from "../i18n/online";
 import { lang } from "../i18n";
@@ -129,6 +144,8 @@ import {
 export const RIVAL_OFFLINE_MS = 120_000;
 /** Quanto a tela "Oponente encontrado!" fica antes de abrir a partida. */
 const FOUND_MS = 1_800;
+/** Quanto a procura espera o servidor apagar a própria sala antes de seguir com o rival do jogo. */
+const GIVE_UP_MS = 2_500;
 
 /** Assento do jogador na sala: nome, avatar e a moldura em uso (o amigo a vê no duelo). */
 const seatOf = (uid: string, p: Player): OnlineSeat => {
@@ -138,6 +155,7 @@ const seatOf = (uid: string, p: Player): OnlineSeat => {
     name: p.name.trim() || T.defaultPlayer,
     avatar: p.avatar,
     ...(frame ? { frame } : {}),
+    ...(isPlus(p) ? { plus: true } : {}),
   };
 };
 
@@ -148,6 +166,8 @@ export function OnlineLobby() {
   const [code, setCode] = useState("");
   const [mode, setMode] = useState<"criar" | "entrar">("criar");
   const [theme, setTheme] = useState(SURPRISE_THEME);
+  // Temas criados com a IA (Crie seu tema) entram na lista com o id "ia:<tema>".
+  const temasIA = temasDoIdioma(useTemasIA((s) => s.temas));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<OnlineRoom | null>(null);
@@ -228,138 +248,153 @@ export function OnlineLobby() {
         </button>
         <p className="online-hint">{T.findOpponentHint}</p>
       </section>
-      <div className="profile-tabs online-tabs" role="tablist">
-        {(
-          [
-            ["criar", T.createMatch],
-            ["entrar", T.joinWithCode],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={mode === id}
-            aria-controls="online-panel"
-            className={mode === id ? "selected" : ""}
-            onClick={() => {
-              setMode(id);
-              setError("");
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <section
-        className="online-card"
-        role="tabpanel"
-        id="online-panel"
-        aria-label={mode === "criar" ? T.createMatch : T.joinWithCode}
-      >
-        {mode === "criar" ? (
-          <>
-            <h2 id="online-theme-title">{T.chooseTheme}</h2>
-            <div
-              className="online-themes"
-              role="radiogroup"
-              aria-labelledby="online-theme-title"
-            >
-              {onlineThemes().map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={theme === t.id}
-                  className={theme === t.id ? "selected" : ""}
-                  onClick={() => setTheme(t.id)}
-                >
-                  {t.id === SURPRISE_THEME ? (
-                    <span className="online-theme-art surprise">
-                      <Dices size={30} aria-hidden="true" />
-                    </span>
-                  ) : (
-                    <AssetImage
-                      className="online-theme-art"
-                      src={themeArt(t)}
-                      alt=""
-                      width={96}
-                      height={96}
-                      draggable={false}
-                    />
-                  )}
-                  {t.nome.split(" ")[0]}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className="button primary"
-              onClick={() =>
-                navigate(`/online/nova?tema=${encodeURIComponent(theme)}`)
-              }
-            >
-              {T.setupMatch} <ArrowRight size={20} aria-hidden="true" />
-            </button>
-          </>
-        ) : preview ? (
-          <RulesPreview
-            room={preview}
-            coins={player.coins}
-            busy={busy}
-            onJoin={() => void confirmJoin()}
-            onBack={() => setPreview(null)}
-          />
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (code.length === CODE_LENGTH) void join();
-            }}
-          >
-            <span className="online-mail" aria-hidden="true">
-              <MailOpen size={44} />
-            </span>
-            <label className="online-code-field">
-              {T.matchCode}
-              <span className="online-code-boxes">
-                <input
-                  value={code}
-                  inputMode="text"
-                  autoCapitalize="characters"
-                  autoComplete="off"
-                  autoFocus
-                  maxLength={CODE_LENGTH + 2}
-                  onChange={(e) => setCode(cleanCode(e.target.value))}
-                />
-                {Array.from({ length: CODE_LENGTH }, (_, i) => (
-                  <i
-                    key={i}
-                    aria-hidden="true"
-                    className={
-                      i === Math.min(code.length, CODE_LENGTH - 1) ? "next" : ""
-                    }
+      <GameTabs
+        className="online-tabs"
+        panelId="online-panel"
+        value={mode}
+        onChange={(id) => {
+          setMode(id);
+          setError("");
+        }}
+        tabs={[
+          { id: "criar", label: T.createMatch },
+          { id: "entrar", label: T.joinWithCode },
+        ]}
+      />
+      {/* Título, partidas, "Procurar oponente" e abas ficam parados; só a aba rola. */}
+      <div className="page-scroll online-scroll">
+        <section
+          className="online-card"
+          role="tabpanel"
+          id="online-panel"
+          aria-label={mode === "criar" ? T.createMatch : T.joinWithCode}
+        >
+          {mode === "criar" ? (
+            <>
+              <h2 id="online-theme-title">{T.chooseTheme}</h2>
+              <div
+                className="online-themes"
+                role="radiogroup"
+                aria-labelledby="online-theme-title"
+              >
+                {onlineThemes().map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={theme === t.id}
+                    className={theme === t.id ? "selected" : ""}
+                    onClick={() => setTheme(t.id)}
                   >
-                    {code[i] ?? ""}
-                  </i>
+                    {t.id === SURPRISE_THEME ? (
+                      <span className="online-theme-art surprise">
+                        <Dices size={30} aria-hidden="true" />
+                      </span>
+                    ) : (
+                      <AssetImage
+                        className="online-theme-art"
+                        src={themeArt(t)}
+                        alt=""
+                        width={96}
+                        height={96}
+                        draggable={false}
+                      />
+                    )}
+                    {t.nome.split(" ")[0]}
+                  </button>
                 ))}
-              </span>
-            </label>
-            <p className="online-hint">{T.codeHint}</p>
-            <button
-              type="submit"
-              className="button primary"
-              disabled={busy || code.length !== CODE_LENGTH}
+                {temasIA.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={theme === `ia:${t.id}`}
+                    aria-label={`${temaIAT.friendThemeOption}: ${t.nome}`}
+                    className={theme === `ia:${t.id}` ? "selected" : ""}
+                    onClick={() => setTheme(`ia:${t.id}`)}
+                  >
+                    <span className="online-theme-art tema-ia-art">
+                      <Sparkles size={28} aria-hidden="true" />
+                    </span>
+                    {t.nome.split(" ")[0]}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="button primary"
+                onClick={() =>
+                  navigate(
+                    theme.startsWith("ia:")
+                      ? `/online/nova?temaIA=${encodeURIComponent(theme.slice(3))}`
+                      : `/online/nova?tema=${encodeURIComponent(theme)}`,
+                  )
+                }
+              >
+                {T.setupMatch} <ArrowRight size={20} aria-hidden="true" />
+              </button>
+            </>
+          ) : preview ? (
+            <RulesPreview
+              room={preview}
+              coins={player.coins}
+              busy={busy}
+              onJoin={() => void confirmJoin()}
+              onBack={() => setPreview(null)}
+            />
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (code.length === CODE_LENGTH) void join();
+              }}
             >
-              <Users size={20} aria-hidden="true" /> {T.join}
-            </button>
-          </form>
-        )}
-        <p className="online-error" role="alert">
-          {error}
-        </p>
-        <RecaptchaNotice />
-      </section>
+              <span className="online-mail" aria-hidden="true">
+                <MailOpen size={44} />
+              </span>
+              <label className="online-code-field">
+                {T.matchCode}
+                <span className="online-code-boxes">
+                  <input
+                    value={code}
+                    inputMode="text"
+                    autoCapitalize="characters"
+                    autoComplete="off"
+                    autoFocus
+                    maxLength={CODE_LENGTH + 2}
+                    onChange={(e) => setCode(cleanCode(e.target.value))}
+                  />
+                  {Array.from({ length: CODE_LENGTH }, (_, i) => (
+                    <i
+                      key={i}
+                      aria-hidden="true"
+                      className={
+                        i === Math.min(code.length, CODE_LENGTH - 1)
+                          ? "next"
+                          : ""
+                      }
+                    >
+                      {code[i] ?? ""}
+                    </i>
+                  ))}
+                </span>
+              </label>
+              <p className="online-hint">{T.codeHint}</p>
+              <button
+                type="submit"
+                className="button primary"
+                disabled={busy || code.length !== CODE_LENGTH}
+              >
+                <Users size={20} aria-hidden="true" /> {T.join}
+              </button>
+            </form>
+          )}
+          <p className="online-error" role="alert">
+            {error}
+          </p>
+          <RecaptchaNotice />
+        </section>
+      </div>
     </>
   );
 }
@@ -404,7 +439,7 @@ function MyMatches() {
                   ?
                 </em>
               )}
-              <span>
+              <span {...CLARITY_MASK}>
                 <b>
                   {m.rival
                     ? rivalProfile(m.rival).name
@@ -452,7 +487,7 @@ function RulesSummary({
   return (
     <ul className="online-rules" aria-label={T.rulesAria}>
       <li>
-        {T.themeLabel} <b>{themeOfPuzzle(room.puzzleId)?.nome ?? T.surprise}</b>
+        {T.themeLabel} <b>{roomThemeName(room) ?? T.surprise}</b>
       </li>
       {size && (
         <li>
@@ -504,7 +539,7 @@ function RulesPreview({
   const short = coins < bet;
   return (
     <div className="online-preview">
-      <h2>{T.matchOf(room.host.name)}</h2>
+      <h2 {...CLARITY_MASK}>{T.matchOf(room.host.name)}</h2>
       <RulesSummary room={room} />
       {roomLang(room) !== lang() && (
         <p className="online-hint">{T.otherLang(T.langName[roomLang(room)])}</p>
@@ -537,6 +572,12 @@ export function OnlineSetup() {
   const navigate = useNavigate();
   const [search] = useSearchParams();
   const chosenTheme = search.get("tema") ?? SURPRISE_THEME;
+  // Tema criado com a IA: a grade é montada no aparelho e vai inteira na sala (o amigo não precisa
+  // ter o tema). Só 6×6 e 7×7.
+  const temaIA = useTemasIA((s) =>
+    s.temas.find((t) => t.id === search.get("temaIA")),
+  );
+  const [boardIA, setBoardIA] = useState<TemaIASize>("6x6");
   // Desafio direto (do perfil de outro jogador): só ele pode entrar na sala.
   const inviteUid = search.get("desafio")?.trim() || undefined;
   const inviteName = (search.get("nome")?.trim() || "?").slice(0, 30);
@@ -558,7 +599,9 @@ export function OnlineSetup() {
   );
   const theme = themeFits ? chosenTheme : SURPRISE_THEME;
   const themeName =
-    onlineThemes().find((t) => t.id === theme)?.nome ?? T.surprise;
+    temaIA?.nome ??
+    onlineThemes().find((t) => t.id === theme)?.nome ??
+    T.surprise;
   // Por turnos: sem relógio por jogada (vale o prazo de 48 h, igual para todas as salas).
   const turnSeconds = 0;
   const [bet, setBet] = useState(0);
@@ -588,7 +631,18 @@ export function OnlineSetup() {
         inviteUid && inviteUid !== uid
           ? { uid: inviteUid, name: inviteName }
           : undefined;
-      const puzzle = pickOnlinePuzzle(theme, Math.random, board);
+      const iaGrid = temaIA ? gradeParaJogar(temaIA.id, boardIA) : undefined;
+      if (temaIA && !iaGrid) {
+        setError(temaIAT.errGrid);
+        return;
+      }
+      const puzzle =
+        (iaGrid &&
+          useTemasIA
+            .getState()
+            .temas.find((t) => t.id === temaIA?.id)
+            ?.grades.find((g) => g.id === iaGrid)) ||
+        pickOnlinePuzzle(theme, Math.random, board);
       // O código é sorteado; se já existir uma sala com ele, sorteia outro.
       for (let attempt = 0; attempt < 5; attempt++) {
         const fresh = newCode();
@@ -596,6 +650,7 @@ export function OnlineSetup() {
           code: fresh,
           puzzleId: puzzle.id,
           grid: puzzle,
+          ...(temaIA ? { themeName: temaIA.nome } : {}),
           lang: lang(),
           host: seatOf(uid, player),
           status: "waiting",
@@ -612,8 +667,10 @@ export function OnlineSetup() {
           return { ...p, sessions };
         });
         track("online_room_created", {
-          theme: themeOfPuzzle(puzzle.id)?.id ?? "aventura",
-          theme_choice: chosenTheme,
+          theme: temaIA
+            ? "tema_ia"
+            : (themeOfPuzzle(puzzle.id)?.id ?? "aventura"),
+          theme_choice: temaIA ? "tema_ia" : chosenTheme,
           board: sizeOf(puzzle) ?? board,
           turn_seconds: turnSeconds,
           bet,
@@ -648,7 +705,7 @@ export function OnlineSetup() {
           <div className="online-versus" aria-hidden="true">
             <span>
               <OpponentAvatar opponent={avatarOf(player.avatar)} size={60} />
-              <b>{player.name.trim() || T.you}</b>
+              <b {...CLARITY_MASK}>{player.name.trim() || T.you}</b>
             </span>
             <i>VS</i>
             <span>
@@ -666,7 +723,15 @@ export function OnlineSetup() {
               </>
             )}
           </p>
-          <BoardSizePicker value={board} onChange={setBoard} />
+          {temaIA ? (
+            <BoardSizePicker
+              value={boardIA}
+              onChange={(s) => setBoardIA(s as TemaIASize)}
+              only={TEMA_IA_SIZES.map((s) => s.id)}
+            />
+          ) : (
+            <BoardSizePicker value={board} onChange={setBoard} />
+          )}
           <Choices
             title={T.bet}
             options={BET_OPTIONS}
@@ -909,6 +974,47 @@ function LiveMatch({ code }: { code: string }) {
     setBetResult(payout - reserved);
   }, [bet, role, room, uid, code, update]);
 
+  // Rivais recentes: a pessoa do outro lado entra na lista da tela inicial e o resultado vai para o
+  // placar contra ela (uma vez por sala).
+  useEffect(() => {
+    if (!room || !role || !uid || !rival || rival.uid === uid) return;
+    if (room.status === "waiting") return;
+    let result: RivalResult | undefined;
+    if (room.status === "finished") {
+      const s = toView(room.state, role).scores;
+      result = s.p > s.ai ? "win" : s.p === s.ai ? "draw" : "loss";
+    }
+    if (
+      room.status === "abandoned" &&
+      room.left &&
+      !endedWithoutMatch(room.endedBy)
+    )
+      result = room.left === uid ? "loss" : "win";
+    const record = (book: RivalBook | undefined) => {
+      const next = withRival(book, rival, room.updatedAt ?? Date.now());
+      return result ? withRivalResult(next, rival.uid, code, result) : next;
+    };
+    const now = usePlayer.getState().player.rivals;
+    if (record(now) === now) return;
+    update((p) => ({ ...p, rivals: record(p.rivals) }));
+  }, [room, role, uid, rival, code, update]);
+
+  // Mensagens rápidas da sala (a última de cada um).
+  const [chat, setChat] = useState<Record<string, ChatLine>>({});
+  useEffect(() => {
+    if (!backend?.hear || !role) return;
+    return backend.hear(code, setChat);
+  }, [backend, code, role]);
+  const lastSaid = useRef(0);
+  const say = (id: ChatId) => {
+    if (!backend?.say || !uid || !canSay(lastSaid.current)) return false;
+    lastSaid.current = Date.now();
+    track("duel_chat_sent", { message: id });
+    setChat((c) => ({ ...c, [uid]: { m: id, at: Date.now() } }));
+    void backend.say(code, uid, id).catch(() => {});
+    return true;
+  };
+
   const heading = (
     title: string,
     text: string,
@@ -1084,10 +1190,13 @@ function LiveMatch({ code }: { code: string }) {
         setup={{
           daily: false,
           casual: true,
+          tower: undefined,
+          towerLoading: false,
           date: today(),
           puzzle,
           backTo: "/online",
           theme: undefined,
+          temaIA: undefined,
           botLevel: "medio",
           engine,
           // Duelo ao vivo não tem tutorial.
@@ -1099,6 +1208,10 @@ function LiveMatch({ code }: { code: string }) {
         online={{
           rival: rivalProfile(rival),
           rivalFrame: isFrameId(rival?.frame) ? rival.frame : undefined,
+          rivalPlus: rival?.plus === true,
+          chat: rival
+            ? { mine: chat[uid], theirs: chat[rival.uid], say }
+            : undefined,
           incoming: view,
           onTurn: send,
           source: roomSource(room),
@@ -1116,14 +1229,13 @@ function LiveMatch({ code }: { code: string }) {
 
 /**
  * "Procurar oponente": entra na sala pública mais antiga do idioma ou abre uma e espera. Sem ninguém
- * em `searchWait()` (de 8 a 12 s), a partida segue contra o rival do jogo com cara de jogador (ver game/matchmaking).
+ * em `searchWait()` (de 8 a 12 s, contados do início, mesmo sem rede), a partida segue contra o rival do jogo com cara de jogador (ver game/matchmaking).
  * Sair da tela (Cancelar ou voltar) tira a sala da lista e a apaga.
  */
 export function OnlineSearch() {
   const navigate = useNavigate();
   const update = usePlayer((s) => s.update);
   const [found, setFound] = useState<OnlineSeat | null>(null);
-  const [error, setError] = useState("");
   useEffect(() => {
     let alive = true;
     const timers: number[] = [];
@@ -1205,6 +1317,28 @@ export function OnlineSearch() {
       return b.withdraw(code);
     };
     track("online_search_start", { lang: clang });
+    // Ninguém de verdade na espera sorteada (8 a 12 s): o rival do jogo entra sozinho. Conta desde
+    // o toque em procurar, e não depois de a sala ficar pronta: sem rede, o login, o lobby ou a
+    // criação da sala podem nunca responder, e a procura ficava girando para sempre (Clarity, 12/2026).
+    timers.push(
+      window.setTimeout(async () => {
+        if (!alive) return;
+        const code = mine;
+        if (code && backend) {
+          // Apagar a sala também pode ficar sem resposta: depois de GIVE_UP_MS, o rival entra assim mesmo.
+          const withdrawn = await Promise.race([
+            giveUp(backend, code).catch(() => true),
+            new Promise<boolean>((ok) =>
+              window.setTimeout(() => ok(true), GIVE_UP_MS),
+            ),
+          ]);
+          // Alguém entrou na sala neste instante: a partida é com essa pessoa (o `watch` leva até ela).
+          if (!withdrawn || !alive) return;
+        }
+        mine = undefined;
+        startBot();
+      }, searchWait()),
+    );
     void (async () => {
       try {
         const b = (backend = await onlineBackend());
@@ -1247,6 +1381,8 @@ export function OnlineSearch() {
         mine = code;
         if (!alive) return void giveUp(b, code).catch(() => {});
         await b.list(clang, { code, uid, createdAt });
+        // O rival do jogo entrou enquanto a sala ia para a lista: ela já foi apagada, tira da lista.
+        if (!alive) return void b.unlist(clang, code).catch(() => {});
         update((p) => {
           const sessions = { ...p.sessions };
           delete sessions[sessionKeyOf(code)];
@@ -1281,22 +1417,13 @@ export function OnlineSearch() {
             }, SEARCH_POLL_MS),
           );
         poll();
-        // Ninguém de verdade na espera sorteada (8 a 12 s): o rival do jogo entra sozinho.
-        timers.push(
-          window.setTimeout(async () => {
-            if (!alive) return;
-            try {
-              if (await giveUp(b, code)) {
-                mine = undefined;
-                startBot();
-              }
-            } catch {
-              startBot();
-            }
-          }, searchWait()),
-        );
       } catch (e) {
-        if (alive) setError(onlineErrorText(e));
+        // Sem servidor (sem rede, login ou verificação recusada): a procura segue e o rival do jogo
+        // entra no fim da espera; a partida contra ele fica só no aparelho.
+        if (alive)
+          track("online_search_error", {
+            error: String((e as Error)?.message ?? e).slice(0, 90),
+          });
       }
     })();
     return () => {
@@ -1313,10 +1440,10 @@ export function OnlineSearch() {
   // Tempo de espera no relógio (para de contar quando o oponente aparece).
   const [waited, setWaited] = useState(0);
   useEffect(() => {
-    if (found || error) return;
+    if (found) return;
     const t = window.setInterval(() => setWaited((n) => n + 1), 1000);
     return () => window.clearInterval(t);
-  }, [found, error]);
+  }, [found]);
   const clock = `${String(Math.floor(waited / 60)).padStart(2, "0")}:${String(waited % 60).padStart(2, "0")}`;
   // Rostos que giram em volta do "?" enquanto procura (referência: procurar-oponente-chatgpt.png).
   const orbit = useMemo(
@@ -1328,15 +1455,16 @@ export function OnlineSearch() {
       className={`page-heading online-state online-search ${found ? "is-found" : "is-searching"}`}
     >
       <span className="eyebrow">{T.eyebrow}</span>
-      <h1>{error ? T.cantJoin : found ? T.found : T.searching}</h1>
+      <h1>{found ? T.found : T.searching}</h1>
       <div className="online-versus search-versus" aria-hidden="true">
         <span>
           <FramedAvatar
             opponent={avatarOf(player.avatar)}
             size={84}
             frame={currentFrame(player)}
+            plus={isPlus(player)}
           />
-          <b>{player.name.trim() || T.you}</b>
+          <b {...CLARITY_MASK}>{player.name.trim() || T.you}</b>
         </span>
         <i>VS</i>
         <span className={found ? "found" : "searching"}>
@@ -1345,6 +1473,7 @@ export function OnlineSearch() {
               opponent={avatarOf(found.avatar)}
               size={84}
               frame={isFrameId(found.frame) ? found.frame : undefined}
+              plus={found.plus === true}
             />
           ) : (
             <span className="search-radar">
@@ -1367,8 +1496,6 @@ export function OnlineSearch() {
       </div>
       {found ? (
         <p className="search-ribbon">{T.getReady}</p>
-      ) : error ? (
-        <p role="alert">{error}</p>
       ) : (
         <>
           <p className="search-clock">
@@ -1425,10 +1552,13 @@ function BotMatch({ code, room }: { code: string; room: BotRoom }) {
         setup={{
           daily: false,
           casual: true,
+          tower: undefined,
+          towerLoading: false,
           date: today(),
           puzzle,
           backTo: "/online",
           theme: undefined,
+          temaIA: undefined,
           botLevel: session.versus.level,
           engine,
           guidedWord: undefined,
@@ -1509,6 +1639,7 @@ export function OnlineProfileGate({
         <label className="profile-dialog-name">
           {T.yourName}
           <input
+            {...CLARITY_MASK}
             value={name}
             maxLength={NAME_MAX}
             placeholder={T.namePlaceholder}

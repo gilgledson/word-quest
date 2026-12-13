@@ -262,10 +262,7 @@
   width: 66px;
   height: 66px;
 }
-.app-secondary .profile-tabs {
-  width: 100%;
-  margin-bottom: 10px;
-}
+
 .profile-panel {
   flex: 1;
   min-height: 0;

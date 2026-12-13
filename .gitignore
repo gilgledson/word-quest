@@ -37,3 +37,4 @@ scripts/data/es/dictionary.txt
 # Dicionários do Construtor (DAWG derivado de VERO/RLA-ES/ENABLE): scripts/build-builder-dict.mjs
 content/hosting/dict/
 functions/dict/
+content/hosting/c/

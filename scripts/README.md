@@ -73,6 +73,12 @@ fase é concluível só com ações gratuitas.
 
 ## Repetição de palavras entre fases
 
+**Regra da Aventura (desde 7/12/2026):** use `--gap 3 --max-uses 5 --max-long 3` no lugar de `--reuse-short`:
+a palavra só volta 3 fases depois e aparece em no máximo 5 das 50 fases (3, se tiver 4 letras ou mais). O teste
+`src/tests/repeticao-fases.test.ts` confere essa regra em pt, es e en. Para refazer uma fase só, mantendo as
+outras: `--only N --rows R --cols C --profile P --gap 3 --max-uses 5 --max-long 3 --dica-only` (as demais fases entram na
+conta da regra). Se a fase não fechar, troque o `--seed` ou aumente `--molds`.
+
 Opções do gerador para controlar a repetição (`generate-levels.mjs`): sem `--reuse` nenhuma palavra se repete
 entre as fases escolhidas; `--reuse-short` libera só as de até 3 letras, preferindo as menos usadas
 (`--penalty`); `--two`, `--three`, `--minavg` e `--maxslots` limitam as palavras curtas do molde; `--width`
@@ -108,6 +114,19 @@ cada palavra aparece em no máximo 4 fases e duas fases com a mesma palavra fica
 (a palavra da fase 1 só volta na 5, depois na 9...). A regra vale também contra fases fixas já gravadas (usado
 com `--only` de poucas fases). Cada fase precisa ter ao menos uma casa de pista dupla. O catálogo atual fecha as
 25 fases com essa regra em cerca de 20 minutos.
+
+## Filtro de palavras impróprias (`lib/filtro.mjs`)
+
+Todos os geradores (Aventura, Casual e, depois, a Torre) passam o catálogo pelo mesmo filtro, por idioma
+(`scripts/data[/en|/es]/`):
+
+- `bloqueadas.txt`: respostas que nunca entram numa grade (violência, armas, morte, sexo, álcool, drogas,
+  ofensas). Palavras com outro sentido comum ficam liberadas (BOMBA é doce, ATAQUE é do futebol).
+- `pistas-proibidas.txt`: termos que não podem aparecer na pista nem na dica (`VIOLENT*` pega o começo).
+- `evitar.txt`: só palavras raras ou difíceis demais.
+
+`src/tests/filtro-palavras.test.ts` falha se uma resposta, pista ou dica de `src/data` bater nas listas, e
+`publish-content.mjs` roda o mesmo teste no arquivo que vai para o servidor.
 
 ## Grades do casual por tema (`generate-casual-tema.mjs`)
 

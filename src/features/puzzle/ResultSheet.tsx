@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../../services/clarity";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, type PanInfo } from "motion/react";
@@ -41,10 +42,19 @@ interface Props {
   stars: number;
   /** Rota e rival da próxima fase, quando há. */
   nextTo?: string;
-  /** Texto do botão de seguir (sem ele, "Próxima fase"). */
-  nextLabel?: string;
   nextRival?: string;
   nextRivalId?: string;
+  /** Texto do botão da próxima partida (padrão: "Próxima fase") e o rótulo dele com o rival. */
+  nextLabel?: string;
+  nextLabelVs?: (rival: string) => string;
+  /** Sem revanche (o andar da torre já foi vencido: o próximo é o caminho). */
+  noRematch?: boolean;
+  /** Texto do botão de voltar (padrão: "Voltar", ou "Outro tema" no casual). */
+  backText?: string;
+  /** Aviso extra do resultado (ex.: o baú do andar da torre). */
+  note?: string;
+  /** Bloco extra abaixo dos avisos (ex.: a nota do tabuleiro do Crie seu tema). */
+  extra?: ReactNode;
   /** Mundo aberto agora, se foi o caso. */
   unlocked?: string;
   /** Conquistas que esta partida completou. */
@@ -68,8 +78,6 @@ interface Props {
   doubleCoins?: number;
   /** Partida que o vídeo dobra (uma vez só). */
   doubleKey?: string;
-  /** Linhas extras do modo (Construtor: palavras, maior palavra, melhor palavra). */
-  extra?: ReactNode;
 }
 
 const titleOf = (result: DuelResult, rival: string) =>
@@ -107,9 +115,14 @@ export function ResultSheet(props: Props) {
     coins,
     stars,
     nextTo,
-    nextLabel,
     nextRival,
     nextRivalId,
+    nextLabel,
+    nextLabelVs,
+    noRematch,
+    backText,
+    note,
+    extra,
     unlocked,
     achievements = [],
     daily,
@@ -124,7 +137,6 @@ export function ResultSheet(props: Props) {
     onCollapse,
     doubleCoins = 0,
     doubleKey,
-    extra,
   } = props;
   const [videoNote, setVideoNote] = useState("");
   // Partida terminada: o cartão sobe aberto (também ao reabrir uma fase já concluída).
@@ -147,7 +159,8 @@ export function ResultSheet(props: Props) {
     else if (!open && (info.offset.y < -40 || info.velocity.y < -500))
       setOpen(true);
   };
-  const backLabel = online ? t.back : casual ? t.otherTheme : t.back;
+  const backLabel =
+    backText ?? (online ? t.back : casual ? t.otherTheme : t.back);
   // A revanche é o botão grande; com próxima fase, ela desce para a linha de baixo.
   const revanche = online ? (
     <Link
@@ -243,13 +256,12 @@ export function ResultSheet(props: Props) {
                   />
                   {result === "loss" && <WinnerFrame />}
                 </span>
-                <b>{rival.name}</b>
+                <b {...CLARITY_MASK}>{rival.name}</b>
                 <strong className="pts rival">
                   {scores.ai} <small>{t.pts}</small>
                 </strong>
               </span>
             </div>
-            {extra}
             {(coins !== 0 || stars > 0) && (
               <div className="result-sheet-rewards">
                 {coins !== 0 && (
@@ -316,6 +328,12 @@ export function ResultSheet(props: Props) {
                 <span className="sr-only">{t.claimInProfile}</span>
               </p>
             )}
+            {note && (
+              <p className="result-sheet-note" role="status">
+                <b>{note}</b>
+              </p>
+            )}
+            {extra}
             {unlocked && (
               <p className="result-sheet-note" role="status">
                 {t.newWorld}
@@ -347,8 +365,9 @@ export function ResultSheet(props: Props) {
                   to={nextTo}
                   onClick={onNext}
                   aria-label={
-                    nextLabel ??
-                    (nextRival ? t.nextLevelVs(nextRival) : t.nextLevel)
+                    nextRival
+                      ? (nextLabelVs ?? t.nextLevelVs)(nextRival)
+                      : (nextLabel ?? t.nextLevel)
                   }
                 >
                   {nextRivalId && (
@@ -369,7 +388,7 @@ export function ResultSheet(props: Props) {
                     className={`button result-sheet-ghost share${nextTo ? " icon" : ""}`}
                   />
                 )}
-                {nextTo && revanche}
+                {nextTo && !noRematch && revanche}
                 <Link className="button result-sheet-ghost back" to={backTo}>
                   <ArrowLeft size={20} aria-hidden="true" /> {backLabel}
                 </Link>

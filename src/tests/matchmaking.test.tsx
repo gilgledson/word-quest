@@ -368,6 +368,55 @@ describe("tela de procurar oponente", () => {
     );
   });
 
+  it.each([
+    ["o servidor nunca responde", "uid"],
+    ["a sala fica pronta, mas apagá-la nunca responde", "withdraw"],
+    ["a criação da sala nunca responde", "create"],
+  ] as const)(
+    "sem rede (%s): o rival do jogo entra no fim da espera mesmo assim",
+    async (_, stuck) => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      const me = mem.as("eu");
+      setOnlineBackend({ ...me, [stuck]: () => new Promise(() => {}) });
+      open();
+      await act(async () => void vi.advanceTimersByTime(SEARCH_MAX_MS + 3_000));
+      await waitFor(() =>
+        expect(usePlayer.getState().player.botRooms ?? {}).not.toEqual({}),
+      );
+      const [room] = Object.values(usePlayer.getState().player.botRooms!);
+      await act(async () => void vi.advanceTimersByTime(1_900));
+      expect(
+        await screen.findByRole("heading", {
+          name: `Contra ${room.rival.name}`,
+        }),
+      ).toBeInTheDocument();
+      expect(
+        tracked.find((t) => t.name === "online_search_matched")?.params,
+      ).toMatchObject({ how: "bot" });
+    },
+  );
+
+  it("erro do servidor na procura não para a busca: o rival do jogo entra", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    setOnlineBackend({
+      ...mem.as("eu"),
+      lobby: () => Promise.reject(new Error("Client is offline.")),
+    });
+    open();
+    // Nada de "Não foi possível entrar": a tela continua procurando.
+    await waitFor(() =>
+      expect(tracked.some((t) => t.name === "online_search_error")).toBe(true),
+    );
+    expect(
+      screen.getByRole("heading", { name: /procurando/i }),
+    ).toBeInTheDocument();
+    await act(async () => void vi.advanceTimersByTime(SEARCH_MAX_MS + 50));
+    await waitFor(() =>
+      expect(usePlayer.getState().player.botRooms ?? {}).not.toEqual({}),
+    );
+    expect(tracked.some((t) => t.name === "online_search_error")).toBe(true);
+  });
+
   it("o oponente da procura joga sozinho, mas leva alguns segundos, como uma pessoa", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const code = "BOT234";

@@ -51,3 +51,26 @@ vi.mock("react-joyride", () => ({
 // Os testes rodam em português (o jsdom diz "en-US"); os de inglês trocam com `setLang("en")`.
 import { setLang } from "../i18n";
 setLang("pt");
+
+// A barra de baixo (Uxelith Bottom Tab Bar) lê "reduzir movimento" e mede as abas: o jsdom não tem
+// matchMedia nem ResizeObserver, então os dois ganham versões vazias aqui.
+if (!window.matchMedia) {
+  window.matchMedia = (query: string) =>
+    ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }) as MediaQueryList;
+}
+if (!window.ResizeObserver) {
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+}

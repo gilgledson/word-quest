@@ -49,7 +49,11 @@ describe("Partida em inglês", () => {
 
   it("mostra a partida em inglês", () => {
     usePlayer.setState({
-      player: { ...structuredClone(initialPlayer), tutorialDone: true },
+      player: {
+        ...structuredClone(initialPlayer),
+        tutorialDone: true,
+        tipsSeen: ["mult"],
+      },
       ready: true,
     });
     render(
@@ -65,7 +69,7 @@ describe("Partida em inglês", () => {
     expect(screen.getByRole("button", { name: "Hint" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Swap" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Pass" })).toBeInTheDocument();
-    expect(screen.getByText("◀ your turn")).toBeInTheDocument();
+    expect(screen.getByText("your turn")).toBeInTheDocument();
     expect(screen.getByText("Level 1")).toBeInTheDocument();
   });
 });

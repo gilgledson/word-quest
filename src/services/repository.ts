@@ -1,9 +1,14 @@
+import type { PremiumState } from "../game/premium";
+import type { MasteryState } from "../game/mastery";
+import type { RivalBook } from "../game/rivals";
+import type { TowerState } from "../game/tower";
 import Dexie, { type Table } from "dexie";
 import type { BotLevel, Session } from "../game/crossword-engine";
 import { defaultName } from "../game/avatars";
 import type { BotRoom } from "../game/matchmaking";
 import type { RewardedState } from "../game/rewarded";
 import type { BuilderStats, LocalBuilderGame } from "../game/builder/progress";
+import type { AdBreakState } from "../game/adBreak";
 export interface Player {
   name: string;
   /** Id de `PLAYER_AVATARS`. */
@@ -28,6 +33,27 @@ export interface Player {
   animations: boolean;
   /** Grade em alto contraste: pistas escuras com texto branco, linhas e letras mais fortes. */
   highContrast: boolean;
+  /**
+   * Assistência automática: sugestões de jogada quando o jogador fica parado (padrão: ligada;
+   * `undefined` = ligada). Preferência local, não vai para a nuvem.
+   */
+  assistAuto?: boolean;
+  /** Mão e destaques animados da assistência (padrão: ligados). */
+  assistMotion?: boolean;
+  /**
+   * Índice de Domínio do Jogador (game/mastery): amostras recentes e modo de assistência
+   * recomendado. Local (não vai para a nuvem), versionado.
+   */
+  mastery?: MasteryState;
+  /**
+   * Como o jogador estava quando a assistência automática chegou (uma vez, na carga): quem já tinha
+   * vitórias começa com ajuda mais leve (ver `normalizeAssistStart`). Local.
+   */
+  assistStart?: { wins: number; veteran: boolean; at: number };
+  /** O aviso "Sugestões automáticas ligadas" já apareceu (só para veteranos). Local. */
+  assistNoticeSeen?: boolean;
+  /** Ajuste da intensidade por desempenho (features/puzzle/assistanceConfig). Local. */
+  assist?: { shift: number; quiet: number; struggle: number };
   /** Relógio de 25 s no turno do jogador (padrão: desligado). */
   turnTimer: boolean;
   /** O tutorial da fase 1 já foi concluído ou pulado. */
@@ -44,6 +70,10 @@ export interface Player {
   wordsFound: Record<string, string[]>;
   /** Quando o jogo pediu avaliação na loja (ISO), do mais antigo ao mais novo. */
   reviewAsks?: string[];
+  /** Quando a tela inicial pediu sugestões (ISO), do mais antigo ao mais novo (ver services/feedback). */
+  feedbackAsks?: string[];
+  /** Quando o jogador mandou a última sugestão (ISO). */
+  feedbackSent?: string;
   /** Avatares premium comprados (ids de `PREMIUM_AVATARS`, game/avatars). */
   avatars?: string[];
   /** Molduras de perfil compradas (ids de `FRAME_IDS`, game/frames). */
@@ -58,6 +88,32 @@ export interface Player {
   board?: string;
   /** Itens da loja no inventário (usos restantes de cada um). */
   items?: Partial<Record<"curinga" | "vogal" | "maonova", number>>;
+  /** Pedidos de pacotes de moedas já entregues (ids de pedido da Play, os mais novos no fim). */
+  iapOrders?: string[];
+  /** A oferta de início (pacote de moedas que só sai uma vez) já foi comprada. */
+  starterBought?: boolean;
+  /**
+   * Dicas de boas-vindas já usadas (0 a 5, só sobe; ver game/starterHints). Ausente até a migração
+   * (`normalizeStarterHints`) decidir entre jogador novo e quem já progrediu.
+   */
+  starterHintsUsed?: number;
+  /** "Sem anúncios" e a assinatura Plus (game/premium), conferidos com a Play. */
+  premium?: PremiumState;
+  /** Dia (AAAA-MM-DD) em que o Plus foi oferecido depois de um vídeo de tela cheia (1 vez por dia). */
+  plusNudge?: string;
+  /** Quantas vezes o app foi aberto (contado a partir da versão com o Plus). */
+  appOpens?: number;
+  /** O convite do Plus da 2ª abertura do jogo já apareceu (uma vez só). */
+  plusOpenShown?: boolean;
+  /** Primeiro dia de jogo neste aparelho (AAAA-MM-DD): a oferta de início aparece a partir do dia seguinte. */
+  firstDay?: string;
+  /** Dia em que o banner da oferta de início foi dispensado (some só nesse dia). */
+  offerHidden?: string;
+  /**
+   * Fim do prazo da oferta de início (ms desde 1970): marcado na primeira vez que ela aparece; depois
+   * disso ela some (game/starterOffer).
+   */
+  offerUntil?: number;
   /** Apostas reservadas em duelos ao vivo ainda não acertados (código da sala → moedas). */
   wagers?: Record<string, number>;
   /**
@@ -79,6 +135,8 @@ export interface Player {
   friendsSeen?: string[];
   /** Amigos (uid do duelo ao vivo) que já renderam moedas de convite. */
   invitedFriends?: string[];
+  /** Pessoas com quem duelou (game/rivals): a lista "Rivais recentes" da tela inicial. */
+  rivals?: RivalBook;
   /** Grade em uso em cada fase (índice da variante); ausente = a original. Muda a cada revanche. */
   variants?: Record<string, number>;
   /** Últimas partidas concluídas (a mais recente primeiro). */
@@ -87,16 +145,24 @@ export interface Player {
   achievements: string[];
   /** Vitórias sem nenhuma letra errada (alimenta a conquista "Mão certeira"). */
   cleanWins: number;
+  /** Vitórias de duelo pagas no dia do jogo (`date`), para o limite de vitórias cheias (ver `economy.fullWinsPerDay`). */
+  paidWins?: { date: string; count: number };
+  /** Torre das Palavras (game/tower): maior andar vencido, tentativas no atual e a semente da ordem. */
+  tower?: TowerState;
   /** Tentativas em cada fase da Aventura (id da fase → quantas vezes começou), para a medição. */
   levelAttempts?: Record<string, number>;
   /** Marcos do funil já medidos (primeira jogada, primeira palavra…; ver game/funnel). */
   milestones?: string[];
+  /** Dia do jogo (AAAA-MM-DD) do primeiro duelo terminado: base do marco `second_day_duel`. */
+  firstDuelDay?: string;
   /** O jogador confirmou nome e avatar (pedidos antes do primeiro duelo ao vivo). */
   profileSet?: boolean;
   /** Recompensa por voltar: último dia pego e o dia do ciclo de 7 (ver game/loginReward). */
   loginReward?: { last: string; day: number };
   /** Vídeos premiados que pagaram hoje e partidas já dobradas (ver game/rewarded). */
   rewarded?: RewardedState;
+  /** Teste do vídeo de tela cheia após o 3º duelo do dia: grupo e contagem (ver game/adBreak). */
+  adBreak?: AdBreakState;
   /** Lembretes diários por notificação (padrão: ligados; o Android ainda pede permissão). */
   reminders?: boolean;
   /**

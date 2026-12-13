@@ -66,7 +66,7 @@ describe("regras das conquistas", () => {
     expect(status(p, "chefes-todos")).toMatchObject({
       done: false,
       progress: 1,
-      goal: 5,
+      goal: 10,
     });
     // Quatro fases não bastam para o chefe nem para o mundo.
     const q = player({ stars: won(4) });
@@ -205,8 +205,9 @@ describe("telas", () => {
   });
   it("a navegação avisa quantas conquistas esperam o resgate", () => {
     open(<Layout />, { stars: won(5) });
+    // Barra de baixo (Uxelith): o número vai no nome do link do Perfil.
     expect(
-      screen.getByLabelText("3 conquistas para resgatar"),
+      screen.getByRole("link", { name: "Perfil, 3 conquistas para resgatar" }),
     ).toHaveTextContent("3");
     cleanup();
     open(<Layout />);

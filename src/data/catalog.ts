@@ -145,6 +145,9 @@ export const dailyPuzzle = (date: string) =>
   ];
 export const mapOf = (world: string | undefined) =>
   maps.find((m) => m.id === world) ?? maps[0];
+/** Mundo da fase da Aventura com esse id (`undefined` para diário, casual, torre e salas). */
+export const adventureWorld = (id: string | undefined) =>
+  id ? levels.find((l) => l.id === id)?.world : undefined;
 export const worldLevels = (world: string) =>
   levels.filter((l) => l.world === world);
 /** Ilustração do tema: a do conteúdo ou a que vem no app. */

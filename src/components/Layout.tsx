@@ -1,5 +1,7 @@
-import { NavLink, Link, Outlet, useLocation } from "react-router-dom";
-import { BOARD_SCENERY, currentBoard } from "../game/boards";
+import { useState } from "react";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { BOARD_SCENERY, boardInPlay } from "../game/boards";
+import { adventureWorld } from "../data/catalog";
 import { isPlayPath } from "../game/routes";
 import { Scenery } from "./Scenery";
 import { ResumeMatchToast } from "./ResumeMatchToast";
@@ -11,6 +13,7 @@ import {
   useActiveOnlineCheck,
 } from "../features/onlineCleanup";
 import { WebAppBar } from "./WebAppBar";
+import { BottomTabBar } from "./ui/bottom-tab-bar";
 import { InboxWatcher } from "../features/inbox";
 import { NotificationsButton } from "../features/Notifications";
 import {
@@ -24,15 +27,25 @@ import {
   Volume2,
   VolumeX,
   Plus,
+  RotateCcw,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { usePlayer } from "../stores/player";
+import { useMatchRestart } from "../stores/matchRestart";
+import { RestartDialog } from "./RestartDialog";
+import { MT } from "../i18n/match";
 import { CoinIcon } from "./CoinIcon";
 import { claimableCount } from "../game/achievements";
 import { shellT as t } from "../i18n/screens";
 import { logoSrc } from "../i18n";
+import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
+import { TemaIABanner } from "../features/TemaIAPage";
+import { PremiumHost } from "../features/Premium";
+import { useKeyboardOpen } from "./useKeyboardOpen";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
+  // Com os pacotes de moedas à venda, o "+" abre os pacotes (que têm o atalho para a loja).
+  const packs = usePacks().length > 0;
   return (
     // Só as moedas: as estrelas saíram do topo para sobrar espaço para o logo (elas continuam no
     // Perfil e no mapa).
@@ -40,13 +53,24 @@ export function Wallet() {
       <span className="wallet-coins">
         <CoinIcon />
         {p.coins}
-        <Link
-          className="wallet-shop"
-          to="/loja"
-          aria-label={t.walletShop(p.coins)}
-        >
-          <Plus aria-hidden="true" />
-        </Link>
+        {packs ? (
+          <button
+            type="button"
+            className="wallet-shop"
+            aria-label={t.walletPacks(p.coins)}
+            onClick={() => openCoinPacks("topo")}
+          >
+            <Plus aria-hidden="true" />
+          </button>
+        ) : (
+          <Link
+            className="wallet-shop"
+            to="/loja"
+            aria-label={t.walletShop(p.coins)}
+          >
+            <Plus aria-hidden="true" />
+          </Link>
+        )}
       </span>
     </div>
   );
@@ -66,7 +90,27 @@ export function MusicButton() {
     </button>
   );
 }
+/** Barra de baixo (Uxelith Bottom Tab Bar): os links usam o roteador do app, não um <a> comum. */
+function RouterLink({
+  href,
+  ...rest
+}: { href: string } & Omit<Parameters<typeof Link>[0], "to">) {
+  return <Link to={href} {...rest} />;
+}
+const NAV_TABS = ["/casual", "/daily", "/loja", "/profile"];
+/** Aba acesa pelo endereço; fora das cinco (Liga, Duelo, Créditos…) nenhuma fica acesa. */
+const navTab = (path: string) =>
+  path === "/" ? "/" : (NAV_TABS.find((tab) => path.startsWith(tab)) ?? "");
+/** Tocar de novo na aba atual volta a página (ou a parte que rola) para o topo. */
+function scrollPageToTop() {
+  document
+    .querySelectorAll(".app > main, .page-scroll")
+    .forEach((el) => el.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
 export function Layout() {
+  // Teclado aberto esconde a barra de baixo (ela subia junto e cobria o campo e o botão).
+  useKeyboardOpen();
   const error = usePlayer((s) => s.error);
   const { pathname } = useLocation();
   const enabled = usePlayer((s) => s.player.animations);
@@ -84,11 +128,14 @@ export function Layout() {
   const myTurn = pathname.startsWith("/online")
     ? undefined
     : turns.find((m) => m.state === "yourTurn");
-  // Cenário do tabuleiro comprado (game/boards), só na partida.
+  // Cenário do tabuleiro da partida (game/boards): o comprado ou, nas fases da Aventura, o do mundo.
+  const world = adventureWorld(/^\/play\/([^/]+)$/.exec(pathname)?.[1]);
   const themeScenery = usePlayer((s) => {
-    const b = currentBoard(s.player);
+    const b = boardInPlay(s.player, world);
     return b ? BOARD_SCENERY[b] : undefined;
   });
+  const restart = useMatchRestart((r) => r.restart);
+  const [asking, setAsking] = useState(false);
   const home = pathname === "/";
   const playing = isPlayPath(pathname);
   const map = pathname.startsWith("/map");
@@ -121,6 +168,16 @@ export function Layout() {
         <Wallet />
         {!playing && <MusicButton />}
         {!playing && <NotificationsButton />}
+        {playing && restart && (
+          <button
+            className="settings-button restart-match"
+            aria-label={MT.restartMatch}
+            disabled={restart.disabled}
+            onClick={() => setAsking(true)}
+          >
+            <RotateCcw />
+          </button>
+        )}
         {playing && (
           <Link
             className="settings-button"
@@ -131,8 +188,20 @@ export function Layout() {
           </Link>
         )}
       </header>
+      {asking && restart && (
+        <RestartDialog
+          onCancel={() => setAsking(false)}
+          onConfirm={() => {
+            setAsking(false);
+            restart.onRestart();
+          }}
+        />
+      )}
       <MatchesWatcher />
       <InboxWatcher />
+      <TemaIABanner
+        hidden={playing || map || pathname.startsWith("/casual/tema")}
+      />
       <ResumeMatchToast
         code={activeOnline}
         visible={!playing && !map}
@@ -162,6 +231,8 @@ export function Layout() {
         transition={{ duration: 0.18, ease: "easeOut" }}
       >
         <Outlet />
+        <CoinPacksHost />
+        <PremiumHost />
       </motion.main>
       {!playing && !map && (
         <>
@@ -169,33 +240,49 @@ export function Layout() {
             <span>{t.footer1}</span>
             <span>{t.footer2}</span>
           </footer>
-          <nav className="bottom-nav" aria-label={t.mainNav}>
-            <NavLink to="/" end>
-              <Compass />
-              {t.navAdventure}
-            </NavLink>
-            <NavLink to="/casual">
-              <Shapes />
-              {t.navCasual}
-            </NavLink>
-            <NavLink to="/daily">
-              <CalendarDays />
-              {t.navDaily}
-            </NavLink>
-            <NavLink to="/loja">
-              <Store />
-              {t.navShop}
-            </NavLink>
-            <NavLink to="/profile">
-              <UserRound />
-              {t.navProfile}
-              {toClaim > 0 && (
-                <span className="nav-badge" aria-label={t.toClaim(toClaim)}>
-                  {toClaim}
-                </span>
-              )}
-            </NavLink>
-          </nav>
+          <BottomTabBar
+            className="game-tabbar"
+            look="floating"
+            indicator="pill"
+            label={t.mainNav}
+            linkComponent={RouterLink}
+            value={navTab(pathname)}
+            onReselect={scrollPageToTop}
+            items={[
+              {
+                value: "/",
+                href: "/",
+                label: t.navAdventure,
+                icon: <Compass />,
+              },
+              {
+                value: "/casual",
+                href: "/casual",
+                label: t.navCasual,
+                icon: <Shapes />,
+              },
+              {
+                value: "/daily",
+                href: "/daily",
+                label: t.navDaily,
+                icon: <CalendarDays />,
+              },
+              {
+                value: "/loja",
+                href: "/loja",
+                label: t.navShop,
+                icon: <Store />,
+              },
+              {
+                value: "/profile",
+                href: "/profile",
+                label: t.navProfile,
+                icon: <UserRound />,
+                badge: toClaim > 0 ? toClaim : undefined,
+                badgeLabel: t.toClaim(toClaim),
+              },
+            ]}
+          />
         </>
       )}
     </div>

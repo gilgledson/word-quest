@@ -1,5 +1,5 @@
 // Uso: node scripts/generate-levels.mjs [--only 2,3] [--seed 1] [--molds 4000] [--nodes 3000] [--pool 10]
-//        [--out src/data/levels.json] [--dry] [--report] [--reuse] [--gap 4 --max-uses 4]
+//        [--out src/data/levels.json] [--dry] [--report] [--reuse] [--gap 4 --max-uses 4 --max-long 3]
 // Só usa palavras com pista revisada (scripts/data/clues*.txt, formato PALAVRA|Pista|nível) que existam
 // no dicionário. Publica apenas grades completas e válidas. Com --only regenera só essas fases e
 // preserva as demais (as palavras delas ficam fora do sorteio, para não repetir entre fases).
@@ -7,7 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROWS, COLS, setSize, makeMold, solve, rng } from "./lib/arrowword.mjs";
 import { validateClues } from "./check-clues.mjs";
-import { LANG, appData, scriptData } from "./lib/lang.mjs";
+import { LANG, appData } from "./lib/lang.mjs";
+import { usableEntries } from "./lib/filtro.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => {
@@ -108,21 +109,11 @@ const WORLD_IDS = {
 }[LANG];
 const worldOf = (n) =>
   WORLD_IDS[Math.min(WORLD_IDS.length - 1, Math.floor((n - 1) / 5))];
-// Palavras que o gerador não sorteia: as obscuras abaixo e as da lista do idioma (scripts/data[/<idioma>]/
-// evitar.txt, uma por linha), marcadas na revisão de vocabulário por serem raras ou impróprias. Elas
-// continuam no catálogo: as grades antigas que já as usam seguem com pista e dica.
-const avoidFile = path.join(scriptData, "evitar.txt");
-const OBSCURE = new Set([
-  ..."URU GNU IPE OSA OVA FEL AVO UAI HUM EGO".split(" "),
-  ...(fs.existsSync(avoidFile)
-    ? fs
-        .readFileSync(avoidFile, "utf8")
-        .split("\n")
-        .map((w) => w.trim().toUpperCase())
-        .filter(Boolean)
-    : []),
-]);
-const { valid } = validateClues();
+// Palavras que o gerador não sorteia: as obscuras abaixo e as do filtro do idioma (scripts/lib/filtro.mjs):
+// as impróprias de bloqueadas.txt, as com termo proibido na pista ou na dica e as raras de evitar.txt.
+// Elas continuam no catálogo: as grades antigas que já as usam seguem com pista e dica.
+const OBSCURE = new Set("URU GNU IPE OSA OVA FEL AVO UAI HUM EGO".split(" "));
+const valid = usableEntries(validateClues().valid, LANG);
 // --dica-only: só palavras que já têm a pista completa (revisadas), para refazer uma fase sem trazer
 // palavras novas sem revisão.
 const all = new Map(
@@ -150,12 +141,17 @@ const uses = new Map();
 // com a mesma palavra ficam pelo menos G fases distantes (G = 4: a da fase 1 só volta na 5).
 const GAP = args.gap !== undefined ? Number(args.gap) : null;
 const MAX_USES = Number(args["max-uses"] ?? 4);
+// --max-long L: limite próprio para palavras de 4 letras ou mais (padrão: o mesmo de --max-uses).
+const MAX_LONG = Number(args["max-long"] ?? MAX_USES);
 const usage = new Map(); // palavra -> números das fases que a usam
 const addUsage = (w, n) => usage.set(w, [...(usage.get(w) ?? []), n]);
 const allowed = (w, n) => {
   const at = usage.get(w);
   if (!at) return true;
-  return at.length < MAX_USES && at.every((m) => Math.abs(m - n) >= GAP);
+  return (
+    at.length < (w.length >= 4 ? MAX_LONG : MAX_USES) &&
+    at.every((m) => Math.abs(m - n) >= GAP)
+  );
 };
 for (const l of levels)
   if (!only.includes(l.number))

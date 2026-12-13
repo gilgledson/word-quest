@@ -19,7 +19,7 @@ vi.mock("../services/repository", async (importOriginal) => {
 });
 type JoyProps = {
   run: boolean;
-  steps: { target: string; title?: string }[];
+  steps: { target: string; title?: string; content?: unknown }[];
   locale: Record<string, string>;
   options: { buttons: string[]; skipBeacon: boolean };
   onEvent: (e: { status: string }) => void;
@@ -80,26 +80,8 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     }
     fireEvent.click(screen.getByRole("button", { name: /^Confirmar/ }));
   };
-  it("na jogada guiada nenhuma dica abre: o guia já explica (a dica do início saiu da fase 1)", () => {
-    open();
-    expect(document.querySelector(".coach")).not.toBeNull();
-    expect(anyRunning()).toBe(false);
-    fireEvent.click(
-      screen.getAllByRole("button", { name: /^Inserir letra/ })[0],
-    );
-    expect(anyRunning()).toBe(false);
-  });
-  it("a dica do duelo surge na primeira vez do rival, com um só passo em português; trocar e Dica na vez seguinte", () => {
-    open();
-    playGuided();
-    const tip = tipAt(".versus-score");
-    expect(tip.run).toBe(true);
-    expect(tip.steps).toHaveLength(1);
-    expect(tip.locale).toMatchObject({ last: "Entendi", skip: "Dispensar" });
-    expect(tip.options.skipBeacon).toBe(true);
-    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
-    expect(seen()).toContain("duelo");
-    // De volta à vez do jogador.
+  /** O rival terminou a jogada: a vez volta ao jogador (a dica do duelo espera por isso). */
+  const backToPlayer = (rounds = 1) =>
     act(() =>
       usePlayer.setState((st) => {
         const key = Object.keys(st.player.sessions)[0];
@@ -109,28 +91,106 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
             ...st.player,
             sessions: {
               ...st.player.sessions,
-              [key]: { ...sess, versus: { ...sess.versus, turn: "p" } },
+              [key]: {
+                ...sess,
+                versus: {
+                  ...sess.versus,
+                  turn: "p",
+                  rngCount: Math.max(rounds, sess.versus.rngCount),
+                },
+              },
             },
           },
         };
       }),
     );
+  /** Primeira jogada guiada e a vez de volta: momento da dica "Um de cada vez". */
+  const playGuidedAndReturn = () => {
+    playGuided();
+    // Na vez do rival nenhuma dica aparece: o jogador vê a jogada primeiro.
+    expect(anyRunning()).toBe(false);
+    backToPlayer();
+  };
+  it("na jogada guiada nenhuma dica abre: o guia já explica (a dica do início saiu da fase 1)", () => {
+    open();
+    expect(document.querySelector(".coach")).not.toBeNull();
+    expect(anyRunning()).toBe(false);
+    fireEvent.click(
+      screen.getAllByRole("button", { name: /^Inserir letra/ })[0],
+    );
+    expect(anyRunning()).toBe(false);
+  });
+  it("a dica do duelo surge na primeira vez do rival, com um só passo em português; depois a da charada, que já explica as letras úteis", () => {
+    open();
+    playGuidedAndReturn();
+    const tip = tipAt(".versus-score");
+    expect(tip.run).toBe(true);
+    expect(tip.steps).toHaveLength(1);
+    expect(tip.locale).toMatchObject({ last: "Entendi", skip: "Dispensar" });
+    expect(tip.options.skipBeacon).toBe(true);
+    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
+    expect(seen()).toContain("duelo");
+    // Primeira vez livre: a pista é uma charada, com o exemplo da pista em jogo.
+    const pista = tipAt(".selected-word");
+    expect(pista.run).toBe(true);
+    expect(pista.steps[0].title).toBe("Descubra a charada");
+    expect(String(pista.steps[0].content)).toMatch(
+      /^Cada pista é uma charada: ".+" é [A-Z]+\. Coloque só as letras do banco que encaixam/,
+    );
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    expect(seen()).toContain("pista");
+    // Sem um terceiro balão seguido: a das letras úteis entrou na da charada.
+    expect(currentTip().run).toBe(false);
+  });
+  it("Trocar e Dica só aparecem na vez seguinte, depois da dica da charada", () => {
+    open();
+    playGuidedAndReturn();
+    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    expect(seen()).toContain("pista");
+    expect(currentTip().run).toBe(false);
+    // O jogador confirmou e o rival jogou: a vez volta e entra Trocar e Dica.
+    backToPlayer(4);
     expect(tipAt(".puzzle-tools").run).toBe(true);
   });
   it("‘Entendi’ marca só essa dica como vista; passos intermediários não a encerram", () => {
     open();
-    playGuided();
+    playGuidedAndReturn();
     act(() => tipAt(".versus-score").onEvent({ status: "running" }));
     expect(seen()).not.toContain("duelo");
     expect(tipAt(".versus-score").run).toBe(true);
     act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
     expect(seen()).toContain("duelo");
     expect(usePlayer.getState().player.tourDone).toBe(false);
+    // Já é a vez do jogador: a próxima da fila (a charada) entra no lugar.
+    expect(currentTip().steps[0].target).toBe(".selected-word");
+  });
+  it("a faixa de passos some enquanto a dica do duelo está aberta", () => {
+    open();
+    playGuidedAndReturn();
+    expect(tipAt(".versus-score").run).toBe(true);
+    expect(document.querySelector(".tutorial-tip")?.className).toMatch(/quiet/);
+    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    expect(document.querySelector(".tutorial-tip")?.className).not.toMatch(
+      /quiet/,
+    );
+  });
+  it("com a troca de letras aberta nenhuma dica cobre a janela; abrir a troca vale como vista", () => {
+    open();
+    playGuidedAndReturn();
+    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    backToPlayer(4);
+    expect(tipAt(".puzzle-tools").run).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: /^Trocar/ }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(currentTip().run).toBe(false);
+    expect(seen()).toContain("trocar");
   });
   it("‘Dispensar’ desliga todas as dicas", () => {
     open();
-    playGuided();
+    playGuidedAndReturn();
     act(() => tipAt(".versus-score").onEvent({ status: "skipped" }));
     expect(usePlayer.getState().player.tourDone).toBe(true);
     expect(currentTip().run).toBe(false);

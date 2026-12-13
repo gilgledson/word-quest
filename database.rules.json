@@ -26,7 +26,7 @@
         ".write": "(auth != null && (!data.exists() || data.child('host/uid').val() === auth.uid || data.child('guest/uid').val() === auth.uid || (!data.child('guest').exists() && data.child('status').val() === 'waiting' && (!data.child('invite').exists() || data.child('invite/uid').val() === auth.uid)))) && data.child('mode').val() !== 'builder' && newData.child('mode').val() !== 'builder'",
         ".validate": "$code.matches(/^[A-Z2-9]{6}$/) && newData.hasChildren(['code', 'puzzleId', 'host', 'status', 'rev', 'state'])",
         "state": {
-          ".validate": "newData.isString() && newData.val().length < 60000"
+          ".validate": "newData.isString() && newData.val().length < 60000 && (!data.exists() || newData.val() === data.val() || data.parent().child('status').val() === 'waiting' || (data.parent().child('status').val() === 'playing' && newData.parent().child('rev').val() === data.parent().child('rev').val() + 1))"
         },
         "grid": {
           ".validate": "newData.isString() && newData.val().length < 60000"
@@ -42,11 +42,32 @@
           "$other": {
             ".validate": false
           }
+        },
+        "chat": {
+          "$uid": {
+            ".validate": "(data.exists() && newData.child('m').val() === data.child('m').val() && newData.child('at').val() === data.child('at').val()) || ($uid === auth.uid && newData.hasChildren(['m', 'at']) && (newData.parent().parent().child('host/uid').val() === auth.uid || newData.parent().parent().child('guest/uid').val() === auth.uid))",
+            "m": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && (newData.val() === data.val() || newData.val() <= now + 60000)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "themeName": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
         }
       },
-      ".indexOn": [
-        "status"
-      ]
+      ".indexOn": ["status"]
+    },
+    "roomInfo": {
+      "$code": {
+        ".read": "auth != null"
+      },
+      ".indexOn": ["status"]
     },
     "challenges": {
       "$uid": {
@@ -158,6 +179,9 @@
         "frame": {
           ".validate": "newData.isString() && newData.val().length <= 40"
         },
+        "plus": {
+          ".validate": "newData.isBoolean()"
+        },
         "tier": {
           ".validate": "newData.isString() && newData.val().matches(/^(bronze|prata|ouro|cristal|diamante)$/)"
         },
@@ -224,6 +248,9 @@
               "frame": {
                 ".validate": "newData.isString() && newData.val().length <= 40"
               },
+              "plus": {
+                ".validate": "newData.isBoolean()"
+              },
               "xp": {
                 ".validate": "newData.isNumber()"
               },
@@ -248,6 +275,113 @@
     "leagueState": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "feedback": {
+      "$uid": {
+        "$day": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists()",
+          ".validate": "$day.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.hasChildren(['text', 'source', 'lang', 'version', 'platform', 'levels', 'duelWins', 'days', 'at']) && newData.child('at').val() === now",
+          "text": {
+            ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 1000"
+          },
+          "source": {
+            ".validate": "newData.isString() && newData.val().matches(/^(home|settings)$/)"
+          },
+          "lang": {
+            ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+          },
+          "version": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "platform": {
+            ".validate": "newData.isString() && newData.val().matches(/^(android|ios|web)$/)"
+          },
+          "levels": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+          },
+          "duelWins": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "days": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "temaIA": {
+      "notas": {
+        "$uid": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists()",
+            ".validate": "newData.hasChildren(['tema', 'pedido', 'nota', 'lang', 'at']) && newData.child('at').val() === now",
+            "tema": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "pedido": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "nota": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && newData.val() % 1 === 0"
+            },
+            "puzzleId": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "palavras": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "lang": {
+              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "denuncias": {
+        "$uid": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists()",
+            ".validate": "newData.hasChildren(['tema', 'pedido', 'motivo', 'lang', 'at']) && newData.child('at').val() === now",
+            "tema": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "pedido": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "motivo": {
+              ".validate": "newData.isString() && newData.val().matches(/^(errada|impropria|outro)$/)"
+            },
+            "texto": {
+              ".validate": "newData.isString() && newData.val().length <= 300"
+            },
+            "puzzleId": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "palavras": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "lang": {
+              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
       }
     },
     "builderGames": {

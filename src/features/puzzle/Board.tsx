@@ -9,7 +9,7 @@ import type {
   positions,
 } from "../../game/crossword-engine";
 import { MT } from "../../i18n/match";
-import { clueFontSize } from "./clueFit";
+import { fitClue } from "./clueFit";
 
 interface Props {
   puzzle: Puzzle;
@@ -43,6 +43,10 @@ interface Props {
   onUnplace: (cell: string) => void;
   /** Arte da moldura do tabuleiro comprado (game/boards); sem ela, a grade de sempre. */
   boardFrame?: string;
+  /** Assistência automática (etapa 3+): a casa onde a peça sugerida do banco encaixa. */
+  nudgeCell?: string;
+  /** Assistência automática (etapa 1+): as casas da pista sugerida, com brilho suave. */
+  assistCells?: string[];
 }
 /** Grade 8×10 com as pistas, as letras e a interação por toque e arrasto. */
 export function Board({
@@ -58,6 +62,8 @@ export function Board({
   flash,
   placedCells,
   revealedCells,
+  nudgeCell,
+  assistCells,
   botReveal,
   lastBotCells,
   lastBotPing,
@@ -67,6 +73,7 @@ export function Board({
   boardFrame,
 }: Props) {
   const { ref: gridRef, cell: cellSize, rotated } = grid;
+  const cellH = grid.cellH ?? cellSize;
   const pending = (cell: string) =>
     !!session.letters[cell] && !session.locked.includes(cell);
   /** Curinga ainda pendente: mostra a estrela, não a letra (que só aparece ao confirmar). */
@@ -81,25 +88,23 @@ export function Board({
     (arrow === "right") !== rotated ? "right" : "down";
   const place = (r: number, c: number): CSSProperties | undefined =>
     rotated ? { gridRow: c + 1, gridColumn: r + 1 } : undefined;
-  /** Letra da pista: a maior que cabe na casa (ou na metade, na casa dupla), sem partir palavra. */
-  const clueStyle = (
-    w: PuzzleWord,
-    double: boolean,
-  ): CSSProperties | undefined =>
+  /**
+   * Letra da pista: a maior que cabe na casa (ou na metade, na casa dupla), sem partir palavra e
+   * sem deixar palavrinha sozinha na linha.
+   */
+  const clueFit = (w: PuzzleWord, double: boolean) =>
     w.icon || !cellSize
       ? undefined
-      : {
-          fontSize: `${clueFontSize(
-            w.clue,
-            cellSize - 6,
-            double ? cellSize / 2 - 3 : cellSize - 5,
-            double
-              ? Math.min(cellSize * 0.2, 12.5)
-              : Math.min(cellSize * 0.22, 15),
-            double ? 6.5 : 7,
-            double ? 1 : 1.05,
-          )}px`,
-        };
+      : fitClue(
+          w.clue,
+          cellSize - 6,
+          double ? cellH / 2 - 3 : cellH - 5,
+          double
+            ? Math.min(cellSize * 0.2, 12.5)
+            : Math.min(cellSize * 0.22, 15),
+          double ? 6.5 : 7,
+          double ? 1 : 1.05,
+        );
   const clueHalf = (w: PuzzleWord, double: boolean) => (
     <button
       key={w.id}
@@ -110,7 +115,14 @@ export function Board({
       {w.icon && (
         <span className={`game-art art-${w.icon}`} aria-hidden="true" />
       )}
-      <span style={clueStyle(w, double)}>{w.clue}</span>
+      {(() => {
+        const fit = clueFit(w, double);
+        return (
+          <span style={fit && { fontSize: `${fit.size}px` }}>
+            {fit?.text ?? w.clue}
+          </span>
+        );
+      })()}
       <i className={`clue-arrow to-${arrowTo(w.arrow)}`} aria-hidden="true" />
     </button>
   );
@@ -129,8 +141,9 @@ export function Board({
           style={
             {
               "--cell": `${cellSize}px`,
+              "--cell-h": `${cellH}px`,
               gridTemplateColumns: `repeat(${rotated ? puzzle.rows : puzzle.cols}, ${cellSize}px)`,
-              gridTemplateRows: `repeat(${rotated ? puzzle.cols : puzzle.rows}, ${cellSize}px)`,
+              gridTemplateRows: `repeat(${rotated ? puzzle.cols : puzzle.rows}, ${cellH}px)`,
             } as CSSProperties
           }
         >
@@ -181,7 +194,7 @@ export function Board({
                       hiddenJoker(ck) ? "★" : session.letters[ck],
                     )
                   : {})}
-                className={`cell letter ${isActive ? "active sweep" : ""} ${currentKey === ck ? "cursor" : ""} ${locked ? "correct" : ""} ${owner ? `owner-${owner}` : ""} ${botLetter ? "bot-reveal owner-ai" : ""} ${lastBotCells?.includes(ck) ? `last-bot ${lastBotPing ? "ping" : ""}` : ""} ${tileOf(ck)?.joker ? "joker-cell" : ""} ${hiddenJoker(ck) ? "joker-hidden" : ""} ${flying?.has(tileOf(ck)?.id ?? "") ? "in-flight" : ""} ${pending(ck) ? "pending" : ""} ${flash.includes(ck) ? "flash" : ""} ${mult ? `mult mult-${mult}${filled ? " filled" : ""}` : ""} ${placedCells.has(ck) ? "just-placed" : ""} ${revealedCells.has(ck) ? "just-revealed" : ""} ${letterDrag.drag?.tileId === tileOf(ck)?.id && pending(ck) ? "drag-source" : ""}`}
+                className={`cell letter ${isActive ? "active sweep" : ""} ${currentKey === ck ? "cursor" : ""} ${locked ? "correct" : ""} ${owner ? `owner-${owner}` : ""} ${botLetter ? "bot-reveal owner-ai" : ""} ${lastBotCells?.includes(ck) ? `last-bot ${lastBotPing ? "ping" : ""}` : ""} ${tileOf(ck)?.joker ? "joker-cell" : ""} ${hiddenJoker(ck) ? "joker-hidden" : ""} ${flying?.has(tileOf(ck)?.id ?? "") ? "in-flight" : ""} ${pending(ck) ? "pending" : ""} ${flash.includes(ck) ? "flash" : ""} ${mult ? `mult mult-${mult}${filled ? " filled" : ""}` : ""} ${placedCells.has(ck) ? "just-placed" : ""} ${revealedCells.has(ck) ? "just-revealed" : ""} ${nudgeCell === ck ? "stuck-cell" : assistCells?.includes(ck) ? "assist-word" : ""} ${letterDrag.drag?.tileId === tileOf(ck)?.id && pending(ck) ? "drag-source" : ""}`}
                 data-cell={ck}
                 style={
                   {

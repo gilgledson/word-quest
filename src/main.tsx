@@ -1,4 +1,6 @@
 import React, { Suspense, lazy } from "react";
+import { PurchaseResume } from "./features/CoinPacks";
+import { PremiumResume } from "./features/Premium";
 import ReactDOM from "react-dom/client";
 import {
   BrowserRouter,
@@ -14,6 +16,7 @@ import { currentStreak } from "./game/dailyShare";
 import { today } from "./data/catalog";
 import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
+import { KonstaProvider } from "konsta/react";
 import "@fontsource/nunito/latin-400.css";
 import "@fontsource/nunito/latin-600.css";
 import "@fontsource/nunito/latin-700.css";
@@ -32,6 +35,7 @@ import {
 import { Credits } from "./features/Credits";
 import { Shop } from "./features/Shop";
 import { CasualSetup } from "./features/CasualSetup";
+import { TemaIAPage } from "./features/TemaIAPage";
 // A partida (motor, animações, confete) só é baixada ao abrir uma fase.
 // O duelo ao vivo (salas e servidor) só é baixado por quem abre o modo online.
 const OnlineLobby = lazy(() =>
@@ -51,6 +55,9 @@ const OnlineSearch = lazy(() =>
   import("./features/OnlinePage").then((m) => ({
     default: m.OnlineSearchRoute,
   })),
+);
+const Tower = lazy(() =>
+  import("./features/Tower").then((m) => ({ default: m.Tower })),
 );
 const PuzzlePage = lazy(() =>
   import("./features/PuzzlePage").then((m) => ({ default: m.PuzzlePage })),
@@ -106,6 +113,8 @@ function BuilderSetupRoute() {
 import { usePlayer } from "./stores/player";
 import { watchCoins } from "./services/coinFlow";
 import { lang, setLang } from "./i18n";
+import { startClarity } from "./services/clarity";
+import { reached } from "./game/funnel";
 import { shellT } from "./i18n/screens";
 import { refreshContent, startContent } from "./content/content";
 import {
@@ -113,6 +122,7 @@ import {
   checkLiveUpdate,
   confirmBundle,
 } from "./services/liveUpdate";
+import { checkStoreUpdate } from "./services/storeUpdate";
 import "./app/styles.css";
 import "./animations/animations.css";
 // Depois das animações: refina a janela de resultado definida lá.
@@ -223,11 +233,20 @@ function App() {
     // O app abriu e carregou o progresso: esta versão do pacote está boa (senão o plugin a desfaz).
     void confirmBundle();
     trackAppReady(bundleVersion());
+    // Gravação de sessão (só no Android com o plugin): etiquetas para achar os novatos no painel.
+    startClarity({
+      lang: lang(),
+      bundle: bundleVersion(),
+      novato: reached(usePlayer.getState().player, "first_duel_end")
+        ? "nao"
+        : "sim",
+    });
     // Novidades do servidor (conteúdo e versão do app) ficam para a próxima abertura; a
     // conferência espera o app assentar.
     const t = window.setTimeout(() => {
       void refreshContent(usePlayer.getState().player);
       void checkLiveUpdate();
+      void checkStoreUpdate();
     }, 4000);
     return () => window.clearTimeout(t);
   }, [ready]);
@@ -250,6 +269,8 @@ function App() {
             <ScreenTracker />
             <LinkFollower />
             <ReminderSync />
+            <PurchaseResume />
+            <PremiumResume />
             <Guarded>
               <Routes>
                 <Route element={<Layout />}>
@@ -258,11 +279,20 @@ function App() {
                   <Route path="map/:world" element={<WorldMap />} />
                   <Route path="casual" element={<Casual />} />
                   <Route path="casual/nova" element={<CasualSetup />} />
+                  <Route path="casual/tema" element={<TemaIAPage />} />
                   <Route path="daily" element={<Daily />} />
                   <Route path="profile" element={<Profile />} />
                   <Route path="credits" element={<Credits />} />
                   <Route path="loja" element={<Shop />} />
                   <Route path="liga" element={<LeaguePage />} />
+                  <Route
+                    path="torre"
+                    element={
+                      <Suspense fallback={<div className="loading" />}>
+                        <Tower />
+                      </Suspense>
+                    }
+                  />
                   <Route path="jogador/:uid" element={<PlayerProfilePage />} />
                   <Route path="play/:id" element={<GameRoute />} />
                   <Route path="online" element={<OnlineRoute />} />
@@ -305,8 +335,11 @@ trackLanguage();
 watchCoins(usePlayer);
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
+    {/* Konsta UI no estilo iOS (abas em pílula) e sempre claro; a classe k-ios fica no <html>. */}
+    <KonstaProvider theme="ios" dark={false}>
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
+    </KonstaProvider>
   </React.StrictMode>,
 );

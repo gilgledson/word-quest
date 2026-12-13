@@ -9,6 +9,7 @@ export const shellT = texts({
   pt: {
     logoAlt: "WordQuest — A Jornada das Palavras",
     walletShop: (coins: number) => `${coins} moedas: abrir a loja`,
+    walletPacks: (coins: number) => `${coins} moedas: comprar mais`,
     musicOff: "Desligar música",
     musicOn: "Ligar música",
     backToMenu: "Voltar ao menu principal",
@@ -37,6 +38,7 @@ export const shellT = texts({
   en: {
     logoAlt: "WordQuest — The Word Journey",
     walletShop: (coins: number) => `${coins} coins: open the shop`,
+    walletPacks: (coins: number) => `${coins} coins: buy more`,
     musicOff: "Turn music off",
     musicOn: "Turn music on",
     backToMenu: "Back to main menu",
@@ -65,6 +67,7 @@ export const shellT = texts({
   es: {
     logoAlt: "WordQuest — El Viaje de las Palabras",
     walletShop: (coins: number) => `${coins} monedas: abrir la tienda`,
+    walletPacks: (coins: number) => `${coins} monedas: comprar más`,
     musicOff: "Apagar música",
     musicOn: "Encender música",
     backToMenu: "Volver al menú principal",
@@ -134,6 +137,7 @@ export const homeT = texts({
     reviewMap: "Rever o mapa",
     resumeMatch: "Retomar partida",
     playFirst: "Jogar primeira fase",
+    firstHomeText: "Resolva pistas e monte palavras.",
     continueAdventure: "Continuar aventura",
     seeMap: (world: string) => `Ver o mapa: ${world}`,
     worldPill: (n: string) => `MUNDO ${n}`,
@@ -179,6 +183,7 @@ export const homeT = texts({
     reviewMap: "View the map",
     resumeMatch: "Resume match",
     playFirst: "Play first level",
+    firstHomeText: "Solve clues and build words.",
     continueAdventure: "Continue adventure",
     seeMap: (world: string) => `View the map: ${world}`,
     worldPill: (n: string) => `WORLD ${n}`,
@@ -221,6 +226,7 @@ export const homeT = texts({
     reviewMap: "Ver el mapa",
     resumeMatch: "Retomar partida",
     playFirst: "Jugar el primer nivel",
+    firstHomeText: "Resuelve pistas y forma palabras.",
     continueAdventure: "Continuar aventura",
     seeMap: (world: string) => `Ver el mapa: ${world}`,
     worldPill: (n: string) => `MUNDO ${n}`,
@@ -333,6 +339,8 @@ export const campaignT = texts({
     here: "Você está aqui",
     boss: "Chefe",
     locked: "Bloqueada",
+    playLevel: (n: number) => `Jogar fase ${n}`,
+    close: "Fechar",
   },
   en: {
     enter: "Enter",
@@ -351,6 +359,8 @@ export const campaignT = texts({
     here: "You're here",
     boss: "Boss",
     locked: "Locked",
+    playLevel: (n: number) => `Play level ${n}`,
+    close: "Close",
   },
   es: {
     enter: "Entrar",
@@ -369,6 +379,8 @@ export const campaignT = texts({
     here: "Estás aquí",
     boss: "Jefe",
     locked: "Bloqueado",
+    playLevel: (n: number) => `Jugar nivel ${n}`,
+    close: "Cerrar",
   },
 });
 
@@ -551,6 +563,10 @@ export const profileT = texts({
     music: "Música",
     vibration: "Vibração",
     animations: "Animações",
+    assistAuto: "Sugestões automáticas",
+    assistAutoHint: "Receba sugestões de jogadas quando ficar parado.",
+    assistMotion: "Animações de ajuda",
+    assistMotionHint: "Exibir mãos e destaques animados.",
     contrast: "Alto contraste na grade",
     reminder: "Lembrete diário (18h30)",
     timer: "Relógio do turno (25 s)",
@@ -613,6 +629,10 @@ export const profileT = texts({
     music: "Music",
     vibration: "Vibration",
     animations: "Animations",
+    assistAuto: "Automatic suggestions",
+    assistAutoHint: "Get move suggestions when you stay idle.",
+    assistMotion: "Help animations",
+    assistMotionHint: "Show animated hands and highlights.",
     contrast: "High-contrast board",
     reminder: "Daily reminder (6:30 PM)",
     timer: "Turn timer (25 s)",
@@ -673,6 +693,10 @@ export const profileT = texts({
     music: "Música",
     vibration: "Vibración",
     animations: "Animaciones",
+    assistAuto: "Sugerencias automáticas",
+    assistAutoHint: "Recibe sugerencias de jugadas cuando te quedes quieto.",
+    assistMotion: "Animaciones de ayuda",
+    assistMotionHint: "Mostrar manos y destacados animados.",
     contrast: "Alto contraste en el tablero",
     reminder: "Recordatorio diario (6:30 p. m.)",
     timer: "Reloj del turno (25 s)",
@@ -808,6 +832,134 @@ export const shopT = texts({
   },
 });
 
+/** Baú da sorte (aba Itens da loja; game/luckyChest). */
+export const luckyT = texts({
+  pt: {
+    name: "Baú da sorte",
+    text: "Um avatar, moldura ou tabuleiro que você ainda não tem.",
+    left: (n: number) =>
+      `${n} ${n === 1 ? "prêmio possível" : "prêmios possíveis"}`,
+    allOwned: "Você já tem todos os cosméticos!",
+    open: "Abrir",
+    openLabel: (price: number) => `Abrir o Baú da sorte por ${price} moedas`,
+    title: "Você ganhou!",
+    kind: { avatar: "Avatar", frame: "Moldura", board: "Tabuleiro" },
+    use: "Usar agora",
+    keep: "Continuar",
+    using: (name: string) => `Agora você usa ${name}.`,
+  },
+  en: {
+    name: "Lucky chest",
+    text: "An avatar, frame or board you don't have yet.",
+    left: (n: number) => `${n} possible ${n === 1 ? "prize" : "prizes"}`,
+    allOwned: "You already own every cosmetic!",
+    open: "Open",
+    openLabel: (price: number) => `Open the Lucky chest for ${price} coins`,
+    title: "You won!",
+    kind: { avatar: "Avatar", frame: "Frame", board: "Board" },
+    use: "Use now",
+    keep: "Continue",
+    using: (name: string) => `You're now using ${name}.`,
+  },
+  es: {
+    name: "Cofre de la suerte",
+    text: "Un avatar, marco o tablero que aún no tienes.",
+    left: (n: number) =>
+      `${n} ${n === 1 ? "premio posible" : "premios posibles"}`,
+    allOwned: "¡Ya tienes todos los cosméticos!",
+    open: "Abrir",
+    openLabel: (price: number) =>
+      `Abrir el Cofre de la suerte por ${price} monedas`,
+    title: "¡Ganaste!",
+    kind: { avatar: "Avatar", frame: "Marco", board: "Tablero" },
+    use: "Usar ahora",
+    keep: "Continuar",
+    using: (name: string) => `Ahora usas ${name}.`,
+  },
+});
+
+/** Pacotes de moedas pagos (bottom sheet da loja; services/billing). */
+export const coinPacksT = texts({
+  pt: {
+    open: "Comprar moedas",
+    title: "Pacotes de moedas",
+    coins: (n: number) => `${n.toLocaleString("pt-BR")} moedas`,
+    tagOffer: "Oferta de início",
+    tagOfferNote: "Só uma vez",
+    tagPopular: "Mais vendido",
+    tagValue: "Melhor valor",
+    buyLabel: (coins: number, price: string) =>
+      `Comprar ${coins.toLocaleString("pt-BR")} moedas por ${price}`,
+    paidBy: "Pagamento seguro pela Google Play.",
+    toShop: "Ver a loja",
+    offerHide: "Dispensar a oferta por hoje",
+    endsIn: (time: string) => `Termina em ${time}`,
+    regular: (price: string) => `Preço normal: ${price}`,
+    off: (n: number) => `-${n}%`,
+    ok: "Continuar",
+    done: (n: number) =>
+      `+${n.toLocaleString("pt-BR")} moedas! Obrigado por apoiar o WordQuest.`,
+    already: "Essa compra já tinha sido entregue.",
+    failed: "Não deu para concluir a compra. Nada foi cobrado.",
+    unverified:
+      "Pagamento recebido, mas ainda não conferido. As moedas chegam na próxima vez que você abrir o jogo.",
+    resumed: (n: number) =>
+      `+${n.toLocaleString("pt-BR")} moedas de uma compra anterior chegaram!`,
+  },
+  en: {
+    open: "Buy coins",
+    title: "Coin packs",
+    coins: (n: number) => `${n.toLocaleString("en-US")} coins`,
+    tagOffer: "Starter offer",
+    tagOfferNote: "One time only",
+    tagPopular: "Most popular",
+    tagValue: "Best value",
+    buyLabel: (coins: number, price: string) =>
+      `Buy ${coins.toLocaleString("en-US")} coins for ${price}`,
+    paidBy: "Secure payment through Google Play.",
+    toShop: "Go to the shop",
+    offerHide: "Hide the offer for today",
+    endsIn: (time: string) => `Ends in ${time}`,
+    regular: (price: string) => `Regular price: ${price}`,
+    off: (n: number) => `-${n}%`,
+    ok: "Continue",
+    done: (n: number) =>
+      `+${n.toLocaleString("en-US")} coins! Thanks for supporting WordQuest.`,
+    already: "This purchase was already delivered.",
+    failed: "The purchase couldn't be completed. You weren't charged.",
+    unverified:
+      "Payment received but not confirmed yet. Your coins arrive the next time you open the game.",
+    resumed: (n: number) =>
+      `+${n.toLocaleString("en-US")} coins from an earlier purchase arrived!`,
+  },
+  es: {
+    open: "Comprar monedas",
+    title: "Paquetes de monedas",
+    coins: (n: number) => `${n.toLocaleString("es")} monedas`,
+    tagOffer: "Oferta de inicio",
+    tagOfferNote: "Solo una vez",
+    tagPopular: "Más vendido",
+    tagValue: "Mejor valor",
+    buyLabel: (coins: number, price: string) =>
+      `Comprar ${coins.toLocaleString("es")} monedas por ${price}`,
+    paidBy: "Pago seguro con Google Play.",
+    toShop: "Ver la tienda",
+    offerHide: "Ocultar la oferta por hoy",
+    endsIn: (time: string) => `Termina en ${time}`,
+    regular: (price: string) => `Precio normal: ${price}`,
+    off: (n: number) => `-${n}%`,
+    ok: "Continuar",
+    done: (n: number) =>
+      `¡+${n.toLocaleString("es")} monedas! Gracias por apoyar WordQuest.`,
+    already: "Esa compra ya se había entregado.",
+    failed: "No se pudo completar la compra. No se cobró nada.",
+    unverified:
+      "Pago recibido, pero aún sin confirmar. Las monedas llegan la próxima vez que abras el juego.",
+    resumed: (n: number) =>
+      `¡Llegaron +${n.toLocaleString("es")} monedas de una compra anterior!`,
+  },
+});
+
 /** Molduras de perfil (aba Perfil da loja). */
 export const framesT = texts({
   pt: {
@@ -875,6 +1027,12 @@ export const framesT = texts({
       floresta: "Floresta",
       deserto: "Deserto",
       reino: "Reino",
+      ilhas: "Ilhas",
+      montanhas: "Montanhas",
+      vulcao: "Vulcão",
+      oceano: "Oceano",
+      nuvens: "Nuvens",
+      estrelas: "Estrelas",
     },
     boardPreview: (name: string) => `Prévia do tabuleiro ${name}`,
     boardDefaultPreview: "Prévia do tabuleiro padrão",
@@ -951,6 +1109,12 @@ export const framesT = texts({
       floresta: "Forest",
       deserto: "Desert",
       reino: "Kingdom",
+      ilhas: "Islands",
+      montanhas: "Mountains",
+      vulcao: "Volcano",
+      oceano: "Ocean",
+      nuvens: "Clouds",
+      estrelas: "Stars",
     },
     boardPreview: (name: string) => `${name} board preview`,
     boardDefaultPreview: "Default board preview",
@@ -1027,6 +1191,12 @@ export const framesT = texts({
       floresta: "Bosque",
       deserto: "Desierto",
       reino: "Reino",
+      ilhas: "Islas",
+      montanhas: "Montañas",
+      vulcao: "Volcán",
+      oceano: "Océano",
+      nuvens: "Nubes",
+      estrelas: "Estrellas",
     },
     boardPreview: (name: string) => `Vista previa del tablero ${name}`,
     boardDefaultPreview: "Vista previa del tablero predeterminado",
@@ -1064,7 +1234,6 @@ export const creditsT = texts({
     fontText:
       "Nunito, de Vernon Adams e colaboradores, sob a SIL Open Font License 1.1 (distribuída pelo Fontsource).",
     software: "Software livre",
-    capacitor: "Capacitor (núcleo, Android e vibração), vite-plugin-pwa",
   },
   en: {
     eyebrow: "WHO HELPED MAKE THIS GAME",
@@ -1089,7 +1258,6 @@ export const creditsT = texts({
     fontText:
       "Nunito, by Vernon Adams and contributors, under the SIL Open Font License 1.1 (distributed by Fontsource).",
     software: "Open-source software",
-    capacitor: "Capacitor (core, Android and haptics), vite-plugin-pwa",
   },
   es: {
     eyebrow: "QUIÉN AYUDÓ A HACER ESTE JUEGO",
@@ -1114,7 +1282,6 @@ export const creditsT = texts({
     fontText:
       "Nunito, de Vernon Adams y colaboradores, bajo la SIL Open Font License 1.1 (distribuida por Fontsource).",
     software: "Software libre",
-    capacitor: "Capacitor (núcleo, Android y vibración), vite-plugin-pwa",
   },
 });
 
@@ -1362,5 +1529,250 @@ export const leagueT = texts({
     finished: (n: number) => `Terminaste en el puesto ${n}`,
     coins: (n: number) => `+${n} monedas`,
     continue: "Continuar",
+  },
+});
+
+/** Caixa de sugestões (services/feedback): pedido na tela inicial e botão nos Ajustes. */
+export const feedbackT = texts({
+  pt: {
+    label: "Sugestões para o WordQuest",
+    title: "Queremos ouvir você",
+    text: "Estamos empenhados em criar uma comunidade boa de verdade para quem gosta de palavras cruzadas. Você já joga com a gente, então sua opinião vale muito: do que você sente falta? O que podemos melhorar?",
+    textSettings:
+      "Estamos empenhados em criar uma comunidade boa de verdade para quem gosta de palavras cruzadas. Do que você sente falta? O que podemos melhorar?",
+    field: "Sua sugestão ou opinião",
+    placeholder:
+      "Pode ser bem sincero: uma ideia, algo que incomoda, algo que você adora…",
+    privacy: "Não escreva dados pessoais, como telefone ou e-mail.",
+    send: "Enviar sugestão",
+    sending: "Enviando…",
+    later: "Agora não",
+    error: "Não deu para enviar. Confira a internet e tente de novo.",
+    thanksTitle: "Muito obrigado!",
+    thanksText:
+      "Lemos cada mensagem com carinho. As melhores ideias viram novidades no jogo.",
+    close: "Fechar",
+    sentToday:
+      "Você já mandou uma sugestão hoje. Obrigado! Amanhã pode mandar outra.",
+    settingsButton: "Enviar sugestão",
+  },
+  en: {
+    label: "Suggestions for WordQuest",
+    title: "We want to hear from you",
+    text: "We're committed to building a truly great community for people who love crosswords. You've been playing with us, so your opinion means a lot: what do you miss? What could we do better?",
+    textSettings:
+      "We're committed to building a truly great community for people who love crosswords. What do you miss? What could we do better?",
+    field: "Your suggestion or opinion",
+    placeholder:
+      "Be honest: an idea, something that bugs you, something you love…",
+    privacy: "Please don't include personal details like your phone or email.",
+    send: "Send suggestion",
+    sending: "Sending…",
+    later: "Not now",
+    error: "Couldn't send it. Check your connection and try again.",
+    thanksTitle: "Thank you so much!",
+    thanksText:
+      "We read every message. The best ideas become new things in the game.",
+    close: "Close",
+    sentToday:
+      "You already sent a suggestion today. Thanks! You can send another tomorrow.",
+    settingsButton: "Send a suggestion",
+  },
+  es: {
+    label: "Sugerencias para WordQuest",
+    title: "Queremos escucharte",
+    text: "Estamos comprometidos con crear una comunidad realmente buena para quienes aman los crucigramas. Ya juegas con nosotros, así que tu opinión vale mucho: ¿qué echas de menos? ¿Qué podemos mejorar?",
+    textSettings:
+      "Estamos comprometidos con crear una comunidad realmente buena para quienes aman los crucigramas. ¿Qué echas de menos? ¿Qué podemos mejorar?",
+    field: "Tu sugerencia u opinión",
+    placeholder:
+      "Puedes ser muy sincero: una idea, algo que molesta, algo que te encanta…",
+    privacy: "No escribas datos personales, como teléfono o correo.",
+    send: "Enviar sugerencia",
+    sending: "Enviando…",
+    later: "Ahora no",
+    error: "No se pudo enviar. Revisa la conexión e inténtalo de nuevo.",
+    thanksTitle: "¡Muchas gracias!",
+    thanksText:
+      "Leemos cada mensaje con cariño. Las mejores ideas se convierten en novedades del juego.",
+    close: "Cerrar",
+    sentToday:
+      "Ya enviaste una sugerencia hoy. ¡Gracias! Mañana puedes enviar otra.",
+    settingsButton: "Enviar sugerencia",
+  },
+});
+
+/** "Sem anúncios" e a assinatura WordQuest Plus (features/Premium). */
+export const premiumT = texts({
+  pt: {
+    title: "WordQuest Plus",
+    shopTitle: "WordQuest Plus",
+    shopSub: "Sem anúncios, mais moedas e dica grátis",
+    shopTrial: (days: number) => `${days} dias grátis`,
+    shopOpen: "Ver o Plus",
+    shopActive: "Você é Plus",
+    newTag: "Novo",
+    tagline: "A experiência premium do WordQuest",
+    popular: "Mais popular",
+    benefits: [
+      "Sem vídeos entre as partidas",
+      "Moedas do vídeo na hora, sem assistir",
+      "+50% de moedas em cada vitória",
+      "Recompensa diária em dobro",
+      "1ª dica de cada partida grátis",
+    ],
+    yearly: "Anual",
+    monthly: "Mensal",
+    perPeriod: (price: string, unit: string) => `${price}/${unit}`,
+    unit: { D: "dia", W: "semana", M: "mês", Y: "ano" } as Record<
+      string,
+      string
+    >,
+    days: (n: number) => (n === 1 ? "1 dia" : `${n} dias`),
+    save: (n: number) => `-${n}%`,
+    trialBadge: (days: string) => `${days} grátis`,
+    trialHero: (days: string) => `Experimente ${days} grátis`,
+    trialHeroSub: "Nada é cobrado agora. Cancele quando quiser.",
+    trialPlan: (days: string) => `${days} grátis`,
+    thenPrice: (price: string) => `depois ${price}`,
+    start: (days: string) => `Começar ${days} grátis`,
+    subscribe: "Assinar",
+    terms: (trial: string | undefined, price: string, unit: string) =>
+      `${trial ? `Grátis por ${trial}, depois ` : ""}${price} por ${unit}. Renova sozinho; cancele quando quiser na Google Play.`,
+    noAdsTitle: "Só tirar os anúncios",
+    noAdsSub: (coins: number) =>
+      `Compra única, para sempre, e +${coins} moedas de presente.`,
+    noAdsOwned: "Você já está sem anúncios. Obrigado!",
+    restore: "Restaurar compras",
+    restored: "Compras restauradas.",
+    nothingToRestore: "Nenhuma compra encontrada nesta conta Google.",
+    manage: "Gerenciar assinatura",
+    activeBadge: "Assinatura ativa",
+    activeUntil: (date: string) => `Vale até ${date}`,
+    renews: (date: string) => `Renova em ${date}`,
+    donePlus: "Bem-vindo ao Plus! Os benefícios já valem.",
+    doneNoAds: (coins: number) =>
+      `Pronto: sem anúncios de tela cheia e +${coins} moedas!`,
+    failed: "Não deu para concluir a compra. Nada foi cobrado.",
+    unverified:
+      "Pagamento recebido, mas ainda não conferido. Os benefícios chegam na próxima vez que você abrir o jogo.",
+    ok: "Continuar",
+    dailyDouble: "Plus: recompensa em dobro",
+    take: (n: number) => `Pegar ${n} moedas (Plus)`,
+    paidBy: "Pagamento seguro pela Google Play.",
+  },
+  en: {
+    title: "WordQuest Plus",
+    shopTitle: "WordQuest Plus",
+    shopSub: "No ads, more coins and a free hint",
+    shopTrial: (days: number) => `${days} days free`,
+    shopOpen: "See Plus",
+    shopActive: "You're Plus",
+    newTag: "New",
+    tagline: "The premium WordQuest experience",
+    popular: "Most popular",
+    benefits: [
+      "No videos between matches",
+      "Video coins right away, no watching",
+      "+50% coins on every win",
+      "Double daily reward",
+      "First hint of every match free",
+    ],
+    yearly: "Yearly",
+    monthly: "Monthly",
+    perPeriod: (price: string, unit: string) => `${price}/${unit}`,
+    unit: { D: "day", W: "week", M: "month", Y: "year" } as Record<
+      string,
+      string
+    >,
+    days: (n: number) => (n === 1 ? "1 day" : `${n} days`),
+    save: (n: number) => `-${n}%`,
+    trialBadge: (days: string) => `${days} free`,
+    trialHero: (days: string) => `Try ${days} free`,
+    trialHeroSub: "Nothing is charged now. Cancel anytime.",
+    trialPlan: (days: string) => `${days} free`,
+    thenPrice: (price: string) => `then ${price}`,
+    start: (days: string) => `Start ${days} free`,
+    subscribe: "Subscribe",
+    terms: (trial: string | undefined, price: string, unit: string) =>
+      `${trial ? `Free for ${trial}, then ` : ""}${price} per ${unit}. Renews automatically; cancel anytime on Google Play.`,
+    noAdsTitle: "Just remove ads",
+    noAdsSub: (coins: number) =>
+      `One-time, forever, plus ${coins} bonus coins.`,
+    noAdsOwned: "You're already ad-free. Thank you!",
+    restore: "Restore purchases",
+    restored: "Purchases restored.",
+    nothingToRestore: "No purchases found on this Google account.",
+    manage: "Manage subscription",
+    activeBadge: "Active subscription",
+    activeUntil: (date: string) => `Valid until ${date}`,
+    renews: (date: string) => `Renews on ${date}`,
+    donePlus: "Welcome to Plus! Your perks are on.",
+    doneNoAds: (coins: number) =>
+      `Done: no full-screen ads and +${coins} coins!`,
+    failed: "The purchase couldn't be completed. You weren't charged.",
+    unverified:
+      "Payment received but not confirmed yet. Your perks arrive the next time you open the game.",
+    ok: "Continue",
+    dailyDouble: "Plus: double reward",
+    take: (n: number) => `Take ${n} coins (Plus)`,
+    paidBy: "Secure payment through Google Play.",
+  },
+  es: {
+    title: "WordQuest Plus",
+    shopTitle: "WordQuest Plus",
+    shopSub: "Sin anuncios, más monedas y ayuda gratis",
+    shopTrial: (days: number) => `${days} días gratis`,
+    shopOpen: "Ver Plus",
+    shopActive: "Eres Plus",
+    newTag: "Nuevo",
+    tagline: "La experiencia premium de WordQuest",
+    popular: "Más popular",
+    benefits: [
+      "Sin videos entre partidas",
+      "Monedas del video sin verlo",
+      "+50% de monedas en cada victoria",
+      "Recompensa diaria doble",
+      "1.ª ayuda de cada partida gratis",
+    ],
+    yearly: "Anual",
+    monthly: "Mensual",
+    perPeriod: (price: string, unit: string) => `${price}/${unit}`,
+    unit: { D: "día", W: "semana", M: "mes", Y: "año" } as Record<
+      string,
+      string
+    >,
+    days: (n: number) => (n === 1 ? "1 día" : `${n} días`),
+    save: (n: number) => `-${n}%`,
+    trialBadge: (days: string) => `${days} gratis`,
+    trialHero: (days: string) => `Prueba ${days} gratis`,
+    trialHeroSub: "No se cobra nada ahora. Cancela cuando quieras.",
+    trialPlan: (days: string) => `${days} gratis`,
+    thenPrice: (price: string) => `luego ${price}`,
+    start: (days: string) => `Empezar ${days} gratis`,
+    subscribe: "Suscribirme",
+    terms: (trial: string | undefined, price: string, unit: string) =>
+      `${trial ? `Gratis por ${trial}, luego ` : ""}${price} por ${unit}. Se renueva solo; cancela cuando quieras en Google Play.`,
+    noAdsTitle: "Solo quitar anuncios",
+    noAdsSub: (coins: number) =>
+      `Compra única, para siempre, y +${coins} monedas de regalo.`,
+    noAdsOwned: "Ya estás sin anuncios. ¡Gracias!",
+    restore: "Restaurar compras",
+    restored: "Compras restauradas.",
+    nothingToRestore: "No hay compras en esta cuenta de Google.",
+    manage: "Administrar suscripción",
+    activeBadge: "Suscripción activa",
+    activeUntil: (date: string) => `Válido hasta el ${date}`,
+    renews: (date: string) => `Se renueva el ${date}`,
+    donePlus: "¡Bienvenido a Plus! Los beneficios ya valen.",
+    doneNoAds: (coins: number) =>
+      `¡Listo: sin anuncios de pantalla completa y +${coins} monedas!`,
+    failed: "No se pudo completar la compra. No se cobró nada.",
+    unverified:
+      "Pago recibido, pero aún sin confirmar. Los beneficios llegan la próxima vez que abras el juego.",
+    ok: "Continuar",
+    dailyDouble: "Plus: recompensa doble",
+    take: (n: number) => `Tomar ${n} monedas (Plus)`,
+    paidBy: "Pago seguro con Google Play.",
   },
 });

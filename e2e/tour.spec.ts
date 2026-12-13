@@ -5,10 +5,14 @@ import { waitSaved } from "./storage";
 const dialog = (page: Page) =>
   page.locator("#react-joyride-portal [role=alertdialog]");
 const guide = (page: Page) => page.getByRole("region", { name: "Tutorial" });
+/** Abre a fase 1 e passa o primeiro passo do guia (a pista), que segura o banco até o "Entendi". */
 const open = async (page: Page) => {
   await page.goto("/play/vila-1");
   await expect(page.locator(".board .cell")).toHaveCount(36);
-  await expect(guide(page)).toBeVisible();
+  await expect(guide(page)).toContainText("Esta é a pista");
+  await expect(guide(page)).toContainText('"Cai da chuva" é AGUA');
+  await guide(page).getByRole("button", { name: "Entendi" }).click();
+  await expect(guide(page)).toContainText("Monte sua primeira palavra!");
 };
 const center = async (l: Locator) => {
   const b = (await l.boundingBox())!;
@@ -55,7 +59,8 @@ test("jogada guiada: arrasta as letras pela tela escura, confirma e segue para a
   await dialog(page).getByRole("button", { name: "Entendi" }).click();
   // Se o rival já jogou, a próxima dica (trocar) pode abrir logo em seguida.
   await expect(dialog(page)).not.toContainText("Um de cada vez");
-  await waitSaved(page, "tipsSeen", ["palavra", "duelo"]);
+  // ÁGUA passa por uma casa 2×: pontuar nela também marca a legenda dos multiplicadores como vista.
+  await waitSaved(page, "tipsSeen", ["mult", "palavra", "duelo"]);
 });
 
 test("toques fora das letras e da palavra não chegam ao jogo", async ({
@@ -82,7 +87,7 @@ test.describe("em 360×640", () => {
     page,
   }) => {
     await open(page);
-    const skip = page.getByRole("button", { name: "Pular" });
+    const skip = page.getByRole("button", { name: "Pular", exact: true });
     await expect(skip).toBeInViewport();
     await dragSuggested(page);
     await page.setViewportSize({ width: 640, height: 360 });

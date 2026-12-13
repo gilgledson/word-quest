@@ -11,6 +11,8 @@ import { BT } from "../i18n/builder";
 import { builderEnabled } from "../services/featureFlags";
 import { builderProgress } from "../game/builder/adventure";
 import { BuilderChest } from "./builder/BuilderChest";
+import { towerT } from "../i18n/tower";
+import { currentFloor } from "../game/tower";
 
 export type StepState = "done" | "current" | "pending";
 export interface WorldProgress {
@@ -100,7 +102,8 @@ export const worldArt = (w: Pick<WorldMapInfo, "id" | "art">) =>
  * mundo atual (toque abre o mapa), o nome, a trilha das fases do mundo com o baú no fim, o total da
  * Aventura e o botão que continua de onde parou.
  */
-export function WorldCard() {
+/** `primary`: o botão do card é o principal da tela (amarelo); sem ele, fica discreto. */
+export function WorldCard({ primary = false }: { primary?: boolean }) {
   const p = usePlayer((s) => s.player);
   const update = usePlayer((s) => s.update);
   // Trilha escolhida (salva no jogador). Com o Construtor desligado, só a de palavras cruzadas.
@@ -128,6 +131,8 @@ export function WorldCard() {
   if (builder) return <BuilderWorldCard toggle={toggle} />;
   const progress = worldProgress(p.stars);
   const { world, number, steps, next, wins, total } = progress;
+  // Aventura inteira vencida: o card vira a entrada da Torre das Palavras.
+  if (!next && total > 0 && wins === total) return <TowerCard />;
   const words = wordsFoundCount(p.wordsFound);
   const art = worldArt(world);
   const position = next ? steps.findIndex((s) => s.level.id === next.id) : -1;
@@ -204,7 +209,7 @@ export function WorldCard() {
           <ChestHint words={words} />
         </p>
         <Link
-          className="button primary continue-button"
+          className={`button continue-button ${primary ? "cta-main" : "cta-soft"}`}
           to={next ? `/play/${next.id}` : (maps[0]?.path ?? "/map")}
         >
           {action} <ArrowRight size={24} aria-hidden="true" />
@@ -296,6 +301,46 @@ function BuilderWorldCard({ toggle }: { toggle: ReactNode }) {
           }
         >
           {action} <ArrowRight size={24} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/** Card da tela inicial depois da Aventura: o andar atual da Torre das Palavras e o botão "Subir". */
+function TowerCard() {
+  const p = usePlayer((s) => s.player);
+  const floor = currentFloor(p.tower);
+  const words = wordsFoundCount(p.wordsFound);
+  const last = maps.at(-1);
+  const art = last ? worldArt(last) : undefined;
+  return (
+    <section
+      className="world-card tower-card"
+      aria-labelledby="world-card-title"
+    >
+      {art && (
+        <Link className="world-card-art" to="/torre" aria-label={towerT.card}>
+          <img
+            src={art.src}
+            style={art.focus ? { objectPosition: art.focus } : undefined}
+            alt=""
+            decoding="async"
+          />
+        </Link>
+      )}
+      <div className="world-card-body">
+        <span className="world-card-pill">
+          <b>{towerT.floor(floor).toUpperCase()}</b>
+        </span>
+        <h2 id="world-card-title">{towerT.card}</h2>
+        <p className="world-card-step">{towerT.cardText(floor)}</p>
+        <p className="world-card-total">
+          <span>{t.adventureDone}</span>
+          <ChestHint words={words} />
+        </p>
+        <Link className="button primary continue-button" to="/torre">
+          {towerT.cardButton} <ArrowRight size={24} aria-hidden="true" />
         </Link>
       </div>
     </section>

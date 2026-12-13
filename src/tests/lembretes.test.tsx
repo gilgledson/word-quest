@@ -32,6 +32,11 @@ describe("lembretes do dia", () => {
     // O 7º dia anuncia o baú.
     expect(plan[6].body).toContain("Dia 7");
   });
+
+  it("nunca pede alarme exato (abriria a tela de alarmes do Android)", () => {
+    const plan = reminderPlan(base, "2026-11-18", new Date(2026, 10, 18, 9, 0));
+    expect(plan.every((n) => n.isExactNotification === false)).toBe(true);
+  });
   it("pula hoje depois das 18:30 ou se já pegou a recompensa e fez o desafio", () => {
     expect(
       reminderPlan(base, "2026-11-18", new Date(2026, 10, 18, 19, 0)),

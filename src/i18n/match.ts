@@ -39,6 +39,8 @@ export const MT = texts({
     wordFound: "Palavra descoberta! Escolha outra pista.",
     notInWord: (word: string) => `Essa letra não entra em ${word}.`,
     tapClue: "Toque em uma pista para começar.",
+    assistNotice:
+      "Sugestões automáticas ligadas. Você pode desligar em Ajustes.",
     dropOpen: "Solte em uma casa que ainda não foi confirmada.",
     squareNeeds: (letter: string) => `Essa casa pede o ${letter}.`,
     finishToConfirm: (word: string) => `Complete ${word} para confirmar.`,
@@ -51,7 +53,7 @@ export const MT = texts({
     vowelAdded: (letter: string) => `A vogal ${letter} chegou ao seu banco.`,
     noHint: "Nenhuma das suas letras serve para uma dica agora.",
     hintPlaced:
-      "Dica colocou uma letra sua. Confirme com ✓ quando terminar a jogada.",
+      "Dica colocou uma letra sua (ela não vale ponto). Confirme com ✓ quando terminar a jogada.",
     noSwap: "Não há letras diferentes e úteis para trocar.",
     swapped: "Letras trocadas. Boa sorte!",
     timeUp: (m: string) => `Tempo esgotado. ${m}`,
@@ -73,7 +75,10 @@ export const MT = texts({
     round: "rodada",
     wordsClosed: (a: number, b: number) => `${a} de ${b} palavras fechadas`,
     words: "palavras",
-    rotateBoard: "Girar tabuleiro",
+    restartMatch: "Reiniciar partida",
+    restartConfirm: "Você realmente quer reiniciar a partida?",
+    restartLoss: "Os pontos desta partida serão perdidos.",
+    restartYes: "Reiniciar",
     you: "Você",
     // Pista selecionada
     lastMove: (text: string) => `Última jogada: ${text}`,
@@ -85,15 +90,20 @@ export const MT = texts({
     tapAClue: "TOQUE EM UMA PISTA",
     rivalPlaying: (name: string) => `${name} está jogando…`,
     rivalThinking: (name: string) => `${name} pensando…`,
+    skipRival: "Pular",
+    skipRivalLabel: (name: string) => `Pular a jogada de ${name}`,
     pickStart: "Escolha por onde começar",
     wordComplete: "Palavra completa ✓",
     yourClue: "Sua pista: ",
     confirmWithCheck: " · confirme com ✓",
     left: (n: number) => (n === 1 ? "resta 1" : `restam ${n}`),
     onComplete: (n: number) => ` · +${n} ao completar`,
+    multHint: (m: number): string =>
+      m === 3 ? " · 3× triplica a letra" : " · 2× dobra a letra",
     // Resumo da confirmação (messages.ts)
     points: (n: number) => `${n} ${n === 1 ? "ponto" : "pontos"}`,
     noRightLetter: "Nenhuma letra certa",
+    onlyFitting: "Nem toda letra serve: use só as que encaixam",
     returned: (n: number) =>
       n === 1 ? "1 letra voltou ao banco" : `${n} letras voltaram ao banco`,
     // Banco e botões (TurnControls)
@@ -105,6 +115,11 @@ export const MT = texts({
     onePerTurn: "1 por vez",
     pass: "Passar a vez",
     hintButton: "Dica",
+    hintLabel: (n: number) =>
+      n === 0 ? "Dica grátis" : `Dica por ${n} moedas`,
+    hintFree: "grátis",
+    stuckFree: "Travou? Sua primeira dica é grátis!",
+    hintLimit: "As 3 dicas desta partida já foram usadas.",
     // Troca (SwapDialog)
     swapTitle: "Trocar letras",
     swapRules: (max: number, prices: string) =>
@@ -157,8 +172,8 @@ export const MT = texts({
     pts: "pts",
     scoreboard: "Placar",
     end: "FIM",
-    yourTurn: "◀ sua vez",
-    rivalTurnArrow: "vez do rival ▶",
+    yourTurn: "sua vez",
+    rivalTurnArrow: (name: string) => `vez de ${name}`,
     turnClock: (s: number) => `Relógio do turno: ${s} segundos`,
     // Baralho (Deck)
     previousIn: (label: string) => `Anterior em ${label}`,
@@ -210,6 +225,8 @@ export const MT = texts({
     wordFound: "Word found! Pick another clue.",
     notInWord: (word: string) => `That letter isn't in ${word}.`,
     tapClue: "Tap a clue to start.",
+    assistNotice:
+      "Automatic suggestions are on. You can turn them off in Settings.",
     dropOpen: "Drop it on a square that isn't confirmed yet.",
     squareNeeds: (letter: string) => `That square needs ${letter}.`,
     finishToConfirm: (word: string) => `Finish ${word} to confirm.`,
@@ -221,7 +238,7 @@ export const MT = texts({
     vowelAdded: (letter: string) => `The vowel ${letter} is on your rack.`,
     noHint: "None of your letters fit a hint right now.",
     hintPlaced:
-      "Hint placed one of your letters. Tap ✓ when your move is ready.",
+      "Hint placed one of your letters (it scores no points). Tap ✓ when your move is ready.",
     noSwap: "No new useful letters to swap for.",
     swapped: "Letters swapped. Good luck!",
     timeUp: (m: string) => `Time's up. ${m}`,
@@ -242,7 +259,10 @@ export const MT = texts({
     round: "round",
     wordsClosed: (a: number, b: number) => `${a} of ${b} words completed`,
     words: "words",
-    rotateBoard: "Rotate board",
+    restartMatch: "Restart match",
+    restartConfirm: "Do you really want to restart the match?",
+    restartLoss: "This match's points will be lost.",
+    restartYes: "Restart",
     you: "You",
     lastMove: (text: string) => `Last move: ${text}`,
     turnOf: (name: string) => `${name}'S TURN`,
@@ -253,14 +273,19 @@ export const MT = texts({
     tapAClue: "TAP A CLUE",
     rivalPlaying: (name: string) => `${name} is playing…`,
     rivalThinking: (name: string) => `${name} is thinking…`,
+    skipRival: "Skip",
+    skipRivalLabel: (name: string) => `Skip ${name}'s move`,
     pickStart: "Pick where to start",
     wordComplete: "Word completed ✓",
     yourClue: "Your clue: ",
     confirmWithCheck: " · confirm with ✓",
     left: (n: number) => `${n} left`,
     onComplete: (n: number) => ` · +${n} when complete`,
+    multHint: (m: number): string =>
+      m === 3 ? " · 3× triples the letter" : " · 2× doubles the letter",
     points: (n: number) => `${n} ${n === 1 ? "point" : "points"}`,
     noRightLetter: "No right letters",
+    onlyFitting: "Not every letter fits: use only the ones that do",
     returned: (n: number) =>
       n === 1
         ? "1 letter went back to your rack"
@@ -273,6 +298,10 @@ export const MT = texts({
     onePerTurn: "1 per turn",
     pass: "Pass",
     hintButton: "Hint",
+    hintLabel: (n: number) => (n === 0 ? "Free hint" : `Hint for ${n} coins`),
+    hintFree: "free",
+    stuckFree: "Stuck? Your first hint is free!",
+    hintLimit: "You've used all 3 hints in this match.",
     swapTitle: "Swap letters",
     swapRules: (max: number, prices: string) =>
       `Up to ${max} tiles: ${prices} coins. You get new letters and keep your turn.`,
@@ -321,8 +350,8 @@ export const MT = texts({
     pts: "pts",
     scoreboard: "Score",
     end: "END",
-    yourTurn: "◀ your turn",
-    rivalTurnArrow: "rival's turn ▶",
+    yourTurn: "your turn",
+    rivalTurnArrow: (name: string) => `${name}'s turn`,
     turnClock: (s: number) => `Turn timer: ${s} seconds`,
     previousIn: (label: string) => `Previous in ${label}`,
     nextIn: (label: string) => `Next in ${label}`,
@@ -371,6 +400,8 @@ export const MT = texts({
     wordFound: "¡Palabra descubierta! Elige otra pista.",
     notInWord: (word: string) => `Esa letra no va en ${word}.`,
     tapClue: "Toca una pista para empezar.",
+    assistNotice:
+      "Sugerencias automáticas activadas. Puedes desactivarlas en Ajustes.",
     dropOpen: "Suéltala en una casilla que aún no esté confirmada.",
     squareNeeds: (letter: string) => `Esa casilla necesita la ${letter}.`,
     finishToConfirm: (word: string) => `Completa ${word} para confirmar.`,
@@ -383,7 +414,7 @@ export const MT = texts({
     vowelAdded: (letter: string) => `La vocal ${letter} llegó a tu atril.`,
     noHint: "Ninguna de tus letras sirve para una ayuda ahora.",
     hintPlaced:
-      "La ayuda colocó una de tus letras. Confirma con ✓ cuando termines tu jugada.",
+      "La ayuda colocó una de tus letras (no suma puntos). Confirma con ✓ cuando termines tu jugada.",
     noSwap: "No hay letras nuevas y útiles para cambiar.",
     swapped: "Letras cambiadas. ¡Buena suerte!",
     timeUp: (m: string) => `Se acabó el tiempo. ${m}`,
@@ -404,7 +435,10 @@ export const MT = texts({
     round: "ronda",
     wordsClosed: (a: number, b: number) => `${a} de ${b} palabras completas`,
     words: "palabras",
-    rotateBoard: "Girar tablero",
+    restartMatch: "Reiniciar partida",
+    restartConfirm: "¿De verdad quieres reiniciar la partida?",
+    restartLoss: "Se perderán los puntos de esta partida.",
+    restartYes: "Reiniciar",
     you: "Tú",
     lastMove: (text: string) => `Última jugada: ${text}`,
     turnOf: (name: string) => `TURNO DE ${name}`,
@@ -415,14 +449,19 @@ export const MT = texts({
     tapAClue: "TOCA UNA PISTA",
     rivalPlaying: (name: string) => `${name} está jugando…`,
     rivalThinking: (name: string) => `${name} está pensando…`,
+    skipRival: "Saltar",
+    skipRivalLabel: (name: string) => `Saltar la jugada de ${name}`,
     pickStart: "Elige por dónde empezar",
     wordComplete: "Palabra completa ✓",
     yourClue: "Tu pista: ",
     confirmWithCheck: " · confirma con ✓",
     left: (n: number) => (n === 1 ? "queda 1" : `quedan ${n}`),
     onComplete: (n: number) => ` · +${n} al completar`,
+    multHint: (m: number): string =>
+      m === 3 ? " · 3× triplica la letra" : " · 2× duplica la letra",
     points: (n: number) => `${n} ${n === 1 ? "punto" : "puntos"}`,
     noRightLetter: "Ninguna letra correcta",
+    onlyFitting: "No todas las letras sirven: usa solo las que encajan",
     returned: (n: number) =>
       n === 1
         ? "1 letra volvió a tu atril"
@@ -435,6 +474,11 @@ export const MT = texts({
     onePerTurn: "1 por turno",
     pass: "Pasar turno",
     hintButton: "Ayuda",
+    hintLabel: (n: number) =>
+      n === 0 ? "Ayuda gratis" : `Ayuda por ${n} monedas`,
+    hintFree: "gratis",
+    stuckFree: "¿Te trabaste? ¡Tu primera ayuda es gratis!",
+    hintLimit: "Ya usaste las 3 ayudas de esta partida.",
     swapTitle: "Cambiar letras",
     swapRules: (max: number, prices: string) =>
       `Hasta ${max} fichas: ${prices} monedas. Recibes letras nuevas y sigues en tu turno.`,
@@ -487,8 +531,8 @@ export const MT = texts({
     pts: "pts",
     scoreboard: "Marcador",
     end: "FIN",
-    yourTurn: "◀ tu turno",
-    rivalTurnArrow: "turno del rival ▶",
+    yourTurn: "tu turno",
+    rivalTurnArrow: (name: string) => `turno de ${name}`,
     turnClock: (s: number) => `Reloj del turno: ${s} segundos`,
     previousIn: (label: string) => `Anterior en ${label}`,
     nextIn: (label: string) => `Siguiente en ${label}`,

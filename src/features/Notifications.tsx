@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -103,7 +104,7 @@ export function NotificationsPanel({ onClose }: { onClose: () => void }) {
                   className="inbox-who"
                   aria-label={T.friendAccepted(f.name)}
                 >
-                  <b>{f.name}</b>
+                  <b {...CLARITY_MASK}>{f.name}</b>
                   <small>{T.friendAcceptedVerb}</small>
                 </span>
                 <span className="inbox-done" aria-hidden="true">

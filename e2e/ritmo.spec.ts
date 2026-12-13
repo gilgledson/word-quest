@@ -46,14 +46,14 @@ test("ao zerar o relógio a vez passa sozinha e o rival joga", async ({
   await waitSaved(page, "turnTimer", true);
   await startDuel(page);
   await expect(page.getByRole("timer")).toBeVisible();
-  await expect(page.getByText("vez do rival ▶")).toHaveCount(0);
+  await expect(page.locator(".turn-arrow.ai")).toHaveCount(0);
   await page.clock.fastForward(26_000);
-  await expect(page.getByText("vez do rival ▶")).toBeVisible();
+  await expect(page.locator(".turn-arrow.ai")).toBeVisible();
   // Na vez do rival o relógio continua no lugar do VS: os dois jogadores veem o tempo da vez.
   await expect(page.getByRole("timer")).toBeVisible();
   // O rival termina a jogada e a vez volta, com o relógio reiniciado.
   await page.clock.fastForward(6_000);
-  await expect(page.getByText("vez do rival ▶")).toHaveCount(0);
+  await expect(page.locator(".turn-arrow.ai")).toHaveCount(0);
   await expect(page.getByRole("timer")).toBeVisible();
 });
 
@@ -69,7 +69,7 @@ test("o rival coloca as letras uma a uma antes de confirmar", async ({
     counts.push(await placed.count());
     if (
       counts.at(-1) === 0 &&
-      (await page.getByText("vez do rival ▶").count()) === 0
+      (await page.locator(".turn-arrow.ai").count()) === 0
     )
       break;
     await page.waitForTimeout(40);

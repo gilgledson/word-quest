@@ -1,0 +1,339 @@
+/* Torre das Palavras (features/Tower): a torre em peças (public/art/torre), um trecho por andar.
+   As medidas saem da largura do trecho comum (--tw): a varanda e a base têm a mesma escala. */
+.tower-page {
+  --tw: min(60vw, 270px);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding-bottom: 12px;
+}
+.tower-heading {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.tower-heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.9rem, 8vw, 2.5rem);
+  line-height: 1.05;
+  text-shadow:
+    0 3px 0 #27467e,
+    0 0 3px #27467e,
+    0 6px 14px #1d335a80;
+}
+.tower-best {
+  margin: 0;
+  padding: 5px 20px;
+  border: 3px solid #e9b949;
+  border-radius: 999px;
+  background: linear-gradient(#fff6dc, #f7e2b0);
+  box-shadow: 0 3px 0 #c58f25;
+  color: #4a3416;
+  font-weight: 900;
+}
+.tower-intro {
+  margin: 0;
+  max-width: 340px;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 2px 3px #1d335acc;
+}
+.tower-scene {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: var(--tw);
+  /* Espaço para a nuvem do andar mais alto, que sobe acima da peça. */
+  padding-top: calc(var(--tw) * 0.42);
+}
+/* No andar das nuvens, a corda do baú ficaria pendurada no nada. */
+.tower-level:first-child .tower-chest-rope {
+  visibility: hidden;
+}
+/* Nuvem (nuvem.webp, 720×302) sobre o alto do andar mais alto: a torre some nela. O baú
+   (z-index 50) fica na frente. */
+.tower-cloud {
+  position: absolute;
+  z-index: calc(var(--z) + 3);
+  left: 50%;
+  bottom: 68%;
+  width: 150%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.tower-level.current {
+  /* O card fica preso embaixo: centralizar o andar atual acima dele. */
+  scroll-margin-bottom: 190px;
+}
+.tower-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+}
+.tower-level {
+  position: relative;
+  /* Uma só borda entre andares: o friso de baixo de um trecho cobre o topo de pedra (e a sombra
+     dele) do trecho de baixo, 44 px dos 460 da peça. */
+  margin-top: calc(var(--tw) * -44 / 460);
+}
+.tower-level:first-child {
+  margin-top: 0;
+}
+.tower-piece {
+  position: relative;
+  z-index: var(--z);
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.tower-level.current .tower-piece {
+  filter: drop-shadow(0 0 18px #ffd24d99);
+}
+.tower-level.next .tower-piece {
+  filter: saturate(0.75) brightness(0.97);
+}
+.tower-base {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: calc(var(--tw) * 472 / 460);
+  max-width: none;
+  margin-top: calc(var(--tw) * -44 / 460);
+  pointer-events: none;
+}
+/* Plaquinha do número (placa-*.webp, 240×156), presa pelas argolas no alto da balaustrada. */
+.tower-plaque {
+  position: absolute;
+  z-index: calc(var(--z) + 3);
+  left: 50%;
+  /* Pendurada pelas argolas no trecho liso do meio do corrimão (o parapeito vai de 10,5% a ~38%
+     da altura da peça). */
+  bottom: 14%;
+  width: 30%;
+  aspect-ratio: 240 / 156;
+  transform: translateX(-50%);
+  background: url("/art/torre/placa-madeira.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 3px #0000004d);
+  color: #fff3d6;
+  font-size: calc(var(--tw) * 0.085);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow:
+    0 2px 0 #4a2a0c,
+    0 0 3px #4a2a0c;
+  pointer-events: none;
+}
+/* O número fica no miolo da placa, abaixo das argolas (miolo de 24% a 96% da altura). */
+.tower-plaque-text {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  display: flex;
+  align-items: center;
+  gap: 0.12em;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.tower-plaque b {
+  font: inherit;
+}
+.tower-level.current .tower-plaque {
+  background-image: url("/art/torre/placa-ouro.webp");
+  color: #5b3400;
+  text-shadow: 0 1px 0 #fff3b0;
+  filter: drop-shadow(0 3px 3px #0000004d) drop-shadow(0 0 10px #ffd34daa);
+}
+.tower-level.done .tower-plaque {
+  background-image: url("/art/torre/placa-verde.webp");
+  color: #fff;
+  text-shadow:
+    0 2px 0 #1f5a24,
+    0 0 3px #1f5a24;
+}
+.tower-plaque-check {
+  width: 0.8em;
+  height: 0.8em;
+  color: #fff;
+  filter: drop-shadow(0 1px 0 #1f5a24);
+}
+/* Coroa do chefe entre as argolas da placa. */
+.tower-plaque-crown {
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  width: 30%;
+  height: 40%;
+  transform: translateX(-50%);
+  color: #f6c537;
+  fill: #ffd84a;
+  stroke: #9a6a06;
+  filter: drop-shadow(0 2px 0 #7a4f00);
+}
+/* Rival de corpo inteiro na varanda: em pé no arco, entre o fundo e o parapeito. */
+.tower-rival-body {
+  position: absolute;
+  z-index: calc(var(--z) + 1);
+  left: 50%;
+  bottom: 12%;
+  width: 34%;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px #0000004d);
+}
+/* Parapeito (varanda-parapeito.webp): a balaustrada entre os pilares do arco, apoiada no friso de
+   baixo da varanda. */
+.tower-rail {
+  position: absolute;
+  z-index: calc(var(--z) + 2);
+  left: 50%;
+  /* De pé no piso da varanda, com os blocos das pontas na frente dos pilares de pedra. */
+  bottom: 10.5%;
+  width: 76%;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* Rival na janela da varanda (rosto, para quem não tem desenho de corpo inteiro). */
+.tower-rival {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 30%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+}
+.tower-rival img {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 50%;
+  border: 3px solid #ffe08a;
+  box-shadow: 0 4px 12px #0000004d;
+}
+/* Baú pendurado do lado do andar. */
+.tower-chest {
+  position: absolute;
+  right: -16%;
+  top: 2%;
+  display: grid;
+  justify-items: center;
+  width: 32%;
+  z-index: 50;
+}
+.tower-chest-rope {
+  width: 3px;
+  height: 10px;
+  background: #6b4a22;
+}
+.tower-chest .game-art {
+  width: calc(var(--tw) * 0.19);
+  height: calc(var(--tw) * 0.25);
+  margin-bottom: -6px;
+}
+.tower-chest-sign {
+  padding: 3px 6px;
+  border: 2px solid #8a5b20;
+  border-radius: 8px;
+  background: linear-gradient(#f2d39b, #d9ab62);
+  box-shadow: 0 2px 0 #6b4318;
+  color: #3e2708;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+}
+.tower-level.done .tower-chest {
+  opacity: 0.55;
+}
+/* Card do andar atual, preso no pé da área que rola (que já termina acima da barra). */
+.tower-panel {
+  position: sticky;
+  bottom: 8px;
+  /* Acima do baú (z-index 50), que passa por trás do card ao rolar. */
+  z-index: 60;
+  display: grid;
+  gap: 8px;
+  width: min(100%, 460px);
+  margin-top: -18px;
+  padding: 10px 12px 12px;
+  border: 3px solid #f0c24d;
+  border-radius: 22px;
+  background: #fffaf0;
+  box-shadow:
+    0 4px 0 #d6a23a,
+    0 10px 24px #24365740;
+}
+.tower-panel-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tower-panel-face {
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid #f0c24d;
+}
+.tower-panel h2 {
+  margin: 0;
+  color: #1f3768;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.tower-boss-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f9dde0;
+  color: #9a2533;
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+.tower-versus {
+  margin: 2px 0 0;
+  color: #1f3768;
+  font-weight: 800;
+}
+.tower-attempts {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.button.tower-play-button {
+  width: 100%;
+  justify-content: center;
+  border: 2px solid #c98a00;
+  background: linear-gradient(#ffe48a, #f4b81c);
+  box-shadow: 0 4px 0 #a86f00;
+  color: #3b2600;
+  font-weight: 900;
+  text-shadow: none;
+}
+/* Céu e vila atrás da torre. */
+.tower-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#7fc4f500, #e9f3e400 70%, #47854ecc),
+    url("/art/village-approved-v1.webp") center top / cover;
+}
+/* Card da torre na tela inicial (a Aventura está completa). */
+.world-card.tower-card .world-card-pill b {
+  background: #9a2533;
+}

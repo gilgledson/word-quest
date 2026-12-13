@@ -1,0 +1,17 @@
+# Termos que não podem aparecer no texto da pista nem da dica (ver scripts/lib/filtro.mjs).
+# "*" no fim pega o começo da palavra.
+SEXUAL*
+SENSUA*
+NUDEZ
+VIOLENT*
+VIOLENCIA
+ASSASSIN*
+ESTUPR*
+CADAVER*
+CERVEJA*
+EMBRIAG*
+BEBADO*
+DROGAS
+MACONHA
+COCAINA
+CIGARRO*

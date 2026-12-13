@@ -8,6 +8,8 @@ import {
 } from "../services/repository";
 import { mergeRewarded } from "./rewarded";
 import { mergeStats, type BuilderStats } from "./builder/progress";
+import { mergeTower } from "./tower";
+import { normalizeStarterHints, STARTER_HINTS } from "./starterHints";
 
 /**
  * Progresso guardado na conta do jogador (Jogos salvos do Google Play Games). Vai só o que é
@@ -44,6 +46,15 @@ export interface CloudSave {
   builderStars?: Record<string, number>;
   builderChestsOpened?: number;
   builderStats?: BuilderStats;
+  /** Pacotes de moedas: pedidos já entregues e a oferta de início (comprada uma vez por jogador). */
+  iapOrders?: string[];
+  starterBought?: boolean;
+  /** Fim do prazo da oferta de início (não recomeça ao trocar de aparelho). */
+  offerUntil?: number;
+  /** Torre das Palavras: o maior andar vencido. */
+  towerBest?: number;
+  /** Dicas de boas-vindas já usadas (só sobe: trocar de aparelho não devolve dicas). */
+  starterHintsUsed?: number;
 }
 
 export function toCloud(p: Player): CloudSave {
@@ -63,6 +74,9 @@ export function toCloud(p: Player): CloudSave {
     tourDone: p.tourDone,
     tipsSeen: p.tipsSeen,
     jokerTourDone: p.jokerTourDone,
+    ...(typeof p.starterHintsUsed === "number"
+      ? { starterHintsUsed: p.starterHintsUsed }
+      : {}),
     ...(p.rewarded
       ? { rewarded: { date: p.rewarded.date, count: p.rewarded.count } }
       : {}),
@@ -78,6 +92,10 @@ export function toCloud(p: Player): CloudSave {
       ? { builderChestsOpened: p.builderChestsOpened }
       : {}),
     ...(p.builderStats ? { builderStats: p.builderStats } : {}),
+    ...(p.iapOrders?.length ? { iapOrders: p.iapOrders } : {}),
+    ...(p.starterBought ? { starterBought: true } : {}),
+    ...(p.offerUntil ? { offerUntil: p.offerUntil } : {}),
+    ...(p.tower?.best ? { towerBest: p.tower.best } : {}),
   };
 }
 
@@ -127,6 +145,17 @@ export function parseCloud(text: string | null | undefined) {
     tipsSeen: strings(raw.tipsSeen),
     jokerTourDone: raw.jokerTourDone === true,
   };
+  const orders = strings(raw.iapOrders).slice(-50);
+  if (orders.length) save.iapOrders = orders;
+  if (raw.starterBought === true) save.starterBought = true;
+  if (typeof raw.offerUntil === "number" && raw.offerUntil > 0)
+    save.offerUntil = raw.offerUntil;
+  if (count(raw.towerBest) > 0) save.towerBest = count(raw.towerBest);
+  if (typeof raw.starterHintsUsed === "number")
+    save.starterHintsUsed = Math.min(
+      STARTER_HINTS,
+      count(raw.starterHintsUsed),
+    );
   const avatars = strings(raw.avatars).filter(isPremiumAvatar);
   if (avatars.length) save.avatars = avatars;
   const frames = strings(raw.frames).filter(isFrameId);
@@ -215,8 +244,18 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
   const chosen = cloud.name && cloud.name !== initialPlayer.name;
   const untouched =
     followsAccount(local) && local.avatar === initialPlayer.avatar;
-  return {
+  // Dicas de boas-vindas: o maior número de usadas. Um save antigo, de antes do campo, com fases
+  // vencidas conta como 5 usadas (veterano), para um aparelho novo não devolver as dicas.
+  const cloudStarter =
+    cloud.starterHintsUsed ??
+    (Object.values(cloud.stars).some((n) => n > 0) ? STARTER_HINTS : undefined);
+  const starterHintsUsed =
+    local.starterHintsUsed === undefined && cloudStarter === undefined
+      ? undefined
+      : Math.max(local.starterHintsUsed ?? 0, cloudStarter ?? 0);
+  return normalizeStarterHints({
     ...local,
+    ...(starterHintsUsed !== undefined ? { starterHintsUsed } : {}),
     name: followsAccount(local) && chosen ? cloud.name : local.name,
     avatar: untouched && cloud.avatar ? cloud.avatar : local.avatar,
     coins: Math.max(local.coins, cloud.coins),
@@ -264,7 +303,31 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
     ...(local.builderStats || cloud.builderStats
       ? { builderStats: mergeStats(local.builderStats, cloud.builderStats) }
       : {}),
-  };
+    // Pacotes de moedas: as moedas já vêm no maior saldo; aqui ficam os pedidos e a oferta de início.
+    ...(local.iapOrders?.length || cloud.iapOrders?.length
+      ? {
+          iapOrders: union(local.iapOrders ?? [], cloud.iapOrders ?? []).slice(
+            -50,
+          ),
+        }
+      : {}),
+    ...(local.starterBought || cloud.starterBought
+      ? { starterBought: true }
+      : {}),
+    // Prazo da oferta: vale o que termina primeiro (visto antes em um dos aparelhos).
+    ...(local.offerUntil || cloud.offerUntil
+      ? {
+          offerUntil: Math.min(
+            local.offerUntil ?? Infinity,
+            cloud.offerUntil ?? Infinity,
+          ),
+        }
+      : {}),
+    // Torre: vale o maior andar (a semente da ordem das grades é a do aparelho).
+    ...(local.tower || cloud.towerBest
+      ? { tower: mergeTower(local.tower, cloud.towerBest) }
+      : {}),
+  });
 }
 
 const maxStars = (

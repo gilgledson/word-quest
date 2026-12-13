@@ -1,3 +1,7 @@
 
 # Vocabulário do bot do Construtor (gerado por scripts/build-builder-bot-words.mjs)
 src/data/builder/
+# Gerados (scripts/gerar-banco-tema.mjs e npm run build:grade-servidor)
+src/game/bancoTema/
+functions/bancoTema/
+functions/gradeTema.js

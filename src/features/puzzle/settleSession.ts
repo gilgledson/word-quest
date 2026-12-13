@@ -12,6 +12,8 @@ import {
   type Player,
 } from "../../services/repository";
 import { addLeagueXp, xpFor } from "../../game/league";
+import { applyTowerResult } from "../../game/tower";
+import { boostDuel, isPlus } from "../../game/premium";
 
 interface Context {
   engine: PuzzleEngine;
@@ -24,6 +26,8 @@ interface Context {
   date: string;
   /** Instante da jogada (ms), para a semana da liga; padrão: agora. */
   now?: number;
+  /** Andar da Torre das Palavras (a partida é da torre): vencer sobe o andar. */
+  towerFloor?: number;
 }
 /**
  * Grava a sessão no jogador, cobra `cost` moedas e, quando a grade acaba pela primeira vez,
@@ -34,7 +38,17 @@ export function settleSession(
   p: Player,
   next: Session,
   cost: number,
-  { engine, puzzleId, sessionKey, daily, casual, online, date, now }: Context,
+  {
+    engine,
+    puzzleId,
+    sessionKey,
+    daily,
+    casual,
+    online,
+    date,
+    now,
+    towerFloor,
+  }: Context,
 ): Player {
   const settled = { ...next };
   if (p.coins < cost) return p;
@@ -44,6 +58,8 @@ export function settleSession(
   let duels = p.duels;
   let history = p.history ?? [];
   let cleanWins = p.cleanWins ?? 0;
+  let tower = p.tower;
+  let paidWins = p.paidWins;
   const wordsFound = discover(p, next, engine, puzzleId, sessionKey);
   if (engine.complete(settled) && !settled.claimed) {
     const { p: mine, ai } = settled.scores;
@@ -54,11 +70,20 @@ export function settleSession(
       // Desafio do dia: só a vitória conta, uma vez por dia.
       if (result === "win" && !days.includes(date)) {
         coins += economy.daily;
+        settled.paid = economy.daily;
         days = [...days, date];
       }
     } else if (!(sessionKey in duels)) {
-      coins = Math.max(0, coins + duelCoins(result, online));
+      const winsToday = paidWins?.date === date ? paidWins.count : 0;
+      // Plus: +50% nas moedas de vitória e empate (perder continua sem pagar).
+      const pay = boostDuel(
+        duelCoins(result, online, winsToday),
+        isPlus(p, now ?? Date.now()),
+      );
+      coins = Math.max(0, coins + pay);
+      settled.paid = pay;
       duels = { ...duels, [sessionKey]: result };
+      if (result === "win") paidWins = { date, count: winsToday + 1 };
     }
     // Vencer o oponente conclui a fase e libera a próxima (o modo casual não tem progresso).
     if (result === "win" && !daily && !casual)
@@ -66,6 +91,13 @@ export function settleSession(
         ...stars,
         [puzzleId]: Math.max(stars[puzzleId] ?? 0, duelStars(settled.scores)),
       };
+    // Torre: vencer o andar atual sobe um andar (e paga o baú dos múltiplos de 5); perder conta
+    // mais uma tentativa no mesmo andar.
+    if (towerFloor !== undefined) {
+      const r = applyTowerResult(tower, towerFloor, result);
+      tower = r.tower;
+      coins += r.chest;
+    }
     // Partidas começadas antes deste contador não têm `misses` e não contam como limpas.
     if (result === "win" && settled.misses === 0) cleanWins++;
     history = [
@@ -89,6 +121,8 @@ export function settleSession(
     duels,
     history,
     cleanWins,
+    ...(tower ? { tower } : {}),
+    ...(paidWins ? { paidWins } : {}),
     wordsFound,
     sessions: { ...p.sessions, [sessionKey]: settled },
   };

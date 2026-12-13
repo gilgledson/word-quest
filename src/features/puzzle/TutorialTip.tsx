@@ -8,16 +8,28 @@ interface Props {
   /** Letra do banco que serve na casa azul (só no primeiro passo): o passo diz qual tocar. */
   letter?: string;
   botTurn: boolean;
+  /** Outra orientação está na frente: a faixa fica montada (guarda o passo) mas some. */
+  hidden?: boolean;
   /** Chamado ao terminar (o jogador volta a jogar depois do rival, ou toca "Entendi"). */
   onDone: () => void;
   /** "Pular" antes do fim; sem ele, vale `onDone`. */
   onSkip?: () => void;
+  /** A dica mostrada mudou (1 a 4): vira etapa do funil do tutorial no Clarity. */
+  onShown?: (step: number) => void;
 }
 /**
  * Dica contextual da fase 1: acompanha a primeira rodada em 4 passos. Depois que o rival joga, o
  * último passo explica que a vez voltou e como se vence; some no "Entendi" ou na jogada seguinte.
  */
-export function TutorialTip({ step, letter, botTurn, onDone, onSkip }: Props) {
+export function TutorialTip({
+  step,
+  letter,
+  botTurn,
+  hidden,
+  onDone,
+  onSkip,
+  onShown,
+}: Props) {
   const [sawRival, setSawRival] = useState(false);
   const back = sawRival && !botTurn;
   useEffect(() => {
@@ -28,8 +40,16 @@ export function TutorialTip({ step, letter, botTurn, onDone, onSkip }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [botTurn, sawRival, step]);
   const shown = back ? LAST : step;
+  useEffect(() => {
+    onShown?.(shown);
+    // Só quando a dica muda; a função nova a cada render não conta.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
   return (
-    <div className={`tutorial-tip ${shown === 3 ? "quiet" : ""}`} role="note">
+    <div
+      className={`tutorial-tip ${shown === 3 || hidden ? "quiet" : ""}`}
+      role="note"
+    >
       <b>
         {shown}/{LAST}
       </b>

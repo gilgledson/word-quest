@@ -5,6 +5,7 @@
  */
 import { cancelBuilderGame } from "../services/builderOnline";
 import { BT } from "../i18n/builder";
+import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, X } from "lucide-react";
@@ -200,7 +201,7 @@ function InboxRow({
     <li className="inbox-row">
       <Face avatar={avatar} frame={frame} />
       <span className="inbox-who" aria-label={label}>
-        <b>{name}</b>
+        <b {...CLARITY_MASK}>{name}</b>
         <small>{verb}</small>
       </span>
       {accept.to ? (

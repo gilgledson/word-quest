@@ -1,3 +1,5 @@
+import { CLARITY_MASK } from "../services/clarity";
+import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import { FriendsPanel } from "./Friends";
 import { useInbox } from "./inbox";
@@ -5,6 +7,7 @@ import { playerT } from "../i18n/player";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FramedAvatar } from "../components/FrameArt";
 import { currentFrame } from "../game/frames";
+import { isPlus } from "../game/premium";
 import {
   Link,
   useNavigate,
@@ -16,9 +19,12 @@ import {
   CalendarDays,
   Sparkles,
   LockKeyhole,
+  X,
   Flag,
   Volume2,
   Activity,
+  Lightbulb,
+  Hand,
   Timer,
   BellRing,
   Contrast,
@@ -42,7 +48,11 @@ import {
   HeartPulse,
   Backpack,
   Languages,
+  MessageCircleHeart,
+  WandSparkles,
 } from "lucide-react";
+import { temaIAT } from "../i18n/temaIA";
+import { temaIAAvailable } from "../services/temaIA";
 import {
   achievementStatus,
   claimAchievement,
@@ -78,6 +88,8 @@ import {
 import { avatarOf, pickableAvatars } from "../game/avatars";
 import { DailyRewardFlow } from "./DailyReward";
 import { SeasonGiftFlow } from "./Gifts";
+import { FeedbackDialog, FeedbackFlow } from "./Feedback";
+import { feedbackAvailable } from "../services/feedback";
 import {
   askReminderPermission,
   remindersSupported,
@@ -89,6 +101,8 @@ import { playSfx } from "../services/sound";
 import { buzz } from "../services/haptics";
 import { PlayGamesCard } from "./PlayGamesCard";
 import { DuelCard } from "./DuelCard";
+import { MT } from "../i18n/match";
+import { track } from "../services/telemetry";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
 import { WorldCard } from "./WorldCard";
 import { BuilderPromo } from "./builder/BuilderPromo";
@@ -98,8 +112,9 @@ import {
   isBuilderUnlocked,
   type BuilderLevel,
 } from "../game/builder/adventure";
-import { BT } from "../i18n/builder";
 import { HomeVideo } from "./HomeCards";
+import { FirstHome, newcomer } from "./FirstHome";
+import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
@@ -111,24 +126,39 @@ import {
   locale,
   type Lang,
 } from "../i18n";
-import { campaignT, casualT, dailyT, homeT, profileT } from "../i18n/screens";
+import {
+  campaignT,
+  casualT,
+  dailyT,
+  feedbackT,
+  homeT,
+  profileT,
+} from "../i18n/screens";
 export function Home() {
   const wins = usePlayer(
     (s) => levels.filter((l) => s.player.stars[l.id]).length,
   );
+  // Quem ainda não venceu nada vê só o convite para a primeira fase.
+  const first = usePlayer((s) => newcomer(s.player));
+  if (first) return <FirstHome />;
   return (
     <>
       {/* O título fica só para leitores de tela: a arte do mundo já abre a tela. */}
       <h1 className="sr-only">{wins ? homeT.titleGoing : homeT.titleStart}</h1>
-      {onlineAvailable() && <DuelCard />}
+      {/* Um botão principal por vez: quem ainda não venceu fase começa pela Aventura (o tutorial
+          está na fase 1); depois, o duelo online, que é o que o jogo quer popularizar. */}
+      {!wins && <WorldCard primary />}
+      {onlineAvailable() && <DuelCard primary={!!wins} />}
       {onlineAvailable() && <LeagueHomeCard />}
       <BuilderPromo place="home" />
-      <WorldCard />
+      {!!wins && <WorldCard />}
       {/* Vídeo premiado: banner abaixo do mundo quando cabe; senão, botão flutuante. */}
       <HomeVideo />
       <DailyRewardFlow />
       <LeagueResultFlow />
       <SeasonGiftFlow />
+      <FeedbackFlow />
+      <PlusOpenFlow />
     </>
   );
 }
@@ -175,6 +205,17 @@ export function Campaign({ world = "vila" }: { world?: string }) {
   const worldDone = list.every((l) => starsOf[l.id]);
   const remaining = list.filter((l) => !starsOf[l.id]).length;
   const worldStars = list.reduce((n, l) => n + (starsOf[l.id] ?? 0), 0);
+  const navigate = useNavigate();
+  // Toque numa fase bloqueada: aviso com atalho para a fase que o jogador pode jogar agora (antes o
+  // toque era ignorado e, no Clarity, jogadores tocavam várias vezes e desistiam).
+  const [lockedTap, setLockedTap] = useState(false);
+  const playable = (builder ? builderAll : levels).find(
+    (l) => !starsOf[l.id] && unlockedLevel(l),
+  );
+  const tapLocked = (level: number) => {
+    setLockedTap(true);
+    track("map_locked_tap", { level, playable: playable?.number ?? 0 });
+  };
   const rivalOf = (number: number) => opponentById(OPPONENT_BY_LEVEL[number]);
   // As posições dependem do tamanho real da tela.
   const [box, setBox] = useState({ w: 360, h: 640 });
@@ -311,7 +352,11 @@ export function Campaign({ world = "vila" }: { world?: string }) {
                   starsOf[l.id] ?? 0,
                   unlocked,
                 )}
-                onClick={(e) => !unlocked && e.preventDefault()}
+                onClick={(e) => {
+                  if (unlocked) return;
+                  e.preventDefault();
+                  tapLocked(l.number);
+                }}
                 className={`level-node ${state}`}
                 to={levelPath(l.id)}
               >
@@ -320,7 +365,14 @@ export function Campaign({ world = "vila" }: { world?: string }) {
                   <Crown className="boss-crown" size={18} aria-hidden="true" />
                 )}
               </Link>
-              <strong className="stop-tag">
+              {/* A etiqueta também leva à fase (jogadores tocavam no "Você está aqui"). */}
+              <strong
+                className="stop-tag"
+                aria-hidden="true"
+                onClick={() =>
+                  unlocked ? navigate(levelPath(l.id)) : tapLocked(l.number)
+                }
+              >
                 {state === "complete"
                   ? "★".repeat(starsOf[l.id])
                   : state === "current"
@@ -342,6 +394,26 @@ export function Campaign({ world = "vila" }: { world?: string }) {
       ) : (
         <div className="campaign-start">
           <Flag size={16} /> {map.start}
+        </div>
+      )}
+      {lockedTap && (
+        <div className="map-locked" role="alert">
+          <button
+            type="button"
+            className="map-locked-close"
+            aria-label={campaignT.close}
+            onClick={() => setLockedTap(false)}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+          <LockKeyhole size={22} aria-hidden="true" />
+          <strong>{MT.lockedTitle}</strong>
+          <p>{MT.lockedText}</p>
+          {playable && (
+            <Link className="button primary" to={levelPath(playable.id)}>
+              {campaignT.playLevel(playable.number)}
+            </Link>
+          )}
         </div>
       )}
     </section>
@@ -376,6 +448,18 @@ export function Casual() {
         <h1>{casualT.title}</h1>
         <p>{casualT.sub}</p>
       </div>
+      {temaIAAvailable() && (
+        <Link className="tema-ia-entry" to="/casual/tema">
+          <span className="tema-ia-entry-icon" aria-hidden="true">
+            <WandSparkles size={26} />
+          </span>
+          <span>
+            <b>{temaIAT.entry}</b>
+            <small>{temaIAT.entrySub}</small>
+          </span>
+          <ArrowRight size={20} aria-hidden="true" />
+        </Link>
+      )}
       <Deck
         className="theme-deck"
         label={casualT.themes}
@@ -598,6 +682,7 @@ export function Profile() {
             opponent={avatarOf(p.avatar)}
             size={currentFrame(p) ? 46 : 84}
             frame={currentFrame(p)}
+            plus={isPlus(p)}
           />
           <span className="profile-avatar-edit" aria-hidden="true">
             <Pencil size={15} />
@@ -605,7 +690,7 @@ export function Profile() {
         </button>
         <div className="profile-who">
           <span className="eyebrow">{profileT.eyebrow}</span>
-          <h1>{p.name.trim() || profileT.defaultName}</h1>
+          <h1 {...CLARITY_MASK}>{p.name.trim() || profileT.defaultName}</h1>
           <p>
             {profileT.summary(
               Object.keys(p.stars).length,
@@ -616,41 +701,28 @@ export function Profile() {
           </p>
         </div>
       </section>
+      <GameTabs
+        className="game-tabs-many"
+        ariaLabel={profileT.tabList}
+        panelId="profile-panel"
+        idPrefix="profile-tab"
+        value={tab}
+        onChange={setTab}
+        tabs={PROFILE_TABS.map((id) => ({
+          id,
+          label: profileT.tabs[id],
+          ...(id === "amigos" && {
+            badge: friendRequests,
+            badgeLabel: `${playerT.requestsTitle}: ${friendRequests}`,
+          }),
+          ...(id === "conquistas" && {
+            badge: ready,
+            badgeLabel: profileT.ready(ready),
+          }),
+        }))}
+      />
       <div
-        className="profile-tabs"
-        role="tablist"
-        aria-label={profileT.tabList}
-      >
-        {PROFILE_TABS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            id={`profile-tab-${id}`}
-            aria-selected={tab === id}
-            aria-controls="profile-panel"
-            className={tab === id ? "selected" : ""}
-            onClick={() => setTab(id)}
-          >
-            {profileT.tabs[id]}
-            {id === "amigos" && friendRequests > 0 && (
-              <span
-                className="tab-badge"
-                aria-label={`${playerT.requestsTitle}: ${friendRequests}`}
-              >
-                {friendRequests}
-              </span>
-            )}
-            {id === "conquistas" && ready > 0 && (
-              <span className="tab-badge" aria-label={profileT.ready(ready)}>
-                {ready}
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
-      <div
-        className="profile-panel"
+        className="profile-panel page-scroll"
         role="tabpanel"
         id="profile-panel"
         aria-label={profileT.tabPanel(profileT.tabs[tab])}
@@ -706,6 +778,7 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
         <label className="profile-dialog-name">
           {profileT.nameLabel}
           <input
+            {...CLARITY_MASK}
             value={p.name}
             maxLength={30}
             onChange={(e) => update((s) => ({ ...s, name: e.target.value }))}
@@ -749,6 +822,7 @@ function ProfileRivals() {
 /** Aba Ajustes: som, vibração, animações, contraste, relógio, tutorial e créditos. */
 function ProfileSettings() {
   const { player: p, update } = usePlayer();
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   return (
     <section className="profile-card" aria-label={profileT.settings}>
       <LanguageSetting />
@@ -805,6 +879,42 @@ function ProfileSettings() {
           onChange={(e) =>
             update((s) => ({ ...s, animations: e.target.checked }))
           }
+        />
+      </label>
+      <label className="toggle">
+        <span>
+          <Lightbulb />
+          <span className="toggle-text">
+            {profileT.assistAuto}
+            <small>{profileT.assistAutoHint}</small>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={p.assistAuto !== false}
+          onChange={(e) => {
+            const on = e.target.checked;
+            update((s) => ({ ...s, assistAuto: on }));
+            track("assist_setting_changed", { setting: "auto", on });
+          }}
+        />
+      </label>
+      <label className="toggle">
+        <span>
+          <Hand />
+          <span className="toggle-text">
+            {profileT.assistMotion}
+            <small>{profileT.assistMotionHint}</small>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={p.assistMotion !== false}
+          onChange={(e) => {
+            const on = e.target.checked;
+            update((s) => ({ ...s, assistMotion: on }));
+            track("assist_setting_changed", { setting: "motion", on });
+          }}
         />
       </label>
       <label className="toggle">
@@ -882,7 +992,21 @@ function ProfileSettings() {
             <ThumbsUp size={18} /> {profileT.rate}
           </button>
         )}
+        {feedbackAvailable() && (
+          <button
+            className="test-sound rate-game"
+            onClick={() => setFeedbackOpen(true)}
+          >
+            <MessageCircleHeart size={18} /> {feedbackT.settingsButton}
+          </button>
+        )}
       </div>
+      {feedbackOpen && (
+        <FeedbackDialog
+          source="settings"
+          onClose={() => setFeedbackOpen(false)}
+        />
+      )}
       <Link className="text-link credits-link" to="/credits">
         {profileT.credits}
       </Link>

@@ -12,10 +12,12 @@ import { create } from "zustand";
 import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { today } from "../data/catalog";
 import { creditVideo, videosLeft, type RewardedPlace } from "../game/rewarded";
+import { isPlus } from "../game/premium";
 import { usePlayer } from "../stores/player";
 import { track } from "./telemetry";
 import { rewardedEnabled, rewardedUnit } from "./adsConfig";
 import { rewardedT as t } from "../i18n/screens";
+import { mediationAvailable, mediationRewardedDriver } from "./mediation";
 
 export type AdOutcome = { earned: true } | { earned: false; reason: string };
 
@@ -78,6 +80,40 @@ const canSimulate = () =>
   (import.meta.env.DEV ||
     ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
 
+/**
+ * Consentimento pelo formulário do Google (UMP, a mensagem configurada no AdMob): em português e só
+ * onde a lei exige (Europa). Vale para o AdMob direto e para a mediação, que lê a mesma resposta.
+ * Quem chama já faz isso uma vez por abertura; sem resposta que permita anúncios, `AdUnavailable`
+ * ("consent").
+ */
+export async function askAdConsent(): Promise<void> {
+  if (!Capacitor.isPluginAvailable("AdMob")) return;
+  const { AdMob, AdmobConsentStatus } =
+    await import("@capacitor-community/admob");
+  let info;
+  try {
+    info = await AdMob.requestConsentInfo();
+    if (
+      info.status === AdmobConsentStatus.REQUIRED &&
+      info.isConsentFormAvailable
+    )
+      info = await AdMob.showConsentForm();
+  } catch (e) {
+    // O pedido de consentimento falha sem a mensagem configurada no AdMob ("no form(s)
+    // configured") ou sem rede para buscá-la. Isso não pode derrubar o vídeo: fora da Europa o
+    // consentimento nem é exigido, e o SDK decide sozinho que anúncio pode mostrar. Fica só o
+    // registro, para saber quando acontece.
+    const u = unavailable(e, "consent");
+    track("rewarded_consent_error", {
+      code: u.code || "none",
+      reason: u.message.slice(0, 90),
+    });
+    info = undefined;
+  }
+  if (info && !info.canRequestAds)
+    throw new AdUnavailable("consent", info.status, "cannot_request_ads");
+}
+
 /** AdMob no Android. Versões antigas do app (sem o plugin) ficam sem vídeo. */
 export function admobDriver(): AdDriver {
   const plugin = () => import("@capacitor-community/admob");
@@ -86,29 +122,8 @@ export function admobDriver(): AdDriver {
     async setup() {
       if (!Capacitor.isPluginAvailable("AdMob"))
         throw new AdUnavailable("plugin", "", "no_plugin");
-      const { AdMob, AdmobConsentStatus } = await plugin();
-      let info;
-      try {
-        info = await AdMob.requestConsentInfo();
-        if (
-          info.status === AdmobConsentStatus.REQUIRED &&
-          info.isConsentFormAvailable
-        )
-          info = await AdMob.showConsentForm();
-      } catch (e) {
-        // O pedido de consentimento falha sem a mensagem configurada no AdMob ("no form(s)
-        // configured") ou sem rede para buscá-la. Isso não pode derrubar o vídeo: fora da Europa o
-        // consentimento nem é exigido, e o SDK decide sozinho que anúncio pode mostrar. Fica só o
-        // registro, para saber quando acontece.
-        const u = unavailable(e, "consent");
-        track("rewarded_consent_error", {
-          code: u.code || "none",
-          reason: u.message.slice(0, 90),
-        });
-        info = undefined;
-      }
-      if (info && !info.canRequestAds)
-        throw new AdUnavailable("consent", info.status, "cannot_request_ads");
+      await askAdConsent();
+      const { AdMob } = await plugin();
       try {
         await AdMob.initialize({ initializeForTesting: unit.isTesting });
       } catch (e) {
@@ -221,15 +236,33 @@ function simDriver(): AdDriver {
 
 let driver: AdDriver | undefined;
 let started: Promise<void> | undefined;
+/** O SDK começou (consentimento e início ok): só então vale tentar carregar de novo. */
+let setupOk = false;
+/** Uma carga em andamento (as novas tentativas não se sobrepõem). */
+let loadingNow = false;
 let retries = 0;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+/** Quando foi a última nova tentativa pedida pela volta ao app ou por uma tela. */
+let lastRetry = -Infinity;
+let listening = false;
 const RETRY_MS = 60_000;
 const MAX_RETRIES = 3;
+/** Intervalo mínimo entre as novas tentativas da volta ao app ou de uma tela que oferece o vídeo. */
+export const RETRY_GAP_MS = 30_000;
+
+/** O que pediu a carga: a abertura do app, a volta ao app ou uma tela que oferece o vídeo. */
+export type LoadFrom = "open" | "resume" | "screen";
 
 /** Troca quem toca o vídeo (testes). Também zera o início, para `startRewarded` rodar de novo. */
 export function setAdDriver(d: AdDriver | undefined) {
   driver = d;
   started = undefined;
+  setupOk = false;
+  loadingNow = false;
   retries = 0;
+  clearTimeout(retryTimer);
+  retryTimer = undefined;
+  lastRetry = -Infinity;
   useRewarded.setState({ ready: false, busy: false, loading: false });
 }
 
@@ -237,37 +270,80 @@ export function setAdDriver(d: AdDriver | undefined) {
  * Por que o vídeo não ficou disponível (diagnóstico): a etapa (plugin, consentimento, início do SDK
  * ou carga), o código do SDK e a tentativa. Sem isso, um vídeo que não carrega some em silêncio.
  */
-function reportUnavailable(e: unknown, fallback: AdStage, attempt = 0) {
+function reportUnavailable(
+  e: unknown,
+  fallback: AdStage,
+  attempt = 0,
+  from: LoadFrom = "open",
+) {
   const u = unavailable(e, fallback);
   track("rewarded_unavailable", {
     step: u.stage,
     code: u.code || "none",
     reason: u.message.slice(0, 90),
     attempt,
+    ...(from !== "open" && { from }),
   });
 }
 
-async function load() {
-  if (!driver || useRewarded.getState().ready) return;
+async function load(from: LoadFrom = "open") {
+  if (!driver || loadingNow || useRewarded.getState().ready) return;
+  loadingNow = true;
   const attempt = retries;
   const ok = await driver.load().catch((e) => {
-    reportUnavailable(e, "load", attempt);
+    reportUnavailable(e, "load", attempt, from);
     return false;
   });
+  loadingNow = false;
   useRewarded.setState({ ready: ok, loading: false });
-  if (ok) track("rewarded_ready", { attempt });
-  if (!ok && retries++ < MAX_RETRIES) setTimeout(() => void load(), RETRY_MS);
+  if (ok)
+    track("rewarded_ready", { attempt, ...(from !== "open" && { from }) });
+  if (!ok && retries++ < MAX_RETRIES)
+    retryTimer = setTimeout(() => void load(from), RETRY_MS);
+}
+
+/**
+ * Nova tentativa de carregar o vídeo, quando o jogador volta ao app ou abre uma tela que o oferece.
+ * Muitas falhas são passageiras (rede, "Unable to obtain a JavascriptEngine" logo na abertura), e as 3
+ * tentativas da abertura acabam em poucos minutos. Só vale com o SDK iniciado, sem vídeo pronto nem
+ * carga em andamento, e no máximo uma vez a cada `RETRY_GAP_MS`. Devolve se tentou.
+ */
+export function retryRewarded(from: LoadFrom, now = Date.now()) {
+  if (!rewardedEnabled() || !driver || !setupOk || loadingNow) return false;
+  const { ready, busy } = useRewarded.getState();
+  if (ready || busy || now - lastRetry < RETRY_GAP_MS) return false;
+  lastRetry = now;
+  clearTimeout(retryTimer);
+  retries = 0;
+  void load(from);
+  return true;
+}
+
+/** A volta ao app (o Android avisa a página pelo `visibilitychange`) pede uma nova tentativa. */
+function listenResume() {
+  if (listening || typeof document === "undefined") return;
+  listening = true;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") retryRewarded("resume");
+  });
 }
 
 /**
  * Prepara o vídeo premiado (uma vez por abertura): consentimento, SDK e o primeiro vídeo. Com a
- * opção desligada, ou sem anúncio neste aparelho, nada acontece e os botões não aparecem.
+ * opção desligada, ou sem anúncio neste aparelho, nada acontece e os botões não aparecem. Chamado de
+ * novo (uma tela que oferece o vídeo abriu), tenta carregar outra vez se o vídeo não veio.
  */
 export function startRewarded() {
   if (!rewardedEnabled()) return Promise.resolve();
-  return (started ??= (async () => {
+  if (started) {
+    retryRewarded("screen");
+    return started;
+  }
+  return (started = (async () => {
     driver ??= native()
-      ? admobDriver()
+      ? mediationAvailable()
+        ? mediationRewardedDriver()
+        : admobDriver()
       : canSimulate()
         ? simDriver()
         : undefined;
@@ -277,14 +353,23 @@ export function startRewarded() {
       reportUnavailable(e, "init");
       return false;
     });
-    if (ok) await load();
-    else useRewarded.setState({ loading: false });
+    setupOk = ok;
+    if (ok) {
+      listenResume();
+      lastRetry = Date.now();
+      await load();
+    } else useRewarded.setState({ loading: false });
   })());
 }
 
-/** Pode oferecer o vídeo agora: opção ligada, vídeo carregado e limite do dia não alcançado. */
+/**
+ * Pode oferecer o vídeo agora: opção ligada, vídeo carregado (ou jogador Plus, que pega as moedas
+ * sem assistir) e limite do dia não alcançado.
+ */
 export const canOffer = (ready: boolean, left: number) =>
-  rewardedEnabled() && ready && left > 0;
+  rewardedEnabled() &&
+  (ready || isPlus(usePlayer.getState().player)) &&
+  left > 0;
 
 /**
  * Toca o vídeo e, só se ele for assistido até o fim, credita `coins` moedas (com `doubleKey`, marca
@@ -301,9 +386,19 @@ export async function watchRewarded(
   };
   const { ready, busy } = useRewarded.getState();
   if (busy) return { earned: false, reason: "busy" };
-  if (!driver || !ready || !rewardedEnabled()) return fail("not_ready");
+  if (!rewardedEnabled()) return fail("not_ready");
   if (videosLeft(usePlayer.getState().player.rewarded, today()) <= 0)
     return fail("limit");
+  // Plus: as moedas entram sem vídeo (o limite do dia continua).
+  if (isPlus(usePlayer.getState().player)) {
+    coinSource("plus_video");
+    usePlayer
+      .getState()
+      .update((p) => creditVideo(p, today(), coins, doubleKey));
+    track("plus_video_claimed", { place, coins });
+    return { earned: true };
+  }
+  if (!driver || !ready) return fail("not_ready");
   useRewarded.setState({ busy: true, ready: false });
   track("rewarded_started", { place });
   let outcome: AdOutcome;
@@ -313,6 +408,7 @@ export async function watchRewarded(
     outcome = { earned: false, reason: "show_failed" };
   }
   useRewarded.setState({ busy: false });
+  clearTimeout(retryTimer);
   retries = 0;
   void load();
   if (!outcome.earned) return fail(outcome.reason);

@@ -19,7 +19,12 @@ export function currentVersion(lang) {
 }
 
 const toValidator = (buf, version) =>
-  new DawgValidator(new Uint32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)), version);
+  new DawgValidator(
+    new Uint32Array(
+      buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
+    ),
+    version,
+  );
 
 export async function dictionary(lang, version) {
   if (cache.has(version)) return cache.get(version);
@@ -32,7 +37,8 @@ export async function dictionary(lang, version) {
     buf = Buffer.from(await res.arrayBuffer());
   }
   const sum = crypto.createHash("sha256").update(buf).digest("hex");
-  if (!version.endsWith(`-${sum.slice(0, 12)}`)) throw new Error(`dicionário ${version} corrompido`);
+  if (!version.endsWith(`-${sum.slice(0, 12)}`))
+    throw new Error(`dicionário ${version} corrompido`);
   const v = toValidator(buf, version);
   cache.set(version, v);
   return v;

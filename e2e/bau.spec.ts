@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { savedField } from "./storage";
 
 /**
  * Grava um jogador com `words` palavras descobertas e `chestsOpened` baús abertos. A recompensa
@@ -13,6 +14,11 @@ const seed = async (
   rewardPending = false,
 ) => {
   await page.goto("/");
+  // Espera o app criar o banco e gravar o jogador dele; depois grava o nosso numa página estática
+  // do mesmo site, onde o app não roda e não pode salvar o jogador padrão por cima (corrida que
+  // aparecia na esteira, mais lenta).
+  await expect.poll(() => savedField(page, "name")).not.toBeUndefined();
+  await page.goto("/icon.svg");
   await page.evaluate(
     async ({ words, chestsOpened, rewardPending }) => {
       // Mesmo dia do jogo (today() em src/data/catalog.ts): fuso de São Paulo.
@@ -35,7 +41,9 @@ const seed = async (
               name: "Explorador",
               avatar: "jogador",
               coins: 100,
-              stars: {},
+              // Já venceu a primeira fase: quem ainda não venceu nada vê a tela inicial da primeira
+              // sessão (FirstHome), sem o baú.
+              stars: { "vila-1": 1 },
               wordsFound,
               sessions: {},
               daily: [],
@@ -68,7 +76,7 @@ const seed = async (
 const saldo = (page: Page) =>
   page.locator(".wallet span").filter({ has: page.locator("svg circle") });
 
-test("com 25 palavras o baú da home abre e paga 50 moedas, uma vez só", async ({
+test("com 25 palavras o baú da home abre e paga 30 moedas, uma vez só", async ({
   page,
 }) => {
   await seed(page, 25);
@@ -77,15 +85,15 @@ test("com 25 palavras o baú da home abre e paga 50 moedas, uma vez só", async 
   // A animação em laço impede o clique "estável" do Playwright; o toque real funciona.
   await page.getByRole("button", { name: /Abrir baú/ }).click({ force: true });
   const dialog = page.getByRole("dialog", { name: "Baú aberto" });
-  await expect(dialog).toContainText("+50 moedas");
-  await expect(saldo(page)).toContainText("150");
+  await expect(dialog).toContainText("+30 moedas");
+  await expect(saldo(page)).toContainText("130");
   await dialog.getByRole("button", { name: "Continuar" }).click();
   await expect(
     page.getByRole("button", { name: /Baú fechado/ }),
   ).toBeDisabled();
   await expect(page.getByText("Baú em 25 palavras")).toBeVisible();
   await page.reload();
-  await expect(saldo(page)).toContainText("150"); // persistiu, sem pagar de novo
+  await expect(saldo(page)).toContainText("130"); // persistiu, sem pagar de novo
   await expect(
     page.getByRole("button", { name: /Baú fechado/ }),
   ).toBeDisabled();
@@ -125,12 +133,12 @@ test("a recompensa diária abre na primeira visita do dia, paga uma vez e não v
   await seed(page, 0, 0, true);
   const dialog = page.getByRole("dialog", { name: "Recompensa diária" });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("Amanhã: +30 moedas");
-  await dialog.getByRole("button", { name: "Pegar +20 moedas" }).click();
+  await expect(dialog).toContainText("Amanhã: +15 moedas");
+  await dialog.getByRole("button", { name: "Pegar +10 moedas" }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(saldo(page)).toContainText("120");
+  await expect(saldo(page)).toContainText("110");
   await page.reload();
-  await expect(saldo(page)).toContainText("120");
+  await expect(saldo(page)).toContainText("110");
   await page.waitForTimeout(800);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

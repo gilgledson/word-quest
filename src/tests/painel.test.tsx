@@ -24,7 +24,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 /** Abre a fase 1 já com as primeiras `locked` casas da primeira palavra confirmadas. */
-function open(coins = 100, locked = 0) {
+function open(coins = 100, locked = 0, tipsSeen = ["mult"]) {
   const sessions: Record<string, unknown> = {};
   if (locked) {
     const engine = new PuzzleEngine(levels[0]);
@@ -38,6 +38,7 @@ function open(coins = 100, locked = 0) {
       ...structuredClone(initialPlayer),
       coins,
       tutorialDone: true,
+      tipsSeen,
       sessions,
     } as typeof initialPlayer,
     ready: true,
@@ -60,6 +61,18 @@ const V = (() => {
 })();
 
 describe("Painel da palavra: progresso e valor de fechar", () => {
+  it("até pontuar numa casa 2×/3×, a linha explica o multiplicador da palavra", () => {
+    const engine = new PuzzleEngine(levels[0]);
+    const m = positions(levels[0].words[0])
+      .map((c) => engine.rack.bonus[c.key])
+      .find((x) => x && x > 1);
+    open(100, 0, []);
+    if (!m) return; // a primeira palavra não tem multiplicador nesta geração
+    expect(progress()).toHaveTextContent(
+      m === 3 ? "3× triplica a letra" : "2× dobra a letra",
+    );
+    expect(progress()).not.toHaveTextContent("ao completar");
+  });
   it("mostra letras preenchidas, quantas faltam e o que fechar vale", () => {
     open();
     expect(progress()).toHaveTextContent(
@@ -192,6 +205,7 @@ describe("partida salva de uma versão antiga da grade", () => {
       player: {
         ...structuredClone(initialPlayer),
         tutorialDone: true,
+        tipsSeen: ["mult"],
         sessions: { "vs:vila-1:medio": stale },
       } as typeof initialPlayer,
       ready: true,

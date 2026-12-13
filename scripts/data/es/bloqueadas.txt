@@ -1,0 +1,44 @@
+# Respuestas que nunca entran en una grilla (ver scripts/lib/filtro.mjs). Las raras quedan en evitar.txt.
+# Violencia, armas y guerra
+ARMA
+BALA
+BOMBA
+CUARTEL
+ESPADA
+GUERRA
+PELEAR
+SOLDADO
+# Crimen y cárcel
+CARCEL
+CELDA
+HURTO
+LADRON
+REO
+ROBAR
+# Muerte
+MATAR
+MORIR
+MUERTE
+SANGRE
+VAMPIRO
+VENENO
+# Sexo
+SEXO
+# Alcohol, tabaco y drogas
+BODEGA
+CERVEZA
+DROGA
+GIN
+RON
+TABACO
+VINO
+# Ofensas y religión
+DIABLO
+INFIERNO
+
+# Revisão de 7/12/2026 (PR #103): pista com "arma" e veneno
+AGUIJON
+
+# Revisão de 7/12/2026 (PR #103): sentido ofensivo ou duplo sentido
+LOCO
+PECHUGA

@@ -23,10 +23,16 @@ export type CoinSource =
   | "loja_avatar"
   | "loja_moldura"
   | "loja_tabuleiro"
+  | "bau_sorte"
+  | "dica"
   | "dobro_xp"
   | "presente"
   | "presente_enviado"
-  | "nuvem";
+  | "nuvem"
+  | "compra"
+  | "tema_ia"
+  | "plus_video"
+  | "sem_anuncios";
 
 let pending: CoinSource | undefined;
 /** Marca a origem da próxima mudança de moedas. */

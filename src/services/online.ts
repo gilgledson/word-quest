@@ -4,6 +4,7 @@
  * abre o modo online. Trocar de servidor depois (uma VPS, por exemplo) é escrever outra
  * implementação desta interface.
  */
+import type { ChatLine } from "../game/duelChat";
 import {
   ROOM_DECLINED,
   ROOM_EXPIRED,
@@ -72,6 +73,14 @@ export interface OnlineBackend {
   /** Acompanha a sala; `null` quando ela não existe. Devolve como parar. */
   watch(code: string, onRoom: (room: OnlineRoom | null) => void): () => void;
   /**
+   * Acompanha só o resumo da sala (`roomInfo`, centenas de bytes): situação, jogadores, vez e placar,
+   * sem a grade e sem o estado inteiro. Para a lista "Minhas partidas"; a tela da partida usa `watch`.
+   */
+  watchInfo?(
+    code: string,
+    onRoom: (room: OnlineRoom | null) => void,
+  ): () => void;
+  /**
    * Grava a jogada `room.rev`. Só vale se a sala ainda está na jogada anterior: dois envios ao
    * mesmo tempo não se atropelam. Devolve se gravou.
    */
@@ -88,6 +97,13 @@ export interface OnlineBackend {
     code: string,
     uid: string,
     onOnline: (uids: string[]) => void,
+  ): () => void;
+  /** Manda uma mensagem rápida (id de game/duelChat) na sala: fica como a última deste jogador. */
+  say?(code: string, uid: string, m: string): Promise<void>;
+  /** Acompanha a última mensagem de cada jogador da sala (uid → mensagem). Devolve como parar. */
+  hear?(
+    code: string,
+    onChat: (lines: Record<string, ChatLine>) => void,
   ): () => void;
   /** Salas públicas esperando oponente num idioma ("Procurar oponente"). */
   lobby(lang: string): Promise<LobbyEntry[]>;
@@ -245,6 +261,11 @@ export function memoryBackend() {
     giftWatchers.get(uid)?.forEach((w) => w(copy([...giftBox(uid).values()])));
   let giftSeq = 0;
   const presenceWatchers = new Map<string, Set<(u: string[]) => void>>();
+  const chats = new Map<string, Record<string, ChatLine>>();
+  const chatWatchers = new Map<
+    string,
+    Set<(lines: Record<string, ChatLine>) => void>
+  >();
   const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v));
   const tell = (code: string) =>
     roomWatchers
@@ -429,6 +450,18 @@ export function memoryBackend() {
         set.delete(onOnline);
         tellPresence(code);
       };
+    },
+    async say(code, who, m) {
+      const lines = chats.get(code) ?? {};
+      chats.set(code, { ...lines, [who]: { m, at: Date.now() } });
+      chatWatchers.get(code)?.forEach((w) => w(copy(chats.get(code)!)));
+    },
+    hear(code, onChat) {
+      const set = chatWatchers.get(code) ?? new Set();
+      chatWatchers.set(code, set);
+      set.add(onChat);
+      queueMicrotask(() => onChat(copy(chats.get(code) ?? {})));
+      return () => set.delete(onChat);
     },
     async savePushToken(token, lang) {
       pushTokens.set(token, lang);

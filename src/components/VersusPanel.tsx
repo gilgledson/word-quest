@@ -1,8 +1,9 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { WifiOff } from "lucide-react";
 import { OpponentPortrait } from "./OpponentPortrait";
-import { FrameArt } from "./FrameArt";
+import { FrameArt, PlusStamp } from "./FrameArt";
 import type { FrameId } from "../game/frames";
 import type { Mood, OpponentProfile } from "../game/opponents";
 import { MT } from "../i18n/match";
@@ -19,12 +20,16 @@ interface Side {
   onClaim?: () => void;
   /** Moldura de perfil em volta do rosto (a do jogador; no duelo online, também a do rival). */
   frame?: FrameId;
+  /** Assinante do WordQuest Plus: selo no canto do rosto. */
+  plus?: boolean;
+  /** Errou ou passou a vez agora: o rosto balança de leve (a chave repete o balanço). */
+  missKey?: number;
 }
 
 /**
  * Painel de duelo no topo da partida: os dois avatares grandes em molduras com anel de cor (azul
  * para o jogador, roxo para o oponente), o placar em faixas com escudo, o selo VS no centro e uma
- * seta mostrando de quem é a vez. O anel de quem joga pulsa. Os rostos reagem com as expressões.
+ * pílula no meio com o nome de quem joga ("sua vez", "vez de Bolota"); o outro lado fica apagado. O anel de quem joga pulsa. Os rostos reagem com as expressões.
  * Com tempo por jogada (`clock`), o VS dá lugar a um cronômetro com os segundos que restam
  * (docs/referencias/relogio-vs-chatgpt.png). No duelo ao vivo, o amigo sem conexão aparece com o
  * rosto em cinza e o selo de wi-fi cortado (docs/referencias/aviso-offline-chatgpt.png).
@@ -58,6 +63,7 @@ export function VersusPanel({
         animate={animate}
       />
       {s.frame && <FrameArt frame={s.frame} />}
+      {s.plus && <PlusStamp />}
       {s.offline && (
         <span className="offline-badge" aria-hidden="true">
           <WifiOff strokeWidth={3} />
@@ -67,13 +73,14 @@ export function VersusPanel({
   );
   const side = (s: Side, who: "p" | "ai") => (
     <div
-      className={`duelist ${who === "p" ? "player" : "rival"} ${!finished && turn === who ? "turn" : ""} ${s.offline ? "offline" : ""}`}
+      key={s.missKey ? `miss-${s.missKey}` : undefined}
+      className={`duelist ${who === "p" ? "player" : "rival"} ${!finished && turn === who ? "turn" : ""} ${s.offline ? "offline" : ""} ${s.missKey && animate ? "missed" : ""}`}
       data-testid={who === "p" ? "duelist-player" : "duelist-rival"}
     >
       {s.onClaim ? (
         <button
           type="button"
-          className={`duelist-frame claim ${s.frame ? "has-frame" : ""}`}
+          className={`duelist-frame claim ${s.frame ? "has-frame" : ""} ${s.plus ? "has-stamp" : ""}`}
           aria-label={MT.offlineClaim(s.name)}
           onClick={s.onClaim}
         >
@@ -81,7 +88,7 @@ export function VersusPanel({
         </button>
       ) : (
         <span
-          className={`duelist-frame ${s.frame ? "has-frame" : ""}`}
+          className={`duelist-frame ${s.frame ? "has-frame" : ""} ${s.plus ? "has-stamp" : ""}`}
           aria-label={s.offline ? MT.offline(s.name) : undefined}
           role={s.offline ? "img" : undefined}
         >
@@ -89,7 +96,9 @@ export function VersusPanel({
         </span>
       )}
       <span className="duelist-info">
-        <span className="duelist-name">{s.name}</span>
+        <span className="duelist-name" {...CLARITY_MASK}>
+          {s.name}
+        </span>
         <span
           key={glow?.owner === who ? glow.key : undefined}
           className={`duelist-score ${glow?.owner === who ? "glow" : ""}`}
@@ -126,7 +135,11 @@ export function VersusPanel({
           className={`turn-arrow ${finished ? "done" : turn}`}
           role="status"
         >
-          {finished ? MT.end : turn === "p" ? MT.yourTurn : MT.rivalTurnArrow}
+          {finished
+            ? MT.end
+            : turn === "p"
+              ? MT.yourTurn
+              : MT.rivalTurnArrow(rival.name)}
         </span>
       </div>
       {side(rival, "ai")}
