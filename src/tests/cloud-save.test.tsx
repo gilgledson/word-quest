@@ -41,6 +41,8 @@ const onPhone: Player = {
   achievements: ["primeiro-passo"],
   sound: false,
   sessions: { [a.id]: { letters: {} } as never },
+  // Como o jogador carregado (`normalizeStarterHints`): com fase vencida, já é veterano.
+  starterHintsUsed: 5,
 };
 const inAccount: Player = {
   ...initialPlayer,

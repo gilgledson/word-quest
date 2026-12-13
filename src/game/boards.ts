@@ -6,7 +6,22 @@
  */
 import type { Player } from "../services/repository";
 
-export const BOARD_IDS = ["vila", "floresta", "deserto", "reino"] as const;
+/**
+ * Um tabuleiro por mundo da Aventura, na ordem do mapa (pedido do dono em 7/12/2026): nas fases de
+ * cada mundo, quem não comprou tabuleiro joga com o do mundo; os dez também ficam à venda.
+ */
+export const BOARD_IDS = [
+  "vila",
+  "floresta",
+  "deserto",
+  "reino",
+  "ilhas",
+  "montanhas",
+  "vulcao",
+  "oceano",
+  "nuvens",
+  "estrelas",
+] as const;
 export type BoardId = (typeof BOARD_IDS)[number];
 
 /** Preço de cada tabuleiro em moedas (os do mockup). */
@@ -15,6 +30,12 @@ export const BOARD_PRICES: Record<BoardId, number> = {
   floresta: 300,
   deserto: 400,
   reino: 550,
+  ilhas: 400,
+  montanhas: 450,
+  vulcao: 500,
+  oceano: 500,
+  nuvens: 550,
+  estrelas: 600,
 };
 
 /** Cenário de fundo da partida com o tema (a Vila usa o cenário de sempre). */
@@ -23,6 +44,12 @@ export const BOARD_SCENERY: Record<BoardId, string | undefined> = {
   floresta: "/art/mundos/floresta.webp",
   deserto: "/art/mundos/deserto.webp",
   reino: "/art/mundos/reino.webp",
+  ilhas: "/art/mundos/ilhas.webp",
+  montanhas: "/art/mundos/montanhas.webp",
+  vulcao: "/art/mundos/vulcao.webp",
+  oceano: "/art/mundos/oceano.webp",
+  nuvens: "/art/mundos/nuvens.webp",
+  estrelas: "/art/mundos/estrelas.webp",
 };
 
 export const isBoardId = (v: unknown): v is BoardId =>
@@ -33,6 +60,11 @@ export const isBoardId = (v: unknown): v is BoardId =>
  * Vale com a arte desenhada a BOARD_FRAME_ART px por canto (ver .board-frame-art no board.css).
  */
 export const BOARD_FRAME_INSET = 22;
+/**
+ * Quanto da moldura pode passar da borda do cartão, por cima da margem da tela: a grade reserva só
+ * BOARD_FRAME_INSET − isto de cada lado e fica maior (diagramação de 7/12/2026).
+ */
+export const BOARD_FRAME_OVERHANG = 6;
 
 /** Arte da moldura do tabuleiro (esticada pelas bordas em volta da grade). */
 export const boardArt = (id: BoardId) => `/art/tabuleiros/temas/${id}.webp`;
@@ -49,6 +81,19 @@ export const currentBoard = (
   p: Pick<Player, "board" | "boards">,
 ): BoardId | undefined =>
   isBoardId(p.board) && ownsBoard(p, p.board) ? p.board : undefined;
+
+/** O tabuleiro do mundo da Aventura (o id do mundo é o do tabuleiro). */
+export const worldBoard = (world: string | undefined): BoardId | undefined =>
+  isBoardId(world) ? world : undefined;
+
+/**
+ * Tabuleiro da partida: o comprado em uso vence; sem ele, nas fases da Aventura, o do mundo
+ * (`world` só vem nas fases do mapa; no duelo, casual, diário e torre fica o de sempre).
+ */
+export const boardInPlay = (
+  p: Pick<Player, "board" | "boards">,
+  world?: string,
+): BoardId | undefined => currentBoard(p) ?? worldBoard(world);
 
 /** Compra o tabuleiro e já passa a usá-lo. Sem moedas ou já comprado, nada muda. */
 export function buyBoard(p: Player, id: BoardId): Player {

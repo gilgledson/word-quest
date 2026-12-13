@@ -73,6 +73,12 @@ fase é concluível só com ações gratuitas.
 
 ## Repetição de palavras entre fases
 
+**Regra da Aventura (desde 7/12/2026):** use `--gap 3 --max-uses 5 --max-long 3` no lugar de `--reuse-short`:
+a palavra só volta 3 fases depois e aparece em no máximo 5 das 50 fases (3, se tiver 4 letras ou mais). O teste
+`src/tests/repeticao-fases.test.ts` confere essa regra em pt, es e en. Para refazer uma fase só, mantendo as
+outras: `--only N --rows R --cols C --profile P --gap 3 --max-uses 5 --max-long 3 --dica-only` (as demais fases entram na
+conta da regra). Se a fase não fechar, troque o `--seed` ou aumente `--molds`.
+
 Opções do gerador para controlar a repetição (`generate-levels.mjs`): sem `--reuse` nenhuma palavra se repete
 entre as fases escolhidas; `--reuse-short` libera só as de até 3 letras, preferindo as menos usadas
 (`--penalty`); `--two`, `--three`, `--minavg` e `--maxslots` limitam as palavras curtas do molde; `--width`

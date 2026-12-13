@@ -2642,7 +2642,7 @@
 {"palavra":"SERRUCHO","pista":"Sierra de mano","nivel":"facil","tipo":"hogar","dica":"Herramienta de hoja dentada para cortar madera."},
 {"palavra":"SERVIR","pista":"Ser útil","nivel":"facil","tipo":"geral","dica":"Ser de utilidad o poner comida en el plato."},
 {"palavra":"SESENTA","pista":"Seis decenas","nivel":"facil","tipo":"geral","dica":"Número que equivale a seis veces diez."},
-{"palavra":"SET","pista":"Parte de tenis","nivel":"medio","tipo":"geral","dica":"Cada una de las partes en que se divide un partido de tenis."},
+{"palavra":"SET","pista":"Etapa del vóley","nivel":"medio","tipo":"geral","dica":"Cada una de las partes en que se divide un partido de vóley."},
 {"palavra":"SETA","pista":"Hongo de bosque","nivel":"medio","tipo":"naturaleza","dica":"Hongo con sombrero que crece en el bosque."},
 {"palavra":"SI","pista":"Séptima nota","nivel":"facil","tipo":"geral","dica":"Nota musical que va después de la en la escala."},
 {"palavra":"SIEMPRE","pista":"En todo momento","nivel":"facil","tipo":"geral","dica":"En todo tiempo, sin excepción."},

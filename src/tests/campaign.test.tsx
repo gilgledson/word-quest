@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, it, expect } from "vitest";
 import { Campaign, roadX } from "../features/pages";
 import fs from "node:fs";
@@ -161,5 +161,47 @@ describe("Mapa de fases", () => {
     expect(
       screen.getByRole("link", { name: /Reino das Nuvens/ }),
     ).toHaveAttribute("href", "/map/nuvens");
+  });
+  it("tocar numa fase bloqueada mostra o aviso com o atalho para a fase liberada", () => {
+    open({ [levels[0].id]: 3 });
+    expect(screen.queryByRole("alert")).toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: /^Fase 4,/ }));
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Um passo de cada vez");
+    expect(alert).toHaveTextContent("Complete a fase anterior");
+    // A fase 1 já foi vencida: o atalho leva à 2.
+    expect(screen.getByRole("link", { name: "Jogar fase 2" })).toHaveAttribute(
+      "href",
+      `/play/${levels[1].id}`,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+  it("no mapa de outro mundo, o atalho leva à fase liberada mesmo que seja do mundo anterior", () => {
+    open({}, maps[1].id);
+    const first = worldLevels(maps[1].id)[0];
+    fireEvent.click(
+      screen.getByRole("link", { name: new RegExp(`^Fase ${first.number},`) }),
+    );
+    expect(screen.getByRole("link", { name: "Jogar fase 1" })).toHaveAttribute(
+      "href",
+      `/play/${levels[0].id}`,
+    );
+  });
+  it("a etiqueta da fase atual também abre a fase", () => {
+    usePlayer.setState({
+      player: structuredClone(initialPlayer),
+      ready: true,
+    });
+    render(
+      <MemoryRouter initialEntries={["/map"]}>
+        <Routes>
+          <Route path="/map" element={<Campaign />} />
+          <Route path="/play/:id" element={<p>abriu a fase</p>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText("Você está aqui"));
+    expect(screen.getByText("abriu a fase")).toBeInTheDocument();
   });
 });

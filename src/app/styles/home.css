@@ -2240,3 +2240,112 @@
   box-shadow: 0 2px 0 #2f74e055;
   color: #1d4f9e;
 }
+
+/* Tela inicial da primeira sessão (FirstHome): arte do mundo, nome, uma frase e um botão. Cobre o
+   topo e a barra de baixo; o resto do app fica fora do teclado e do leitor de tela enquanto ela
+   está aberta. */
+body:has(> .first-home) .app {
+  visibility: hidden;
+}
+.first-home {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #fff8e8;
+  overflow: hidden;
+}
+.first-home-art {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 66%;
+  object-fit: cover;
+  /* Pelo alto: o céu fica atrás da logo. */
+  object-position: 50% 0;
+  /* A arte se desfaz no creme, sem linha de corte. */
+  mask-image: linear-gradient(#000 78%, transparent);
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+}
+.first-home-brand {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + clamp(14px, 4dvh, 44px));
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 10px #0b214a55);
+}
+.first-home-brand .art-book {
+  flex: none;
+  width: clamp(44px, 14vw, 72px);
+  height: clamp(58px, 18.5vw, 95px);
+}
+.first-home-brand img {
+  width: min(62vw, 380px);
+  height: auto;
+}
+.first-home-body {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(10px, 2.2dvh, 24px);
+  padding: 0 20px calc(env(safe-area-inset-bottom) + clamp(20px, 6dvh, 64px));
+  text-align: center;
+}
+.first-home-body h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  color: #16264d;
+  font-size: clamp(2.2rem, 11vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.first-home-body h1::before,
+.first-home-body h1::after {
+  content: "";
+  flex: 0 0 clamp(20px, 8vw, 44px);
+  height: 3px;
+  border-radius: 2px;
+  background: #e9b949;
+}
+.first-home-body p {
+  margin: 0;
+  color: #4a5578;
+  font-size: clamp(1.05rem, 4.6vw, 1.35rem);
+  font-weight: 600;
+}
+.first-home-cta {
+  width: min(100%, 460px);
+  min-height: clamp(64px, 9.5dvh, 84px);
+  margin-top: clamp(6px, 1.5dvh, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 3px solid #c98a00;
+  border-radius: 26px;
+  background: linear-gradient(#ffe48a, #f4b81c);
+  box-shadow:
+    0 5px 0 #a86f00,
+    0 12px 22px #a86f0033;
+  color: #3b2600;
+  font-size: clamp(1.25rem, 5.6vw, 1.6rem);
+  font-weight: 800;
+  text-decoration: none;
+  text-shadow: none;
+}
+.first-home-cta:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #a86f00;
+}
+@media (max-height: 560px) {
+  .first-home-art {
+    height: 54%;
+  }
+}

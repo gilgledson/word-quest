@@ -68,11 +68,21 @@ export function StreakHost() {
   const due = celebrationDue(player.streak, date) && !isPlayPath(pathname);
   useEffect(() => {
     if (!due || open) return;
-    useStreakUi.setState({ open: "celebrate" });
-    playSfx(player.sound, "win");
-    buzz(player.vibration, "win");
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- uma vez por comemoração
-  }, [due]);
+    // Espera as outras janelas (resultado, liga, recompensa diária, Plus) saírem, para não abrir
+    // uma em cima da outra; desiste depois de ~1 min e tenta na próxima vez que mudar de tela.
+    let tries = 0;
+    const id = window.setInterval(() => {
+      if (++tries > 120) return window.clearInterval(id);
+      if (document.querySelector('[aria-modal="true"]')) return;
+      window.clearInterval(id);
+      useStreakUi.setState({ open: "celebrate" });
+      const p = usePlayer.getState().player;
+      playSfx(p.sound, "win");
+      buzz(p.vibration, "win");
+    }, 500);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- uma vez por comemoração e tela
+  }, [due, pathname]);
   if (!open) return null;
   const celebrate = open === "celebrate";
   const s = player.streak;

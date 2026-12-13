@@ -1,4 +1,10 @@
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import {
+  act,
+  render,
+  screen,
+  fireEvent,
+  cleanup,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -178,15 +184,36 @@ describe("tela da sequência", () => {
     ).toBeTruthy();
   });
 
-  it("comemora sozinha depois da partida do dia, com o marco", () => {
+  it("comemora sozinha depois da partida do dia, com o marco", async () => {
     renderAt({ streak: { last: today(), count: 3, best: 3, seen: 2 } });
     expect(
-      screen.getByRole("heading", { name: "3 dias seguidos!" }),
+      await screen.findByRole("heading", { name: "3 dias seguidos!" }),
     ).toBeTruthy();
     expect(screen.getByText(/Marco de 3 dias: \+50 moedas!/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(usePlayer.getState().player.streak?.seen).toBe(3);
+  });
+
+  it("espera outra janela sair antes de comemorar", () => {
+    vi.useFakeTimers();
+    try {
+      const other = document.createElement("div");
+      other.setAttribute("aria-modal", "true");
+      document.body.appendChild(other);
+      renderAt({ streak: { last: today(), count: 2, best: 2, seen: 1 } });
+      act(() => void vi.advanceTimersByTime(2000));
+      expect(
+        screen.queryByRole("heading", { name: "2 dias seguidos!" }),
+      ).toBeNull();
+      other.remove();
+      act(() => void vi.advanceTimersByTime(600));
+      expect(
+        screen.getByRole("heading", { name: "2 dias seguidos!" }),
+      ).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("não comemora no meio da partida", () => {

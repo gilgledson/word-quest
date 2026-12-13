@@ -4,6 +4,7 @@
  * e objetos vazios e a partida depende deles.
  */
 import { Capacitor } from "@capacitor/core";
+import type { ChatLine } from "../game/duelChat";
 import { appCheckWorks } from "./appCheck";
 import { firebaseApp } from "./firebaseApp";
 import { firebaseUid } from "./firebaseUser";
@@ -91,6 +92,30 @@ const unpack = (stored: StoredRoom | null): OnlineRoom | null => {
     state: JSON.parse(state),
   };
 };
+
+/** Resumo da sala gravado pela Function (functions/lib.js, `roomInfoOf`). */
+interface RoomInfo extends Omit<
+  OnlineRoom,
+  "state" | "grid" | "puzzleId" | "themeName"
+> {
+  turn: "p" | "ai" | null;
+  scores?: { p: number; ai: number };
+}
+/**
+ * O resumo no formato de sala que a lista usa: o estado só com a vez, o número e o placar (o
+ * suficiente para "sua vez", prazo e resultado). A tela da partida lê a sala inteira.
+ */
+const fromInfo = ({ turn, scores, ...info }: RoomInfo): OnlineRoom => ({
+  ...info,
+  puzzleId: "",
+  state: {
+    rack: [],
+    botRack: [],
+    owners: {},
+    scores: scores ?? { p: 0, ai: 0 },
+    versus: { turn: turn ?? "p", rngCount: info.rev },
+  } as unknown as OnlineRoom["state"],
+});
 
 /**
  * Recusa por falta de App Check (bloqueio ligado no console) vira `UnverifiedError`, para o jogador
@@ -181,17 +206,42 @@ export function firebaseBackend(): OnlineBackend {
     watch(code, onRoom) {
       return onValue(room(code), (snap) => onRoom(unpack(snap.val())));
     },
+    watchInfo(code, onRoom) {
+      let alive = true;
+      const stop = onValue(ref(db, `roomInfo/${code}`), (snap) => {
+        const info = snap.val() as RoomInfo | null;
+        if (info) return onRoom(fromInfo(info));
+        // Sem resumo (sala de antes dele, ou que acabou de nascer): lê a sala inteira uma vez.
+        void get(room(code))
+          .then((full) => alive && onRoom(unpack(full.val())))
+          .catch(() => {});
+      });
+      return () => {
+        alive = false;
+        stop();
+      };
+    },
     async play(data) {
-      const next = pack(data);
-      const result = await runTransaction(
-        room(data.code),
-        (current: StoredRoom | null) => {
-          if (!current || current.status !== "playing") return undefined;
-          if (current.rev !== data.rev - 1) return undefined;
-          return { ...current, ...next, updatedAt: Date.now() };
-        },
-      );
-      return result.committed;
+      // Só o que a jogada muda: o rival recebe estado, número e situação, sem a grade, o chat e a
+      // presença (antes, a sala inteira a cada jogada). As regras do banco só aceitam o estado novo
+      // sobre a jogada anterior (`rev` + 1) e com a partida em jogo: dois envios não se atropelam.
+      try {
+        await update(room(data.code), {
+          rev: data.rev,
+          state: JSON.stringify(data.state),
+          status: data.status,
+          updatedAt: Date.now(),
+        });
+        return true;
+      } catch (e) {
+        if (
+          String((e as Error)?.message ?? e)
+            .toLowerCase()
+            .includes("permission")
+        )
+          return false;
+        throw e;
+      }
     },
     async abandon(code, who, by = who) {
       const snap = await get(room(code));
@@ -214,6 +264,16 @@ export function firebaseBackend(): OnlineBackend {
         endedBy: ROOM_EXPIRED,
         updatedAt: Date.now(),
       });
+    },
+    async say(code, who, m) {
+      await set(ref(db, `rooms/${code}/chat/${who}`), { m, at: Date.now() });
+    },
+    hear(code, onChat) {
+      return onValue(
+        ref(db, `rooms/${code}/chat`),
+        (snap) => onChat((snap.val() as Record<string, ChatLine>) ?? {}),
+        () => onChat({}),
+      );
     },
     presence(code, who, onOnline) {
       const mine = ref(db, `rooms/${code}/online/${who}`);

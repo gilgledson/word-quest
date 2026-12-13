@@ -50,3 +50,7 @@ WINE
 # Insults and religion
 DEVIL
 HELL
+
+# Revisão de 7/12/2026 (PR #103): morte e ódio
+DIE
+HATE

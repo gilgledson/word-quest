@@ -10,13 +10,17 @@ import { duelCoins, economy } from "./engine/types";
 
 export const REWARDED = {
   /** Moedas por vídeo na loja. */
-  coins: 30,
+  coins: 50,
   /** Vídeos premiados por dia (loja e fim do duelo, somados). */
   maxPerDay: 5,
 } as const;
 
-/** Onde o botão apareceu: card da loja, atalho de quem não tem moedas, fim do duelo. */
-export type RewardedPlace = "home" | "shop" | "shop_short" | "duel_end";
+/**
+ * Onde o botão apareceu: card da loja, atalho de quem não tem moedas, fim do duelo e o tema grátis
+ * do Crie seu tema (esse não paga moedas: libera um tema por dia).
+ */
+export type RewardedPlace =
+  "home" | "shop" | "shop_short" | "duel_end" | "tema_ia";
 
 export interface RewardedState {
   /** Dia (AAAA-MM-DD) da contagem abaixo. */
@@ -94,8 +98,11 @@ export function doubleableCoins(o: {
   /** A partida ainda não tinha pago quando começou (ver `settleSession`). */
   unpaid: boolean;
   tutorial: boolean;
+  /** Moedas que a partida pagou de fato (`Session.paid`), quando conhecidas. */
+  paid?: number;
 }): number {
   if (!o.unpaid || o.tutorial) return 0;
+  if (o.paid !== undefined) return Math.max(0, o.paid);
   const paid = o.daily
     ? o.result === "win"
       ? economy.daily

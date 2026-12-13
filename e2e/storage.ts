@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 /** Lê um campo do jogador gravado no IndexedDB (banco "wordquest", tabela "players", id "local"). */
-const savedField = (page: Page, field: string) =>
+export const savedField = (page: Page, field: string) =>
   page.evaluate(
     (name) =>
       new Promise<unknown>((resolve) => {

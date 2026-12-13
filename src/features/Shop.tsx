@@ -1,9 +1,11 @@
+import { PremiumShopCard } from "./Premium";
 import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ShopAvatars, ShopBoards, ShopFrames } from "./ShopFrames";
 import { CoinPacksButton } from "./CoinPacks";
+import { LuckyChest } from "./LuckyChest";
 import {
   Crown,
   LayoutGrid,
@@ -83,29 +85,13 @@ export function Shop() {
   };
   return (
     <>
-      {/* Topo fixo (título, saldo e abas); só o conteúdo da aba rola por baixo. */}
+      {/* Topo fixo (título e abas); só o conteúdo da aba rola por baixo. O saldo fica só na pílula
+          de moedas do topo do app (o cartão grande "Seu saldo" saiu em 7/12/2026 para ganhar espaço). */}
       <div className="shop-fixed">
         <div className="page-heading shop-heading">
           <h1>{t.title}</h1>
           <CoinPacksButton />
         </div>
-        {tab === "itens" && (
-          <p className="shop-balance">
-            <img
-              className="shop-balance-coins"
-              src="/art/loja/moedas.webp"
-              alt=""
-              aria-hidden="true"
-              draggable={false}
-            />
-            <span>
-              {t.balance}
-              <b>
-                {player.coins} <small>{t.coins}</small>
-              </b>
-            </span>
-          </p>
-        )}
         <GameTabs
           className="shop-tabs"
           ariaLabel={framesT.tabsLabel}
@@ -130,6 +116,8 @@ export function Shop() {
         />
       </div>
       <div className="shop-scroll page-scroll">
+        {/* WordQuest Plus e "Sem anúncios": primeiro da aba Itens (só no app com a Play). */}
+        {tab === "itens" && <PremiumShopCard />}
         {/* Vídeo premiado em todas as abas, logo abaixo delas (antes só em Itens). */}
         {offerVideo && (
           <section
@@ -173,6 +161,7 @@ export function Shop() {
             <ShopBoards onNote={setNote} />
           ) : (
             <ul className="shop-list" aria-label={t.forSale}>
+              <LuckyChest onNote={setNote} />
               {SHOP_ITEMS.map((item) => {
                 const owned = itemCount(player, item.id);
                 return (

@@ -36,6 +36,27 @@ const TOWER_BODIES = new Set([
   "zefa",
   "lumen",
   "polvo",
+  // Elenco por mundo (7/12/2026).
+  "sapo",
+  "camelo",
+  "suricata",
+  "lebre",
+  "tartaruga",
+  "papagaio",
+  "pinguim",
+  "cabra",
+  "ieti",
+  "salamandra",
+  "golem",
+  "cavalo",
+  "baiacu",
+  "baleia",
+  "alpaca",
+  "beijaflor",
+  "grifo",
+  "robo",
+  "alien",
+  "gato",
 ]);
 const BELOW = 2;
 

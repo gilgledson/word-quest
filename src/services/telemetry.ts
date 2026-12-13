@@ -4,7 +4,9 @@
  * (tela aberta, partida iniciada ou terminada), nunca quem é o jogador nem o que ele digitou.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
+import { ONBOARDING_EVENTS, ONBOARDING_VERSION } from "../game/funnel";
 import { consumeLangChange, deviceLanguage, lang, langOrigin } from "../i18n";
+import { clarityEvent, clarityScreen } from "./clarity";
 
 type Params = Record<string, string | number | boolean>;
 interface TelemetryPlugin {
@@ -30,12 +32,32 @@ const webLogger = () =>
     .then((m) => m.startWebAnalytics())
     .catch(() => undefined));
 
+/** Eventos que também viram marco no Clarity (etapas dos funis da primeira experiência). */
+const CLARITY_EVENTS = new Set([
+  "first_move",
+  "first_word",
+  "first_rival_turn",
+  "first_duel_end",
+  "first_duel_quit",
+  "tutorial_letter",
+  "tutorial_word_done",
+  "tutorial_skipped",
+  "tutorial_complete",
+]);
+
 /**
  * Registra um evento do jogo. Falha de rede ou de plugin nunca chega ao jogador. Todo evento leva o
  * idioma do jogo (`lang`: pt ou en), para comparar o funil de cada público.
  */
 export function track(name: string, eventParams: Params = {}) {
-  const params: Params = { ...eventParams, lang: lang() };
+  if (CLARITY_EVENTS.has(name)) clarityEvent(name);
+  const params: Params = {
+    ...eventParams,
+    lang: lang(),
+    ...(ONBOARDING_EVENTS.has(name)
+      ? { tutorial_version: ONBOARDING_VERSION }
+      : {}),
+  };
   if (native()) {
     void Telemetry.logEvent({ name, params }).catch(() => {});
     return;
@@ -114,6 +136,7 @@ export function trackAppReady(bundle: string) {
 export function trackScreen(pathname: string) {
   const name = screenOf(pathname);
   track("screen_view", { screen_name: name, screen_class: "WordQuest" });
+  clarityScreen(name);
   if (!native()) return;
   void Telemetry.setContext({ key: "tela", value: name }).catch(() => {});
 }

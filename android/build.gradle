@@ -22,6 +22,8 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        // SDK do Appodeal e os adaptadores das redes (vídeos do jogo).
+        maven { url 'https://artifactory.appodeal.com/appodeal' }
     }
 }
 

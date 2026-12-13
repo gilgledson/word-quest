@@ -7,8 +7,10 @@ import {
   type Player,
 } from "../services/repository";
 import { mergeRewarded } from "./rewarded";
+import { mergeStats, type BuilderStats } from "./builder/progress";
 import { mergeTower } from "./tower";
 import { mergeStreak, type StreakState } from "./streak";
+import { normalizeStarterHints, STARTER_HINTS } from "./starterHints";
 
 /**
  * Progresso guardado na conta do jogador (Jogos salvos do Google Play Games). Vai só o que é
@@ -41,6 +43,10 @@ export interface CloudSave {
   /** Tabuleiros comprados e o em uso (comprar num aparelho vale no outro). */
   boards?: string[];
   board?: string;
+  /** Trilha do Construtor de Palavras (estrelas, baús e estatísticas). */
+  builderStars?: Record<string, number>;
+  builderChestsOpened?: number;
+  builderStats?: BuilderStats;
   /** Pacotes de moedas: pedidos já entregues e a oferta de início (comprada uma vez por jogador). */
   iapOrders?: string[];
   starterBought?: boolean;
@@ -50,6 +56,8 @@ export interface CloudSave {
   towerBest?: number;
   /** Sequência de dias (trocar de aparelho não zera a sequência). */
   streak?: StreakState;
+  /** Dicas de boas-vindas já usadas (só sobe: trocar de aparelho não devolve dicas). */
+  starterHintsUsed?: number;
 }
 
 export function toCloud(p: Player): CloudSave {
@@ -69,6 +77,9 @@ export function toCloud(p: Player): CloudSave {
     tourDone: p.tourDone,
     tipsSeen: p.tipsSeen,
     jokerTourDone: p.jokerTourDone,
+    ...(typeof p.starterHintsUsed === "number"
+      ? { starterHintsUsed: p.starterHintsUsed }
+      : {}),
     ...(p.rewarded
       ? { rewarded: { date: p.rewarded.date, count: p.rewarded.count } }
       : {}),
@@ -77,6 +88,13 @@ export function toCloud(p: Player): CloudSave {
     ...(p.frame ? { frame: p.frame } : {}),
     ...(p.boards?.length ? { boards: p.boards } : {}),
     ...(p.board ? { board: p.board } : {}),
+    ...(p.builderStars && Object.keys(p.builderStars).length
+      ? { builderStars: p.builderStars }
+      : {}),
+    ...(p.builderChestsOpened
+      ? { builderChestsOpened: p.builderChestsOpened }
+      : {}),
+    ...(p.builderStats ? { builderStats: p.builderStats } : {}),
     ...(p.iapOrders?.length ? { iapOrders: p.iapOrders } : {}),
     ...(p.starterBought ? { starterBought: true } : {}),
     ...(p.offerUntil ? { offerUntil: p.offerUntil } : {}),
@@ -154,6 +172,11 @@ export function parseCloud(text: string | null | undefined) {
         ? { seen: count(raw.streak.seen) }
         : {}),
     };
+  if (typeof raw.starterHintsUsed === "number")
+    save.starterHintsUsed = Math.min(
+      STARTER_HINTS,
+      count(raw.starterHintsUsed),
+    );
   const avatars = strings(raw.avatars).filter(isPremiumAvatar);
   if (avatars.length) save.avatars = avatars;
   const frames = strings(raw.frames).filter(isFrameId);
@@ -162,6 +185,28 @@ export function parseCloud(text: string | null | undefined) {
   const boards = strings(raw.boards).filter(isBoardId);
   if (boards.length) save.boards = boards;
   if (isBoardId(raw.board)) save.board = raw.board;
+  if (isRecord(raw.builderStars)) {
+    const bs: Record<string, number> = {};
+    for (const [id, n] of Object.entries(raw.builderStars))
+      if (id.startsWith("c:") && count(n) > 0) bs[id] = Math.min(3, count(n));
+    if (Object.keys(bs).length) save.builderStars = bs;
+  }
+  if (count(raw.builderChestsOpened))
+    save.builderChestsOpened = count(raw.builderChestsOpened);
+  if (isRecord(raw.builderStats)) {
+    const st = raw.builderStats;
+    save.builderStats = {
+      played: count(st.played),
+      wins: count(st.wins),
+      losses: count(st.losses),
+      draws: count(st.draws),
+      words: count(st.words),
+      longestWord:
+        typeof st.longestWord === "string" ? st.longestWord.slice(0, 15) : "",
+      bestMove: count(st.bestMove),
+      bestScore: count(st.bestScore),
+    };
+  }
   if (
     isRecord(raw.rewarded) &&
     typeof raw.rewarded.date === "string" &&
@@ -220,8 +265,18 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
   const chosen = cloud.name && cloud.name !== initialPlayer.name;
   const untouched =
     followsAccount(local) && local.avatar === initialPlayer.avatar;
-  return {
+  // Dicas de boas-vindas: o maior número de usadas. Um save antigo, de antes do campo, com fases
+  // vencidas conta como 5 usadas (veterano), para um aparelho novo não devolver as dicas.
+  const cloudStarter =
+    cloud.starterHintsUsed ??
+    (Object.values(cloud.stars).some((n) => n > 0) ? STARTER_HINTS : undefined);
+  const starterHintsUsed =
+    local.starterHintsUsed === undefined && cloudStarter === undefined
+      ? undefined
+      : Math.max(local.starterHintsUsed ?? 0, cloudStarter ?? 0);
+  return normalizeStarterHints({
     ...local,
+    ...(starterHintsUsed !== undefined ? { starterHintsUsed } : {}),
     name: followsAccount(local) && chosen ? cloud.name : local.name,
     avatar: untouched && cloud.avatar ? cloud.avatar : local.avatar,
     coins: Math.max(local.coins, cloud.coins),
@@ -254,6 +309,21 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
     ...(local.board || cloud.board
       ? { board: local.board ?? cloud.board }
       : {}),
+    // Construtor de Palavras: estrelas por fase (o maior), baús e estatísticas (o maior de cada).
+    ...(local.builderStars || cloud.builderStars
+      ? { builderStars: maxStars(local.builderStars, cloud.builderStars) }
+      : {}),
+    ...(local.builderChestsOpened || cloud.builderChestsOpened
+      ? {
+          builderChestsOpened: Math.max(
+            local.builderChestsOpened ?? 0,
+            cloud.builderChestsOpened ?? 0,
+          ),
+        }
+      : {}),
+    ...(local.builderStats || cloud.builderStats
+      ? { builderStats: mergeStats(local.builderStats, cloud.builderStats) }
+      : {}),
     // Pacotes de moedas: as moedas já vêm no maior saldo; aqui ficam os pedidos e a oferta de início.
     ...(local.iapOrders?.length || cloud.iapOrders?.length
       ? {
@@ -282,8 +352,17 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
     ...(local.streak || cloud.streak
       ? { streak: mergeStreak(local.streak, cloud.streak) }
       : {}),
-  };
+  });
 }
+
+const maxStars = (
+  a: Record<string, number> = {},
+  b: Record<string, number> = {},
+) => {
+  const out = { ...a };
+  for (const [id, n] of Object.entries(b)) out[id] = Math.max(out[id] ?? 0, n);
+  return out;
+};
 
 /** Texto que vai para a nuvem (e que serve para saber se algo mudou desde o último envio). */
 export const cloudText = (p: Player) => JSON.stringify(toCloud(p));

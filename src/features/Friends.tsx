@@ -1,3 +1,4 @@
+import { CLARITY_MASK } from "../services/clarity";
 import { Link } from "react-router-dom";
 import { Swords } from "lucide-react";
 import { playerT as t } from "../i18n/player";
@@ -40,7 +41,7 @@ export function FriendsPanel() {
                   to={`/jogador/${f.uid}`}
                   aria-label={t.open(f.name)}
                 >
-                  <b>{f.name}</b>
+                  <b {...CLARITY_MASK}>{f.name}</b>
                 </Link>
                 <Link
                   className="friend-challenge"

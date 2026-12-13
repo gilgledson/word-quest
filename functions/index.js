@@ -24,9 +24,22 @@
  * - `playLink`: confirma o jogador do Play Games pelo código de servidor e mantém um uid só por
  *   jogador, ficando a conta de maior progresso quando aparecem duas.
  *
+ * Crie seu tema (temaIA.js):
+ * - `temaIA`: pede à IA (OpenAI) a lista de palavras, nomes, pistas e dicas do tema que o jogador
+ *   digitou e devolve só as entradas que servem no jogo; a grade é montada no aparelho. Guarda a lista
+ *   por idioma e tema (`temaIA/cache`, chave sem acento nem plural, também pelo nome que a IA deu:
+ *   o mesmo tema não chama a IA de novo; `pedidos` conta quantas vezes veio de lá). Cada lista nova
+ *   precisa fechar GRADES_MIN tabuleiros por tamanho (senão pede mais palavras curtas). Limita TEMAS_POR_DIA
+ *   temas por jogador e dia, do cache ou não (`temaIA/uso`), e registra cada pedido (`temaIA/log`).
+ *   Exige App Check (Play Integrity no app, reCAPTCHA Enterprise na web): pedido sem token válido
+ *   é recusado antes de rodar. As denúncias do
+ *   jogador ficam em `temaIA/denuncias/{uid}` (gravadas pelo app).
+ *
  * Pacotes de moedas pagos (iap.js):
  * - `coinPurchase`: confere a compra na API da Google Play e devolve as moedas do pacote; guarda o
  *   registro em `coinPurchases/{pedido}` (só o servidor lê e escreve).
+ * - `premiumPurchase`: confere "Sem anúncios" ou a assinatura Plus e devolve o direito (até quando
+ *   o Plus vale); guarda em `premiumPurchases/{pedido}` (só o servidor lê e escreve).
  */
 import { setGlobalOptions } from "firebase-functions/v2";
 import { onValueCreated, onValueWritten } from "firebase-functions/v2/database";
@@ -36,7 +49,7 @@ import { logger } from "firebase-functions";
 import { defineSecret, defineString } from "firebase-functions/params";
 import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getDatabase } from "firebase-admin/database";
+import { getDatabase, ServerValue } from "firebase-admin/database";
 import { getMessaging } from "firebase-admin/messaging";
 import {
   CHALLENGES_PER_DAY,
@@ -52,6 +65,7 @@ import {
   friendLinkAction,
   messageFor,
   noticesFor,
+  roomInfoOf,
   sweepAction,
 } from "./lib.js";
 import {
@@ -67,7 +81,41 @@ import {
   weekOf,
 } from "./league.js";
 import { keepAccount } from "./account.js";
-import { PACK_COINS, purchaseKey, purchaseValid } from "./iap.js";
+import crypto from "node:crypto";
+import {
+  LOBBY_FRESH_MS,
+  actNode,
+  cancelNode,
+  claimNode,
+  createNode,
+  isPreset,
+  joinNode,
+  mirrorOf,
+  timeoutNode,
+} from "./builderOnline.js";
+import { currentVersion, dictionary } from "./builderDict.js";
+import {
+  NO_ADS_ID,
+  PACK_COINS,
+  PLUS_ID,
+  noAdsValid,
+  plusEntitlement,
+  purchaseKey,
+  purchaseValid,
+} from "./iap.js";
+import {
+  CACHE_MS,
+  MIN_ENTRADAS,
+  TEMAS_POR_DIA,
+  dayKey,
+  langOf,
+  limparTema,
+  gerarTema,
+  chaveTema,
+  chavesTema,
+  bancoDoTemaJev,
+  JEV_URL,
+} from "./temaIA.js";
 
 setGlobalOptions({ region: "us-central1", maxInstances: 5 });
 initializeApp();
@@ -131,6 +179,10 @@ export const roomNotices = onValueWritten(
     const after = event.data.after.val();
     let notices = noticesFor(before, after);
     const db = getDatabase();
+    // Resumo da sala para a lista e a conferência de prazos (não muda com chat nem presença).
+    const info = roomInfoOf(after);
+    if (JSON.stringify(info) !== JSON.stringify(roomInfoOf(before)))
+      await db.ref(`roomInfo/${event.params.code}`).set(info);
     const index = challengeIndex(before, after);
     if (index.add) {
       // Limite de desafios por dia de quem desafia.
@@ -163,6 +215,11 @@ export const roomNotices = onValueWritten(
         .ref(`challenges/${index.remove.uid}/${index.remove.code}`)
         .remove();
     notices = notices.filter((n) => n.uid);
+    if (after?.mode === "builder")
+      notices = notices.map((n) => ({
+        ...n,
+        route: `/construtor/online/${n.code}`,
+      }));
     for (const notice of notices) {
       try {
         const sent = await send(notice);
@@ -340,12 +397,36 @@ export const seasonGiftNotice = onValueCreated(
   },
 );
 
+/**
+ * Uma vez só: grava o resumo das salas abertas de antes do `roomInfo` (depois disso, a Function
+ * `roomNotices` mantém o resumo a cada mudança).
+ */
+async function backfillRoomInfo(db) {
+  const done = db.ref("roomInfoReady");
+  if ((await done.get()).val() === true) return;
+  const [playing, waiting] = await Promise.all([
+    db.ref("rooms").orderByChild("status").equalTo("playing").get(),
+    db.ref("rooms").orderByChild("status").equalTo("waiting").get(),
+  ]);
+  const rooms = { ...(playing.val() ?? {}), ...(waiting.val() ?? {}) };
+  const updates = {};
+  for (const [code, room] of Object.entries(rooms))
+    updates[code] = roomInfoOf({ ...room, code: room.code ?? code });
+  if (Object.keys(updates).length) await db.ref("roomInfo").update(updates);
+  await done.set(true);
+  logger.info("resumo das salas gravado", {
+    rooms: Object.keys(updates).length,
+  });
+}
+
 export const turnSweep = onSchedule("every 60 minutes", async () => {
   const db = getDatabase();
   const now = Date.now();
+  await backfillRoomInfo(db);
+  // Só os resumos (centenas de bytes por sala): antes, as salas inteiras de hora em hora.
   const [playing, waiting, reminded] = await Promise.all([
-    db.ref("rooms").orderByChild("status").equalTo("playing").get(),
-    db.ref("rooms").orderByChild("status").equalTo("waiting").get(),
+    db.ref("roomInfo").orderByChild("status").equalTo("playing").get(),
+    db.ref("roomInfo").orderByChild("status").equalTo("waiting").get(),
     db.ref("reminders").get(),
   ]);
   const remindedRev = reminded.val() ?? {};
@@ -353,9 +434,20 @@ export const turnSweep = onSchedule("every 60 minutes", async () => {
   for (const [code, room] of Object.entries(rooms)) {
     const action = sweepAction({ ...room, code }, now, remindedRev[code]);
     try {
-      if (action.kind === "timeout" || action.kind === "expire") {
+      if (room.mode === "builder" && action.kind === "timeout") {
+        // Construtor: o prazo é aplicado no nó autoritativo; o espelho segue pelo builderMirror.
+        await sweepBuilder(code);
+      } else if (room.mode === "builder" && action.kind === "expire") {
+        await getDatabase()
+          .ref(`builderGames/${code}`)
+          .transaction((current) => {
+            if (current === null) return null;
+            const r = cancelNode(current, current.meta?.host?.uid);
+            return r.error ? undefined : r.node;
+          });
+      } else if (action.kind === "timeout" || action.kind === "expire") {
         // Na transação: se alguém jogou agora mesmo, não encerra.
-        await db.ref(`rooms/${code}`).transaction((current) => {
+        const result = await db.ref(`rooms/${code}`).transaction((current) => {
           // A 1ª chamada costuma vir com null (o Admin SDK ainda não tem a sala em cache): devolver
           // null faz o Firebase repetir com o valor do servidor. Antes, cancelar aqui fazia nenhuma
           // sala ser encerrada pelo prazo (duelos parados em "jogando" e salas esperando para sempre).
@@ -379,8 +471,15 @@ export const turnSweep = onSchedule("every 60 minutes", async () => {
                 updatedAt: now,
               };
         });
+        // A sala já não existe: o resumo que sobrou sai (senão volta a cada hora).
+        if (!result.snapshot.exists())
+          await db.ref(`roomInfo/${code}`).remove();
       } else if (action.kind === "remind") {
-        await send(action.notice);
+        await send(
+          room.mode === "builder"
+            ? { ...action.notice, route: `/construtor/online/${code}` }
+            : action.notice,
+        );
         await db.ref(`reminders/${code}`).set(room.rev ?? 0);
       }
     } catch (error) {
@@ -613,6 +712,221 @@ export const playLink = onCall(
   },
 );
 
+// ---------------------------------------------------------------------------------------------
+// Construtor de Palavras online (plano: docs/planos/construtor-palavras.md). Tudo o que muda uma
+// partida passa por aqui, numa transação sobre `builderGames/{code}` inteiro: o cliente não escreve
+// nada da partida (database.rules.json), só chama estas Functions.
+// ---------------------------------------------------------------------------------------------
+
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const newCode = () =>
+  Array.from(
+    crypto.randomBytes(6),
+    (b) => CODE_CHARS[b % CODE_CHARS.length],
+  ).join("");
+const gameRef = (code) => getDatabase().ref(`builderGames/${code}`);
+const validCode = (code) =>
+  typeof code === "string" && /^[A-Z2-9]{6}$/.test(code);
+
+function needAuth(request) {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "login");
+  return uid;
+}
+function seatFrom(uid, data) {
+  const s = data?.seat ?? {};
+  return {
+    uid,
+    name: String(s.name ?? "").slice(0, 30),
+    avatar: String(s.avatar ?? "jogador"),
+    frame: s.frame,
+  };
+}
+
+/**
+ * Aplica `fn(node)` numa transação sobre o nó da partida. `fn` devolve { node, reply } ou { error }.
+ * O Admin SDK chama primeiro com null (sem cache): devolver null faz repetir com o valor real.
+ */
+async function transact(code, fn) {
+  let outcome = null;
+  const res = await gameRef(code).transaction((current) => {
+    if (current === null) {
+      outcome = { error: "missing" };
+      return null;
+    }
+    outcome = fn(current);
+    if (outcome.error) return undefined; // nada muda
+    return outcome.repeated ? undefined : outcome.node;
+  });
+  if (!outcome) throw new HttpsError("internal", "sem resultado");
+  if (outcome.error) throw new HttpsError("failed-precondition", outcome.error);
+  if (!res.committed && !outcome.repeated)
+    throw new HttpsError("aborted", "conflito");
+  return outcome.reply ?? { ok: true };
+}
+
+/** Cria uma partida esperando o 2º jogador (busca ou convite de amigo). */
+async function createGame(uid, data) {
+  const lang = data?.lang;
+  const preset = data?.preset;
+  if (!["pt", "es", "en"].includes(lang) || !isPreset(preset))
+    throw new HttpsError("invalid-argument", "lang/preset");
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const code = newCode();
+    const made = createNode({
+      code,
+      host: seatFrom(uid, data),
+      lang,
+      preset,
+      invite: data?.invite,
+      dictVersion: currentVersion(lang),
+      seed: crypto.randomBytes(16).toString("hex"),
+    });
+    if (made.error) throw new HttpsError("invalid-argument", made.error);
+    const res = await gameRef(code).transaction((current) =>
+      current === null ? made.node : undefined,
+    );
+    if (res.committed) return code;
+  }
+  throw new HttpsError("resource-exhausted", "código");
+}
+
+/** Busca: entra numa partida esperando do MESMO idioma e tipo, ou abre uma nova no lobby. */
+export const builderFind = onCall(async (request) => {
+  const uid = needAuth(request);
+  const { lang, preset } = request.data ?? {};
+  if (!["pt", "es", "en"].includes(lang) || !isPreset(preset))
+    throw new HttpsError("invalid-argument", "lang/preset");
+  const lobby = getDatabase().ref(`builderLobby/${lang}/${preset}`);
+  // tenta pegar a vez de outro jogador (no máximo 3 entradas mortas seguidas)
+  for (let i = 0; i < 3; i++) {
+    let taken = null;
+    await lobby.transaction((entry) => {
+      taken = null;
+      if (!entry) return entry;
+      if (entry.uid === uid) return entry;
+      if (Date.now() - (entry.at ?? 0) > LOBBY_FRESH_MS) return null;
+      taken = entry;
+      return null;
+    });
+    if (!taken) break;
+    try {
+      await transact(taken.code, (node) =>
+        joinNode(node, seatFrom(uid, request.data)),
+      );
+      return { code: taken.code, joined: true };
+    } catch {
+      /* a partida sumiu ou foi cancelada: tenta a próxima */
+    }
+  }
+  const code = await createGame(uid, request.data);
+  await lobby.set({ code, uid, at: Date.now() });
+  return { code, joined: false };
+});
+
+/** Convite direto a um amigo (só se o app dele já tem o Construtor). */
+export const builderCreate = onCall(async (request) => {
+  const uid = needAuth(request);
+  const invite = request.data?.invite;
+  if (!invite?.uid || invite.uid === uid)
+    throw new HttpsError("invalid-argument", "convite");
+  const caps = (
+    await getDatabase().ref(`profiles/${invite.uid}/caps/builder`).get()
+  ).val();
+  if (caps !== true)
+    throw new HttpsError("failed-precondition", "rival_outdated");
+  return { code: await createGame(uid, request.data) };
+});
+
+export const builderJoin = onCall(async (request) => {
+  const uid = needAuth(request);
+  const code = request.data?.code;
+  if (!validCode(code)) throw new HttpsError("invalid-argument", "código");
+  return transact(code, (node) => joinNode(node, seatFrom(uid, request.data)));
+});
+
+export const builderCancel = onCall(async (request) => {
+  const uid = needAuth(request);
+  const code = request.data?.code;
+  if (!validCode(code)) throw new HttpsError("invalid-argument", "código");
+  const reply = await transact(code, (node) => cancelNode(node, uid));
+  const lobby = getDatabase().ref(
+    `builderLobby/${request.data?.lang}/${request.data?.preset}`,
+  );
+  if (
+    ["pt", "es", "en"].includes(request.data?.lang) &&
+    isPreset(request.data?.preset)
+  )
+    await lobby.transaction((entry) => (entry?.code === code ? null : entry));
+  return reply;
+});
+
+/** Jogada, troca, passar ou desistir. Validação definitiva aqui (o cliente só mostra a prévia). */
+export const builderAct = onCall(async (request) => {
+  const uid = needAuth(request);
+  const data = request.data ?? {};
+  if (!validCode(data.code)) throw new HttpsError("invalid-argument", "código");
+  const snap = await gameRef(data.code).child("meta/lang").get();
+  const lang = snap.val();
+  const version = (await gameRef(data.code).child("public/json").get()).val();
+  const dictVersion = version ? JSON.parse(version).dictVersion : null;
+  const dict = lang && dictVersion ? await dictionary(lang, dictVersion) : null;
+  if (!dict) throw new HttpsError("failed-precondition", "missing");
+  return transact(data.code, (node) =>
+    actNode(
+      node,
+      uid,
+      {
+        type: data.type,
+        moveId: data.moveId,
+        expectedRev: data.expectedRev,
+        seq: data.seq,
+        placements: data.placements,
+        tileIds: data.tileIds,
+      },
+      dict,
+    ),
+  );
+});
+
+/** Resgate idempotente do prêmio calculado pelo servidor. */
+export const builderClaim = onCall(async (request) => {
+  const uid = needAuth(request);
+  const { code, claimId } = request.data ?? {};
+  if (!validCode(code)) throw new HttpsError("invalid-argument", "código");
+  return transact(code, (node) => claimNode(node, uid, claimId));
+});
+
+/** Espelho em rooms/{code} (avisos, desafios, "Minhas partidas"): idempotente pela revisão. */
+export const builderMirror = onValueWritten(
+  { ref: "/builderGames/{code}/public", instance: INSTANCE },
+  async (event) => {
+    const pub = event.data.after.val();
+    if (!pub?.json) return;
+    const room = mirrorOf(pub);
+    await getDatabase()
+      .ref(`rooms/${event.params.code}`)
+      .transaction((current) => {
+        if (current && current.mode !== "builder") return undefined; // nunca mexe numa sala clássica
+        if (current && (current.rev ?? 0) > room.rev) return undefined;
+        if (
+          current &&
+          current.rev === room.rev &&
+          current.status === room.status
+        )
+          return undefined;
+        return room;
+      });
+  },
+);
+
+/** Prazo de 48 h das partidas do Construtor (chamado pelo turnSweep). */
+async function sweepBuilder(code) {
+  await gameRef(code).transaction((current) => {
+    if (current === null) return null;
+    return timeoutNode(current) ?? undefined;
+  });
+}
 /** Pacote do app na Play (para a API de compras). */
 const PACKAGE = "br.com.wordquest.game";
 
@@ -681,4 +995,268 @@ export const coinPurchase = onCall(async (request) => {
     test: purchase.purchaseType === 0,
   });
   return { coins };
+});
+
+// ---- Crie seu tema ----
+const OPENAI_API_KEY = defineSecret("OPENAI_API_KEY");
+const JEV_API_KEY = defineSecret("JEV_API_KEY");
+
+/** Uma chamada ao Jev (TypeSafe); devolve o corpo da resposta. */
+async function askJev(pedido) {
+  const res = await fetch(JEV_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${JEV_API_KEY.value()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(pedido),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!res.ok)
+    throw new Error(`Jev ${res.status}: ${(await res.text()).slice(0, 150)}`);
+  return res.json();
+}
+
+/** Faz um pedido à API Responses da OpenAI; devolve o texto JSON da resposta. */
+async function askOpenAI(pedido, ms = 110_000) {
+  const res = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${OPENAI_API_KEY.value()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(pedido),
+    signal: AbortSignal.timeout(ms),
+  });
+  if (!res.ok) {
+    logger.error("tema: OpenAI recusou", { status: res.status });
+    throw new HttpsError("unavailable", "ia");
+  }
+  const body = await res.json();
+  if (body.status === "incomplete") {
+    logger.warn("tema: resposta incompleta", {
+      reason: body.incomplete_details?.reason,
+    });
+    throw new HttpsError("unavailable", "ia");
+  }
+  const text = (body.output ?? [])
+    .flatMap((o) => o.content ?? [])
+    .filter((c) => c.type === "output_text")
+    .map((c) => c.text)
+    .join("");
+  const usage = body.usage ?? {};
+  return {
+    text,
+    input: usage.input_tokens ?? 0,
+    output: usage.output_tokens ?? 0,
+  };
+}
+
+export const temaIA = onCall(
+  {
+    secrets: [OPENAI_API_KEY, JEV_API_KEY],
+    timeoutSeconds: 240,
+    // A conferência das grades (contarGrades) monta até 10 tabuleiros: precisa de 1 CPU inteira.
+    memory: "512MiB",
+    cpu: 1,
+    // Trava contra robôs: só o jogo verdadeiro (App Check) chama a IA, que custa por pedido.
+    enforceAppCheck: true,
+  },
+  async (request) => {
+    const uid = request.auth?.uid;
+    if (!uid) throw new HttpsError("unauthenticated", "login");
+    const pedido = limparTema(request.data?.tema);
+    if (pedido.length < 2) throw new HttpsError("invalid-argument", "tema");
+    const lang = langOf(request.data?.lang);
+    const chaves = chavesTema(pedido, lang);
+    const db = getDatabase();
+    const log = (extra) =>
+      db
+        .ref("temaIA/log")
+        .push({ uid, pedido, lang, at: Date.now(), ...extra });
+    // Limite de temas por dia, contando também os que vêm do cache. Se falhar, devolve a vez.
+    const usoRef = db.ref(`temaIA/uso/${uid}/${dayKey()}`);
+    const tx = await usoRef.transaction((n) =>
+      (n ?? 0) >= TEMAS_POR_DIA ? undefined : (n ?? 0) + 1,
+    );
+    if (!tx.committed) throw new HttpsError("resource-exhausted", "limite");
+    const restantes = Math.max(0, TEMAS_POR_DIA - (tx.snapshot.val() ?? 0));
+    const giveBack = () => usoRef.transaction((n) => Math.max(0, (n ?? 1) - 1));
+    // Cache: o mesmo tema (sem acento, maiúsculas nem plural) não chama a IA de novo.
+    const cacheDe = (chave) => db.ref(`temaIA/cache/${lang}/${chave}`);
+    let cached = null;
+    let chaveHit = null;
+    for (const chave of chaves) {
+      const c = (await cacheDe(chave).get()).val();
+      if (
+        c &&
+        Date.now() - (c.at ?? 0) < CACHE_MS &&
+        (c.palavras?.length ?? 0) >= MIN_ENTRADAS
+      ) {
+        cached = c;
+        chaveHit = chave;
+        break;
+      }
+    }
+    if (cached) {
+      await cacheDe(chaveHit).child("pedidos").set(ServerValue.increment(1));
+      // Tema guardado antes do banco do Jev: escolhe agora e guarda (uma vez por tema).
+      // (`bancoJev` marca que já foi escolhido: lista vazia não fica gravada no banco de dados.)
+      let banco = cached.bancoJev ? (cached.banco ?? []) : null;
+      if (!banco) {
+        const r = await bancoDoTemaJev(
+          cached.tema,
+          lang,
+          askJev,
+          cached.palavras.map((p) => p.palavra),
+          (msg, data) => logger.warn(msg, data),
+        ).catch(() => null);
+        if (r) {
+          banco = r.palavras;
+          await cacheDe(chaveHit).update({ banco, bancoJev: true });
+        }
+      }
+      await log({ tema: cached.tema, cache: true, n: cached.palavras.length });
+      return {
+        tema: cached.tema,
+        aviso: cached.aviso ?? "",
+        palavras: cached.palavras,
+        banco,
+        restantes,
+      };
+    }
+    const t0 = Date.now();
+    let result;
+    try {
+      result = await gerarTema(
+        pedido,
+        lang,
+        askOpenAI,
+        (msg, data) => logger.warn(msg, data),
+        null,
+        askJev,
+      );
+    } catch (e) {
+      await giveBack();
+      if (e instanceof HttpsError) throw e;
+      if (e?.message === "lista") throw new HttpsError("unavailable", "lista");
+      logger.error("tema: falha", { message: String(e?.message ?? e) });
+      throw new HttpsError("unavailable", "ia");
+    }
+    const { tema, tokens, removidas, corrigidas } = result;
+    // Guarda pelo que o jogador digitou e pelo nome do tema que a IA usou ("time do flamengo" e
+    // "Flamengo" dão no mesmo). Tema adaptado (com aviso) fica só pelo pedido.
+    const entrada = {
+      tema,
+      aviso: result.aviso,
+      palavras: result.palavras,
+      pedido,
+      grades: result.grades,
+      ...(result.banco && { banco: result.banco, bancoJev: true }),
+      pedidos: 1,
+      at: Date.now(),
+    };
+    const salvarEm = new Set([chaveTema(pedido, lang)]);
+    if (!result.aviso) salvarEm.add(chaveTema(tema, lang));
+    await Promise.all([...salvarEm].map((k) => cacheDe(k).set(entrada)));
+    await log({
+      tema,
+      cache: false,
+      n: result.palavras.length,
+      geradas: result.geradas,
+      removidas: removidas
+        .map((r) => (typeof r === "string" ? r : `${r.palavra}:${r.motivo}`))
+        .join(" "),
+      corrigidas: corrigidas.map((c) => `${c.palavra}:${c.pista}`).join(" | "),
+      grades: Object.values(result.grades).join("/"),
+      completadas: result.completadas,
+      banco: result.banco?.length ?? -1,
+      jevInput: result.jevBanco?.input ?? 0,
+      seconds: Math.round((Date.now() - t0) / 1000),
+      ...tokens,
+    });
+    logger.info("tema: criado", {
+      pedido,
+      tema,
+      n: result.palavras.length,
+      ...tokens,
+    });
+    return {
+      tema,
+      aviso: result.aviso,
+      palavras: result.palavras,
+      banco: result.banco,
+      restantes,
+    };
+  },
+);
+
+/**
+ * "Sem anúncios" ou a assinatura Plus: confere a compra na Google Play e devolve o direito. O app
+ * chama na compra e a cada abertura (renovação, cancelamento e reembolso aparecem aqui).
+ * Resposta: `{ noAds: true }` ou `{ plusUntil, plan }`; sem direito, erro `failed-precondition`.
+ */
+export const premiumPurchase = onCall(async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "login");
+  const productId = request.data?.productId;
+  const token = request.data?.token;
+  if (productId !== NO_ADS_ID && productId !== PLUS_ID)
+    throw new HttpsError("invalid-argument", "produto");
+  if (typeof token !== "string" || !token || token.length > 4096)
+    throw new HttpsError("invalid-argument", "token");
+  const base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases`;
+  const url =
+    productId === PLUS_ID
+      ? `${base}/subscriptionsv2/tokens/${encodeURIComponent(token)}`
+      : `${base}/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${await playApiToken()}` },
+  });
+  if (res.status === 401 || res.status === 403) {
+    logger.error("premium: sem acesso à API da Play", { status: res.status });
+    throw new HttpsError("failed-precondition", "play");
+  }
+  if (!res.ok) {
+    logger.warn("premium: não encontrada", { status: res.status, productId });
+    throw new HttpsError("not-found", "compra");
+  }
+  const body = await res.json();
+  const db = getDatabase();
+  if (productId === NO_ADS_ID) {
+    if (!noAdsValid(body)) {
+      logger.warn("premium: sem anúncios não vale", {
+        purchaseState: body.purchaseState,
+      });
+      throw new HttpsError("failed-precondition", "compra");
+    }
+    const order = body.orderId || token;
+    await db.ref(`premiumPurchases/${purchaseKey(order)}`).set({
+      uid,
+      productId,
+      at: Date.now(),
+      test: body.purchaseType === 0,
+      country: body.regionCode ?? null,
+    });
+    return { noAds: true };
+  }
+  const plus = plusEntitlement(body, Date.now());
+  if (!plus) {
+    logger.info("premium: plus sem direito", {
+      state: body.subscriptionState,
+    });
+    throw new HttpsError("failed-precondition", "expirada");
+  }
+  const order = body.latestOrderId || token;
+  await db.ref(`premiumPurchases/${purchaseKey(order)}`).set({
+    uid,
+    productId,
+    plan: plus.plan ?? null,
+    until: plus.until,
+    state: body.subscriptionState,
+    at: Date.now(),
+    test: plus.test,
+    country: body.regionCode ?? null,
+  });
+  return { plusUntil: plus.until, plan: plus.plan ?? null };
 });

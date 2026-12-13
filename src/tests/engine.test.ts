@@ -13,6 +13,7 @@ import {
   positions,
   type Puzzle,
   type Session,
+  hintCost,
 } from "../game/crossword-engine";
 
 /** Grade pequena e manual (CASA × ARTE × TERRA) para testar regras isoladas. */
@@ -570,12 +571,49 @@ describe("Confirmação ✓, pontos e ajudas", () => {
       true,
     );
     expect(engine.rack.audit(s)).toEqual([]);
-    // Só ao confirmar vale o ponto.
+    expect(s.hints).toBe(1);
+    // Ao confirmar a letra da Dica trava para o jogador, mas não vale ponto.
     const r = engine.confirm(s, "p");
-    expect(r.gained).toBe(1);
+    expect(r.gained).toBe(0);
     expect(r.session.locked).toContain(cell);
     expect(r.session.owners[cell]).toBe("p");
-    expect(r.session.scores.p).toBe(1);
+    expect(r.session.scores.p).toBe(0);
+  });
+  it("Dica: preço 20, 40, 80 e no máximo 3 por partida", () => {
+    expect(hintCost({})).toBe(20);
+    expect(hintCost({ hints: 1 })).toBe(40);
+    expect(hintCost({ hints: 2 })).toBe(80);
+    expect(hintCost({ hints: 3 })).toBeUndefined();
+  });
+  it("palavra fechada pela letra da Dica não rende o bônus de palavra inteira", () => {
+    const engine = new PuzzleEngine(small);
+    const s0 = engine.start("t", "medio");
+    const casa = small.words.find((w) => w.id === "casa")!;
+    const keys = positions(casa).map((c) => c.key);
+    // Três letras de CASA já confirmadas pelo jogador; falta uma, que a Dica coloca.
+    const ready = {
+      ...s0,
+      locked: keys.slice(0, -1),
+      letters: Object.fromEntries(
+        keys.slice(0, -1).map((k) => [k, engine.rack.solution[k]]),
+      ),
+      owners: Object.fromEntries(
+        keys.slice(0, -1).map((k) => [k, "p" as const]),
+      ),
+      scores: { p: 3, ai: 0 },
+    };
+    const last = keys[keys.length - 1];
+    const letter = engine.rack.solution[last];
+    const tile = Object.values(ready.tiles).find(
+      (t) => !t.cell && !t.joker && ready.rack.includes(t.id),
+    )!;
+    tile.letter = letter;
+    const hinted = engine.hint(ready, "casa")!;
+    expect(hinted.hinted).toEqual([last]);
+    const r = engine.confirm(hinted, "p");
+    expect(r.session.locked).toContain(last);
+    expect(r.session.scores.p).toBe(3);
+    expect(r.bonus).toBe(0);
   });
   it("Dica devolvida ao banco deixa de contar como ajuda", () => {
     const engine = new PuzzleEngine(small);
@@ -675,7 +713,7 @@ describe("Propriedade: sequências aleatórias de ações", () => {
         if (next && spend(swapPrice(ids.length))) s = next;
       } else if (op === "hint") {
         const next = engine.hint(s, pick(p.words).id);
-        if (next && spend(economy.hint)) s = next;
+        if (next && spend(economy.hint[0])) s = next;
       } else if (op === "bot") {
         const cells = openCells(p, s)
           .map(([k]) => k)

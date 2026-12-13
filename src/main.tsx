@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import { PurchaseResume } from "./features/CoinPacks";
+import { PremiumResume } from "./features/Premium";
 import ReactDOM from "react-dom/client";
 import {
   BrowserRouter,
@@ -34,6 +35,7 @@ import {
 import { Credits } from "./features/Credits";
 import { Shop } from "./features/Shop";
 import { CasualSetup } from "./features/CasualSetup";
+import { TemaIAPage } from "./features/TemaIAPage";
 // A partida (motor, animações, confete) só é baixada ao abrir uma fase.
 // O duelo ao vivo (salas e servidor) só é baixado por quem abre o modo online.
 const OnlineLobby = lazy(() =>
@@ -60,9 +62,59 @@ const Tower = lazy(() =>
 const PuzzlePage = lazy(() =>
   import("./features/PuzzlePage").then((m) => ({ default: m.PuzzlePage })),
 );
+// Construtor de Palavras: motor, bot e tela só são baixados por quem abre o modo.
+const BuilderGame = lazy(() =>
+  import("./features/builder/BuilderPage").then((m) => ({
+    default: m.BuilderRoute,
+  })),
+);
+const BuilderSetup = lazy(() =>
+  import("./features/builder/BuilderSetup").then((m) => ({
+    default: m.BuilderSetup,
+  })),
+);
+function BuilderGameRoute() {
+  const { pathname } = useLocation();
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      <BuilderGame key={pathname} />
+    </Suspense>
+  );
+}
+const BuilderSearch = lazy(() =>
+  import("./features/builder/OnlineBuilder").then((m) => ({
+    default: m.BuilderSearch,
+  })),
+);
+const BuilderOnline = lazy(() =>
+  import("./features/builder/OnlineBuilder").then((m) => ({
+    default: m.BuilderOnlineGame,
+  })),
+);
+function BuilderLazy({ view }: { view: "search" | "online" }) {
+  const { pathname, search } = useLocation();
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      {view === "search" ? (
+        <BuilderSearch key={pathname + search} />
+      ) : (
+        <BuilderOnline key={pathname} />
+      )}
+    </Suspense>
+  );
+}
+function BuilderSetupRoute() {
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      <BuilderSetup />
+    </Suspense>
+  );
+}
 import { usePlayer } from "./stores/player";
 import { watchCoins } from "./services/coinFlow";
 import { lang, setLang } from "./i18n";
+import { startClarity } from "./services/clarity";
+import { reached } from "./game/funnel";
 import { shellT } from "./i18n/screens";
 import { refreshContent, startContent } from "./content/content";
 import {
@@ -70,12 +122,14 @@ import {
   checkLiveUpdate,
   confirmBundle,
 } from "./services/liveUpdate";
+import { checkStoreUpdate } from "./services/storeUpdate";
 import "./app/styles.css";
 import "./animations/animations.css";
 // Depois das animações: refina a janela de resultado definida lá.
 import "./app/styles/result.css";
 import "./app/styles/result-sheet.css";
 import "./animations/mood.css";
+import "./app/styles/builder.css";
 import { unlockAudio } from "./services/sound";
 import { keepScreenOn } from "./services/wakeLock";
 import { resumeMusic } from "./services/music";
@@ -188,11 +242,20 @@ function App() {
     // O app abriu e carregou o progresso: esta versão do pacote está boa (senão o plugin a desfaz).
     void confirmBundle();
     trackAppReady(bundleVersion());
+    // Gravação de sessão (só no Android com o plugin): etiquetas para achar os novatos no painel.
+    startClarity({
+      lang: lang(),
+      bundle: bundleVersion(),
+      novato: reached(usePlayer.getState().player, "first_duel_end")
+        ? "nao"
+        : "sim",
+    });
     // Novidades do servidor (conteúdo e versão do app) ficam para a próxima abertura; a
     // conferência espera o app assentar.
     const t = window.setTimeout(() => {
       void refreshContent(usePlayer.getState().player);
       void checkLiveUpdate();
+      void checkStoreUpdate();
     }, 4000);
     return () => window.clearTimeout(t);
   }, [ready]);
@@ -216,6 +279,7 @@ function App() {
             <LinkFollower />
             <ReminderSync />
             <PurchaseResume />
+            <PremiumResume />
             <Guarded>
               <Routes>
                 <Route element={<Layout />}>
@@ -224,6 +288,7 @@ function App() {
                   <Route path="map/:world" element={<WorldMap />} />
                   <Route path="casual" element={<Casual />} />
                   <Route path="casual/nova" element={<CasualSetup />} />
+                  <Route path="casual/tema" element={<TemaIAPage />} />
                   <Route path="daily" element={<Daily />} />
                   <Route path="profile" element={<Profile />} />
                   <Route path="credits" element={<Credits />} />
@@ -246,6 +311,19 @@ function App() {
                     element={<OnlineRoute search />}
                   />
                   <Route path="online/:code" element={<OnlineRoute match />} />
+                  <Route path="construtor" element={<BuilderSetupRoute />} />
+                  <Route
+                    path="construtor/online/buscar"
+                    element={<BuilderLazy view="search" />}
+                  />
+                  <Route
+                    path="construtor/online/:code"
+                    element={<BuilderLazy view="online" />}
+                  />
+                  <Route
+                    path="construtor/:key"
+                    element={<BuilderGameRoute />}
+                  />
                   <Route path="*" element={<Home />} />
                 </Route>
               </Routes>

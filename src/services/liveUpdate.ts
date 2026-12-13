@@ -69,6 +69,8 @@ export async function checkLiveUpdate(
   fetcher: typeof fetch = fetch,
 ): Promise<LiveUpdateResult> {
   if (!Capacitor.isNativePlatform()) return "web";
+  // APK de teste do Construtor: não troca o próprio código pelo pacote publicado (sem o modo).
+  if (import.meta.env.VITE_BUILDER_TEST === "1") return "current";
   let release: LiveRelease | null;
   try {
     const res = await fetcher(LIVE_UPDATE_URL, { cache: "no-store" });

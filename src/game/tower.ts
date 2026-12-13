@@ -184,9 +184,9 @@ export function towerOpponent(
   return { ...pick, level: spec.level };
 }
 
-/** Baú de moedas ao vencer um andar múltiplo de 5: 60 no 5, mais 10 a cada baú, até 200. */
+/** Baú de moedas ao vencer um andar múltiplo de 5: 40 no 5, mais 10 a cada baú, até 150. */
 export const chestCoins = (floor: number) =>
-  floor % 5 === 0 ? Math.min(200, 60 + 10 * (floor / 5 - 1)) : 0;
+  floor % 5 === 0 ? Math.min(150, 40 + 10 * (floor / 5 - 1)) : 0;
 
 /**
  * Resultado de um duelo da torre: vencer o andar atual sobe um andar (e paga o baú dos múltiplos de

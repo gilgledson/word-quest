@@ -8,9 +8,12 @@ import { onlineText as T } from "../i18n/online";
 export function BoardSizePicker({
   value,
   onChange,
+  only,
 }: {
   value: BoardSize;
   onChange: (size: BoardSize) => void;
+  /** Só estes tamanhos (os temas da IA têm 6×6 e 7×7). */
+  only?: readonly BoardSize[];
 }) {
   return (
     <>
@@ -20,7 +23,7 @@ export function BoardSizePicker({
         role="radiogroup"
         aria-labelledby="escolha-tamanho"
       >
-        {BOARD_SIZES.map((s) => {
+        {BOARD_SIZES.filter((s) => !only || only.includes(s.id)).map((s) => {
           const label = `${s.cols}×${s.rows}`;
           return (
             <button

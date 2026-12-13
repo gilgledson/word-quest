@@ -12,10 +12,12 @@ import { create } from "zustand";
 import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { today } from "../data/catalog";
 import { creditVideo, videosLeft, type RewardedPlace } from "../game/rewarded";
+import { isPlus } from "../game/premium";
 import { usePlayer } from "../stores/player";
 import { track } from "./telemetry";
 import { rewardedEnabled, rewardedUnit } from "./adsConfig";
 import { rewardedT as t } from "../i18n/screens";
+import { mediationAvailable, mediationRewardedDriver } from "./mediation";
 
 export type AdOutcome = { earned: true } | { earned: false; reason: string };
 
@@ -78,6 +80,40 @@ const canSimulate = () =>
   (import.meta.env.DEV ||
     ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
 
+/**
+ * Consentimento pelo formulário do Google (UMP, a mensagem configurada no AdMob): em português e só
+ * onde a lei exige (Europa). Vale para o AdMob direto e para a mediação, que lê a mesma resposta.
+ * Quem chama já faz isso uma vez por abertura; sem resposta que permita anúncios, `AdUnavailable`
+ * ("consent").
+ */
+export async function askAdConsent(): Promise<void> {
+  if (!Capacitor.isPluginAvailable("AdMob")) return;
+  const { AdMob, AdmobConsentStatus } =
+    await import("@capacitor-community/admob");
+  let info;
+  try {
+    info = await AdMob.requestConsentInfo();
+    if (
+      info.status === AdmobConsentStatus.REQUIRED &&
+      info.isConsentFormAvailable
+    )
+      info = await AdMob.showConsentForm();
+  } catch (e) {
+    // O pedido de consentimento falha sem a mensagem configurada no AdMob ("no form(s)
+    // configured") ou sem rede para buscá-la. Isso não pode derrubar o vídeo: fora da Europa o
+    // consentimento nem é exigido, e o SDK decide sozinho que anúncio pode mostrar. Fica só o
+    // registro, para saber quando acontece.
+    const u = unavailable(e, "consent");
+    track("rewarded_consent_error", {
+      code: u.code || "none",
+      reason: u.message.slice(0, 90),
+    });
+    info = undefined;
+  }
+  if (info && !info.canRequestAds)
+    throw new AdUnavailable("consent", info.status, "cannot_request_ads");
+}
+
 /** AdMob no Android. Versões antigas do app (sem o plugin) ficam sem vídeo. */
 export function admobDriver(): AdDriver {
   const plugin = () => import("@capacitor-community/admob");
@@ -86,29 +122,8 @@ export function admobDriver(): AdDriver {
     async setup() {
       if (!Capacitor.isPluginAvailable("AdMob"))
         throw new AdUnavailable("plugin", "", "no_plugin");
-      const { AdMob, AdmobConsentStatus } = await plugin();
-      let info;
-      try {
-        info = await AdMob.requestConsentInfo();
-        if (
-          info.status === AdmobConsentStatus.REQUIRED &&
-          info.isConsentFormAvailable
-        )
-          info = await AdMob.showConsentForm();
-      } catch (e) {
-        // O pedido de consentimento falha sem a mensagem configurada no AdMob ("no form(s)
-        // configured") ou sem rede para buscá-la. Isso não pode derrubar o vídeo: fora da Europa o
-        // consentimento nem é exigido, e o SDK decide sozinho que anúncio pode mostrar. Fica só o
-        // registro, para saber quando acontece.
-        const u = unavailable(e, "consent");
-        track("rewarded_consent_error", {
-          code: u.code || "none",
-          reason: u.message.slice(0, 90),
-        });
-        info = undefined;
-      }
-      if (info && !info.canRequestAds)
-        throw new AdUnavailable("consent", info.status, "cannot_request_ads");
+      await askAdConsent();
+      const { AdMob } = await plugin();
       try {
         await AdMob.initialize({ initializeForTesting: unit.isTesting });
       } catch (e) {
@@ -326,7 +341,9 @@ export function startRewarded() {
   }
   return (started = (async () => {
     driver ??= native()
-      ? admobDriver()
+      ? mediationAvailable()
+        ? mediationRewardedDriver()
+        : admobDriver()
       : canSimulate()
         ? simDriver()
         : undefined;
@@ -345,9 +362,14 @@ export function startRewarded() {
   })());
 }
 
-/** Pode oferecer o vídeo agora: opção ligada, vídeo carregado e limite do dia não alcançado. */
+/**
+ * Pode oferecer o vídeo agora: opção ligada, vídeo carregado (ou jogador Plus, que pega as moedas
+ * sem assistir) e limite do dia não alcançado.
+ */
 export const canOffer = (ready: boolean, left: number) =>
-  rewardedEnabled() && ready && left > 0;
+  rewardedEnabled() &&
+  (ready || isPlus(usePlayer.getState().player)) &&
+  left > 0;
 
 /**
  * Toca o vídeo e, só se ele for assistido até o fim, credita `coins` moedas (com `doubleKey`, marca
@@ -364,9 +386,19 @@ export async function watchRewarded(
   };
   const { ready, busy } = useRewarded.getState();
   if (busy) return { earned: false, reason: "busy" };
-  if (!driver || !ready || !rewardedEnabled()) return fail("not_ready");
+  if (!rewardedEnabled()) return fail("not_ready");
   if (videosLeft(usePlayer.getState().player.rewarded, today()) <= 0)
     return fail("limit");
+  // Plus: as moedas entram sem vídeo (o limite do dia continua).
+  if (isPlus(usePlayer.getState().player)) {
+    coinSource("plus_video");
+    usePlayer
+      .getState()
+      .update((p) => creditVideo(p, today(), coins, doubleKey));
+    track("plus_video_claimed", { place, coins });
+    return { earned: true };
+  }
+  if (!driver || !ready) return fail("not_ready");
   useRewarded.setState({ busy: true, ready: false });
   track("rewarded_started", { place });
   let outcome: AdOutcome;

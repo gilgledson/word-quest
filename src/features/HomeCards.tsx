@@ -6,6 +6,7 @@ import {
   type MouseEvent,
 } from "react";
 import { StarterOfferBanner, useStarterOfferUp } from "./CoinPacks";
+import { TemaIAHomeBanner, useTemaIAHomeUp } from "./TemaIAHome";
 import {
   animate,
   motion,
@@ -136,9 +137,12 @@ export interface Box {
   right: number;
   bottom: number;
 }
-/** O que o botão flutuante não pode cobrir: botões e títulos da tela inicial, o topo e a barra. */
+/**
+ * O que o botão flutuante não pode cobrir: botões e títulos da tela inicial, o topo, a barra e o
+ * banner do "Crie seu tema" inteiro (a arte fica no canto onde o botão costuma ficar).
+ */
 const FAB_AVOID =
-  ".app-home main a, .app-home main button, .app-home main h2, .app-home .bottom-nav, .app-home > header";
+  ".app-home main a, .app-home main button, .app-home main h2, .app-home main small, .app-home main .home-tema-card:not(.measuring), .app-home .bottom-nav, .app-home > header";
 /** Folga mínima entre o botão flutuante e um botão da tela. */
 const FAB_GAP_PX = 6;
 const overlaps = (a: Box, b: Box) =>
@@ -342,14 +346,16 @@ export function HomeVideo() {
   const offered = videoUp && !pending;
   // A oferta de início tem a vez no banner; o vídeo vai para o botão flutuante.
   const offerFirst = useStarterOfferUp();
+  // O aviso do Crie seu tema também tem a vez no banner (depois da oferta de início).
+  const temaFirst = useTemaIAHomeUp() && !offerFirst;
   const { ref: bannerRef, fits } = useBannerFits(
-    !offerFirst && (offered || !!note || pending),
+    !offerFirst && !temaFirst && (offered || !!note || pending),
   );
   const onResult = (o: AdOutcome, coins: number) => {
     setNote(o.earned ? t.videoEarned(coins) : rewardedMessage(o, coins));
     if (o.earned) playSfx(sound, "buy");
   };
-  const fab = offerFirst || fits === false;
+  const fab = offerFirst || temaFirst || fits === false;
   const {
     ref: fabRef,
     spot,
@@ -397,10 +403,10 @@ export function HomeVideo() {
     </motion.div>
   );
   // Oferta de início no ar, ou sem vídeo: o banner é o da oferta (pacotes de moedas).
-  if (offerFirst || (!offered && !note && !pending))
+  if (offerFirst || temaFirst || (!offered && !note && !pending))
     return (
       <>
-        <StarterOfferBanner />
+        {temaFirst ? <TemaIAHomeBanner /> : <StarterOfferBanner />}
         {fab && !pending && videoFab}
       </>
     );
