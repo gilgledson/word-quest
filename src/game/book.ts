@@ -449,3 +449,119 @@ export function finalizeMigration(
     gift: { coins: giftCoins(total), covers },
   };
 }
+
+// ---------------------------------------------------------------- recompensas
+
+/** Moedas de cada marco (valores aprovados na v2.1; ids estáveis, nunca reaproveitados). */
+export const BOOK_COINS = {
+  count: { 5: 10, 10: 20, 25: 20, 50: 20, 75: 20, 100: 50 } as Record<number, number>,
+  /** Cada 25 depois de 100. */
+  countAfter100: 20,
+  collection: 100,
+  epic: 30,
+  legendary: 60,
+} as const;
+export const WELCOME_ID = "welcome";
+
+export type BookRewardKind = "m" | "c" | "first" | "welcome";
+export interface BookReward {
+  id: string;
+  kind: BookRewardKind;
+  lang?: Lang;
+  /** Marco de contagem (n), coleção (id) ou "epic"/"legendary". */
+  value: string;
+  coins: number;
+}
+
+/** Lê o id de uma recompensa: "pt:m:25", "pt:c:animals", "pt:first:epic", "welcome". */
+export function bookReward(
+  id: string,
+  book?: BookState,
+): BookReward | undefined {
+  if (id === WELCOME_ID)
+    return book?.gift && book.gift.coins > 0
+      ? { id, kind: "welcome", value: "", coins: book.gift.coins }
+      : undefined;
+  const m = /^(pt|es|en):(m|c|first):([a-z0-9]+)$/.exec(id);
+  if (!m) return undefined;
+  const lang = m[1] as Lang;
+  const kind = m[2] as BookRewardKind;
+  const value = m[3];
+  let coins = 0;
+  if (kind === "m") {
+    const n = Number(value);
+    coins =
+      BOOK_COINS.count[n] ??
+      (n > 100 && n % 25 === 0 ? BOOK_COINS.countAfter100 : 0);
+  } else if (kind === "c") coins = BOOK_COINS.collection;
+  else if (value === "epic") coins = BOOK_COINS.epic;
+  else if (value === "legendary") coins = BOOK_COINS.legendary;
+  return coins > 0 ? { id, kind, lang, value, coins } : undefined;
+}
+
+/**
+ * Recompensas que dá para resgatar agora: alcançadas e não resgatadas. Enquanto a migração dos
+ * jogadores antigos não terminar, nada sai (os marcos que o presente cobre ainda não foram
+ * descontados). O presente aparece só depois da migração, uma vez.
+ */
+export function claimableRewards(book: BookState | undefined): BookReward[] {
+  if (!book || !migrationDone(book)) return [];
+  const claimed = new Set(book.claimed);
+  const out = book.earned
+    .filter((id) => !claimed.has(id))
+    .map((id) => bookReward(id, book))
+    .filter((r): r is BookReward => !!r);
+  if (book.gift && !book.gift.claimed && book.gift.coins > 0)
+    out.unshift({ id: WELCOME_ID, kind: "welcome", value: "", coins: book.gift.coins });
+  return out;
+}
+
+/**
+ * Resgata uma recompensa: confere e paga dentro do mesmo `update` do jogador (atômico na
+ * instância: clique duplo, render duplo ou app fechado no meio pagam no máximo uma vez). Com o
+ * livro desligado (`enabled` = false) não paga nada. Devolve o jogador (o mesmo, se nada mudou).
+ */
+export function claimBookReward<
+  P extends { coins: number; book?: BookState },
+>(p: P, id: string, enabled: boolean): P {
+  if (!enabled || !p.book) return p;
+  const reward = claimableRewards(p.book).find((r) => r.id === id);
+  if (!reward) return p;
+  const book: BookState =
+    id === WELCOME_ID
+      ? {
+          ...p.book,
+          gift: { ...p.book.gift!, claimed: true },
+          claimed: [...new Set([...p.book.claimed, WELCOME_ID])].sort(),
+        }
+      : { ...p.book, claimed: [...p.book.claimed, id].sort() };
+  return { ...p, coins: p.coins + reward.coins, book };
+}
+
+// ---------------------------------------------------------------- nível e título
+
+/** Faixas de título (aprovadas na v2.1; todas alcançáveis nos três idiomas). */
+export const READER_TITLES = [0, 50, 150, 300, 450, 650, 850, 1000] as const;
+export interface ReaderLevel {
+  level: number;
+  /** Índice do título (0 = Aprendiz … 7 = Lenda do Grande Livro). */
+  title: number;
+  /** Palavras no nível atual e quantas o nível tem (50). */
+  into: number;
+  size: number;
+  /** Palavras que faltam para o próximo nível. */
+  missing: number;
+}
+/** Nível do leitor: começa em 1 e sobe a cada 50 palavras do idioma. */
+export function readerLevel(count: number): ReaderLevel {
+  const n = Math.max(0, Math.floor(count));
+  let title = 0;
+  READER_TITLES.forEach((min, i) => n >= min && (title = i));
+  return {
+    level: Math.floor(n / 50) + 1,
+    title,
+    into: n % 50,
+    size: 50,
+    missing: 50 - (n % 50),
+  };
+}

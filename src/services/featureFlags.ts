@@ -22,3 +22,23 @@ export function builderEnabled(): boolean {
   if (import.meta.env.VITE_BUILDER_TEST === "1") return true;
   return contentFlags().builder ?? BUILDER_DEFAULT;
 }
+
+/**
+ * Grande Livro das Palavras: DESLIGADO de fábrica até o lançamento aprovado pelo dono. Desligado,
+ * o livro continua registrando em silêncio (nada se perde), mas some da interface e nada é pago;
+ * religar mostra tudo de volta, com o que foi alcançado no período "a resgatar". Liga pelo
+ * conteúdo (`flags.book: true`) ou, num aparelho de teste, `localStorage["wordquest.book"]` = "1".
+ */
+export const BOOK_DEFAULT = false;
+const BOOK_KEY = "wordquest.book";
+
+export function bookEnabled(): boolean {
+  try {
+    const local = localStorage.getItem(BOOK_KEY);
+    if (local === "1") return true;
+    if (local === "0") return false;
+  } catch {
+    /* sem localStorage: segue para o conteúdo */
+  }
+  return contentFlags().book ?? BOOK_DEFAULT;
+}

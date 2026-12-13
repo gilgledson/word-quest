@@ -17,7 +17,7 @@ export interface GameContent {
   catalog: Catalog;
   cast: Cast;
   /** Liga ou desliga módulos sem publicar app novo (ver services/featureFlags). */
-  flags?: { builder?: boolean };
+  flags?: { builder?: boolean; book?: boolean };
 }
 export const CONTENT_SCHEMA = 1;
 /** Imagens de fora do app só deste servidor (Firebase Hosting do projeto). */
