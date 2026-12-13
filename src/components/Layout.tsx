@@ -39,6 +39,7 @@ import { claimableCount } from "../game/achievements";
 import { shellT as t } from "../i18n/screens";
 import { logoSrc } from "../i18n";
 import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
+import { StreakButton, StreakHost } from "../features/Streak";
 import { TemaIABanner } from "../features/TemaIAPage";
 import { PremiumHost } from "../features/Premium";
 import { useKeyboardOpen } from "./useKeyboardOpen";
@@ -50,6 +51,7 @@ export function Wallet() {
     // Só as moedas: as estrelas saíram do topo para sobrar espaço para o logo (elas continuam no
     // Perfil e no mapa).
     <div className="wallet">
+      <StreakButton />
       <span className="wallet-coins">
         <CoinIcon />
         {p.coins}
@@ -234,6 +236,7 @@ export function Layout() {
         <CoinPacksHost />
         <PremiumHost />
       </motion.main>
+      <StreakHost />
       {!playing && !map && (
         <>
           <footer>
