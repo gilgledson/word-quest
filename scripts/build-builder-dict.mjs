@@ -28,13 +28,29 @@ const root = path.resolve(
   path.dirname(new URL(import.meta.url).pathname),
   "..",
 );
+/** Palavras de 2 (e, no pt/es, de 3) letras aceitas: só as da lista curada. */
+const SHORT = Object.fromEntries(
+  Object.entries(
+    JSON.parse(
+      fs.readFileSync(
+        path.join(root, "scripts", "data", "builder-curtas.json"),
+        "utf8",
+      ),
+    )[lang] ?? {},
+  ).map(([len, list]) => [
+    Number(len),
+    new Set(String(list).split(/\s+/).filter(Boolean)),
+  ]),
+);
 const words = fs
   .readFileSync(input, "utf8")
   .split(/\r?\n/)
   .map((w) => w.trim())
   .filter((w) => /^[A-ZÑ]{2,15}$/.test(w))
   // sem vogal não é palavra de jogo (siglas e unidades como "KM", "CM")
-  .filter((w) => /[AEIOU]/.test(w) || (lang === "en" && /Y/.test(w)));
+  .filter((w) => /[AEIOU]/.test(w) || (lang === "en" && /Y/.test(w)))
+  // palavras curtas: só as da lista curada (scripts/data/builder-curtas.json)
+  .filter((w) => !SHORT[w.length] || SHORT[w.length].has(w));
 const sorted = [...new Set(words)].sort();
 const started = Date.now();
 const data = buildDawg(sorted);

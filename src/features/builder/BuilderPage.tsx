@@ -86,8 +86,9 @@ export function BuilderRoute() {
   const { key: raw = "" } = useParams();
   const key = decodeURIComponent(raw);
   const lang = currentLang() as BuilderLang;
-  const game = usePlayer((s) => s.player.builderGames?.[key]);
-  const { status, retry } = useBuilderDictionary(lang, game?.state.dictVersion);
+  // Partida local: sempre o dicionário mais novo (correções valem na hora, inclusive para
+  // perceber o fim da partida). Só o duelo online fica preso à versão com que começou.
+  const { status, retry } = useBuilderDictionary(lang);
   const gate = useTutorialGate();
   if (!builderEnabled()) return <Navigate to="/" replace />;
   // primeira vez: tutorial antes da partida (a partida do próprio tutorial não é desviada)
@@ -458,6 +459,13 @@ export function MatchView({
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.rev, mine]);
+
+  // --- dicionário mais novo numa partida local já começada: passa a valer a partir daqui ---
+  useEffect(() => {
+    if (online || s.dictVersion === dict.version) return;
+    save({ ...game, state: { ...s, dictVersion: dict.version } });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dict.version]);
 
   // --- fim antecipado: ao reabrir (prova estrutural) e, a cada vez, a busca de jogadas com as mãos
   // e as letras que sobram, no

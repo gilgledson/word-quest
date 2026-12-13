@@ -120,3 +120,69 @@ describe("dicionário do jogador (es / en)", () => {
       expect(en.has(w), w).toBe(true);
   });
 });
+
+describe("palavras curtas estranhas não valem (fim da partida)", () => {
+  const full = realDict("pt");
+  it.skipIf(!full)("2 e 3 letras só da lista curada", () => {
+    for (const w of [
+      "ID",
+      "IN",
+      "NE",
+      "AB",
+      "AZ",
+      "IIA",
+      "CSI",
+      "DPI",
+      "AIE",
+      "BRO",
+    ])
+      expect(full!.has(w), w).toBe(false);
+    for (const w of ["DE", "NO", "UM", "PÉ", "VÓ", "MÃE", "SOL", "VOU", "TEM"])
+      expect(full!.has(w), w).toBe(true);
+  });
+
+  it.skipIf(!full)(
+    "tabuleiro real do moto g14 (13/12): só sobravam DE+ID e NE+IN → agora termina",
+    async () => {
+      const { nobodyCanPlay } = await import("../../game/builder/endgame");
+      const { cellKey } = await import("../../game/builder/board");
+      const { letterPoints } = await import("../../game/builder/config");
+      const rows = [
+        ".......",
+        "....T..",
+        "...SE..",
+        "..FOI..",
+        ".MOLAS.",
+        "IA...E.",
+        ".E.CURA",
+      ];
+      const s = createGame(
+        makeConfig("rapida", { lang: "pt" }),
+        "moto",
+        full!.version,
+      );
+      let n = 0;
+      const T = (letter: string) => ({
+        id: `m${n++}`,
+        letter,
+        points: letterPoints("pt", letter),
+      });
+      s.board.tiles = {};
+      rows.forEach((line, r) =>
+        [...line].forEach(
+          (ch, c) => ch !== "." && (s.board.tiles[cellKey(r, c)] = T(ch)),
+        ),
+      );
+      s.racks = [[..."NDGP"].map(T), [T("B")]];
+      s.bag = [];
+      s.finalPhase = true;
+      expect(nobodyCanPlay(s, full!, 1500)).toBe(true);
+      const r = pass(s, 0, {
+        dict: full!,
+        nobodyCanPlay: (x) => nobodyCanPlay(x, full!, 1500),
+      });
+      expect(r.ok && r.state.status).toBe("finished");
+      expect(r.ok && r.state.endReason).toBe("no_moves");
+    },
+  );
+});
