@@ -4,7 +4,7 @@ const calls: string[] = [];
 let initialize: (id: string, ok: () => void) => void = () => {};
 
 vi.mock("@capacitor/core", () => ({
-  Capacitor: { getPlatform: () => "android" },
+  Capacitor: { getPlatform: () => "android", isNativePlatform: () => false },
   registerPlugin: () => ({
     screen: ({ name }: { name: string }) => (
       calls.push(`screen:${name}`),
@@ -43,6 +43,26 @@ describe("Clarity: telas sem abrir páginas novas", () => {
       "event:tela_home",
       "event:tela_loja",
       "event:tela_tutorial_1_palavra",
+    ]);
+  });
+
+  it("marcos do funil de compra também vão ao Clarity; eventos comuns não", async () => {
+    const { startClarity } = await import("../services/clarity");
+    const { track } = await import("../services/telemetry");
+    initialize = (_id, ok) => ok();
+    startClarity({});
+    calls.length = 0;
+    track("coins_packs_open", { source: "loja" });
+    track("coins_purchase_start", { product: "moedas_400" });
+    track("coins_purchase_cancel", { reason: "user" });
+    track("plus_paywall_shown", { source: "loja" });
+    track("coins_flow", { delta: 30 });
+    track("screen_view");
+    expect(calls).toEqual([
+      "event:coins_packs_open",
+      "event:coins_purchase_start",
+      "event:coins_purchase_cancel",
+      "event:plus_paywall_shown",
     ]);
   });
 });
