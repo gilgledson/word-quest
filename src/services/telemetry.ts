@@ -43,6 +43,19 @@ const CLARITY_EVENTS = new Set([
   "tutorial_word_done",
   "tutorial_skipped",
   "tutorial_complete",
+  // Funil de compra: a janela da Play não aparece na gravação, então estes marcos dizem onde filtrar.
+  "coins_packs_open",
+  "coins_purchase_start",
+  "coins_purchase_cancel",
+  "coins_purchase_fail",
+  "coins_purchased",
+  "starter_offer_shown",
+  "plus_paywall_shown",
+  "plus_purchase_start",
+  "plus_purchase_cancel",
+  "plus_purchase_fail",
+  "plus_purchased",
+  "noads_purchased",
 ]);
 
 /**
