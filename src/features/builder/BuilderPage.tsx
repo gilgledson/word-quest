@@ -75,7 +75,12 @@ import {
   settleGame,
   settlementOf,
 } from "./localGames";
-import { tutorialBotMove, tutorialGame, tutorialTarget } from "./tutorial";
+import {
+  tutorialBotMove,
+  tutorialGame,
+  tutorialTarget,
+  tutorialWords,
+} from "./tutorial";
 import { useBuilderDictionary } from "./useBuilderDictionary";
 import { DictionaryGate } from "./DictionaryGate";
 import { afterTutorial, useTutorialGate } from "./tutorialGate";
@@ -574,7 +579,7 @@ export function MatchView({
     : "";
   const tutText = tutorial
     ? step <= 1
-      ? `${BT.tut1} ${BT.tut1b}`
+      ? `${BT.tut1} ${BT.tut1b(tutorialWords(lang)[0])}`
       : step === 2
         ? BT.tut2
         : step === 3
@@ -664,7 +669,7 @@ export function MatchView({
           <VersusPanel
             player={{
               face: avatarOf(player.avatar),
-              name: player.name || "Você",
+              name: player.name || MT.you,
               score: s.scores[me],
               mood: "neutral",
               moodKey: 0,
@@ -846,7 +851,7 @@ export function MatchView({
         <ResultSheet
           key={`${gameKey}:${s.rev}`}
           result={result}
-          playerName={player.name.trim() || "Você"}
+          playerName={player.name.trim() || MT.you}
           playerFace={avatarOf(player.avatar)}
           rival={solo ? { ...rival, name: BT.solo } : rival}
           mood="neutral"
