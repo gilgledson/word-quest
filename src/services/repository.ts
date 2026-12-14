@@ -2,6 +2,7 @@ import type { PremiumState } from "../game/premium";
 import type { MasteryState } from "../game/mastery";
 import type { RivalBook } from "../game/rivals";
 import type { TowerState } from "../game/tower";
+import type { BookState } from "../game/book";
 import Dexie, { type Table } from "dexie";
 import type { BotLevel, Session } from "../game/crossword-engine";
 import { defaultName } from "../game/avatars";
@@ -69,6 +70,11 @@ export interface Player {
   chestsOpened: number;
   /** Palavras descobertas pelo jogador em cada fase (ids); a fase refeita não conta de novo. */
   wordsFound: Record<string, string[]>;
+  /**
+   * Grande Livro das Palavras (game/book.ts): palavras únicas por idioma da Aventura, do Diário e
+   * da Torre, com marcos alcançados e resgatados. Independente de `wordsFound`.
+   */
+  book?: BookState;
   /** Quando o jogo pediu avaliação na loja (ISO), do mais antigo ao mais novo. */
   reviewAsks?: string[];
   /** Quando a tela inicial pediu sugestões (ISO), do mais antigo ao mais novo (ver services/feedback). */

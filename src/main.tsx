@@ -235,7 +235,11 @@ function App() {
   const { ready, hydrate, player } = usePlayer();
   useEffect(() => {
     // O conteúdo baixado (fases, rivais, mapas) entra antes do progresso e da primeira tela.
-    void startContent().then(hydrate);
+    void startContent()
+      .then(hydrate)
+      .then(() => import("./services/bookSync"))
+      .then((m) => m.syncBook())
+      .catch(() => {});
   }, [hydrate]);
   useEffect(() => {
     if (!ready) return;

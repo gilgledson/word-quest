@@ -9,6 +9,14 @@ import {
 import { mergeRewarded } from "./rewarded";
 import { mergeStats, type BuilderStats } from "./builder/progress";
 import { mergeTower } from "./tower";
+import {
+  BOOK_LANGS,
+  mergeBook,
+  parseBook,
+  refreshEarned,
+  type BookState,
+} from "./book";
+import { bookCatalog } from "./bookCatalog";
 import { mergeStreak, type StreakState } from "./streak";
 import { normalizeStarterHints, STARTER_HINTS } from "./starterHints";
 
@@ -54,6 +62,8 @@ export interface CloudSave {
   offerUntil?: number;
   /** Torre das Palavras: o maior andar vencido. */
   towerBest?: number;
+  /** Grande Livro das Palavras (game/book.ts). */
+  book?: BookState;
   /** Sequência de dias (trocar de aparelho não zera a sequência). */
   streak?: StreakState;
   /** Dicas de boas-vindas já usadas (só sobe: trocar de aparelho não devolve dicas). */
@@ -100,6 +110,7 @@ export function toCloud(p: Player): CloudSave {
     ...(p.offerUntil ? { offerUntil: p.offerUntil } : {}),
     ...(p.tower?.best ? { towerBest: p.tower.best } : {}),
     ...(p.streak ? { streak: p.streak } : {}),
+    ...(p.book ? { book: p.book } : {}),
   };
 }
 
@@ -155,6 +166,8 @@ export function parseCloud(text: string | null | undefined) {
   if (typeof raw.offerUntil === "number" && raw.offerUntil > 0)
     save.offerUntil = raw.offerUntil;
   if (count(raw.towerBest) > 0) save.towerBest = count(raw.towerBest);
+  const book = parseBook(raw.book);
+  if (book) save.book = book;
   if (
     isRecord(raw.streak) &&
     typeof raw.streak.last === "string" &&
@@ -352,7 +365,19 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
     ...(local.streak || cloud.streak
       ? { streak: mergeStreak(local.streak, cloud.streak) }
       : {}),
+    // Grande Livro: união por idioma e palavra (fica a primeira descoberta conhecida); depois,
+    // os marcos que só a soma dos dois aparelhos alcança passam a "a resgatar".
+    ...(local.book || cloud.book
+      ? { book: refreshAllEarned(mergeBook(local.book, cloud.book)) }
+      : {}),
   });
+}
+
+/** Marcos alcançados em todos os idiomas com catálogo carregado. */
+function refreshAllEarned(book: BookState | undefined) {
+  let b = book;
+  for (const l of BOOK_LANGS) b = refreshEarned(b, bookCatalog(l));
+  return b;
 }
 
 const maxStars = (
