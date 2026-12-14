@@ -454,7 +454,10 @@ export function finalizeMigration(
 
 /** Moedas de cada marco (valores aprovados na v2.1; ids estáveis, nunca reaproveitados). */
 export const BOOK_COINS = {
-  count: { 5: 10, 10: 20, 25: 20, 50: 20, 75: 20, 100: 50 } as Record<number, number>,
+  count: { 5: 10, 10: 20, 25: 20, 50: 20, 75: 20, 100: 50 } as Record<
+    number,
+    number
+  >,
   /** Cada 25 depois de 100. */
   countAfter100: 20,
   collection: 100,
@@ -512,7 +515,12 @@ export function claimableRewards(book: BookState | undefined): BookReward[] {
     .map((id) => bookReward(id, book))
     .filter((r): r is BookReward => !!r);
   if (book.gift && !book.gift.claimed && book.gift.coins > 0)
-    out.unshift({ id: WELCOME_ID, kind: "welcome", value: "", coins: book.gift.coins });
+    out.unshift({
+      id: WELCOME_ID,
+      kind: "welcome",
+      value: "",
+      coins: book.gift.coins,
+    });
   return out;
 }
 
@@ -521,9 +529,11 @@ export function claimableRewards(book: BookState | undefined): BookReward[] {
  * instância: clique duplo, render duplo ou app fechado no meio pagam no máximo uma vez). Com o
  * livro desligado (`enabled` = false) não paga nada. Devolve o jogador (o mesmo, se nada mudou).
  */
-export function claimBookReward<
-  P extends { coins: number; book?: BookState },
->(p: P, id: string, enabled: boolean): P {
+export function claimBookReward<P extends { coins: number; book?: BookState }>(
+  p: P,
+  id: string,
+  enabled: boolean,
+): P {
   if (!enabled || !p.book) return p;
   const reward = claimableRewards(p.book).find((r) => r.id === id);
   if (!reward) return p;
@@ -598,7 +608,7 @@ export function bookStats(
     total: 0,
     completed: earned.has(`${cat.lang}:c:${id}`),
   }));
-  for (const [, [c]] of Object.entries(cat.words)) cols[c] && cols[c].total++;
+  for (const [, [c]] of Object.entries(cat.words)) if (cols[c]) cols[c].total++;
   let found = 0;
   let epic = 0;
   let legendary = 0;
@@ -648,8 +658,11 @@ export function nextBookGoal(
     .filter((c) => !c.completed && c.found < c.total)
     .map((c) => ({ c, remaining: c.total - c.found }))
     .filter(({ c, remaining }) => remaining <= 5 || c.found / c.total >= 0.8)
-    .sort((a, b) => a.remaining - b.remaining || a.c.id.localeCompare(b.c.id))[0];
-  if (near) return { kind: "c", collection: near.c.id, remaining: near.remaining };
+    .sort(
+      (a, b) => a.remaining - b.remaining || a.c.id.localeCompare(b.c.id),
+    )[0];
+  if (near)
+    return { kind: "c", collection: near.c.id, remaining: near.remaining };
   const lv = readerLevel(s.found);
   return { kind: "level", remaining: lv.missing, level: lv.level + 1 };
 }

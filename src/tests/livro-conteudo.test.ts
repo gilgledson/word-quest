@@ -31,9 +31,14 @@ it("app novo monta o livro da parte e valida", () => {
 });
 
 it("livro malformado reprova o conteúdo (a publicação para)", () => {
-  const bad = { ...withBook, book: { ...ptBook, words: { casa: [0, 0, "x"] } } };
+  const bad = {
+    ...withBook,
+    book: { ...ptBook, words: { casa: [0, 0, "x"] } },
+  };
   expect(validateContent(bad)).toContain("livro: casa inválida");
-  expect(validateContent({ ...withBook, book: { v: 2 } })).toEqual(["livro: formato desconhecido"]);
+  expect(validateContent({ ...withBook, book: { v: 2 } })).toEqual([
+    "livro: formato desconhecido",
+  ]);
 });
 
 it("conteúdo sem livro continua igual", () => {

@@ -5,3 +5,5 @@ src/data/builder/
 src/game/bancoTema/
 functions/bancoTema/
 functions/gradeTema.js
+# Catálogo do Grande Livro (gerado por scripts/livro-palavras.mjs)
+src/data/livro/

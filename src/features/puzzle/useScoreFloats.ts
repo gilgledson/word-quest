@@ -6,7 +6,8 @@ export interface ScoreFloat {
   text: string;
   x: number;
   y: number;
-  kind: "p" | "ai" | "penalty" | "mult" | "book" | "book epic" | "book legendary";
+  kind:
+    "p" | "ai" | "penalty" | "mult" | "book" | "book epic" | "book legendary";
 }
 /** Selo "Palavra completa! +N" no meio da grade (docs/referencias/pontos-palavra-chatgpt.png). */
 export interface WordBurst {
