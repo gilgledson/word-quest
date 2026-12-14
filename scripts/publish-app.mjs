@@ -87,8 +87,12 @@ try {
 }
 // Versão nova da loja em revisão: quem ainda está na anterior continua recebendo as atualizações
 // (o código novo precisa funcionar nas duas; um plugin nativo novo é usado só se existir).
+// Versões da loja que nunca entraram na lista (o main pulou de versão antes de elas irem à loja) e
+// têm jogadores (14/12/2026): o código ao vivo já roda nas vizinhas (6.0, 6.2, 6.5, 6.8).
+const MISSED_NATIVES = ["6.1", "6.6", "6.7"];
 if (!option("native") && live?.natives)
   natives = [...new Set([...live.natives, nativeVersion])];
+if (!option("native")) natives = [...new Set([...natives, ...MISSED_NATIVES])];
 
 // 3. Copia para o Hosting e monta a lista de arquivos com sha256.
 const target = path.join(appDir, version);

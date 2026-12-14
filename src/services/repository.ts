@@ -108,6 +108,10 @@ export interface Player {
   premium?: PremiumState;
   /** Dia (AAAA-MM-DD) em que o Plus foi oferecido depois de um vídeo de tela cheia (1 vez por dia). */
   plusNudge?: string;
+  /** Última versão antiga da loja (anterior à 7.3) em que o jogador foi visto (game/updateReward). */
+  oldNative?: string;
+  /** Já ganhou as moedas por atualizar o app da loja. */
+  updateRewarded?: boolean;
   /** Quantas vezes o app foi aberto (contado a partir da versão com o Plus). */
   appOpens?: number;
   /** O convite do Plus da 2ª abertura do jogo já apareceu (uma vez só). */

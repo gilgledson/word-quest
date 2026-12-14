@@ -115,6 +115,7 @@ import {
 } from "../game/builder/adventure";
 import { HomeVideo } from "./HomeCards";
 import { FirstHome, newcomer } from "./FirstHome";
+import { UpdateCard, UpdateRewardFlow } from "./UpdateNudge";
 import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
@@ -146,6 +147,8 @@ export function Home() {
     <>
       {/* O título fica só para leitores de tela: a arte do mundo já abre a tela. */}
       <h1 className="sr-only">{wins ? homeT.titleGoing : homeT.titleStart}</h1>
+      {/* Versão da loja antiga (sem Appodeal): convite para atualizar, com prêmio. */}
+      <UpdateCard />
       {/* Um botão principal por vez: quem ainda não venceu fase começa pela Aventura (o tutorial
           está na fase 1); depois, o duelo online, que é o que o jogo quer popularizar. */}
       {!wins && <WorldCard primary />}
@@ -156,6 +159,7 @@ export function Home() {
       {/* Vídeo premiado: banner abaixo do mundo quando cabe; senão, botão flutuante. */}
       <HomeVideo />
       <DailyRewardFlow />
+      <UpdateRewardFlow />
       <LeagueResultFlow />
       <SeasonGiftFlow />
       <FeedbackFlow />
