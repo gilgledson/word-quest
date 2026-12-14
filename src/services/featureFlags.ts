@@ -24,12 +24,12 @@ export function builderEnabled(): boolean {
 }
 
 /**
- * Grande Livro das Palavras: DESLIGADO de fábrica até o lançamento aprovado pelo dono. Desligado,
+ * Grande Livro das Palavras: LIGADO de fábrica desde o lançamento (7.6). Desligado pelo conteúdo,
  * o livro continua registrando em silêncio (nada se perde), mas some da interface e nada é pago;
  * religar mostra tudo de volta, com o que foi alcançado no período "a resgatar". Liga pelo
  * conteúdo (`flags.book: true`) ou, num aparelho de teste, `localStorage["wordquest.book"]` = "1".
  */
-export const BOOK_DEFAULT = false;
+export const BOOK_DEFAULT = true;
 const BOOK_KEY = "wordquest.book";
 
 export function bookEnabled(): boolean {
