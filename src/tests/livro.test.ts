@@ -2,6 +2,11 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   bookDay,
   bookKey,
+  bookReward,
+  claimBookReward,
+  claimableRewards,
+  readerLevel,
+  READER_TITLES,
   bookMode,
   canonical,
   countMilestones,
@@ -19,6 +24,8 @@ import {
   type BookState,
 } from "../game/book";
 import { setBookCatalog } from "../game/bookCatalog";
+import { bookT } from "../i18n/book";
+import { setLang } from "../i18n";
 import { levels } from "../data/catalog";
 import {
   positions,
@@ -341,4 +348,83 @@ describe("catálogo gerado", () => {
       const share = (r: number) => Object.values(catalog.words).filter((w) => w[1] === r).length / n;
       [0.45, 0.3, 0.15, 0.07, 0.03].forEach((t, r) => expect(Math.abs(share(r) - t)).toBeLessThan(0.06));
     });
+});
+
+describe("economia", () => {
+  const done = { adv: 1, tower: 1 } as const;
+  const withBook = (book: Partial<BookState>, coins = 100) => ({
+    coins,
+    book: { ...emptyBook(), migrated: done, ...book } as BookState,
+  });
+  it("valores dos marcos", () => {
+    expect([5, 10, 25, 50, 75, 100, 125, 150].map((n) => bookReward(`pt:m:${n}`)?.coins)).toEqual([10, 20, 20, 20, 20, 50, 20, 20]);
+    expect(bookReward("pt:m:110")).toBeUndefined();
+    expect(bookReward("es:c:animals")?.coins).toBe(100);
+    expect(bookReward("en:first:epic")?.coins).toBe(30);
+    expect(bookReward("en:first:legendary")?.coins).toBe(60);
+  });
+  it("resgatar paga uma vez; clique repetido não paga de novo", () => {
+    let p = withBook({ earned: ["pt:m:5", "pt:m:10"] });
+    p = claimBookReward(p, "pt:m:5", true);
+    p = claimBookReward(p, "pt:m:5", true);
+    expect(p.coins).toBe(110);
+    expect(claimableRewards(p.book).map((r) => r.id)).toEqual(["pt:m:10"]);
+  });
+  it("livro desligado não paga; migração pendente não libera nada", () => {
+    const p = withBook({ earned: ["pt:m:5"] });
+    expect(claimBookReward(p, "pt:m:5", false)).toBe(p);
+    const pending = withBook({ earned: ["pt:m:5"], migrated: { adv: 1 } });
+    expect(claimableRewards(pending.book)).toEqual([]);
+    expect(claimBookReward(pending, "pt:m:5", true)).toBe(pending);
+  });
+  it("presente: aparece uma vez, paga o valor gravado e congela", () => {
+    let p = withBook({ gift: { coins: 120, covers: { pt: 300 } } });
+    expect(claimableRewards(p.book)[0]).toMatchObject({ id: "welcome", coins: 120 });
+    p = claimBookReward(p, "welcome", true);
+    p = claimBookReward(p, "welcome", true);
+    expect(p.coins).toBe(220);
+    expect(p.book.gift).toEqual({ coins: 120, covers: { pt: 300 }, claimed: true });
+    // Merge com um aparelho que calculou outro valor e não resgatou: fica o pago.
+    const other = withBook({ gift: { coins: 200, covers: { pt: 500 } } }).book;
+    expect(mergeBook(p.book, other)!.gift!.coins).toBe(120);
+    expect(claimableRewards(mergeBook(p.book, other))).toEqual([]);
+  });
+  it("marco coberto pelo presente não aparece para resgate", () => {
+    const keys = Object.keys(many(40));
+    const c = cat("pt", many(40));
+    let b = recordBookWords(undefined, "pt", keys.slice(0, 30), "a:vila-1", 0).book;
+    b = refreshEarned(finalizeMigration({ ...b, migrated: done }, { pt: c }), c)!;
+    expect(claimableRewards(b).map((r) => r.id)).toEqual(["welcome"]);
+  });
+  it("nível começa em 1, sobe a cada 50; títulos por faixa", () => {
+    expect(readerLevel(0)).toMatchObject({ level: 1, title: 0, missing: 50 });
+    expect(readerLevel(49)).toMatchObject({ level: 1, title: 0, missing: 1 });
+    expect(readerLevel(50)).toMatchObject({ level: 2, title: 1, into: 0 });
+    expect(readerLevel(300).title).toBe(3);
+    expect(readerLevel(999).title).toBe(6);
+    expect(readerLevel(1000).title).toBe(7);
+    // Todos os títulos alcançáveis em todos os idiomas.
+    for (const c of [ptCatalog, esCatalog, enCatalog])
+      expect(Object.keys((c as unknown as BookCatalog).words).length).toBeGreaterThanOrEqual(READER_TITLES[7]);
+  });
+  it("textos dos títulos e coleções existem nos três idiomas", () => {
+    for (const l of ["pt", "en", "es"] as const) {
+      setLang(l);
+      expect(bookT.readerTitles).toHaveLength(READER_TITLES.length);
+      expect(bookT.rarities).toHaveLength(5);
+      for (const c of (ptCatalog as unknown as BookCatalog).collections)
+        expect(bookT.collections[c], `${l}:${c}`).toBeTruthy();
+    }
+    setLang("pt");
+  });
+});
+
+describe("flag", () => {
+  afterEach(() => localStorage.removeItem("wordquest.book"));
+  it("desligado de fábrica; liga no aparelho de teste", async () => {
+    const { bookEnabled } = await import("../services/featureFlags");
+    expect(bookEnabled()).toBe(false);
+    localStorage.setItem("wordquest.book", "1");
+    expect(bookEnabled()).toBe(true);
+  });
 });
