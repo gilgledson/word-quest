@@ -117,6 +117,12 @@ describe("tela da partida", () => {
     expect(g.state.bag).toHaveLength(6);
     expect(g.state.turn).toBe(1);
     expect(g.tutorialStep).toBe(2);
+    // como nas Palavras Cruzadas: as peças do jogador em azul; a letra do centro sem dono
+    expect(g.state.board.tiles["3,2"].by).toBe(0);
+    expect(g.state.board.tiles["3,3"].by).toBeUndefined();
+    expect(cell(3, 2).classList.contains("owner-p")).toBe(true);
+    expect(cell(3, 2).getAttribute("aria-label")).toContain("C, sua");
+    expect(cell(3, 3).classList.contains("owner-p")).toBe(false);
   });
 
   it("tocar na letra posta devolve à mão sem gastar a vez; sem peça posta o botão do meio é Passar", () => {

@@ -207,7 +207,10 @@ export function play(
   const used = new Set(placements.map((p) => p.tileId));
   const rack = s.racks[player];
   for (const p of placements)
-    s.board.tiles[cellKey(p.row, p.col)] = rack.find((t) => t.id === p.tileId) ;
+    s.board.tiles[cellKey(p.row, p.col)] = {
+      ...rack.find((t) => t.id === p.tileId) ,
+      by: player,
+    };
   const kept = rack.filter((t) => !used.has(t.id));
   const need = s.config.rackSize - kept.length;
   let { drawn, bag } = draw(s.bag, need);

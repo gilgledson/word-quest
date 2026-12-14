@@ -771,6 +771,7 @@ export function MatchView({
       <div className="board-card wb-card" data-board={boardId}>
         <BuilderBoard
           board={s.board}
+          me={me}
           pending={pendingByCell}
           lastCells={mine && last?.cells ? last.cells : []}
           validCells={validCells}

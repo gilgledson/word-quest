@@ -7,6 +7,8 @@ import { BT } from "../../i18n/builder";
 
 interface Props {
   board: Board;
+  /** Índice do jogador desta tela: as peças dele em azul, as do rival em roxo (como nas Cruzadas). */
+  me?: number;
   /** Peças da jogada em montagem, por casa. */
   pending: Record<string, Tile>;
   /** Casas da última jogada do adversário. */
@@ -39,6 +41,7 @@ const FRAME_EDGE = 24;
  */
 export function BuilderBoard({
   board,
+  me,
   pending,
   lastCells,
   validCells,
@@ -94,6 +97,11 @@ export function BuilderBoard({
       const cls = [
         "cell letter",
         fixed ? "correct" : "",
+        fixed?.by !== undefined && me !== undefined
+          ? fixed.by === me
+            ? "owner-p"
+            : "owner-ai"
+          : "",
         mineTile ? "pending" : "",
         prem ? `mult mult-${prem[0]}${tile ? " filled" : ""}` : "",
         fixed && lastCells.includes(k) ? "last-bot" : "",
@@ -108,7 +116,17 @@ export function BuilderBoard({
       ]
         .filter(Boolean)
         .join(" ");
-      const what = tile ? tile.letter : prem ? BT.premium[prem] : BT.empty;
+      const owner =
+        fixed?.by === undefined || me === undefined
+          ? ""
+          : fixed.by === me
+            ? `, ${BT.pieceMine}`
+            : `, ${BT.pieceRival}`;
+      const what = tile
+        ? tile.letter + owner
+        : prem
+          ? BT.premium[prem]
+          : BT.empty;
       cells.push(
         <button
           key={k}

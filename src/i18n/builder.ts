@@ -92,6 +92,8 @@ export const BT = texts({
     cell: (r: number, c: number, what: string) =>
       `Linha ${r}, coluna ${c}: ${what}`,
     empty: "vazia",
+    pieceMine: "sua",
+    pieceRival: "do rival",
     premium: {
       "2L": "letra vale 2×",
       "3L": "letra vale 3×",
@@ -261,6 +263,8 @@ export const BT = texts({
     cell: (r: number, c: number, what: string) =>
       `Row ${r}, column ${c}: ${what}`,
     empty: "empty",
+    pieceMine: "yours",
+    pieceRival: "rival's",
     premium: {
       "2L": "double letter",
       "3L": "triple letter",
@@ -424,6 +428,8 @@ export const BT = texts({
     cell: (r: number, c: number, what: string) =>
       `Fila ${r}, columna ${c}: ${what}`,
     empty: "vacía",
+    pieceMine: "tuya",
+    pieceRival: "del rival",
     premium: {
       "2L": "letra vale 2×",
       "3L": "letra vale 3×",
