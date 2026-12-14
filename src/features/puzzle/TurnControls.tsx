@@ -36,6 +36,8 @@ interface Props {
   /** Mostra o botão redondo "Loja" ao lado do banco (fora do tutorial): compra e usa itens. */
   showItems?: boolean;
   onItems?: () => void;
+  /** Botão do Grande Livro à esquerda do banco (partidas que contam para o livro). */
+  book?: ReactNode;
   /** Tutorial: ✓ desligado até a palavra guiada ficar inteira. */
   confirmLocked?: boolean;
   /** Tutorial: Trocar e Dica desligados durante a jogada guiada. */
@@ -82,6 +84,7 @@ export function TurnControls({
   assistTileLevel = "pulse",
   toolsLocked = false,
   chat,
+  book,
 }: Props) {
   const slots = useRackSlots(
     rack.map((t) => t.id),
@@ -96,9 +99,10 @@ export function TurnControls({
   return (
     <>
       <div
-        className={`bank-row ${showItems || chat ? "with-shop" : ""} ${chat ? "with-chat" : ""}`}
+        className={`bank-row ${showItems || chat || book ? "with-shop" : ""} ${chat ? "with-chat" : ""}`}
       >
         {chat}
+        {!chat && book}
         <div className="letter-bank" role="group" aria-label={MT.rackLetters}>
           {slots.map((id, slot) => {
             const t = id ? byId.get(id) : undefined;

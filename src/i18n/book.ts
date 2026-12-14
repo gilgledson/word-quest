@@ -102,6 +102,14 @@ const pt = {
       ? `Falta 1 palavra para o nível ${level}.`
       : `Faltam ${n} palavras para o nível ${level}.`,
   claimed: (coins: number) => `+${coins} moedas no seu saldo!`,
+  /** Botão do livro na partida (ao lado do banco de letras) e a folha que ele abre. */
+  matchShort: "Livro",
+  matchLabel: (n: number) =>
+    n === 1
+      ? "Grande Livro: 1 palavra nova nesta partida"
+      : `Grande Livro: ${n} palavras novas nesta partida`,
+  matchTitle: "Descobertas desta partida",
+  matchEmpty: "Feche palavras inéditas para escrevê-las no livro.",
 };
 
 export const bookT = texts<typeof pt>({
@@ -194,6 +202,13 @@ export const bookT = texts<typeof pt>({
     goalLevel: (n, level) =>
       n === 1 ? `1 word to level ${level}.` : `${n} words to level ${level}.`,
     claimed: (coins) => `+${coins} coins added!`,
+    matchShort: "Book",
+    matchLabel: (n) =>
+      n === 1
+        ? "Great Book: 1 new word this match"
+        : `Great Book: ${n} new words this match`,
+    matchTitle: "Found this match",
+    matchEmpty: "Complete new words to write them in the book.",
   },
   es: {
     title: "Gran Libro de las Palabras",
@@ -296,5 +311,12 @@ export const bookT = texts<typeof pt>({
         ? `Falta 1 palabra para el nivel ${level}.`
         : `Faltan ${n} palabras para el nivel ${level}.`,
     claimed: (coins) => `¡+${coins} monedas en tu saldo!`,
+    matchShort: "Libro",
+    matchLabel: (n) =>
+      n === 1
+        ? "Gran Libro: 1 palabra nueva en esta partida"
+        : `Gran Libro: ${n} palabras nuevas en esta partida`,
+    matchTitle: "Descubiertas en esta partida",
+    matchEmpty: "Completa palabras nuevas para escribirlas en el libro.",
   },
 });
