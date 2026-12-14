@@ -18,6 +18,8 @@
 }
 .book-head {
   display: grid;
+  /* Coluna na largura toda: sem isso ela encolhia (~270px) e a capa e o nível ficavam à esquerda. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 6px;
   text-align: center;
