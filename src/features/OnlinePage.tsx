@@ -1565,7 +1565,11 @@ export function OnlineSearch() {
       ) : choice ? (
         <div className="search-choice">
           <p role="status">{T.nobodyOnlineText}</p>
-          <button type="button" className="button" onClick={choice.wait}>
+          <button
+            type="button"
+            className="button primary"
+            onClick={choice.wait}
+          >
             <Bell size={18} aria-hidden="true" /> {T.notifyWhenJoins}
           </button>
           <button
