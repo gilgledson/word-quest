@@ -38,9 +38,9 @@ describe("regra do vídeo a cada 3 partidas", () => {
     expect(next).toMatchObject({ date: "2026-12-03", duels: 1, shown: 0 });
   });
 
-  it("é hora a cada 3 partidas, até 4 por dia, com 3 min entre os vídeos", () => {
+  it("é hora a cada 3 partidas, sem limite prático por dia (teto 30), com 3 min entre os vídeos", () => {
     const NOW = 10_000_000;
-    expect(AD_BREAK).toMatchObject({ afterDuels: 3, maxPerDay: 4 });
+    expect(AD_BREAK).toMatchObject({ afterDuels: 3, maxPerDay: 30 });
     expect(adBreakDue(video({ duels: 2, since: 2 }), DAY, NOW)).toBe(false);
     expect(adBreakDue(video({ duels: 3, since: 3 }), DAY, NOW)).toBe(true);
     // Depois de um vídeo: mais 3 partidas e 3 minutos.
@@ -50,10 +50,13 @@ describe("regra do vídeo a cada 3 partidas", () => {
     s = countDuel(s, DAY);
     expect(adBreakDue(s, DAY, NOW + 60_000)).toBe(false);
     expect(adBreakDue(s, DAY, NOW + AD_BREAK.minGapMs)).toBe(true);
-    // Limite do dia.
+    // Quem joga muito continua vendo; só o teto de segurança para.
     expect(adBreakDue(video({ duels: 20, since: 3, shown: 4 }), DAY, NOW)).toBe(
-      false,
+      true,
     );
+    expect(
+      adBreakDue(video({ duels: 99, since: 3, shown: 30 }), DAY, NOW),
+    ).toBe(false);
     expect(adBreakDue(video({ duels: 4, since: 4 }), "2026-12-03")).toBe(false);
     expect(adBreakDue(undefined, DAY)).toBe(false);
   });
@@ -125,15 +128,15 @@ describe("vídeo ao sair do resultado", () => {
     expect(shows).toBe(2);
   });
 
-  it("para no 4º vídeo do dia", async () => {
+  it("para no teto de segurança do dia", async () => {
     let t = Date.now();
     vi.spyOn(Date, "now").mockImplementation(() => t);
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < AD_BREAK.maxPerDay * AD_BREAK.afterDuels + 6; i++) {
       noteDuelEnd();
       await playAdBreakIfDue();
       t += AD_BREAK.minGapMs;
     }
-    expect(shows).toBe(4);
+    expect(shows).toBe(AD_BREAK.maxPerDay);
   });
 
   it("se o vídeo falhar, tenta de novo na próxima saída", async () => {
@@ -262,7 +265,7 @@ describe("vídeo de tela cheia pronto a tempo", () => {
     expect(loads).toBe(2);
   });
 
-  it("sem carregar o próximo depois do 4º vídeo do dia", async () => {
+  it("sem carregar o próximo depois do último vídeo do dia", async () => {
     let t = Date.now();
     vi.spyOn(Date, "now").mockImplementation(() => t);
     setBreakDriver({
@@ -272,12 +275,12 @@ describe("vídeo de tela cheia pronto a tempo", () => {
       },
       show,
     });
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < AD_BREAK.maxPerDay * AD_BREAK.afterDuels + 3; i++) {
       noteDuelEnd();
       await playAdBreakIfDue();
       t += AD_BREAK.minGapMs;
     }
-    expect(shows).toBe(4);
-    expect(loads).toBe(4);
+    expect(shows).toBe(AD_BREAK.maxPerDay);
+    expect(loads).toBe(AD_BREAK.maxPerDay);
   });
 });
