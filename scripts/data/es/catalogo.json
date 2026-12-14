@@ -2489,7 +2489,7 @@
 {"palavra":"REPTIL","pista":"Animal escamoso","nivel":"facil","tipo":"animales","dica":"Animal de piel con escamas, como la serpiente."},
 {"palavra":"RES","pista":"Carne de vaca","nivel":"facil","tipo":"alimentos","dica":"Animal como la vaca o el buey, cuya carne se come."},
 {"palavra":"RESCATE","pista":"Acto de salvar","nivel":"facil","tipo":"oficios","dica":"Acción de salvar a alguien de un peligro."},
-{"palavra":"RESFRIO","pista":"Catarro","nivel":"facil","tipo":"cuerpo","dica":"Enfermedad leve con mocos y estornudos."},
+{"palavra":"RESFRIO","pista":"Gripe leve","nivel":"facil","tipo":"cuerpo","dica":"Enfermedad leve con tos y estornudos."},
 {"palavra":"RESPIRAR","pista":"Tomar aire","nivel":"facil","tipo":"cuerpo","dica":"Meter y sacar aire de los pulmones."},
 {"palavra":"RESPUESTA","pista":"Lo que contesta","nivel":"facil","tipo":"escuela","dica":"Lo que se dice al contestar una pregunta."},
 {"palavra":"RESTA","pista":"Operación de menos","nivel":"facil","tipo":"escuela","dica":"Operación que quita un número de otro."},

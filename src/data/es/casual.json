@@ -17146,9 +17146,9 @@
               "arrow": "down"
             },
             {
-              "id": "moco",
-              "clue": "Sale al sonarse",
-              "answer": "MOCO",
+              "id": "codo",
+              "clue": "Dobla el brazo",
+              "answer": "CODO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 6,
@@ -17267,9 +17267,9 @@
               "arrow": "right"
             },
             {
-              "id": "mano",
-              "clue": "Con ella agarras",
-              "answer": "MANO",
+              "id": "sano",
+              "clue": "Con salud",
+              "answer": "SANO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 2,
@@ -17344,9 +17344,9 @@
               "arrow": "right"
             },
             {
-              "id": "moco",
-              "clue": "Sale al sonarse",
-              "answer": "MOCO",
+              "id": "mano",
+              "clue": "Con ella agarras",
+              "answer": "MANO",
               "direction": "vertical",
               "startRow": 6,
               "startCol": 2,
@@ -17443,7 +17443,7 @@
             },
             {
               "id": "resfrio",
-              "clue": "Catarro",
+              "clue": "Gripe leve",
               "answer": "RESFRIO",
               "direction": "horizontal",
               "startRow": 2,
@@ -17573,9 +17573,9 @@
               "arrow": "right"
             },
             {
-              "id": "moco",
-              "clue": "Sale al sonarse",
-              "answer": "MOCO",
+              "id": "codo",
+              "clue": "Dobla el brazo",
+              "answer": "CODO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 7,
@@ -17671,9 +17671,9 @@
               "arrow": "right"
             },
             {
-              "id": "moco",
-              "clue": "Sale al sonarse",
-              "answer": "MOCO",
+              "id": "codo",
+              "clue": "Dobla el brazo",
+              "answer": "CODO",
               "direction": "vertical",
               "startRow": 6,
               "startCol": 2,
@@ -19323,9 +19323,9 @@
               "arrow": "right"
             },
             {
-              "id": "moco",
-              "clue": "Sale al sonarse",
-              "answer": "MOCO",
+              "id": "codo",
+              "clue": "Dobla el brazo",
+              "answer": "CODO",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 6,
@@ -19955,9 +19955,9 @@
               "arrow": "right"
             },
             {
-              "id": "moco",
-              "clue": "Sale al sonarse",
-              "answer": "MOCO",
+              "id": "beso",
+              "clue": "Toque de labios",
+              "answer": "BESO",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 0,

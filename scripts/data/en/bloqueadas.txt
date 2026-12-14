@@ -59,3 +59,12 @@ HATE
 SIN
 MM
 YE
+
+# Review of 14/12/2026: bodily fluids
+SNOT
+BOOGER
+PHLEGM
+VOMIT
+PUKE
+BARF
+DIARRHEA

@@ -6,12 +6,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { strip } from "./lib/lang.mjs";
+import { loadFilter } from "./lib/filtro.mjs";
 
 const root = path.resolve(
   path.dirname(new URL(import.meta.url).pathname),
   "..",
 );
 for (const lang of ["pt", "es", "en"]) {
+  // Fora também as impróprias de bloqueadas.txt (o catálogo ainda guarda algumas, só sem uso nas grades).
+  const { blocked } = loadFilter(lang);
   const file = path.join(
     root,
     "scripts",
@@ -39,7 +42,9 @@ for (const lang of ["pt", "es", "en"]) {
     ...new Set(
       JSON.parse(fs.readFileSync(file, "utf8"))
         .map((e) => strip(String(e.palavra ?? "")).toUpperCase())
-        .filter((w) => /^[A-ZÑ]{2,15}$/.test(w) && !avoid.has(w)),
+        .filter(
+          (w) => /^[A-ZÑ]{2,15}$/.test(w) && !avoid.has(w) && !blocked(w),
+        ),
     ),
   ].sort();
   const out = path.join(
