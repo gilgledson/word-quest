@@ -1,3 +1,4 @@
+import { BookProfileCard } from "./book/BookEntry";
 import { CLARITY_MASK } from "../services/clarity";
 import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
@@ -729,6 +730,7 @@ export function Profile() {
       >
         {tab === "resumo" && (
           <>
+            <BookProfileCard />
             <PlayGamesCard />
             <ProfileStats />
           </>

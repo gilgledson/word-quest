@@ -56,6 +56,14 @@ const OnlineSearch = lazy(() =>
     default: m.OnlineSearchRoute,
   })),
 );
+const BookPage = lazy(() =>
+  import("./features/book/Book").then((m) => ({ default: m.BookPage })),
+);
+const BookCollectionPage = lazy(() =>
+  import("./features/book/Book").then((m) => ({
+    default: m.BookCollectionPage,
+  })),
+);
 const Tower = lazy(() =>
   import("./features/Tower").then((m) => ({ default: m.Tower })),
 );
@@ -303,6 +311,22 @@ function App() {
                     element={
                       <Suspense fallback={<div className="loading" />}>
                         <Tower />
+                      </Suspense>
+                    }
+                  />
+                  <Route
+                    path="livro"
+                    element={
+                      <Suspense fallback={<div className="loading" />}>
+                        <BookPage />
+                      </Suspense>
+                    }
+                  />
+                  <Route
+                    path="livro/:colecao"
+                    element={
+                      <Suspense fallback={<div className="loading" />}>
+                        <BookCollectionPage />
                       </Suspense>
                     }
                   />

@@ -565,3 +565,61 @@ export function readerLevel(count: number): ReaderLevel {
     missing: 50 - (n % 50),
   };
 }
+
+// ---------------------------------------------------------------- estatísticas (tela)
+
+export interface BookCollectionStats {
+  id: string;
+  found: number;
+  total: number;
+  /** Concluída em algum momento (fica mesmo se a coleção crescer depois). */
+  completed: boolean;
+}
+export interface BookStats {
+  /** Descobertas que estão no catálogo (o "X" de X / Y). */
+  found: number;
+  total: number;
+  collections: BookCollectionStats[];
+  /** Descobertas que o catálogo ativo ainda não tem ("Outras descobertas"). */
+  others: string[];
+  epic: number;
+  legendary: number;
+}
+/** Números do livro num idioma; X nunca passa de Y. */
+export function bookStats(
+  book: BookState | undefined,
+  cat: BookCatalog,
+): BookStats {
+  const mine = book?.words[cat.lang] ?? {};
+  const earned = new Set(book?.earned ?? []);
+  const cols = cat.collections.map((id) => ({
+    id,
+    found: 0,
+    total: 0,
+    completed: earned.has(`${cat.lang}:c:${id}`),
+  }));
+  for (const [, [c]] of Object.entries(cat.words)) cols[c] && cols[c].total++;
+  let found = 0;
+  let epic = 0;
+  let legendary = 0;
+  const others: string[] = [];
+  for (const w of Object.keys(mine)) {
+    const e = cat.words[w];
+    if (!e) {
+      others.push(w);
+      continue;
+    }
+    found++;
+    if (cols[e[0]]) cols[e[0]].found++;
+    if (e[1] === 3) epic++;
+    if (e[1] === 4) legendary++;
+  }
+  return {
+    found,
+    total: Object.keys(cat.words).length,
+    collections: cols.filter((c) => c.total > 0),
+    others: others.sort(),
+    epic,
+    legendary,
+  };
+}

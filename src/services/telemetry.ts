@@ -126,6 +126,8 @@ export function screenOf(pathname: string) {
   if (pathname === "/loja") return "loja";
   if (pathname === "/liga") return "liga";
   if (pathname === "/torre") return "torre";
+  if (pathname === "/livro") return "livro";
+  if (pathname.startsWith("/livro/")) return "livro_colecao";
   if (pathname === "/online") return "online_lobby";
   if (pathname === "/online/nova") return "online_configurar";
   if (pathname.startsWith("/online/")) return "partida_online";
