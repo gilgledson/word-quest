@@ -6,7 +6,7 @@ import {
   type MouseEvent,
 } from "react";
 import { StarterOfferBanner, useStarterOfferUp } from "./CoinPacks";
-import { TemaIAHomeBanner, useTemaIAHomeUp } from "./TemaIAHome";
+import { DuelHomeBanner } from "./DuelHome";
 import {
   animate,
   motion,
@@ -346,16 +346,17 @@ export function HomeVideo() {
   const offered = videoUp && !pending;
   // A oferta de início tem a vez no banner; o vídeo vai para o botão flutuante.
   const offerFirst = useStarterOfferUp();
-  // O aviso do Crie seu tema também tem a vez no banner (depois da oferta de início).
-  const temaFirst = useTemaIAHomeUp() && !offerFirst;
+  // O aviso do duelo por turnos tem a vez no banner, sempre (depois da oferta de início). Tomou o
+  // lugar do aviso do Crie seu tema (14/12/2026): duelos trazem o jogador de volta.
+  const duelFirst = !offerFirst;
   const { ref: bannerRef, fits } = useBannerFits(
-    !offerFirst && !temaFirst && (offered || !!note || pending),
+    !offerFirst && !duelFirst && (offered || !!note || pending),
   );
   const onResult = (o: AdOutcome, coins: number) => {
     setNote(o.earned ? t.videoEarned(coins) : rewardedMessage(o, coins));
     if (o.earned) playSfx(sound, "buy");
   };
-  const fab = offerFirst || temaFirst || fits === false;
+  const fab = offerFirst || duelFirst || fits === false;
   const {
     ref: fabRef,
     spot,
@@ -403,10 +404,10 @@ export function HomeVideo() {
     </motion.div>
   );
   // Oferta de início no ar, ou sem vídeo: o banner é o da oferta (pacotes de moedas).
-  if (offerFirst || temaFirst || (!offered && !note && !pending))
+  if (offerFirst || duelFirst || (!offered && !note && !pending))
     return (
       <>
-        {temaFirst ? <TemaIAHomeBanner /> : <StarterOfferBanner />}
+        {duelFirst ? <DuelHomeBanner /> : <StarterOfferBanner />}
         {fab && !pending && videoFab}
       </>
     );

@@ -460,3 +460,20 @@
     transform: none;
   }
 }
+
+/* Aviso do duelo por turnos na tela inicial (DuelHome.tsx): mesmo cartão, em laranja e vermelho. */
+.home-duel-card {
+  /* O VS ocupa a altura do cartão: o botão fica à esquerda dele. */
+  padding-right: calc(clamp(92px, 12dvh, 116px) * 1.15);
+  border-color: #ffb36b;
+  background: linear-gradient(115deg, #c2361f 0%, #e0582a 55%, #f08a2c 100%);
+}
+.home-duel-card .home-card-text small {
+  color: #fff1e4;
+}
+.home-duel-art {
+  padding: 8px;
+  object-fit: contain;
+  mask-image: none;
+  filter: drop-shadow(0 3px 4px #5a160866);
+}

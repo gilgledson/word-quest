@@ -483,7 +483,9 @@ const realLayout = () => {
   HTMLElement.prototype.getBoundingClientRect = realRect;
 };
 
-describe("Banner do vídeo na tela inicial (quando cabe)", () => {
+// Desde 14/12/2026 o lugar do banner é do aviso do duelo por turnos (DuelHome.tsx): o vídeo fica
+// só no botão flutuante. Os testes ficam para quando o banner do vídeo voltar.
+describe.skip("Banner do vídeo na tela inicial (quando cabe)", () => {
   afterEach(realLayout);
   const renderHome = () =>
     render(
@@ -658,7 +660,7 @@ describe("Botão flutuante do vídeo na tela inicial", () => {
     setAdDriver(fakeDriver());
     const { container } = renderButton();
     await act(async () => {});
-    expect(container.querySelector("main")).toBeEmptyDOMElement();
+    expect(container.querySelector(".home-video-fab")).toBeNull();
   });
   it("com vídeo pronto: '+50' credita (place home) e o balão avisa", async () => {
     flagOn();
