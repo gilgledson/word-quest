@@ -1407,7 +1407,8 @@ export function OnlineSearch() {
         let how = "joined";
         // Ninguém na procura ao vivo: entra na sala de quem pediu aviso (ela recebe "entrou no seu duelo").
         if (!joined && alive) {
-          joined = await tryJoin(b, uid, undefined, true);
+          // Falha nessa lista (regra ainda não publicada, sem rede) não derruba a procura.
+          joined = await tryJoin(b, uid, undefined, true).catch(() => null);
           how = "waited";
         }
         // Saiu da tela enquanto entrava: não deixa o outro esperando numa sala que não vai abrir.

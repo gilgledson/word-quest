@@ -438,6 +438,21 @@ describe("tela de procurar oponente", () => {
       ).toMatchObject({ how: "waited" });
     });
 
+    it("a lista de espera negada (regra não publicada) não derruba a procura: a escolha aparece", async () => {
+      const me = mem.as("eu");
+      setOnlineBackend({
+        ...me,
+        lobby: (lang: string, wait?: boolean) =>
+          wait
+            ? Promise.reject(new Error("Permission denied"))
+            : me.lobby(lang),
+      });
+      await nobody();
+      expect(
+        tracked.find((t) => t.name === "online_search_error"),
+      ).toBeUndefined();
+    });
+
     it("jogar contra o computador: apaga a sala e começa contra o rival do jogo", async () => {
       await nobody();
       fireEvent.click(
