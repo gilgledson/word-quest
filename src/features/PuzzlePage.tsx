@@ -109,6 +109,10 @@ import { TemaIANota } from "./puzzle/TemaIANota";
 import { TutorialCoach } from "./puzzle/TutorialCoach";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
+import { noteBookWords, resetBookSession } from "./book/bookSession";
+import { BookResult } from "./book/BookEntry";
+import { bookCatalog } from "../game/bookCatalog";
+import { bookEnabled } from "../services/featureFlags";
 import { freeWordParams, type FreeWordAttempt } from "./puzzle/freeWord";
 import { useStuckHelp, type StuckStep } from "./puzzle/useStuckHelp";
 import {
@@ -138,6 +142,7 @@ import { noteStreakPlay } from "../services/streak";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
+import { lang } from "../i18n";
 import { activeLayer } from "./puzzle/overlayGate";
 import { towerT } from "../i18n/tower";
 import {
@@ -379,6 +384,7 @@ export function Duel({
     popScore,
     popPenalty,
     popMultipliers,
+    popBook,
   } = useScoreFloats(cardRef, player.animations);
   const tileFlights = useTileFlights(player.animations);
   const rectOf = (selector: string) =>
@@ -1307,8 +1313,14 @@ export function Duel({
     source: CoinSource = "partida",
   ) => {
     coinSource(source);
-    return update((p) =>
-      settleSession(before(p), next, cost, {
+    let added: string[] = [];
+    const l = lang();
+    const result = update((p) => {
+      // Primeira jogada do jogador nesta partida: começa a contar as descobertas de novo.
+      const prev = p.sessions[sessionKey];
+      if (!prev || !Object.values(prev.owners).includes("p"))
+        resetBookSession(sessionKey);
+      const out = settleSession(before(p), next, cost, {
         engine,
         puzzleId: puzzle.id,
         sessionKey,
@@ -1317,8 +1329,19 @@ export function Duel({
         online: !!online,
         date,
         towerFloor: tower?.floor,
-      }),
-    );
+        lang: l,
+      });
+      added = noteBookWords(sessionKey, l, p.book, out.book);
+      return out;
+    });
+    if (added.length && bookEnabled()) {
+      const cat = bookCatalog(l);
+      popBook(
+        added.length,
+        Math.max(0, ...added.map((w) => cat?.words[w]?.[1] ?? 0)),
+      );
+    }
+    return result;
   };
   /** Casas das palavras que a jogada fechou (para o "+N" da palavra inteira). */
   const closedCells = (before: Session, after: Session) => {
@@ -2399,8 +2422,10 @@ export function Duel({
               : undefined
           }
           extra={
-            temaIA && (
+            temaIA ? (
               <TemaIANota key={puzzle.id} tema={temaIA} puzzleId={puzzle.id} />
+            ) : (
+              <BookResult sessionKey={sessionKey} />
             )
           }
           unlocked={unlocked}

@@ -8,9 +8,13 @@ import { BookOpen } from "lucide-react";
 import {
   bookStats,
   claimableRewards,
+  nextBookGoal,
+  nextCountMilestone,
   readerLevel,
   type BookCatalog,
+  type BookGoal,
 } from "../../game/book";
+import { useBookSession } from "./bookSession";
 import { bookCatalog, loadBookCatalog } from "../../game/bookCatalog";
 import { usePlayer } from "../../stores/player";
 import { bookEnabled } from "../../services/featureFlags";
@@ -101,5 +105,79 @@ export function BookProfileCard() {
         {pending > 0 && <em>{t.pending(pending)}</em>}
       </span>
     </Link>
+  );
+}
+
+function goalText(g: BookGoal | undefined) {
+  if (!g) return "";
+  if (g.kind === "m") return t.goalCount(g.remaining, g.coins);
+  if (g.kind === "c")
+    return t.goalCollection(t.collections[g.collection] ?? g.collection, g.remaining);
+  return t.goalLevel(g.remaining, g.level);
+}
+const RARITY_CLASS = ["common", "uncommon", "rare", "epic", "legendary"];
+
+/**
+ * Seção do Grande Livro no resultado da partida. Na primeira vez com descobertas, "Suas primeiras
+ * descobertas!" com até 4 palavras, a barra até a próxima recompensa e o link para o livro (uma vez
+ * só: `book.seen` "onboarding"). Depois, uma linha compacta. Sem descobertas, nada.
+ */
+export function BookResult({ sessionKey }: { sessionKey: string }) {
+  const session = useBookSession();
+  const book = usePlayer((s) => s.player.book);
+  const update = usePlayer((s) => s.update);
+  const { cat } = useBookCatalog();
+  const pending = usePending();
+  const words = session.key === sessionKey ? session.words : [];
+  // Decide uma vez por resultado se é a apresentação (marcar "visto" não troca a tela aberta).
+  const [first] = useState(() => !book?.seen.includes("onboarding"));
+  const show = bookEnabled() && words.length > 0 && !!cat;
+  useEffect(() => {
+    if (!show || !first) return;
+    update((p) =>
+      p.book && !p.book.seen.includes("onboarding")
+        ? { ...p, book: { ...p.book, seen: [...p.book.seen, "onboarding"].sort() } }
+        : p,
+    );
+  }, [show, first, update]);
+  if (!show || !cat) return null;
+  const goal = nextBookGoal(book, cat);
+  const reward = pending.find((r) => r.kind !== "welcome");
+  const known = words.filter((w) => cat.words[w]);
+  if (!first)
+    return (
+      <Link to="/livro" className="book-result compact">
+        <span>
+          <b>{t.compact(words.length)}</b> {words.slice(0, 3).join(" · ")}
+          {words.length > 3 ? " …" : ""}
+        </span>
+        <small>{reward ? t.reached(reward.coins) : goalText(goal)}</small>
+      </Link>
+    );
+  const found = bookStats(book, cat).found;
+  const next = nextCountMilestone(found);
+  const prev = [0, 5, 10, 25, 50, 75, 100].filter((n) => n <= found).at(-1) ?? 0;
+  const base = found >= 100 ? next - 25 : prev;
+  return (
+    <section className="book-result first" aria-label={t.firstTitle}>
+      <strong className="book-result-title">{t.firstTitle}</strong>
+      <small>{t.firstText}</small>
+      <ul className="book-result-words">
+        {(known.length ? known : words).slice(0, 4).map((w) => (
+          <li key={w} className={RARITY_CLASS[cat.words[w]?.[1] ?? 0]}>
+            {w}
+            {cat.words[w] && <em>{t.rarities[cat.words[w][1]]}</em>}
+          </li>
+        ))}
+      </ul>
+      <small>{t.newWords(words.length)}</small>
+      <Progress value={found - base} max={next - base} />
+      <small className="book-result-goal">
+        {reward ? t.reached(reward.coins) : goalText(goal)}
+      </small>
+      <Link to="/livro" className="book-result-link">
+        {t.seeBook}
+      </Link>
+    </section>
   );
 }

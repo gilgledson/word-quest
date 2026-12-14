@@ -1,8 +1,9 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { BookCollectionPage, BookPage } from "../features/book/Book";
-import { BookHomeButton, BookProfileCard } from "../features/book/BookEntry";
+import { BookHomeButton, BookProfileCard, BookResult } from "../features/book/BookEntry";
+import { noteBookWords, resetBookSession, useBookSession } from "../features/book/bookSession";
 import { Home } from "../features/pages";
 import { emptyBook, type BookCatalog, type BookState } from "../game/book";
 import { setBookCatalog } from "../game/bookCatalog";
@@ -161,4 +162,57 @@ it("textos em inglês", () => {
   expect(screen.getByRole("heading", { name: "Great Book of Words" })).toBeInTheDocument();
   expect(screen.getByText("Level 1 · Apprentice")).toBeInTheDocument();
   setBookCatalog("en", undefined);
+});
+
+describe("resultado da partida", () => {
+  const show = (key = "k") =>
+    render(
+      <MemoryRouter>
+        <BookResult sessionKey={key} />
+      </MemoryRouter>,
+    );
+  it("conta as palavras da partida; primeira jogada zera", () => {
+    resetBookSession("k");
+    const a = { ...emptyBook(), words: { pt: { GATO: [1, "a:vila-1"] } } } as BookState;
+    expect(noteBookWords("k", "pt", emptyBook(), a)).toEqual(["GATO"]);
+    expect(noteBookWords("k", "pt", a, a)).toEqual([]);
+    const b = { ...a, words: { pt: { ...a.words.pt, RATO: [1, "a:vila-1"] } } } as BookState;
+    noteBookWords("k", "pt", a, b);
+    expect(useBookSession.getState().words).toEqual(["GATO", "RATO"]);
+    resetBookSession("k");
+    expect(useBookSession.getState().words).toEqual([]);
+  });
+  it("primeira vez: apresentação uma vez só; depois a linha compacta", () => {
+    withBook({ words: { pt: { GATO: [1, "a:vila-1"], RATO: [1, "a:vila-1"] } } });
+    useBookSession.setState({ key: "k", words: ["GATO", "RATO"] });
+    show();
+    expect(screen.getByText("Suas primeiras descobertas!")).toBeInTheDocument();
+    expect(screen.getByText("Lendária")).toBeInTheDocument();
+    expect(screen.getByText("2 palavras novas")).toBeInTheDocument();
+    // O catálogo de teste tem 4 palavras (sem marco de 5): o objetivo é completar Animais.
+    expect(screen.getByText("Falta 1 palavra para completar Animais.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver meu Grande Livro" })).toHaveAttribute("href", "/livro");
+    expect(usePlayer.getState().player.book!.seen).toContain("onboarding");
+    cleanup();
+    show();
+    expect(screen.queryByText("Suas primeiras descobertas!")).toBeNull();
+    expect(screen.getByText("📖 2 novas:")).toBeInTheDocument();
+  });
+  it("marco alcançado aparece no lugar do objetivo", () => {
+    withBook({ words: { pt: { GATO: [1, "a:vila-1"] } }, earned: ["pt:m:5"], seen: ["onboarding"] });
+    useBookSession.setState({ key: "k", words: ["GATO"] });
+    show();
+    expect(screen.getByText("Recompensa alcançada: +10")).toBeInTheDocument();
+  });
+  it("sem descobertas, de outra partida ou com a flag desligada: nada", () => {
+    withBook({});
+    useBookSession.setState({ key: "outra", words: ["GATO"] });
+    show();
+    expect(screen.queryByRole("link")).toBeNull();
+    useBookSession.setState({ key: "k", words: ["GATO"] });
+    localStorage.setItem("wordquest.book", "0");
+    cleanup();
+    show();
+    expect(screen.queryByRole("link")).toBeNull();
+  });
 });

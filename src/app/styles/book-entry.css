@@ -82,3 +82,65 @@
   font-style: normal;
   font-weight: 900;
 }
+/* Seção do livro no resultado da partida. */
+.book-result {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 2px solid #f3d27a;
+  border-radius: 16px;
+  background: #fffaf0;
+  color: #3b2a12;
+  text-align: left;
+  text-decoration: none;
+}
+.book-result small {
+  color: #6b5631;
+  font-weight: 800;
+}
+.book-result.compact span {
+  overflow: hidden;
+  font-weight: 800;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.book-result-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+.book-result-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0;
+  padding: 0;
+  list-style: none;
+}
+.book-result-words li {
+  display: grid;
+  padding: 3px 10px;
+  border: 2px solid #ecd6a2;
+  border-radius: 10px;
+  background: #fffdf6;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.book-result-words em {
+  font-size: 0.7rem;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.book-result-words .uncommon em { color: #2f8a3a; }
+.book-result-words .rare em { color: #2a6fd6; }
+.book-result-words .epic em { color: #8a3fd1; }
+.book-result-words .legendary { border-color: #f0c454; }
+.book-result-words .legendary em { color: #c27c00; }
+.book-result-goal {
+  color: #8a5a00 !important;
+}
+.book-result-link {
+  justify-self: start;
+  color: #1f5fc2;
+  font-weight: 900;
+}

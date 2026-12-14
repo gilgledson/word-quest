@@ -3,6 +3,7 @@ import {
   bookDay,
   bookKey,
   bookReward,
+  nextBookGoal,
   claimBookReward,
   claimableRewards,
   readerLevel,
@@ -426,5 +427,23 @@ describe("flag", () => {
     expect(bookEnabled()).toBe(false);
     localStorage.setItem("wordquest.book", "1");
     expect(bookEnabled()).toBe(true);
+  });
+});
+
+describe("próximo objetivo", () => {
+  it("marco perto; nunca 'faltam 0'; coleção quase completa; senão o nível", () => {
+    const c = cat("pt", many(60));
+    const keys = Object.keys(c.words);
+    const at = (n: number) => recordBookWords(undefined, "pt", keys.slice(0, n), "a:vila-1", 5).book;
+    expect(nextBookGoal(at(0), c)).toEqual({ kind: "m", remaining: 5, coins: 10 });
+    expect(nextBookGoal(at(5), c)).toEqual({ kind: "m", remaining: 5, coins: 20 });
+    expect(nextBookGoal(at(25), c)).toMatchObject({ kind: "level", remaining: 25, level: 2 });
+    // Animais 2/3 e Alimentos 11/20: 13 palavras, marco de 25 longe (12) → coleção quase completa.
+    const food = Object.fromEntries(Object.keys(many(20, "F")).map((w) => [w, [1, 0, "p"] as [number, number, string]]));
+    const small = cat("pt", { GATO: [0, 0, "p"], RATO: [0, 0, "p"], LEAO: [0, 0, "p"], ...food });
+    const b = recordBookWords(undefined, "pt", ["GATO", "RATO", ...Object.keys(food).slice(0, 11)], "a:vila-1", 5).book;
+    expect(nextBookGoal(b, small)).toEqual({ kind: "c", collection: "animals", remaining: 1 });
+    for (let n = 0; n < 60; n++) expect(nextBookGoal(at(n), c)!.remaining).toBeGreaterThan(0);
+    expect(nextBookGoal(at(60), c)).toBeUndefined();
   });
 });
