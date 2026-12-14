@@ -99,7 +99,10 @@ export function BookProfileCard() {
   const book = usePlayer((s) => s.player.book);
   const { cat } = useBookCatalog();
   const pending = usePending().length;
-  const stats = useMemo(() => (cat ? bookStats(book, cat) : undefined), [book, cat]);
+  const stats = useMemo(
+    () => (cat ? bookStats(book, cat) : undefined),
+    [book, cat],
+  );
   if (!bookEnabled() || !stats) return null;
   const lv = readerLevel(stats.found);
   return (
@@ -123,7 +126,10 @@ function goalText(g: BookGoal | undefined) {
   if (!g) return "";
   if (g.kind === "m") return t.goalCount(g.remaining, g.coins);
   if (g.kind === "c")
-    return t.goalCollection(t.collections[g.collection] ?? g.collection, g.remaining);
+    return t.goalCollection(
+      t.collections[g.collection] ?? g.collection,
+      g.remaining,
+    );
   return t.goalLevel(g.remaining, g.level);
 }
 
@@ -166,7 +172,10 @@ export function BookResult({
     if (!show || !first) return;
     update((p) =>
       p.book && !p.book.seen.includes("onboarding")
-        ? { ...p, book: { ...p.book, seen: [...p.book.seen, "onboarding"].sort() } }
+        ? {
+            ...p,
+            book: { ...p.book, seen: [...p.book.seen, "onboarding"].sort() },
+          }
         : p,
     );
   }, [show, first, update]);
@@ -176,7 +185,11 @@ export function BookResult({
   const known = words.filter((w) => cat.words[w]);
   if (!first)
     return (
-      <Link to="/livro" state={{ from: "resultado" }} className="book-result compact">
+      <Link
+        to="/livro"
+        state={{ from: "resultado" }}
+        className="book-result compact"
+      >
         <span>
           <b>{t.compact(words.length)}</b> {words.slice(0, 3).join(" · ")}
           {words.length > 3 ? " …" : ""}
@@ -186,7 +199,8 @@ export function BookResult({
     );
   const found = bookStats(book, cat).found;
   const next = nextCountMilestone(found);
-  const prev = [0, 5, 10, 25, 50, 75, 100].filter((n) => n <= found).at(-1) ?? 0;
+  const prev =
+    [0, 5, 10, 25, 50, 75, 100].filter((n) => n <= found).at(-1) ?? 0;
   const base = found >= 100 ? next - 25 : prev;
   return (
     <section className="book-result first" aria-label={t.firstTitle}>
@@ -211,7 +225,11 @@ export function BookResult({
       <small className="book-result-goal">
         {reward ? t.reached(reward.coins) : goalText(goal)}
       </small>
-      <Link to="/livro" state={{ from: "onboarding" }} className="book-result-link">
+      <Link
+        to="/livro"
+        state={{ from: "onboarding" }}
+        className="book-result-link"
+      >
         {t.seeBook}
       </Link>
     </section>

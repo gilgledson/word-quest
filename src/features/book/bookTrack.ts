@@ -30,7 +30,9 @@ export function bookUserProps(count: number) {
 
 /** Total de descobertas catalogadas no idioma do catálogo. */
 const total = (b: BookState | undefined, cat: BookCatalog | undefined) =>
-  cat ? Object.keys(b?.words[cat.lang] ?? {}).filter((w) => cat.words[w]).length : 0;
+  cat
+    ? Object.keys(b?.words[cat.lang] ?? {}).filter((w) => cat.words[w]).length
+    : 0;
 
 /**
  * Depois de uma jogada que mexeu no livro: marcos novos (`book_milestone_reached`, e
