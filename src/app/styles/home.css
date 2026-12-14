@@ -2261,7 +2261,9 @@ body:has(> .first-home) .app {
   position: absolute;
   inset: 0 0 auto;
   width: 100%;
-  height: 66%;
+  /* Encolhe o mesmo tanto que o texto subiu (folga do aviso do Play Games, abaixo), para o nome do
+     mundo continuar no creme e não por cima da arte. */
+  height: calc(66% - 22dvh);
   object-fit: cover;
   /* Pelo alto: o céu fica atrás da logo. */
   object-position: 50% 0;
@@ -2292,7 +2294,10 @@ body:has(> .first-home) .app {
   display: grid;
   justify-items: center;
   gap: clamp(10px, 2.2dvh, 24px);
-  padding: 0 20px calc(env(safe-area-inset-bottom) + clamp(20px, 6dvh, 64px));
+  /* Folga de baixo maior que a faixa do aviso nativo do Play Games ("Connected to Google Play
+     Games as…"), que aparece por alguns segundos no pé da tela logo após o login automático e
+     cobria o botão. A v2 do Play Games não deixa mudar a posição do aviso. */
+  padding: 0 20px calc(env(safe-area-inset-bottom) + clamp(140px, 27dvh, 260px));
   text-align: center;
 }
 .first-home-body h1 {
@@ -2346,6 +2351,6 @@ body:has(> .first-home) .app {
 }
 @media (max-height: 560px) {
   .first-home-art {
-    height: 54%;
+    height: calc(54% - 18dvh);
   }
 }

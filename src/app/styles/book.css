@@ -385,10 +385,26 @@
 .book-word .book-pill {
   justify-self: start;
 }
-.book-filters .uncommon { color: #2f8a3a; background: #e8f6e5; border-color: #9fd39a; }
-.book-filters .rare { color: #2a6fd6; background: #e6effd; border-color: #9dbdf0; }
-.book-filters .epic { color: #8a3fd1; background: #f1e6fc; border-color: #c9a2ef; }
-.book-filters .legendary { color: #b06f00; background: #fff0c4; border-color: #f0c454; }
+.book-filters .uncommon {
+  color: #2f8a3a;
+  background: #e8f6e5;
+  border-color: #9fd39a;
+}
+.book-filters .rare {
+  color: #2a6fd6;
+  background: #e6effd;
+  border-color: #9dbdf0;
+}
+.book-filters .epic {
+  color: #8a3fd1;
+  background: #f1e6fc;
+  border-color: #c9a2ef;
+}
+.book-filters .legendary {
+  color: #b06f00;
+  background: #fff0c4;
+  border-color: #f0c454;
+}
 .book-filters button[aria-pressed="true"] {
   box-shadow: 0 0 0 2px #a36a12 inset;
 }

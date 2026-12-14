@@ -42,14 +42,22 @@ const pt = {
   open: "Abrir o Grande Livro",
   discovered: "Palavras descobertas",
   ofTotal: (n: number, total: number) => `${n} / ${total}`,
-  toNextLevel: (n: number) => (n === 1 ? "Falta 1 palavra para o próximo nível" : `Faltam ${n} palavras para o próximo nível`),
-  nextReward: (n: number, coins: number) => (n === 1 ? `Falta 1 palavra para +${coins} moedas` : `Faltam ${n} palavras para +${coins} moedas`),
+  toNextLevel: (n: number) =>
+    n === 1
+      ? "Falta 1 palavra para o próximo nível"
+      : `Faltam ${n} palavras para o próximo nível`,
+  nextReward: (n: number, coins: number) =>
+    n === 1
+      ? `Falta 1 palavra para +${coins} moedas`
+      : `Faltam ${n} palavras para +${coins} moedas`,
   toClaim: "Recompensas para resgatar",
   collectionsTitle: "Coleções",
   completed: "Completa",
   others: "Outras descobertas",
-  othersHint: "Estas palavras entram nas coleções na próxima atualização do livro.",
-  empty: "Feche palavras na Aventura, no Desafio diário ou na Torre para preencher o livro.",
+  othersHint:
+    "Estas palavras entram nas coleções na próxima atualização do livro.",
+  empty:
+    "Feche palavras na Aventura, no Desafio diário ou na Torre para preencher o livro.",
   loading: "Abrindo o livro…",
   failed: "Não deu para abrir o livro agora. Tente de novo mais tarde.",
   back: "Voltar",
@@ -62,14 +70,18 @@ const pt = {
   clue: "Pista",
   foundIn: "Onde achou",
   /** Começo da linha "Achada na Torre · andar 1 · 03/12" (t = Torre, d = Diário, a = fase). */
-  foundPrefix: (kind: string): string => (kind === "t" ? "Achada na" : kind === "d" ? "Achada no" : "Achada em"),
-  foundAt: (where: string, date: string) => (date ? `${where} · ${date}` : where),
+  foundPrefix: (kind: string): string =>
+    kind === "t" ? "Achada na" : kind === "d" ? "Achada no" : "Achada em",
+  foundAt: (where: string, date: string) =>
+    date ? `${where} · ${date}` : where,
   beforeUpdate: "Descoberta antes desta atualização",
   srcLevel: (world: string, n: number) => `${world} ${n}`,
   srcDaily: "Desafio diário",
   srcTower: (n: number) => `Torre · andar ${n}`,
-  pending: (n: number) => (n === 1 ? "1 recompensa para resgatar" : `${n} recompensas para resgatar`),
-  cardText: (n: number, total: number, title: string) => `${n} / ${total} · ${title}`,
+  pending: (n: number) =>
+    n === 1 ? "1 recompensa para resgatar" : `${n} recompensas para resgatar`,
+  cardText: (n: number, total: number, title: string) =>
+    `${n} / ${total} · ${title}`,
   showMore: "Mostrar mais",
   firstTitle: "Suas primeiras descobertas!",
   firstText: "O Grande Livro começou a despertar.",
@@ -77,9 +89,18 @@ const pt = {
   compact: (n: number) => (n === 1 ? "📖 1 nova:" : `📖 ${n} novas:`),
   reached: (coins: number) => `Recompensa alcançada: +${coins}`,
   seeBook: "Ver meu Grande Livro",
-  goalCount: (n: number, coins: number) => (n === 1 ? `Falta 1 palavra para sua próxima recompensa (+${coins}).` : `Faltam ${n} palavras para sua próxima recompensa (+${coins}).`),
-  goalCollection: (name: string, n: number) => (n === 1 ? `Falta 1 palavra para completar ${name}.` : `Você está perto de completar ${name}: faltam ${n}.`),
-  goalLevel: (n: number, level: number) => (n === 1 ? `Falta 1 palavra para o nível ${level}.` : `Faltam ${n} palavras para o nível ${level}.`),
+  goalCount: (n: number, coins: number) =>
+    n === 1
+      ? `Falta 1 palavra para sua próxima recompensa (+${coins}).`
+      : `Faltam ${n} palavras para sua próxima recompensa (+${coins}).`,
+  goalCollection: (name: string, n: number) =>
+    n === 1
+      ? `Falta 1 palavra para completar ${name}.`
+      : `Você está perto de completar ${name}: faltam ${n}.`,
+  goalLevel: (n: number, level: number) =>
+    n === 1
+      ? `Falta 1 palavra para o nível ${level}.`
+      : `Faltam ${n} palavras para o nível ${level}.`,
   claimed: (coins: number) => `+${coins} moedas no seu saldo!`,
 };
 
@@ -125,14 +146,17 @@ export const bookT = texts<typeof pt>({
     open: "Open the Great Book",
     discovered: "Words discovered",
     ofTotal: (n, total) => `${n} / ${total}`,
-    toNextLevel: (n) => (n === 1 ? "1 word to the next level" : `${n} words to the next level`),
-    nextReward: (n, coins) => (n === 1 ? `1 word to +${coins} coins` : `${n} words to +${coins} coins`),
+    toNextLevel: (n) =>
+      n === 1 ? "1 word to the next level" : `${n} words to the next level`,
+    nextReward: (n, coins) =>
+      n === 1 ? `1 word to +${coins} coins` : `${n} words to +${coins} coins`,
     toClaim: "Rewards to claim",
     collectionsTitle: "Collections",
     completed: "Complete",
     others: "Other discoveries",
     othersHint: "These words join the collections in the next book update.",
-    empty: "Complete words in the Adventure, the Daily Challenge or the Tower to fill the book.",
+    empty:
+      "Complete words in the Adventure, the Daily Challenge or the Tower to fill the book.",
     loading: "Opening the book…",
     failed: "Couldn't open the book right now. Try again later.",
     back: "Back",
@@ -159,9 +183,16 @@ export const bookT = texts<typeof pt>({
     compact: (n) => (n === 1 ? "📖 1 new:" : `📖 ${n} new:`),
     reached: (coins) => `Reward reached: +${coins}`,
     seeBook: "See my Great Book",
-    goalCount: (n, coins) => (n === 1 ? `1 word to your next reward (+${coins}).` : `${n} words to your next reward (+${coins}).`),
-    goalCollection: (name, n) => (n === 1 ? `1 word to complete ${name}.` : `You're close to completing ${name}: ${n} to go.`),
-    goalLevel: (n, level) => (n === 1 ? `1 word to level ${level}.` : `${n} words to level ${level}.`),
+    goalCount: (n, coins) =>
+      n === 1
+        ? `1 word to your next reward (+${coins}).`
+        : `${n} words to your next reward (+${coins}).`,
+    goalCollection: (name, n) =>
+      n === 1
+        ? `1 word to complete ${name}.`
+        : `You're close to completing ${name}: ${n} to go.`,
+    goalLevel: (n, level) =>
+      n === 1 ? `1 word to level ${level}.` : `${n} words to level ${level}.`,
     claimed: (coins) => `+${coins} coins added!`,
   },
   es: {
@@ -204,14 +235,22 @@ export const bookT = texts<typeof pt>({
     open: "Abrir el Gran Libro",
     discovered: "Palabras descubiertas",
     ofTotal: (n, total) => `${n} / ${total}`,
-    toNextLevel: (n) => (n === 1 ? "Falta 1 palabra para el siguiente nivel" : `Faltan ${n} palabras para el siguiente nivel`),
-    nextReward: (n, coins) => (n === 1 ? `Falta 1 palabra para +${coins} monedas` : `Faltan ${n} palabras para +${coins} monedas`),
+    toNextLevel: (n) =>
+      n === 1
+        ? "Falta 1 palabra para el siguiente nivel"
+        : `Faltan ${n} palabras para el siguiente nivel`,
+    nextReward: (n, coins) =>
+      n === 1
+        ? `Falta 1 palabra para +${coins} monedas`
+        : `Faltan ${n} palabras para +${coins} monedas`,
     toClaim: "Recompensas por reclamar",
     collectionsTitle: "Colecciones",
     completed: "Completa",
     others: "Otros descubrimientos",
-    othersHint: "Estas palabras entran en las colecciones en la próxima actualización del libro.",
-    empty: "Completa palabras en la Aventura, el Desafío diario o la Torre para llenar el libro.",
+    othersHint:
+      "Estas palabras entran en las colecciones en la próxima actualización del libro.",
+    empty:
+      "Completa palabras en la Aventura, el Desafío diario o la Torre para llenar el libro.",
     loading: "Abriendo el libro…",
     failed: "No se pudo abrir el libro ahora. Inténtalo más tarde.",
     back: "Volver",
@@ -223,13 +262,19 @@ export const bookT = texts<typeof pt>({
     collection: "Colección",
     clue: "Pista",
     foundIn: "Dónde la encontraste",
-    foundPrefix: (kind) => (kind === "t" ? "Encontrada en la" : kind === "d" ? "Encontrada en el" : "Encontrada en"),
+    foundPrefix: (kind) =>
+      kind === "t"
+        ? "Encontrada en la"
+        : kind === "d"
+          ? "Encontrada en el"
+          : "Encontrada en",
     foundAt: (where, date) => (date ? `${where} · ${date}` : where),
     beforeUpdate: "Descubierta antes de esta actualización",
     srcLevel: (world, n) => `${world} ${n}`,
     srcDaily: "Desafío diario",
     srcTower: (n) => `Torre · piso ${n}`,
-    pending: (n) => (n === 1 ? "1 recompensa por reclamar" : `${n} recompensas por reclamar`),
+    pending: (n) =>
+      n === 1 ? "1 recompensa por reclamar" : `${n} recompensas por reclamar`,
     cardText: (n, total, title) => `${n} / ${total} · ${title}`,
     showMore: "Mostrar más",
     firstTitle: "¡Tus primeros descubrimientos!",
@@ -238,9 +283,18 @@ export const bookT = texts<typeof pt>({
     compact: (n) => (n === 1 ? "📖 1 nueva:" : `📖 ${n} nuevas:`),
     reached: (coins) => `Recompensa alcanzada: +${coins}`,
     seeBook: "Ver mi Gran Libro",
-    goalCount: (n, coins) => (n === 1 ? `Falta 1 palabra para tu próxima recompensa (+${coins}).` : `Faltan ${n} palabras para tu próxima recompensa (+${coins}).`),
-    goalCollection: (name, n) => (n === 1 ? `Falta 1 palabra para completar ${name}.` : `Estás cerca de completar ${name}: faltan ${n}.`),
-    goalLevel: (n, level) => (n === 1 ? `Falta 1 palabra para el nivel ${level}.` : `Faltan ${n} palabras para el nivel ${level}.`),
+    goalCount: (n, coins) =>
+      n === 1
+        ? `Falta 1 palabra para tu próxima recompensa (+${coins}).`
+        : `Faltan ${n} palabras para tu próxima recompensa (+${coins}).`,
+    goalCollection: (name, n) =>
+      n === 1
+        ? `Falta 1 palabra para completar ${name}.`
+        : `Estás cerca de completar ${name}: faltan ${n}.`,
+    goalLevel: (n, level) =>
+      n === 1
+        ? `Falta 1 palabra para el nivel ${level}.`
+        : `Faltan ${n} palabras para el nivel ${level}.`,
     claimed: (coins) => `¡+${coins} monedas en tu saldo!`,
   },
 });

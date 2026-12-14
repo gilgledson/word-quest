@@ -61,7 +61,13 @@ const COLLECTION_ICON: Record<string, { Icon: LucideIcon; color: string }> = {
 const COLLECTION_ART = new Set(Object.keys(COLLECTION_ICON));
 
 /** Ilustração da coleção; coleção nova sem arte cai no ícone com a cor dela. */
-export function CollectionIcon({ id, size = 22 }: { id: string; size?: number }) {
+export function CollectionIcon({
+  id,
+  size = 22,
+}: {
+  id: string;
+  size?: number;
+}) {
   if (COLLECTION_ART.has(id)) {
     return (
       <img
@@ -74,9 +80,16 @@ export function CollectionIcon({ id, size = 22 }: { id: string; size?: number })
       />
     );
   }
-  const { Icon, color } = COLLECTION_ICON[id] ?? { Icon: Package, color: "#8a5a2b" };
+  const { Icon, color } = COLLECTION_ICON[id] ?? {
+    Icon: Package,
+    color: "#8a5a2b",
+  };
   return (
-    <span className="book-col-icon" style={{ background: `${color}22`, color }} aria-hidden="true">
+    <span
+      className="book-col-icon"
+      style={{ background: `${color}22`, color }}
+      aria-hidden="true"
+    >
       <Icon size={size} strokeWidth={2.6} />
     </span>
   );

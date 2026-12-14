@@ -91,7 +91,8 @@ const book = fs.existsSync(bookFile)
 if (book) {
   const errors = bookCatalogErrors(book);
   if (book.lang !== LANG) errors.push(`livro do idioma ${book.lang}`);
-  if (errors.length) fail(`Catálogo do livro inválido:\n  ${errors.join("\n  ")}`);
+  if (errors.length)
+    fail(`Catálogo do livro inválido:\n  ${errors.join("\n  ")}`);
 }
 const build = path.join(root, "content", "build");
 fs.mkdirSync(build, { recursive: true });
