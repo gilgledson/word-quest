@@ -3,6 +3,7 @@ import {
   REMIND_BEFORE_MS,
   ROOM_TIMEOUT,
   TURN_DEADLINE_MS,
+  imageFor,
   messageFor,
   noticesFor,
   sweepAction,
@@ -28,6 +29,37 @@ const room = (
 });
 
 describe("avisos do duelo por turnos (Cloud Functions)", () => {
+  it("alguém entrou na sala de quem pediu aviso (procura): avisa o dono, no idioma dele", () => {
+    const before = room({
+      status: "waiting",
+      guest: undefined,
+      source: "busca",
+    });
+    const after = room({ source: "busca" });
+    expect(noticesFor(before, after)).toEqual([
+      { uid: "gil", kind: "joined", code: "ABC234", rival: "Bia" },
+    ]);
+    expect(messageFor(noticesFor(before, after)[0], "es").title).toBe(
+      "¡Bia entró en tu duelo!",
+    );
+    // Com a imagem grande do duelo (Android); os outros avisos seguem sem imagem.
+    expect(imageFor("joined")).toMatch(/^https:\/\/.+\/art\/push\/.+\.jpg$/);
+    expect(imageFor("turn")).toBeUndefined();
+    // Desafio aceito ou sala de código de amigo: sem esse aviso.
+    expect(
+      noticesFor(
+        { ...before, source: "codigo" },
+        { ...after, source: "codigo" },
+      ),
+    ).toEqual([]);
+    expect(
+      noticesFor(
+        { ...before, invite: { uid: "bia", name: "Bia" } },
+        { ...after, invite: { uid: "bia", name: "Bia" } },
+      ),
+    ).toEqual([]);
+  });
+
   it("de quem é a vez sai do estado gravado", () => {
     expect(turnUid(room({}, "p"))).toBe("gil");
     expect(turnUid(room({}, "ai"))).toBe("bia");

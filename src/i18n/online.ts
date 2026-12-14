@@ -83,6 +83,15 @@ export const onlineText = texts({
     found: "Oponente encontrado!",
     waitTime: "Tempo de espera:",
     getReady: "Prepare-se para o duelo!",
+    nobodyOnline: "Ninguém online agora",
+    nobodyOnlineText:
+      "Deixe a partida aberta: avisamos quando alguém entrar. Ou jogue agora contra o computador.",
+    notifyWhenJoins: "Me avise quando alguém entrar",
+    playComputer: "Jogar contra o computador",
+    duelHomeTag: "Por turnos",
+    duelHomeTitle: "Duelo contra pessoas",
+    duelHomeSub: "Jogue e volte depois: avisamos a sua vez.",
+    duelHomeCta: "Duelar",
     notAvailable: "O duelo ao vivo ainda não está disponível nesta versão.",
     back: "Voltar",
     createMatch: "Criar partida",
@@ -173,7 +182,7 @@ export const onlineText = texts({
     deadline: "48 h",
     myMatches: "Minhas partidas",
     yourTurn: "Sua vez!",
-    yourTurnVs: (name: string) => `Sua vez contra ${name}`,
+    yourTurnVs: (name: string) => `${name} jogou. Agora é com você!`,
     yourTurnCount: (n: number) =>
       n === 1 ? "É sua vez em 1 partida!" : `É sua vez em ${n} partidas!`,
     theirTurnShort: (name: string, hours: number) =>
@@ -294,6 +303,15 @@ export const onlineText = texts({
     found: "Opponent found!",
     waitTime: "Waiting:",
     getReady: "Get ready to duel!",
+    nobodyOnline: "No one online right now",
+    nobodyOnlineText:
+      "Leave the match open: we'll let you know when someone joins. Or play the computer now.",
+    notifyWhenJoins: "Notify me when someone joins",
+    playComputer: "Play against the computer",
+    duelHomeTag: "Turn by turn",
+    duelHomeTitle: "Duel real people",
+    duelHomeSub: "Play, come back later: we'll ping your turn.",
+    duelHomeCta: "Duel",
     notAvailable: "Live duels aren't available in this version yet.",
     back: "Back",
     createMatch: "Create match",
@@ -378,7 +396,7 @@ export const onlineText = texts({
     deadline: "48 h",
     myMatches: "My matches",
     yourTurn: "Your turn!",
-    yourTurnVs: (name) => `Your turn against ${name}`,
+    yourTurnVs: (name) => `${name} played. Your move!`,
     yourTurnCount: (n) =>
       n === 1
         ? "It's your turn in 1 match!"
@@ -499,6 +517,15 @@ export const onlineText = texts({
     found: "¡Rival encontrado!",
     waitTime: "Tiempo de espera:",
     getReady: "¡Prepárate para el duelo!",
+    nobodyOnline: "Nadie en línea ahora",
+    nobodyOnlineText:
+      "Deja la partida abierta: te avisamos cuando alguien entre. O juega ahora contra la computadora.",
+    notifyWhenJoins: "Avísame cuando alguien entre",
+    playComputer: "Jugar contra la computadora",
+    duelHomeTag: "Por turnos",
+    duelHomeTitle: "Duelo contra personas",
+    duelHomeSub: "Juega y vuelve luego: te avisamos tu turno.",
+    duelHomeCta: "Duelar",
     notAvailable:
       "Los duelos en vivo aún no están disponibles en esta versión.",
     back: "Volver",
@@ -584,7 +611,7 @@ export const onlineText = texts({
     deadline: "48 h",
     myMatches: "Mis partidas",
     yourTurn: "¡Tu turno!",
-    yourTurnVs: (name) => `Tu turno contra ${name}`,
+    yourTurnVs: (name) => `${name} jugó. ¡Ahora te toca!`,
     yourTurnCount: (n) =>
       n === 1 ? "¡Es tu turno en 1 partida!" : `¡Es tu turno en ${n} partidas!`,
     theirTurnShort: (name, hours) => `Turno de ${name} · ${hours} h`,

@@ -879,6 +879,25 @@ a.campaign-start {
   font-size: 18px;
   font-variant-numeric: tabular-nums;
 }
+/* Ninguém online: as duas saídas, uma embaixo da outra, na largura dos botões da tela. */
+.search-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  text-align: center;
+}
+/* Cancelar e a escolha ficam afastados das bordas do cartão (antes encostavam nelas). */
+.online-search > .button,
+.search-choice {
+  align-self: center;
+  width: calc(100% - 32px);
+  max-width: 340px;
+  margin-inline: auto;
+}
+.search-choice .button {
+  justify-content: center;
+}
 /* Encontrado: luz atrás do VS, estrelinhas e o rosto do oponente entrando com um pulo. */
 .is-found .search-versus::before {
   content: "";

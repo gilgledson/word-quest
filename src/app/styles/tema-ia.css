@@ -460,3 +460,49 @@
     transform: none;
   }
 }
+
+/* Aviso do duelo por turnos na tela inicial (DuelHome.tsx): mesmo cartão, em laranja e vermelho. */
+.home-duel-card {
+  /* Texto e botão empilhados à esquerda; a arte tem a faixa da direita só para ela (o botão não
+     cobre a imagem, qualquer que seja a altura do cartão). */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  row-gap: 6px;
+  padding-right: calc(var(--duel-art) + 8px);
+  border-color: #ffb36b;
+  background: linear-gradient(115deg, #c2361f 0%, #e0582a 55%, #f08a2c 100%);
+  --duel-art: clamp(112px, 34vw, 150px);
+}
+.home-duel-card .home-card-text small {
+  color: #fff1e4;
+}
+.home-duel-card .home-tema-cta {
+  padding: 5px 22px;
+}
+/* Tela baixa: uma linha só (título, botão e a arte menor), para caber abaixo do card do mundo. */
+@media (max-height: 760px) {
+  .home-duel-card {
+    --duel-art: 72px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .home-duel-card .home-card-text small {
+    display: none;
+  }
+  .home-duel-card .home-card-text strong {
+    font-size: 16px;
+    line-height: 1.15;
+  }
+}
+.home-duel-art {
+  width: var(--duel-art);
+  height: 100%;
+  aspect-ratio: auto;
+  padding: 4px;
+  object-fit: contain;
+  mask-image: none;
+  filter: drop-shadow(0 3px 4px #5a160866);
+}

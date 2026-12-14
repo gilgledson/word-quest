@@ -105,17 +105,20 @@ export interface OnlineBackend {
     code: string,
     onChat: (lines: Record<string, ChatLine>) => void,
   ): () => void;
-  /** Salas públicas esperando oponente num idioma ("Procurar oponente"). */
-  lobby(lang: string): Promise<LobbyEntry[]>;
+  /**
+   * Salas públicas esperando oponente num idioma ("Procurar oponente"). `wait`: a lista de quem
+   * pediu "me avise quando alguém entrar" (`lobbyWait`), em vez da procura ao vivo (`lobby`).
+   */
+  lobby(lang: string, wait?: boolean): Promise<LobbyEntry[]>;
   /**
    * Grava o token de notificação deste aparelho (`push/<uid>`), com o idioma dos avisos: as Cloud
    * Functions avisam "é sua vez" por ele (ver functions/index.js).
    */
   savePushToken(token: string, lang: string): Promise<void>;
   /** Põe a sala na lista pública do idioma. */
-  list(lang: string, entry: LobbyEntry): Promise<void>;
+  list(lang: string, entry: LobbyEntry, wait?: boolean): Promise<void>;
   /** Tira a sala da lista pública (quem entrou, quem desistiu ou uma esquecida). */
-  unlist(lang: string, code: string): Promise<void>;
+  unlist(lang: string, code: string, wait?: boolean): Promise<void>;
   /**
    * Apaga a sala de quem desistiu de esperar, só se ninguém entrou nela. Devolve false quando
    * alguém acabou de entrar (a partida começa).
@@ -200,9 +203,10 @@ export function onlineErrorText(error: unknown) {
 export function memoryBackend() {
   const rooms = new Map<string, OnlineRoom>();
   const lobbies = new Map<string, Map<string, LobbyEntry>>();
-  const lobbyOf = (lang: string) => {
-    if (!lobbies.has(lang)) lobbies.set(lang, new Map());
-    return lobbies.get(lang)!;
+  const lobbyOf = (lang: string, wait = false) => {
+    const key = wait ? `wait:${lang}` : lang;
+    if (!lobbies.has(key)) lobbies.set(key, new Map());
+    return lobbies.get(key)!;
   };
   const online = new Map<string, Set<string>>();
   /** Tokens de notificação gravados (token → idioma). */
@@ -466,14 +470,14 @@ export function memoryBackend() {
     async savePushToken(token, lang) {
       pushTokens.set(token, lang);
     },
-    async lobby(lang) {
-      return copy([...lobbyOf(lang).values()]);
+    async lobby(lang, wait) {
+      return copy([...lobbyOf(lang, wait).values()]);
     },
-    async list(lang, entry) {
-      lobbyOf(lang).set(entry.code, copy(entry));
+    async list(lang, entry, wait) {
+      lobbyOf(lang, wait).set(entry.code, copy(entry));
     },
-    async unlist(lang, code) {
-      lobbyOf(lang).delete(code);
+    async unlist(lang, code, wait) {
+      lobbyOf(lang, wait).delete(code);
     },
     async withdraw(code) {
       const room = rooms.get(code);

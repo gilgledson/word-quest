@@ -64,6 +64,7 @@ import {
   challengeIndex,
   friendLinkAction,
   messageFor,
+  imageFor,
   noticesFor,
   roomInfoOf,
   sweepAction,
@@ -157,6 +158,7 @@ async function send(notice) {
           channelId: "duelo",
           icon: "ic_stat_wordquest",
           tag: notice.code,
+          ...(imageFor(notice.kind) && { imageUrl: imageFor(notice.kind) }),
         },
       },
     });

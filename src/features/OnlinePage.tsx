@@ -36,6 +36,8 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  Bell,
+  Bot,
   Copy,
   Dices,
   MailOpen,
@@ -136,6 +138,8 @@ import {
   oldBotRooms,
   pickEntry,
   staleEntries,
+  LOBBY_FRESH_MS,
+  LOBBY_WAIT_MS,
   type BotRoom,
 } from "../game/matchmaking";
 
@@ -1228,16 +1232,34 @@ function LiveMatch({ code }: { code: string }) {
 }
 
 /**
- * "Procurar oponente": entra na sala pública mais antiga do idioma ou abre uma e espera. Sem ninguém
- * em `searchWait()` (de 8 a 12 s, contados do início, mesmo sem rede), a partida segue contra o rival do jogo com cara de jogador (ver game/matchmaking).
- * Sair da tela (Cancelar ou voltar) tira a sala da lista e a apaga.
+ * "Procurar oponente": entra na sala pública mais antiga do idioma (a da procura ao vivo ou, sem
+ * nenhuma, a de quem pediu aviso) ou abre uma e espera. Sem ninguém em `searchWait()` (de 8 a 12 s,
+ * contados do início, mesmo sem rede): no 1º duelo, a partida segue contra o rival do jogo com cara
+ * de jogador (ver game/matchmaking); depois, o jogador escolhe entre deixar a sala aberta ("me
+ * avise quando alguém entrar": ela vai para `lobbyWait` e para "Minhas partidas") e jogar contra o
+ * computador. Sair da tela (Cancelar ou voltar) tira a sala da lista e a apaga.
  */
 export function OnlineSearch() {
   const navigate = useNavigate();
   const update = usePlayer((s) => s.update);
   const [found, setFound] = useState<OnlineSeat | null>(null);
+  /** Ninguém chegou na espera: as duas saídas (deixar a sala aberta ou jogar contra o computador). */
+  const [choice, setChoice] = useState<{
+    wait: () => void;
+    bot: () => void;
+  } | null>(null);
   useEffect(() => {
     let alive = true;
+    // 1º duelo da vida: sem escolha, o rival do jogo entra no fim da espera (quem acabou de instalar
+    // quer jogar agora).
+    const veteran = (() => {
+      const p = usePlayer.getState().player;
+      return (
+        Object.keys(p.botRooms ?? {}).length > 0 ||
+        (p.onlineMatches?.length ?? 0) > 0
+      );
+    })();
+    let myUid: string | undefined;
     const timers: number[] = [];
     let stopRoom = () => {};
     /** Sala aberta por esta procura e ainda sem ninguém (é apagada se a procura parar). */
@@ -1263,16 +1285,23 @@ export function OnlineSearch() {
       );
     };
     /** Entra na sala pública mais antiga (antes de `before`); devolve a sala ou null. */
-    const tryJoin = async (b: OnlineBackend, uid: string, before?: number) => {
-      let entries = await b.lobby(clang);
-      for (const e of staleEntries(entries))
-        void b.unlist(clang, e.code).catch(() => {});
+    const tryJoin = async (
+      b: OnlineBackend,
+      uid: string,
+      before?: number,
+      /** A lista de quem pediu aviso (salas abertas há até 24 h), em vez da procura ao vivo. */
+      wait = false,
+    ) => {
+      const fresh = wait ? LOBBY_WAIT_MS : LOBBY_FRESH_MS;
+      let entries = await b.lobby(clang, wait);
+      for (const e of staleEntries(entries, Date.now(), fresh))
+        void b.unlist(clang, e.code, wait).catch(() => {});
       const me = usePlayer.getState().player;
       for (;;) {
-        const entry = pickEntry(entries, uid, Date.now(), before);
+        const entry = pickEntry(entries, uid, Date.now(), before, fresh);
         if (!entry || !alive) return null;
         entries = entries.filter((e) => e.code !== entry.code);
-        await b.unlist(clang, entry.code).catch(() => {});
+        await b.unlist(clang, entry.code, wait).catch(() => {});
         // Só entra em sala do mesmo idioma (as pistas são no idioma de quem criou).
         const found = await b.peek(entry.code).catch(() => null);
         if (!found || roomLang(found) !== clang) continue;
@@ -1317,37 +1346,75 @@ export function OnlineSearch() {
       return b.withdraw(code);
     };
     track("online_search_start", { lang: clang });
-    // Ninguém de verdade na espera sorteada (8 a 12 s): o rival do jogo entra sozinho. Conta desde
-    // o toque em procurar, e não depois de a sala ficar pronta: sem rede, o login, o lobby ou a
-    // criação da sala podem nunca responder, e a procura ficava girando para sempre (Clarity, 12/2026).
+    /** Jogar contra o rival do jogo: apaga a própria sala (se ninguém entrou nela) e começa. */
+    const playBot = async () => {
+      if (!alive) return;
+      const code = mine;
+      if (code && backend) {
+        // Apagar a sala também pode ficar sem resposta: depois de GIVE_UP_MS, o rival entra assim mesmo.
+        const withdrawn = await Promise.race([
+          giveUp(backend, code).catch(() => true),
+          new Promise<boolean>((ok) =>
+            window.setTimeout(() => ok(true), GIVE_UP_MS),
+          ),
+        ]);
+        // Alguém entrou na sala neste instante: a partida é com essa pessoa (o `watch` leva até ela).
+        if (!withdrawn || !alive) return;
+      }
+      mine = undefined;
+      startBot();
+    };
+    /** "Me avise quando alguém entrar": a sala vai para a lista de espera longa e para "Minhas partidas". */
+    const waitForSomeone = async () => {
+      const code = mine;
+      const b = backend;
+      if (!alive) return;
+      if (!code || !b || !myUid) return void playBot();
+      mine = undefined;
+      stop();
+      track("online_wait_chosen", { wait_s: waited(), lang: clang });
+      await b.unlist(clang, code).catch(() => {});
+      await b
+        .list(clang, { code, uid: myUid, createdAt: Date.now() }, true)
+        .catch(() => {});
+      update((p) => withMatch(p, code));
+      void enableDuelPush({ ask: true }).catch(() => {});
+      navigate("/online", { replace: true });
+    };
+    // Ninguém de verdade na espera sorteada (8 a 12 s). Conta desde o toque em procurar, e não
+    // depois de a sala ficar pronta: sem rede, o login, o lobby ou a criação da sala podem nunca
+    // responder, e a procura ficava girando para sempre (Clarity, 12/2026).
     timers.push(
-      window.setTimeout(async () => {
+      window.setTimeout(() => {
         if (!alive) return;
-        const code = mine;
-        if (code && backend) {
-          // Apagar a sala também pode ficar sem resposta: depois de GIVE_UP_MS, o rival entra assim mesmo.
-          const withdrawn = await Promise.race([
-            giveUp(backend, code).catch(() => true),
-            new Promise<boolean>((ok) =>
-              window.setTimeout(() => ok(true), GIVE_UP_MS),
-            ),
-          ]);
-          // Alguém entrou na sala neste instante: a partida é com essa pessoa (o `watch` leva até ela).
-          if (!withdrawn || !alive) return;
-        }
-        mine = undefined;
-        startBot();
+        // Sem sala no servidor (sem rede) ou no 1º duelo: o rival do jogo entra sozinho.
+        if (!veteran || !mine) return void playBot();
+        track("online_search_choice", { lang: clang });
+        setChoice({
+          wait: () => void waitForSomeone(),
+          bot: () => {
+            track("online_bot_chosen", { wait_s: waited() });
+            void playBot();
+          },
+        });
       }, searchWait()),
     );
     void (async () => {
       try {
         const b = (backend = await onlineBackend());
-        const uid = await b.uid();
-        const joined = await tryJoin(b, uid);
+        const uid = (myUid = await b.uid());
+        let joined = await tryJoin(b, uid);
+        let how = "joined";
+        // Ninguém na procura ao vivo: entra na sala de quem pediu aviso (ela recebe "entrou no seu duelo").
+        if (!joined && alive) {
+          // Falha nessa lista (regra ainda não publicada, sem rede) não derruba a procura.
+          joined = await tryJoin(b, uid, undefined, true).catch(() => null);
+          how = "waited";
+        }
         // Saiu da tela enquanto entrava: não deixa o outro esperando numa sala que não vai abrir.
         if (joined && !alive)
           return void b.abandon(joined.code, uid).catch(() => {});
-        if (joined) return go(joined.code, joined.host, "joined");
+        if (joined) return go(joined.code, joined.host, how);
         if (!alive) return;
         // Ninguém esperando: abre a sala pública e espera.
         const me = usePlayer.getState().player;
@@ -1440,10 +1507,10 @@ export function OnlineSearch() {
   // Tempo de espera no relógio (para de contar quando o oponente aparece).
   const [waited, setWaited] = useState(0);
   useEffect(() => {
-    if (found) return;
+    if (found || choice) return;
     const t = window.setInterval(() => setWaited((n) => n + 1), 1000);
     return () => window.clearInterval(t);
-  }, [found]);
+  }, [found, choice]);
   const clock = `${String(Math.floor(waited / 60)).padStart(2, "0")}:${String(waited % 60).padStart(2, "0")}`;
   // Rostos que giram em volta do "?" enquanto procura (referência: procurar-oponente-chatgpt.png).
   const orbit = useMemo(
@@ -1455,7 +1522,7 @@ export function OnlineSearch() {
       className={`page-heading online-state online-search ${found ? "is-found" : "is-searching"}`}
     >
       <span className="eyebrow">{T.eyebrow}</span>
-      <h1>{found ? T.found : T.searching}</h1>
+      <h1>{found ? T.found : choice ? T.nobodyOnline : T.searching}</h1>
       <div className="online-versus search-versus" aria-hidden="true">
         <span>
           <FramedAvatar
@@ -1496,6 +1563,24 @@ export function OnlineSearch() {
       </div>
       {found ? (
         <p className="search-ribbon">{T.getReady}</p>
+      ) : choice ? (
+        <div className="search-choice">
+          <p role="status">{T.nobodyOnlineText}</p>
+          <button
+            type="button"
+            className="button primary"
+            onClick={choice.wait}
+          >
+            <Bell size={18} aria-hidden="true" /> {T.notifyWhenJoins}
+          </button>
+          <button
+            type="button"
+            className="button online-ghost"
+            onClick={choice.bot}
+          >
+            <Bot size={18} aria-hidden="true" /> {T.playComputer}
+          </button>
+        </div>
       ) : (
         <>
           <p className="search-clock">

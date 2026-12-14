@@ -1029,7 +1029,9 @@ describe("Minhas partidas e o aviso Sua vez", () => {
         }),
       ).toHaveAttribute("href", "/online/ABC234");
       expect(screen.getByText("Sua vez!")).toBeInTheDocument();
-      expect(screen.getByText("Sua vez contra Bia")).toBeInTheDocument();
+      expect(
+        screen.getByText("Bia jogou. Agora é com você!"),
+      ).toBeInTheDocument();
       cleanup();
     }
   });

@@ -1093,6 +1093,63 @@ footer {
     0 0 10px #ffcf5a99;
   color: #5b3a0ae6;
 }
+/* "Sua vez!": o rosto do rival no lugar das espadas, com um selo "!" pulsando, e o botão verde. */
+.resume-toast.is-turn .resume-toast-art {
+  position: relative;
+  padding: 0;
+  overflow: visible;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: linear-gradient(145deg, #ffe48a, #ffb32e);
+  box-shadow:
+    0 0 0 2px #f0b432,
+    0 0 14px #ffcf5acc;
+}
+.resume-toast.is-turn .resume-toast-art .opponent-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.resume-toast-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ff4d3d;
+  color: #fff;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 900;
+  box-shadow: 0 2px 4px #7a160c66;
+  animation: resume-toast-pulse 1.4s ease-in-out infinite;
+}
+@keyframes resume-toast-pulse {
+  50% {
+    transform: scale(1.18);
+  }
+}
+.resume-toast.is-turn .resume-toast-text strong {
+  font-size: 17px;
+  color: #b4420c;
+}
+.resume-toast.is-turn .resume-toast-actions a {
+  min-height: 32px;
+  font-size: 15px;
+  background: linear-gradient(#5fd35a, #23a344);
+  border-color: #b6f0a8;
+  box-shadow: 0 3px 0 #16793a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .resume-toast-badge {
+    animation: none;
+  }
+}
 .resume-toast-text {
   grid-area: text;
   display: grid;

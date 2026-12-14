@@ -368,6 +368,105 @@ describe("tela de procurar oponente", () => {
     );
   });
 
+  describe("quem já duelou: ninguém chegou na espera", () => {
+    beforeEach(() =>
+      usePlayer.setState((s) => ({
+        player: { ...s.player, onlineMatches: ["VEL234"] },
+      })),
+    );
+    const nobody = async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      open();
+      await waitFor(async () =>
+        expect(await mem.as("x").lobby("pt")).toHaveLength(1),
+      );
+      await act(async () => void vi.advanceTimersByTime(SEARCH_MAX_MS + 50));
+      expect(
+        await screen.findByRole("heading", { name: "Ninguém online agora" }),
+      ).toBeInTheDocument();
+      const [entry] = await mem.as("x").lobby("pt");
+      return entry.code;
+    };
+
+    it("escolhe entre ser avisado e jogar contra o computador; a sala segue aberta enquanto isso", async () => {
+      const code = await nobody();
+      expect(
+        screen.getByRole("button", { name: /Me avise quando alguém entrar/ }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: /Jogar contra o computador/ }),
+      ).toBeInTheDocument();
+      // Alguém chega enquanto escolhe: a partida é com essa pessoa.
+      await act(async () => {
+        await mem
+          .as("bia")
+          .join(code, { uid: "bia", name: "Bia", avatar: "panda" });
+      });
+      expect(
+        await screen.findByRole("heading", { name: "Oponente encontrado!" }),
+      ).toBeInTheDocument();
+    });
+
+    it("me avise: a sala sai da procura ao vivo, entra na lista de espera e em Minhas partidas", async () => {
+      const code = await nobody();
+      fireEvent.click(
+        screen.getByRole("button", { name: /Me avise quando alguém entrar/ }),
+      );
+      await waitFor(async () =>
+        expect(await mem.as("x").lobby("pt", true)).toHaveLength(1),
+      );
+      expect(await mem.as("x").lobby("pt")).toEqual([]);
+      expect(mem.rooms.get(code)?.status).toBe("waiting");
+      expect(usePlayer.getState().player.onlineMatches).toContain(code);
+      expect(tracked.map((t) => t.name)).toContain("online_wait_chosen");
+      // Quem procura depois (horas depois, sem ninguém ao vivo) entra nela.
+      cleanup();
+      setOnlineBackend(mem.as("bia"));
+      usePlayer.setState((s) => ({
+        player: { ...s.player, onlineMatches: [] },
+      }));
+      vi.useRealTimers();
+      tracked.length = 0;
+      open();
+      expect(
+        await screen.findByRole("heading", { name: "Oponente encontrado!" }),
+      ).toBeInTheDocument();
+      expect(mem.rooms.get(code)?.guest?.uid).toBe("bia");
+      expect(await mem.as("x").lobby("pt", true)).toEqual([]);
+      expect(
+        tracked.find((t) => t.name === "online_search_matched")?.params,
+      ).toMatchObject({ how: "waited" });
+    });
+
+    it("a lista de espera negada (regra não publicada) não derruba a procura: a escolha aparece", async () => {
+      const me = mem.as("eu");
+      setOnlineBackend({
+        ...me,
+        lobby: (lang: string, wait?: boolean) =>
+          wait
+            ? Promise.reject(new Error("Permission denied"))
+            : me.lobby(lang),
+      });
+      await nobody();
+      expect(
+        tracked.find((t) => t.name === "online_search_error"),
+      ).toBeUndefined();
+    });
+
+    it("jogar contra o computador: apaga a sala e começa contra o rival do jogo", async () => {
+      await nobody();
+      fireEvent.click(
+        screen.getByRole("button", { name: /Jogar contra o computador/ }),
+      );
+      await waitFor(() => expect(mem.rooms.size).toBe(0));
+      expect(
+        await screen.findByRole("heading", { name: "Oponente encontrado!" }),
+      ).toBeInTheDocument();
+      expect(usePlayer.getState().player.botRooms ?? {}).not.toEqual({});
+      expect(tracked.map((t) => t.name)).toContain("online_bot_chosen");
+    });
+  });
+
   it.each([
     ["o servidor nunca responde", "uid"],
     ["a sala fica pronta, mas apagá-la nunca responde", "withdraw"],

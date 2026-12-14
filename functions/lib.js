@@ -147,6 +147,20 @@ export function noticesFor(before, after) {
       code,
       rival: after.invite.name?.trim() || "?",
     });
+  // Alguém entrou na sala de quem pediu "me avise quando alguém entrar" (procura, sem convite).
+  if (
+    before?.status === "waiting" &&
+    after.status === "playing" &&
+    !before.invite &&
+    before.source === "busca" &&
+    after.guest?.uid
+  )
+    notices.push({
+      uid: after.host?.uid,
+      kind: "joined",
+      code,
+      rival: nameOf(after.guest),
+    });
   const add = (uid, kind, extra = {}) => {
     if (!uid) return;
     notices.push({
@@ -248,6 +262,10 @@ const TEXTS = {
       title: "Partida encerrada",
       body: `Você não jogou em 48 h e a vitória ficou com ${n}.`,
     }),
+    joined: (n) => ({
+      title: `${n} entrou no seu duelo!`,
+      body: "A partida começou. Avisamos quando for a sua vez.",
+    }),
     challenge: (n) => ({
       title: `${n} te desafiou para um duelo!`,
       body: "Toque para aceitar. O desafio vale por 48 h.",
@@ -303,6 +321,10 @@ const TEXTS = {
     timeoutLoss: (n) => ({
       title: "Match over",
       body: `You didn't play within 48 h, so ${n} took the win.`,
+    }),
+    joined: (n) => ({
+      title: `${n} joined your duel!`,
+      body: "The match has started. We'll let you know when it's your turn.",
     }),
     challenge: (n) => ({
       title: `${n} challenged you to a duel!`,
@@ -364,6 +386,10 @@ const TEXTS = {
       title: "Partida terminada",
       body: `No jugaste en 48 h y la victoria fue para ${n}.`,
     }),
+    joined: (n) => ({
+      title: `¡${n} entró en tu duelo!`,
+      body: "La partida empezó. Te avisamos cuando sea tu turno.",
+    }),
     challenge: (n) => ({
       title: `¡${n} te retó a un duelo!`,
       body: "Toca para aceptar. El reto dura 48 h.",
@@ -391,6 +417,15 @@ const TEXTS = {
   },
 };
 /** Título e texto do aviso no idioma do aparelho (o gravado com o token). */
+/**
+ * Imagem grande do aviso (Android, ao expandir), por tipo. Fica no Hosting e vai ao ar com a
+ * atualização ao vivo; enquanto não estiver lá, o aviso sai sem imagem.
+ */
+const NOTICE_IMAGES = {
+  joined: "https://wordquest-online.web.app/art/push/duelo-entrou-v1.jpg",
+};
+export const imageFor = (kind) => NOTICE_IMAGES[kind];
+
 export function messageFor(notice, lang) {
   const t = TEXTS[lang === "en" || lang === "es" ? lang : "pt"];
   return t[notice.kind](notice.rival, notice.result);

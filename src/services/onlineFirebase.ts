@@ -133,6 +133,9 @@ async function explain(app: FirebaseApp, error: unknown): Promise<unknown> {
   return error;
 }
 
+/** A procura ao vivo (`lobby`) ou a lista de quem pediu aviso quando alguém entrar (`lobbyWait`). */
+const lobbyPath = (wait?: boolean) => (wait ? "lobbyWait" : "lobby");
+
 export function firebaseBackend(): OnlineBackend {
   const app = firebaseApp();
   const explained =
@@ -305,19 +308,18 @@ export function firebaseBackend(): OnlineBackend {
       const key = token.replace(/[.#$[\]/]/g, "_").slice(0, 700);
       await set(ref(db, `push/${me}/${key}`), { token, lang, at: Date.now() });
     },
-    async lobby(lang) {
+    async lobby(lang, wait) {
       await uid();
-      const all = (await get(ref(db, `lobby/${lang}`))).val() as Record<
-        string,
-        Omit<LobbyEntry, "code">
-      > | null;
+      const all = (
+        await get(ref(db, `${lobbyPath(wait)}/${lang}`))
+      ).val() as Record<string, Omit<LobbyEntry, "code">> | null;
       return Object.entries(all ?? {}).map(([code, e]) => ({ ...e, code }));
     },
-    async list(lang, { code, ...entry }) {
-      await set(ref(db, `lobby/${lang}/${code}`), entry);
+    async list(lang, { code, ...entry }, wait) {
+      await set(ref(db, `${lobbyPath(wait)}/${lang}/${code}`), entry);
     },
-    async unlist(lang, code) {
-      await remove(ref(db, `lobby/${lang}/${code}`));
+    async unlist(lang, code, wait) {
+      await remove(ref(db, `${lobbyPath(wait)}/${lang}/${code}`));
     },
     async decline(code) {
       const me = await uid();
