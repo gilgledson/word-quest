@@ -53,6 +53,11 @@ export interface AdDriver {
   load(): Promise<boolean>;
   /** Mostra o vídeo carregado e diz se o jogador ganhou a recompensa. */
   show(): Promise<AdOutcome>;
+  /**
+   * Avisa sempre que um vídeo fica pronto, mesmo fora de uma carga (a mediação segue baixando
+   * depois que `load` desistiu de esperar). Opcional: o AdMob direto só carrega quando pedido.
+   */
+  onLoaded?(fn: () => void): void;
 }
 
 interface RewardedStore {
@@ -319,6 +324,21 @@ export function retryRewarded(from: LoadFrom, now = Date.now()) {
   return true;
 }
 
+/**
+ * Vídeo que ficou pronto depois que a carga desistiu de esperar (a mediação continua baixando):
+ * o botão aparece na hora, sem esperar a próxima tentativa. `rewarded_ready` com `from: "late"`.
+ */
+function lateLoaded(d: AdDriver) {
+  if (driver !== d || !setupOk || loadingNow) return;
+  const { ready, busy } = useRewarded.getState();
+  if (ready || busy) return;
+  clearTimeout(retryTimer);
+  retryTimer = undefined;
+  retries = 0;
+  useRewarded.setState({ ready: true, loading: false });
+  track("rewarded_ready", { attempt: 0, from: "late" });
+}
+
 /** A volta ao app (o Android avisa a página pelo `visibilitychange`) pede uma nova tentativa. */
 function listenResume() {
   if (listening || typeof document === "undefined") return;
@@ -356,6 +376,8 @@ export function startRewarded() {
     setupOk = ok;
     if (ok) {
       listenResume();
+      const d = driver;
+      d.onLoaded?.(() => lateLoaded(d));
       lastRetry = Date.now();
       await load();
     } else useRewarded.setState({ loading: false });
