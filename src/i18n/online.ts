@@ -83,6 +83,11 @@ export const onlineText = texts({
     found: "Oponente encontrado!",
     waitTime: "Tempo de espera:",
     getReady: "Prepare-se para o duelo!",
+    nobodyOnline: "Ninguém online agora",
+    nobodyOnlineText:
+      "Deixe a partida aberta: avisamos quando alguém entrar. Ou jogue agora contra o computador.",
+    notifyWhenJoins: "Me avise quando alguém entrar",
+    playComputer: "Jogar contra o computador",
     notAvailable: "O duelo ao vivo ainda não está disponível nesta versão.",
     back: "Voltar",
     createMatch: "Criar partida",
@@ -294,6 +299,11 @@ export const onlineText = texts({
     found: "Opponent found!",
     waitTime: "Waiting:",
     getReady: "Get ready to duel!",
+    nobodyOnline: "No one online right now",
+    nobodyOnlineText:
+      "Leave the match open: we'll let you know when someone joins. Or play the computer now.",
+    notifyWhenJoins: "Notify me when someone joins",
+    playComputer: "Play against the computer",
     notAvailable: "Live duels aren't available in this version yet.",
     back: "Back",
     createMatch: "Create match",
@@ -499,6 +509,11 @@ export const onlineText = texts({
     found: "¡Rival encontrado!",
     waitTime: "Tiempo de espera:",
     getReady: "¡Prepárate para el duelo!",
+    nobodyOnline: "Nadie en línea ahora",
+    nobodyOnlineText:
+      "Deja la partida abierta: te avisamos cuando alguien entre. O juega ahora contra la computadora.",
+    notifyWhenJoins: "Avísame cuando alguien entre",
+    playComputer: "Jugar contra la computadora",
     notAvailable:
       "Los duelos en vivo aún no están disponibles en esta versión.",
     back: "Volver",

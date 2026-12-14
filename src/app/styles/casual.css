@@ -879,6 +879,18 @@ a.campaign-start {
   font-size: 18px;
   font-variant-numeric: tabular-nums;
 }
+/* Ninguém online: as duas saídas, uma embaixo da outra, na largura dos botões da tela. */
+.search-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: min(100%, 340px);
+  text-align: center;
+}
+.search-choice .button {
+  justify-content: center;
+}
 /* Encontrado: luz atrás do VS, estrelinhas e o rosto do oponente entrando com um pulo. */
 .is-found .search-versus::before {
   content: "";
