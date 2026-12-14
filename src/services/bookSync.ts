@@ -72,7 +72,10 @@ export async function syncBook() {
         book = finalizeMigration(book, cats);
         if (!had && book.gift)
           track("book_migrated", {
-            words: Object.values(book.gift.covers).reduce((a, n) => a + (n ?? 0), 0),
+            words: Object.values(book.gift.covers).reduce(
+              (a, n) => a + (n ?? 0),
+              0,
+            ),
             coins: book.gift.coins,
           });
       }
@@ -81,7 +84,12 @@ export async function syncBook() {
     });
     const cat = cats[lang()];
     const b = usePlayer.getState().player.book;
-    bookUserProps(cat ? Object.keys(b?.words[cat.lang] ?? {}).filter((w) => cat.words[w]).length : 0);
+    bookUserProps(
+      cat
+        ? Object.keys(b?.words[cat.lang] ?? {}).filter((w) => cat.words[w])
+            .length
+        : 0,
+    );
   } catch (error) {
     reportError(error);
   }
