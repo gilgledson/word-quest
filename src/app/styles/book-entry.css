@@ -376,3 +376,99 @@
     --face: 40px;
   }
 }
+
+/* Botão do livro na partida: à esquerda do banco de letras, no visual do botão Loja (à direita). */
+.bank-row .quick-shop-button.book-match-button {
+  right: auto;
+  left: 2px;
+  border-color: #ffd862;
+  background: radial-gradient(circle at 50% 30%, #c0622a, #7a2f12 72%);
+}
+.quick-shop-button.book-match-button img {
+  width: 30px;
+  height: 30px;
+  margin-top: -4px;
+}
+.quick-shop-button.book-match-button span {
+  text-shadow: 0 1px 0 #4a1a06;
+}
+/* Contagem de palavras novas desta partida (dourada, como as moedas do livro). */
+.quick-shop-button.book-match-button b {
+  background: #f2a516;
+}
+/* Palavra voando da grade até o livro (posição na tela, por cima de tudo). */
+.book-flights {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.book-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  padding: 4px 12px;
+  border: 2px solid #f3d27a;
+  border-radius: 999px;
+  background: linear-gradient(#fffbea, #ffeab0);
+  box-shadow: 0 4px 12px #5a3a0a55;
+  color: #5a3200;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.book-flight.rare {
+  border-color: #7fb0f5;
+  color: #1f5fc2;
+}
+.book-flight.epic {
+  border-color: #c79af0;
+  background: linear-gradient(#fbf3ff, #ecd8ff);
+  color: #6f2cb3;
+}
+.book-flight.legendary {
+  border-color: #f0b52a;
+  background: linear-gradient(#fff6cf, #ffd86b);
+  box-shadow:
+    0 0 16px #ffd23f,
+    0 4px 12px #5a3a0a55;
+  color: #8a4b00;
+}
+/* Folha das descobertas da partida. */
+.book-match-sheet .book-match-words {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 4px 0 10px;
+}
+.book-match-sheet .book-match-words li {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon word" "icon pill";
+  column-gap: 6px;
+  padding: 4px 8px;
+}
+.book-match-sheet .book-match-words li > .book-col-icon {
+  grid-area: icon;
+}
+.book-match-sheet .book-match-words li > b {
+  grid-area: word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-match-sheet .book-match-words li > .book-pill {
+  grid-area: pill;
+  justify-self: start;
+}
+.book-match-empty,
+.book-match-total {
+  margin: 6px 0 10px;
+  color: #6b5631;
+  font-weight: 800;
+  text-align: center;
+}
+.book-match-open {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}

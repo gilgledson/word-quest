@@ -112,6 +112,8 @@ import { settleSession } from "./puzzle/settleSession";
 import { noteBookWords, resetBookSession } from "./book/bookSession";
 import { trackBookPlay } from "./book/bookTrack";
 import { BookResult } from "./book/BookEntry";
+import { BookMatchButton, flyBookWords } from "./book/BookMatchButton";
+import { bookKey } from "../game/book";
 import { bookCatalog } from "../game/bookCatalog";
 import { bookEnabled } from "../services/featureFlags";
 import { freeWordParams, type FreeWordAttempt } from "./puzzle/freeWord";
@@ -385,7 +387,6 @@ export function Duel({
     popScore,
     popPenalty,
     popMultipliers,
-    popBook,
   } = useScoreFloats(cardRef, player.animations);
   const tileFlights = useTileFlights(player.animations);
   const rectOf = (selector: string) =>
@@ -1316,11 +1317,13 @@ export function Duel({
   ) => {
     coinSource(source);
     let added: string[] = [];
+    let prevSession: Session | undefined;
     const l = lang();
     const bookBefore = usePlayer.getState().player.book;
     const result = update((p) => {
       // Primeira jogada do jogador nesta partida: começa a contar as descobertas de novo.
       const prev = p.sessions[sessionKey];
+      prevSession = prev;
       if (!prev || !Object.values(prev.owners).includes("p"))
         resetBookSession(sessionKey);
       const out = settleSession(before(p), next, cost, {
@@ -1355,9 +1358,34 @@ export function Duel({
     }
     if (added.length && bookEnabled()) {
       const cat = bookCatalog(l);
-      popBook(
-        added.length,
-        Math.max(0, ...added.map((w) => cat?.words[w]?.[1] ?? 0)),
+      // Cada palavra nova sai do meio dela na grade e voa até o botão do livro.
+      const had = new Set(
+        prevSession ? engine.solved(prevSession).map((w) => w.id) : [],
+      );
+      const fresh = engine.solved(next).filter((w) => !had.has(w.id));
+      flyBookWords(
+        added.map((word) => {
+          const w = fresh.find((f) => bookKey(f.answer) === word);
+          const rects = (w ? positions(w) : [])
+            .map((c) =>
+              document
+                .querySelector(`[data-cell="${c.key}"]`)
+                ?.getBoundingClientRect(),
+            )
+            .filter((r): r is DOMRect => !!r);
+          const board = cardRef.current?.getBoundingClientRect();
+          const x = rects.length
+            ? (Math.min(...rects.map((r) => r.left)) +
+                Math.max(...rects.map((r) => r.right))) /
+              2
+            : (board?.left ?? 0) + (board?.width ?? 0) / 2;
+          const y = rects.length
+            ? (Math.min(...rects.map((r) => r.top)) +
+                Math.max(...rects.map((r) => r.bottom))) /
+              2
+            : (board?.top ?? 0) + (board?.height ?? 0) / 2;
+          return { word, rarity: cat?.words[word]?.[1] ?? 0, x, y };
+        }),
       );
     }
     return result;
@@ -2277,6 +2305,14 @@ export function Duel({
                 : itemCounts.curinga + itemCounts.vogal + itemCounts.maonova
             }
             showItems={!tutorial}
+            book={
+              bookEnabled() && !casual && !online && !tutorial ? (
+                <BookMatchButton
+                  sessionKey={sessionKey}
+                  animated={player.animations && prefs.enabled}
+                />
+              ) : undefined
+            }
             onItems={() => setItemsOpen(true)}
             spotlight={spotlight?.id}
             pulse={pulse}
