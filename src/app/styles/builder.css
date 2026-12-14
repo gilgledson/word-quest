@@ -693,3 +693,25 @@
 .wb-hint-text {
   color: #155a2b;
 }
+/* Convite para atualizar o app da loja (versões antigas), com a mesma faixa do Construtor. */
+.update-card {
+  margin-bottom: 8px;
+}
+.update-card-art {
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 11vw, 48px);
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: linear-gradient(#4ade80, #16a34a);
+  box-shadow: 0 3px 0 #15803d;
+  color: #fff;
+}
+.update-card .league-card-text small {
+  white-space: normal;
+}
+.update-dialog-coins {
+  display: grid;
+  place-items: center;
+  margin: 8px auto 4px;
+}
