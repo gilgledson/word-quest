@@ -13,35 +13,35 @@ Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no ca
 | nature | 99 | 7.7% |  |
 | food | 92 | 7.1% |  |
 | home | 109 | 8.4% |  |
-| body | 78 | 6.0% |  |
+| body | 77 | 6.0% |  |
 | school | 73 | 5.6% |  |
-| sports | 76 | 5.9% |  |
+| sports | 77 | 6.0% |  |
 | jobs | 59 | 4.6% |  |
 | objects | 76 | 5.9% |  |
 | places | 64 | 4.9% |  |
 | actions | 166 | 12.8% |  |
 | feelings | 81 | 6.3% |  |
-| science | 45 | 3.5% |  |
-| culture | 166 | 12.8% |  |
+| science | 44 | 3.4% |  |
+| culture | 167 | 12.9% |  |
 
 ## Por raridade (referência 45/30/15/7/3%)
 
 | Raridade | Palavras | % |
 |---|---:|---:|
 | comum | 577 | 44.6% |
-| incomum | 350 | 27.0% |
+| incomum | 349 | 27.0% |
 | rara | 245 | 18.9% |
-| epica | 89 | 6.9% |
+| epica | 90 | 7.0% |
 | lendaria | 33 | 2.6% |
 
 ## Primeira aparição por raridade
 
 | Raridade | Mundo 1 | Mundos 1–2 | Mundos 1–3 | Aventura (L/V) | Só Torre |
 |---|---:|---:|---:|---:|---:|
-| comum | 64 | 130 | 190 | 464 | 113 |
-| incomum | 43 | 77 | 128 | 265 | 85 |
-| rara | 12 | 41 | 54 | 191 | 54 |
-| epica | 0 | 4 | 9 | 75 | 14 |
+| comum | 64 | 130 | 190 | 465 | 112 |
+| incomum | 43 | 77 | 128 | 264 | 85 |
+| rara | 12 | 41 | 54 | 190 | 55 |
+| epica | 0 | 4 | 9 | 76 | 14 |
 | lendaria | 0 | 1 | 1 | 33 | 0 |
 
 ## Primeiras partidas (fases 1–3)

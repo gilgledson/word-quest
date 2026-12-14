@@ -38,7 +38,7 @@
 | ETICO | Honesto | feelings | L50 |
 | SERIEMA | Ave do cerrado | animals | V50 |
 
-## epica (89)
+## epica (90)
 
 | Palavra | Pista | Coleção | Primeira aparição |
 |---|---|---|---|
@@ -89,12 +89,12 @@
 | OLFATO | Sentido do nariz | body | V35 |
 | PROEZA | Façanha | feelings | V35 |
 | SOA | Emite som | actions | L36 |
-| ARMADOR | Organiza o jogo | sports | L37 |
+| LAS | Pelos de ovelha | animals | L37 |
+| LEGENDA | Texto da foto | culture | L37 |
 | ILHOTAS | Ilhas pequenas | nature | V37 |
 | MOER | Triturar | actions | V37 |
 | PETICAO | Pedido formal | culture | V37 |
 | AIS | Gritos de dor | culture | L38 |
-| LAS | Pelos de ovelha | animals | V38 |
 | ARTELHO | Dedo do pé | body | L39 |
 | HEM | Como disse? | culture | L39 |
 | MINERIO | Rocha com metal | science | L39 |
@@ -110,6 +110,7 @@
 | ANDAIME | Estrutura da obra | jobs | L42 |
 | ABAFO | Calor preso | nature | V42 |
 | CARROCA | Veículo puxado | objects | V42 |
+| ARMADOR | Organiza o jogo | sports | V43 |
 | ELIXIR | Poção mágica | culture | V43 |
 | ROCEIRO | Vive na roça | jobs | V45 |
 | AVENCA | Samambaia delicada | nature | V48 |

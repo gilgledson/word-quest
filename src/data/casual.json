@@ -24764,9 +24764,9 @@
               "arrow": "down"
             },
             {
-              "id": "nervo",
-              "clue": "Leva a dor",
-              "answer": "NERVO",
+              "id": "germe",
+              "clue": "Origem",
+              "answer": "GERME",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 1,
@@ -24808,9 +24808,9 @@
               "arrow": "down"
             },
             {
-              "id": "vomito",
-              "clue": "Pôr para fora",
-              "answer": "VOMITO",
+              "id": "membro",
+              "clue": "Parte do grupo",
+              "answer": "MEMBRO",
               "direction": "vertical",
               "startRow": 4,
               "startCol": 4,
@@ -25091,9 +25091,9 @@
           "cols": 6,
           "words": [
             {
-              "id": "mudo",
-              "clue": "Sem voz",
-              "answer": "MUDO",
+              "id": "osso",
+              "clue": "Cão adora roer",
+              "answer": "OSSO",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
@@ -25146,9 +25146,9 @@
               "arrow": "right"
             },
             {
-              "id": "muco",
-              "clue": "Meleca",
-              "answer": "MUCO",
+              "id": "olho",
+              "clue": "Órgão da visão",
+              "answer": "OLHO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,

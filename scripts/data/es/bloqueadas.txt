@@ -46,3 +46,12 @@ PECHUGA
 # Revisão de 13/12/2026 (Grande Livro): pista errada ou imprópria para família
 EX
 LEONA
+
+# Revisión del 14/12/2026: secreciones y excreciones
+CATARRO
+MOCO
+MOCOS
+FLEMA
+VOMITO
+VOMITAR
+DIARREA

@@ -4237,8 +4237,8 @@
       },
       {
         "id": "resfrio",
-        "clue": "Catarro",
-        "dica": "Enfermedad leve con mocos y estornudos.",
+        "clue": "Gripe leve",
+        "dica": "Enfermedad leve con tos y estornudos.",
         "answer": "RESFRIO",
         "direction": "vertical",
         "startRow": 1,
