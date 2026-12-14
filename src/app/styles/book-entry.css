@@ -203,3 +203,149 @@
   border-radius: 0;
   object-fit: contain;
 }
+
+/* Resultado com "Suas primeiras descobertas!" (referência docs/referencias/livro/resultado-chatgpt.jpg):
+   palavras em grade 2×2 (ícone à esquerda, palavra e selo empilhados) e o cartão mais compacto,
+   para caber sem rolar e com Revanche/Voltar visíveis. */
+.book-result.first {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  padding: 6px 10px;
+  text-align: center;
+}
+/* Linha a linha ocupando as duas colunas; só "7 palavras novas" divide a linha com a barra. */
+.book-result.first > * {
+  grid-column: 1 / -1;
+}
+.book-result.first > small:nth-of-type(2) {
+  grid-column: 1;
+}
+.book-result.first > .book-result-bar {
+  grid-column: 2;
+}
+.book-result.first .book-result-title {
+  font-size: 1rem;
+}
+.book-result.first > small {
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+.book-result.first .book-result-words {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 4px 0 2px;
+}
+.book-result.first .book-result-words li {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon word" "icon pill";
+  column-gap: 6px;
+  row-gap: 0;
+  padding: 3px 6px;
+  text-align: left;
+}
+.book-result.first .book-result-words li > .book-col-icon {
+  grid-area: icon;
+}
+.book-result.first .book-result-words li > b {
+  grid-area: word;
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-result.first .book-result-words li > .book-pill {
+  grid-area: pill;
+  justify-self: start;
+  padding: 0 6px;
+  font-size: 0.66rem;
+}
+.book-result.first .book-result-words .book-col-icon.art {
+  width: 30px;
+  height: 30px;
+}
+.book-result.first .book-result-link {
+  justify-self: center;
+}
+.result-sheet-body:has(> .book-result.first) {
+  gap: 5px;
+}
+.result-sheet-body:has(> .book-result.first) .result-ribbon {
+  width: 64%;
+  /* O recuo da fita é % da largura do cartão: com a fita menor, o texto ficava cortado. */
+  padding-inline: 9%;
+  font-size: 17px;
+}
+.result-sheet-body:has(> .book-result.first) .result-ribbon.loss,
+.result-sheet-body:has(> .book-result.first) .result-ribbon.draw {
+  width: 78%;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists {
+  --face: 48px;
+}
+.result-sheet-body:has(> .book-result.first) .result-face {
+  margin: 2px 0 6px;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists > span > b {
+  font-size: 15px;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists > span {
+  gap: 2px;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists .pts {
+  min-width: 72px;
+  padding-block: 1px;
+  display: block;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.result-sheet-body:has(> .book-result.first) .result-sheet-coins {
+  font-size: 17px;
+  padding: 3px 18px 3px 6px;
+}
+.result-sheet-body:has(> .book-result.first) .button.result-sheet-double {
+  min-height: 44px;
+  padding-block: 2px;
+}
+.result-sheet-body:has(> .book-result.first) .result-double-text b {
+  font-size: 17px;
+}
+.result-sheet-body:has(> .book-result.first) .result-double-text small {
+  font-size: 13px;
+}
+.result-sheet-body:has(> .book-result.first) .result-double-badge {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+.result-sheet-body:has(> .book-result.first) .result-sheet-actions {
+  gap: 6px;
+}
+.result-sheet-body:has(> .book-result.first) .result-sheet-go {
+  min-height: 44px;
+  font-size: 20px;
+}
+.result-sheet-body:has(> .book-result.first) .result-sheet-ghost {
+  min-height: 40px;
+  font-size: 16px;
+}
+/* Se ainda faltar altura, os botões ficam presos ao fim do cartão (a seção do livro rola por baixo). */
+.result-sheet-body:has(> .book-result.first) .result-sheet-actions {
+  position: sticky;
+  bottom: -6px;
+  z-index: 1;
+  padding: 6px 0;
+  background: linear-gradient(#fff2d600, #fff2d6 10px);
+}
+/* Celulares baixos: sem o subtítulo e com 2 palavras (o resto está no livro). */
+@media (max-height: 700px) {
+  .book-result.first > small:first-of-type {
+    display: none;
+  }
+  .book-result.first .book-result-words li:nth-child(n + 3) {
+    display: none !important;
+  }
+  .result-sheet-body:has(> .book-result.first) .result-duelists {
+    --face: 40px;
+  }
+}
