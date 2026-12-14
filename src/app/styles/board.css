@@ -259,6 +259,14 @@
 .duelist.rival {
   flex-direction: row-reverse;
 }
+/* `.rival` da tela inicial (cartões de rivais, home.css) também casa com o lado do rival do placar:
+   sem isto o rival ganha fundo branco, borda e sombra (no Construtor parecia uma película). */
+.versus-score .duelist.rival {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
 .duelist-info {
   display: grid;
   gap: 1px;
