@@ -196,6 +196,26 @@
   display: grid;
   gap: 4px;
 }
+/* sem palavra possível: o botão que resolve (Trocar ou Passar) pulsa de leve */
+.wb-tools .wb-nudge:not(:disabled) {
+  animation: wb-nudge 1.4s ease-in-out infinite;
+  outline: 3px solid #f0a020;
+  outline-offset: -3px;
+}
+@keyframes wb-nudge {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-tools .wb-nudge:not(:disabled) {
+    animation: none;
+  }
+}
 .wb-preview {
   margin: 0;
   display: grid;
@@ -273,26 +293,6 @@
   border-color: #5fa3ea;
   box-shadow: 0 4px 0 #5fa3ea;
   color: #0b3a73;
-}
-.app-playing .puzzle-tools.wb-tools {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
-}
-.wb-tools button {
-  min-height: 58px;
-  padding: 6px 2px;
-  font-size: 10.5px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.wb-tools button svg {
-  width: 20px;
-}
-.app-playing .puzzle-tools.wb-tools .confirm-button:not(:disabled) {
-  background: linear-gradient(#5fd36f, #2f9e57);
-  border-color: #b6ecbd;
-  box-shadow: 0 3px 0 #1f7a40;
-  color: #fff;
 }
 .wb-resign {
   color: #a3382f;
@@ -689,4 +689,7 @@
   box-shadow:
     inset 0 0 0 2px #f2d68f,
     0 6px 16px #2a1d0526;
+}
+.wb-hint-text {
+  color: #155a2b;
 }

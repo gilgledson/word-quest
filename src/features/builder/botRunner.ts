@@ -12,15 +12,24 @@ import { seeded } from "../../game/builder/rng";
 import { botValidator } from "../../game/builder/botVocab";
 import { botWords } from "./botVocabLoader";
 import { nobodyCanPlay } from "../../game/builder/endgame";
-import type { BuilderState } from "../../game/builder/types";
+import {
+  rackAvailability,
+  suggestMove,
+  type HintResult,
+} from "../../game/builder/hint";
+import type { MoveAvailability } from "../../game/builder/endgame";
+import type { BuilderState, Tile } from "../../game/builder/types";
 
 let worker: Worker | null = null;
 let workerDict = "";
 let nextId = 1;
-const waiting = new Map<
-  number,
-  (a: { action?: BotAction; blocked?: boolean }) => void
->();
+type WorkerReply = {
+  action?: BotAction;
+  blocked?: boolean;
+  hint?: HintResult;
+  availability?: MoveAvailability;
+};
+const waiting = new Map<number, (a: WorkerReply) => void>();
 
 function getWorker(dict: DawgValidator, words: string[] = []): Worker | null {
   if (typeof Worker === "undefined" || import.meta.env.MODE === "test")
@@ -30,9 +39,7 @@ function getWorker(dict: DawgValidator, words: string[] = []): Worker | null {
       worker = new Worker(new URL("./bot.worker.ts", import.meta.url), {
         type: "module",
       });
-      worker.onmessage = (
-        e: MessageEvent<{ id: number; action?: BotAction; blocked?: boolean }>,
-      ) => {
+      worker.onmessage = (e: MessageEvent<WorkerReply & { id: number }>) => {
         waiting.get(e.data.id)?.(e.data);
         waiting.delete(e.data.id);
       };
@@ -96,5 +103,56 @@ export async function runNobodyCanPlay(
     const id = nextId++;
     waiting.set(id, (r) => resolve(!!r.blocked));
     w.postMessage({ type: "avail", id, state });
+  });
+}
+
+/** Vocabulário comum já montado para a dica sem Worker (testes). */
+async function commonValidator(lang: string, dict: DawgValidator) {
+  const words = await botWords(lang as BuilderState["config"]["lang"], dict);
+  let bot = inline.get(dict.version);
+  if (!bot) inline.set(dict.version, (bot = botValidator(words, dict.version)));
+  return { words, bot };
+}
+
+/** Dica: a melhor jogada com palavras comuns para a mão `rack` (no Worker: não trava a tela). */
+export async function runSuggest(
+  state: BuilderState,
+  rack: Tile[],
+  dict: DawgValidator,
+): Promise<HintResult> {
+  const { words, bot } = await commonValidator(state.config.lang, dict);
+  const w = getWorker(dict, words);
+  if (!w) return suggestMove(state.board, rack, bot, dict, state.config);
+  return new Promise((resolve) => {
+    const id = nextId++;
+    waiting.set(id, (r) => resolve(r.hint ?? { kind: "unknown" }));
+    w.postMessage({
+      type: "hint",
+      id,
+      board: state.board,
+      rack,
+      config: state.config,
+    });
+  });
+}
+
+/** A mão `rack` tem alguma jogada no tabuleiro atual? (dicionário completo) */
+export async function runRackAvailability(
+  state: BuilderState,
+  rack: Tile[],
+  dict: DawgValidator,
+): Promise<MoveAvailability> {
+  const w = getWorker(dict, await botWords(state.config.lang, dict));
+  if (!w) return rackAvailability(state.board, rack, dict, state.config);
+  return new Promise((resolve) => {
+    const id = nextId++;
+    waiting.set(id, (r) => resolve(r.availability ?? "unknown"));
+    w.postMessage({
+      type: "mine",
+      id,
+      board: state.board,
+      rack,
+      config: state.config,
+    });
   });
 }

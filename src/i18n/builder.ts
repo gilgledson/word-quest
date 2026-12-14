@@ -60,10 +60,21 @@ export const BT = texts({
     } as Record<string, string>,
     // ações
     confirm: "Confirmar",
-    undo: "Desfazer",
-    shuffle: "Embaralhar",
     exchange: "Trocar",
     pass: "Passar",
+    hint: "Dica",
+    hintFree: "grátis",
+    hintLabel: (cost: number) =>
+      cost ? `Dica: ${cost} moedas` : "Dica grátis",
+    hintSearching: "Procurando uma palavra…",
+    hintFound: (words: string, score: number) =>
+      `Que tal ${words}? +${score} pontos. Toque em Confirmar.`,
+    hintNoCoins: (cost: number) => `A dica custa ${cost} moedas.`,
+    hintUnknown: "Não deu tempo de achar uma palavra. Tente de novo.",
+    hintLimit: "Acabaram as dicas desta partida.",
+    noMovesExchange:
+      "Nenhuma palavra cabe com suas letras agora. Troque letras ou passe a vez.",
+    noMovesPass: "Nenhuma palavra cabe com suas letras. Passe a vez.",
     resign: "Desistir",
     resignAsk: "Desistir da partida? O adversário vence.",
     passAsk: "Passar a vez sem jogar?",
@@ -81,6 +92,8 @@ export const BT = texts({
     cell: (r: number, c: number, what: string) =>
       `Linha ${r}, coluna ${c}: ${what}`,
     empty: "vazia",
+    pieceMine: "sua",
+    pieceRival: "do rival",
     premium: {
       "2L": "letra vale 2×",
       "3L": "letra vale 3×",
@@ -219,10 +232,20 @@ export const BT = texts({
       bad_exchange: "Choose the letters to swap.",
     } as Record<string, string>,
     confirm: "Confirm",
-    undo: "Undo",
-    shuffle: "Shuffle",
     exchange: "Swap",
     pass: "Pass",
+    hint: "Hint",
+    hintFree: "free",
+    hintLabel: (cost: number) => (cost ? `Hint: ${cost} coins` : "Free hint"),
+    hintSearching: "Looking for a word…",
+    hintFound: (words: string, score: number) =>
+      `How about ${words}? +${score} points. Tap Confirm.`,
+    hintNoCoins: (cost: number) => `The hint costs ${cost} coins.`,
+    hintUnknown: "Couldn't find a word in time. Try again.",
+    hintLimit: "No hints left this match.",
+    noMovesExchange:
+      "No word fits your letters right now. Swap letters or pass.",
+    noMovesPass: "No word fits your letters. Pass your turn.",
     resign: "Resign",
     resignAsk: "Resign the game? Your opponent wins.",
     passAsk: "Pass your turn without playing?",
@@ -240,6 +263,8 @@ export const BT = texts({
     cell: (r: number, c: number, what: string) =>
       `Row ${r}, column ${c}: ${what}`,
     empty: "empty",
+    pieceMine: "yours",
+    pieceRival: "rival's",
     premium: {
       "2L": "double letter",
       "3L": "triple letter",
@@ -371,10 +396,21 @@ export const BT = texts({
       bad_exchange: "Elige las letras para cambiar.",
     } as Record<string, string>,
     confirm: "Confirmar",
-    undo: "Deshacer",
-    shuffle: "Mezclar",
     exchange: "Cambiar",
     pass: "Pasar",
+    hint: "Pista",
+    hintFree: "gratis",
+    hintLabel: (cost: number) =>
+      cost ? `Pista: ${cost} monedas` : "Pista gratis",
+    hintSearching: "Buscando una palabra…",
+    hintFound: (words: string, score: number) =>
+      `¿Qué tal ${words}? +${score} puntos. Toca Confirmar.`,
+    hintNoCoins: (cost: number) => `La pista cuesta ${cost} monedas.`,
+    hintUnknown: "No dio tiempo de encontrar una palabra. Inténtalo de nuevo.",
+    hintLimit: "Se acabaron las pistas de esta partida.",
+    noMovesExchange:
+      "Ninguna palabra cabe con tus letras ahora. Cambia letras o pasa el turno.",
+    noMovesPass: "Ninguna palabra cabe con tus letras. Pasa el turno.",
     resign: "Rendirse",
     resignAsk: "¿Rendirte? Tu rival gana.",
     passAsk: "¿Pasar el turno sin jugar?",
@@ -392,6 +428,8 @@ export const BT = texts({
     cell: (r: number, c: number, what: string) =>
       `Fila ${r}, columna ${c}: ${what}`,
     empty: "vacía",
+    pieceMine: "tuya",
+    pieceRival: "del rival",
     premium: {
       "2L": "letra vale 2×",
       "3L": "letra vale 3×",

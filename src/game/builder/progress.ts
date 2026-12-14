@@ -23,6 +23,8 @@ export interface LocalBuilderGame {
   finalAnnounced?: boolean;
   /** Resultado já pago (uma vez só). */
   settled?: boolean;
+  /** Dicas já usadas nesta partida (preço crescente e limite em `economy.hint`). */
+  hints?: number;
   /** Tutorial: etapa atual (1..5). */
   tutorialStep?: number;
   /** Busca online que caiu para o bot: nome e avatar mostrados no lugar do rival do jogo. */

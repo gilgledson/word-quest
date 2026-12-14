@@ -5,7 +5,20 @@ import { DawgValidator } from "../../game/builder/dictionary";
 import { seeded } from "../../game/builder/rng";
 import { botValidator } from "../../game/builder/botVocab";
 import { nobodyCanPlay } from "../../game/builder/endgame";
-import type { BuilderState } from "../../game/builder/types";
+import { rackAvailability, suggestMove } from "../../game/builder/hint";
+import type {
+  Board,
+  BuilderConfig,
+  BuilderState,
+  Tile,
+} from "../../game/builder/types";
+
+type RackAsk = {
+  id: number;
+  board: Board;
+  rack: Tile[];
+  config: BuilderConfig;
+};
 
 let dict: DawgValidator | null = null;
 /** Só palavras comuns (botVocab.ts): o bot joga com este; a checagem de fim usa o completo. */
@@ -15,7 +28,9 @@ self.onmessage = (e: MessageEvent) => {
   const msg = e.data as
     | { type: "dict"; buffer: ArrayBuffer; version: string; words: string[] }
     | { type: "move"; id: number; view: BotView; seed: string; salt: string }
-    | { type: "avail"; id: number; state: BuilderState };
+    | { type: "avail"; id: number; state: BuilderState }
+    | ({ type: "hint" } & RackAsk)
+    | ({ type: "mine" } & RackAsk);
   if (msg.type === "dict") {
     dict = new DawgValidator(new Uint32Array(msg.buffer), msg.version);
     bot = botValidator(msg.words, msg.version);
@@ -23,6 +38,20 @@ self.onmessage = (e: MessageEvent) => {
   }
   if (!dict) {
     self.postMessage({ id: msg.id, action: { kind: "pass" }, blocked: false });
+    return;
+  }
+  if (msg.type === "hint") {
+    self.postMessage({
+      id: msg.id,
+      hint: suggestMove(msg.board, msg.rack, bot ?? dict, dict, msg.config),
+    });
+    return;
+  }
+  if (msg.type === "mine") {
+    self.postMessage({
+      id: msg.id,
+      availability: rackAvailability(msg.board, msg.rack, dict, msg.config),
+    });
     return;
   }
   if (msg.type === "avail") {

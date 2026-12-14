@@ -117,13 +117,23 @@ describe("tela da partida", () => {
     expect(g.state.bag).toHaveLength(6);
     expect(g.state.turn).toBe(1);
     expect(g.tutorialStep).toBe(2);
+    // como nas Palavras Cruzadas: as peças do jogador em azul; a letra do centro sem dono
+    expect(g.state.board.tiles["3,2"].by).toBe(0);
+    expect(g.state.board.tiles["3,3"].by).toBeUndefined();
+    expect(cell(3, 2).classList.contains("owner-p")).toBe(true);
+    expect(cell(3, 2).getAttribute("aria-label")).toContain("C, sua");
+    expect(cell(3, 3).classList.contains("owner-p")).toBe(false);
   });
 
-  it("desfazer devolve tudo à mão sem gastar a vez", () => {
+  it("tocar na letra posta devolve à mão sem gastar a vez; sem peça posta o botão do meio é Passar", () => {
+    expect(screen.queryByRole("button", { name: "Embaralhar" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Desfazer" })).toBeNull();
     place("C", 3, 2);
-    fireEvent.click(screen.getByRole("button", { name: "Desfazer" }));
+    expect(screen.getByRole("button", { name: "Confirmar" })).toBeTruthy();
+    fireEvent.click(cell(3, 2));
     expect(document.querySelectorAll(".wb-rack button")).toHaveLength(7);
     expect(usePlayer.getState().player.builderGames![KEY].state.rev).toBe(0);
+    expect(screen.getByRole("button", { name: "Passar" })).toBeTruthy();
   });
 });
 

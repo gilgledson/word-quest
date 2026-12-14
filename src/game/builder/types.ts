@@ -56,6 +56,8 @@ export interface Tile {
   id: string;
   letter: string;
   points: number;
+  /** No tabuleiro: quem pôs a peça (índice do jogador). Sem ele: a letra do centro ou partida antiga. */
+  by?: number;
 }
 
 export interface Board {
