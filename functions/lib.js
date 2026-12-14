@@ -417,6 +417,15 @@ const TEXTS = {
   },
 };
 /** Título e texto do aviso no idioma do aparelho (o gravado com o token). */
+/**
+ * Imagem grande do aviso (Android, ao expandir), por tipo. Fica no Hosting e vai ao ar com a
+ * atualização ao vivo; enquanto não estiver lá, o aviso sai sem imagem.
+ */
+const NOTICE_IMAGES = {
+  joined: "https://wordquest-online.web.app/art/push/duelo-entrou-v1.jpg",
+};
+export const imageFor = (kind) => NOTICE_IMAGES[kind];
+
 export function messageFor(notice, lang) {
   const t = TEXTS[lang === "en" || lang === "es" ? lang : "pt"];
   return t[notice.kind](notice.rival, notice.result);

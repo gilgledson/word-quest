@@ -3,6 +3,7 @@ import {
   REMIND_BEFORE_MS,
   ROOM_TIMEOUT,
   TURN_DEADLINE_MS,
+  imageFor,
   messageFor,
   noticesFor,
   sweepAction,
@@ -41,6 +42,9 @@ describe("avisos do duelo por turnos (Cloud Functions)", () => {
     expect(messageFor(noticesFor(before, after)[0], "es").title).toBe(
       "¡Bia entró en tu duelo!",
     );
+    // Com a imagem grande do duelo (Android); os outros avisos seguem sem imagem.
+    expect(imageFor("joined")).toMatch(/^https:\/\/.+\/art\/push\/.+\.jpg$/);
+    expect(imageFor("turn")).toBeUndefined();
     // Desafio aceito ou sala de código de amigo: sem esse aviso.
     expect(
       noticesFor(
