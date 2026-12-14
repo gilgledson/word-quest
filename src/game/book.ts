@@ -598,7 +598,7 @@ export function bookStats(
     total: 0,
     completed: earned.has(`${cat.lang}:c:${id}`),
   }));
-  for (const [, [c]] of Object.entries(cat.words)) cols[c] && cols[c].total++;
+  for (const [, [c]] of Object.entries(cat.words)) if (cols[c]) cols[c].total++;
   let found = 0;
   let epic = 0;
   let legendary = 0;
