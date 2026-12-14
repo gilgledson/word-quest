@@ -95,7 +95,7 @@ describe("dica na tela", () => {
 
   it("põe a jogada no tabuleiro, cobra 20 moedas e a próxima custa 40", async () => {
     setup();
-    const button = screen.getByRole("button", { name: "Dica: 20 moedas" });
+    const button = screen.getByRole("button", { name: "Dica" });
     await act(async () => fireEvent.click(button));
     await waitFor(() =>
       expect(document.querySelector(".wb-hint-text")?.textContent).toMatch(
@@ -110,15 +110,15 @@ describe("dica na tela", () => {
         .getByRole("button", { name: "Confirmar" })
         .hasAttribute("disabled"),
     ).toBe(false);
-    expect(
-      screen.getByRole("button", { name: "Dica: 40 moedas" }),
-    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Dica" }).textContent).toContain(
+      "40",
+    );
   });
 
   it("sem moedas: avisa e não mexe em nada", async () => {
     setup(undefined, 5);
     await act(async () =>
-      fireEvent.click(screen.getByRole("button", { name: "Dica: 20 moedas" })),
+      fireEvent.click(screen.getByRole("button", { name: "Dica" })),
     );
     expect(screen.getByText("A dica custa 20 moedas.")).toBeTruthy();
     expect(usePlayer.getState().player.coins).toBe(5);
@@ -137,7 +137,7 @@ describe("dica na tela", () => {
         .classList.contains("wb-nudge"),
     ).toBe(true);
     await act(async () =>
-      fireEvent.click(screen.getByRole("button", { name: "Dica: 20 moedas" })),
+      fireEvent.click(screen.getByRole("button", { name: "Dica" })),
     );
     expect(usePlayer.getState().player.coins).toBe(100);
   });

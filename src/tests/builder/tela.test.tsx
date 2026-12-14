@@ -119,11 +119,15 @@ describe("tela da partida", () => {
     expect(g.tutorialStep).toBe(2);
   });
 
-  it("desfazer devolve tudo à mão sem gastar a vez", () => {
+  it("tocar na letra posta devolve à mão sem gastar a vez; sem peça posta o botão do meio é Passar", () => {
+    expect(screen.queryByRole("button", { name: "Embaralhar" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Desfazer" })).toBeNull();
     place("C", 3, 2);
-    fireEvent.click(screen.getByRole("button", { name: "Desfazer" }));
+    expect(screen.getByRole("button", { name: "Confirmar" })).toBeTruthy();
+    fireEvent.click(cell(3, 2));
     expect(document.querySelectorAll(".wb-rack button")).toHaveLength(7);
     expect(usePlayer.getState().player.builderGames![KEY].state.rev).toBe(0);
+    expect(screen.getByRole("button", { name: "Passar" })).toBeTruthy();
   });
 });
 

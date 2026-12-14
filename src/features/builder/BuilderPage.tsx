@@ -18,8 +18,6 @@ import {
   Check,
   Flag,
   Lightbulb,
-  RotateCcw,
-  Shuffle,
   SkipForward,
   Repeat,
 } from "lucide-react";
@@ -414,19 +412,6 @@ export function MatchView({
   };
   const tapRack = (id: string) =>
     setSelected((cur) => (cur === id ? null : id));
-  const undo = () => {
-    setPending({});
-    setSelected(null);
-  };
-  const shuffleRack = () =>
-    setOrder((o) => {
-      const a = [...o];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    });
   const confirmMove = async () => {
     if (online) {
       // prévia local já conferiu; a validação definitiva é no servidor
@@ -812,28 +797,7 @@ export function MatchView({
       {s.status === "playing" ? (
         <>
           <section className="selected-word wb-info">
-            <div className="wb-turn-line">
-              <span className="eyebrow">{turnText}</span>
-              {mine && hintAllowed && (
-                <button
-                  type="button"
-                  className="wb-hint-button"
-                  disabled={hintBusy || sending || !hintQuote}
-                  aria-label={
-                    hintQuote ? BT.hintLabel(hintQuote.cost) : BT.hintLimit
-                  }
-                  onClick={() => void askHint()}
-                >
-                  <Lightbulb aria-hidden="true" />
-                  {BT.hint}
-                  {hintQuote && (
-                    <small>
-                      {hintQuote.cost ? `${hintQuote.cost} ◉` : BT.hintFree}
-                    </small>
-                  )}
-                </button>
-              )}
-            </div>
+            <span className="eyebrow">{turnText}</span>
             {tutorial && (
               <div className="wb-tutorial-box">
                 <p className={`wb-tutorial step-${step}`}>{tutText}</p>
@@ -897,28 +861,6 @@ export function MatchView({
           <div className="puzzle-tools wb-tools">
             <button
               type="button"
-              disabled={!mine || !placements.length}
-              onClick={undo}
-            >
-              <RotateCcw />
-              {BT.undo}
-            </button>
-            <button type="button" disabled={!rack.length} onClick={shuffleRack}>
-              <Shuffle />
-              {BT.shuffle}
-            </button>
-            <motion.button
-              type="button"
-              className="confirm-button"
-              disabled={!canConfirm}
-              onClick={confirmMove}
-              whileTap={fx ? { scale: 0.94 } : undefined}
-            >
-              <Check />
-              <small>{BT.confirm}</small>
-            </motion.button>
-            <button
-              type="button"
               className={
                 rackMoves === "impossible" && canExchange(s, 1)
                   ? "wb-nudge"
@@ -927,22 +869,49 @@ export function MatchView({
               disabled={!mine || tutorial || !canExchange(s, 1)}
               title={!canExchange(s, 1) ? BT.errors.bag_too_small : undefined}
               onClick={() => setExchanging([])}
+              aria-label={BT.exchange}
             >
               <Repeat />
               {BT.exchange}
             </button>
+            {/* como nas Palavras Cruzadas: sem peça posta, o botão do meio passa a vez */}
+            <motion.button
+              type="button"
+              className={`confirm-button ${placements.length ? "" : "is-pass"} ${
+                !placements.length &&
+                rackMoves === "impossible" &&
+                !canExchange(s, 1)
+                  ? "wb-nudge"
+                  : ""
+              }`}
+              disabled={
+                placements.length ? !canConfirm : !mine || tutorial || sending
+              }
+              onClick={placements.length ? confirmMove : doPass}
+              whileTap={fx ? { scale: 0.94 } : undefined}
+              aria-label={placements.length ? BT.confirm : BT.pass}
+            >
+              {placements.length ? <Check /> : <SkipForward />}
+              <small>{placements.length ? BT.confirm : BT.pass}</small>
+            </motion.button>
             <button
               type="button"
-              className={
-                rackMoves === "impossible" && !canExchange(s, 1)
-                  ? "wb-nudge"
-                  : undefined
+              disabled={
+                !mine || !hintAllowed || hintBusy || sending || !hintQuote
               }
-              disabled={!mine || tutorial}
-              onClick={doPass}
+              onClick={() => void askHint()}
+              aria-label={BT.hint}
+              title={hintQuote ? BT.hintLabel(hintQuote.cost) : BT.hintLimit}
+              data-hint-button=""
             >
-              <SkipForward />
-              {BT.pass}
+              <Lightbulb />
+              {BT.hint}{" "}
+              {hintQuote &&
+                (hintQuote.cost ? (
+                  <span>{hintQuote.cost} ◉</span>
+                ) : (
+                  <span className="plus-free">{BT.hintFree}</span>
+                ))}
             </button>
           </div>
         </>
