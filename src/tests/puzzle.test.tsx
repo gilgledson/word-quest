@@ -272,7 +272,7 @@ it("Dica custa 20 moedas e põe a letra certa, pendente; ao confirmar trava sem 
   expect(session().owners[hinted]).toBe("p");
   expect(session().scores.p).toBe(0);
 });
-it("Dica fica mais cara a cada uso (20, 40, 80) e acaba depois da 3ª", () => {
+it("Dica fica mais cara a cada uso (20, 40, 80) e segue a 80 enquanto houver moedas", () => {
   open(500);
   const hintBtn = () => screen.getByRole("button", { name: "Dica" });
   expect(hintBtn()).toHaveTextContent("20");
@@ -285,7 +285,12 @@ it("Dica fica mais cara a cada uso (20, 40, 80) e acaba depois da 3ª", () => {
   fireEvent.click(hintBtn());
   expect(player().coins).toBe(360);
   expect(session().hints).toBe(3);
-  expect(hintBtn()).toBeDisabled();
+  // Sem limite por partida: a 4ª também custa 80.
+  expect(hintBtn()).not.toBeDisabled();
+  expect(hintBtn()).toHaveTextContent("80");
+  fireEvent.click(hintBtn());
+  expect(player().coins).toBe(280);
+  expect(session().hints).toBe(4);
 });
 it("Trocar mostra o custo total, cobra 10 por peça e mantém o banco", () => {
   open();

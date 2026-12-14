@@ -67,7 +67,8 @@ export interface VersusState {
 export const economy = {
   /**
    * Preço de cada Dica na mesma partida, na ordem (a 1ª é barata para quem travou; as seguintes
-   * dobram). O tamanho da lista é o limite de dicas por partida.
+   * dobram). Depois da última, cada nova Dica custa o último preço: na Aventura e nos duelos não há
+   * limite, vale enquanto o jogador puder pagar. O Construtor ainda usa o tamanho como limite.
    */
   hint: [20, 40, 80] as readonly number[],
   /** Moedas ao fim do duelo: vencer e empatar pagam; perder não paga nem tira. */
@@ -124,9 +125,10 @@ export function duelCoins(
     return economy.extraWin;
   return online && result === "loss" ? 0 : economy.duel[result];
 }
-/** Preço da próxima Dica nesta partida; `undefined` quando o limite acabou. */
-export function hintCost(s: Pick<Session, "hints">): number | undefined {
-  return economy.hint[s.hints ?? 0];
+/** Preço da próxima Dica nesta partida (sem limite: da 4ª em diante, o último preço da tabela). */
+export function hintCost(s: Pick<Session, "hints">): number {
+  const used = Math.max(0, s.hints ?? 0);
+  return economy.hint[Math.min(used, economy.hint.length - 1)];
 }
 /** Estrelas de uma vitória (0 se não venceu), pela parte dos pontos que o jogador fez. */
 export function duelStars(scores: Record<Owner, number>) {

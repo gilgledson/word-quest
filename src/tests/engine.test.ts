@@ -579,11 +579,13 @@ describe("Confirmação ✓, pontos e ajudas", () => {
     expect(r.session.owners[cell]).toBe("p");
     expect(r.session.scores.p).toBe(0);
   });
-  it("Dica: preço 20, 40, 80 e no máximo 3 por partida", () => {
+  it("Dica: preço 20, 40, 80 e depois 80 cada, sem limite por partida", () => {
     expect(hintCost({})).toBe(20);
     expect(hintCost({ hints: 1 })).toBe(40);
     expect(hintCost({ hints: 2 })).toBe(80);
-    expect(hintCost({ hints: 3 })).toBeUndefined();
+    // Sem limite: da 4ª em diante, o último preço.
+    expect(hintCost({ hints: 3 })).toBe(80);
+    expect(hintCost({ hints: 9 })).toBe(80);
   });
   it("palavra fechada pela letra da Dica não rende o bônus de palavra inteira", () => {
     const engine = new PuzzleEngine(small);
