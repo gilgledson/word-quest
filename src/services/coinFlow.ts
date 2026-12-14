@@ -34,7 +34,8 @@ export type CoinSource =
   | "tema_ia"
   | "plus_video"
   | "sem_anuncios"
-  | "livro";
+  | "livro"
+  | "atualizacao";
 
 let pending: CoinSource | undefined;
 /** Marca a origem da próxima mudança de moedas. */

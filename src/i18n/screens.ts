@@ -1861,3 +1861,31 @@ export const premiumT = texts({
     paidBy: "Pago seguro con Google Play.",
   },
 });
+
+/** Convite para atualizar o app da loja (versões antigas) e o prêmio por atualizar. */
+export const updateT = texts({
+  pt: {
+    title: "Nova versão do WordQuest",
+    text: (coins: number) => `Atualize na Play Store e ganhe ${coins} moedas`,
+    cta: "Atualizar",
+    rewardTitle: "Obrigado por atualizar!",
+    rewardText: "Seu jogo está na versão mais nova.",
+    claim: (coins: number) => `Pegar +${coins} moedas`,
+  },
+  en: {
+    title: "New WordQuest version",
+    text: (coins: number) => `Update on the Play Store and get ${coins} coins`,
+    cta: "Update",
+    rewardTitle: "Thanks for updating!",
+    rewardText: "Your game is on the latest version.",
+    claim: (coins: number) => `Claim +${coins} coins`,
+  },
+  es: {
+    title: "Nueva versión de WordQuest",
+    text: (coins: number) => `Actualiza en Play Store y gana ${coins} monedas`,
+    cta: "Actualizar",
+    rewardTitle: "¡Gracias por actualizar!",
+    rewardText: "Tu juego está en la versión más nueva.",
+    claim: (coins: number) => `Reclamar +${coins} monedas`,
+  },
+});
