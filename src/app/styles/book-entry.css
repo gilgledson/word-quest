@@ -130,11 +130,21 @@
   font-style: normal;
   letter-spacing: 0;
 }
-.book-result-words .uncommon em { color: #2f8a3a; }
-.book-result-words .rare em { color: #2a6fd6; }
-.book-result-words .epic em { color: #8a3fd1; }
-.book-result-words .legendary { border-color: #f0c454; }
-.book-result-words .legendary em { color: #c27c00; }
+.book-result-words .uncommon em {
+  color: #2f8a3a;
+}
+.book-result-words .rare em {
+  color: #2a6fd6;
+}
+.book-result-words .epic em {
+  color: #8a3fd1;
+}
+.book-result-words .legendary {
+  border-color: #f0c454;
+}
+.book-result-words .legendary em {
+  color: #c27c00;
+}
 .book-result-goal {
   color: #8a5a00 !important;
 }
@@ -158,11 +168,25 @@
   line-height: 1.3;
   white-space: nowrap;
 }
-.book-pill.common { color: #6f7783; }
-.book-pill.uncommon { color: #2f8a3a; background: #e8f6e5; }
-.book-pill.rare { color: #2a6fd6; background: #e6effd; }
-.book-pill.epic { color: #8a3fd1; background: #f1e6fc; }
-.book-pill.legendary { color: #b06f00; background: #fff0c4; }
+.book-pill.common {
+  color: #6f7783;
+}
+.book-pill.uncommon {
+  color: #2f8a3a;
+  background: #e8f6e5;
+}
+.book-pill.rare {
+  color: #2a6fd6;
+  background: #e6effd;
+}
+.book-pill.epic {
+  color: #8a3fd1;
+  background: #f1e6fc;
+}
+.book-pill.legendary {
+  color: #b06f00;
+  background: #fff0c4;
+}
 .book-col-icon {
   display: grid;
   flex: none;

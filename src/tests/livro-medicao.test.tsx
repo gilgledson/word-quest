@@ -13,13 +13,15 @@ vi.mock("../services/telemetry", async (importOriginal) => {
   const mod = await importOriginal<typeof import("../services/telemetry")>();
   return {
     ...mod,
-    track: (name: string, params?: Record<string, unknown>) => tracked.push({ name, params }),
+    track: (name: string, params?: Record<string, unknown>) =>
+      tracked.push({ name, params }),
     setUserProperty: (n: string, v: string) => props.push([n, v]),
   };
 });
 const { BookPage, BookCollectionPage } = await import("../features/book/Book");
 const { BookResult } = await import("../features/book/BookEntry");
-const { trackBookPlay, resetBookExposure, wordsBucket } = await import("../features/book/bookTrack");
+const { trackBookPlay, resetBookExposure, wordsBucket } =
+  await import("../features/book/bookTrack");
 const { useBookSession } = await import("../features/book/bookSession");
 
 const cat: BookCatalog = {
@@ -38,7 +40,8 @@ const setBook = (book: Partial<BookState>) =>
     ready: true,
   });
 const names = () => tracked.map((t) => t.name);
-const words = (w: Record<string, [number, string]>) => ({ pt: w }) as BookState["words"];
+const words = (w: Record<string, [number, string]>) =>
+  ({ pt: w }) as BookState["words"];
 
 beforeEach(() => {
   tracked.length = 0;
@@ -58,10 +61,16 @@ it("jogada: primeira descoberta, marcos, coleção completa e palavra sem catál
   const before = { ...emptyBook(), words: words({ GATO: [1, "a:vila-1"] }) };
   const after = {
     ...emptyBook(),
-    words: words({ GATO: [1, "a:vila-1"], RATO: [1, "a:vila-1"], XYZ: [1, "a:vila-1"] }),
+    words: words({
+      GATO: [1, "a:vila-1"],
+      RATO: [1, "a:vila-1"],
+      XYZ: [1, "a:vila-1"],
+    }),
     earned: ["pt:c:animals", "pt:first:legendary"],
   };
-  expect(trackBookPlay(before, after, ["RATO", "XYZ"], cat, "adventure")).toBe(true);
+  expect(trackBookPlay(before, after, ["RATO", "XYZ"], cat, "adventure")).toBe(
+    true,
+  );
   expect(names()).toEqual([
     "book_unclassified",
     "book_milestone_reached",
@@ -74,13 +83,25 @@ it("jogada: primeira descoberta, marcos, coleção completa e palavra sem catál
   expect(props).toContainEqual(["book_words_bucket", "1-24"]);
   // Já vista: não repete.
   tracked.length = 0;
-  expect(trackBookPlay(before, { ...after, seen: ["first_discovery"] }, ["RATO"], cat, "adventure")).toBe(false);
+  expect(
+    trackBookPlay(
+      before,
+      { ...after, seen: ["first_discovery"] },
+      ["RATO"],
+      cat,
+      "adventure",
+    ),
+  ).toBe(false);
   expect(names()).not.toContain("book_first_discovery");
 });
 
 it("flag desligada: só o diagnóstico de palavra sem catálogo", () => {
   localStorage.setItem("wordquest.book", "0");
-  const after = { ...emptyBook(), words: words({ XYZ: [1, "t:3"] }), earned: ["pt:m:5"] };
+  const after = {
+    ...emptyBook(),
+    words: words({ XYZ: [1, "t:3"] }),
+    earned: ["pt:m:5"],
+  };
   trackBookPlay(undefined, after, ["XYZ"], cat, "tower");
   expect(names()).toEqual(["book_unclassified"]);
 });
@@ -99,7 +120,14 @@ it("resultado: exposição, resumo, objetivo e apresentação (uma vez)", () => 
     "book_next_goal_shown",
     "book_onboarding_shown",
   ]);
-  expect(tracked[1].params).toEqual({ mode: "daily", new: 2, epic: 0, legendary: 1, total: 2, level: 1 });
+  expect(tracked[1].params).toEqual({
+    mode: "daily",
+    new: 2,
+    epic: 0,
+    legendary: 1,
+    total: 2,
+    level: 1,
+  });
   r.unmount();
   tracked.length = 0;
   render(
@@ -115,7 +143,9 @@ it("abrir o livro: primeira vez com a origem, depois book_open; detalhe e resgat
   setBook({ words: words({ GATO: [0, "a:vila-1"] }), earned: ["pt:m:5"] });
   const open = () =>
     render(
-      <MemoryRouter initialEntries={[{ pathname: "/livro", state: { from: "home" } }]}>
+      <MemoryRouter
+        initialEntries={[{ pathname: "/livro", state: { from: "home" } }]}
+      >
         <Routes>
           <Route path="/livro" element={<BookPage />} />
           <Route path="/livro/:colecao" element={<BookCollectionPage />} />
@@ -123,12 +153,23 @@ it("abrir o livro: primeira vez com a origem, depois book_open; detalhe e resgat
       </MemoryRouter>,
     );
   open();
-  expect(tracked.find((t) => t.name === "book_first_open")?.params).toEqual({ from: "home", total: 1, level: 1, pending: 1 });
+  expect(tracked.find((t) => t.name === "book_first_open")?.params).toEqual({
+    from: "home",
+    total: 1,
+    level: 1,
+    pending: 1,
+  });
   fireEvent.click(screen.getByRole("button", { name: /\+10/ }));
-  expect(tracked.at(-1)).toEqual({ name: "book_reward_claimed", params: { kind: "m", coins: 10, total: 1 } });
+  expect(tracked.at(-1)).toEqual({
+    name: "book_reward_claimed",
+    params: { kind: "m", coins: 10, total: 1 },
+  });
   fireEvent.click(screen.getByRole("link", { name: /Animais/ }));
   fireEvent.click(screen.getByRole("button", { name: /GATO/ }));
-  expect(tracked.at(-1)).toEqual({ name: "book_word_detail_open", params: { rarity: 0, collection: "animals", migrated: true } });
+  expect(tracked.at(-1)).toEqual({
+    name: "book_word_detail_open",
+    params: { rarity: 0, collection: "animals", migrated: true },
+  });
   cleanup();
   tracked.length = 0;
   open();
@@ -137,5 +178,12 @@ it("abrir o livro: primeira vez com a origem, depois book_open; detalhe e resgat
 });
 
 it("faixas de palavras", () => {
-  expect([0, 1, 24, 25, 99, 100].map(wordsBucket)).toEqual(["0", "1-24", "1-24", "25-99", "25-99", "100+"]);
+  expect([0, 1, 24, 25, 99, 100].map(wordsBucket)).toEqual([
+    "0",
+    "1-24",
+    "1-24",
+    "25-99",
+    "25-99",
+    "100+",
+  ]);
 });
