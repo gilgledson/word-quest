@@ -68,6 +68,8 @@ export interface CloudSave {
   streak?: StreakState;
   /** Dicas de boas-vindas já usadas (só sobe: trocar de aparelho não devolve dicas). */
   starterHintsUsed?: number;
+  /** Novos amigos já vistos no sino (trocar de aparelho não os mostra como novos de novo). */
+  friendsSeen?: string[];
 }
 
 export function toCloud(p: Player): CloudSave {
@@ -111,6 +113,9 @@ export function toCloud(p: Player): CloudSave {
     ...(p.tower?.best ? { towerBest: p.tower.best } : {}),
     ...(p.streak ? { streak: p.streak } : {}),
     ...(p.book ? { book: p.book } : {}),
+    ...(p.friendsSeen?.length
+      ? { friendsSeen: p.friendsSeen.slice(-FRIENDS_SEEN_MAX) }
+      : {}),
   };
 }
 
@@ -166,6 +171,8 @@ export function parseCloud(text: string | null | undefined) {
   if (typeof raw.offerUntil === "number" && raw.offerUntil > 0)
     save.offerUntil = raw.offerUntil;
   if (count(raw.towerBest) > 0) save.towerBest = count(raw.towerBest);
+  const friendsSeen = strings(raw.friendsSeen).slice(-FRIENDS_SEEN_MAX);
+  if (friendsSeen.length) save.friendsSeen = friendsSeen;
   const book = parseBook(raw.book);
   if (book) save.book = book;
   if (
@@ -233,6 +240,8 @@ export function parseCloud(text: string | null | undefined) {
 }
 
 const union = (a: string[], b: string[]) => [...new Set([...a, ...b])];
+/** Quantos amigos vistos guardar (os mais recentes), igual ao limite local do sino. */
+const FRIENDS_SEEN_MAX = 500;
 const RANK = { loss: 0, draw: 1, win: 2 } as const;
 
 /** Tamanho máximo do nome do jogador. */
@@ -355,6 +364,15 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
             local.offerUntil ?? Infinity,
             cloud.offerUntil ?? Infinity,
           ),
+        }
+      : {}),
+    // Amigos vistos no sino: a união dos dois aparelhos (os mais recentes, até o limite).
+    ...(local.friendsSeen?.length || cloud.friendsSeen?.length
+      ? {
+          friendsSeen: union(
+            local.friendsSeen ?? [],
+            cloud.friendsSeen ?? [],
+          ).slice(-FRIENDS_SEEN_MAX),
         }
       : {}),
     // Torre: vale o maior andar (a semente da ordem das grades é a do aparelho).
