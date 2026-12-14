@@ -34,6 +34,8 @@ const webLogger = () =>
 
 /** Eventos que também viram marco no Clarity (etapas dos funis da primeira experiência). */
 const CLARITY_EVENTS = new Set([
+  "book_first_discovery",
+  "book_onboarding_shown",
   "first_move",
   "first_word",
   "first_rival_turn",

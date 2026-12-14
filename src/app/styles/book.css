@@ -33,25 +33,10 @@
     0 6px 14px #3a250a80;
 }
 .book-cover {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  border: 4px solid #f3d27a;
-  border-radius: 22px;
-  background: radial-gradient(circle at 50% 35%, #a5622a, #6b3a14);
-  box-shadow:
-    inset 0 0 0 3px #c88a3a,
-    0 6px 0 #4a280c,
-    0 10px 22px #2a1a0559;
-  color: #ffe7a3;
-}
-.book-cover-spark {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  color: #fff3c4;
+  width: clamp(120px, 38vw, 150px);
+  height: auto;
+  margin-bottom: -6px;
+  filter: drop-shadow(0 8px 14px #2a1a0559);
 }
 .book-title-chip {
   margin: 0;
@@ -144,8 +129,10 @@
 }
 .book-col {
   display: grid;
-  gap: 4px;
-  padding: 10px 12px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 9px 9px;
   border: 2px solid #ecd6a2;
   border-radius: 14px;
   background: #fffdf6;
@@ -153,10 +140,20 @@
   text-decoration: none;
 }
 .book-col strong {
-  overflow: hidden;
+  font-size: clamp(0.82rem, 3.6vw, 0.98rem);
   font-weight: 900;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.15;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.book-col .book-col-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+.book-col .book-col-icon svg {
+  width: 18px;
+  height: 18px;
 }
 .book-col small {
   color: #6b5631;
@@ -179,6 +176,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.book-col-head > div {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
 }
 .book-col-head h1 {
   margin: 0;
@@ -206,9 +208,9 @@
 }
 .book-filters {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
 }
 .book-filters button {
   flex: 0 0 auto;
@@ -305,6 +307,14 @@
 }
 .book-more {
   justify-self: center;
+  padding: 8px 22px;
+  border: 2px solid #e2c27a;
+  border-radius: 999px;
+  background: #fffdf6;
+  box-shadow: 0 3px 0 #c9a85c;
+  color: var(--book-ink);
+  font: inherit;
+  font-weight: 900;
 }
 .book-sheet .book-rarity {
   margin: 0 0 6px;
@@ -324,4 +334,248 @@
 .book-sheet dd {
   margin: 0 0 6px;
   font-weight: 800;
+}
+
+/* Ícones e selos (referência: docs/referencias/livro/telas-livro-chatgpt.png). */
+.book-col-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.book-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.book-sheet-head .book-col-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+.book-sheet-col {
+  margin: 6px 0 0;
+  font-weight: 800;
+}
+.book-sheet-col b {
+  color: #c0722d;
+}
+.book-sheet-clue,
+.book-sheet-found {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+.book-sheet-clue {
+  border: 2px solid #f0d58f;
+  background: #fff4d6;
+}
+.book-sheet-found {
+  color: #4a3a22;
+}
+.book-word {
+  gap: 4px;
+}
+.book-word .book-pill {
+  justify-self: start;
+}
+.book-filters .uncommon { color: #2f8a3a; background: #e8f6e5; border-color: #9fd39a; }
+.book-filters .rare { color: #2a6fd6; background: #e6effd; border-color: #9dbdf0; }
+.book-filters .epic { color: #8a3fd1; background: #f1e6fc; border-color: #c9a2ef; }
+.book-filters .legendary { color: #b06f00; background: #fff0c4; border-color: #f0c454; }
+.book-filters button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #a36a12 inset;
+}
+
+/* Ilustrações das coleções: sem fundo, um pouco maiores que o ícone. */
+.book-col-icon.art {
+  background: none;
+  object-fit: contain;
+}
+.book-col .book-col-icon.art {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+}
+.book-sheet-head .book-col-icon.art {
+  width: 64px;
+  height: 64px;
+}
+/* Card da coleção: ilustração à esquerda do nome e da contagem; barra embaixo, na largura toda. */
+.book-col {
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-areas: "icon name" "icon count" "bar bar";
+  column-gap: 8px;
+  row-gap: 2px;
+}
+.book-col-text {
+  display: contents;
+}
+.book-col .book-col-icon {
+  grid-area: icon;
+}
+.book-col strong {
+  grid-area: name;
+  align-self: end;
+}
+.book-col small {
+  grid-area: count;
+  align-self: start;
+}
+.book-col .book-progress,
+.book-col > .book-col-text > :last-child {
+  grid-area: bar;
+  margin-top: 4px;
+}
+.book-col-head .book-col-icon.art {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 3px 4px #2a1a0559);
+}
+
+/* Folha da palavra no estilo da referência (docs/referencias/livro/telas-livro-chatgpt.png):
+   ilustração grande, palavra em destaque, selo maior, fechar no canto. */
+.book-sheet {
+  position: relative;
+  padding-top: 10px;
+}
+.book-sheet .bottom-sheet-head {
+  min-height: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+.book-sheet .bottom-sheet-head h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.book-sheet .bottom-sheet-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 1;
+  border: 2px solid #f0d27a;
+  background: #fffaf0;
+  box-shadow: 0 2px 0 #e2c88a;
+}
+.book-sheet .book-sheet-head {
+  gap: 16px;
+  margin: 4px 0 14px;
+  padding-right: 40px;
+}
+.book-sheet .book-sheet-head .book-col-icon.art {
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 6px 8px #2a1a0540);
+}
+.book-sheet-word {
+  margin: 0 0 6px;
+  color: #3a2410;
+  font-size: clamp(1.7rem, 8vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.book-sheet .book-pill {
+  gap: 6px;
+  padding: 4px 14px;
+  border: 0;
+  font-size: 1rem;
+  box-shadow: 0 2px 0 #00000026;
+}
+.book-sheet .book-pill svg {
+  width: 16px;
+  height: 16px;
+}
+.book-sheet .book-pill.legendary {
+  background: linear-gradient(#ffe27a, #f5b820);
+  color: #5a3300;
+}
+.book-sheet .book-pill.epic {
+  background: linear-gradient(#e4cbfb, #c59af0);
+  color: #4d1a85;
+}
+.book-sheet .book-pill.rare {
+  background: linear-gradient(#d6e6ff, #a9c8f7);
+  color: #164f9e;
+}
+.book-sheet .book-pill.uncommon {
+  background: linear-gradient(#ddf3d8, #b5e3ac);
+  color: #1f6a2a;
+}
+.book-sheet .book-pill.common {
+  background: #eceef1;
+  color: #4d5560;
+}
+.book-sheet .book-sheet-col {
+  margin-top: 10px;
+  color: #3a2410;
+  font-weight: 600;
+}
+.book-sheet .book-sheet-col b {
+  color: #12264a;
+  font-weight: 900;
+}
+.book-sheet .book-sheet-clue {
+  padding: 12px 14px;
+  border: 2px solid #f0d58f;
+  border-radius: 16px;
+  background: linear-gradient(#fff4d6, #ffeab8);
+  box-shadow: 0 2px 0 #e9cf8c;
+  color: #2a1a05;
+  font-size: 1.05rem;
+}
+.book-sheet .book-sheet-clue svg {
+  color: #a35a12;
+}
+.book-sheet .book-sheet-clue b {
+  font-weight: 900;
+}
+.book-sheet .book-sheet-found {
+  padding: 8px 4px 2px;
+  color: #2a1a05;
+  font-weight: 700;
+}
+
+/* Tela principal: capa, título e nível fixos; só o conteúdo abaixo rola. */
+.book-page.book-main {
+  flex: 1 1 auto;
+  align-self: stretch;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.book-scroll {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  padding: 2px 2px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Some suavemente ao passar por baixo do título. */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+}
+/* Telas do livro: a área própria de rolagem termina com a folga do menu. */
+.app-secondary > main:has(> .book-main) {
+  padding-bottom: 0;
+}
+.book-scroll {
+  padding-bottom: var(--tabbar-space);
+}
+/* Coleção: cabeçalho, barra, filtros e busca fixos; só as palavras rolam. */
+.book-top {
+  display: grid;
+  gap: 12px;
 }

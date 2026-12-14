@@ -5,6 +5,7 @@ import {
   type Puzzle,
 } from "../game/crossword-engine";
 import { MOODS, type Cast } from "../game/opponents";
+import { bookCatalogErrors, type BookCatalogData } from "./bookCheck";
 
 /**
  * Conteúdo do jogo que pode chegar pelo servidor: catálogo (mundos, fases, variantes, temas) e
@@ -18,7 +19,13 @@ export interface GameContent {
   cast: Cast;
   /** Liga ou desliga módulos sem publicar app novo (ver services/featureFlags). */
   flags?: { builder?: boolean; book?: boolean };
+  /**
+   * Catálogo do Grande Livro do idioma (game/book.ts). Vai só nas partes do Hosting (não no banco
+   * dos apps antigos); apps sem o livro ignoram a parte.
+   */
+  book?: BookCatalogData;
 }
+
 export const CONTENT_SCHEMA = 1;
 /** Imagens de fora do app só deste servidor (Firebase Hosting do projeto). */
 export const CONTENT_HOSTS = [
@@ -65,6 +72,7 @@ export function validateContent(raw: unknown): string[] {
   if (!isRecord(raw)) return ["conteúdo malformado"];
   const c = raw as unknown as GameContent;
   const errors: string[] = [];
+  if (c.book !== undefined) errors.push(...bookCatalogErrors(c.book));
   if (c.schema !== CONTENT_SCHEMA)
     errors.push(`formato ${c.schema} desconhecido`);
   if (!Number.isInteger(c.version) || c.version < 1)

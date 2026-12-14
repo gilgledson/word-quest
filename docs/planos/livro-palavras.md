@@ -49,3 +49,38 @@ O livro não cria duplicação nova; herda as perdas/ganhos indevidos do `max`, 
 ## Dados do espanhol
 
 DANAR e LENA aparecem sem Ñ em duas variantes; corrigir o conteúdo dá conflito de letras nos cruzamentos (precisa refazer as variantes). O livro conta as duas como DAÑAR e LEÑA (`BOOK_ALIASES`, só no espanhol).
+
+## Conteúdo remoto
+
+O catálogo de cada idioma vai como parte `book` das partes do Hosting (`publish-content`, ~35 KB por idioma), junto com as fases: palavra nova e fase nova chegam juntas. Não vai para o banco (RTDB) dos apps antigos. Apps já instalados ignoram a parte (teste `src/tests/livro-conteudo.test.ts` com a cópia congelada de `joinContent`/`validateContent` em `src/tests/fixtures/content-v1`). Um catálogo inválido reprova a publicação (`bookCatalogErrors`, `src/content/bookCheck.ts`). Sem conteúdo publicado, vale o catálogo embutido no app.
+
+## Economia (catálogos atuais)
+
+| Idioma | Palavras | Marcos de contagem | Coleções (14 × 100) | 1ª Épica + Lendária | Máximo |
+|---|---:|---:|---:|---:|---:|
+| pt | 1.294 | 1.080 | 1.400 | 90 | 2.570 |
+| es | 1.092 | 920 | 1.400 | 90 | 2.410 |
+| en | 1.278 | 1.080 | 1.400 | 90 | 2.570 |
+
+Acompanhar `coins_flow` com `source=livro` e a faixa do saldo (`coins_bucket`).
+
+## Medição
+
+| Evento | Parâmetros | Quando |
+|---|---|---|
+| `book_exposure` | flag, variant=v1, place | 1ª vez que o livro aparece na abertura (home, resultado, livro) |
+| `book_first_discovery` (também no Clarity) | mode, count | 1ª palavra do jogador (`seen`) |
+| `book_onboarding_shown` (também no Clarity) | mode, count | apresentação no resultado (uma vez) |
+| `book_session_summary` | mode, new, epic, legendary, total, level | resultado com palavras novas |
+| `book_next_goal_shown` | kind, remaining | resultado com palavras novas |
+| `book_milestone_reached` | kind (m/c/first), value, total | marco alcançado numa jogada |
+| `book_collection_complete` | collection | coleção completa numa jogada |
+| `book_reward_claimed` | kind, coins, total | resgate pago |
+| `book_first_open` / `book_open` | from (home/perfil/resultado/onboarding/direto), total, level, pending | abrir `/livro` |
+| `book_word_detail_open` | rarity, collection, migrated | abrir uma palavra |
+| `book_migrated` | words, coins | presente calculado (diagnóstico) |
+| `book_unclassified` | count, mode | palavra sem catálogo (diagnóstico, mesmo com a flag desligada) |
+
+Propriedades do usuário: `book_enabled` (on/off) e `book_words_bucket` (0, 1-24, 25-99, 100+). Telas: `livro`, `livro_colecao`. Nenhum evento leva o texto da palavra.
+
+Funil: `first_duel_end` → `book_onboarding_shown` → 2ª partida → `book_milestone_reached` (m:5) → 1º `book_reward_claimed` → D1/D7. Comparação antes/depois por coorte de instalação (país, idioma, campanha, versão), 2 semanas de cada lado; indicativo, não prova.

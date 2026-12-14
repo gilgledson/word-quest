@@ -27,6 +27,7 @@ import {
   partsDir,
   splitContent,
 } from "../src/content/parts.ts";
+import { bookCatalogErrors } from "../src/content/bookCheck.ts";
 
 const root = path.resolve(
   path.dirname(
@@ -82,6 +83,16 @@ const content = {
 const flagsFile = path.join(root, "content", "flags.json");
 if (fs.existsSync(flagsFile))
   content.flags = JSON.parse(fs.readFileSync(flagsFile, "utf8"));
+// Catálogo do Grande Livro do idioma (scripts/livro-palavras.mjs → src/data/livro/<idioma>.json).
+const bookFile = path.join(root, "src", "data", "livro", `${LANG}.json`);
+const book = fs.existsSync(bookFile)
+  ? JSON.parse(fs.readFileSync(bookFile, "utf8"))
+  : undefined;
+if (book) {
+  const errors = bookCatalogErrors(book);
+  if (book.lang !== LANG) errors.push(`livro do idioma ${book.lang}`);
+  if (errors.length) fail(`Catálogo do livro inválido:\n  ${errors.join("\n  ")}`);
+}
 const build = path.join(root, "content", "build");
 fs.mkdirSync(build, { recursive: true });
 const contentFile = path.join(build, `${NODE}.json`);
@@ -136,7 +147,8 @@ const writeParts = async () => {
   const dir = path.join(partsRoot, partsDir(LANG));
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  const parts = splitContent(content);
+  // O catálogo do Grande Livro vai só nas partes (o banco dos apps antigos fica como está).
+  const parts = splitContent({ ...content, ...(book && { book }) });
   const manifest = { schema: content.schema, version, parts: [] };
   for (const [id, data] of parts) {
     const hash = await partHash(data);

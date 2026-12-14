@@ -110,6 +110,7 @@ import { TutorialCoach } from "./puzzle/TutorialCoach";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
 import { noteBookWords, resetBookSession } from "./book/bookSession";
+import { trackBookPlay } from "./book/bookTrack";
 import { BookResult } from "./book/BookEntry";
 import { bookCatalog } from "../game/bookCatalog";
 import { bookEnabled } from "../services/featureFlags";
@@ -1306,6 +1307,7 @@ export function Duel({
     });
     replay();
   };
+  const bookModeName = tower ? "tower" : daily ? "daily" : "adventure";
   const commit = (
     next: Session,
     cost = 0,
@@ -1315,6 +1317,7 @@ export function Duel({
     coinSource(source);
     let added: string[] = [];
     const l = lang();
+    const bookBefore = usePlayer.getState().player.book;
     const result = update((p) => {
       // Primeira jogada do jogador nesta partida: começa a contar as descobertas de novo.
       const prev = p.sessions[sessionKey];
@@ -1334,6 +1337,22 @@ export function Duel({
       added = noteBookWords(sessionKey, l, p.book, out.book);
       return out;
     });
+    if (added.length) {
+      const cat = bookCatalog(l);
+      const after = usePlayer.getState().player.book;
+      if (trackBookPlay(bookBefore, after, added, cat, bookModeName))
+        update((p) =>
+          p.book && !p.book.seen.includes("first_discovery")
+            ? {
+                ...p,
+                book: {
+                  ...p.book,
+                  seen: [...p.book.seen, "first_discovery"].sort(),
+                },
+              }
+            : p,
+        );
+    }
     if (added.length && bookEnabled()) {
       const cat = bookCatalog(l);
       popBook(
@@ -2425,7 +2444,7 @@ export function Duel({
             temaIA ? (
               <TemaIANota key={puzzle.id} tema={temaIA} puzzleId={puzzle.id} />
             ) : (
-              <BookResult sessionKey={sessionKey} />
+              <BookResult sessionKey={sessionKey} mode={bookModeName} />
             )
           }
           unlocked={unlocked}

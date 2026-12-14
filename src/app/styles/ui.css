@@ -128,6 +128,7 @@
    o que vem antes dele (título, cartão do jogador, saldo, abas) fica fixo no lugar. */
 main:has(> .page-scroll) {
   overflow: hidden;
+  padding-bottom: 0;
 }
 main:has(> .page-scroll) > :not(.page-scroll) {
   flex: none;
@@ -139,7 +140,7 @@ main:has(> .page-scroll) > :not(.page-scroll) {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-bottom: var(--space-4);
+  padding-bottom: var(--tabbar-space);
 }
 .shop-fixed {
   display: flex;
@@ -180,6 +181,20 @@ main:has(> .page-scroll) > :not(.page-scroll) {
    cards, rótulos fortes e a pílula azul clara que desliza até a aba atual. */
 .game-tabbar {
   z-index: 20; /* abaixo das folhas e avisos do jogo, como a barra de antes */
+}
+/* Encostada no fim da tela (sem os 12px de folga embaixo); só a área segura do sistema fica. */
+.game-tabbar.game-tabbar {
+  padding: 0;
+}
+/* Barra na largura toda, presa embaixo: sem margens laterais nem folga; a área segura do
+   sistema fica por dentro da barra (o fundo creme cobre até a borda). */
+.game-tabbar.game-tabbar > ul {
+  max-width: none;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 22px 22px 0 0;
 }
 .game-tabbar > ul {
   max-width: 680px;

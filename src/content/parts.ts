@@ -55,6 +55,8 @@ export function splitContent(content: GameContent): ContentPart[] {
   for (const theme of casual) parts.push([`casual.${theme.id}`, theme]);
   // Chaves de recursos (ex.: desligar o Construtor sem app novo). Apps antigos ignoram a parte.
   if (content.flags) parts.push(["flags", content.flags]);
+  // Catálogo do Grande Livro (~35 KB). Apps antigos ignoram a parte.
+  if (content.book) parts.push(["book", content.book]);
   return parts;
 }
 
@@ -72,6 +74,7 @@ export function joinContent(
   } as unknown as Catalog;
   let cast: GameContent["cast"] | undefined;
   let flags: GameContent["flags"] | undefined;
+  let book: GameContent["book"] | undefined;
   for (const [id, data] of parts) {
     if (id === "worlds") catalog.worlds = data as Catalog["worlds"];
     else if (id === "cast") cast = data as GameContent["cast"];
@@ -82,6 +85,7 @@ export function joinContent(
     else if (id.startsWith("casual."))
       catalog.casual = [...catalog.casual, data as Theme];
     else if (id === "flags") flags = data as GameContent["flags"];
+    else if (id === "book") book = data as GameContent["book"];
   }
   return {
     schema,
@@ -89,6 +93,7 @@ export function joinContent(
     catalog,
     cast: cast as GameContent["cast"],
     ...(flags && { flags }),
+    ...(book && { book }),
   };
 }
 

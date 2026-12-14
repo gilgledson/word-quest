@@ -112,7 +112,7 @@ it("palavra migrada mostra 'antes desta atualização'", () => {
   withBook({ words: { pt: { GATO: [0, "a:vila-1"] } } });
   at("/livro/animals");
   fireEvent.click(screen.getByRole("button", { name: /GATO/ }));
-  expect(screen.getByText("Descoberta antes desta atualização")).toBeInTheDocument();
+  expect(screen.getByText(/Descoberta antes desta atualização/)).toBeInTheDocument();
 });
 
 it("busca só nas descobertas", () => {

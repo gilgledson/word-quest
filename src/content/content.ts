@@ -6,6 +6,8 @@ import { contentStore, type Player } from "../services/repository";
 import { reportError, track } from "../services/telemetry";
 import { lang, type Lang } from "../i18n";
 import { prefetchAssets } from "./assets";
+import { setBookCatalog } from "../game/bookCatalog";
+import type { BookCatalog } from "../game/book";
 import {
   joinContent,
   partFile,
@@ -69,6 +71,9 @@ const contentUrl = () => `${firebaseConfig.databaseURL}/${contentPath(lang())}`;
 function apply(content: GameContent) {
   setCatalog(content.catalog);
   setCast(content.cast);
+  // Catálogo do livro publicado junto com as fases: palavra nova e fase nova chegam juntas.
+  if (content.book?.lang === lang())
+    setBookCatalog(content.book.lang, content.book as BookCatalog);
   active = content;
 }
 
