@@ -64,6 +64,8 @@ export function messageFor(
   notice: Notice,
   lang: string | undefined,
 ): { title: string; body: string };
+/** Imagem grande do aviso (Android) por tipo, ou nada. */
+export function imageFor(kind: string): string | undefined;
 export function sweepAction(
   room: Room,
   now: number,

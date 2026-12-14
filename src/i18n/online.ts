@@ -182,7 +182,7 @@ export const onlineText = texts({
     deadline: "48 h",
     myMatches: "Minhas partidas",
     yourTurn: "Sua vez!",
-    yourTurnVs: (name: string) => `Sua vez contra ${name}`,
+    yourTurnVs: (name: string) => `${name} jogou. Agora é com você!`,
     yourTurnCount: (n: number) =>
       n === 1 ? "É sua vez em 1 partida!" : `É sua vez em ${n} partidas!`,
     theirTurnShort: (name: string, hours: number) =>
@@ -396,7 +396,7 @@ export const onlineText = texts({
     deadline: "48 h",
     myMatches: "My matches",
     yourTurn: "Your turn!",
-    yourTurnVs: (name) => `Your turn against ${name}`,
+    yourTurnVs: (name) => `${name} played. Your move!`,
     yourTurnCount: (n) =>
       n === 1
         ? "It's your turn in 1 match!"
@@ -611,7 +611,7 @@ export const onlineText = texts({
     deadline: "48 h",
     myMatches: "Mis partidas",
     yourTurn: "¡Tu turno!",
-    yourTurnVs: (name) => `Tu turno contra ${name}`,
+    yourTurnVs: (name) => `${name} jugó. ¡Ahora te toca!`,
     yourTurnCount: (n) =>
       n === 1 ? "¡Es tu turno en 1 partida!" : `¡Es tu turno en ${n} partidas!`,
     theirTurnShort: (name, hours) => `Turno de ${name} · ${hours} h`,

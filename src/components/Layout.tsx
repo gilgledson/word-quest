@@ -41,6 +41,7 @@ import { logoSrc } from "../i18n";
 import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
 import { StreakButton, StreakHost } from "../features/Streak";
 import { TemaIABanner } from "../features/TemaIAPage";
+import { OpponentAvatar } from "./OpponentAvatar";
 import { PremiumHost } from "../features/Premium";
 import { useKeyboardOpen } from "./useKeyboardOpen";
 export function Wallet() {
@@ -216,6 +217,17 @@ export function Layout() {
         title={onlineT.yourTurn}
         detail={onlineT.yourTurnVs(rivalProfile(myTurn?.rival).name)}
         action={onlineT.play}
+        variant="turn"
+        art={
+          <>
+            <OpponentAvatar
+              opponent={rivalProfile(myTurn?.rival)}
+              size={52}
+              mood="happy"
+            />
+            <i className="resume-toast-badge">!</i>
+          </>
+        }
       />
       {/* Só na tela inicial (nas outras cobriria o título); o aviso de partida em andamento ocupa
           o mesmo lugar, então um de cada vez. */}
