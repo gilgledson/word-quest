@@ -196,6 +196,67 @@
   display: grid;
   gap: 4px;
 }
+/* vez + botão de dica na mesma linha */
+.wb-turn-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+}
+.wb-hint-button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 3px 10px;
+  border: 2px solid #f0c04a;
+  border-radius: 999px;
+  background: linear-gradient(#fff6cf, #ffe38a);
+  color: #6b4a00;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 #d9a52c;
+}
+.wb-hint-button svg {
+  width: 16px;
+  height: 16px;
+}
+.wb-hint-button small {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.wb-hint-button:disabled {
+  opacity: 0.55;
+}
+.wb-hint-text {
+  color: #155a2b;
+}
+/* sem palavra possível: o botão que resolve (Trocar ou Passar) pulsa de leve */
+.wb-tools .wb-nudge:not(:disabled) {
+  animation: wb-nudge 1.4s ease-in-out infinite;
+  outline: 3px solid #f0a020;
+  outline-offset: -3px;
+}
+@keyframes wb-nudge {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-tools .wb-nudge:not(:disabled) {
+    animation: none;
+  }
+}
 .wb-preview {
   margin: 0;
   display: grid;

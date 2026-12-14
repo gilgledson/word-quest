@@ -17,6 +17,7 @@ import {
   ArrowLeft,
   Check,
   Flag,
+  Lightbulb,
   RotateCcw,
   Shuffle,
   SkipForward,
@@ -67,7 +68,15 @@ import { BagMeter } from "./BagMeter";
 import { BuilderBoard } from "./BuilderBoard";
 import { ExchangeDialog } from "./ExchangeDialog";
 import { MovePreview } from "./MovePreview";
-import { runBot, runNobodyCanPlay } from "./botRunner";
+import {
+  runBot,
+  runNobodyCanPlay,
+  runRackAvailability,
+  runSuggest,
+} from "./botRunner";
+import type { MoveAvailability } from "../../game/builder/endgame";
+import { economy } from "../../game/engine/types";
+import { isPlus, quoteHint } from "../../game/premium";
 import {
   newGameFor,
   outcomeOf,
@@ -228,6 +237,9 @@ export function MatchView({
   const [finalNotice, setFinalNotice] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [resultOpen, setResultOpen] = useState(true);
+  /** Mão sem jogada possível nesta vez ("impossible" mostra o aviso e destaca Trocar/Passar). */
+  const [rackMoves, setRackMoves] = useState<MoveAvailability | null>(null);
+  const [hintBusy, setHintBusy] = useState(false);
   // a mão mudou (jogada, troca): novas peças entram no fim, a ordem escolhida das outras fica
   useEffect(() => {
     setOrder((o) => [
@@ -270,6 +282,78 @@ export function MatchView({
   // Fim antecipado: a prova estrutural (barata) vai em toda ação; a busca de jogadas com as mãos
   // roda no Worker depois da ação, quando o saco esvazia (efeito "ninguém tem jogada" abaixo).
   const endOpts = { dict };
+
+  // Na vez do jogador: a mão dele ainda forma alguma palavra? (Worker; só o tabuleiro e a mão)
+  const rackKey = rack.map((t) => t.id).join(",");
+  useEffect(() => {
+    setRackMoves(null);
+    if (!mine || tutorial || s.status !== "playing") return;
+    let alive = true;
+    void runRackAvailability(s, rack, dict).then((a) => {
+      if (!alive) return;
+      setRackMoves(a);
+      if (a === "impossible")
+        track("builder_no_moves", {
+          bag_left: s.bag.length,
+          game_kind: game.kind,
+        });
+    });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mine, s.rev, rackKey, dict]);
+
+  // --- dica: a melhor jogada com palavras comuns, posta no tabuleiro para o jogador confirmar ---
+  const hintsUsed = game.hints ?? 0;
+  const hintQuote = quoteHint({
+    baseCost: economy.hint[hintsUsed],
+    hintsUsedInMatch: hintsUsed,
+    plus: isPlus(player),
+    easyDuel: false,
+    online: false,
+    starterLeft: 0,
+  });
+  // no online contra pessoa a dica desequilibraria a disputa; no tutorial a jogada já é guiada
+  const hintAllowed = !online && !tutorial;
+  const askHint = async () => {
+    if (!mine || hintBusy || sending || !hintAllowed) return;
+    if (!hintQuote) return setMessage(BT.hintLimit);
+    if (hintQuote.cost > player.coins)
+      return setMessage(BT.hintNoCoins(hintQuote.cost));
+    setHintBusy(true);
+    setMessage("");
+    const found = await runSuggest(s, rack, dict).finally(() =>
+      setHintBusy(false),
+    );
+    track("builder_hint", {
+      result: found.kind,
+      cost: found.kind === "move" ? hintQuote.cost : 0,
+      score: found.kind === "move" ? found.score : 0,
+      game_kind: game.kind,
+    });
+    if (found.kind === "none") return setRackMoves("impossible");
+    if (found.kind === "unknown") return setMessage(BT.hintUnknown);
+    // só cobra quando há palavra para mostrar
+    if (hintQuote.cost) coinSource("dica");
+    update((p) => {
+      const current = p.builderGames?.[gameKey] ?? game;
+      return saveGame({ ...p, coins: p.coins - hintQuote.cost }, gameKey, {
+        ...current,
+        hints: (current.hints ?? 0) + 1,
+      });
+    });
+    setSelected(null);
+    setPending(
+      Object.fromEntries(
+        found.placements.map((pl) => [pl.tileId, `${pl.row},${pl.col}`]),
+      ),
+    );
+    setHintText(BT.hintFound(found.words.join(", "), found.score));
+  };
+  const [hintText, setHintText] = useState("");
+  // a dica some quando o jogador mexe nas peças ou a vez passa
+  useEffect(() => setHintText(""), [s.rev]);
 
   /** Aplica o resultado de uma ação no estado oficial (e anda o tutorial). */
   const commit = (r: ActionResult, extra: Partial<LocalBuilderGame> = {}) => {
@@ -728,7 +812,28 @@ export function MatchView({
       {s.status === "playing" ? (
         <>
           <section className="selected-word wb-info">
-            <span className="eyebrow">{turnText}</span>
+            <div className="wb-turn-line">
+              <span className="eyebrow">{turnText}</span>
+              {mine && hintAllowed && (
+                <button
+                  type="button"
+                  className="wb-hint-button"
+                  disabled={hintBusy || sending || !hintQuote}
+                  aria-label={
+                    hintQuote ? BT.hintLabel(hintQuote.cost) : BT.hintLimit
+                  }
+                  onClick={() => void askHint()}
+                >
+                  <Lightbulb aria-hidden="true" />
+                  {BT.hint}
+                  {hintQuote && (
+                    <small>
+                      {hintQuote.cost ? `${hintQuote.cost} ◉` : BT.hintFree}
+                    </small>
+                  )}
+                </button>
+              )}
+            </div>
             {tutorial && (
               <div className="wb-tutorial-box">
                 <p className={`wb-tutorial step-${step}`}>{tutText}</p>
@@ -744,6 +849,18 @@ export function MatchView({
             {mine && lastText && <p className="wb-last">{lastText}</p>}
             {message ? (
               <p className="wb-preview bad">{message}</p>
+            ) : hintBusy ? (
+              <p className="wb-preview idle" role="status">
+                {BT.hintSearching}
+              </p>
+            ) : hintText && placements.length ? (
+              <p className="wb-preview ok wb-hint-text" role="status">
+                {hintText}
+              </p>
+            ) : rackMoves === "impossible" && !placements.length ? (
+              <p className="wb-preview bad wb-no-moves" role="status">
+                {canExchange(s, 1) ? BT.noMovesExchange : BT.noMovesPass}
+              </p>
             ) : placements.length || (!tutorial && !lastText) ? (
               // a dica de como jogar só aparece quando não há outra coisa para dizer (tela pequena)
               <MovePreview analysis={analysis} count={placements.length} />
@@ -802,6 +919,11 @@ export function MatchView({
             </motion.button>
             <button
               type="button"
+              className={
+                rackMoves === "impossible" && canExchange(s, 1)
+                  ? "wb-nudge"
+                  : undefined
+              }
               disabled={!mine || tutorial || !canExchange(s, 1)}
               title={!canExchange(s, 1) ? BT.errors.bag_too_small : undefined}
               onClick={() => setExchanging([])}
@@ -809,7 +931,16 @@ export function MatchView({
               <Repeat />
               {BT.exchange}
             </button>
-            <button type="button" disabled={!mine || tutorial} onClick={doPass}>
+            <button
+              type="button"
+              className={
+                rackMoves === "impossible" && !canExchange(s, 1)
+                  ? "wb-nudge"
+                  : undefined
+              }
+              disabled={!mine || tutorial}
+              onClick={doPass}
+            >
               <SkipForward />
               {BT.pass}
             </button>
