@@ -570,11 +570,11 @@ describe("economia", () => {
 
 describe("flag", () => {
   afterEach(() => localStorage.removeItem("wordquest.book"));
-  it("desligado de fábrica; liga no aparelho de teste", async () => {
+  it("ligado de fábrica; desliga no aparelho de teste", async () => {
     const { bookEnabled } = await import("../services/featureFlags");
-    expect(bookEnabled()).toBe(false);
-    localStorage.setItem("wordquest.book", "1");
     expect(bookEnabled()).toBe(true);
+    localStorage.setItem("wordquest.book", "0");
+    expect(bookEnabled()).toBe(false);
   });
 });
 
