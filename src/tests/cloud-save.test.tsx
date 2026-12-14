@@ -129,6 +129,35 @@ describe("junção do progresso do aparelho com o da nuvem", () => {
   });
 });
 
+describe("amigos vistos no sino", () => {
+  it("vão para a nuvem, voltam e se somam entre aparelhos", () => {
+    const phoneA: Player = { ...initialPlayer, friendsSeen: ["u1", "u2"] };
+    const saved = parseCloud(cloudText(phoneA));
+    expect(saved?.friendsSeen).toEqual(["u1", "u2"]);
+    const phoneB: Player = { ...initialPlayer, friendsSeen: ["u2", "u3"] };
+    expect(mergeCloud(phoneB, saved!).friendsSeen).toEqual(["u2", "u3", "u1"]);
+    // Aparelho novo, sem nada visto: os vistos da conta não aparecem como novos.
+    expect(mergeCloud({ ...initialPlayer }, saved!).friendsSeen).toEqual([
+      "u1",
+      "u2",
+    ]);
+  });
+
+  it("sem vistos não grava o campo; lixo e excesso são descartados", () => {
+    expect(toCloud({ ...initialPlayer })).not.toHaveProperty("friendsSeen");
+    const base = JSON.parse(cloudText({ ...initialPlayer }));
+    const many = Array.from({ length: 600 }, (_, i) => `u${i}`);
+    const parsed = parseCloud(
+      JSON.stringify({ ...base, friendsSeen: [...many, 7, null] }),
+    );
+    expect(parsed?.friendsSeen).toHaveLength(500);
+    expect(parsed?.friendsSeen?.at(-1)).toBe("u599");
+    expect(
+      parseCloud(JSON.stringify({ ...base, friendsSeen: "x" })),
+    ).not.toHaveProperty("friendsSeen");
+  });
+});
+
 describe("sincronização com a conta", () => {
   beforeEach(() => {
     vi.useFakeTimers();
