@@ -279,6 +279,35 @@ describe("Nova tentativa de carregar o vídeo", () => {
     });
   });
 
+  it("vídeo que chega depois da carga desistir (mediação): botão aparece na hora", async () => {
+    const d = flaky(5);
+    let notify: (() => void) | undefined;
+    setAdDriver({ ...d, onLoaded: (fn) => void (notify = fn) });
+    await startRewarded();
+    expect(useRewarded.getState().ready).toBe(false);
+    expect(notify).toBeDefined();
+    notify!();
+    expect(useRewarded.getState().ready).toBe(true);
+    expect(events("rewarded_ready")).toEqual([{ attempt: 0, from: "late" }]);
+    // Já pronto: um novo aviso não conta de novo.
+    notify!();
+    expect(events("rewarded_ready")).toHaveLength(1);
+  });
+
+  it("aviso de um driver trocado (ou tocando um vídeo) é ignorado", async () => {
+    const d = flaky(5);
+    let notify: (() => void) | undefined;
+    setAdDriver({ ...d, onLoaded: (fn) => void (notify = fn) });
+    await startRewarded();
+    useRewarded.setState({ busy: true });
+    notify!();
+    expect(useRewarded.getState().ready).toBe(false);
+    setAdDriver(flaky(5));
+    notify!();
+    expect(useRewarded.getState().ready).toBe(false);
+    expect(events("rewarded_ready")).toHaveLength(0);
+  });
+
   it("com vídeo pronto ou sem o SDK iniciado, não tenta", async () => {
     const ok = flaky(0);
     setAdDriver(ok);

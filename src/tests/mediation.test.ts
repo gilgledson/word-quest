@@ -103,6 +103,17 @@ describe("vídeos pela mediação (Appodeal)", () => {
     expect(err).toMatchObject({ stage: "load", code: "mediation" });
   });
 
+  it("avisa o vídeo premiado que fica pronto fora de uma carga", async () => {
+    const d = mediationRewardedDriver();
+    const fn = vi.fn();
+    d.onLoaded!(fn);
+    await vi.waitFor(() => expect(plugin.listeners.length).toBe(1));
+    plugin.fire("interstitial");
+    expect(fn).not.toHaveBeenCalled();
+    plugin.fire("rewarded");
+    expect(fn).toHaveBeenCalledTimes(1);
+  });
+
   it("premiado: assistido até o fim paga; fechado antes, não", async () => {
     const d = mediationRewardedDriver();
     expect(await d.show()).toEqual({ earned: true });

@@ -147,6 +147,15 @@ export function mediationRewardedDriver(): AdDriver {
       if (await waitLoaded("rewarded")) return true;
       throw new AdUnavailable("load", "mediation", "not_loaded_in_time");
     },
+    onLoaded(fn) {
+      // O SDK segue baixando depois que `load` desistiu de esperar: sem este ouvinte, o vídeo que
+      // chega tarde ficaria guardado sem o botão aparecer até a próxima tentativa.
+      void plugin
+        .addListener("loaded", (e) => {
+          if (e.type === "rewarded") fn();
+        })
+        .catch(() => {});
+    },
     async show(): Promise<AdOutcome> {
       const r = await plugin.showRewarded();
       return r.earned
