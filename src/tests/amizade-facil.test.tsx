@@ -108,7 +108,9 @@ describe("card da liga na tela inicial", () => {
     expect(container.querySelector(".league-card")).not.toBeNull();
     expect(container.querySelector(".league-rivals")).toBeNull();
     expect(screen.queryByText("Rivais da sua liga")).toBeNull();
-    expect(screen.queryByRole("link", { name: /Desafiar .* para um duelo/ })).toBeNull();
+    expect(
+      screen.queryByRole("link", { name: /Desafiar .* para um duelo/ }),
+    ).toBeNull();
   });
 });
 
