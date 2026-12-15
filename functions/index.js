@@ -95,6 +95,7 @@ import {
   dateOpen,
   datesToClose,
   finishProblem,
+  markRunDone,
   podiumOf,
   rankDay,
   rankOf,
@@ -682,13 +683,10 @@ export const dailyFinish = onCall(async (request) => {
     throw new HttpsError("failed-precondition", problem, { reason: problem });
   }
   // Só uma linha por jogador e dia, mesmo com duas chamadas juntas.
-  let startedAt = 0;
-  const marked = await runRef.transaction((cur) => {
-    if (!cur?.startedAt || cur.done) return undefined;
-    startedAt = cur.startedAt;
-    return { ...cur, done: now };
-  });
-  if (!marked.committed)
+  // markRunDone: o primeiro passo vem com o cache (null) e não pode cancelar a transação.
+  const marked = await runRef.transaction((cur) => markRunDone(cur, now));
+  const startedAt = marked.snapshot.val()?.startedAt ?? 0;
+  if (!marked.committed || marked.snapshot.val()?.done !== now)
     throw new HttpsError("failed-precondition", "already", {
       reason: "already",
     });

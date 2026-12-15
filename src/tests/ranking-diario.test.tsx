@@ -10,6 +10,7 @@ import {
   dateOpen,
   datesToClose,
   finishProblem,
+  markRunDone,
   MIN_MATCH_MS,
   rankDay,
   rowLooks,
@@ -105,6 +106,20 @@ describe("regras do ranking diário", () => {
     // Quando o dia fecha, o servidor não aceita mais pontos dele.
     for (const lang of ["pt", "en", "es"])
       expect(dateOpen(lang, DAY, closeAt(lang, DAY))).toBe(false);
+  });
+
+  it("marca o fim sem cancelar a transação no primeiro passo (cache vazio)", () => {
+    // 1º passo do Realtime Database: cache local vazio. Cancelar aqui recusava todo fim.
+    expect(markRunDone(null, NOON)).toBeNull();
+    expect(markRunDone(undefined, NOON)).toBeNull();
+    // 2º passo, com o valor real do servidor.
+    expect(markRunDone({ startedAt: NOON - 60_000 }, NOON)).toEqual({
+      startedAt: NOON - 60_000,
+      done: NOON,
+    });
+    // Já terminada ou sem início: cancela.
+    expect(markRunDone({ startedAt: 1, done: 2 }, NOON)).toBeUndefined();
+    expect(markRunDone({}, NOON)).toBeUndefined();
   });
 
   it("recusa partida sem início, repetida, rápida demais ou com pontos impossíveis", () => {

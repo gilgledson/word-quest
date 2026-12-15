@@ -94,6 +94,19 @@ export function finishProblem({ lang, date, score, run, closed, now }) {
   return undefined;
 }
 
+/**
+ * Passo da transação que marca a partida como terminada em `dailyRun`. O Realtime Database chama
+ * a transação primeiro com o valor do cache local, que numa Function recém-iniciada é `null`
+ * mesmo com o início gravado: devolver `undefined` aí cancelava a transação e o fim virava
+ * "already". Com `null`, o servidor recusa a escrita (o valor de verdade é outro) e chama de
+ * novo com o valor real. `undefined` (cancelar) só com o valor real sem início ou já terminado.
+ */
+export function markRunDone(cur, now) {
+  if (cur === null || cur === undefined) return null;
+  if (!cur.startedAt || cur.done) return undefined;
+  return { ...cur, done: now };
+}
+
 /** Nome, avatar, moldura e selo Plus como vão para a linha do ranking (texto limitado). */
 export function rowLooks(data) {
   const text = (v, max) => (typeof v === "string" ? v.slice(0, max) : "");
