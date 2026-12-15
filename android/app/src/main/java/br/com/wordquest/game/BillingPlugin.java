@@ -43,6 +43,9 @@ public class BillingPlugin extends Plugin {
   private static final String SUBS_PAGE = "https://play.google.com/store/account/subscriptions";
   /** A chamada `buy` esperando o fim da tela de pagamento. */
   private PluginCall buying;
+  /** Produto e plano da compra em andamento, para a Meta saber o valor quando ela for paga. */
+  private String buyingId;
+  private String buyingOffer;
 
   @Override
   public void load() {
@@ -222,6 +225,8 @@ public class BillingPlugin extends Plugin {
         if (offerToken != null && !offerToken.isEmpty()) item.setOfferToken(offerToken);
         list.add(item.build());
         buying = call;
+        buyingId = id;
+        buyingOffer = offerToken;
         call.setKeepAlive(true);
         BillingResult r = client.launchBillingFlow(
           getActivity(),
@@ -238,6 +243,17 @@ public class BillingPlugin extends Plugin {
     if (purchases != null) for (Purchase p : purchases) if (
       p.getPurchaseState() == Purchase.PurchaseState.PURCHASED
     ) paid = p;
+    if (
+      paid != null &&
+      buyingId != null &&
+      result.getResponseCode() == BillingClient.BillingResponseCode.OK &&
+      paid.getProducts().contains(buyingId)
+    ) {
+      MetaEvents.purchase(getContext(), details.get(buyingId), buyingOffer);
+      AppsFlyerPurchases.send(getContext(), details.get(buyingId), paid, buyingOffer);
+    }
+    buyingId = null;
+    buyingOffer = null;
     finish(result, paid);
   }
 

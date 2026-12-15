@@ -9,4 +9,11 @@
     <string name="game_services_project_id" translatable="false">185387215466</string>
     <!-- Id do cliente OAuth "Web" ligado ao Play Games como servidor do jogo (vazio = sem ligar a conta). -->
     <string name="play_server_client_id" translatable="false">185387215466-0fg78t1lsm6i9choldaum51uf6rkvboa.apps.googleusercontent.com</string>
+    <!-- App da Meta (developers.facebook.com > Meus apps > WordQuest > Configurações > Básico): id do
+         app e token do cliente (Configurações > Avançado). Vazios: o SDK da Meta não liga e nada é enviado. -->
+    <string name="facebook_app_id" translatable="false">1969447157372224</string>
+    <string name="facebook_client_token" translatable="false">1bd676682a1d43cb4ded0ee97ed08bee</string>
+    <!-- Chave de licença da Play (Play Console > Monetizar > Configuração da monetização > Licenciamento):
+         é pública. O AppsFlyer a usa para conferir as compras. Vazia: as compras não vão ao AppsFlyer. -->
+    <string name="play_license_key" translatable="false">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuuHFKHn8bNjKMm/GPINWFv3cQcY4DN3Q48nJO2IQqv4O1FLiU0DdNI5PodB9gAvORYbeRnCK+aS2A2mLwLog4BjdrytmFZG78tj+RNnqZbLe0+PCqWwL+bSwi5WsohO4XjpLTnBnbDrjMcK9hpgwzAIGT0RyFVGtgMiugU6Mlbc4yMU4UQ+Kh2QTvJIbehYaNv+lLnGhN0sUT2OcMYpnKtrrO0PwYUIt5YoumE8YXzaeknxyAE6Sig9n/Dw1D5ZFm/L1+2AuXDI7E4EBbAPmNzHkh0nU5Yg7KZfNlWqDUkV3GS3zk2qaBZHcFUgGT+v+H+KftzpmyqrmcsHz2h6t5QIDAQAB</string>
 </resources>
