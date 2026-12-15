@@ -1,0 +1,317 @@
+/* Ranking do desafio diário (features/DailyRank.tsx): cartão na tela do diário, pódio, lista,
+   aviso no fim da partida e janela do resultado de ontem. */
+
+.daily-rank-card {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 16px 16px;
+  border: 3px solid #fff2c9;
+  border-radius: 26px;
+  background: linear-gradient(#fffef7, #fff3d6);
+  box-shadow:
+    0 5px 0 #c9b985,
+    0 12px 26px #24365726;
+  text-align: center;
+}
+.daily-rank-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a5a00;
+}
+.daily-rank-head h2 {
+  margin: 0;
+  color: #243657;
+  font-size: 19px;
+}
+.daily-rank-closes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.daily-rank-prizes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.daily-rank-prizes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #f3dfa2;
+  color: #5b4300;
+  font-size: 13px;
+  font-weight: 900;
+}
+.daily-rank-prizes li b {
+  margin-right: 2px;
+}
+.daily-rank-prizes .p1 {
+  background: #ffe48a;
+}
+.daily-rank-prizes .p2 {
+  background: #eef2f7;
+  box-shadow: inset 0 0 0 2px #cdd6e2;
+}
+.daily-rank-prizes .p3 {
+  background: #f8dcc2;
+  box-shadow: inset 0 0 0 2px #e7b98f;
+}
+
+/* Pódio: 2º, 1º e 3º lado a lado, o 1º mais alto. */
+.daily-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  margin: 12px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.daily-podium li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 4px 8px;
+  border-radius: 16px 16px 8px 8px;
+  background: #fff;
+  box-shadow: 0 3px 0 #e6d6a6;
+}
+.daily-podium .p1 {
+  order: 2;
+  padding-top: 16px;
+  background: linear-gradient(#fff6cc, #ffe48a);
+  box-shadow: 0 4px 0 #d9ac2f;
+}
+.daily-podium .p2 {
+  order: 1;
+  background: linear-gradient(#fbfcfe, #e7edf5);
+  box-shadow: 0 3px 0 #b9c5d6;
+}
+.daily-podium .p3 {
+  order: 3;
+  background: linear-gradient(#fff7f0, #f6d6b9);
+  box-shadow: 0 3px 0 #d6a57a;
+}
+.daily-podium .mine {
+  outline: 3px solid var(--blue);
+}
+.daily-podium-place {
+  position: absolute;
+  top: -10px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #243657;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+}
+.daily-podium .p1 .daily-podium-place {
+  background: #d99a00;
+}
+.daily-podium-name {
+  overflow: hidden;
+  max-width: 100%;
+  color: #243657;
+  font-size: 13px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daily-podium small {
+  color: #5b4300;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.daily-rank-empty,
+.daily-rank-me {
+  margin: 10px 0 0;
+  color: #243657;
+  font-size: 14px;
+  font-weight: 800;
+}
+.daily-rank-empty {
+  color: var(--muted);
+}
+.daily-rank-all {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+}
+
+.daily-rank-yesterday {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px dashed #ecd9a3;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.daily-rank-yesterday ol {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-transform: none;
+}
+.daily-rank-yesterday li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  color: #243657;
+  font-size: 13px;
+}
+
+/* Lista completa. */
+.daily-rank-dialog {
+  display: grid;
+  gap: 10px;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+}
+.daily-rank-dialog h2 {
+  margin: 0;
+  text-align: center;
+}
+.daily-rank-list-head,
+.daily-rank-list li {
+  display: grid;
+  grid-template-columns: 32px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.daily-rank-list-head {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+}
+.daily-rank-list {
+  overflow-y: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.daily-rank-list li {
+  padding: 6px 10px;
+  border-radius: 14px;
+}
+.daily-rank-list li:nth-child(odd) {
+  background: #f6f8fc;
+}
+.daily-rank-list li.p1 {
+  background: #fff1b8;
+}
+.daily-rank-list li.p2 {
+  background: #eef2f7;
+}
+.daily-rank-list li.p3 {
+  background: #f8e3cf;
+}
+.daily-rank-list li.mine {
+  box-shadow: inset 0 0 0 3px var(--blue);
+}
+.daily-rank-pos {
+  color: #243657;
+  font-weight: 900;
+  text-align: center;
+}
+.daily-rank-name {
+  overflow: hidden;
+  color: #243657;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daily-rank-score {
+  color: #5b4300;
+  font-weight: 900;
+}
+
+/* Fim da partida. */
+.daily-rank-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #5b4300;
+  font-size: 14px;
+  font-weight: 800;
+}
+.daily-rank-note-link {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+/* Resultado de ontem. */
+.daily-rank-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 6px auto;
+  color: #b9c5d6;
+}
+.daily-rank-medal.p1 {
+  color: #e2a900;
+}
+.daily-rank-medal.p2 {
+  color: #9aa8bc;
+}
+.daily-rank-medal.p3 {
+  color: #c98a52;
+}
+.daily-rank-medal b {
+  color: #243657;
+  font-size: 22px;
+}
+.daily-rank-podium,
+.daily-rank-placed {
+  margin: 0;
+  color: #243657;
+  font-weight: 900;
+}
+.daily-rank-podium {
+  color: #8a5a00;
+  font-size: 18px;
+}
+.daily-rank-noplay,
+.daily-rank-keep {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.daily-rank-result-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}

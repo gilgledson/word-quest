@@ -136,6 +136,7 @@ import "./animations/animations.css";
 // Depois das animações: refina a janela de resultado definida lá.
 import "./app/styles/result.css";
 import "./app/styles/result-sheet.css";
+import "./app/styles/daily-rank.css";
 import "./animations/mood.css";
 import "./app/styles/builder.css";
 import { unlockAudio } from "./services/sound";
@@ -145,6 +146,7 @@ import { MusicController } from "./components/MusicController";
 import { Toasts } from "./components/ResumeMatchToast";
 import { PlayGamesSync } from "./features/PlayGamesCard";
 import { LeaguePage, LeagueSync } from "./features/League";
+import { DailyRankSync } from "./features/DailyRank";
 import { PlayerProfilePage } from "./features/PlayerProfile";
 import {
   installErrorReporting,
@@ -287,6 +289,7 @@ function App() {
             <MusicController />
             <PlayGamesSync />
             <LeagueSync />
+            <DailyRankSync />
             <ScreenTracker />
             <LinkFollower />
             <ReminderSync />

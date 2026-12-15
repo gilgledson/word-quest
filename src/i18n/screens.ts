@@ -1889,3 +1889,153 @@ export const updateT = texts({
     claim: (coins: number) => `Reclamar +${coins} monedas`,
   },
 });
+
+/** Ranking do desafio diário (tela do diário, fim da partida e janela do prêmio de ontem). */
+export const dailyRankT = texts({
+  pt: {
+    title: "Ranking de hoje",
+    closesIn: (ms: number) => `Fecha em ${left(ms, "d")}`,
+    prizesLabel: "Prêmios do pódio",
+    prize: (place: number, coins: number) => `${place}º lugar: ${coins} moedas`,
+    empty: "Ninguém entrou ainda. Seja o primeiro do dia!",
+    playToEnter: "Jogue o desafio para entrar no ranking.",
+    you: (rank: number, size: number, score: number) =>
+      `Você: ${rank}º de ${size} · ${score} ${plural(score, "ponto", "pontos")}`,
+    youPending: (score: number) =>
+      `Seus ${score} pontos entram no ranking quando a internet voltar.`,
+    practice: {
+      before:
+        "Sua partida de hoje começou antes do ranking. Amanhã você entra!",
+      already: "Sua partida de hoje já valeu. As outras são treino.",
+      closed: "O ranking deste dia já fechou.",
+      other: "Sua partida de hoje não entrou no ranking.",
+    },
+    seeAll: "Ver ranking",
+    listTitle: "Ranking do desafio de hoje",
+    points: (n: number) => `${n} pts`,
+    pointsLabel: (n: number) => `${n} ${plural(n, "ponto", "pontos")}`,
+    you2: "Você",
+    rank: (n: number) => `${n}º`,
+    rankLabel: "Posição",
+    player: "Jogador",
+    pointsHead: "Pontos",
+    yesterday: "Campeões de ontem",
+    loading: "Carregando o ranking…",
+    offline: "Sem internet: o ranking aparece quando a conexão voltar.",
+    close: "Fechar",
+    resultNow: (score: number, rank: number, size: number) =>
+      `Seus ${score} pontos: ${rank}º lugar agora, de ${size}.`,
+    resultSending: "Enviando seus pontos ao ranking…",
+    resultPractice: "Treino: só a primeira partida do dia vale para o ranking.",
+    resultPending:
+      "Sem internet: seus pontos vão ao ranking assim que ela voltar.",
+    resultClosed: "O ranking deste dia já fechou.",
+    dialogTitle: "Ranking de ontem",
+    placed: (rank: number, size: number) =>
+      `Você ficou em ${rank}º de ${size}!`,
+    podium: "Você subiu no pódio!",
+    coins: (n: number) => `+${n} moedas`,
+    noPlay:
+      "O prêmio do pódio é para quem conecta o Play Games. Conecte no Perfil para ganhar da próxima vez!",
+    keepGoing: "Jogue hoje para subir no ranking.",
+    playToday: "Jogar o desafio de hoje",
+    ok: "Continuar",
+  },
+  en: {
+    title: "Today's ranking",
+    closesIn: (ms: number) => `Closes in ${left(ms, "d")}`,
+    prizesLabel: "Podium prizes",
+    prize: (place: number, coins: number) => `#${place}: ${coins} coins`,
+    empty: "Nobody's in yet. Be the first today!",
+    playToEnter: "Play the challenge to enter the ranking.",
+    you: (rank: number, size: number, score: number) =>
+      `You: #${rank} of ${size} · ${score} ${plural(score, "point", "points")}`,
+    youPending: (score: number) =>
+      `Your ${score} points enter the ranking when you're back online.`,
+    practice: {
+      before: "Today's match started before the ranking. You're in tomorrow!",
+      already: "Today's match already counted. The rest is practice.",
+      closed: "This day's ranking is already closed.",
+      other: "Today's match didn't enter the ranking.",
+    },
+    seeAll: "See ranking",
+    listTitle: "Today's challenge ranking",
+    points: (n: number) => `${n} pts`,
+    pointsLabel: (n: number) => `${n} ${plural(n, "point", "points")}`,
+    you2: "You",
+    rank: (n: number) => `#${n}`,
+    rankLabel: "Place",
+    player: "Player",
+    pointsHead: "Points",
+    yesterday: "Yesterday's champions",
+    loading: "Loading the ranking…",
+    offline: "You're offline: the ranking shows up when you reconnect.",
+    close: "Close",
+    resultNow: (score: number, rank: number, size: number) =>
+      `Your ${score} points: #${rank} right now, out of ${size}.`,
+    resultSending: "Sending your points to the ranking…",
+    resultPractice:
+      "Practice: only the day's first match counts for the ranking.",
+    resultPending:
+      "You're offline: your points go to the ranking once you reconnect.",
+    resultClosed: "This day's ranking is already closed.",
+    dialogTitle: "Yesterday's ranking",
+    placed: (rank: number, size: number) => `You placed #${rank} of ${size}!`,
+    podium: "You made the podium!",
+    coins: (n: number) => `+${n} coins`,
+    noPlay:
+      "Podium prizes go to players connected to Play Games. Connect in your Profile to win next time!",
+    keepGoing: "Play today to climb the ranking.",
+    playToday: "Play today's challenge",
+    ok: "Continue",
+  },
+  es: {
+    title: "Ranking de hoy",
+    closesIn: (ms: number) => `Cierra en ${left(ms, "d")}`,
+    prizesLabel: "Premios del podio",
+    prize: (place: number, coins: number) =>
+      `${place}.º lugar: ${coins} monedas`,
+    empty: "Nadie ha entrado todavía. ¡Sé el primero del día!",
+    playToEnter: "Juega el desafío para entrar en el ranking.",
+    you: (rank: number, size: number, score: number) =>
+      `Tú: ${rank}.º de ${size} · ${score} ${plural(score, "punto", "puntos")}`,
+    youPending: (score: number) =>
+      `Tus ${score} puntos entran en el ranking cuando vuelva internet.`,
+    practice: {
+      before: "Tu partida de hoy empezó antes del ranking. ¡Mañana entras!",
+      already: "Tu partida de hoy ya contó. Las demás son práctica.",
+      closed: "El ranking de este día ya cerró.",
+      other: "Tu partida de hoy no entró en el ranking.",
+    },
+    seeAll: "Ver ranking",
+    listTitle: "Ranking del desafío de hoy",
+    points: (n: number) => `${n} pts`,
+    pointsLabel: (n: number) => `${n} ${plural(n, "punto", "puntos")}`,
+    you2: "Tú",
+    rank: (n: number) => `${n}.º`,
+    rankLabel: "Puesto",
+    player: "Jugador",
+    pointsHead: "Puntos",
+    yesterday: "Campeones de ayer",
+    loading: "Cargando el ranking…",
+    offline: "Sin internet: el ranking aparece cuando vuelva la conexión.",
+    close: "Cerrar",
+    resultNow: (score: number, rank: number, size: number) =>
+      `Tus ${score} puntos: puesto ${rank} ahora, de ${size}.`,
+    resultSending: "Enviando tus puntos al ranking…",
+    resultPractice:
+      "Práctica: solo la primera partida del día cuenta para el ranking.",
+    resultPending: "Sin internet: tus puntos van al ranking en cuanto vuelva.",
+    resultClosed: "El ranking de este día ya cerró.",
+    dialogTitle: "Ranking de ayer",
+    placed: (rank: number, size: number) =>
+      `¡Quedaste en el puesto ${rank} de ${size}!`,
+    podium: "¡Subiste al podio!",
+    coins: (n: number) => `+${n} monedas`,
+    noPlay:
+      "El premio del podio es para quien conecta Play Games. ¡Conéctalo en tu Perfil para ganar la próxima vez!",
+    keepGoing: "Juega hoy para subir en el ranking.",
+    playToday: "Jugar el desafío de hoy",
+    ok: "Continuar",
+  },
+});

@@ -105,6 +105,7 @@ import { DuelCard } from "./DuelCard";
 import { MT } from "../i18n/match";
 import { track } from "../services/telemetry";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
+import { DailyRankCard, DailyRankResultFlow } from "./DailyRank";
 import { WorldCard } from "./WorldCard";
 import { BuilderPromo } from "./builder/BuilderPromo";
 import { builderEnabled } from "../services/featureFlags";
@@ -160,6 +161,7 @@ export function Home() {
       <DailyRewardFlow />
       <UpdateRewardFlow />
       <LeagueResultFlow />
+      <DailyRankResultFlow home />
       <SeasonGiftFlow />
       <FeedbackFlow />
       <PlusOpenFlow />
@@ -627,6 +629,8 @@ export function Daily() {
           </Link>
         )}
       </section>
+      <DailyRankCard date={date} />
+      <DailyRankResultFlow />
     </>
   );
 }

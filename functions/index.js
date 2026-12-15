@@ -20,6 +20,12 @@
  * - `leaguePassedNotice`: quando o XP de alguém sobe, avisa quem ele acabou de ultrapassar no grupo
  *   ("fulano passou você na liga!"), no máximo PASSED_NOTICES_PER_DAY avisos por jogador por dia.
  *
+ * Ranking do desafio diário (regras puras em dailyRank.js):
+ * - `dailyStart`: registra (uma vez por dia) quando a primeira partida do desafio começou;
+ * - `dailyFinish`: confere o fim dessa partida e grava a linha do jogador no ranking do dia;
+ * - `dailyRankClose`: às 03:05 UTC fecha o dia em português e às 12:05 UTC em inglês e espanhol
+ *   (posições, moedas do pódio e um aviso para todo mundo que jogou).
+ *
  * Conta ligada ao Play Games (account.js):
  * - `playLink`: confirma o jogador do Play Games pelo código de servidor e mantém um uid só por
  *   jogador, ficando a conta de maior progresso quando aparecem duas.
@@ -58,6 +64,7 @@ import {
   GIFT_NOTICES_PER_DAY,
   GIFTS_ROUTE,
   LEAGUE_ROUTE,
+  DAILY_RANK_ROUTE,
   SEASON_GIFT_ROUTE,
   ROOM_EXPIRED,
   ROOM_TIMEOUT,
@@ -81,6 +88,20 @@ import {
   tierOf,
   weekOf,
 } from "./league.js";
+import {
+  closeDay,
+  dailyLangOf,
+  DAILY_LANGS,
+  dateOpen,
+  datesToClose,
+  finishProblem,
+  podiumOf,
+  rankDay,
+  rankOf,
+  rowLooks,
+  rowsOf,
+  staleDates,
+} from "./dailyRank.js";
 import { keepAccount } from "./account.js";
 import crypto from "node:crypto";
 import {
@@ -598,6 +619,173 @@ export const leaguePassedNotice = onValueWritten(
         route: LEAGUE_ROUTE,
       });
     }
+  },
+);
+
+// ---------------------------------------------------------------------------------------------
+// Ranking do desafio diário (regras em dailyRank.js). O app não escreve no ranking: as linhas são
+// gravadas aqui, depois de conferir o início registrado, o tempo da partida e o teto de pontos.
+
+/** Quem pede, o idioma (um desconhecido vira português) e a data do desafio. */
+function dailyArgs(request) {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "login");
+  const lang = dailyLangOf(request.data?.lang);
+  const date = request.data?.date;
+  return { uid, lang, date };
+}
+
+/**
+ * Começo da primeira partida do desafio do dia: grava a hora (do servidor) uma vez só. Responde
+ * `ranked: false` quando o jogador já terminou a partida que vale (as outras são treino).
+ */
+export const dailyStart = onCall(async (request) => {
+  const { uid, lang, date } = dailyArgs(request);
+  const now = Date.now();
+  if (!dateOpen(lang, date, now)) return { ranked: false, reason: "closed" };
+  const db = getDatabase();
+  const result = await db
+    .ref(`dailyRun/${lang}/${date}/${uid}`)
+    .transaction((run) => run ?? { startedAt: now });
+  const run = result.snapshot.val() ?? {};
+  return { ranked: !run.done, startedAt: run.startedAt };
+});
+
+/**
+ * Fim da partida que vale para o ranking: confere (finishProblem) e grava a linha do jogador.
+ * Devolve a posição dele agora e quantos já entraram no ranking do dia.
+ */
+export const dailyFinish = onCall(async (request) => {
+  const { uid, lang, date } = dailyArgs(request);
+  const score = request.data?.score;
+  const now = Date.now();
+  const db = getDatabase();
+  const runRef = db.ref(`dailyRun/${lang}/${date}/${uid}`);
+  // Data fora do dia em andamento nem chega a ler o banco (finishProblem recusa como "closed").
+  const open = dateOpen(lang, date, now);
+  const [run, closed] = open
+    ? await Promise.all([
+        runRef.get(),
+        db.ref(`dailyRankClosed/${lang}/${date}`).get(),
+      ])
+    : [null, null];
+  const problem = finishProblem({
+    lang,
+    date,
+    score,
+    run: run?.val(),
+    closed: !!closed?.exists(),
+    now,
+  });
+  if (problem) {
+    logger.warn("ranking diário: recusado", { lang, date, problem, score });
+    throw new HttpsError("failed-precondition", problem, { reason: problem });
+  }
+  // Só uma linha por jogador e dia, mesmo com duas chamadas juntas.
+  let startedAt = 0;
+  const marked = await runRef.transaction((cur) => {
+    if (!cur?.startedAt || cur.done) return undefined;
+    startedAt = cur.startedAt;
+    return { ...cur, done: now };
+  });
+  if (!marked.committed)
+    throw new HttpsError("failed-precondition", "already", {
+      reason: "already",
+    });
+  const row = {
+    ...rowLooks(request.data),
+    score,
+    ms: now - startedAt,
+    at: now,
+  };
+  const dayRef = db.ref(`dailyRank/${lang}/${date}`);
+  await dayRef.child(uid).set(row);
+  const count = await db
+    .ref(`dailyRankCount/${lang}/${date}`)
+    .transaction((n) => (n ?? 0) + 1);
+  // Quem pode estar à frente: os com os mesmos pontos ou mais.
+  const ahead = rowsOf(
+    (await dayRef.orderByChild("score").startAt(score).get()).val(),
+  );
+  const rank = rankOf({ uid, ...row }, ahead);
+  const size = Math.max(rank, count.snapshot.val() ?? 0);
+  logger.info("ranking diário: entrou", { lang, date, score, rank, size });
+  return { rank, size, score };
+});
+
+/** O jogador `uid` tem o Play Games conectado (há um `playLinks/{id}` apontando para ele). */
+async function playLinked(db, uid) {
+  const snap = await db
+    .ref("playLinks")
+    .orderByChild("uid")
+    .equalTo(uid)
+    .limitToFirst(1)
+    .get();
+  return snap.exists();
+}
+
+/** Fecha o ranking do dia `date` no idioma `lang`: resultados, pódio para o dono e avisos. */
+async function closeDailyRank(db, lang, date) {
+  const closedRef = db.ref(`dailyRankClosed/${lang}/${date}`);
+  const first = await closedRef.transaction((v) => (v ? undefined : true));
+  if (!first.committed) return;
+  const rows = rowsOf((await db.ref(`dailyRank/${lang}/${date}`).get()).val());
+  if (!rows.length) return;
+  const podium = podiumOf(rankDay(rows));
+  const linked = new Set();
+  for (const r of podium) if (await playLinked(db, r.uid)) linked.add(r.uid);
+  const results = closeDay(rows, linked);
+  const updates = {};
+  for (const { uid, ...result } of results)
+    updates[`dailyRankResult/${lang}/${date}/${uid}`] = result;
+  updates[`dailyRankAudit/${lang}/${date}`] = results
+    .slice(0, podium.length)
+    .map((r) => ({ ...rows.find((row) => row.uid === r.uid), ...r }));
+  const entries = Object.entries(updates);
+  for (let i = 0; i < entries.length; i += 500)
+    await db.ref().update(Object.fromEntries(entries.slice(i, i + 500)));
+  logger.info("ranking diário: dia fechado", {
+    lang,
+    date,
+    players: results.length,
+    prizes: results.filter((r) => r.coins > 0).length,
+    noPlay: results.filter((r) => r.noPlay).length,
+  });
+  // Aviso para todo mundo que jogou (pedido do dono): a posição de ontem e o desafio de hoje.
+  for (let i = 0; i < results.length; i += 20)
+    await Promise.all(
+      results.slice(i, i + 20).map((r) =>
+        notify({
+          uid: r.uid,
+          kind: "dailyRank",
+          code: `diario-${date}`,
+          rival: "",
+          result: { rank: r.rank, size: r.size, coins: r.coins },
+          route: DAILY_RANK_ROUTE,
+        }),
+      ),
+    );
+}
+
+export const dailyRankClose = onSchedule(
+  { schedule: "5 3,12 * * *", timeZone: "UTC", timeoutSeconds: 540 },
+  async () => {
+    const db = getDatabase();
+    const now = Date.now();
+    for (const lang of DAILY_LANGS)
+      for (const date of datesToClose(lang, now))
+        await closeDailyRank(db, lang, date);
+    // Dias antigos saem do banco (o app já pagou o que tinha para pagar).
+    for (const lang of DAILY_LANGS)
+      for (const date of staleDates(now))
+        await db.ref().update({
+          [`dailyRun/${lang}/${date}`]: null,
+          [`dailyRank/${lang}/${date}`]: null,
+          [`dailyRankCount/${lang}/${date}`]: null,
+          [`dailyRankResult/${lang}/${date}`]: null,
+          [`dailyRankAudit/${lang}/${date}`]: null,
+          [`dailyRankClosed/${lang}/${date}`]: null,
+        });
   },
 );
 
