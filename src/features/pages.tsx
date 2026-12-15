@@ -529,16 +529,9 @@ export function Daily() {
   const shareResult = dailyResultText(p, date, streak);
   return (
     <>
-      <div className="page-heading">
-        <span className="eyebrow">{dailyT.eyebrow}</span>
-        <h1>{dailyT.title}</h1>
-        <p>{dailyT.sub}</p>
-      </div>
-      <p className="streak-pill">
-        <Sparkles size={18} aria-hidden="true" />
-        {streak > 1 ? dailyT.streak(streak) : dailyT.completed(p.daily.length)}
-      </p>
-      <section className="calendar-card">
+      {/* Sem o topo grande: a semana e o ranking já abrem a tela. */}
+      <h1 className="sr-only">{dailyT.title}</h1>
+      <section className="calendar-card daily-first">
         <DailyWeek date={date} won={p.daily} />
         {/* Só a vitória conta no diário (uma vez por dia): o selo diz a condição. */}
         <p className="week-prize">

@@ -148,6 +148,7 @@ import { Toasts } from "./components/ResumeMatchToast";
 import { PlayGamesSync } from "./features/PlayGamesCard";
 import { LeaguePage, LeagueSync } from "./features/League";
 import { DailyRankSync } from "./features/DailyRank";
+import { maybeDailyRankDemo } from "./services/dailyRankDemo";
 import { PlayerProfilePage } from "./features/PlayerProfile";
 import {
   installErrorReporting,
@@ -374,6 +375,7 @@ installErrorReporting();
 trackLanguage();
 // Economia: cada ganho e gasto de moedas, com a origem, e a faixa do saldo (services/coinFlow).
 watchCoins(usePlayer);
+if (import.meta.env.DEV) maybeDailyRankDemo();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     {/* Konsta UI no estilo iOS (abas em pílula) e sempre claro; a classe k-ios fica no <html>. */}

@@ -46,7 +46,7 @@ describe("páginas secundárias", () => {
     expect(bars.length).toBeGreaterThanOrEqual(4);
     expect(bars[0]).toHaveAttribute("aria-valuenow", "0");
   });
-  it("Diário diferencia concluído, hoje e dias futuros, e conta a sequência", () => {
+  it("Diário diferencia concluído, hoje e dias futuros", () => {
     const [y, m, d] = today().split("-").map(Number);
     const iso = (n: number) =>
       `${y}-${String(m).padStart(2, "0")}-${String(n).padStart(2, "0")}`;
@@ -62,7 +62,7 @@ describe("páginas secundárias", () => {
       expect(
         screen.getByLabelText(`Dia ${tomorrow}: ainda indisponível`),
       ).toHaveClass("future");
-    if (d >= 3) expect(screen.getByText(/3 dias seguidos/)).toBeInTheDocument();
+    // A sequência fica no 🔥 do topo do app, não mais na tela do Diário.
     // Hoje já vencido: o selo confirma em vez de prometer a recompensa.
     expect(screen.getByText("Vencido hoje ✓")).toBeInTheDocument();
   });
