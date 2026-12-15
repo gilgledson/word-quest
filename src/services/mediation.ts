@@ -104,6 +104,21 @@ function init() {
   return initialized;
 }
 
+/** Espera após o fim da partida antes de ligar o SDK: a janela de consentimento não cobre a festa. */
+export const EARLY_START_DELAY_MS = 3_000;
+
+/**
+ * Liga o Appodeal ao fim da primeira partida, sem esperar o primeiro vídeo. Junto com ele sobe o
+ * AppsFlyer (adaptador do Appodeal), que só conta a instalação de quem teve o SDK ligado: antes,
+ * quem saía depois do tutorial, sem chegar a um vídeo, sumia da atribuição das campanhas (Meta,
+ * Google, Appodeal Accelerator). No Brasil a janela de consentimento (LGPD) do Appodeal passa a
+ * aparecer aqui. Aprovado pelo dono em 15/12/2026. Falhas ficam para o primeiro vídeo tentar de novo.
+ */
+export function startMediationEarly() {
+  if (!mediationAvailable()) return;
+  void init().catch(() => {});
+}
+
 /** Espera o vídeo do tipo ficar pronto; sem vídeo a tempo, `false` (o SDK continua tentando). */
 async function waitLoaded(type: AdType, ms = MEDIATION_LOAD_WAIT_MS) {
   await init();
