@@ -4,11 +4,13 @@ import {
   mediationBreakDriver,
   mediationRewardedDriver,
   setMediationPlugin,
+  startMediationEarly,
   type ConsentEvent,
   type MediationPlugin,
 } from "../services/mediation";
 import * as telemetry from "../services/telemetry";
 import { AdUnavailable } from "../services/rewardedAds";
+import { Capacitor } from "@capacitor/core";
 
 type Listener = (e: { type: "rewarded" | "interstitial" }) => void;
 type ConsentListener = (e: ConsentEvent) => void;
@@ -69,6 +71,32 @@ describe("vídeos pela mediação (Appodeal)", () => {
   });
   afterEach(() => {
     vi.useRealTimers();
+  });
+
+  it("liga cedo (fim da 1ª partida) só no app com a mediação, e o vídeo reaproveita", async () => {
+    startMediationEarly();
+    await Promise.resolve();
+    expect(plugin.inits()).toBe(0); // navegador/app antigo: nada
+    vi.spyOn(Capacitor, "isNativePlatform").mockReturnValue(true);
+    vi.spyOn(Capacitor, "isPluginAvailable").mockReturnValue(true);
+    startMediationEarly();
+    startMediationEarly();
+    await mediationRewardedDriver().setup();
+    expect(plugin.inits()).toBe(1);
+    vi.restoreAllMocks();
+  });
+
+  it("falha ao ligar cedo não quebra e deixa o vídeo tentar de novo", async () => {
+    vi.spyOn(Capacitor, "isNativePlatform").mockReturnValue(true);
+    vi.spyOn(Capacitor, "isPluginAvailable").mockReturnValue(true);
+    plugin.initialize = vi.fn(async () => {
+      throw new Error("sem rede");
+    });
+    startMediationEarly();
+    await new Promise((r) => setTimeout(r, 0));
+    plugin.initialize = vi.fn(async () => ({ errors: [] }));
+    await expect(mediationRewardedDriver().setup()).resolves.toBe(true);
+    vi.restoreAllMocks();
   });
 
   it("inicia o SDK uma vez só", async () => {

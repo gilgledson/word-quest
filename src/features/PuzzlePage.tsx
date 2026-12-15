@@ -143,6 +143,10 @@ import { doubleableCoins } from "../game/rewarded";
 import { track } from "../services/telemetry";
 import { clarityScreen } from "../services/clarity";
 import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
+import {
+  EARLY_START_DELAY_MS,
+  startMediationEarly,
+} from "../services/mediation";
 import { noteStreakPlay } from "../services/streak";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
@@ -649,6 +653,9 @@ export function Duel({
       }
     }
     if (!finished) setDoubleCoins(0);
+    // Atribuição das campanhas: o Appodeal (e o AppsFlyer junto) liga já na primeira partida.
+    if (finished && !wasFinished.current)
+      window.setTimeout(startMediationEarly, EARLY_START_DELAY_MS);
     wasFinished.current = finished;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
