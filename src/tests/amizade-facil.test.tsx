@@ -13,7 +13,6 @@ import {
   LeaguePage,
   LeagueHomeCard,
   refreshLeague,
-  rivalsOf,
   standings,
   useLeague,
 } from "../features/League";
@@ -95,80 +94,21 @@ afterEach(() => {
   tracked.length = 0;
 });
 
-describe("rivais da liga", () => {
-  const rows = (xp: number) => standings(group(xp), "me", player(xp));
-
-  it("os três mais perto do jogador, na ordem do ranking, e quem está logo à frente", () => {
-    // 450 XP: Ana, Lucas, Bia, Rafa (500) na frente; Duda (400), Leo, Carol atrás. No empate de
-    // distância (Bia e Leo), fica quem está à frente: é quem dá para alcançar.
-    const view = rivalsOf(rows(450))!;
-    expect(view.rank).toBe(5);
-    expect(view.rivals.map((r) => r.name)).toEqual(["Bia", "Rafa", "Duda"]);
-    expect(view.ahead).toMatchObject({ row: { name: "Rafa" }, xp: 50 });
-    expect(view.passed).toBeUndefined();
-  });
-  it("quem estava atrás e agora está à frente passou o jogador", () => {
-    const view = rivalsOf(rows(450), ["u2", "u3", "u4"])!;
-    expect(view.passed?.name).toBe("Rafa");
-  });
-  it("líder do grupo: os três logo atrás, sem ninguém à frente", () => {
-    const view = rivalsOf(rows(900))!;
-    expect(view.rank).toBe(1);
-    expect(view.rivals.map((r) => r.name)).toEqual(["Ana", "Lucas", "Bia"]);
-    expect(view.ahead).toBeUndefined();
-  });
-  it("sem a linha do jogador, nada", () => {
-    expect(rivalsOf(standings(group(0).slice(0, 3), "me", player(0)))).toBe(
-      undefined,
-    );
-  });
-
-  it("card na tela inicial: destaque de quem passou e Desafiar leva ao duelo com ele", async () => {
+describe("card da liga na tela inicial", () => {
+  // Desde 14/12/2026 o card só mostra a posição e o prazo: os rivais (com Desafiar) ficam na
+  // página da liga.
+  it("mostra a liga sem a lista de rivais", async () => {
     setup(450);
-    localStorage.setItem(
-      "wq-league-behind",
-      JSON.stringify({ week, uids: ["u3", "u4"] }),
-    );
     await refreshLeague();
-    render(
-      <MemoryRouter>
-        <LeagueHomeCard />
-      </MemoryRouter>,
-    );
-    expect(
-      screen.getByText("Rafa passou você na liga! Desafiar?"),
-    ).toBeInTheDocument();
-    const challenge = screen.getByRole("link", {
-      name: "Desafiar Rafa para um duelo",
-    });
-    expect(challenge).toHaveAttribute(
-      "href",
-      "/online/nova?desafio=u3&nome=Rafa",
-    );
-    fireEvent.click(challenge);
-    expect(tracked).toContainEqual({
-      name: "home_rival_challenge",
-      params: { passed: 1 },
-    });
-    // Guardou quem está atrás agora, para a próxima abertura.
-    expect(JSON.parse(localStorage.getItem("wq-league-behind")!).uids).toEqual([
-      "u4",
-      "u5",
-      "u6",
-    ]);
-  });
-  it("sem lugar na liga, o card da liga fica sem rivais", () => {
-    usePlayer.setState({
-      player: { ...player(0), league: undefined },
-      ready: true,
-    });
     const { container } = render(
       <MemoryRouter>
         <LeagueHomeCard />
       </MemoryRouter>,
     );
     expect(container.querySelector(".league-card")).not.toBeNull();
+    expect(container.querySelector(".league-rivals")).toBeNull();
     expect(screen.queryByText("Rivais da sua liga")).toBeNull();
+    expect(screen.queryByRole("link", { name: /Desafiar .* para um duelo/ })).toBeNull();
   });
 });
 
