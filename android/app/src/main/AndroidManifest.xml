@@ -76,6 +76,22 @@
             android:name="firebase_crashlytics_collection_enabled"
             android:value="${telemetryEnabled}" />
 
+        <!-- Meta (Meta Ads, Appodeal Accelerator): id e token em res/values/strings.xml. Como o Firebase,
+             só o build da loja envia: no .teste a abertura, a instalação e os eventos ficam desligados.
+             O ID de publicidade vai junto no build da loja: sem ele a Meta não liga a instalação ao anúncio. -->
+        <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+        <meta-data
+            android:name="com.facebook.sdk.ClientToken"
+            android:value="@string/facebook_client_token" />
+        <meta-data
+            android:name="com.facebook.sdk.AutoLogAppEventsEnabled"
+            android:value="${telemetryEnabled}" />
+        <meta-data
+            android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled"
+            android:value="${telemetryEnabled}" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

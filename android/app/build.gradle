@@ -20,8 +20,8 @@ android {
         applicationId "br.com.wordquest.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 83
-        versionName "7.7"
+        versionCode 86
+        versionName "7.9"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -114,6 +114,15 @@ dependencies {
     implementation "org.bidon:dtexchange-adapter:8.4.6.0"
     implementation "org.bidon:inmobi-adapter:11.3.0.0"
     implementation "org.bidon:vungle-adapter:7.7.4.0"
+    // Meta (campanhas no Meta Ads e o teste do Appodeal Accelerator): o adaptador do Appodeal traz o
+    // SDK da Meta (facebook-core), que mede instalações, abertura e os eventos de MetaEvents.java.
+    // O facebook-core vai também à compilação, na mesma versão que o adaptador pede.
+    implementation "com.appodeal.ads.sdk.services:facebook_analytics:4.0.0.0"
+    implementation "com.facebook.android:facebook-core:18.0.3"
+    // AppsFlyer (de qual rede e campanha veio cada instalação, com retenção e receita por campanha;
+    // exigido pelo Appodeal Accelerator). A chave do AppsFlyer (dev key) vai no painel do Appodeal;
+    // a receita dos vídeos sai sozinha e as compras da Play vão por AppsFlyerPurchases.java.
+    implementation "com.appodeal.ads.sdk.services:appsflyer:4.0.0.0"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
