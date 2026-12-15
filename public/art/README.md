@@ -62,3 +62,5 @@ Se trocar as peças, confira as posições do parapeito, da plaquinha e do rival
 ## ranking/ (ranking do desafio diário)
 
 `podio.webp`: o panda de capa azul comemorando ao lado do troféu dourado, na janela "Ranking de ontem" de quem ficou no pódio. Gerado no ChatGPT (15/12/2026) a partir da referência das telas (`docs/referencias/ranking-diario-chatgpt.png`). A taça vem sem número, porque o lugar (1º, 2º ou 3º) entra por código no meio dela (x 66%, y 37%). O PNG de 1254 px com fundo transparente foi reduzido com `cwebp -q 86 -alpha_q 90 -resize 480 480`.
+
+`pedestais.webp`: os três pedestais do pódio (prata, ouro com louros e bronze), lado a lado e com fundo transparente, no fundo do pódio do cartão "Ranking de hoje". Também gerado no ChatGPT (15/12/2026). O PNG de 2172×724 foi reduzido com `cwebp -q 86 -alpha_q 90 -resize 720 0`. Os números entram por código; as posições em `daily-rank.css` (prata em ~22% da largura, ouro em 50%, bronze em ~78%) seguem esta arte, então ajuste o CSS se trocar a imagem.

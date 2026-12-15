@@ -1,6 +1,6 @@
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
-import { afterEach, describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { Campaign, Casual, Daily, Profile } from "../features/pages";
 import { ResultSheet } from "../features/puzzle/ResultSheet";
 import { levels, today } from "../data/catalog";
@@ -55,25 +55,58 @@ describe("páginas secundárias", () => {
     expect(
       screen.getByLabelText(new RegExp(`Dia ${d}: concluído`)),
     ).toHaveClass("today", "done");
-    if (d < 28)
+    // A faixa mostra só a semana de hoje (domingo a sábado).
+    const weekday = new Date(y, m - 1, d).getDay();
+    const tomorrow = new Date(y, m - 1, d + 1).getDate();
+    if (weekday < 6)
       expect(
-        screen.getByLabelText(`Dia ${d + 1}: ainda indisponível`),
+        screen.getByLabelText(`Dia ${tomorrow}: ainda indisponível`),
       ).toHaveClass("future");
     if (d >= 3) expect(screen.getByText(/3 dias seguidos/)).toBeInTheDocument();
     // Hoje já vencido: o selo confirma em vez de prometer a recompensa.
     expect(screen.getByText("Vencido hoje ✓")).toBeInTheDocument();
   });
   it("Diário diz que só a vitória rende e marca os dias passados sem vitória", () => {
-    const [, , d] = today().split("-").map(Number);
+    const [y, m, d] = today().split("-").map(Number);
     open(<Daily />, { daily: [] });
     expect(screen.getByText("+40 ao vencer")).toBeInTheDocument();
-    if (d > 1)
-      expect(screen.getByLabelText(`Dia ${d - 1}: não vencido`)).toHaveClass(
-        "missed",
-      );
+    const weekday = new Date(y, m - 1, d).getDay();
+    const yesterday = new Date(y, m - 1, d - 1).getDate();
+    if (weekday > 0)
+      expect(
+        screen.getByLabelText(`Dia ${yesterday}: não vencido`),
+      ).toHaveClass("missed");
     expect(screen.getByLabelText(`Dia ${d}: disponível hoje`)).not.toHaveClass(
       "missed",
     );
+  });
+  it("Diário mostra a semana de domingo a sábado e volta semanas com a seta", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-15T15:00:00Z"));
+    try {
+      open(<Daily />, { daily: ["2026-12-14", "2026-12-07"] });
+      expect(
+        screen.getByRole("heading", { name: "Dezembro" }),
+      ).toBeInTheDocument();
+      expect(screen.getByLabelText("Dia 13: não vencido")).toHaveClass(
+        "missed",
+      );
+      expect(screen.getByLabelText("Dia 14: concluído")).toHaveClass("done");
+      expect(screen.getByLabelText("Dia 19: ainda indisponível")).toHaveClass(
+        "future",
+      );
+      expect(
+        screen.getByRole("button", { name: "Próxima semana" }),
+      ).toBeDisabled();
+      fireEvent.click(screen.getByRole("button", { name: "Semana anterior" }));
+      expect(screen.getByLabelText("Dia 7: concluído")).toHaveClass("done");
+      expect(screen.queryByLabelText(/Dia 14:/)).toBeNull();
+      expect(
+        screen.getByRole("button", { name: "Próxima semana" }),
+      ).toBeEnabled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("Perfil traz as conquistas: fases, estrelas e duelos", () => {
     open(<Profile />, {

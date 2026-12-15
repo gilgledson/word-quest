@@ -1,0 +1,104 @@
+/* Desafio do Dia: faixa da semana no lugar do calendário do mês (referência do ranking). */
+.week-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.week-head h2 {
+  min-width: 120px;
+  margin: 0;
+  color: #243657;
+  font-size: 20px;
+  font-weight: 900;
+  text-align: center;
+}
+.week-arrow {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #243657;
+  cursor: pointer;
+}
+.week-arrow:disabled {
+  color: #c7c0aa;
+  cursor: default;
+}
+.week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.week-days li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.week-days b {
+  color: #5b6b7e;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.week-days span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 48px;
+  aspect-ratio: 1;
+  border: 2px solid #eadfbf;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #3a4a5e;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 2px 0 #e1d3a8;
+}
+.week-days span.future {
+  color: #8692a1;
+  font-weight: 700;
+}
+.week-days span.missed {
+  border-style: dashed;
+  border-color: #b7bfc8;
+  box-shadow: none;
+}
+.week-days span.done {
+  border-color: #a8d69a;
+  background: linear-gradient(#e7f6dc, #d2edc2);
+  color: #2b4a2a;
+  box-shadow: 0 2px 0 #9fcb8d;
+}
+.week-days span.today {
+  border-color: #1b66d4;
+  background: linear-gradient(#4a9cff, #1b66d4);
+  color: #fff;
+  box-shadow: 0 3px 0 #164f9e;
+}
+.week-check {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #2fa56d;
+  color: #fff;
+}
+.week-prize {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 10px;
+}

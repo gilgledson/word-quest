@@ -137,6 +137,7 @@ import "./animations/animations.css";
 import "./app/styles/result.css";
 import "./app/styles/result-sheet.css";
 import "./app/styles/daily-rank.css";
+import "./app/styles/daily-week.css";
 import "./animations/mood.css";
 import "./app/styles/builder.css";
 import { unlockAudio } from "./services/sound";
