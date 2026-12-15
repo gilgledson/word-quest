@@ -1364,12 +1364,49 @@ export function OnlineSearch() {
       mine = undefined;
       startBot();
     };
+    /**
+     * A sala que o jogador já deixou esperando na lista de espera longa (a mais antiga ainda aberta),
+     * para não abrir outra a cada procura (15/12/2026: um jogador ficou com 5 salas em 2 minutos).
+     * Entradas cuja sala já começou, acabou ou sumiu saem da lista.
+     */
+    const ownWaiting = async (b: OnlineBackend, uid: string) => {
+      const listed = (await b.lobby(clang, true))
+        .filter(
+          (e) => e.uid === uid && Date.now() - e.createdAt < LOBBY_WAIT_MS,
+        )
+        .sort((x, y) => x.createdAt - y.createdAt);
+      for (const e of listed) {
+        const room = await b.peek(e.code).catch(() => null);
+        if (room?.status === "waiting" && !room.guest && room.host.uid === uid)
+          return e.code;
+        void b.unlist(clang, e.code, true).catch(() => {});
+      }
+      return undefined;
+    };
     /** "Me avise quando alguém entrar": a sala vai para a lista de espera longa e para "Minhas partidas". */
     const waitForSomeone = async () => {
       const code = mine;
       const b = backend;
       if (!alive) return;
       if (!code || !b || !myUid) return void playBot();
+      // Já tem uma sala esperando alguém: apaga a nova e segue com a que já está na lista.
+      const kept = await ownWaiting(b, myUid).catch(() => undefined);
+      if (!alive || mine !== code) return;
+      if (kept) {
+        // Alguém entrou na sala nova neste instante: a partida é com essa pessoa (o `watch` leva até ela).
+        if (!(await giveUp(b, code).catch(() => true))) return;
+        mine = undefined;
+        stop();
+        track("online_wait_chosen", {
+          wait_s: waited(),
+          lang: clang,
+          reused: 1,
+        });
+        update((p) => withMatch(p, kept));
+        void enableDuelPush({ ask: true }).catch(() => {});
+        navigate("/online", { replace: true });
+        return;
+      }
       mine = undefined;
       stop();
       track("online_wait_chosen", { wait_s: waited(), lang: clang });
