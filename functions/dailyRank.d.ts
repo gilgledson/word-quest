@@ -40,6 +40,12 @@ export function finishProblem(opts: {
   closed: boolean;
   now: number;
 }): "closed" | "not_started" | "already" | "score" | "too_fast" | undefined;
+export function markRunDone<
+  T extends { startedAt?: number; done?: number | boolean },
+>(
+  cur: T | null | undefined,
+  now: number,
+): (T & { done: number }) | null | undefined;
 export function rowLooks(data: unknown): {
   name: string;
   avatar: string;
