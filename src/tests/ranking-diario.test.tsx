@@ -482,7 +482,9 @@ describe("telas do ranking diário", () => {
     expect(rows[11].textContent).toContain("14º");
     expect(rows[11].textContent).toContain("Você");
     expect(screen.queryByText("Jogador 11")).toBeNull();
-    expect(screen.getAllByRole("button", { name: "Fechar" })).toHaveLength(2);
+    // Fecha pelo X (e pelo fundo ou Esc): sem botão Fechar embaixo.
+    expect(screen.getAllByRole("button", { name: "Fechar" })).toHaveLength(1);
+    expect(dialog.textContent).toContain("14 jogadores");
   });
 
   it("sem partida hoje, convida a jogar", async () => {

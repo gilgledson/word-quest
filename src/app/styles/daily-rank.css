@@ -193,112 +193,166 @@
   margin-top: 10px;
 }
 
-/* Lista completa. */
+/* Lista completa: cabeçalho dourado, lista que rola por dentro e a sua linha no fim. */
 .daily-rank-dialog {
   position: relative;
-  display: grid;
-  gap: 10px;
-  width: min(420px, calc(100vw - 24px));
-  max-height: calc(100dvh - 48px);
-}
-.daily-rank-dialog h2 {
-  margin: 0;
-  text-align: center;
-}
-.daily-rank-list-head,
-.daily-rank-list li {
-  display: grid;
-  grid-template-columns: 32px auto minmax(0, 1fr) auto;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100dvh - 40px);
+  padding: 0 14px 14px;
+  overflow: hidden;
 }
-.daily-rank-list-head {
-  grid-template-columns: 32px minmax(0, 1fr) auto;
-  padding: 0 10px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 900;
-}
-.daily-rank-list {
-  overflow-y: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.daily-rank-list li {
-  padding: 6px 10px;
-  border-radius: 14px;
-}
-.daily-rank-list li:nth-child(odd) {
-  background: #f6f8fc;
-}
-.daily-rank-list li.p1 {
-  background: #fff1b8;
-}
-.daily-rank-list li.p2 {
-  background: #eef2f7;
-}
-.daily-rank-list li.p3 {
-  background: #f8e3cf;
-}
-.daily-rank-list li.mine {
-  box-shadow: inset 0 0 0 3px var(--blue);
-}
-.daily-rank-pos {
-  color: #243657;
-  font-size: 13px;
-  font-weight: 900;
-  text-align: center;
-}
-.daily-rank-list .p1 .daily-rank-pos,
-.daily-rank-list .p2 .daily-rank-pos,
-.daily-rank-list .p3 .daily-rank-pos {
-  padding: 2px 0;
-  border-radius: 999px;
-  background: #ffffffb3;
-}
-.daily-rank-list li.daily-rank-gap {
-  display: block;
-  padding: 0;
-  background: none;
-  color: var(--muted);
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-align: center;
-}
-.daily-rank-list li.mine {
-  background: #e3efff;
-}
-.daily-rank-x {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 2px #f3dfa2;
-  color: #243657;
+.daily-rank-top {
+  margin: 0 -14px;
+  padding: 16px 48px 12px;
+  background: linear-gradient(#ffe48a, #ffd04d);
+  box-shadow: inset 0 -3px 0 #e8ac1f;
 }
 .daily-rank-title {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 0 36px;
-  color: #243657;
+  gap: 8px;
+  margin: 0;
+  color: #4a2f00;
+  font-size: 22px;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 .daily-rank-title svg {
   flex: none;
-  color: #e2a900;
+  color: #a86f00;
+}
+.daily-rank-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  margin: 4px 0 0;
+  color: #6b4a00;
+  font-size: 13px;
+  font-weight: 800;
+}
+.daily-rank-list-head,
+.daily-rank-list li {
+  display: grid;
+  grid-template-columns: 34px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.daily-rank-list-head {
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  padding: 4px 12px 0;
+  color: #6c7a8c;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.daily-rank-list {
+  display: grid;
+  gap: 3px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+}
+.daily-rank-list li {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 0 #ecdcae;
+}
+.daily-rank-list li.p1 {
+  background: linear-gradient(90deg, #fff1b8, #fff8dc);
+}
+.daily-rank-list li.p2 {
+  background: linear-gradient(90deg, #e9eef5, #f6f8fb);
+}
+.daily-rank-list li.p3 {
+  background: linear-gradient(90deg, #f8dcc2, #fcefe2);
+}
+.daily-rank-list li.mine {
+  background: #e3efff;
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.daily-rank-pos {
+  color: #243657;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+}
+/* 1º, 2º e 3º numa medalha na cor do lugar. */
+.daily-rank-list .p1 .daily-rank-pos,
+.daily-rank-list .p2 .daily-rank-pos,
+.daily-rank-list .p3 .daily-rank-pos {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.daily-rank-list .p1 .daily-rank-pos {
+  background: linear-gradient(#ffe27a, #f2b51f);
+  box-shadow: 0 2px 0 #c18a00;
+  color: #5a3a00;
+}
+.daily-rank-list .p2 .daily-rank-pos {
+  background: linear-gradient(#f2f5f9, #b8c3d1);
+  box-shadow: 0 2px 0 #8d9aab;
+  color: #3f4b5c;
+}
+.daily-rank-list .p3 .daily-rank-pos {
+  background: linear-gradient(#f6d2b2, #c98a52);
+  box-shadow: 0 2px 0 #9a6232;
+  color: #4d2a0e;
+}
+.daily-rank-sub-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.daily-rank-list.daily-rank-pin {
+  flex: none;
+  overflow: visible;
+}
+.daily-rank-list li.daily-rank-gap {
+  display: block;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: #8a94a3;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  text-align: center;
+}
+.daily-rank-x {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 0 #e8ac1f;
+  color: #4a2f00;
 }
 .daily-rank-name {
   overflow: hidden;
   color: #243657;
+  font-size: 15px;
   font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;

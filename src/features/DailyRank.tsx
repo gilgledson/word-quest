@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Clock3, Sparkles, Trophy, X } from "lucide-react";
+import { Clock3, Trophy, X } from "lucide-react";
 import { motion } from "motion/react";
 import { create } from "zustand";
 import { CoinIcon } from "../components/CoinIcon";
@@ -372,6 +372,8 @@ export function DailyRankCard({ date }: { date: string }) {
         <DailyRankList
           rows={top}
           me={me}
+          size={size}
+          left={left}
           mine={
             rec?.state === "done" && myRank
               ? {
@@ -404,10 +406,15 @@ function DailyRankList({
   rows,
   me,
   mine,
+  size,
+  left,
   onClose,
 }: {
   rows: DailyRankEntry[];
   me?: string;
+  /** Quantos jogaram hoje e quanto falta para fechar (a linha embaixo do título). */
+  size: number;
+  left: number;
   /** Posição e linha do jogador (para quando ele não está entre os primeiros). */
   mine?: { rank: number; row: DailyRankEntry };
   onClose: () => void;
@@ -429,7 +436,7 @@ function DailyRankList({
         <span className="sr-only">{t.rankLabel} </span>
         {t.rank(rank)}
       </span>
-      <Face row={r} size={34} />
+      <Face row={r} size={30} />
       <span className="daily-rank-name">
         <span {...(r.uid === me ? {} : CLARITY_MASK)}>
           {r.uid === me ? t.you2 : r.name}
@@ -458,11 +465,23 @@ function DailyRankList({
         >
           <X size={18} aria-hidden="true" />
         </button>
-        <h2 className="daily-rank-title">
-          <Sparkles size={16} aria-hidden="true" />
-          {t.listTitle}
-          <Sparkles size={16} aria-hidden="true" />
-        </h2>
+        <div className="daily-rank-top">
+          <h2 className="daily-rank-title">
+            <Trophy size={22} aria-hidden="true" />
+            {t.title}
+          </h2>
+          <p className="daily-rank-sub">
+            {t.playersCount(size)}
+            {left > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="daily-rank-sub-close">
+                  <Clock3 size={13} aria-hidden="true" /> {t.closesIn(left)}
+                </span>
+              </>
+            )}
+          </p>
+        </div>
         <div className="daily-rank-list-head" aria-hidden="true">
           <span>#</span>
           <span>{t.player}</span>
@@ -470,16 +489,16 @@ function DailyRankList({
         </div>
         <ol className="daily-rank-list">
           {shown.map((r, i) => line(r, i + 1))}
-          {pinned && (
+        </ol>
+        {/* A sua linha fica fora da parte que rola: sempre à vista. */}
+        {pinned && (
+          <ol className="daily-rank-list daily-rank-pin">
             <li className="daily-rank-gap" aria-hidden="true">
               …
             </li>
-          )}
-          {pinned && line(pinned.row, pinned.rank)}
-        </ol>
-        <button type="button" className="button primary" onClick={onClose}>
-          {t.close}
-        </button>
+            {line(pinned.row, pinned.rank)}
+          </ol>
+        )}
       </div>
     </div>
   );
