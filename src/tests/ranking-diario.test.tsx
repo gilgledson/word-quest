@@ -21,6 +21,7 @@ import {
   DailyRankCard,
   DailyRankMatchNote,
   DailyRankResultFlow,
+  PODIUM_ART,
   useDailyRank,
 } from "../features/DailyRank";
 import {
@@ -448,6 +449,47 @@ describe("telas do ranking diário", () => {
     expect(tracked).toContainEqual(["daily_rank_view", { source: "diario" }]);
   });
 
+  it("a lista mostra os 10 primeiros, reticências e a sua linha fixa no fim", async () => {
+    const many = Array.from({ length: 14 }, (_, i) => ({
+      uid: i === 13 ? "me" : `u${i}`,
+      name: `Jogador ${i + 1}`,
+      avatar: "panda",
+      score: 60 - i,
+    }));
+    setPlayer(
+      setDailyRecord(structuredClone(initialPlayer), DAY, {
+        lang: "pt",
+        state: "done",
+        score: 47,
+        rank: 14,
+        size: 14,
+      }),
+    );
+    setDailyRankBackend(
+      fake({
+        top: async (_l, _d, n) => many.slice(0, n),
+        count: async () => 14,
+      }),
+    );
+    render(
+      <MemoryRouter initialEntries={["/daily?ranking=1"]}>
+        <DailyRankCard date={DAY} />
+      </MemoryRouter>,
+    );
+    const dialog = await screen.findByRole("dialog", {
+      name: "Ranking do desafio de hoje",
+    });
+    const rows = [...dialog.querySelectorAll(".daily-rank-list li")];
+    expect(rows).toHaveLength(12);
+    expect(rows[9].textContent).toContain("Jogador 10");
+    expect(rows[10].textContent).toBe("…");
+    expect(rows[11].className).toContain("mine");
+    expect(rows[11].textContent).toContain("14º");
+    expect(rows[11].textContent).toContain("Você");
+    expect(screen.queryByText("Jogador 11")).toBeNull();
+    expect(screen.getAllByRole("button", { name: "Fechar" })).toHaveLength(2);
+  });
+
   it("sem partida hoje, convida a jogar", async () => {
     setPlayer({});
     setDailyRankBackend(fake({ top: async () => [], count: async () => 0 }));
@@ -506,6 +548,10 @@ describe("telas do ranking diário", () => {
     );
     expect(screen.getByText("Você ficou em 1º de 9!")).toBeTruthy();
     expect(screen.getByText("+60 moedas")).toBeTruthy();
+    // Pódio: a arte do troféu com o lugar por cima.
+    const art = document.querySelector(".daily-rank-art");
+    expect(art?.querySelector("img")?.getAttribute("src")).toBe(PODIUM_ART);
+    expect(art?.textContent).toBe("1º");
     cleanup();
     useDailyRank.setState({
       result: {
