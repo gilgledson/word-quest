@@ -24,12 +24,8 @@ export function maybeDailyRankDemo() {
     ms: 100_000 + i,
   }));
   today.push({ uid: "me", name: "Você", avatar: "panda", score: 18 });
-  const yesterday: DailyRankEntry[] = [
-    { uid: "y1", name: "Bia", avatar: "panda", score: 50 },
-    { uid: "y2", name: "Gui", avatar: "jogador", score: 47 },
-    { uid: "y3", name: "Lu", avatar: "coruja", score: 41 },
-  ];
-  const day = (date: string) => (date === todayDate() ? today : yesterday);
+  // Só o dia de hoje tem gente; os outros dias ficam vazios.
+  const day = (date: string) => (date === todayDate() ? today : []);
   setDailyRankBackend({
     uid: async () => "me",
     start: async () => ({ ranked: true }),

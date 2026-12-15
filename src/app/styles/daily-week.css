@@ -97,8 +97,16 @@
   background: #2fa56d;
   color: #fff;
 }
+/* Selo do prêmio dentro do botão de jogar. */
 .week-prize {
-  display: flex;
-  justify-content: center;
-  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 1px 8px 1px 4px;
+  border-radius: 999px;
+  background: #ffffff33;
+  font-size: 14px;
+  white-space: nowrap;
+  flex: none;
 }

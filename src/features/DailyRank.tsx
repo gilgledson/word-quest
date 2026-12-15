@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Clock3, Crown, Sparkles, Trophy, X } from "lucide-react";
+import { Clock3, Sparkles, Trophy, X } from "lucide-react";
 import { motion } from "motion/react";
 import { create } from "zustand";
 import { CoinIcon } from "../components/CoinIcon";
@@ -11,7 +11,6 @@ import {
   DAILY_PRIZES,
   DAILY_TOP,
   dailyRecord,
-  dayBefore,
   isRankedSeed,
   rankOf,
   type DailyRankRecord,
@@ -55,8 +54,6 @@ interface DailyRankStore {
   size: number;
   /** Posição do jogador agora, se ele entrou no ranking do dia. */
   myRank?: number;
-  /** Pódio de ontem ("Campeões de ontem"). */
-  yesterday: DailyRankEntry[];
   /** Enviando os pontos da partida que acabou. */
   sending: boolean;
   /** Resultado de um dia fechado que acabou de ser pago (abre a janela do prêmio). */
@@ -67,7 +64,6 @@ export const useDailyRank = create<DailyRankStore>((set) => ({
   status: "idle",
   top: [],
   size: 0,
-  yesterday: [],
   sending: false,
   set: (patch) => set(patch),
 }));
@@ -77,7 +73,7 @@ const playerDeps = (): RankDeps => ({
   update: (fn: (p: Player) => Player) => usePlayer.getState().update(fn),
 });
 
-/** Lê o ranking do dia `date` (as melhores linhas, quantos entraram, a posição do jogador e ontem). */
+/** Lê o ranking do dia `date` (as melhores linhas, quantos entraram e a posição do jogador). */
 export async function refreshDailyRank(date: string) {
   const store = useDailyRank.getState();
   if (!dailyRankAvailable()) return;
@@ -86,11 +82,10 @@ export async function refreshDailyRank(date: string) {
   try {
     const server = await dailyRankBackend();
     const lang = rankLang();
-    const [me, top, size, yesterday] = await Promise.all([
+    const [me, top, size] = await Promise.all([
       server.uid(),
       server.top(lang, date, DAILY_TOP),
       server.count(lang, date),
-      server.top(lang, dayBefore(date), DAILY_PRIZES.length),
     ]);
     const rec = dailyRecord(usePlayer.getState().player, date);
     let myRank: number | undefined;
@@ -109,7 +104,6 @@ export async function refreshDailyRank(date: string) {
       top,
       size: Math.max(size, top.length, myRank ?? 0),
       myRank,
-      yesterday: yesterday.filter((r) => r.score > 0),
     });
   } catch {
     useDailyRank.getState().set({ status: "offline" });
@@ -253,7 +247,7 @@ function Face({ row, size }: { row: DailyRankEntry; size: number }) {
 
 /** Cartão "Ranking de hoje" na tela do diário: prêmios, pódio, sua posição e a lista completa. */
 export function DailyRankCard({ date }: { date: string }) {
-  const { status, top, size, myRank, me, yesterday } = useDailyRank();
+  const { status, top, size, myRank, me } = useDailyRank();
   const rec = usePlayer((s) => dailyRecord(s.player, date));
   const player = usePlayer((s) => s.player);
   const [search, setSearch] = useSearchParams();
@@ -303,18 +297,21 @@ export function DailyRankCard({ date }: { date: string }) {
           </span>
         )}
       </div>
-      <ul className="daily-rank-prizes" aria-label={t.prizesLabel}>
-        {DAILY_PRIZES.map((coins, i) => (
-          <li
-            key={i}
-            className={`p${i + 1}`}
-            aria-label={t.prize(i + 1, coins)}
-          >
-            <b aria-hidden="true">{t.rank(i + 1)}</b>
-            <CoinIcon size={15} /> <span aria-hidden="true">{coins}</span>
-          </li>
-        ))}
-      </ul>
+      {/* Com pódio, o prêmio vai no selo de cada rosto; sem ninguém, fica a fila. */}
+      {podium.length === 0 && (
+        <ul className="daily-rank-prizes" aria-label={t.prizesLabel}>
+          {DAILY_PRIZES.map((coins, i) => (
+            <li
+              key={i}
+              className={`p${i + 1}`}
+              aria-label={t.prize(i + 1, coins)}
+            >
+              <b aria-hidden="true">{t.rank(i + 1)}</b>
+              <CoinIcon size={15} /> <span aria-hidden="true">{coins}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       {podium.length ? (
         <ol className="daily-podium">
           {podium.map((r, i) => (
@@ -323,7 +320,15 @@ export function DailyRankCard({ date }: { date: string }) {
               className={`p${i + 1} ${r.uid === me ? "mine" : ""}`}
             >
               <span className="daily-podium-face">
-                <Face row={r} size={i === 0 ? 62 : 50} />
+                <Face row={r} size={i === 0 ? 54 : 44} />
+                <span
+                  className="daily-podium-prize"
+                  role="img"
+                  aria-label={t.prize(i + 1, DAILY_PRIZES[i])}
+                >
+                  <CoinIcon size={13} />
+                  <span aria-hidden="true">{DAILY_PRIZES[i]}</span>
+                </span>
               </span>
               <span className="daily-podium-name">
                 <span className="sr-only">{t.rank(i + 1)} </span>
@@ -348,46 +353,21 @@ export function DailyRankCard({ date }: { date: string }) {
               : t.empty}
         </p>
       )}
-      <p className="daily-rank-me">{mine}</p>
-      {top.length > 0 && (
-        <button
-          type="button"
-          className="button result-ghost daily-rank-all"
-          onClick={() => {
-            setOpen(true);
-            track("daily_rank_view", { source: "lista" });
-          }}
-        >
-          {t.seeAll}
-        </button>
-      )}
-      {yesterday.length > 0 && (
-        <div className="daily-rank-yesterday">
-          <span className="daily-rank-yesterday-title">{t.yesterday}</span>
-          <ol>
-            {yesterday.map((r, i) => (
-              <li key={r.uid} className={`p${i + 1}`}>
-                <span className="sr-only">{t.rank(i + 1)} </span>
-                <span className="daily-rank-crowned">
-                  <Crown
-                    className="daily-rank-crown"
-                    size={18}
-                    fill="currentColor"
-                    aria-hidden="true"
-                  />
-                  <Face row={r} size={40} />
-                </span>
-                <span
-                  className="daily-rank-yesterday-name"
-                  {...(r.uid === me ? {} : CLARITY_MASK)}
-                >
-                  {r.uid === me ? t.you2 : r.name}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
+      <div className="daily-rank-mebar">
+        <p className="daily-rank-me">{mine}</p>
+        {top.length > 0 && (
+          <button
+            type="button"
+            className="button result-ghost daily-rank-all"
+            onClick={() => {
+              setOpen(true);
+              track("daily_rank_view", { source: "lista" });
+            }}
+          >
+            {t.seeAll}
+          </button>
+        )}
+      </div>
       {open && top.length > 0 && (
         <DailyRankList
           rows={top}

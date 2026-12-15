@@ -63,8 +63,8 @@ describe("páginas secundárias", () => {
         screen.getByLabelText(`Dia ${tomorrow}: ainda indisponível`),
       ).toHaveClass("future");
     // A sequência fica no 🔥 do topo do app, não mais na tela do Diário.
-    // Hoje já vencido: o selo confirma em vez de prometer a recompensa.
-    expect(screen.getByText("Vencido hoje ✓")).toBeInTheDocument();
+    // Hoje já vencido: o botão deixa de prometer a recompensa.
+    expect(screen.queryByText("+40 ao vencer")).toBeNull();
   });
   it("Diário diz que só a vitória rende e marca os dias passados sem vitória", () => {
     const [y, m, d] = today().split("-").map(Number);

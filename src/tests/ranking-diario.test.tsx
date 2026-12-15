@@ -61,7 +61,6 @@ afterEach(() => {
     top: [],
     size: 0,
     myRank: undefined,
-    yesterday: [],
     sending: false,
     result: undefined,
   });
@@ -408,22 +407,19 @@ describe("telas do ranking diário", () => {
     uid: async () => "me",
     start: async () => ({ ranked: true }),
     finish: async () => ({ rank: 1, size: 1 }),
-    top: async (_lang, date) =>
-      date === DAY
-        ? [
-            { uid: "u1", name: "Lia", avatar: "panda", score: 44 },
-            { uid: "me", name: "Gil", avatar: "jogador", score: 38 },
-            { uid: "u2", name: "Rui", avatar: "panda", score: 30 },
-            { uid: "u3", name: "Téo", avatar: "panda", score: 12 },
-          ]
-        : [{ uid: "u9", name: "Bia", avatar: "panda", score: 50 }],
+    top: async () => [
+      { uid: "u1", name: "Lia", avatar: "panda", score: 44 },
+      { uid: "me", name: "Gil", avatar: "jogador", score: 38 },
+      { uid: "u2", name: "Rui", avatar: "panda", score: 30 },
+      { uid: "u3", name: "Téo", avatar: "panda", score: 12 },
+    ],
     atLeast: async () => [],
     count: async () => 4,
     result: async () => null,
     ...extra,
   });
 
-  it("o cartão do diário mostra os prêmios, o pódio, sua posição e os campeões de ontem", async () => {
+  it("o cartão do diário mostra o pódio com os prêmios e a sua posição", async () => {
     setPlayer(
       setDailyRecord(structuredClone(initialPlayer), DAY, {
         lang: "pt",
@@ -444,8 +440,7 @@ describe("telas do ranking diário", () => {
     expect(screen.getByText("Rui")).toBeTruthy();
     expect(screen.queryByText("Téo")).toBeNull();
     expect(screen.getByText("Você: 2º de 4 · 38 pontos")).toBeTruthy();
-    expect(screen.getByText("Campeões de ontem")).toBeTruthy();
-    expect(screen.getByText("Bia")).toBeTruthy();
+    expect(screen.queryByText("Campeões de ontem")).toBeNull();
     expect(tracked).toContainEqual(["daily_rank_view", { source: "diario" }]);
   });
 

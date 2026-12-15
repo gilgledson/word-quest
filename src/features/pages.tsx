@@ -533,14 +533,6 @@ export function Daily() {
       <h1 className="sr-only">{dailyT.title}</h1>
       <section className="calendar-card daily-first">
         <DailyWeek date={date} won={p.daily} />
-        {/* Só a vitória conta no diário (uma vez por dia): o selo diz a condição. */}
-        <p className="week-prize">
-          <span className="pill">
-            {p.daily.includes(date)
-              ? dailyT.wonToday
-              : dailyT.prize(economy.daily)}
-          </span>
-        </p>
         {shareResult ? (
           <div className="daily-actions">
             <ShareResultButton text={shareResult} className="button primary" />
@@ -551,6 +543,13 @@ export function Daily() {
         ) : (
           <Link className="button primary" to="/play/daily">
             {p.daily.includes(date) ? dailyT.revisit : dailyT.playToday}{" "}
+            {/* Só a vitória conta no diário (uma vez por dia): o selo diz quanto rende. */}
+            {!p.daily.includes(date) && (
+              <span className="week-prize" title={dailyT.prize(economy.daily)}>
+                <CoinIcon size={14} />+{economy.daily}
+                <span className="sr-only"> {dailyT.prize(economy.daily)}</span>
+              </span>
+            )}
             <ArrowRight size={18} />
           </Link>
         )}

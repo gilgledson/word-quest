@@ -193,64 +193,6 @@
   margin-top: 10px;
 }
 
-.daily-rank-yesterday {
-  display: grid;
-  gap: 8px;
-  margin-top: 14px;
-  padding: 10px 8px 12px;
-  border: 2px solid #f3dfa2;
-  border-radius: 18px;
-  background: #fffaf0;
-}
-.daily-rank-yesterday-title {
-  color: #243657;
-  font-size: 14px;
-  font-weight: 900;
-}
-.daily-rank-yesterday ol {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.daily-rank-yesterday li {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  min-width: 0;
-}
-.daily-rank-crowned {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding-top: 10px;
-}
-.daily-rank-crown {
-  position: absolute;
-  top: -2px;
-  color: #f2b51f;
-  filter: drop-shadow(0 1px 0 #a87400);
-}
-.daily-rank-yesterday .p2 .daily-rank-crown {
-  color: #b8c3d1;
-  filter: drop-shadow(0 1px 0 #7d8a9b);
-}
-.daily-rank-yesterday .p3 .daily-rank-crown {
-  color: #d39a68;
-  filter: drop-shadow(0 1px 0 #8f5a2c);
-}
-.daily-rank-yesterday-name {
-  overflow: hidden;
-  max-width: 100%;
-  color: #243657;
-  font-size: 13px;
-  font-weight: 900;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 /* Lista completa. */
 .daily-rank-dialog {
   position: relative;
@@ -491,4 +433,78 @@
   width: 56px;
   height: auto;
   margin-block: -10px;
+}
+
+/* Prêmio de cada lugar num selo embaixo do rosto (no lugar da fila de prêmios). */
+.daily-podium-face {
+  position: relative;
+}
+.daily-podium-prize {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 7px 1px 3px;
+  border: 2px solid #f0c24a;
+  border-radius: 999px;
+  background: #fff8dc;
+  color: #6b4400;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.daily-podium .daily-podium-name {
+  margin-top: 10px;
+}
+/* Sua posição e o botão da lista na mesma linha. */
+.daily-rank-mebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+.daily-rank-mebar .daily-rank-me {
+  margin: 0;
+  text-align: left;
+}
+.daily-rank-mebar .daily-rank-all {
+  flex: none;
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 16px;
+}
+
+/* Celulares estreitos: título e textos numa linha só. */
+.daily-rank-head h2 {
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .daily-rank-head {
+    gap: 6px;
+  }
+  .daily-rank-head h2 {
+    font-size: 17px;
+  }
+  .daily-rank-closes {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .daily-rank-mebar .daily-rank-me {
+    font-size: 13px;
+  }
+  .daily-rank-mebar .daily-rank-all {
+    padding: 0 12px;
+  }
+  .calendar-card > .button.primary {
+    gap: 4px;
+    padding-inline: 12px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
 }
