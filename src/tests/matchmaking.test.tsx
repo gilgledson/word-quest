@@ -438,6 +438,75 @@ describe("tela de procurar oponente", () => {
       ).toMatchObject({ how: "waited" });
     });
 
+    it("me avise de novo com sala já esperando: apaga a nova e fica só com a antiga", async () => {
+      const first = await nobody();
+      fireEvent.click(
+        screen.getByRole("button", { name: /Me avise quando alguém entrar/ }),
+      );
+      await waitFor(async () =>
+        expect(await mem.as("x").lobby("pt", true)).toHaveLength(1),
+      );
+      // Procura outra vez e pede aviso de novo.
+      cleanup();
+      tracked.length = 0;
+      open();
+      await waitFor(async () =>
+        expect(await mem.as("x").lobby("pt")).toHaveLength(1),
+      );
+      const [second] = await mem.as("x").lobby("pt");
+      expect(second.code).not.toBe(first);
+      await act(async () => void vi.advanceTimersByTime(SEARCH_MAX_MS + 50));
+      fireEvent.click(
+        await screen.findByRole("button", {
+          name: /Me avise quando alguém entrar/,
+        }),
+      );
+      await waitFor(() => expect(mem.rooms.has(second.code)).toBe(false));
+      const waitingList = await mem.as("x").lobby("pt", true);
+      expect(waitingList.map((e) => e.code)).toEqual([first]);
+      expect(await mem.as("x").lobby("pt")).toEqual([]);
+      expect(mem.rooms.get(first)?.status).toBe("waiting");
+      expect(usePlayer.getState().player.onlineMatches).toContain(first);
+      expect(usePlayer.getState().player.onlineMatches).not.toContain(
+        second.code,
+      );
+      expect(
+        tracked.find((t) => t.name === "online_wait_chosen")?.params,
+      ).toMatchObject({ reused: 1 });
+    });
+
+    it("sala antiga que já começou sai da lista de espera e a nova entra no lugar", async () => {
+      const first = await nobody();
+      fireEvent.click(
+        screen.getByRole("button", { name: /Me avise quando alguém entrar/ }),
+      );
+      await waitFor(async () =>
+        expect(await mem.as("x").lobby("pt", true)).toHaveLength(1),
+      );
+      // Alguém entrou direto pelo código (a lista ainda aponta para ela).
+      await mem
+        .as("bia")
+        .join(first, { uid: "bia", name: "Bia", avatar: "panda" });
+      cleanup();
+      open();
+      await waitFor(async () =>
+        expect(await mem.as("x").lobby("pt")).toHaveLength(1),
+      );
+      const [second] = await mem.as("x").lobby("pt");
+      await act(async () => void vi.advanceTimersByTime(SEARCH_MAX_MS + 50));
+      fireEvent.click(
+        await screen.findByRole("button", {
+          name: /Me avise quando alguém entrar/,
+        }),
+      );
+      await waitFor(async () =>
+        expect(
+          (await mem.as("x").lobby("pt", true)).map((e) => e.code),
+        ).toEqual([second.code]),
+      );
+      expect(mem.rooms.get(second.code)?.status).toBe("waiting");
+    });
+
     it("a lista de espera negada (regra não publicada) não derruba a procura: a escolha aparece", async () => {
       const me = mem.as("eu");
       setOnlineBackend({
