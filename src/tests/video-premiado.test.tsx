@@ -483,7 +483,9 @@ const realLayout = () => {
   HTMLElement.prototype.getBoundingClientRect = realRect;
 };
 
-describe("Banner do vídeo na tela inicial (quando cabe)", () => {
+// Desde 14/12/2026 o lugar do banner é do aviso do duelo por turnos (DuelHome.tsx): o vídeo fica
+// só no botão flutuante. Os testes ficam para quando o banner do vídeo voltar.
+describe.skip("Banner do vídeo na tela inicial (quando cabe)", () => {
   afterEach(realLayout);
   const renderHome = () =>
     render(
