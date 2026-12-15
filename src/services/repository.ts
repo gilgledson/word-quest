@@ -11,6 +11,7 @@ import type { RewardedState } from "../game/rewarded";
 import type { BuilderStats, LocalBuilderGame } from "../game/builder/progress";
 import type { AdBreakState } from "../game/adBreak";
 import type { StreakState } from "../game/streak";
+import type { DailyRankRecord } from "../game/dailyRank";
 export interface Player {
   name: string;
   /** Id de `PLAYER_AVATARS`. */
@@ -201,6 +202,11 @@ export interface Player {
   leagueTier?: "bronze" | "prata" | "ouro" | "cristal" | "diamante";
   /** Última semana cujo resultado da liga já foi mostrado e pago. */
   leagueSeen?: string;
+  /**
+   * Ranking do desafio diário, por data (as mais recentes): se a primeira partida do dia valeu,
+   * os pontos enviados, a posição e se o prêmio do fechamento já foi pago (ver game/dailyRank).
+   */
+  dailyRank?: Record<string, DailyRankRecord>;
   /** Até quando (ms) vale o dobro de XP da liga comprado na liga (ver game/league). */
   xpBoostUntil?: number;
   // --- Construtor de Palavras (todos opcionais: saves antigos continuam valendo sem migração) ---

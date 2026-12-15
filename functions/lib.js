@@ -31,6 +31,8 @@ export const GIFTS_ROUTE = FRIENDS_ROUTE;
 export const SEASON_GIFT_ROUTE = "/";
 /** Para onde leva o aviso de ultrapassagem na liga. */
 export const LEAGUE_ROUTE = "/liga";
+/** Para onde leva o aviso do resultado do ranking do desafio diário. */
+export const DAILY_RANK_ROUTE = "/daily";
 
 /**
  * O que a Function faz quando `friends/{a}/{b}` muda: quem aceitou grava o próprio lado e a
@@ -290,6 +292,15 @@ const TEXTS = {
       title: "Presente de Natal pra você! 🎄",
       body: "Ganhe a moldura Guirlanda de Natal. Toque para abrir.",
     }),
+    // Resultado do ranking do desafio de ontem (`result`: { rank, size, coins }).
+    dailyRank: (_, r) => ({
+      title: r.coins
+        ? `Você ficou em ${r.rank}º no desafio de ontem! 🏆`
+        : `Você ficou em ${r.rank}º de ${r.size} no desafio de ontem`,
+      body: r.coins
+        ? `+${r.coins} moedas te esperam. O desafio de hoje já começou!`
+        : "O desafio de hoje já começou. Bora subir no ranking?",
+    }),
   },
   en: {
     leaguePassed: (n) => ({
@@ -349,6 +360,14 @@ const TEXTS = {
     seasonGift: () => ({
       title: "A Christmas gift for you! 🎄",
       body: "Get the Christmas wreath frame. Tap to open.",
+    }),
+    dailyRank: (_, r) => ({
+      title: r.coins
+        ? `You placed #${r.rank} in yesterday's challenge! 🏆`
+        : `You placed #${r.rank} of ${r.size} in yesterday's challenge`,
+      body: r.coins
+        ? `+${r.coins} coins are waiting. Today's challenge is live!`
+        : "Today's challenge is live. Ready to climb the ranking?",
     }),
   },
   es: {
@@ -413,6 +432,14 @@ const TEXTS = {
     seasonGift: () => ({
       title: "¡Un regalo de Navidad para ti! 🎄",
       body: "Llévate el marco Corona navideña. Toca para abrirlo.",
+    }),
+    dailyRank: (_, r) => ({
+      title: r.coins
+        ? `¡Quedaste en el puesto ${r.rank} del desafío de ayer! 🏆`
+        : `Quedaste en el puesto ${r.rank} de ${r.size} en el desafío de ayer`,
+      body: r.coins
+        ? `+${r.coins} monedas te esperan. ¡El desafío de hoy ya empezó!`
+        : "El desafío de hoy ya empezó. ¿Subimos en el ranking?",
     }),
   },
 };

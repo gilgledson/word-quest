@@ -265,6 +265,33 @@
         }
       }
     },
+    "playLinks": {
+      ".indexOn": ["uid"]
+    },
+    "dailyRank": {
+      "$lang": {
+        "$date": {
+          ".read": "auth != null",
+          ".indexOn": ["score"]
+        }
+      }
+    },
+    "dailyRankCount": {
+      "$lang": {
+        "$date": {
+          ".read": "auth != null"
+        }
+      }
+    },
+    "dailyRankResult": {
+      "$lang": {
+        "$date": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid"
+          }
+        }
+      }
+    },
     "leagueSeat": {
       "$week": {
         "$uid": {

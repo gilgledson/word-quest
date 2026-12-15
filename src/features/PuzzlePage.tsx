@@ -78,6 +78,8 @@ import {
   currentStreak,
   dailyShareText,
 } from "../game/dailyShare";
+import { isRankedSeed } from "../game/dailyRank";
+import { DailyRankMatchNote, useDailyRankMatch } from "./DailyRank";
 import { playSfx, type EffectName } from "../services/sound";
 import { celebrate } from "../services/confetti";
 import { buzz } from "../services/haptics";
@@ -431,6 +433,17 @@ export function Duel({
     if (!botTurn) setChosenWhileWaiting(false);
   }, [botTurn]);
   const finished = !!engine && !!session && engine.complete(session);
+  // Ranking do desafio diário: o começo da partida que vale vai ao servidor; ao terminar, os pontos.
+  useDailyRankMatch({
+    daily: daily && !online,
+    date,
+    sessionKey,
+    seed: session?.versus?.seed,
+    played: finished || !!session?.locked.length,
+    complete: finished,
+    score: session?.scores.p ?? 0,
+    tick: session?.versus?.rngCount ?? 0,
+  });
   const wasFinished = useRef(finished);
   // Vídeo premiado no fim do duelo: dobra as moedas que esta partida acabou de pagar (também no
   // duelo ao vivo). Não vale ao reabrir uma partida já concluída, numa revanche que não paga nem no
@@ -2480,7 +2493,15 @@ export function Duel({
             temaIA ? (
               <TemaIANota key={puzzle.id} tema={temaIA} puzzleId={puzzle.id} />
             ) : (
-              <BookResult sessionKey={sessionKey} mode={bookModeName} />
+              <>
+                {daily && !online && (
+                  <DailyRankMatchNote
+                    date={date}
+                    ranked={isRankedSeed(session.versus?.seed, sessionKey)}
+                  />
+                )}
+                <BookResult sessionKey={sessionKey} mode={bookModeName} />
+              </>
             )
           }
           unlocked={unlocked}

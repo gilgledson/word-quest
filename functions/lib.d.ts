@@ -13,12 +13,15 @@ export interface Notice {
     | "friendAccepted"
     | "gift"
     | "seasonGift"
-    | "leaguePassed";
+    | "leaguePassed"
+    | "dailyRank";
   code: string;
   rival: string;
   /** Para onde o toque no aviso leva (padrão: a sala `/online/{code}`). */
   route?: string;
-  result?: "win" | "draw" | "loss";
+  /** Resultado do duelo; no ranking diário, a posição, o tamanho do ranking e as moedas. */
+  result?:
+    "win" | "draw" | "loss" | { rank: number; size: number; coins: number };
 }
 type Room = Record<string, unknown> | null | undefined;
 export const TURN_DEADLINE_MS: number;
@@ -31,6 +34,7 @@ export const CHALLENGES_PER_DAY: number;
 export const FRIEND_REQUESTS_PER_DAY: number;
 export const FRIENDS_ROUTE: string;
 export const LEAGUE_ROUTE: string;
+export const DAILY_RANK_ROUTE: string;
 export const GIFTS_ROUTE: string;
 export const SEASON_GIFT_ROUTE: string;
 export const GIFT_NOTICES_PER_DAY: number;

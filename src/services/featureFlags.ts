@@ -42,3 +42,22 @@ export function bookEnabled(): boolean {
   }
   return contentFlags().book ?? BOOK_DEFAULT;
 }
+
+/**
+ * Ranking do desafio diário (aprovado pelo dono em 15/12/2026): LIGADO de fábrica, só com servidor
+ * configurado. Desliga pelo conteúdo (`flags.dailyRank: false`) ou, num aparelho de teste,
+ * `localStorage["wordquest.dailyRank"]` = "0" ("1" força ligado).
+ */
+export const DAILY_RANK_DEFAULT = true;
+const DAILY_RANK_KEY = "wordquest.dailyRank";
+
+export function dailyRankFlag(): boolean {
+  try {
+    const local = localStorage.getItem(DAILY_RANK_KEY);
+    if (local === "1") return true;
+    if (local === "0") return false;
+  } catch {
+    /* sem localStorage: segue para o conteúdo */
+  }
+  return contentFlags().dailyRank ?? DAILY_RANK_DEFAULT;
+}

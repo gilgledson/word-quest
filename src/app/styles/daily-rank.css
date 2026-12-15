@@ -1,0 +1,564 @@
+/* Ranking do desafio diário (features/DailyRank.tsx): cartão na tela do diário, pódio, lista,
+   aviso no fim da partida e janela do resultado de ontem. */
+
+.daily-rank-card {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 16px 16px;
+  border: 3px solid #fff2c9;
+  border-radius: 26px;
+  background: linear-gradient(#fffef7, #fff3d6);
+  box-shadow:
+    0 5px 0 #c9b985,
+    0 12px 26px #24365726;
+  text-align: center;
+}
+.daily-rank-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8a5a00;
+}
+.daily-rank-head h2 {
+  margin: 0;
+  color: #243657;
+  font-size: 19px;
+}
+.daily-rank-closes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.daily-rank-prizes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.daily-rank-prizes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #f3dfa2;
+  color: #5b4300;
+  font-size: 13px;
+  font-weight: 900;
+}
+.daily-rank-prizes li b {
+  margin-right: 2px;
+}
+.daily-rank-prizes .p1 {
+  background: #ffe48a;
+}
+.daily-rank-prizes .p2 {
+  background: #eef2f7;
+  box-shadow: inset 0 0 0 2px #cdd6e2;
+}
+.daily-rank-prizes .p3 {
+  background: #f8dcc2;
+  box-shadow: inset 0 0 0 2px #e7b98f;
+}
+
+/* Pódio: 2º, 1º e 3º lado a lado, cada um no seu pedestal (o do 1º mais alto). */
+/*
+ * Pódio: os três pedestais são uma arte só (public/art/ranking/pedestais.webp,
+ * 3:1), no fundo da lista. Prata em ~22% da largura, ouro em 50% e bronze em
+ * ~78%: três colunas de 28% centradas caem em cima de cada um. As alturas em
+ * cqw seguem o topo de cada pedestal na arte.
+ */
+.daily-podium {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, 28%);
+  justify-content: center;
+  align-items: end;
+  margin: 14px 0 0;
+  padding: 0;
+  background: url("/art/ranking/pedestais.webp") center bottom / 100% auto
+    no-repeat;
+  list-style: none;
+}
+.daily-podium li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding-bottom: 25cqw;
+}
+.daily-podium li.p1 {
+  padding-bottom: 31cqw;
+}
+.daily-podium li.p3 {
+  padding-bottom: 23cqw;
+}
+.daily-podium .p1 {
+  order: 2;
+}
+.daily-podium .p2 {
+  order: 1;
+}
+.daily-podium .p3 {
+  order: 3;
+}
+.daily-podium-face {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px #cdd6e2,
+    0 4px 10px #24365733;
+}
+.daily-podium .p1 .daily-podium-face {
+  box-shadow:
+    0 0 0 4px #ffcc47,
+    0 0 18px #ffcc4799,
+    0 4px 10px #24365733;
+}
+.daily-podium .p3 .daily-podium-face {
+  box-shadow:
+    0 0 0 3px #e2a777,
+    0 4px 10px #24365733;
+}
+.daily-podium .mine .daily-podium-face {
+  box-shadow:
+    0 0 0 4px var(--blue),
+    0 4px 10px #24365733;
+}
+.daily-podium-name {
+  overflow: hidden;
+  max-width: 100%;
+  margin-top: 4px;
+  color: #243657;
+  font-size: 15px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daily-podium small {
+  color: #5b4300;
+  font-size: 12px;
+  font-weight: 800;
+}
+/* O lugar escrito na frente de cada pedestal (no ouro, entre os louros). */
+.daily-pedestal {
+  position: absolute;
+  bottom: 10.5cqw;
+  left: 50%;
+  color: #3f4b5c;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px 0 #ffffffb3;
+  transform: translate(-50%, 50%);
+}
+.daily-podium .p1 .daily-pedestal {
+  bottom: 16cqw;
+  color: #6b4300;
+  font-size: 28px;
+  text-shadow: 0 1px 0 #fff3b0;
+}
+.daily-podium .p3 .daily-pedestal {
+  bottom: 9.5cqw;
+  color: #4d2a0e;
+  text-shadow: 0 1px 0 #f6c9a2;
+}
+
+.daily-rank-empty,
+.daily-rank-me {
+  margin: 10px 0 0;
+  color: #243657;
+  font-size: 14px;
+  font-weight: 800;
+}
+.daily-rank-empty {
+  color: var(--muted);
+}
+.daily-rank-all {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+}
+
+/* Lista completa: cabeçalho dourado, lista que rola por dentro e a sua linha no fim. */
+.daily-rank-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100dvh - 40px);
+  padding: 0 14px 14px;
+  overflow: hidden;
+}
+.daily-rank-top {
+  margin: 0 -14px;
+  padding: 16px 48px 12px;
+  background: linear-gradient(#ffe48a, #ffd04d);
+  box-shadow: inset 0 -3px 0 #e8ac1f;
+}
+.daily-rank-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: #4a2f00;
+  font-size: 22px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.daily-rank-title svg {
+  flex: none;
+  color: #a86f00;
+}
+.daily-rank-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  margin: 4px 0 0;
+  color: #6b4a00;
+  font-size: 13px;
+  font-weight: 800;
+}
+.daily-rank-list-head,
+.daily-rank-list li {
+  display: grid;
+  grid-template-columns: 34px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.daily-rank-list-head {
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  padding: 4px 12px 0;
+  color: #6c7a8c;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.daily-rank-list {
+  display: grid;
+  gap: 3px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+}
+.daily-rank-list li {
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 0 #ecdcae;
+}
+.daily-rank-list li.p1 {
+  background: linear-gradient(90deg, #fff1b8, #fff8dc);
+}
+.daily-rank-list li.p2 {
+  background: linear-gradient(90deg, #e9eef5, #f6f8fb);
+}
+.daily-rank-list li.p3 {
+  background: linear-gradient(90deg, #f8dcc2, #fcefe2);
+}
+.daily-rank-list li.mine {
+  background: #e3efff;
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.daily-rank-pos {
+  color: #243657;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+}
+/* 1º, 2º e 3º numa medalha na cor do lugar. */
+.daily-rank-list .p1 .daily-rank-pos,
+.daily-rank-list .p2 .daily-rank-pos,
+.daily-rank-list .p3 .daily-rank-pos {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.daily-rank-list .p1 .daily-rank-pos {
+  background: linear-gradient(#ffe27a, #f2b51f);
+  box-shadow: 0 2px 0 #c18a00;
+  color: #5a3a00;
+}
+.daily-rank-list .p2 .daily-rank-pos {
+  background: linear-gradient(#f2f5f9, #b8c3d1);
+  box-shadow: 0 2px 0 #8d9aab;
+  color: #3f4b5c;
+}
+.daily-rank-list .p3 .daily-rank-pos {
+  background: linear-gradient(#f6d2b2, #c98a52);
+  box-shadow: 0 2px 0 #9a6232;
+  color: #4d2a0e;
+}
+.daily-rank-sub-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.daily-rank-list.daily-rank-pin {
+  flex: none;
+  overflow: visible;
+}
+.daily-rank-list li.daily-rank-gap {
+  display: block;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: #8a94a3;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  text-align: center;
+}
+.daily-rank-x {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 0 #e8ac1f;
+  color: #4a2f00;
+}
+.daily-rank-name {
+  overflow: hidden;
+  color: #243657;
+  font-size: 15px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daily-rank-score {
+  color: #243657;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* Fim da partida. */
+.daily-rank-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #5b4300;
+  font-size: 14px;
+  font-weight: 800;
+}
+.daily-rank-note-link {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+/* Resultado de ontem. */
+.daily-rank-art {
+  position: relative;
+  display: block;
+  width: min(230px, 62vw);
+  margin: 0 auto -6px;
+}
+.daily-rank-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* O lugar vai no meio da taça do troféu (lado direito da arte: x 66%, y 37%). */
+.daily-rank-art b {
+  position: absolute;
+  top: 37%;
+  left: 66%;
+  color: #7a4f00;
+  font-size: 34px;
+  font-weight: 900;
+  text-shadow: 0 2px 0 #fff3b0;
+  transform: translate(-50%, -50%);
+}
+.daily-rank-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 6px auto;
+  color: #9aa8bc;
+}
+.daily-rank-medal b {
+  color: #243657;
+  font-size: 22px;
+}
+.daily-rank-podium,
+.daily-rank-placed {
+  margin: 0;
+  color: #243657;
+  font-weight: 900;
+}
+.daily-rank-podium {
+  color: #8a5a00;
+  font-size: 18px;
+}
+.daily-rank-noplay,
+.daily-rank-keep {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.daily-rank-result-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Rostos redondos em todo o ranking (como no pódio). */
+.daily-rank-card .opponent-avatar,
+.daily-rank-dialog .opponent-avatar {
+  overflow: hidden;
+  border-radius: 50%;
+}
+/* A lista é alinhada à esquerda (o cartão centraliza o resto). */
+.daily-rank-dialog {
+  text-align: left;
+}
+.daily-rank-list-head span:last-child,
+.daily-rank-score {
+  text-align: right;
+}
+
+/* Janela do pódio: textos fortes e o selo das moedas (como o da liga, maior). */
+.daily-rank-result .daily-rank-podium {
+  margin: 2px 0 0;
+  color: #243657;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.daily-rank-result .daily-rank-placed {
+  margin: 4px auto 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fff1c7;
+  color: #243657;
+  font-size: 16px;
+  font-weight: 900;
+}
+.daily-rank-result .daily-rank-coins {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px auto 0;
+  padding: 4px 22px 4px 6px;
+  border: 2px solid #f0c24a;
+  border-radius: 999px;
+  background: linear-gradient(#fff8dc, #ffe9a6);
+  box-shadow: 0 3px 0 #d9a321;
+  color: #6b4400;
+  font-size: 24px;
+  font-weight: 900;
+}
+.daily-rank-result .daily-rank-coins img {
+  width: 56px;
+  height: auto;
+  margin-block: -10px;
+}
+
+/* Prêmio de cada lugar num selo embaixo do rosto (no lugar da fila de prêmios). */
+.daily-podium-face {
+  position: relative;
+}
+.daily-podium-prize {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 7px 1px 3px;
+  border: 2px solid #f0c24a;
+  border-radius: 999px;
+  background: #fff8dc;
+  color: #6b4400;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.daily-podium .daily-podium-name {
+  margin-top: 10px;
+}
+/* Sua posição e o botão da lista na mesma linha. */
+.daily-rank-mebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+.daily-rank-mebar .daily-rank-me {
+  margin: 0;
+  text-align: left;
+}
+.daily-rank-mebar .daily-rank-all {
+  flex: none;
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 16px;
+}
+
+/* Celulares estreitos: título e textos numa linha só. */
+.daily-rank-head h2 {
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .daily-rank-head {
+    gap: 6px;
+  }
+  .daily-rank-head h2 {
+    font-size: 17px;
+  }
+  .daily-rank-closes {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .daily-rank-mebar .daily-rank-me {
+    font-size: 13px;
+  }
+  .daily-rank-mebar .daily-rank-all {
+    padding: 0 12px;
+  }
+  .calendar-card > .button.primary {
+    gap: 4px;
+    padding-inline: 12px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}

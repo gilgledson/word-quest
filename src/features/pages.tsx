@@ -17,7 +17,6 @@ import {
 } from "react-router-dom";
 import {
   ArrowRight,
-  CalendarDays,
   Sparkles,
   LockKeyhole,
   X,
@@ -29,7 +28,6 @@ import {
   Timer,
   BellRing,
   Contrast,
-  Check,
   PawPrint,
   Utensils,
   Trees,
@@ -88,6 +86,7 @@ import {
 } from "../game/opponents";
 import { avatarOf, pickableAvatars } from "../game/avatars";
 import { DailyRewardFlow } from "./DailyReward";
+import { DailyWeek } from "./DailyWeek";
 import { SeasonGiftFlow } from "./Gifts";
 import { FeedbackDialog, FeedbackFlow } from "./Feedback";
 import { feedbackAvailable } from "../services/feedback";
@@ -105,6 +104,7 @@ import { DuelCard } from "./DuelCard";
 import { MT } from "../i18n/match";
 import { track } from "../services/telemetry";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
+import { DailyRankCard, DailyRankResultFlow } from "./DailyRank";
 import { WorldCard } from "./WorldCard";
 import { BuilderPromo } from "./builder/BuilderPromo";
 import { builderEnabled } from "../services/featureFlags";
@@ -120,14 +120,7 @@ import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
-import {
-  changeLang,
-  choosableLangs,
-  htmlLang,
-  lang,
-  locale,
-  type Lang,
-} from "../i18n";
+import { changeLang, choosableLangs, htmlLang, lang, type Lang } from "../i18n";
 import {
   campaignT,
   casualT,
@@ -160,6 +153,7 @@ export function Home() {
       <DailyRewardFlow />
       <UpdateRewardFlow />
       <LeagueResultFlow />
+      <DailyRankResultFlow home />
       <SeasonGiftFlow />
       <FeedbackFlow />
       <PlusOpenFlow />
@@ -529,90 +523,16 @@ export function Casual() {
 }
 export function Daily() {
   const date = today();
-  const [year, month, day] = date.split("-").map(Number);
   const p = usePlayer((s) => s.player);
-  const days = new Date(year, month, 0).getDate();
-  const offset = new Date(year, month - 1, 1).getDay();
-  const iso = (n: number) =>
-    `${year}-${String(month).padStart(2, "0")}-${String(n).padStart(2, "0")}`;
   // Sequência: dias seguidos vencidos até hoje (ou até ontem, se hoje ainda não foi vencido).
   const streak = currentStreak(p.daily, date);
   const shareResult = dailyResultText(p, date, streak);
   return (
     <>
-      <div className="page-heading">
-        <span className="eyebrow">{dailyT.eyebrow}</span>
-        <h1>{dailyT.title}</h1>
-        <p>{dailyT.sub}</p>
-      </div>
-      <p className="streak-pill">
-        <Sparkles size={18} aria-hidden="true" />
-        {streak > 1 ? dailyT.streak(streak) : dailyT.completed(p.daily.length)}
-      </p>
-      <section className="calendar-card">
-        <div className="calendar-title">
-          <CalendarDays />
-          <h2>
-            {new Intl.DateTimeFormat(locale(), {
-              month: "long",
-              year: "numeric",
-            })
-              .format(new Date(year, month - 1, day))
-              .replace(/^./, (c) => c.toUpperCase())}
-          </h2>
-          {/* Só a vitória conta no diário (uma vez por dia): o selo diz a condição. */}
-          <span className="pill">
-            {p.daily.includes(date)
-              ? dailyT.wonToday
-              : dailyT.prize(economy.daily)}
-          </span>
-        </div>
-        <div className="calendar">
-          {dailyT.weekdays.map((d, i) => (
-            <b key={i}>{d}</b>
-          ))}
-          {Array.from({ length: offset }, (_, i) => (
-            <span key={`b${i}`} />
-          ))}
-          {Array.from({ length: days }, (_, i) => {
-            const n = i + 1;
-            const completed = p.daily.includes(iso(n));
-            const missed = !completed && n < day;
-            return (
-              <span
-                className={`${n === day ? "today" : ""} ${completed ? "done" : ""} ${n > day ? "future" : ""} ${missed ? "missed" : ""}`}
-                key={n}
-                role="img"
-                aria-label={dailyT.day(
-                  n,
-                  completed
-                    ? dailyT.dayDone
-                    : n === day
-                      ? dailyT.dayToday
-                      : n > day
-                        ? dailyT.dayFuture
-                        : dailyT.dayMissed,
-                )}
-              >
-                {completed ? <Check size={20} /> : n}
-              </span>
-            );
-          })}
-        </div>
-        <ul className="calendar-legend" aria-hidden="true">
-          <li>
-            <Check size={14} /> {dailyT.legendWon}
-          </li>
-          <li>
-            <i className="dot today" /> {dailyT.legendToday}
-          </li>
-          <li>
-            <i className="dot missed" /> {dailyT.legendMissed}
-          </li>
-          <li>
-            <i className="dot future" /> {dailyT.legendSoon}
-          </li>
-        </ul>
+      {/* Sem o topo grande: a semana e o ranking já abrem a tela. */}
+      <h1 className="sr-only">{dailyT.title}</h1>
+      <section className="calendar-card daily-first">
+        <DailyWeek date={date} won={p.daily} />
         {shareResult ? (
           <div className="daily-actions">
             <ShareResultButton text={shareResult} className="button primary" />
@@ -623,10 +543,19 @@ export function Daily() {
         ) : (
           <Link className="button primary" to="/play/daily">
             {p.daily.includes(date) ? dailyT.revisit : dailyT.playToday}{" "}
+            {/* Só a vitória conta no diário (uma vez por dia): o selo diz quanto rende. */}
+            {!p.daily.includes(date) && (
+              <span className="week-prize" title={dailyT.prize(economy.daily)}>
+                <CoinIcon size={14} />+{economy.daily}
+                <span className="sr-only"> {dailyT.prize(economy.daily)}</span>
+              </span>
+            )}
             <ArrowRight size={18} />
           </Link>
         )}
       </section>
+      <DailyRankCard date={date} />
+      <DailyRankResultFlow />
     </>
   );
 }

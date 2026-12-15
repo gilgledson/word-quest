@@ -19,6 +19,7 @@ export type CoinSource =
   | "bau"
   | "conquista"
   | "liga"
+  | "ranking_diario"
   | "convite"
   | "loja_item"
   | "loja_avatar"
