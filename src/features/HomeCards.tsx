@@ -298,7 +298,14 @@ export function useBannerFits(active: boolean) {
       const top = above
         ? above.bottom + (parseFloat(style.rowGap) || 0)
         : box.top + (parseFloat(style.paddingTop) || 0);
-      const end = box.bottom - (parseFloat(style.paddingBottom) || 0);
+      // A barra de baixo é fixa e fica por cima do fim da área: o banner tem de acabar antes dela.
+      const bar = document
+        .querySelector(".game-tabbar")
+        ?.getBoundingClientRect().top;
+      const end = Math.min(
+        box.bottom - (parseFloat(style.paddingBottom) || 0),
+        bar ?? Infinity,
+      );
       setFits(top + card.getBoundingClientRect().height <= end + 1);
     };
     measure();

@@ -154,7 +154,6 @@ export function Home() {
       {!wins && <WorldCard primary />}
       {onlineAvailable() && <DuelCard primary={!!wins} />}
       {onlineAvailable() && <LeagueHomeCard />}
-      <BuilderPromo place="home" />
       {!!wins && <WorldCard />}
       {/* Vídeo premiado: banner abaixo do mundo quando cabe; senão, botão flutuante. */}
       <HomeVideo />
