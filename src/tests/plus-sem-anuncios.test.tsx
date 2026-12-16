@@ -384,7 +384,34 @@ describe("tela do Plus", () => {
     // O mensal não tem teste neste jogador.
     fireEvent.click(screen.getByRole("radio", { name: /Mensal/ }));
     expect(screen.getByRole("button", { name: "Assinar" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "R$ 9,99" })).toBeTruthy();
+    // Sem o vídeo de tela cheia no app, nem "Sem anúncios" à venda nem o benefício de não ver vídeos.
+    expect(screen.queryByRole("button", { name: "R$ 9,99" })).toBeNull();
+    expect(screen.queryByText("Sem vídeos entre as partidas")).toBeNull();
+    expect(screen.getByText("+50% de moedas em cada vitória")).toBeTruthy();
+  });
+
+  it("com o vídeo de tela cheia ligado, vende o Sem anúncios e mostra o benefício", async () => {
+    const { ADS_CONFIG } = await import("../services/adsConfig");
+    const config = ADS_CONFIG as { interstitialEnabled: boolean };
+    const before = config.interstitialEnabled;
+    config.interstitialEnabled = true;
+    try {
+      setPremiumDriver(fakePlay().d);
+      await act(async () => {
+        render(
+          <MemoryRouter>
+            <PremiumShopCard />
+            <PremiumHost />
+          </MemoryRouter>,
+        );
+        await loadPremium();
+      });
+      fireEvent.click(screen.getByRole("button", { name: /WordQuest Plus/ }));
+      expect(screen.getByText("Sem vídeos entre as partidas")).toBeTruthy();
+      expect(screen.getByRole("button", { name: "R$ 9,99" })).toBeTruthy();
+    } finally {
+      config.interstitialEnabled = before;
+    }
   });
 });
 

@@ -21,6 +21,16 @@ import * as telemetry from "../services/telemetry";
 import { initialPlayer } from "../services/repository";
 import { usePlayer } from "../stores/player";
 
+// O vídeo de tela cheia está desligado no app desde 16/12/2026; aqui a regra é testada ligada.
+const CONFIG = ADS_CONFIG as { interstitialEnabled: boolean };
+const SHIPPED = CONFIG.interstitialEnabled;
+beforeEach(() => {
+  CONFIG.interstitialEnabled = true;
+});
+afterEach(() => {
+  CONFIG.interstitialEnabled = SHIPPED;
+});
+
 const DAY = "2026-12-02";
 const video = (o: Partial<AdBreakState> = {}): AdBreakState => ({
   date: DAY,
