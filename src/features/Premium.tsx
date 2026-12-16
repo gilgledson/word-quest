@@ -32,6 +32,7 @@ import {
   usePremium,
   type PlanOffer,
 } from "../services/premium";
+import { interstitialEnabled } from "../services/adsConfig";
 import { playDays } from "../services/review";
 import { playSfx } from "../services/sound";
 import { usePlayer } from "../stores/player";
@@ -172,12 +173,18 @@ export function PremiumHost() {
                 <Art name={`topo-${lang()}`} className="plus-hero-art" />
               </div>
               <ul className="plus-benefits">
-                {t.benefits.map((b, i) => (
-                  <li key={b}>
-                    <Art name={BENEFIT_ICONS[i]} className="plus-benefit-art" />
-                    {b}
-                  </li>
-                ))}
+                {t.benefits.map((b, i) =>
+                  // Sem o vídeo de tela cheia no app, "Sem vídeos entre as partidas" não é benefício.
+                  i === 0 && !interstitialEnabled() ? null : (
+                    <li key={b}>
+                      <Art
+                        name={BENEFIT_ICONS[i]}
+                        className="plus-benefit-art"
+                      />
+                      {b}
+                    </li>
+                  ),
+                )}
               </ul>
               {plus && until ? (
                 <div className="plus-active">
@@ -286,7 +293,7 @@ export function PremiumHost() {
                   )}
                 </>
               )}
-              {noAdsPrice && !plus && (
+              {noAdsPrice && !plus && interstitialEnabled() && (
                 <div className="plus-noads">
                   <Art name="escudo-sem-anuncios" className="plus-noads-art" />
                   <span className="plus-noads-text">
