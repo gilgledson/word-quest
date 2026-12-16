@@ -26,6 +26,7 @@ import {
   useDailyRank,
 } from "../features/DailyRank";
 import {
+  chooseDailyRank,
   finishDailyRank,
   memoryDailyRank,
   setDailyRankBackend,
@@ -255,9 +256,11 @@ function device(server: ReturnType<typeof memoryDailyRank>, uid: string) {
         played,
       });
     },
+    /** Fim da partida + "Enviar ao ranking" (o envio é opcional). */
     async finish(score: number) {
       connect();
       await finishDailyRank(deps, DAY, score);
+      await chooseDailyRank(deps, DAY, true, "resultado");
     },
     async sync(now: number) {
       connect();
@@ -340,6 +343,36 @@ describe("ranking diário no aparelho", () => {
     ]);
   });
 
+  it('o envio é opcional: sem escolha nada vai; "Agora não" vira treino', async () => {
+    const clock = { now: NOON };
+    const server = memoryDailyRank(() => clock.now);
+    const ana = device(server, "ana");
+    const bia = device(server, "bia");
+    await ana.start();
+    await bia.start();
+    clock.now += 2 * 60_000;
+    setDailyRankBackend(server.as("ana"));
+    await finishDailyRank(ana.deps, DAY, 30);
+    // Terminou, mas ainda não escolheu: nada vai ao servidor, nem no sync.
+    await ana.sync(clock.now);
+    expect(ana.player.dailyRank?.[DAY]).toEqual({
+      lang: "pt",
+      state: "started",
+      score: 30,
+    });
+    await chooseDailyRank(ana.deps, DAY, false, "resultado");
+    expect(ana.player.dailyRank?.[DAY]).toMatchObject({
+      state: "practice",
+      reason: "declined",
+      choice: "skip",
+    });
+    // A escolha é uma só: depois de recusar, "Enviar" não faz nada.
+    await chooseDailyRank(ana.deps, DAY, true, "diario");
+    expect(ana.player.dailyRank?.[DAY]?.state).toBe("practice");
+    await bia.finish(20);
+    expect(await server.as("bia").count("pt", DAY)).toBe(1);
+  });
+
   it("sem internet no fim, os pontos esperam e vão no próximo sync", async () => {
     const clock = { now: NOON };
     const server = memoryDailyRank(() => clock.now);
@@ -352,11 +385,15 @@ describe("ranking diário no aparelho", () => {
       finish: () => Promise.reject(new Error("offline")),
     };
     setDailyRankBackend(offline);
-    await expect(finishDailyRank(ana.deps, DAY, 22)).rejects.toThrow();
+    await finishDailyRank(ana.deps, DAY, 22);
+    await expect(
+      chooseDailyRank(ana.deps, DAY, true, "resultado"),
+    ).rejects.toThrow();
     expect(ana.player.dailyRank?.[DAY]).toEqual({
       lang: "pt",
       state: "started",
       score: 22,
+      choice: "send",
     });
     await ana.sync(clock.now);
     expect(ana.player.dailyRank?.[DAY]).toMatchObject({
@@ -514,6 +551,34 @@ describe("telas do ranking diário", () => {
     expect(
       screen.getByText("Jogue o desafio para entrar no ranking."),
     ).toBeTruthy();
+  });
+
+  it("no fim da partida pergunta se envia ao ranking", async () => {
+    setPlayer(
+      setDailyRecord(structuredClone(initialPlayer), DAY, {
+        lang: "pt",
+        state: "started",
+        score: 27,
+      }),
+    );
+    setDailyRankBackend(fake());
+    render(
+      <MemoryRouter>
+        <DailyRankMatchNote date={DAY} ranked />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByText("Quer pôr seus 27 pontos no ranking de hoje?"),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Enviar ao ranking" }),
+    ).toBeTruthy();
+    screen.getByRole("button", { name: "Agora não" }).click();
+    await waitFor(() =>
+      expect(
+        screen.getByText("Hoje você preferiu não entrar no ranking."),
+      ).toBeTruthy(),
+    );
   });
 
   it('o fim da partida diz a posição; o "Jogar de novo" diz que é treino', () => {

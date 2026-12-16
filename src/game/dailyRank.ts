@@ -31,7 +31,9 @@ export type PracticeReason =
   | "score"
   | "too_fast"
   /** A partida já tinha começado (ou terminado) antes do ranking existir neste aparelho. */
-  | "before";
+  | "before"
+  /** O jogador escolheu não enviar a pontuação ("Agora não"). */
+  | "declined";
 
 export interface DailyRankRecord {
   lang: DailyLang;
@@ -46,6 +48,11 @@ export interface DailyRankRecord {
   rank?: number;
   size?: number;
   reason?: PracticeReason;
+  /**
+   * Escolha do jogador no fim da partida que vale: `send` envia ao ranking; sem escolha, os
+   * pontos esperam (o envio é opcional, para medir o interesse na competição).
+   */
+  choice?: "send" | "skip";
   /** O fechamento já foi lido (e o prêmio, se houve, pago). */
   paid?: true;
   /** Resultado final do dia, depois do fechamento. */
@@ -86,10 +93,13 @@ export function patchDailyRecord(
 export const isRankedSeed = (seed: string | undefined, sessionKey: string) =>
   seed === sessionKey;
 
-/** Partidas que terminaram e esperam a internet para entrar no ranking. */
+/** Partidas que o jogador mandou enviar e esperam a internet para entrar no ranking. */
 export const pendingFinishes = (p: Player) =>
   Object.entries(p.dailyRank ?? {}).filter(
-    ([, r]) => r.state === "started" && typeof r.score === "number",
+    ([, r]) =>
+      r.state === "started" &&
+      r.choice === "send" &&
+      typeof r.score === "number",
   );
 
 /** Dias já fechados no servidor cujo resultado o aparelho ainda não leu. */
@@ -130,3 +140,10 @@ export function payDailyResult(
 /** Data (UTC) do dia anterior a `date`. */
 export const dayBefore = (date: string) =>
   new Date(Date.parse(`${date}T12:00:00Z`) - DAY_MS).toISOString().slice(0, 10);
+
+/** Partida que vale terminou e espera o jogador escolher se envia ao ranking. */
+export const awaitingChoice = (rec: DailyRankRecord | undefined) =>
+  !!rec &&
+  rec.state === "started" &&
+  typeof rec.score === "number" &&
+  !rec.choice;

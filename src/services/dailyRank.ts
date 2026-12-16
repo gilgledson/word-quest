@@ -158,6 +158,8 @@ export async function startDailyRank(
 async function sendFinish(deps: RankDeps, date: string) {
   const rec = dailyRecord(deps.get(), date);
   if (rec?.state !== "started" || typeof rec.score !== "number") return;
+  // O envio é opcional: só vai quando o jogador tocou em "Enviar ao ranking".
+  if (rec.choice !== "send") return;
   const server = await dailyRankBackend();
   try {
     const { rank, size } = await server.finish(rec.lang, date, {
@@ -195,6 +197,39 @@ export async function finishDailyRank(
   if (rec?.state !== "started") return;
   if (typeof rec.score !== "number")
     deps.update((p) => patchDailyRecord(p, date, { score }));
+  await sendFinish(deps, date);
+}
+
+/**
+ * Escolha do jogador no fim da partida que vale: enviar ao ranking ou não (a partida vira treino).
+ * Os eventos medem o interesse na competição (oferecida × enviada × recusada).
+ */
+export async function chooseDailyRank(
+  deps: RankDeps,
+  date: string,
+  send: boolean,
+  source: "resultado" | "diario",
+) {
+  const rec = dailyRecord(deps.get(), date);
+  if (rec?.state !== "started" || typeof rec.score !== "number" || rec.choice)
+    return;
+  track("daily_rank_choice", {
+    choice: send ? "send" : "skip",
+    score: rec.score,
+    rank_lang: rec.lang,
+    source,
+  });
+  if (!send) {
+    deps.update((p) =>
+      patchDailyRecord(p, date, {
+        choice: "skip",
+        state: "practice",
+        reason: "declined",
+      }),
+    );
+    return;
+  }
+  deps.update((p) => patchDailyRecord(p, date, { choice: "send" }));
   await sendFinish(deps, date);
 }
 
