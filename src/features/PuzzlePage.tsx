@@ -1296,6 +1296,8 @@ export function Duel({
     : undefined;
   /** Revanche: na campanha troca de grade (quem perdeu não joga de novo as mesmas palavras). */
   const replay = () => {
+    // Desafio do dia: uma chance por dia, sem revanche (a grade é a mesma).
+    if (daily) return;
     // Torre: tentar de novo é outra tentativa no mesmo andar (outra grade, outro rival).
     if (tower) {
       const t = usePlayer.getState().player.tower;

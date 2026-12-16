@@ -13,6 +13,8 @@ import {
   bestWord,
   boardShareText,
   currentStreak,
+  dailyFinished,
+  dailySessionKey,
   dailyShareText,
   STORE_URL,
 } from "../game/dailyShare";
@@ -43,6 +45,33 @@ describe("Sequência do desafio do dia", () => {
     expect(currentStreak([], "2026-11-16")).toBe(0);
     // Virada de mês.
     expect(currentStreak(["2026-10-31", "2026-11-01"], "2026-11-01")).toBe(2);
+  });
+});
+
+describe("Desafio do dia: uma chance por dia", () => {
+  const D = "2026-12-16";
+  it("reabre a partida de hoje mesmo com outro rival", () => {
+    expect(dailySessionKey({}, D)).toBeUndefined();
+    expect(dailySessionKey({ [`daily:${D}:facil`]: {} }, D)).toBe(
+      `daily:${D}:facil`,
+    );
+    // A terminada vale mais que outra aberta depois.
+    expect(
+      dailySessionKey(
+        { [`daily:${D}:dificil`]: {}, [`daily:${D}:medio`]: { claimed: true } },
+        D,
+      ),
+    ).toBe(`daily:${D}:medio`);
+    // Outro dia não conta.
+    expect(
+      dailySessionKey({ "daily:2026-12-15:medio": {} }, D),
+    ).toBeUndefined();
+  });
+  it("perder também gasta a chance do dia", () => {
+    expect(dailyFinished({ [`daily:${D}:medio`]: { claimed: true } }, D)).toBe(
+      true,
+    );
+    expect(dailyFinished({ [`daily:${D}:medio`]: {} }, D)).toBe(false);
   });
 });
 

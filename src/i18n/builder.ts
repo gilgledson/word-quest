@@ -175,6 +175,11 @@ export const BT = texts({
     builderText:
       "Crie palavras, conecte letras e conquiste mais pontos que seu rival.",
     builderPlay: "Jogar construtor",
+    // card da Aventura (home), antes da primeira fase do Construtor
+    cardIntro:
+      "Novo jeito de jogar: monte palavras com suas letras e cruze com as do tabuleiro.",
+    cardTry: "Experimentar",
+    cardPill: (n: string) => `CONSTRUTOR · MUNDO ${n}`,
     matchType: "Tipo de partida",
     challengeSend: (n: string) => `Desafiar ${n}`,
     rivalOutdated:
@@ -339,6 +344,10 @@ export const BT = texts({
     classicPlay: "Play classic",
     builderText: "Make words, connect letters and outscore your rival.",
     builderPlay: "Play builder",
+    cardIntro:
+      "A new way to play: build words from your letters and cross them on the board.",
+    cardTry: "Try it now",
+    cardPill: (n: string) => `BUILDER · WORLD ${n}`,
     matchType: "Game length",
     challengeSend: (n: string) => `Challenge ${n}`,
     rivalOutdated:
@@ -505,6 +514,10 @@ export const BT = texts({
     classicPlay: "Jugar clásico",
     builderText: "Crea palabras, conecta letras y supera a tu rival.",
     builderPlay: "Jugar constructor",
+    cardIntro:
+      "Una nueva forma de jugar: arma palabras con tus letras y crúzalas en el tablero.",
+    cardTry: "Probar ahora",
+    cardPill: (n: string) => `CONSTRUCTOR · MUNDO ${n}`,
     matchType: "Tipo de partida",
     challengeSend: (n: string) => `Desafiar a ${n}`,
     rivalOutdated:

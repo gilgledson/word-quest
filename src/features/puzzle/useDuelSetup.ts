@@ -15,6 +15,7 @@ import {
   type Session,
 } from "../../game/crossword-engine";
 import { opponentFor } from "../../game/opponents";
+import { dailySessionKey } from "../../game/dailyShare";
 import { tutorialWord } from "./tutorialPick";
 import {
   currentFloor,
@@ -104,8 +105,10 @@ export function useDuelSetup() {
     () => (tutorial && puzzle ? tutorialWord(puzzle) : undefined),
     [tutorial, puzzle],
   );
+  // Desafio do dia: uma partida por dia. Se já existe a de hoje (com qualquer rival, por exemplo
+  // depois de trocar ?vs=), é ela que abre, e não uma partida nova com a mesma grade.
   const sessionKey = daily
-    ? `daily:${date}:${botLevel}`
+    ? (dailySessionKey(player.sessions, date) ?? `daily:${date}:${botLevel}`)
     : `vs:${puzzle?.id}:${botLevel}`;
   const stored = player.sessions[sessionKey];
   // Não dá para retomar: sessões de antes do duelo/confirmar e sessões gravadas numa versão antiga

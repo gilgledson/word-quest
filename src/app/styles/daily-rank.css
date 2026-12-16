@@ -563,3 +563,33 @@
     white-space: nowrap;
   }
 }
+
+/* Envio opcional: pergunta se o jogador quer pôr os pontos no ranking de hoje. */
+.daily-rank-ask {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 2px solid #f2d58a;
+  border-radius: 16px;
+  background: #fff8e3;
+}
+.daily-rank-ask p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: #5b4300;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+.daily-rank-ask-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.daily-rank-ask-actions .button {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 15px;
+}

@@ -75,7 +75,11 @@ import {
 } from "../data/catalog";
 import { OPPONENT_LEVELS, OPPONENT_STYLES } from "../game/opponent";
 import { economy, PuzzleEngine } from "../game/crossword-engine";
-import { currentStreak, dailyShareText } from "../game/dailyShare";
+import {
+  currentStreak,
+  dailyFinished,
+  dailyShareText,
+} from "../game/dailyShare";
 import { ShareResultButton } from "../components/ShareResultButton";
 import type { Player } from "../services/repository";
 import {
@@ -527,6 +531,8 @@ export function Daily() {
   // Sequência: dias seguidos vencidos até hoje (ou até ontem, se hoje ainda não foi vencido).
   const streak = currentStreak(p.daily, date);
   const shareResult = dailyResultText(p, date, streak);
+  // Uma chance por dia: depois da partida (vencida ou não) o botão só revisita a grade.
+  const played = p.daily.includes(date) || dailyFinished(p.sessions, date);
   return (
     <>
       {/* Sem o topo grande: a semana e o ranking já abrem a tela. */}
@@ -542,9 +548,9 @@ export function Daily() {
           </div>
         ) : (
           <Link className="button primary" to="/play/daily">
-            {p.daily.includes(date) ? dailyT.revisit : dailyT.playToday}{" "}
+            {played ? dailyT.revisit : dailyT.playToday}{" "}
             {/* Só a vitória conta no diário (uma vez por dia): o selo diz quanto rende. */}
-            {!p.daily.includes(date) && (
+            {!played && (
               <span className="week-prize" title={dailyT.prize(economy.daily)}>
                 <CoinIcon size={14} />+{economy.daily}
                 <span className="sr-only"> {dailyT.prize(economy.daily)}</span>
