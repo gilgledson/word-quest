@@ -641,3 +641,131 @@ describe("tela de procurar oponente", () => {
     expect(p.botRooms?.BOT234).toBeUndefined();
   });
 });
+
+describe("banner Duelo contra pessoas (?pessoas=1)", () => {
+  let mem: ReturnType<typeof memoryBackend>;
+  beforeEach(() => {
+    tracked.length = 0;
+    mem = memoryBackend();
+    setOnlineBackend(mem.as("eu"));
+    // Primeiro duelo da vida: pela procura comum o rival do jogo entraria sozinho.
+    usePlayer.setState({
+      player: {
+        ...structuredClone(initialPlayer),
+        name: "Gil",
+        profileSet: true,
+        tutorialDone: true,
+        tourDone: true,
+        animations: false,
+        sound: false,
+        vibration: false,
+      },
+      ready: true,
+    });
+  });
+  afterEach(() => {
+    cleanup();
+    setOnlineBackend(undefined);
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+  const open = () =>
+    render(
+      <MemoryRouter initialEntries={["/online/procurar?pessoas=1"]}>
+        <Routes>
+          <Route path="online" element={<OnlineLobby />} />
+          <Route path="online/procurar" element={<OnlineSearch />} />
+          <Route path="online/:code" element={<OnlineMatch />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+  const nobody = async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    open();
+    expect(
+      screen.getByText("Duelo por turnos contra uma pessoa de verdade."),
+    ).toBeInTheDocument();
+    await waitFor(async () =>
+      expect(await mem.as("x").lobby("pt")).toHaveLength(1),
+    );
+    await act(async () => void vi.advanceTimersByTime(SEARCH_MAX_MS + 50));
+    expect(
+      await screen.findByRole("heading", { name: "Sua partida está aberta" }),
+    ).toBeInTheDocument();
+    const [entry] = await mem.as("x").lobby("pt");
+    return entry.code;
+  };
+
+  it("sem ninguém, o computador não entra sozinho: a partida fica aberta e o jogador escolhe", async () => {
+    await nobody();
+    expect(usePlayer.getState().player.botRooms ?? {}).toEqual({});
+    expect(
+      screen.queryByRole("heading", { name: "Oponente encontrado!" }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("button", { name: /Ok, me avise/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", {
+        name: /Enquanto isso, jogar contra o computador/,
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("ok, me avise: a sala vai para a espera e para Minhas partidas", async () => {
+    const code = await nobody();
+    fireEvent.click(screen.getByRole("button", { name: /Ok, me avise/ }));
+    await waitFor(async () =>
+      expect(await mem.as("x").lobby("pt", true)).toHaveLength(1),
+    );
+    expect(mem.rooms.get(code)?.status).toBe("waiting");
+    expect(usePlayer.getState().player.onlineMatches).toContain(code);
+    expect(
+      tracked.find((t) => t.name === "online_wait_chosen")?.params,
+    ).toMatchObject({ people: 1, bot: 0 });
+  });
+
+  it("computador enquanto isso: a sala segue esperando uma pessoa e o rival se chama Computador", async () => {
+    const code = await nobody();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /Enquanto isso, jogar contra o computador/,
+      }),
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Oponente encontrado!" }),
+    ).toBeInTheDocument();
+    await waitFor(async () =>
+      expect(await mem.as("x").lobby("pt", true)).toHaveLength(1),
+    );
+    expect(mem.rooms.get(code)?.status).toBe("waiting");
+    expect(usePlayer.getState().player.onlineMatches).toContain(code);
+    const [, room] = Object.entries(
+      usePlayer.getState().player.botRooms ?? {},
+    )[0];
+    expect(room.rival.name).toBe("Computador");
+  });
+
+  it("com alguém esperando, entra na partida dessa pessoa", async () => {
+    await mem.as("bia").create({
+      code: "BIA234",
+      puzzleId: grid.id,
+      grid,
+      lang: "pt",
+      host: { uid: "bia", name: "Bia", avatar: "panda" },
+      status: "waiting",
+      rev: 0,
+      rules: MATCH_RULES,
+      source: "busca",
+      state: startOnline(grid.id, "BIA234", grid),
+    });
+    await mem
+      .as("bia")
+      .list("pt", { code: "BIA234", uid: "bia", createdAt: Date.now() }, true);
+    open();
+    expect(
+      await screen.findByRole("heading", { name: "Oponente encontrado!" }),
+    ).toBeInTheDocument();
+    expect(mem.rooms.get("BIA234")?.guest?.uid).toBe("eu");
+  });
+});
