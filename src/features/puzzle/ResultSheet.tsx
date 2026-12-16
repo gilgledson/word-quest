@@ -92,12 +92,7 @@ function DuelPush({ level }: { level: number }) {
     <section className="result-duel-push" aria-label={t.duelPushTitle}>
       <span className="result-duel-push-faces" aria-hidden="true">
         <img src="/art/opponents/jogador-happy.webp" alt="" draggable={false} />
-        <img
-          className="vs"
-          src="/art/duelo/vs.webp"
-          alt=""
-          draggable={false}
-        />
+        <img className="vs" src="/art/duelo/vs.webp" alt="" draggable={false} />
         <img src="/art/opponents/latina-happy.webp" alt="" draggable={false} />
       </span>
       <span className="result-duel-push-text">
