@@ -8,7 +8,8 @@ import { contentFlags } from "../content/content";
 
 /** Valor de fábrica do Construtor de Palavras (lançado para todos em 13/12/2026). */
 export const BUILDER_DEFAULT = true;
-const KEY = "wordquest.builder";
+export const BUILDER_FLAG_KEY = "wordquest.builder";
+const KEY = BUILDER_FLAG_KEY;
 
 export function builderEnabled(): boolean {
   try {
