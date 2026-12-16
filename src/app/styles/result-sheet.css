@@ -286,6 +286,7 @@
 }
 /* Convite em destaque para o duelo online (fases 2 a 8, quem nunca procurou oponente). */
 .result-duel-push {
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -329,7 +330,9 @@
   color: #35598f;
 }
 .result-duel-push-cta {
+  box-sizing: border-box;
   grid-column: 1 / -1;
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
