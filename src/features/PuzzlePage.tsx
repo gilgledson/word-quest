@@ -154,6 +154,7 @@ import { MT } from "../i18n/match";
 import { lang } from "../i18n";
 import { activeLayer } from "./puzzle/overlayGate";
 import { towerT } from "../i18n/tower";
+import { onlineAvailable } from "../services/online";
 import {
   chestCoins,
   currentFloor,
@@ -165,6 +166,8 @@ import {
 const TURN_SECONDS = 25;
 /** Até esta fase da campanha, a vitória convida para o duelo online (quem ainda não chamou amigo). */
 const INVITE_UNTIL_LEVEL = 3;
+/** Última fase da Aventura em que a vitória convida para o duelo online (`duelPush`). */
+const DUEL_PUSH_UNTIL = 8;
 /** Intervalo entre as letras que o rival coloca na grade. */
 const BOT_LETTER_MS = 260;
 const hintMessage = () => MT.hint;
@@ -2056,6 +2059,16 @@ export function Duel({
     puzzle.number <= INVITE_UNTIL_LEVEL &&
     !player.invitedFriends?.length &&
     !player.activeOnline;
+  // Fiéis (quem volta outro dia) procuram duelo online quase 3x mais (66% × 24%, GA4 10–15/12/2026):
+  // da fase 2 até a DUEL_PUSH_UNTIL, quem nunca procurou oponente vê o convite em destaque.
+  const duelPush =
+    campaignWin &&
+    !online &&
+    !tower &&
+    onlineAvailable() &&
+    puzzle.number >= 2 &&
+    puzzle.number <= DUEL_PUSH_UNTIL &&
+    !player.onlineSearched;
   // Torre: vencer o andar leva ao próximo (o rival dele aparece no botão).
   const towerNext =
     tower && winner === "win" && (player.tower?.best ?? 0) >= tower.floor
@@ -2520,7 +2533,8 @@ export function Duel({
           online={!!online}
           backTo={backTo}
           shareResult={shareResult}
-          invite={inviteOnline}
+          invite={inviteOnline && !duelPush}
+          duelPush={duelPush ? puzzle.number : undefined}
           enabled={prefs.enabled}
           onNext={() => setSelected("")}
           onReplay={replay}
