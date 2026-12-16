@@ -168,6 +168,8 @@ export function trackAppReady(bundle: string) {
     load_ms: Math.round(performance.now()),
     bundle,
   });
+  // Versão ao vivo do jogo em todos os relatórios (a do Analytics é só a do app instalado).
+  setUserProperty("bundle", bundle.slice(0, 36));
 }
 /** Tela aberta: vira `screen_view` no Analytics e contexto do próximo relatório de falha. */
 export function trackScreen(pathname: string) {

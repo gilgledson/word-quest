@@ -27,6 +27,7 @@ import {
   dailyRankBackend,
   finishDailyRank,
   rankLang,
+  reportStartFailure,
   startDailyRank,
   syncDailyRank,
   type DailyRankEntry,
@@ -163,7 +164,7 @@ export function useDailyRankMatch(opts: {
   useEffect(() => {
     if (!ranked || rec) return;
     startDailyRank(playerDeps(), { date, seed, sessionKey, played }).catch(
-      () => {},
+      (e) => reportStartFailure(date, e),
     );
   }, [ranked, rec, date, seed, sessionKey, played, tick]);
   const state = rec?.state;
