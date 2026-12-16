@@ -121,6 +121,7 @@ import {
 import { CoinIcon } from "../components/CoinIcon";
 import { RecaptchaNotice } from "../components/RecaptchaNotice";
 import { BoardSizePicker } from "./BoardSizePicker";
+import { ThemeCarousel } from "./ThemeCarousel";
 import { gradeParaJogar, temasDoIdioma, useTemasIA } from "../services/temaIA";
 import { TEMA_IA_SIZES, type TemaIASize } from "../game/temaIA";
 import { temaIAT } from "../i18n/temaIA";
@@ -694,10 +695,9 @@ export function OnlineSetup() {
           ) : (
             <>
               <h2 id="online-theme-title">{T.themeTitle}</h2>
-              <div
-                className="online-themes online-theme-row"
-                role="radiogroup"
-                aria-labelledby="online-theme-title"
+              <ThemeCarousel
+                label={T.themeTitle}
+                labelledBy="online-theme-title"
               >
                 {onlineThemes().flatMap((t) => [
                   <button
@@ -757,7 +757,7 @@ export function OnlineSetup() {
                     {t.nome.split(" ")[0]}
                   </button>
                 ))}
-              </div>
+              </ThemeCarousel>
               {temaIA ? (
                 <BoardSizePicker
                   compact

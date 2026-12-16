@@ -1244,3 +1244,36 @@ a.campaign-start {
   box-shadow: 0 3px 0 #d9cfae;
   scroll-snap-align: start;
 }
+/* Carrossel dos temas: setas redondas sobre as pontas, com um degradê que mostra que há mais. */
+.theme-carousel {
+  position: relative;
+  min-width: 0;
+}
+.theme-carousel .online-theme-row {
+  cursor: grab;
+  user-select: none;
+}
+.theme-carousel .online-theme-row img {
+  pointer-events: none;
+}
+.theme-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: -20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(#2f8cf5, #1c5fc4);
+  color: #fff;
+  box-shadow: 0 3px 8px #12264a55;
+}
+.theme-carousel-arrow.prev {
+  left: -6px;
+}
+.theme-carousel-arrow.next {
+  right: -6px;
+}
