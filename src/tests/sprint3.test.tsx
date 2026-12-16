@@ -171,6 +171,18 @@ describe("cartão de vitória", () => {
       screen.getByRole("link", { name: /Próxima fase · vs Sabi/ }),
     ).toBeInTheDocument();
   });
+  it("desafio do dia: uma chance por dia, sem revanche", () => {
+    render(
+      <MemoryRouter>
+        <ResultSheet {...base} result="loss" daily backTo="/daily" />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.queryByRole("button", { name: /Revanche|Tentar/ }),
+    ).toBeNull();
+    expect(screen.queryByText("Revanche")).toBeNull();
+    expect(screen.getByText(/Uma chance por dia/)).toBeInTheDocument();
+  });
   it("sem os dados novos, o cartão continua igual", () => {
     render(
       <MemoryRouter>

@@ -162,7 +162,8 @@ export function ResultSheet(props: Props) {
   const backLabel =
     backText ?? (online ? t.back : casual ? t.otherTheme : t.back);
   // A revanche é o botão grande; com próxima fase, ela desce para a linha de baixo.
-  const revanche = online ? (
+  // Desafio do dia: uma chance por dia (a revanche repetiria a grade com as palavras já vistas).
+  const revanche = daily ? null : online ? (
     <Link
       className={
         nextTo ? "button result-sheet-ghost" : "button primary result-sheet-go"
@@ -341,8 +342,10 @@ export function ResultSheet(props: Props) {
                 {t.newWorldEnd}
               </p>
             )}
-            {daily && result !== "win" && (
-              <p className="result-sheet-hint">{t.dailyHint}</p>
+            {daily && (
+              <p className="result-sheet-hint">
+                {result === "win" ? t.dailyTomorrow : t.dailyHint}
+              </p>
             )}
             {invite && (
               <Link
