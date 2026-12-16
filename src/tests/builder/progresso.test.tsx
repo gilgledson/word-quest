@@ -166,7 +166,7 @@ describe("card da Aventura", () => {
     );
     expect(usePlayer.getState().player.adventureMode).toBe("builder");
     expect(
-      screen.getByRole("link", { name: /primeira fase/i }).getAttribute("href"),
+      screen.getByRole("link", { name: /Experimentar/ }).getAttribute("href"),
     ).toContain("/construtor/adv");
     expect(usePlayer.getState().player.coins).toBe(before);
     fireEvent.click(screen.getByRole("tab", { name: "Palavras Cruzadas" }));

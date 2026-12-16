@@ -11,6 +11,8 @@ import { BT } from "../i18n/builder";
 import { builderEnabled } from "../services/featureFlags";
 import { builderProgress } from "../game/builder/adventure";
 import { BuilderChest } from "./builder/BuilderChest";
+import { BuilderTilesIcon } from "./builder/BuilderPromo";
+import { track } from "../services/telemetry";
 import { BookHomeButton } from "./book/BookEntry";
 import { towerT } from "../i18n/tower";
 import { currentFloor } from "../game/tower";
@@ -119,7 +121,14 @@ export function WorldCard({ primary = false }: { primary?: boolean }) {
           aria-selected={(mode === "builder") === builder}
           aria-label={mode === "builder" ? BT.mode : BT.classic}
           className={(mode === "builder") === builder ? "selected" : ""}
-          onClick={() => update((q) => ({ ...q, adventureMode: mode }))}
+          onClick={() => {
+            if ((mode === "builder") === builder) return;
+            track("adventure_track", {
+              mode,
+              fresh: mode === "builder" && !p.builderStats?.played,
+            });
+            update((q) => ({ ...q, adventureMode: mode }));
+          }}
         >
           {mode === "builder" ? BT.modeShort : BT.classic}
           {mode === "builder" && !p.builderStats?.played && (
@@ -232,12 +241,14 @@ function BuilderWorldCard({ toggle }: { toggle: ReactNode }) {
   const position = next ? steps.findIndex((s) => s.level.id === next.id) : -1;
   const started =
     !!next && p.builderGames?.[`adv:${next.id}`]?.state.status === "playing";
+  // Quem nunca jogou o Construtor ainda não sabe o que ele é: o card explica e o botão convida.
+  const fresh = wins === 0 && !started && !!next;
   const action = !next
     ? t.reviewMap
     : started
       ? t.resumeMatch
-      : wins === 0
-        ? t.playFirst
+      : fresh
+        ? BT.cardTry
         : t.continueAdventure;
   return (
     <section
@@ -255,16 +266,23 @@ function BuilderWorldCard({ toggle }: { toggle: ReactNode }) {
           alt=""
           decoding="async"
         />
+        <span className="builder-track-badge">
+          <BuilderTilesIcon size={52} />
+        </span>
       </Link>
       <div className="world-card-body">
         {toggle}
         <span className="world-card-pill">
-          <b>{t.worldPill(String(number).padStart(2, "0"))}</b>
+          <b>{BT.cardPill(String(number).padStart(2, "0"))}</b>
         </span>
         <h2 id="world-card-title">{world.nome}</h2>
-        <p className="world-card-step">
-          {next ? t.stepOf(position + 1, steps.length) : t.adventureDone}
-        </p>
+        {fresh ? (
+          <p className="builder-track-intro">{BT.cardIntro}</p>
+        ) : (
+          <p className="world-card-step">
+            {next ? t.stepOf(position + 1, steps.length) : t.adventureDone}
+          </p>
+        )}
         <ol className="world-trail" aria-label={t.trail}>
           {steps.map(({ level, state }, i) => (
             <li
