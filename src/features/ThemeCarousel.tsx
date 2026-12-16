@@ -19,9 +19,7 @@ export function ThemeCarousel({
 }) {
   const row = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(
-    null,
-  );
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const update = () => {
     const el = row.current;
     if (!el) return;

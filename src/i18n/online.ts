@@ -113,7 +113,8 @@ export const onlineText = texts({
     closeJoin: "Fechar",
     prevThemes: "Temas anteriores",
     nextThemes: "Mais temas",
-    themeNoSize: "Esse tema não tem esse tabuleiro: a partida sai com tema Surpresa.",
+    themeNoSize:
+      "Esse tema não tem esse tabuleiro: a partida sai com tema Surpresa.",
     duelHomeTag: "Por turnos",
     duelHomeTitle: "Duelo contra pessoas",
     duelHomeSub: "Jogue e volte depois: avisamos a sua vez.",
@@ -358,7 +359,8 @@ export const onlineText = texts({
     closeJoin: "Close",
     prevThemes: "Previous themes",
     nextThemes: "More themes",
-    themeNoSize: "This theme has no board of that size: the match uses Surprise.",
+    themeNoSize:
+      "This theme has no board of that size: the match uses Surprise.",
     duelHomeTag: "Turn by turn",
     duelHomeTitle: "Duel real people",
     duelHomeSub: "Play, come back later: we'll ping your turn.",
@@ -597,7 +599,8 @@ export const onlineText = texts({
     closeJoin: "Cerrar",
     prevThemes: "Temas anteriores",
     nextThemes: "Más temas",
-    themeNoSize: "Este tema no tiene ese tablero: la partida sale con tema Sorpresa.",
+    themeNoSize:
+      "Este tema no tiene ese tablero: la partida sale con tema Sorpresa.",
     duelHomeTag: "Por turnos",
     duelHomeTitle: "Duelo contra personas",
     duelHomeSub: "Juega y vuelve luego: te avisamos tu turno.",

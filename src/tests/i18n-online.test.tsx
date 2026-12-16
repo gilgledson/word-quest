@@ -65,7 +65,9 @@ describe("duelo ao vivo em inglês", () => {
     expect(
       screen.getByRole("radio", { name: /7×7, Medium, about 2 min/ }),
     ).toBeChecked();
-    expect(screen.getByRole("button", { name: /Create and invite friend/ })).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: /Create and invite friend/ }),
+    ).toBeVisible();
     expect(
       screen.getByText("No bet this match. You have 40 coins."),
     ).toBeInTheDocument();

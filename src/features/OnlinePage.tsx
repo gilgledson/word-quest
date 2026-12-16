@@ -241,7 +241,10 @@ export function OnlineLobby() {
       </div>
       <div className="page-scroll online-scroll">
         <MyMatches />
-        <section className="online-card online-quick" aria-label={T.findOpponent}>
+        <section
+          className="online-card online-quick"
+          aria-label={T.findOpponent}
+        >
           <button
             type="button"
             className="button primary online-quick-cta"
@@ -672,7 +675,10 @@ export function OnlineSetup() {
         <h1>{T.createMatch}</h1>
       </div>
       <div className="page-scroll online-scroll">
-        <section className="online-card online-setup" aria-label={T.createMatch}>
+        <section
+          className="online-card online-setup"
+          aria-label={T.createMatch}
+        >
           <div className="online-versus" aria-hidden="true">
             <span>
               <OpponentAvatar opponent={avatarOf(player.avatar)} size={60} />

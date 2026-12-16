@@ -382,9 +382,13 @@ describe("telas do duelo ao vivo", () => {
       // Surpresa vem marcada; os nove temas do Casual completam o carrossel.
       const themes = screen.getByRole("radiogroup", { name: "Tema" });
       expect(within(themes).getAllByRole("radio")).toHaveLength(10);
-      expect(within(themes).getByRole("radio", { name: "Surpresa" })).toBeChecked();
+      expect(
+        within(themes).getByRole("radio", { name: "Surpresa" }),
+      ).toBeChecked();
       fireEvent.click(within(themes).getByRole("radio", { name: "Natureza" }));
-      expect(within(themes).getByRole("radio", { name: "Natureza" })).toBeChecked();
+      expect(
+        within(themes).getByRole("radio", { name: "Natureza" }),
+      ).toBeChecked();
     });
     // O tema tem grades em todos os tamanhos do duelo: a sala sai com uma do tema, no 7×7.
     const room = [...mem.rooms.values()][0];
