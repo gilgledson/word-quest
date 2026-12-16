@@ -145,6 +145,8 @@ export interface Player {
    * seu pedido de amizade" até o painel ser fechado.
    */
   friendsSeen?: string[];
+  /** Já procurou oponente no duelo online alguma vez (some o convite do fim da fase). */
+  onlineSearched?: boolean;
   /** Amigos (uid do duelo ao vivo) que já renderam moedas de convite. */
   invitedFriends?: string[];
   /** Pessoas com quem duelou (game/rivals): a lista "Rivais recentes" da tela inicial. */
