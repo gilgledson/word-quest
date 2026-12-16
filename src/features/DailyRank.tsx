@@ -10,6 +10,7 @@ import {
   closeAt,
   DAILY_PRIZES,
   DAILY_TOP,
+  awaitingChoice,
   dailyRecord,
   isRankedSeed,
   rankOf,
@@ -21,6 +22,7 @@ import { rewardOf } from "../game/loginReward";
 import { today } from "../data/catalog";
 import { CLARITY_MASK } from "../services/clarity";
 import {
+  chooseDailyRank,
   dailyRankAvailable,
   dailyRankBackend,
   finishDailyRank,
@@ -178,13 +180,72 @@ export function useDailyRankMatch(opts: {
 }
 
 const practiceText = (rec: DailyRankRecord) =>
-  rec.reason === "before"
-    ? t.practice.before
-    : rec.reason === "already"
-      ? t.practice.already
-      : rec.reason === "closed"
-        ? t.practice.closed
-        : t.practice.other;
+  rec.reason === "declined"
+    ? t.practice.declined
+    : rec.reason === "before"
+      ? t.practice.before
+      : rec.reason === "already"
+        ? t.practice.already
+        : rec.reason === "closed"
+          ? t.practice.closed
+          : t.practice.other;
+
+/**
+ * Pergunta se o jogador quer pôr os pontos da partida que vale no ranking de hoje. O envio é
+ * opcional para medir o interesse: daily_rank_ask (mostrada) × daily_rank_choice (send/skip).
+ */
+function DailyRankAsk({
+  date,
+  score,
+  source,
+}: {
+  date: string;
+  score: number;
+  source: "resultado" | "diario";
+}) {
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    track("daily_rank_ask", { score, source });
+  }, [date, score, source]);
+  const choose = (send: boolean) => {
+    if (busy) return;
+    setBusy(true);
+    if (send) useDailyRank.getState().set({ sending: true });
+    chooseDailyRank(playerDeps(), date, send, source)
+      .catch(() => {})
+      .finally(() => {
+        setBusy(false);
+        if (!send) return;
+        useDailyRank.getState().set({ sending: false });
+        void refreshDailyRank(date);
+      });
+  };
+  return (
+    <div className="daily-rank-ask" role="group" aria-label={t.askLabel}>
+      <p>
+        <Trophy size={16} aria-hidden="true" /> <span>{t.ask(score)}</span>
+      </p>
+      <div className="daily-rank-ask-actions">
+        <button
+          type="button"
+          className="button primary"
+          disabled={busy}
+          onClick={() => choose(true)}
+        >
+          {t.askSend}
+        </button>
+        <button
+          type="button"
+          className="button result-ghost"
+          disabled={busy}
+          onClick={() => choose(false)}
+        >
+          {t.askSkip}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 /** Linha do ranking no fim da partida do desafio. */
 export function DailyRankMatchNote({
@@ -200,12 +261,16 @@ export function DailyRankMatchNote({
   const live = useDailyRank((s) => (s.date === date ? s.myRank : undefined));
   const size = useDailyRank((s) => (s.date === date ? s.size : 0));
   if (!dailyRankAvailable() || !rec) return null;
+  if (ranked && awaitingChoice(rec))
+    return <DailyRankAsk date={date} score={rec.score!} source="resultado" />;
   const text = !ranked
     ? t.resultPractice
     : rec.state === "practice"
       ? rec.reason === "closed"
         ? t.resultClosed
-        : rec.reason === "already" || rec.reason === "before"
+        : rec.reason === "already" ||
+            rec.reason === "before" ||
+            rec.reason === "declined"
           ? practiceText(rec)
           : t.practice.other
       : rec.state === "started"
@@ -353,8 +418,11 @@ export function DailyRankCard({ date }: { date: string }) {
               : t.empty}
         </p>
       )}
+      {awaitingChoice(rec) && (
+        <DailyRankAsk date={date} score={rec!.score!} source="diario" />
+      )}
       <div className="daily-rank-mebar">
-        <p className="daily-rank-me">{mine}</p>
+        {!awaitingChoice(rec) && <p className="daily-rank-me">{mine}</p>}
         {top.length > 0 && (
           <button
             type="button"
