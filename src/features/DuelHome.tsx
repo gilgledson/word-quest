@@ -8,7 +8,8 @@ import { useBannerFits } from "./HomeCards";
  * Divulga o duelo por turnos contra pessoas na tela inicial, sempre, no lugar do banner do vídeo
  * (que vira o botão flutuante). Partidas por turnos trazem o jogador de volta (o aviso "sua vez").
  * Tomou o lugar do aviso do Crie seu tema (14/12/2026); sem botão de fechar, a pedido do dono.
- * "Duelar" abre a procura de oponente.
+ * "Duelar" abre a procura só de pessoas (`?pessoas=1`): sem ninguém, a partida fica aberta e o
+ * computador só joga se o jogador pedir.
  */
 export function DuelHomeBanner() {
   const navigate = useNavigate();
@@ -34,7 +35,7 @@ export function DuelHomeBanner() {
         disabled={!fits}
         onClick={() => {
           track("duel_home_click");
-          navigate("/online/procurar");
+          navigate("/online/procurar?pessoas=1");
         }}
       >
         {T.duelHomeCta}

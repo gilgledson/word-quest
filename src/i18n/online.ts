@@ -88,6 +88,16 @@ export const onlineText = texts({
       "Deixe a partida aberta: avisamos quando alguém entrar. Ou jogue agora contra o computador.",
     notifyWhenJoins: "Me avise quando alguém entrar",
     playComputer: "Jogar contra o computador",
+    // banner "Duelo contra pessoas" (?pessoas=1)
+    peopleSearchingText: "Duelo por turnos contra uma pessoa de verdade.",
+    peopleOpenTitle: "Sua partida está aberta",
+    peopleOpenText:
+      "Ninguém procurando agora. Avisamos quando alguém entrar, e aí é só jogar a sua vez.",
+    peopleOpenOk: "Ok, me avise",
+    peopleMeanwhileBot: "Enquanto isso, jogar contra o computador",
+    peopleOffline:
+      "Sem conexão com o servidor agora. Tente de novo daqui a pouco ou jogue contra o computador.",
+    computerName: "Computador",
     duelHomeTag: "Por turnos",
     duelHomeTitle: "Duelo contra pessoas",
     duelHomeSub: "Jogue e volte depois: avisamos a sua vez.",
@@ -308,6 +318,15 @@ export const onlineText = texts({
       "Leave the match open: we'll let you know when someone joins. Or play the computer now.",
     notifyWhenJoins: "Notify me when someone joins",
     playComputer: "Play against the computer",
+    peopleSearchingText: "Turn-based duel against a real person.",
+    peopleOpenTitle: "Your match is open",
+    peopleOpenText:
+      "No one is looking right now. We'll let you know when someone joins, then just play your turn.",
+    peopleOpenOk: "OK, notify me",
+    peopleMeanwhileBot: "Meanwhile, play the computer",
+    peopleOffline:
+      "Can't reach the server right now. Try again soon or play against the computer.",
+    computerName: "Computer",
     duelHomeTag: "Turn by turn",
     duelHomeTitle: "Duel real people",
     duelHomeSub: "Play, come back later: we'll ping your turn.",
@@ -522,6 +541,15 @@ export const onlineText = texts({
       "Deja la partida abierta: te avisamos cuando alguien entre. O juega ahora contra la computadora.",
     notifyWhenJoins: "Avísame cuando alguien entre",
     playComputer: "Jugar contra la computadora",
+    peopleSearchingText: "Duelo por turnos contra una persona de verdad.",
+    peopleOpenTitle: "Tu partida está abierta",
+    peopleOpenText:
+      "Nadie está buscando ahora. Te avisamos cuando alguien entre y solo juegas tu turno.",
+    peopleOpenOk: "Ok, avísame",
+    peopleMeanwhileBot: "Mientras tanto, jugar contra la computadora",
+    peopleOffline:
+      "Sin conexión con el servidor ahora. Inténtalo de nuevo pronto o juega contra la computadora.",
+    computerName: "Computadora",
     duelHomeTag: "Por turnos",
     duelHomeTitle: "Duelo contra personas",
     duelHomeSub: "Juega y vuelve luego: te avisamos tu turno.",

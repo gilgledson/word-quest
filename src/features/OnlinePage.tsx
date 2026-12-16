@@ -1242,11 +1242,22 @@ function LiveMatch({ code }: { code: string }) {
 export function OnlineSearch() {
   const navigate = useNavigate();
   const update = usePlayer((s) => s.update);
+  /**
+   * Veio do banner "Duelo contra pessoas" (`?pessoas=1`): o rival do jogo nunca entra sozinho com
+   * cara de gente. Sem ninguém na espera, a partida fica aberta para uma pessoa e o computador só
+   * joga se o jogador pedir, com o nome "Computador" (Clarity/dono, 16/12/2026).
+   */
+  const [params] = useSearchParams();
+  const people = params.get("pessoas") === "1";
   const [found, setFound] = useState<OnlineSeat | null>(null);
-  /** Ninguém chegou na espera: as duas saídas (deixar a sala aberta ou jogar contra o computador). */
+  /**
+   * Ninguém chegou na espera: as duas saídas (deixar a sala aberta ou jogar contra o computador).
+   * `offline`: sem sala no servidor, só dá para jogar contra o computador.
+   */
   const [choice, setChoice] = useState<{
     wait: () => void;
     bot: () => void;
+    offline?: boolean;
   } | null>(null);
   useEffect(() => {
     let alive = true;
@@ -1273,8 +1284,14 @@ export function OnlineSearch() {
       timers.forEach((t) => window.clearTimeout(t));
       stopRoom();
     };
-    const go = (code: string, rival: OnlineSeat, how: string) => {
-      if (!alive) return;
+    /** `force`: segue mesmo depois de `stop()` (o computador começa depois de a sala ir para a espera). */
+    const go = (
+      code: string,
+      rival: OnlineSeat,
+      how: string,
+      force = false,
+    ) => {
+      if (!alive && !force) return;
       mine = undefined;
       stop();
       track("online_search_matched", { how, wait_s: waited() });
@@ -1310,13 +1327,17 @@ export function OnlineSearch() {
           return r.room;
       }
     };
-    /** Ninguém chegou: a partida contra o rival do jogo, guardada no aparelho. */
-    const startBot = () => {
-      if (!alive) return;
+    /**
+     * Ninguém chegou: a partida contra o rival do jogo, guardada no aparelho. Pelo banner de pessoas
+     * ele aparece como "Computador" (o jogador escolheu jogar contra ele).
+     */
+    const startBot = (force = false) => {
+      if (!alive && !force) return;
       const me = usePlayer.getState().player;
       const puzzle = pickOnlinePuzzle(SURPRISE_THEME, Math.random, MATCH_BOARD);
       const code = newCode();
-      const rival = fakeSeat(clang, me);
+      const seat = fakeSeat(clang, me);
+      const rival = people ? { ...seat, name: T.computerName } : seat;
       const room: BotRoom = {
         grid: puzzle,
         lang: clang,
@@ -1338,7 +1359,7 @@ export function OnlineSearch() {
         );
         return { ...p, botRooms, sessions };
       });
-      go(code, rival, "bot");
+      go(code, rival, "bot", force);
     };
     /** Desiste de esperar: tira a sala da lista e a apaga, a menos que alguém tenha acabado de entrar. */
     const giveUp = async (b: OnlineBackend, code: string) => {
@@ -1384,11 +1405,14 @@ export function OnlineSearch() {
       return undefined;
     };
     /** "Me avise quando alguém entrar": a sala vai para a lista de espera longa e para "Minhas partidas". */
-    const waitForSomeone = async () => {
+    const waitForSomeone = async (thenBot = false) => {
       const code = mine;
       const b = backend;
       if (!alive) return;
       if (!code || !b || !myUid) return void playBot();
+      /** Depois de deixar a sala na espera: "Minhas partidas" ou, a pedido, o computador enquanto isso. */
+      const after = () =>
+        thenBot ? startBot(true) : navigate("/online", { replace: true });
       // Já tem uma sala esperando alguém: apaga a nova e segue com a que já está na lista.
       const kept = await ownWaiting(b, myUid).catch(() => undefined);
       if (!alive || mine !== code) return;
@@ -1404,19 +1428,22 @@ export function OnlineSearch() {
         });
         update((p) => withMatch(p, kept));
         void enableDuelPush({ ask: true }).catch(() => {});
-        navigate("/online", { replace: true });
-        return;
+        return after();
       }
       mine = undefined;
       stop();
-      track("online_wait_chosen", { wait_s: waited(), lang: clang });
+      track("online_wait_chosen", {
+        wait_s: waited(),
+        lang: clang,
+        ...(people && { people: 1, bot: thenBot ? 1 : 0 }),
+      });
       await b.unlist(clang, code).catch(() => {});
       await b
         .list(clang, { code, uid: myUid, createdAt: Date.now() }, true)
         .catch(() => {});
       update((p) => withMatch(p, code));
       void enableDuelPush({ ask: true }).catch(() => {});
-      navigate("/online", { replace: true });
+      after();
     };
     // Ninguém de verdade na espera sorteada (8 a 12 s). Conta desde o toque em procurar, e não
     // depois de a sala ficar pronta: sem rede, o login, o lobby ou a criação da sala podem nunca
@@ -1424,6 +1451,18 @@ export function OnlineSearch() {
     timers.push(
       window.setTimeout(() => {
         if (!alive) return;
+        // Banner de pessoas: sempre a escolha (sem sala no servidor, só o computador, avisado).
+        if (people) {
+          track("online_search_choice", { lang: clang, people: 1 });
+          return void setChoice({
+            offline: !mine,
+            wait: () => void waitForSomeone(),
+            bot: () => {
+              track("online_bot_chosen", { wait_s: waited(), people: 1 });
+              void (mine ? waitForSomeone(true) : playBot());
+            },
+          });
+        }
         // Sem sala no servidor (sem rede) ou no 1º duelo: o rival do jogo entra sozinho.
         if (!veteran || !mine) return void playBot();
         track("online_search_choice", { lang: clang });
@@ -1512,6 +1551,13 @@ export function OnlineSearch() {
                   if (room && !alive)
                     return void b.abandon(room.code, uid).catch(() => {});
                   if (room) return go(room.code, room.host, "joined");
+                  // Pelo banner de pessoas, o computador não entra sozinho.
+                  if (people)
+                    return void setChoice({
+                      offline: true,
+                      wait: () => {},
+                      bot: () => startBot(),
+                    });
                   return startBot();
                 }
               } catch {
@@ -1539,7 +1585,7 @@ export function OnlineSearch() {
         void backend.withdraw(left).catch(() => {});
       }
     };
-  }, [navigate, update]);
+  }, [navigate, update, people]);
   const player = usePlayer((s) => s.player);
   // Tempo de espera no relógio (para de contar quando o oponente aparece).
   const [waited, setWaited] = useState(0);
@@ -1559,7 +1605,15 @@ export function OnlineSearch() {
       className={`page-heading online-state online-search ${found ? "is-found" : "is-searching"}`}
     >
       <span className="eyebrow">{T.eyebrow}</span>
-      <h1>{found ? T.found : choice ? T.nobodyOnline : T.searching}</h1>
+      <h1>
+        {found
+          ? T.found
+          : choice
+            ? people && !choice.offline
+              ? T.peopleOpenTitle
+              : T.nobodyOnline
+            : T.searching}
+      </h1>
       <div className="online-versus search-versus" aria-hidden="true">
         <span>
           <FramedAvatar
@@ -1600,6 +1654,29 @@ export function OnlineSearch() {
       </div>
       {found ? (
         <p className="search-ribbon">{T.getReady}</p>
+      ) : choice && people ? (
+        <div className="search-choice">
+          <p role="status">
+            {choice.offline ? T.peopleOffline : T.peopleOpenText}
+          </p>
+          {!choice.offline && (
+            <button
+              type="button"
+              className="button primary"
+              onClick={choice.wait}
+            >
+              <Bell size={18} aria-hidden="true" /> {T.peopleOpenOk}
+            </button>
+          )}
+          <button
+            type="button"
+            className="button online-ghost"
+            onClick={choice.bot}
+          >
+            <Bot size={18} aria-hidden="true" />{" "}
+            {choice.offline ? T.playComputer : T.peopleMeanwhileBot}
+          </button>
+        </div>
       ) : choice ? (
         <div className="search-choice">
           <p role="status">{T.nobodyOnlineText}</p>
@@ -1624,7 +1701,9 @@ export function OnlineSearch() {
             <Timer size={20} aria-hidden="true" /> {T.waitTime}{" "}
             <b role="timer">{clock}</b>
           </p>
-          <p role="status">{T.searchingText}</p>
+          <p role="status">
+            {people ? T.peopleSearchingText : T.searchingText}
+          </p>
         </>
       )}
       {!found && (
