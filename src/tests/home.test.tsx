@@ -7,13 +7,17 @@ import {
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, it, expect } from "vitest";
+import { Route, Routes } from "react-router-dom";
+import { resetAutostart } from "../features/FirstHome";
 import { Home, Profile } from "../features/pages";
 import { levels } from "../data/catalog";
 import { PuzzleEngine } from "../game/crossword-engine";
 import { initialPlayer } from "../services/repository";
 import { usePlayer } from "../stores/player";
 afterEach(cleanup);
-it("oferece jogar a primeira fase e abrir o mapa pelo cartão da jornada", () => {
+// O setup dos testes desliga o início direto; os testes do fim deste arquivo religam.
+it("quem acabou de chegar vê só o convite para a primeira fase", () => {
+  usePlayer.setState({ player: structuredClone(initialPlayer), ready: true });
   render(
     <MemoryRouter>
       <Home />
@@ -22,16 +26,74 @@ it("oferece jogar a primeira fase e abrir o mapa pelo cartão da jornada", () =>
   expect(
     screen.getByRole("link", { name: /Jogar primeira fase/ }),
   ).toHaveAttribute("href", "/play/vila-1");
+  expect(
+    screen.getByRole("heading", { level: 1, name: "Vila das Palavras" }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("Resolva pistas e monte palavras.")).toBeVisible();
+  // Uma escolha só: nada de mapa, duelo, liga, vídeo ou loja antes da primeira vitória.
+  expect(screen.getAllByRole("link")).toHaveLength(1);
+  expect(screen.queryByRole("link", { name: /Ver o mapa/ })).toBeNull();
+  expect(screen.queryByRole("link", { name: /Duelo/ })).toBeNull();
+});
+it("depois da primeira vitória a tela inicial completa volta, com o mapa", () => {
+  usePlayer.setState({
+    player: { ...structuredClone(initialPlayer), stars: { "vila-1": 1 } },
+    ready: true,
+  });
+  render(
+    <MemoryRouter>
+      <Home />
+    </MemoryRouter>,
+  );
+  expect(screen.queryByText("Resolva pistas e monte palavras.")).toBeNull();
   expect(screen.getByRole("link", { name: /Ver o mapa/ })).toHaveAttribute(
     "href",
     "/map",
   );
+  expect(
+    screen.getByRole("link", { name: /Continuar aventura/ }),
+  ).toHaveAttribute("href", "/play/vila-2");
   // Os cards soltos de Desafio do Dia e mapa saíram da home (o Diário fica no menu).
   expect(screen.queryByRole("link", { name: /Desafio do Dia/ })).toBeNull();
 });
+it("quem já venceu um duelo, mesmo sem vencer fase, vê a tela inicial completa; perder não muda a tela", () => {
+  const game = { puzzleId: "x", p: 1, ai: 2, date: "2026-12-10" };
+  usePlayer.setState({
+    player: {
+      ...structuredClone(initialPlayer),
+      history: [{ ...game, result: "loss" }],
+    },
+    ready: true,
+  });
+  render(
+    <MemoryRouter>
+      <Home />
+    </MemoryRouter>,
+  );
+  expect(screen.getByText("Resolva pistas e monte palavras.")).toBeVisible();
+  cleanup();
+  usePlayer.setState({
+    player: {
+      ...structuredClone(initialPlayer),
+      history: [{ ...game, result: "win" }],
+    },
+    ready: true,
+  });
+  render(
+    <MemoryRouter>
+      <Home />
+    </MemoryRouter>,
+  );
+  expect(screen.queryByText("Resolva pistas e monte palavras.")).toBeNull();
+  expect(screen.getByRole("link", { name: /Ver o mapa/ })).toBeInTheDocument();
+});
 it("a fase não tem escolha de oponente: o link da campanha é só o da fase", () => {
   usePlayer.setState({
-    player: { ...structuredClone(initialPlayer), botLevel: "dificil" },
+    player: {
+      ...structuredClone(initialPlayer),
+      botLevel: "dificil",
+      stars: { "vila-1": 1 },
+    },
     ready: true,
   });
   const { container } = render(
@@ -40,8 +102,8 @@ it("a fase não tem escolha de oponente: o link da campanha é só o da fase", (
     </MemoryRouter>,
   );
   expect(
-    screen.getByRole("link", { name: /Jogar primeira fase/ }),
-  ).toHaveAttribute("href", "/play/vila-1");
+    screen.getByRole("link", { name: /Continuar aventura/ }),
+  ).toHaveAttribute("href", "/play/vila-2");
   // No card do mundo não há escolha de oponente (o "Duelo online" do topo é outra coisa).
   const world = container.querySelector<HTMLElement>(".world-card")!;
   expect(within(world).queryByRole("link", { name: /Duelo/ })).toBeNull();
@@ -56,7 +118,7 @@ it("o perfil mostra os rivais (sem seletor): cada fase tem o seu e o último de 
   fireEvent.click(screen.getByRole("tab", { name: "Rivais" }));
   expect(screen.queryAllByRole("radio")).toHaveLength(0);
   const list = screen.getByRole("list", { name: "Rivais" });
-  expect(list.querySelectorAll("li")).toHaveLength(11);
+  expect(list.querySelectorAll("li")).toHaveLength(31);
   expect(list).toHaveTextContent("Bolota");
   expect(list).toHaveTextContent("Chefe · Médio · Cuidadoso");
   expect(list).toHaveTextContent("Capitão Polvo");
@@ -92,7 +154,9 @@ it("o botão principal diz o que o toque faz: jogar, continuar ou retomar", () =
   expect(
     screen.getByRole("link", { name: /Jogar primeira fase/ }),
   ).toBeInTheDocument();
-  expect(screen.getByText("Sua aventura começa!")).toBeVisible();
+  expect(
+    screen.getByRole("heading", { level: 1, name: "Vila das Palavras" }),
+  ).toBeInTheDocument();
   // A Loja saiu da home (fica no "+" das moedas, no topo).
   expect(screen.queryByRole("link", { name: /Loja de itens/ })).toBeNull();
 });
@@ -101,7 +165,11 @@ it("o card 'Duelo online' fica em destaque: Jogar agora abre a busca, Convidar a
     await import("../services/online");
   setOnlineBackend(memoryBackend().as("eu"));
   usePlayer.setState({
-    player: { ...structuredClone(initialPlayer), avatar: "latina" },
+    player: {
+      ...structuredClone(initialPlayer),
+      avatar: "latina",
+      stars: { "vila-1": 1 },
+    },
     ready: true,
   });
   const { container } = render(
@@ -207,4 +275,64 @@ it("cada mundo da Aventura tem a própria cena no card (e o arquivo existe)", as
   for (const src of scenes) expect(existsSync(`public${src}`)).toBe(true);
   // Um mundo novo vindo do conteúdo, sem cena própria, usa a arte do mapa.
   expect(worldArt({ id: "novo", art: "/x.jpg" }).src).toBe("/x.jpg");
+});
+
+const AutoApp = () => (
+  <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/play/:id" element={<p>partida {"vila-1"}</p>} />
+  </Routes>
+);
+it("quem abre o app pela primeira vez cai direto na fase 1; ao voltar, vê a tela simples", () => {
+  resetAutostart();
+  localStorage.removeItem("wordquest.autostart");
+  usePlayer.setState({ player: structuredClone(initialPlayer), ready: true });
+  const first = render(
+    <MemoryRouter initialEntries={["/"]}>
+      <AutoApp />
+    </MemoryRouter>,
+  );
+  expect(screen.getByText("partida vila-1")).toBeInTheDocument();
+  expect(
+    screen.queryByRole("link", { name: /Jogar primeira fase/ }),
+  ).toBeNull();
+  first.unmount();
+  // Voltou da partida na mesma abertura do app: a tela simples aparece normalmente.
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <AutoApp />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole("link", { name: /Jogar primeira fase/ }),
+  ).toBeInTheDocument();
+});
+it("quem já começou uma partida não é levado direto: vê a tela simples", () => {
+  resetAutostart();
+  localStorage.removeItem("wordquest.autostart");
+  usePlayer.setState({
+    player: {
+      ...structuredClone(initialPlayer),
+      sessions: { "vs:vila-1:1": { locked: [], claimed: false } } as never,
+    },
+    ready: true,
+  });
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <AutoApp />
+    </MemoryRouter>,
+  );
+  expect(screen.queryByText("partida vila-1")).toBeNull();
+  expect(
+    screen.getByRole("link", { name: /Jogar primeira fase/ }),
+  ).toBeInTheDocument();
+});
+it("com o início direto desligado, o novato vê a tela simples", () => {
+  usePlayer.setState({ player: structuredClone(initialPlayer), ready: true });
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <AutoApp />
+    </MemoryRouter>,
+  );
+  expect(screen.queryByText("partida vila-1")).toBeNull();
 });

@@ -1,0 +1,474 @@
+/* Entradas do Grande Livro (tela inicial e Perfil) e a barra de progresso comum. */
+.book-bar {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ead9b3;
+}
+.book-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f6c94a, #e39a1f);
+}
+/* Atalho na arte do mundo (tela inicial). */
+.world-card {
+  position: relative;
+}
+.book-home-button {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 3px 3px #2a1a0566);
+}
+.book-home-button img,
+.book-profile-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.book-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #e53935;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 18px;
+  text-align: center;
+}
+/* Card do Perfil. */
+.book-profile-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 3px solid #f3d27a;
+  border-radius: 18px;
+  background: #fffaf0;
+  color: #3b2a12;
+  text-decoration: none;
+}
+.book-profile-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+}
+.book-profile-text {
+  display: grid;
+  gap: 4px;
+}
+.book-profile-text small {
+  color: #6b5631;
+  font-weight: 800;
+}
+.book-profile-text em {
+  color: #c0392b;
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 900;
+}
+/* Seção do livro no resultado da partida. */
+.book-result {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 2px solid #f3d27a;
+  border-radius: 16px;
+  background: #fffaf0;
+  color: #3b2a12;
+  text-align: left;
+  text-decoration: none;
+}
+.book-result small {
+  color: #6b5631;
+  font-weight: 800;
+}
+.book-result.compact span {
+  overflow: hidden;
+  font-weight: 800;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.book-result-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+.book-result-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0;
+  padding: 0;
+  list-style: none;
+}
+.book-result-words li {
+  display: grid;
+  padding: 3px 10px;
+  border: 2px solid #ecd6a2;
+  border-radius: 10px;
+  background: #fffdf6;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.book-result-words em {
+  font-size: 0.7rem;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.book-result-words .uncommon em {
+  color: #2f8a3a;
+}
+.book-result-words .rare em {
+  color: #2a6fd6;
+}
+.book-result-words .epic em {
+  color: #8a3fd1;
+}
+.book-result-words .legendary {
+  border-color: #f0c454;
+}
+.book-result-words .legendary em {
+  color: #c27c00;
+}
+.book-result-goal {
+  color: #8a5a00 !important;
+}
+.book-result-link {
+  justify-self: start;
+  color: #1f5fc2;
+  font-weight: 900;
+}
+/* Selo de raridade e ícone de coleção (comuns à tela do livro e ao resultado). */
+.book-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: #ffffffb3;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.book-pill.common {
+  color: #6f7783;
+}
+.book-pill.uncommon {
+  color: #2f8a3a;
+  background: #e8f6e5;
+}
+.book-pill.rare {
+  color: #2a6fd6;
+  background: #e6effd;
+}
+.book-pill.epic {
+  color: #8a3fd1;
+  background: #f1e6fc;
+}
+.book-pill.legendary {
+  color: #b06f00;
+  background: #fff0c4;
+}
+.book-col-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.book-result-words {
+  display: grid !important;
+  gap: 6px !important;
+}
+.book-result-words li {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.book-result-words li b {
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.book-result-words .book-col-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+.book-result-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.book-result-words .book-col-icon.art {
+  width: 34px;
+  height: 34px;
+  background: none;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+/* Resultado com "Suas primeiras descobertas!" (referência docs/referencias/livro/resultado-chatgpt.jpg):
+   palavras em grade 2×2 (ícone à esquerda, palavra e selo empilhados) e o cartão mais compacto,
+   para caber sem rolar e com Revanche/Voltar visíveis. */
+.book-result.first {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  padding: 6px 10px;
+  text-align: center;
+}
+/* Linha a linha ocupando as duas colunas; só "7 palavras novas" divide a linha com a barra. */
+.book-result.first > * {
+  grid-column: 1 / -1;
+}
+.book-result.first > small:nth-of-type(2) {
+  grid-column: 1;
+}
+.book-result.first > .book-result-bar {
+  grid-column: 2;
+}
+.book-result.first .book-result-title {
+  font-size: 1rem;
+}
+.book-result.first > small {
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+.book-result.first .book-result-words {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 4px 0 2px;
+}
+.book-result.first .book-result-words li {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon word" "icon pill";
+  column-gap: 6px;
+  row-gap: 0;
+  padding: 3px 6px;
+  text-align: left;
+}
+.book-result.first .book-result-words li > .book-col-icon {
+  grid-area: icon;
+}
+.book-result.first .book-result-words li > b {
+  grid-area: word;
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-result.first .book-result-words li > .book-pill {
+  grid-area: pill;
+  justify-self: start;
+  padding: 0 6px;
+  font-size: 0.66rem;
+}
+.book-result.first .book-result-words .book-col-icon.art {
+  width: 30px;
+  height: 30px;
+}
+.book-result.first .book-result-link {
+  justify-self: center;
+}
+.result-sheet-body:has(> .book-result.first) {
+  gap: 8px;
+}
+.result-sheet-body:has(> .book-result.first) .result-ribbon {
+  /* Sem a faixa do título (o vencedor já tem a moldura dourada); o texto fica para o leitor de tela. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists {
+  margin-top: 10px;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists {
+  --face: 60px;
+}
+.result-sheet-body:has(> .book-result.first) .result-face {
+  margin: 2px 0 6px;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists > span > b {
+  font-size: 15px;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists > span {
+  gap: 2px;
+}
+.result-sheet-body:has(> .book-result.first) .result-duelists .pts {
+  min-width: 72px;
+  padding-block: 1px;
+  display: block;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.result-sheet-body:has(> .book-result.first) .result-sheet-coins {
+  font-size: 17px;
+  padding: 3px 18px 3px 6px;
+}
+.result-sheet-body:has(> .book-result.first) .button.result-sheet-double {
+  min-height: 44px;
+  padding-block: 2px;
+}
+.result-sheet-body:has(> .book-result.first) .result-double-text b {
+  font-size: 17px;
+}
+.result-sheet-body:has(> .book-result.first) .result-double-text small {
+  font-size: 13px;
+}
+.result-sheet-body:has(> .book-result.first) .result-double-badge {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+.result-sheet-body:has(> .book-result.first) .result-sheet-actions {
+  gap: 12px;
+  margin-top: 6px;
+}
+.result-sheet-body:has(> .book-result.first) .result-sheet-go {
+  min-height: 48px;
+  font-size: 20px;
+}
+.result-sheet-body:has(> .book-result.first) .result-sheet-ghost {
+  min-height: 44px;
+  font-size: 16px;
+}
+/* Se ainda faltar altura, os botões ficam presos ao fim do cartão (a seção do livro rola por baixo). */
+.result-sheet-body:has(> .book-result.first) .result-sheet-actions {
+  position: sticky;
+  bottom: -6px;
+  z-index: 1;
+  padding: 8px 0 6px;
+  background: linear-gradient(#fff2d600, #fff2d6 10px);
+}
+/* Celulares baixos: sem o subtítulo e com 2 palavras (o resto está no livro). */
+@media (max-height: 700px) {
+  .book-result.first > small:first-of-type {
+    display: none;
+  }
+  .book-result.first .book-result-words li:nth-child(n + 3) {
+    display: none !important;
+  }
+  .result-sheet-body:has(> .book-result.first) .result-duelists {
+    --face: 40px;
+  }
+}
+
+/* Botão do livro na partida: à esquerda do banco de letras, no visual do botão Loja (à direita). */
+.bank-row .quick-shop-button.book-match-button {
+  right: auto;
+  left: 2px;
+  border-color: #ffd862;
+  background: radial-gradient(circle at 50% 30%, #c0622a, #7a2f12 72%);
+}
+.quick-shop-button.book-match-button img {
+  width: 30px;
+  height: 30px;
+  margin-top: -4px;
+}
+.quick-shop-button.book-match-button span {
+  text-shadow: 0 1px 0 #4a1a06;
+}
+/* Contagem de palavras novas desta partida (dourada, como as moedas do livro). */
+.quick-shop-button.book-match-button b {
+  background: #f2a516;
+}
+/* Palavra voando da grade até o livro (posição na tela, por cima de tudo). */
+.book-flights {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.book-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  padding: 4px 12px;
+  border: 2px solid #f3d27a;
+  border-radius: 999px;
+  background: linear-gradient(#fffbea, #ffeab0);
+  box-shadow: 0 4px 12px #5a3a0a55;
+  color: #5a3200;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.book-flight.rare {
+  border-color: #7fb0f5;
+  color: #1f5fc2;
+}
+.book-flight.epic {
+  border-color: #c79af0;
+  background: linear-gradient(#fbf3ff, #ecd8ff);
+  color: #6f2cb3;
+}
+.book-flight.legendary {
+  border-color: #f0b52a;
+  background: linear-gradient(#fff6cf, #ffd86b);
+  box-shadow:
+    0 0 16px #ffd23f,
+    0 4px 12px #5a3a0a55;
+  color: #8a4b00;
+}
+/* Folha das descobertas da partida. */
+.book-match-sheet .book-match-words {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 4px 0 10px;
+}
+.book-match-sheet .book-match-words li {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon word" "icon pill";
+  column-gap: 6px;
+  padding: 4px 8px;
+}
+.book-match-sheet .book-match-words li > .book-col-icon {
+  grid-area: icon;
+}
+.book-match-sheet .book-match-words li > b {
+  grid-area: word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-match-sheet .book-match-words li > .book-pill {
+  grid-area: pill;
+  justify-self: start;
+}
+.book-match-empty,
+.book-match-total {
+  margin: 6px 0 10px;
+  color: #6b5631;
+  font-weight: 800;
+  text-align: center;
+}
+.book-match-open {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}

@@ -5,7 +5,12 @@
 // A lista derivada NÃO entra no repositório (ver scripts/README.md), como a do português.
 import fs from "node:fs";
 
-const [, , input, output = "scripts/data/en/dictionary.txt"] = process.argv;
+const maxAt = process.argv.indexOf("--max");
+// Tamanho máximo: 9 para as fases (padrão); o Construtor de Palavras usa --max 15.
+const MAX = maxAt >= 0 ? Number(process.argv[maxAt + 1]) : 9;
+const [input, output = "scripts/data/en/dictionary.txt"] = process.argv
+  .slice(2)
+  .filter((a, i, all) => a !== "--max" && all[i - 1] !== "--max");
 if (!input) {
   console.error(
     "Uso: node scripts/build-dictionary-en.mjs <enable1.txt> [saida]",
@@ -22,7 +27,13 @@ const words = new Set(
     .readFileSync(input, "utf8")
     .split(/\r?\n/)
     .map((w) => w.trim())
-    .filter((w) => /^[a-z]{2,9}$/.test(w) && !BLOCKED.has(w))
+    .filter(
+      (w) =>
+        w.length >= 2 &&
+        w.length <= MAX &&
+        /^[a-z]+$/.test(w) &&
+        !BLOCKED.has(w),
+    )
     .map((w) => w.toUpperCase()),
 );
 fs.writeFileSync(output, [...words].join("\n") + "\n");

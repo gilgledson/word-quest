@@ -155,3 +155,25 @@ export function bestWord(
     longest(puzzle.words.filter((w) => positions(w).some((c) => mine(c.key))))
   );
 }
+
+/** Chave da partida do desafio de `date` que já existe (a primeira), se houver. */
+export function dailySessionKey(
+  sessions: Record<string, { claimed?: boolean } | undefined>,
+  date: string,
+): string | undefined {
+  const prefix = `daily:${date}:`;
+  const keys = Object.keys(sessions)
+    .filter((k) => k.startsWith(prefix))
+    .sort();
+  // A que já terminou vale mais que uma aberta depois (de antes desta regra).
+  return keys.find((k) => sessions[k]?.claimed) ?? keys[0];
+}
+
+/** Já jogou (e terminou) o desafio de `date`: ganhando ou perdendo, a chance do dia foi usada. */
+export function dailyFinished(
+  sessions: Record<string, { claimed?: boolean } | undefined>,
+  date: string,
+): boolean {
+  const key = dailySessionKey(sessions, date);
+  return !!(key && sessions[key]?.claimed);
+}

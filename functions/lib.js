@@ -31,6 +31,8 @@ export const GIFTS_ROUTE = FRIENDS_ROUTE;
 export const SEASON_GIFT_ROUTE = "/";
 /** Para onde leva o aviso de ultrapassagem na liga. */
 export const LEAGUE_ROUTE = "/liga";
+/** Para onde leva o aviso do resultado do ranking do desafio diário. */
+export const DAILY_RANK_ROUTE = "/daily";
 
 /**
  * O que a Function faz quando `friends/{a}/{b}` muda: quem aceitou grava o próprio lado e a
@@ -50,15 +52,47 @@ const parse = (state) => {
     return undefined;
   }
 };
-/** Quem está na vez (uid) numa partida em jogo. */
+/** Quem está na vez (uid) numa partida em jogo (sala inteira ou o resumo de `roomInfoOf`). */
 export function turnUid(room) {
   if (!room || room.status !== "playing") return undefined;
-  const turn = parse(room.state)?.versus?.turn;
+  const turn =
+    room.state === undefined ? room.turn : parse(room.state)?.versus?.turn;
   return turn === "p"
     ? room.host?.uid
     : turn === "ai"
       ? room.guest?.uid
       : undefined;
+}
+/** Campos da sala copiados para o resumo (`roomInfo/<código>`). */
+const INFO_FIELDS = [
+  "code",
+  "status",
+  "host",
+  "guest",
+  "invite",
+  "rules",
+  "source",
+  "lang",
+  "createdAt",
+  "updatedAt",
+  "left",
+  "endedBy",
+  "rev",
+];
+/**
+ * Resumo da sala (`roomInfo/<código>`, centenas de bytes): o que a lista "Minhas partidas" e a
+ * conferência de prazos precisam, sem a grade, o estado inteiro, o chat e a presença (KB por sala).
+ * Gravado pela Function a cada mudança da sala; `null` quando a sala some.
+ */
+export function roomInfoOf(room) {
+  if (!room?.state) return null;
+  const state = parse(room.state);
+  const info = { turn: state?.versus?.turn ?? null };
+  for (const key of INFO_FIELDS)
+    if (room[key] !== undefined) info[key] = room[key];
+  if (state?.scores)
+    info.scores = { p: state.scores.p ?? 0, ai: state.scores.ai ?? 0 };
+  return info;
 }
 const seatOf = (room, uid) =>
   room.host?.uid === uid
@@ -115,6 +149,20 @@ export function noticesFor(before, after) {
       code,
       rival: after.invite.name?.trim() || "?",
     });
+  // Alguém entrou na sala de quem pediu "me avise quando alguém entrar" (procura, sem convite).
+  if (
+    before?.status === "waiting" &&
+    after.status === "playing" &&
+    !before.invite &&
+    before.source === "busca" &&
+    after.guest?.uid
+  )
+    notices.push({
+      uid: after.host?.uid,
+      kind: "joined",
+      code,
+      rival: nameOf(after.guest),
+    });
   const add = (uid, kind, extra = {}) => {
     if (!uid) return;
     notices.push({
@@ -167,6 +215,10 @@ export function challengeIndex(before, after) {
           name: nameOf(after.host),
           avatar: after.host?.avatar ?? "jogador",
           ...(after.host?.frame ? { frame: after.host.frame } : {}),
+          // Construtor de Palavras: o card do desafio mostra a modalidade e abre a tela certa.
+          ...(after.mode === "builder"
+            ? { mode: "builder", preset: after.preset ?? "normal" }
+            : {}),
           at: after.createdAt ?? 0,
         },
       },
@@ -212,6 +264,10 @@ const TEXTS = {
       title: "Partida encerrada",
       body: `Você não jogou em 48 h e a vitória ficou com ${n}.`,
     }),
+    joined: (n) => ({
+      title: `${n} entrou no seu duelo!`,
+      body: "A partida começou. Avisamos quando for a sua vez.",
+    }),
     challenge: (n) => ({
       title: `${n} te desafiou para um duelo!`,
       body: "Toque para aceitar. O desafio vale por 48 h.",
@@ -235,6 +291,15 @@ const TEXTS = {
     seasonGift: () => ({
       title: "Presente de Natal pra você! 🎄",
       body: "Ganhe a moldura Guirlanda de Natal. Toque para abrir.",
+    }),
+    // Resultado do ranking do desafio de ontem (`result`: { rank, size, coins }).
+    dailyRank: (_, r) => ({
+      title: r.coins
+        ? `Você ficou em ${r.rank}º no desafio de ontem! 🏆`
+        : `Você ficou em ${r.rank}º de ${r.size} no desafio de ontem`,
+      body: r.coins
+        ? `+${r.coins} moedas te esperam. O desafio de hoje já começou!`
+        : "O desafio de hoje já começou. Bora subir no ranking?",
     }),
   },
   en: {
@@ -268,6 +333,10 @@ const TEXTS = {
       title: "Match over",
       body: `You didn't play within 48 h, so ${n} took the win.`,
     }),
+    joined: (n) => ({
+      title: `${n} joined your duel!`,
+      body: "The match has started. We'll let you know when it's your turn.",
+    }),
     challenge: (n) => ({
       title: `${n} challenged you to a duel!`,
       body: "Tap to accept. The challenge lasts 48 h.",
@@ -291,6 +360,14 @@ const TEXTS = {
     seasonGift: () => ({
       title: "A Christmas gift for you! 🎄",
       body: "Get the Christmas wreath frame. Tap to open.",
+    }),
+    dailyRank: (_, r) => ({
+      title: r.coins
+        ? `You placed #${r.rank} in yesterday's challenge! 🏆`
+        : `You placed #${r.rank} of ${r.size} in yesterday's challenge`,
+      body: r.coins
+        ? `+${r.coins} coins are waiting. Today's challenge is live!`
+        : "Today's challenge is live. Ready to climb the ranking?",
     }),
   },
   es: {
@@ -328,6 +405,10 @@ const TEXTS = {
       title: "Partida terminada",
       body: `No jugaste en 48 h y la victoria fue para ${n}.`,
     }),
+    joined: (n) => ({
+      title: `¡${n} entró en tu duelo!`,
+      body: "La partida empezó. Te avisamos cuando sea tu turno.",
+    }),
     challenge: (n) => ({
       title: `¡${n} te retó a un duelo!`,
       body: "Toca para aceptar. El reto dura 48 h.",
@@ -352,9 +433,26 @@ const TEXTS = {
       title: "¡Un regalo de Navidad para ti! 🎄",
       body: "Llévate el marco Corona navideña. Toca para abrirlo.",
     }),
+    dailyRank: (_, r) => ({
+      title: r.coins
+        ? `¡Quedaste en el puesto ${r.rank} del desafío de ayer! 🏆`
+        : `Quedaste en el puesto ${r.rank} de ${r.size} en el desafío de ayer`,
+      body: r.coins
+        ? `+${r.coins} monedas te esperan. ¡El desafío de hoy ya empezó!`
+        : "El desafío de hoy ya empezó. ¿Subimos en el ranking?",
+    }),
   },
 };
 /** Título e texto do aviso no idioma do aparelho (o gravado com o token). */
+/**
+ * Imagem grande do aviso (Android, ao expandir), por tipo. Fica no Hosting e vai ao ar com a
+ * atualização ao vivo; enquanto não estiver lá, o aviso sai sem imagem.
+ */
+const NOTICE_IMAGES = {
+  joined: "https://wordquest-online.web.app/art/push/duelo-entrou-v1.jpg",
+};
+export const imageFor = (kind) => NOTICE_IMAGES[kind];
+
 export function messageFor(notice, lang) {
   const t = TEXTS[lang === "en" || lang === "es" ? lang : "pt"];
   return t[notice.kind](notice.rival, notice.result);

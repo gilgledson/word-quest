@@ -1,0 +1,10749 @@
+{
+ "__meta": {
+  "cortes": [
+   0.1833,
+   0.3,
+   0.4367,
+   0.6333
+  ],
+  "pesos": {
+   "freq": 0.4,
+   "nivel": 0.3,
+   "complexidade": 0.2,
+   "comprimento": 0.1
+  },
+  "obs": [
+   "SUB: pista \"Abaixo de\" — é prefixo, não palavra autônoma",
+   "TRANCA: tipo antigo \"corpo\" errado (é trinco da porta) → home",
+   "LEGAL: pista usa sentido jurídico (\"Permitido pela lei\"); crianças conhecem mais como gíria \"bacana\"",
+   "AMANTE: pista \"Quem ama\", mas no uso corrente AMANTE sugere relação extraconjugal; inadequada para jogo família, sugerir trocar",
+   "ESCONDE: pista \"Ninguém me acha\" é ambígua (verbo flexionado vs. esconde-esconde); sugerir pista \"Oculta\" ou trocar",
+   "ROCA: na pista \"Lavoura\" é ROÇA (sem cedilha no tabuleiro); ROCA também é instrumento de fiar, pista ok",
+   "ROMA: pista \"Fruta de grãos\" = ROMÃ; sem til vira a cidade Roma, pode confundir",
+   "ARROZES: plural raro de arroz, pouco natural",
+   "SET: palavra inglesa (pista \"Etapa do vôlei\")",
+   "VI: numeral romano, não é palavra comum",
+   "TACO: tipo antigo comida (taco mexicano) corrigido para sports pela pista \"Pau da sinuca\"",
+   "ATOA: grafia correta é 'à toa' (duas palavras); pista 'Sem valor' ok, mas palavra junta pode confundir",
+   "COCAR: pista 'Unha na pele' indica COÇAR (verbo), não COCAR (adorno indígena); classificado como ação",
+   "CANCER: 'Doença grave' é tema pesado para jogo família; considerar remover",
+   "EH: interjeição de grafia incomum ('é', 'eh'); pouco natural como palavra do jogo",
+   "BE / GE: nomes de letras, frágeis como palavras de jogo",
+   "MACA: pista 'Fruta de Adão' = MAÇÃ (não maca de hospital)",
+   "TENIS: tipo antigo 'casa' com pista 'Usa raquete' = esporte; corrigido para sports",
+   "ALGEMA: tipo antigo 'casa' errado (objeto policial); corrigido para objects",
+   "SUMULA: termo técnico do futebol (súmula do árbitro), difícil para nível fácil",
+   "JAGUAR: no Brasil o comum é ONÇA; JAGUAR é mais usado como nome da marca de carro"
+  ]
+ },
+ "words": {
+  "ABA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "ABACATE": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ABACAXI": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ABAFO": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.5833
+  },
+  "ABAJUR": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "ABC": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "sigla",
+   "s": 0.15
+  },
+  "ABDOME": {
+   "c": "body",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "ABELHAS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "ABERTO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ABISMO": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "ABOBORA": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ABRACAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "ABRACO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ABRIDOR": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "ABRIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "ABUTRE": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "ACAMPAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "ACARA": {
+   "c": "animals",
+   "r": 4,
+   "f": 1,
+   "x": 2,
+   "m": "regional",
+   "s": 0.6833
+  },
+  "ACARO": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "ACEITAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "ACELGA": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.35
+  },
+  "ACENAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ACENDER": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ACERTO": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ACHAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "ACNE": {
+   "c": "body",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "ACOES": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1033
+  },
+  "ACORDAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "ACORDO": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.25
+  },
+  "ACUCAR": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ADEGA": {
+   "c": "home",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "ADEPTO": {
+   "c": "feelings",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "ADESIVO": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ADEUS": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "ADIANTE": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "ADMIRAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "ADULTO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "AEREO": {
+   "c": "places",
+   "r": 3,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.4833
+  },
+  "AGACHAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "AGIL": {
+   "c": "feelings",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "AGIR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "AGORA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "AGRADAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "AGRIAO": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.35
+  },
+  "AGUA": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "AGUDO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "AGULHA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "AH": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "AI": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "AINDA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "AIS": {
+   "c": "culture",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.57
+  },
+  "ALA": {
+   "c": "places",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.35
+  },
+  "ALADO": {
+   "c": "animals",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.6833
+  },
+  "ALAGAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ALAMEDA": {
+   "c": "places",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5667
+  },
+  "ALARME": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "ALBUM": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "ALCE": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.3167
+  },
+  "ALDEIA": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ALERGIA": {
+   "c": "body",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "ALERTA": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ALFACE": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "ALGA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "ALGEMA": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "ALHOS": {
+   "c": "food",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "ALI": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "ALICATE": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "ALIVIO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ALMA": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3167
+  },
+  "ALTAR": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "ALTO": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "ALTURA": {
+   "c": "science",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "ALUNA": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "ALUNO": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "ALVARA": {
+   "c": "jobs",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.75
+  },
+  "ALVO": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.3667
+  },
+  "AMA": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.02
+  },
+  "AMADOR": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.35
+  },
+  "AMANTE": {
+   "c": "feelings",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "estranha",
+   "s": 0.45
+  },
+  "AMAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "AMARELO": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "AMARGO": {
+   "c": "food",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "AMEACA": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.35
+  },
+  "AMIGA": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "AMIGO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "AMIGOS": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.03
+  },
+  "AMIZADE": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.1167
+  },
+  "AMOR": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0667
+  },
+  "AMULETO": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "ANAO": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "ANCORA": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "ANDAIME": {
+   "c": "jobs",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.6167
+  },
+  "ANDAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "ANEL": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "ANELAR": {
+   "c": "body",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "ANFORA": {
+   "c": "objects",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.75
+  },
+  "ANIMAIS": {
+   "c": "animals",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0133
+  },
+  "ANIMAL": {
+   "c": "animals",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ANIS": {
+   "c": "food",
+   "r": 3,
+   "f": 1,
+   "x": 2,
+   "m": "",
+   "s": 0.6167
+  },
+  "ANO": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "ANTENA": {
+   "c": "objects",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ANTES": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "ANTIGO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "ANTIGOS": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1367
+  },
+  "AO": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "APELIDO": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "APENAS": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.1
+  },
+  "APERTO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "APESAR": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.25
+  },
+  "APITAR": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "APITO": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "APOGEU": {
+   "c": "science",
+   "r": 3,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.6
+  },
+  "APOIAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "APOSTA": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "APOSTAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "AR": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "ARADO": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "ARAME": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "ARANHA": {
+   "c": "animals",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ARARA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "ARARAS": {
+   "c": "animals",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.17
+  },
+  "ARAUTO": {
+   "c": "culture",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.75
+  },
+  "ARCA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "ARCO": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "AREA": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "AREIA": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "ARENA": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "ARGOLA": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "ARIDO": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.5833
+  },
+  "ARMADOR": {
+   "c": "sports",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4667
+  },
+  "ARMARIO": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ARO": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "AROEIRA": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5667
+  },
+  "AROMA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "ARREIO": {
+   "c": "animals",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.7
+  },
+  "ARROZAL": {
+   "c": "food",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5667
+  },
+  "ARROZES": {
+   "c": "food",
+   "r": 3,
+   "f": 1,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.4367
+  },
+  "ARRUMAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "ARTE": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0667
+  },
+  "ARTELHO": {
+   "c": "body",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.5667
+  },
+  "ARTESAO": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "ARTIGO": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.35
+  },
+  "ARTISTA": {
+   "c": "jobs",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "ARVORE": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ARVORES": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0133
+  },
+  "AS": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "ASA": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "ASAS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0367
+  },
+  "ASSADO": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "ASSAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "ASSINAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "ASTRO": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "ATA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4
+  },
+  "ATACAR": {
+   "c": "sports",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "ATALHO": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ATE": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "ATENDER": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "ATITUDE": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.2667
+  },
+  "ATLAS": {
+   "c": "school",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "ATLETA": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "ATO": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3
+  },
+  "ATOA": {
+   "c": "feelings",
+   "r": 3,
+   "f": 3,
+   "x": 2,
+   "m": "estranha",
+   "s": 0.5667
+  },
+  "ATOL": {
+   "c": "nature",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.8167
+  },
+  "ATOR": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "ATRAIR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ATRASO": {
+   "c": "science",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "ATUM": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "AUGE": {
+   "c": "science",
+   "r": 3,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.6167
+  },
+  "AULA": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "AULAS": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0467
+  },
+  "AURA": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4167
+  },
+  "AURORA": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "AVAL": {
+   "c": "jobs",
+   "r": 4,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.7667
+  },
+  "AVAREZA": {
+   "c": "feelings",
+   "r": 3,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.5167
+  },
+  "AVE": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "AVEIA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "AVENCA": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.55
+  },
+  "AVENIDA": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "AVES": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0367
+  },
+  "AVIADOR": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "AVIAO": {
+   "c": "objects",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "AVIARIO": {
+   "c": "animals",
+   "r": 4,
+   "f": 1,
+   "x": 2,
+   "m": "",
+   "s": 0.6667
+  },
+  "AVISAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "AVISO": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "AZALEIA": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "AZEITE": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "BABA": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "BABADO": {
+   "c": "home",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "BACIAS": {
+   "c": "home",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.17
+  },
+  "BAGAGEM": {
+   "c": "objects",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "BAIA": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "BAIRRO": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "BALANCO": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "BALAO": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "BALAS": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0467
+  },
+  "BALE": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "BALEIA": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "BAMBUS": {
+   "c": "nature",
+   "r": 1,
+   "f": 2,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.27
+  },
+  "BANANA": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "BANANAS": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0133
+  },
+  "BANCO": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "BAR": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "BARATA": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "BARATO": {
+   "c": "jobs",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "BARRA": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "regional",
+   "s": 0.4333
+  },
+  "BARRO": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "BASE": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "BATATA": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "BATENTE": {
+   "c": "home",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "BATER": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "BATOM": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "BE": {
+   "c": "school",
+   "r": 0,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.65,
+   "nota": "rebaixada à mão (nome de letra)"
+  },
+  "BEBER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "BECA": {
+   "c": "school",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "BEIRA": {
+   "c": "places",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "BEIRAL": {
+   "c": "home",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.55
+  },
+  "BELDADE": {
+   "c": "feelings",
+   "r": 4,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.7667
+  },
+  "BELO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "BEM": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "BILHAR": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "BILHETE": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "BIP": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.3
+  },
+  "BIS": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "BIT": {
+   "c": "science",
+   "r": 4,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.75
+  },
+  "BOA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.35
+  },
+  "BOCA": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "BODE": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "BOI": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "BOLA": {
+   "c": "sports",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "BOLETIM": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "BOLOS": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0467
+  },
+  "BOLSA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "BOM": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "BOMBOM": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "BONSAI": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "BOVINO": {
+   "c": "animals",
+   "r": 4,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.75
+  },
+  "BRACADA": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "BRACOS": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.03
+  },
+  "BRAVA": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "BURRO": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CABELO": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "CABELOS": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0133
+  },
+  "CABIDES": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1867
+  },
+  "CABINE": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "CABRA": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CACAPA": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "CACAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "CACAU": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "CACTO": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "CAFE": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "CAIPIRA": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "regional",
+   "s": 0.3667
+  },
+  "CAIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "CAIS": {
+   "c": "places",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "CAIXOTE": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "CAL": {
+   "c": "objects",
+   "r": 4,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.7
+  },
+  "CALA": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0367
+  },
+  "CALCADA": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "CALDA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "CALMA": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "CALO": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "CALOR": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "CAMA": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "CAMARAO": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "CAMAS": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "CAMELO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "CAMERA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "CAMISA": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "CAMISAS": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "CAMPINA": {
+   "c": "nature",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.7167
+  },
+  "CANA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "CANAL": {
+   "c": "objects",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "CANCER": {
+   "c": "body",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "estranha",
+   "s": 0.35
+  },
+  "CANECA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "CANECAS": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "CANELA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "CANETAS": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "CANHOTO": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "CANO": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "CANSAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "CANTAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "CANTO": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CAO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2
+  },
+  "CAPA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "CAPACHO": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "CAPAS": {
+   "c": "home",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "CAPIM": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "CAPRINO": {
+   "c": "animals",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.7167
+  },
+  "CARA": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "CARACOL": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "CARATE": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "CARECA": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "CARIE": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "CARIMBO": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "CARO": {
+   "c": "jobs",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "CARONA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "CARROCA": {
+   "c": "objects",
+   "r": 3,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.4667
+  },
+  "CARROS": {
+   "c": "objects",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.03
+  },
+  "CARTA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CARTAS": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "CASA": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "CASACO": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "CASACOS": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "CASADO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "CASAL": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CASAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CASARAO": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "CASAS": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0467
+  },
+  "CASCATA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "CASEBRE": {
+   "c": "home",
+   "r": 4,
+   "f": 1,
+   "x": 2,
+   "m": "",
+   "s": 0.6667
+  },
+  "CASOS": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1033
+  },
+  "CASPA": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "CATARRO": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "CAUDA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "CAUSO": {
+   "c": "culture",
+   "r": 4,
+   "f": 2,
+   "x": 2,
+   "m": "regional",
+   "s": 0.7333
+  },
+  "CAUTELA": {
+   "c": "feelings",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.6167
+  },
+  "CAVALO": {
+   "c": "animals",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "CAVALOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "CAVAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "CAVIAR": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "CE": {
+   "c": "school",
+   "r": 0,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.65,
+   "nota": "rebaixada à mão (nome de letra)"
+  },
+  "CEBOLA": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "CEDO": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "CEGO": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "CELA": {
+   "c": "places",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "CEM": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "CENTRAL": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "CEREAL": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "CETRO": {
+   "c": "culture",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.5833
+  },
+  "CEU": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "CHA": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "CHAMADA": {
+   "c": "school",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "CHAMAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "CHAMINE": {
+   "c": "home",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "CHAVES": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "CHEFE": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CIMA": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "CINZA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CIRANDA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "CIRCULO": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "CIUMES": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "CLARA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CLARO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "CLAVA": {
+   "c": "sports",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.6833
+  },
+  "CLUBE": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "COADOR": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "COALA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "COAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "COCADA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "COCAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "COCO": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "COCOS": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "COISA": {
+   "c": "objects",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "COLA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "COLAGEM": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "COLAR": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "COLARES": {
+   "c": "home",
+   "r": 2,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.3367
+  },
+  "COLETE": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "COLIRIO": {
+   "c": "body",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "COLMEIA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "COLO": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "COLOCAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "COLORIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "COM": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "COMBO": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "COMECAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "COMER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "COMODAS": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1867
+  },
+  "COMPOTA": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "COMPRAS": {
+   "c": "jobs",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "CONTAR": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "CONTATO": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "COPA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "COPAS": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "COR": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "CORACAO": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "CORAGEM": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "CORAL": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "CORDA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "CORDAS": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "CORIZA": {
+   "c": "body",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "COROA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "CORPO": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "CORRER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "CORRIDA": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "CORTADA": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "CORTAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "CORVO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "COSTA": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "COSTAS": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "COURO": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "COUVES": {
+   "c": "food",
+   "r": 1,
+   "f": 2,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.27
+  },
+  "COXA": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "CRATERA": {
+   "c": "nature",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "CRAVO": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.3333
+  },
+  "CRER": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3167
+  },
+  "CRESCER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "CRIANCA": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "CRISTA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "CRU": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2
+  },
+  "CUPIM": {
+   "c": "animals",
+   "r": 2,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.3833
+  },
+  "CURA": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "DA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DADO": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "DADOS": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "DAMA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "DANCA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "DANCAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "DAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DAS": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DATA": {
+   "c": "science",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "DE": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DECIDIR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "DECORAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "DEDAL": {
+   "c": "home",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "DEDO": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "DEDOS": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0467
+  },
+  "DEGRAUS": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1867
+  },
+  "DEMORAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "DENDE": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "DENTE": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "DEZ": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DIA": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DIARIO": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "DICA": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "DIGNO": {
+   "c": "feelings",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.5833
+  },
+  "DITADO": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "DO": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DOA": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.42
+  },
+  "DOCEIRA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "DOER": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "DOM": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3
+  },
+  "DONA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "DOR": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DOS": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "DOSE": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "DOURADO": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "DRAGA": {
+   "c": "objects",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.8833
+  },
+  "DUELO": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "DUNA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "DUNAS": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.2033
+  },
+  "DUO": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.35
+  },
+  "DURO": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "ECO": {
+   "c": "science",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "EDITORA": {
+   "c": "jobs",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4667
+  },
+  "EDREDOM": {
+   "c": "home",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "EDUCADO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "EFEMERO": {
+   "c": "feelings",
+   "r": 4,
+   "f": 1,
+   "x": 5,
+   "m": "",
+   "s": 0.8167
+  },
+  "EH": {
+   "c": "culture",
+   "r": 3,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.55
+  },
+  "EI": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "ELA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "ELE": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "ELITE": {
+   "c": "feelings",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "ELIXIR": {
+   "c": "culture",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "ELMO": {
+   "c": "objects",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.8167
+  },
+  "ELO": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.35
+  },
+  "ELOGIO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ELOS": {
+   "c": "objects",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.4367
+  },
+  "EM": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "EMA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.35
+  },
+  "EMBALAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "EMBLEMA": {
+   "c": "culture",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.6167
+  },
+  "EMENDA": {
+   "c": "school",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "EMPADA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "EMPATAR": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "EMPATE": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "EMPRESA": {
+   "c": "jobs",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "ENGOLIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ENIGMA": {
+   "c": "culture",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "ENSINAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ENTRAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ENXOVAL": {
+   "c": "home",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5667
+  },
+  "EPOCA": {
+   "c": "science",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.2333
+  },
+  "ERA": {
+   "c": "science",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3
+  },
+  "ERMO": {
+   "c": "places",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.8667
+  },
+  "EROSAO": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.5
+  },
+  "ERRO": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "ERROS": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1033
+  },
+  "ERVA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "ERVAS": {
+   "c": "nature",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "ESCADAS": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "ESCALAR": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "ESCAMA": {
+   "c": "animals",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ESCAPAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ESCOLA": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ESCOLHA": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "ESCONDE": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "ESCOVAS": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "ESCURO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "ESFERA": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ESGRIMA": {
+   "c": "sports",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4667
+  },
+  "ESMALTE": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "ESPERA": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "ESPERAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "ESPETO": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "ESPOSA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "ESPUMA": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "ESTADO": {
+   "c": "places",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "ESTANTE": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ESTREIA": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "ESTUDAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "ETAPA": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "ETEREO": {
+   "c": "feelings",
+   "r": 4,
+   "f": 1,
+   "x": 5,
+   "m": "",
+   "s": 0.8
+  },
+  "ETICO": {
+   "c": "feelings",
+   "r": 4,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.6333
+  },
+  "EU": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "EVITAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "EVOLUIR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3667
+  },
+  "EX": {
+   "c": "home",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "regional",
+   "s": 0.3
+  },
+  "EXAME": {
+   "c": "body",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "EXILIO": {
+   "c": "places",
+   "r": 3,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.6
+  },
+  "EXITO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3333
+  },
+  "EXTRA": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "FA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "FABRICA": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "FABULA": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "FACA": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "FACIL": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "FADA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "FADO": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4167
+  },
+  "FALA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0667
+  },
+  "FALAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "FALCAO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "FARAO": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "FARDA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "FAROFA": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "FASE": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "FATIAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.35
+  },
+  "FATO": {
+   "c": "science",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3167
+  },
+  "FAVELA": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "FAZ": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "FE": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.2
+  },
+  "FERA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "FERRAO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "FIGO": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "FILA": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "FIM": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "FITAS": {
+   "c": "objects",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "FLORA": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "FOCA": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "FOCAS": {
+   "c": "animals",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "FOGOS": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "FORMAS": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.12
+  },
+  "FOTOS": {
+   "c": "objects",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0467
+  },
+  "FUBA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "FUI": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "FUMACA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "GADO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "GAIVOTA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "GALA": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4167
+  },
+  "GALETO": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.35
+  },
+  "GALHADA": {
+   "c": "animals",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.7167
+  },
+  "GALHO": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "GALOPAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "GALOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "GANSOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.17
+  },
+  "GARAGEM": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "GARCOM": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "GARI": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "GAS": {
+   "c": "science",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.15
+  },
+  "GATO": {
+   "c": "animals",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "GAZE": {
+   "c": "body",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "GE": {
+   "c": "school",
+   "r": 0,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.65,
+   "nota": "rebaixada à mão (nome de letra)"
+  },
+  "GEL": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2
+  },
+  "GEMEO": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "GENE": {
+   "c": "science",
+   "r": 3,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.4667
+  },
+  "GENTIL": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "GERAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3333
+  },
+  "GIRAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "GIZ": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2
+  },
+  "GLACIAL": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4667
+  },
+  "GLOBO": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "GOL": {
+   "c": "sports",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "GOLE": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "GOSTAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "GOTAS": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "GRACA": {
+   "c": "feelings",
+   "r": 3,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.4833
+  },
+  "GRAFICA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "GRAMA": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "GRAO": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "GRASNAR": {
+   "c": "actions",
+   "r": 4,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.7667
+  },
+  "GRAU": {
+   "c": "science",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "GRAVAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "GRAVURA": {
+   "c": "culture",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.6167
+  },
+  "GRELHAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "GRIFO": {
+   "c": "culture",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.5333
+  },
+  "GUARANA": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "GUDE": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "GUIA": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "HALTER": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "HEM": {
+   "c": "culture",
+   "r": 3,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.5
+  },
+  "HOMEM": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "HORTELA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "HUMANO": {
+   "c": "body",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "IA": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "IATE": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "ICAR": {
+   "c": "actions",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.8167
+  },
+  "ICONE": {
+   "c": "culture",
+   "r": 3,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.4833
+  },
+  "IDA": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "IDADE": {
+   "c": "science",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "IDEAL": {
+   "c": "feelings",
+   "r": 3,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.4833
+  },
+  "IDEIA": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "IDIOMA": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "IDOLO": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "IGUAL": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "IGUANA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.35
+  },
+  "ILEGAL": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.35
+  },
+  "ILHAS": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "ILHOTA": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "ILHOTAS": {
+   "c": "nature",
+   "r": 3,
+   "f": 1,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.4367
+  },
+  "IMA": {
+   "c": "science",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "IMAGEM": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "IMAGENS": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1367
+  },
+  "IMAGINE": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1367
+  },
+  "IMENSO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "IMPEDIR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "IMPERIO": {
+   "c": "places",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4667
+  },
+  "INDICAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "INDIO": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "INICIAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "INUTIL": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "IOIO": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "IR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "IRA": {
+   "c": "feelings",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4
+  },
+  "IRRIGAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "ISCA": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "ISOLADO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "ISOPOR": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "JA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "JACARE": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "JAGUAR": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "JAVALI": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.35
+  },
+  "JOGADA": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "JOGO": {
+   "c": "sports",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "JOVEM": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "LA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "LABUTA": {
+   "c": "jobs",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.55
+  },
+  "LACAIO": {
+   "c": "jobs",
+   "r": 4,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.7
+  },
+  "LACO": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "LADO": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "LADOS": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1033
+  },
+  "LAGOA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "LAGRIMA": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "LAMA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "LAMACAL": {
+   "c": "nature",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5667
+  },
+  "LAMINA": {
+   "c": "objects",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.55
+  },
+  "LAMURIA": {
+   "c": "feelings",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.7667
+  },
+  "LAPIS": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "LAR": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "LAREIRA": {
+   "c": "home",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "LARGADA": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "LARGO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "LARVA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "LAS": {
+   "c": "animals",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.57
+  },
+  "LASANHA": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "LASCA": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "LASER": {
+   "c": "science",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3333
+  },
+  "LATAO": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "LATERAL": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "LATIDO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "LATIR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "LAVA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "LEAL": {
+   "c": "feelings",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "LEGAL": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "LEGENDA": {
+   "c": "culture",
+   "r": 3,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.6167
+  },
+  "LEI": {
+   "c": "jobs",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.2
+  },
+  "LEIS": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 3,
+   "m": "flexao",
+   "s": 0.2367
+  },
+  "LEITE": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "LEITO": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "LEITOR": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "LEITURA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "LEMA": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4167
+  },
+  "LENCOL": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "LENCOS": {
+   "c": "home",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.17
+  },
+  "LEOES": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "LER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "LETRA": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "LEU": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.02
+  },
+  "LEVAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "LHAMA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "LI": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.02
+  },
+  "LIDAR": {
+   "c": "actions",
+   "r": 3,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.4833
+  },
+  "LIDER": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "LIGEIRO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "LILAS": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "LIMA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "LIMITE": {
+   "c": "places",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "LIMPAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "LIMPEZA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "LINCE": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "LINHACA": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "LIRIO": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "LISO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "LISTA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "LITORAL": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "LIVRES": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.12
+  },
+  "LOBA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "LOBOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "LOCAIS": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.12
+  },
+  "LOCAL": {
+   "c": "places",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "LOCUTOR": {
+   "c": "jobs",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "LONTRA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.35
+  },
+  "LUA": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "LUAS": {
+   "c": "nature",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1367
+  },
+  "LULA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "LUTA": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "LUTADOR": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "LUVA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "LUVAS": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "LUZ": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MACA": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "MACACO": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "MACACOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "MACAS": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "MAE": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MAES": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0633
+  },
+  "MAGO": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "MAIO": {
+   "c": "science",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "MAIORES": {
+   "c": "science",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1367
+  },
+  "MAIS": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "MAL": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.2
+  },
+  "MALA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "MALAS": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "MALETA": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.35
+  },
+  "MAMAO": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "MANADA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "MANEIRA": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "MANGAS": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "MANSAO": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "MANTER": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "MANTO": {
+   "c": "home",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "MAO": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MAOS": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0633
+  },
+  "MAPA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "MAR": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MARCA": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "MARCAR": {
+   "c": "sports",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "MARCO": {
+   "c": "places",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "MARE": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "MARES": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.2033
+  },
+  "MARMITA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "MARMORE": {
+   "c": "objects",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5667
+  },
+  "MARRETA": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "MAS": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "MASCARA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "MATA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "MATE": {
+   "c": "food",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "regional",
+   "s": 0.3167
+  },
+  "MAU": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "ME": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "MEDALHA": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "MEDICA": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "MEDIDA": {
+   "c": "science",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "MEDITAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3667
+  },
+  "MEDULA": {
+   "c": "body",
+   "r": 3,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.5
+  },
+  "MEIA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "MEL": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MENOS": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "MENTA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "MES": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MESA": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "MESAS": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0467
+  },
+  "META": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "METAL": {
+   "c": "objects",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "METRO": {
+   "c": "science",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "MEU": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MI": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "MICO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "MIL": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MILITAR": {
+   "c": "jobs",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "MIM": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "MINA": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "MINERIO": {
+   "c": "science",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4667
+  },
+  "MINUTOS": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0133
+  },
+  "MIOLO": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "MIRA": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "MIRAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "MISTO": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "MODA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "MOEDA": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "MOELA": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "MOER": {
+   "c": "actions",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5167
+  },
+  "MOLA": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "MOLE": {
+   "c": "science",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "MORA": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0367
+  },
+  "MORAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "MORDER": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "MORRO": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "MORROS": {
+   "c": "nature",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.17
+  },
+  "MORSA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "MOTOR": {
+   "c": "objects",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "MOVER": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "MUDA": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "MULA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "MUNDO": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "MURAL": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "MURALHA": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "MURO": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "MUSGO": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "NA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "NADA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0667
+  },
+  "NADADOR": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "NADAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "NAO": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "NARINA": {
+   "c": "body",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "NASAL": {
+   "c": "body",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.5833
+  },
+  "NASCER": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "NATACAO": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "NATAL": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "NATURAL": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "NAVE": {
+   "c": "places",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4167
+  },
+  "NAVEGAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "NAVIO": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "NERVOS": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 3,
+   "m": "flexao",
+   "s": 0.27
+  },
+  "NEVOA": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "NINAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "NO": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "NOITE": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "NOIVO": {
+   "c": "home",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "NOMADE": {
+   "c": "feelings",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "NORA": {
+   "c": "home",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "NORMAL": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.1
+  },
+  "NOS": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "NOTA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "NOTAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "NOTICIA": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "NOVATO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "NOZ": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2
+  },
+  "OASIS": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "OBA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "OBRA": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "OBRIGAR": {
+   "c": "actions",
+   "r": 3,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.4667
+  },
+  "OBTER": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3333
+  },
+  "OCA": {
+   "c": "places",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.35
+  },
+  "OCASO": {
+   "c": "nature",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.7333
+  },
+  "OCEANO": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "OCULAR": {
+   "c": "body",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "OCULOS": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "OCUPAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "ODE": {
+   "c": "culture",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.85
+  },
+  "ODIAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "OFERTA": {
+   "c": "jobs",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "OGRO": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "OH": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "OI": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "OITO": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "OLA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "OLE": {
+   "c": "sports",
+   "r": 3,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.55
+  },
+  "OLEIRO": {
+   "c": "jobs",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.55
+  },
+  "OLEO": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "OLFATO": {
+   "c": "body",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.6
+  },
+  "OLHEIRA": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "OLHOS": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0467
+  },
+  "OLIVA": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.3333
+  },
+  "OMBRO": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "OMELETE": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "ONDA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "ONDAS": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "ONTEM": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "OPACO": {
+   "c": "science",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.5833
+  },
+  "OPCOES": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.12
+  },
+  "OPERA": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "ORA": {
+   "c": "culture",
+   "r": 3,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.6
+  },
+  "ORACULO": {
+   "c": "culture",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.7667
+  },
+  "ORAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "ORCA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "OREGANO": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "ORELHA": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "ORGAO": {
+   "c": "body",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3333
+  },
+  "ORGAOS": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.22
+  },
+  "ORIGAMI": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "ORIGEM": {
+   "c": "science",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.35
+  },
+  "ORLA": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "OS": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "OSCILAR": {
+   "c": "actions",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4667
+  },
+  "OSSO": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "OSSOS": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "OSTRA": {
+   "c": "animals",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.4333
+  },
+  "OSTRAS": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.32
+  },
+  "OU": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "OURICO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "OURO": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "OUVIDOS": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "OVAL": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "OVELHAS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "OVO": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "OVOS": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0633
+  },
+  "PA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "PACOCA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "PAES": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0633
+  },
+  "PAGA": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "PAGAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PAGO": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "PAGODE": {
+   "c": "culture",
+   "r": 3,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.45
+  },
+  "PAI": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "PAIS": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0667
+  },
+  "PALACIO": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "PALADAR": {
+   "c": "body",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "PALAVRA": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "PALCO": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "PALHACO": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "PALMA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "PALMAS": {
+   "c": "nature",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.17
+  },
+  "PAO": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "PAPA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "PAPAI": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PAPEIS": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "PAPEL": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PAPELAO": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "PAPIRO": {
+   "c": "culture",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.55
+  },
+  "PAR": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "PARA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "PARADA": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "PARAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PARDAL": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "PARE": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0367
+  },
+  "PAREDES": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "PARTE": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "PASSAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "PASTA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "PASTEL": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "PASTO": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "PASTORA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "PATE": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "PATELA": {
+   "c": "body",
+   "r": 3,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.6
+  },
+  "PATIM": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "PATO": {
+   "c": "animals",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "PATRAO": {
+   "c": "jobs",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "PAZ": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.15
+  },
+  "PE": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "PECA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "PEDACO": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "PEDAL": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "PEDALAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "PEDIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PEGAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PELAGEM": {
+   "c": "animals",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5667
+  },
+  "PELE": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "PELO": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "PELOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "PELUCIA": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "PENA": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "PENAS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "PENSAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.1
+  },
+  "PERA": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "PERDER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "PERUS": {
+   "c": "animals",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "PES": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.02
+  },
+  "PESCA": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "PETALA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "PETALAS": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1867
+  },
+  "PETECA": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "PETICAO": {
+   "c": "culture",
+   "r": 3,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.6167
+  },
+  "PI": {
+   "c": "science",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3
+  },
+  "PIA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "PIADA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "PIAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "PIAS": {
+   "c": "home",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1367
+  },
+  "PICO": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "PIPA": {
+   "c": "sports",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "PIRATA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "PISCADA": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "PISCINA": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "PISO": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "PISTA": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "PLACAS": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "PLAINA": {
+   "c": "jobs",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.55
+  },
+  "PLANO": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "PLANTAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "PLATEIA": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "PLUMA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "POBRE": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "POCA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "PODER": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "POEMA": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "POETA": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "POLO": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "POMAR": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "POP": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "PORCOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "PORTAL": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "PRACA": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PRAGA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "PRAIA": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PRATA": {
+   "c": "nature",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "PRAZO": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "PRECISO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "PREMIO": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "PROEZA": {
+   "c": "feelings",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.6
+  },
+  "PROSA": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "PROVAS": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.03
+  },
+  "PUF": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2
+  },
+  "PULAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "PULO": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "PUXAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "QUERER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "RA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2
+  },
+  "RABISCO": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "RABO": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "RADAR": {
+   "c": "objects",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3333
+  },
+  "RAIO": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "RAIOS": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "RAIVA": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "RAIZ": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "RALADOR": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "RALI": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "RALO": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "RALOS": {
+   "c": "home",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "RAMO": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "RAMOS": {
+   "c": "nature",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "RAMPA": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "RAPAZ": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "RAPEL": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "RAPOSA": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "RARO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "RASO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "RASTRO": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "RATOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "RAZAO": {
+   "c": "science",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.2333
+  },
+  "RAZOES": {
+   "c": "science",
+   "r": 1,
+   "f": 3,
+   "x": 3,
+   "m": "flexao",
+   "s": 0.27
+  },
+  "RE": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "REAL": {
+   "c": "jobs",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "REBOTE": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "RECADO": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "RECORDE": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "REDE": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "REGADOR": {
+   "c": "home",
+   "r": 3,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.5167
+  },
+  "REGAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "REGATA": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "REGRA": {
+   "c": "school",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "REGRAS": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.12
+  },
+  "REI": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "REINO": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "REITOR": {
+   "c": "jobs",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "RELAXAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "RELAXE": {
+   "c": "actions",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.17
+  },
+  "REMADA": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "REMADOR": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "REMAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "REMO": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "RENA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "REPARAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "REPARO": {
+   "c": "jobs",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "RESERVA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "RESGATE": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "RESPIRO": {
+   "c": "body",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "RETA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "REU": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4
+  },
+  "REVISTA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "REZAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "RI": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.02
+  },
+  "RIA": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.32
+  },
+  "RICO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "RIM": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "RIMA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "RINS": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "RIO": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "RIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "RISADA": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "RISCO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "RIVAL": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "ROBO": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "ROCA": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.3667
+  },
+  "ROCEIRO": {
+   "c": "jobs",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "regional",
+   "s": 0.4667
+  },
+  "RODA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "RODAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "RODO": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "ROER": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "ROLDANA": {
+   "c": "objects",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.6167
+  },
+  "ROLETA": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "ROLHA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "ROLO": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "ROMA": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.3167
+  },
+  "ROMARIA": {
+   "c": "culture",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4667
+  },
+  "RONDA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "ROSA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "ROSEIRA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "ROSTO": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "ROTINA": {
+   "c": "science",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "ROUPAS": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.03
+  },
+  "RUA": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "RUAS": {
+   "c": "places",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0633
+  },
+  "RUBI": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "RUMO": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "RUNA": {
+   "c": "culture",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.5167
+  },
+  "SABER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "SACADA": {
+   "c": "home",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "SACADAS": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.2367
+  },
+  "SACAR": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "SACO": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "SACOLA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "SAI": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.02
+  },
+  "SAIA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "SAIDA": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "SAIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "SAL": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "SALA": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "SALADAS": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "SALAME": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "SALAMES": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.3367
+  },
+  "SALAO": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "SALARIO": {
+   "c": "jobs",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "SALAS": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "SALGADO": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "SALSA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "SALTAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "SALTO": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "SALVAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "SAMURAI": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "SANAR": {
+   "c": "actions",
+   "r": 4,
+   "f": 2,
+   "x": 4,
+   "m": "",
+   "s": 0.7833
+  },
+  "SANFONA": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "SAO": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.15
+  },
+  "SAPATO": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "SAPATOS": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0133
+  },
+  "SAPOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "SARAR": {
+   "c": "body",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "SARDA": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "SAVANA": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "SAVANAS": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.3367
+  },
+  "SAX": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.35
+  },
+  "SE": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "SECO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "SECRETA": {
+   "c": "feelings",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "SEDA": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "SEDE": {
+   "c": "body",
+   "r": 1,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "SEGURAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "SEI": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "SELA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "SELIM": {
+   "c": "sports",
+   "r": 3,
+   "f": 1,
+   "x": 2,
+   "m": "",
+   "s": 0.4833
+  },
+  "SELO": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "SEM": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "SEMANA": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "SENADOR": {
+   "c": "jobs",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3667
+  },
+  "SENTAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "SEPARAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2167
+  },
+  "SERAFIM": {
+   "c": "culture",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.7667
+  },
+  "SEREIA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "SERES": {
+   "c": "science",
+   "r": 1,
+   "f": 3,
+   "x": 3,
+   "m": "flexao",
+   "s": 0.2533
+  },
+  "SERIEMA": {
+   "c": "animals",
+   "r": 4,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.7667
+  },
+  "SERRA": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "SERRAS": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.22
+  },
+  "SERROTE": {
+   "c": "jobs",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "SERTAO": {
+   "c": "places",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "SERVICO": {
+   "c": "jobs",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.1167
+  },
+  "SERVIR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "SESSAO": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "SET": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.35
+  },
+  "SETOR": {
+   "c": "jobs",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3333
+  },
+  "SEU": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "SI": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "SILABA": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "SIM": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "SINA": {
+   "c": "culture",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.8667
+  },
+  "SINAL": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "SINUCA": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "SIRENE": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "SIRI": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "SITE": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "SOA": {
+   "c": "actions",
+   "r": 3,
+   "f": 3,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.47
+  },
+  "SOAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "SOB": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "SOBRA": {
+   "c": "objects",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "SOCIAL": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 3,
+   "m": "",
+   "s": 0.25
+  },
+  "SODA": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "SOFAS": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "SOL": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "SOLAR": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "SOLDA": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "SOLO": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "SOLOS": {
+   "c": "nature",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.3033
+  },
+  "SOLUCAR": {
+   "c": "body",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4167
+  },
+  "SOM": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "SOMA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "SOMAR": {
+   "c": "school",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "SOMBRA": {
+   "c": "nature",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "SONECA": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "SOPA": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "SOPAS": {
+   "c": "food",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "SORO": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "SORRIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "SORRISO": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0667
+  },
+  "SORTE": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0833
+  },
+  "SOS": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "sigla",
+   "s": 0.25
+  },
+  "SOU": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "SUAR": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "SUB": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "estranha",
+   "s": 0.4
+  },
+  "SUL": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.15
+  },
+  "SUMULA": {
+   "c": "sports",
+   "r": 3,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.6
+  },
+  "SUOR": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "SUPERAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "TA": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "regional",
+   "s": 0.05
+  },
+  "TABELA": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "TABUADA": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2667
+  },
+  "TACA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "TACADA": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "TACAS": {
+   "c": "home",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "TACO": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "TAL": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.15
+  },
+  "TALCO": {
+   "c": "body",
+   "r": 2,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.3833
+  },
+  "TALHER": {
+   "c": "home",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "TAMBOR": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "TANGO": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "TAPA": {
+   "c": "body",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "TAPETE": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "TAPETES": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0867
+  },
+  "TARDE": {
+   "c": "science",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "TAREFA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "TATAME": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "TATICA": {
+   "c": "sports",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.35
+  },
+  "TATO": {
+   "c": "body",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "TATU": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "TE": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "TELA": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "TEM": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "TEMA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "TEMOR": {
+   "c": "feelings",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.5833
+  },
+  "TEMPORA": {
+   "c": "body",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.5667
+  },
+  "TENIS": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "TER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "TERCO": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "TERRAS": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.22
+  },
+  "TESOURA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1667
+  },
+  "TETO": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "TI": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "TIA": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "TIARA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "TIGELA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "TIGRE": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "TIL": {
+   "c": "school",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "TINTA": {
+   "c": "school",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "TIPOS": {
+   "c": "science",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1033
+  },
+  "TITA": {
+   "c": "culture",
+   "r": 3,
+   "f": 1,
+   "x": 3,
+   "m": "",
+   "s": 0.5167
+  },
+  "TITULO": {
+   "c": "school",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "TOBOGA": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "TOCA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "TOCAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "TOCAS": {
+   "c": "animals",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.1533
+  },
+  "TODO": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.0667
+  },
+  "TOLO": {
+   "c": "feelings",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "TOM": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3
+  },
+  "TOMADA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.15
+  },
+  "TOMATE": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "TOP": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "regional",
+   "s": 0.15
+  },
+  "TOPO": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "TORRAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "TORTAS": {
+   "c": "food",
+   "r": 0,
+   "f": 3,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.17
+  },
+  "TOTAL": {
+   "c": "school",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "TOUCA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "TOURO": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "TRAMA": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "TRANCA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "TRATOR": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "TRAVA": {
+   "c": "sports",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3833
+  },
+  "TRAVE": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "TREM": {
+   "c": "objects",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "TRENO": {
+   "c": "sports",
+   "r": 3,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.5333
+  },
+  "TRIGO": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "TROCA": {
+   "c": "jobs",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "TROPA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "TRUTA": {
+   "c": "animals",
+   "r": 2,
+   "f": 2,
+   "x": 1,
+   "m": "",
+   "s": 0.3333
+  },
+  "TU": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "TUA": {
+   "c": "culture",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.25
+  },
+  "TUCANO": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.25
+  },
+  "TUNEL": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "TUPI": {
+   "c": "culture",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "nome",
+   "s": 0.4667,
+   "nota": "rebaixada à mão (nome próprio)"
+  },
+  "TUTOR": {
+   "c": "jobs",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4333
+  },
+  "UAU": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "UFA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  },
+  "UI": {
+   "c": "culture",
+   "r": 2,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.4
+  },
+  "ULTIMO": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "UM": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "UMA": {
+   "c": "school",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "UMERO": {
+   "c": "body",
+   "r": 3,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.5833
+  },
+  "UNHA": {
+   "c": "body",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "UNIAO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3333
+  },
+  "URBANO": {
+   "c": "places",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "URNA": {
+   "c": "objects",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "URSA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "URSO": {
+   "c": "animals",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "URSOS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "URUBU": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "USA": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "USADO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.1033
+  },
+  "USAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "USE": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "flexao",
+   "s": 0.07
+  },
+  "USO": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.15
+  },
+  "USUARIO": {
+   "c": "objects",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3167
+  },
+  "UTIL": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "UVA": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "UVAS": {
+   "c": "food",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.0633
+  },
+  "VA": {
+   "c": "actions",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.02
+  },
+  "VACAS": {
+   "c": "animals",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "flexao",
+   "s": 0.0533
+  },
+  "VACINA": {
+   "c": "body",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.2
+  },
+  "VAGA": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "VAGAR": {
+   "c": "actions",
+   "r": 4,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.7333
+  },
+  "VAGEM": {
+   "c": "food",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "VAI": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "VAIA": {
+   "c": "sports",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "VALA": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "VALE": {
+   "c": "nature",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2667
+  },
+  "VALOR": {
+   "c": "jobs",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "VARA": {
+   "c": "objects",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "VARAL": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "VARETA": {
+   "c": "objects",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "VARIAR": {
+   "c": "actions",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.3
+  },
+  "VASO": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "VATAPA": {
+   "c": "food",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.4
+  },
+  "VE": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "VELA": {
+   "c": "home",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "VELHO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "VEM": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "flexao",
+   "s": -0.08
+  },
+  "VENCER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.05
+  },
+  "VENTO": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "VENUS": {
+   "c": "culture",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "nome",
+   "s": 0.4833
+  },
+  "VER": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "VERAO": {
+   "c": "nature",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0333
+  },
+  "VERME": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "VESPA": {
+   "c": "animals",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2333
+  },
+  "VEZ": {
+   "c": "culture",
+   "r": 0,
+   "f": 5,
+   "x": 2,
+   "m": "",
+   "s": 0.05
+  },
+  "VI": {
+   "c": "school",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "sigla",
+   "s": 0.4
+  },
+  "VIGA": {
+   "c": "home",
+   "r": 2,
+   "f": 2,
+   "x": 2,
+   "m": "",
+   "s": 0.3667
+  },
+  "VIL": {
+   "c": "feelings",
+   "r": 4,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.85
+  },
+  "VILA": {
+   "c": "places",
+   "r": 1,
+   "f": 3,
+   "x": 1,
+   "m": "",
+   "s": 0.2167
+  },
+  "VILAO": {
+   "c": "culture",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "VIP": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 2,
+   "m": "sigla",
+   "s": 0.3
+  },
+  "VIR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "VIRUS": {
+   "c": "body",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "VISTA": {
+   "c": "places",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "VIUVA": {
+   "c": "home",
+   "r": 1,
+   "f": 3,
+   "x": 2,
+   "m": "",
+   "s": 0.2833
+  },
+  "VIVA": {
+   "c": "culture",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1167
+  },
+  "VIVO": {
+   "c": "feelings",
+   "r": 0,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1667
+  },
+  "VO": {
+   "c": "home",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0
+  },
+  "VOAR": {
+   "c": "actions",
+   "r": 0,
+   "f": 5,
+   "x": 1,
+   "m": "",
+   "s": 0.0167
+  },
+  "VOLEI": {
+   "c": "sports",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1333
+  },
+  "VOLEIO": {
+   "c": "sports",
+   "r": 3,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.45
+  },
+  "VOTAR": {
+   "c": "actions",
+   "r": 1,
+   "f": 4,
+   "x": 2,
+   "m": "",
+   "s": 0.1833
+  },
+  "VOTO": {
+   "c": "culture",
+   "r": 2,
+   "f": 3,
+   "x": 3,
+   "m": "",
+   "s": 0.3167
+  },
+  "XOGUM": {
+   "c": "culture",
+   "r": 3,
+   "f": 1,
+   "x": 4,
+   "m": "",
+   "s": 0.5833
+  },
+  "ZE": {
+   "c": "culture",
+   "r": 3,
+   "f": 3,
+   "x": 1,
+   "m": "nome",
+   "s": 0.55
+  },
+  "ZELO": {
+   "c": "feelings",
+   "r": 2,
+   "f": 2,
+   "x": 3,
+   "m": "",
+   "s": 0.4167
+  },
+  "ZOO": {
+   "c": "places",
+   "r": 0,
+   "f": 4,
+   "x": 1,
+   "m": "",
+   "s": 0.1
+  }
+ }
+}

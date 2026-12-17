@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { CLARITY_MASK } from "../../services/clarity";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, type PanInfo } from "motion/react";
 import {
@@ -52,6 +53,8 @@ interface Props {
   backText?: string;
   /** Aviso extra do resultado (ex.: o baú do andar da torre). */
   note?: string;
+  /** Bloco extra abaixo dos avisos (ex.: a nota do tabuleiro do Crie seu tema). */
+  extra?: ReactNode;
   /** Mundo aberto agora, se foi o caso. */
   unlocked?: string;
   /** Conquistas que esta partida completou. */
@@ -65,6 +68,11 @@ interface Props {
   shareResult?: string;
   /** Atalho para o duelo online (primeiras vitórias de quem ainda não chamou um amigo). */
   invite?: boolean;
+  /**
+   * Convite em destaque para o duelo online (número da fase vencida): quem nunca procurou oponente.
+   * Quem volta outro dia procura duelo online quase 3x mais (GA4, 10–15/12/2026).
+   */
+  duelPush?: number;
   /** Animações ligadas e sem "reduzir movimento". */
   enabled: boolean;
   onNext: () => void;
@@ -75,6 +83,32 @@ interface Props {
   doubleCoins?: number;
   /** Partida que o vídeo dobra (uma vez só). */
   doubleKey?: string;
+}
+
+/** Cartão "Agora contra gente de verdade": abre a procura de oponente (o rival do jogo entra se ninguém aparecer). */
+function DuelPush({ level }: { level: number }) {
+  useEffect(() => track("online_push_shown", { level }), [level]);
+  return (
+    <section className="result-duel-push" aria-label={t.duelPushTitle}>
+      <span className="result-duel-push-faces" aria-hidden="true">
+        <img src="/art/opponents/jogador-happy.webp" alt="" draggable={false} />
+        <img className="vs" src="/art/duelo/vs.webp" alt="" draggable={false} />
+        <img src="/art/opponents/latina-happy.webp" alt="" draggable={false} />
+      </span>
+      <span className="result-duel-push-text">
+        <strong>{t.duelPushTitle}</strong>
+        <small>{t.duelPushSub}</small>
+      </span>
+      <Link
+        className="button result-duel-push-cta"
+        to="/online/procurar"
+        onClick={() => track("online_push_click", { level })}
+      >
+        <Swords size={20} aria-hidden="true" />
+        {t.duelPushCta}
+      </Link>
+    </section>
+  );
 }
 
 const titleOf = (result: DuelResult, rival: string) =>
@@ -119,6 +153,7 @@ export function ResultSheet(props: Props) {
     noRematch,
     backText,
     note,
+    extra,
     unlocked,
     achievements = [],
     daily,
@@ -127,6 +162,7 @@ export function ResultSheet(props: Props) {
     backTo,
     shareResult,
     invite,
+    duelPush,
     enabled,
     onNext,
     onReplay,
@@ -158,7 +194,8 @@ export function ResultSheet(props: Props) {
   const backLabel =
     backText ?? (online ? t.back : casual ? t.otherTheme : t.back);
   // A revanche é o botão grande; com próxima fase, ela desce para a linha de baixo.
-  const revanche = online ? (
+  // Desafio do dia: uma chance por dia (a revanche repetiria a grade com as palavras já vistas).
+  const revanche = daily ? null : online ? (
     <Link
       className={
         nextTo ? "button result-sheet-ghost" : "button primary result-sheet-go"
@@ -252,7 +289,7 @@ export function ResultSheet(props: Props) {
                   />
                   {result === "loss" && <WinnerFrame />}
                 </span>
-                <b>{rival.name}</b>
+                <b {...CLARITY_MASK}>{rival.name}</b>
                 <strong className="pts rival">
                   {scores.ai} <small>{t.pts}</small>
                 </strong>
@@ -329,6 +366,7 @@ export function ResultSheet(props: Props) {
                 <b>{note}</b>
               </p>
             )}
+            {extra}
             {unlocked && (
               <p className="result-sheet-note" role="status">
                 {t.newWorld}
@@ -336,9 +374,12 @@ export function ResultSheet(props: Props) {
                 {t.newWorldEnd}
               </p>
             )}
-            {daily && result !== "win" && (
-              <p className="result-sheet-hint">{t.dailyHint}</p>
+            {daily && (
+              <p className="result-sheet-hint">
+                {result === "win" ? t.dailyTomorrow : t.dailyHint}
+              </p>
             )}
+            {duelPush && <DuelPush level={duelPush} />}
             {invite && (
               <Link
                 className="result-sheet-note invite"

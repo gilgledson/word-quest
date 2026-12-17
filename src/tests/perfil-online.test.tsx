@@ -38,6 +38,8 @@ describe("nome e avatar antes do duelo ao vivo", () => {
   let mem: ReturnType<typeof memoryBackend>;
   const puzzle = levels[0];
   beforeEach(() => {
+    // Sala clássica: sem a consulta do Construtor (que vai ao Firebase de verdade).
+    localStorage.setItem("wordquest.builder", "0");
     mem = memoryBackend();
     usePlayer.setState({
       player: {
@@ -51,6 +53,7 @@ describe("nome e avatar antes do duelo ao vivo", () => {
   });
   afterEach(() => {
     cleanup();
+    localStorage.removeItem("wordquest.builder");
     setOnlineBackend(undefined);
   });
   const open = (path: string) =>
@@ -112,7 +115,7 @@ describe("nome e avatar antes do duelo ao vivo", () => {
       screen.queryByRole("heading", { name: "Quem vai jogar?" }),
     ).toBeNull();
     expect(
-      screen.getByRole("heading", { name: "Configurar partida" }),
+      screen.getByRole("heading", { name: "Criar partida" }),
     ).toBeInTheDocument();
   });
 
@@ -123,7 +126,7 @@ describe("nome e avatar antes do duelo ao vivo", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /Continuar/ }));
     expect(
-      screen.getByRole("heading", { name: "Configurar partida" }),
+      screen.getByRole("heading", { name: "Criar partida" }),
     ).toBeInTheDocument();
   });
 });

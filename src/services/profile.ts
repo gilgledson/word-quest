@@ -3,10 +3,12 @@
  * veem ao tocar no nome dele na liga. Vai para `profiles/{uid}` pelo mesmo servidor (e login
  * anônimo) da liga; só é enviado por quem já está na liga.
  */
+import { builderEnabled } from "./featureFlags";
 import { weekOf } from "../../functions/league.js";
 import { levels } from "../data/catalog";
 import { wordsFoundCount } from "../game/chest";
 import { leagueNow } from "../game/league";
+import { isPlus } from "../game/premium";
 import { deviceCountry } from "../game/region";
 import { lang } from "../i18n";
 import {
@@ -28,6 +30,7 @@ export function profileOf(p: Player, now = Date.now()): PublicProfileInput {
     name: (p.name.trim() || "?").slice(0, 30),
     avatar: p.avatar.slice(0, 40),
     ...(p.frame ? { frame: p.frame.slice(0, 40) } : {}),
+    ...(isPlus(p, now) ? { plus: true } : {}),
     tier: cur.seat?.tier ?? p.leagueTier ?? "bronze",
     week: cur.week,
     xp: cur.xp,
@@ -36,6 +39,8 @@ export function profileOf(p: Player, now = Date.now()): PublicProfileInput {
     duelWins: Object.values(p.duels).filter((r) => r === "win").length,
     words: wordsFoundCount(p.wordsFound),
     levels: levels.filter((l) => (p.stars[l.id] ?? 0) > 0).length,
+    // O app abre o Construtor de Palavras: dá para receber convite dele (Function builderCreate).
+    ...(builderEnabled() ? { caps: { builder: true } } : {}),
   };
 }
 

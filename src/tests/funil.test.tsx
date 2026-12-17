@@ -8,10 +8,15 @@ import {
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PuzzlePage } from "../features/PuzzlePage";
-import { levels } from "../data/catalog";
+import { levels, today } from "../data/catalog";
 import { opponentFor } from "../game/opponents";
 import { PuzzleEngine } from "../game/crossword-engine";
-import { duelMode, reached, withMilestone } from "../game/funnel";
+import {
+  daysSinceFirstDuel,
+  duelMode,
+  reached,
+  withMilestone,
+} from "../game/funnel";
 import { initialPlayer, type Player } from "../services/repository";
 import { usePlayer } from "../stores/player";
 
@@ -164,7 +169,8 @@ describe("funil da primeira experiência", () => {
     });
   });
 
-  it("o primeiro duelo terminado mede first_duel_end com o resultado, uma vez só", () => {
+  /** Termina a fase 5 (grade inteira) pondo a última letra; devolve nada, os eventos ficam em `tracked`. */
+  function finishLevel5(patch: Partial<Player> = {}) {
     vi.useFakeTimers();
     // Fase 5 (grade inteira): falta uma casa, a letra dela está no banco do jogador.
     const puzzle = levels[4];
@@ -197,7 +203,7 @@ describe("funil da primeira experiência", () => {
     s.supply = s.supply.filter((t) => t !== piece);
     s.botRack = s.botRack.filter((t) => t !== piece);
     s.versus = { ...s.versus, turn: "p", rngCount: 3 };
-    open(5, { sessions: { [key]: s } });
+    open(5, { ...patch, sessions: { [key]: s } });
     const tile = s.rack.find((t) => s.tiles[t].letter === lastLetter)!;
     act(() => {
       fireEvent.click(
@@ -215,6 +221,10 @@ describe("funil da primeira experiência", () => {
       );
     });
     act(() => void vi.advanceTimersByTime(2000));
+  }
+
+  it("o primeiro duelo terminado mede first_duel_end com o resultado, uma vez só", () => {
+    finishLevel5();
     expect(events("duel_end")).toHaveLength(1);
     expect(events("first_duel_end")).toHaveLength(1);
     expect(events("first_duel_end")[0].params).toMatchObject({
@@ -225,5 +235,37 @@ describe("funil da primeira experiência", () => {
     // Sair depois de terminar não conta como abandono.
     cleanup();
     expect(events("first_duel_quit")).toEqual([]);
+  });
+
+  it("o primeiro duelo anota o dia e ainda não conta como jogador que voltou", () => {
+    finishLevel5();
+    expect(events("second_day_duel")).toEqual([]);
+    expect(usePlayer.getState().player.firstDuelDay).toBe(today());
+  });
+
+  it("duelo terminado em outro dia mede second_day_duel, uma vez só", () => {
+    finishLevel5({
+      milestones: ["first_duel_end"],
+      firstDuelDay: "2026-01-01",
+    });
+    expect(events("second_day_duel")).toHaveLength(1);
+    expect(events("second_day_duel")[0].params).toMatchObject({
+      mode: "aventura",
+    });
+    expect(reached(usePlayer.getState().player, "second_day_duel")).toBe(true);
+    expect(usePlayer.getState().player.firstDuelDay).toBe("2026-01-01");
+  });
+
+  it("daysSinceFirstDuel: sem primeiro dia ou no mesmo dia não há volta", () => {
+    expect(daysSinceFirstDuel({}, "2026-12-09")).toBeUndefined();
+    expect(
+      daysSinceFirstDuel({ firstDuelDay: "2026-12-09" }, "2026-12-09"),
+    ).toBeUndefined();
+    expect(
+      daysSinceFirstDuel({ firstDuelDay: "2026-12-08" }, "2026-12-09"),
+    ).toBe(1);
+    expect(
+      daysSinceFirstDuel({ firstDuelDay: "2026-11-30" }, "2026-12-09"),
+    ).toBe(9);
   });
 });

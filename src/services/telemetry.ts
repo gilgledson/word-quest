@@ -4,7 +4,9 @@
  * (tela aberta, partida iniciada ou terminada), nunca quem é o jogador nem o que ele digitou.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
+import { ONBOARDING_EVENTS, ONBOARDING_VERSION } from "../game/funnel";
 import { consumeLangChange, deviceLanguage, lang, langOrigin } from "../i18n";
+import { clarityEvent, clarityScreen } from "./clarity";
 
 type Params = Record<string, string | number | boolean>;
 interface TelemetryPlugin {
@@ -30,12 +32,51 @@ const webLogger = () =>
     .then((m) => m.startWebAnalytics())
     .catch(() => undefined));
 
+/** Eventos que também viram marco no Clarity (etapas dos funis da primeira experiência). */
+const CLARITY_EVENTS = new Set([
+  "book_first_discovery",
+  "book_onboarding_shown",
+  "first_autostart",
+  "first_home_shown",
+  "first_home_play",
+  "first_move",
+  "first_word",
+  "first_rival_turn",
+  "first_duel_end",
+  "first_duel_quit",
+  "level_quit",
+  "tutorial_letter",
+  "tutorial_word_done",
+  "tutorial_skipped",
+  "tutorial_complete",
+  // Funil de compra: a janela da Play não aparece na gravação, então estes marcos dizem onde filtrar.
+  "coins_packs_open",
+  "coins_purchase_start",
+  "coins_purchase_cancel",
+  "coins_purchase_fail",
+  "coins_purchased",
+  "starter_offer_shown",
+  "plus_paywall_shown",
+  "plus_purchase_start",
+  "plus_purchase_cancel",
+  "plus_purchase_fail",
+  "plus_purchased",
+  "noads_purchased",
+]);
+
 /**
  * Registra um evento do jogo. Falha de rede ou de plugin nunca chega ao jogador. Todo evento leva o
  * idioma do jogo (`lang`: pt ou en), para comparar o funil de cada público.
  */
 export function track(name: string, eventParams: Params = {}) {
-  const params: Params = { ...eventParams, lang: lang() };
+  if (CLARITY_EVENTS.has(name)) clarityEvent(name);
+  const params: Params = {
+    ...eventParams,
+    lang: lang(),
+    ...(ONBOARDING_EVENTS.has(name)
+      ? { tutorial_version: ONBOARDING_VERSION }
+      : {}),
+  };
   if (native()) {
     void Telemetry.logEvent({ name, params }).catch(() => {});
     return;
@@ -91,6 +132,8 @@ export function screenOf(pathname: string) {
   if (pathname === "/loja") return "loja";
   if (pathname === "/liga") return "liga";
   if (pathname === "/torre") return "torre";
+  if (pathname === "/livro") return "livro";
+  if (pathname.startsWith("/livro/")) return "livro_colecao";
   if (pathname === "/online") return "online_lobby";
   if (pathname === "/online/nova") return "online_configurar";
   if (pathname.startsWith("/online/")) return "partida_online";
@@ -98,7 +141,27 @@ export function screenOf(pathname: string) {
   if (pathname.startsWith("/play/casual-")) return "partida_casual";
   if (pathname.startsWith("/play/torre-")) return "partida_torre";
   if (pathname.startsWith("/play/")) return "partida_aventura";
+  if (pathname.startsWith("/construtor")) return builderScreen(pathname);
   return "outra";
+}
+/** Telas do Construtor de Palavras, sem código de sala nem fase. */
+function builderScreen(pathname: string) {
+  if (pathname === "/construtor" || pathname === "/construtor/")
+    return "construtor";
+  if (pathname === "/construtor/online/buscar") return "construtor_busca";
+  if (pathname.startsWith("/construtor/online/"))
+    return "partida_construtor_online";
+  let key = pathname.slice("/construtor/".length);
+  try {
+    key = decodeURIComponent(key);
+  } catch {
+    // chave malformada: vale como partida comum
+  }
+  if (key === "tutorial") return "construtor_tutorial";
+  if (key.startsWith("adv:")) return "partida_construtor_aventura";
+  // busca sem oponente vira partida contra o robô (OnlineBuilder, chave `bot:<sala>`)
+  if (key.startsWith("bot:")) return "partida_construtor_bot";
+  return "partida_construtor";
 }
 /**
  * O app terminou de carregar e mostrou a primeira tela. Comparado com `first_open` e
@@ -109,11 +172,14 @@ export function trackAppReady(bundle: string) {
     load_ms: Math.round(performance.now()),
     bundle,
   });
+  // Versão ao vivo do jogo em todos os relatórios (a do Analytics é só a do app instalado).
+  setUserProperty("bundle", bundle.slice(0, 36));
 }
 /** Tela aberta: vira `screen_view` no Analytics e contexto do próximo relatório de falha. */
 export function trackScreen(pathname: string) {
   const name = screenOf(pathname);
   track("screen_view", { screen_name: name, screen_class: "WordQuest" });
+  clarityScreen(name);
   if (!native()) return;
   void Telemetry.setContext({ key: "tela", value: name }).catch(() => {});
 }

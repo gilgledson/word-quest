@@ -24,6 +24,12 @@ export const searchWait = (rand: () => number = Math.random) =>
 export const SEARCH_POLL_MS = 3_000;
 /** Sala pública mais velha que isto já foi esquecida por quem abriu (app fechado no meio). */
 export const LOBBY_FRESH_MS = 60_000;
+/**
+ * "Me avise quando alguém entrar": a sala fica numa segunda lista (`lobbyWait/<idioma>`) por até
+ * este tempo, esperando alguém de verdade (um pouco menos que as 48 h em que a sala sem ninguém
+ * expira no servidor). Quem procura depois entra nela, e o dono recebe o aviso "entrou no seu duelo".
+ */
+export const LOBBY_WAIT_MS = 46 * 60 * 60 * 1000;
 /** Partida rápida: o menor tabuleiro, por turnos (sem relógio por jogada: vale o prazo de 48 h). */
 export const MATCH_BOARD: BoardSize = "6x6";
 export const MATCH_RULES: RoomRules = { turnSeconds: 0, bet: 0 };
@@ -42,18 +48,20 @@ export const pickEntry = (
   now = Date.now(),
   /** Só salas abertas antes desta hora (quem já tem sala só troca por uma mais antiga). */
   before = Infinity,
+  /** Até que idade a sala vale (a lista de espera longa usa LOBBY_WAIT_MS). */
+  fresh = LOBBY_FRESH_MS,
 ) =>
   entries
     .filter(
-      (e) =>
-        e.uid !== me &&
-        now - e.createdAt < LOBBY_FRESH_MS &&
-        e.createdAt < before,
+      (e) => e.uid !== me && now - e.createdAt < fresh && e.createdAt < before,
     )
     .sort((a, b) => a.createdAt - b.createdAt)[0];
 /** Salas públicas abandonadas (app fechado no meio da procura): qualquer um pode tirá-las. */
-export const staleEntries = (entries: LobbyEntry[], now = Date.now()) =>
-  entries.filter((e) => now - e.createdAt >= LOBBY_FRESH_MS);
+export const staleEntries = (
+  entries: LobbyEntry[],
+  now = Date.now(),
+  fresh = LOBBY_FRESH_MS,
+) => entries.filter((e) => now - e.createdAt >= fresh);
 
 /** Partida contra o rival do jogo que saiu da procura (guardada no aparelho, pelo código). */
 export interface BotRoom {

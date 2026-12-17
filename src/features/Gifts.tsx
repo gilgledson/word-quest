@@ -3,6 +3,7 @@
  * qualquer jogador e pela lista de amigos) e a lista de presentes recebidos, com a revelação ao abrir. Quem envia paga
  * com moedas do jogo e precisa estar conectado ao Google Play Games.
  */
+import { CLARITY_MASK } from "../services/clarity";
 import { GameTabs } from "../components/GameTabs";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -519,7 +520,7 @@ export function GiftList({ section }: { section?: boolean }) {
             <li key={g.id} className="inbox-row friend gift-row">
               <InboxFace avatar={g.avatar} frame={g.frame} />
               <span className="inbox-who" aria-label={t.from(g.name)}>
-                <b>{g.name}</b>
+                <b {...CLARITY_MASK}>{g.name}</b>
                 <small>{t.verb}</small>
               </span>
               <button

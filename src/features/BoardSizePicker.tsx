@@ -8,19 +8,29 @@ import { onlineText as T } from "../i18n/online";
 export function BoardSizePicker({
   value,
   onChange,
+  only,
+  compact,
 }: {
   value: BoardSize;
   onChange: (size: BoardSize) => void;
+  /** Só estes tamanhos (os temas da IA têm 6×6 e 7×7). */
+  only?: readonly BoardSize[];
+  /** Só os chips com o tamanho (tela Criar partida); nome e duração ficam no aria-label. */
+  compact?: boolean;
 }) {
   return (
     <>
-      <h2 id="escolha-tamanho">{T.boardSizeTitle}</h2>
+      <h2 id="escolha-tamanho" aria-hidden={compact || undefined}>
+        {compact ? T.boardTitle : T.boardSizeTitle}
+      </h2>
       <div
-        className="board-sizes"
+        className={compact ? "board-sizes compact" : "board-sizes"}
         role="radiogroup"
-        aria-labelledby="escolha-tamanho"
+        {...(compact
+          ? { "aria-label": T.boardSizeTitle }
+          : { "aria-labelledby": "escolha-tamanho" })}
       >
-        {BOARD_SIZES.map((s) => {
+        {BOARD_SIZES.filter((s) => !only || only.includes(s.id)).map((s) => {
           const label = `${s.cols}×${s.rows}`;
           return (
             <button
@@ -32,16 +42,22 @@ export function BoardSizePicker({
               className={value === s.id ? "selected" : ""}
               onClick={() => onChange(s.id)}
             >
-              <img
-                className="board-size-icon"
-                src={`/art/tabuleiros/${s.id}.webp`}
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-              />
+              {!compact && (
+                <img
+                  className="board-size-icon"
+                  src={`/art/tabuleiros/${s.id}.webp`}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                />
+              )}
               <b>{label}</b>
-              <span className="board-size-name">{s.nome}</span>
-              <small>{s.tempo}</small>
+              {!compact && (
+                <>
+                  <span className="board-size-name">{s.nome}</span>
+                  <small>{s.tempo}</small>
+                </>
+              )}
             </button>
           );
         })}

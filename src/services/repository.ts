@@ -1,10 +1,17 @@
+import type { PremiumState } from "../game/premium";
+import type { MasteryState } from "../game/mastery";
+import type { RivalBook } from "../game/rivals";
 import type { TowerState } from "../game/tower";
+import type { BookState } from "../game/book";
 import Dexie, { type Table } from "dexie";
 import type { BotLevel, Session } from "../game/crossword-engine";
 import { defaultName } from "../game/avatars";
 import type { BotRoom } from "../game/matchmaking";
 import type { RewardedState } from "../game/rewarded";
+import type { BuilderStats, LocalBuilderGame } from "../game/builder/progress";
 import type { AdBreakState } from "../game/adBreak";
+import type { StreakState } from "../game/streak";
+import type { DailyRankRecord } from "../game/dailyRank";
 export interface Player {
   name: string;
   /** Id de `PLAYER_AVATARS`. */
@@ -29,6 +36,27 @@ export interface Player {
   animations: boolean;
   /** Grade em alto contraste: pistas escuras com texto branco, linhas e letras mais fortes. */
   highContrast: boolean;
+  /**
+   * Assistência automática: sugestões de jogada quando o jogador fica parado (padrão: ligada;
+   * `undefined` = ligada). Preferência local, não vai para a nuvem.
+   */
+  assistAuto?: boolean;
+  /** Mão e destaques animados da assistência (padrão: ligados). */
+  assistMotion?: boolean;
+  /**
+   * Índice de Domínio do Jogador (game/mastery): amostras recentes e modo de assistência
+   * recomendado. Local (não vai para a nuvem), versionado.
+   */
+  mastery?: MasteryState;
+  /**
+   * Como o jogador estava quando a assistência automática chegou (uma vez, na carga): quem já tinha
+   * vitórias começa com ajuda mais leve (ver `normalizeAssistStart`). Local.
+   */
+  assistStart?: { wins: number; veteran: boolean; at: number };
+  /** O aviso "Sugestões automáticas ligadas" já apareceu (só para veteranos). Local. */
+  assistNoticeSeen?: boolean;
+  /** Ajuste da intensidade por desempenho (features/puzzle/assistanceConfig). Local. */
+  assist?: { shift: number; quiet: number; struggle: number };
   /** Relógio de 25 s no turno do jogador (padrão: desligado). */
   turnTimer: boolean;
   /** O tutorial da fase 1 já foi concluído ou pulado. */
@@ -43,6 +71,11 @@ export interface Player {
   chestsOpened: number;
   /** Palavras descobertas pelo jogador em cada fase (ids); a fase refeita não conta de novo. */
   wordsFound: Record<string, string[]>;
+  /**
+   * Grande Livro das Palavras (game/book.ts): palavras únicas por idioma da Aventura, do Diário e
+   * da Torre, com marcos alcançados e resgatados. Independente de `wordsFound`.
+   */
+  book?: BookState;
   /** Quando o jogo pediu avaliação na loja (ISO), do mais antigo ao mais novo. */
   reviewAsks?: string[];
   /** Quando a tela inicial pediu sugestões (ISO), do mais antigo ao mais novo (ver services/feedback). */
@@ -67,6 +100,23 @@ export interface Player {
   iapOrders?: string[];
   /** A oferta de início (pacote de moedas que só sai uma vez) já foi comprada. */
   starterBought?: boolean;
+  /**
+   * Dicas de boas-vindas já usadas (0 a 5, só sobe; ver game/starterHints). Ausente até a migração
+   * (`normalizeStarterHints`) decidir entre jogador novo e quem já progrediu.
+   */
+  starterHintsUsed?: number;
+  /** "Sem anúncios" e a assinatura Plus (game/premium), conferidos com a Play. */
+  premium?: PremiumState;
+  /** Dia (AAAA-MM-DD) em que o Plus foi oferecido depois de um vídeo de tela cheia (1 vez por dia). */
+  plusNudge?: string;
+  /** Última versão antiga da loja (anterior à 7.3) em que o jogador foi visto (game/updateReward). */
+  oldNative?: string;
+  /** Já ganhou as moedas por atualizar o app da loja. */
+  updateRewarded?: boolean;
+  /** Quantas vezes o app foi aberto (contado a partir da versão com o Plus). */
+  appOpens?: number;
+  /** O convite do Plus da 2ª abertura do jogo já apareceu (uma vez só). */
+  plusOpenShown?: boolean;
   /** Primeiro dia de jogo neste aparelho (AAAA-MM-DD): a oferta de início aparece a partir do dia seguinte. */
   firstDay?: string;
   /** Dia em que o banner da oferta de início foi dispensado (some só nesse dia). */
@@ -95,8 +145,12 @@ export interface Player {
    * seu pedido de amizade" até o painel ser fechado.
    */
   friendsSeen?: string[];
+  /** Já procurou oponente no duelo online alguma vez (some o convite do fim da fase). */
+  onlineSearched?: boolean;
   /** Amigos (uid do duelo ao vivo) que já renderam moedas de convite. */
   invitedFriends?: string[];
+  /** Pessoas com quem duelou (game/rivals): a lista "Rivais recentes" da tela inicial. */
+  rivals?: RivalBook;
   /** Grade em uso em cada fase (índice da variante); ausente = a original. Muda a cada revanche. */
   variants?: Record<string, number>;
   /** Últimas partidas concluídas (a mais recente primeiro). */
@@ -105,14 +159,20 @@ export interface Player {
   achievements: string[];
   /** Vitórias sem nenhuma letra errada (alimenta a conquista "Mão certeira"). */
   cleanWins: number;
+  /** Vitórias de duelo pagas no dia do jogo (`date`), para o limite de vitórias cheias (ver `economy.fullWinsPerDay`). */
+  paidWins?: { date: string; count: number };
   /** Torre das Palavras (game/tower): maior andar vencido, tentativas no atual e a semente da ordem. */
   tower?: TowerState;
   /** Tentativas em cada fase da Aventura (id da fase → quantas vezes começou), para a medição. */
   levelAttempts?: Record<string, number>;
   /** Marcos do funil já medidos (primeira jogada, primeira palavra…; ver game/funnel). */
   milestones?: string[];
+  /** Dia do jogo (AAAA-MM-DD) do primeiro duelo terminado: base do marco `second_day_duel`. */
+  firstDuelDay?: string;
   /** O jogador confirmou nome e avatar (pedidos antes do primeiro duelo ao vivo). */
   profileSet?: boolean;
+  /** Sequência de dias com partida terminada, protetores e marcos (ver game/streak). */
+  streak?: StreakState;
   /** Recompensa por voltar: último dia pego e o dia do ciclo de 7 (ver game/loginReward). */
   loginReward?: { last: string; day: number };
   /** Vídeos premiados que pagaram hoje e partidas já dobradas (ver game/rewarded). */
@@ -144,8 +204,27 @@ export interface Player {
   leagueTier?: "bronze" | "prata" | "ouro" | "cristal" | "diamante";
   /** Última semana cujo resultado da liga já foi mostrado e pago. */
   leagueSeen?: string;
+  /**
+   * Ranking do desafio diário, por data (as mais recentes): se a primeira partida do dia valeu,
+   * os pontos enviados, a posição e se o prêmio do fechamento já foi pago (ver game/dailyRank).
+   */
+  dailyRank?: Record<string, DailyRankRecord>;
   /** Até quando (ms) vale o dobro de XP da liga comprado na liga (ver game/league). */
   xpBoostUntil?: number;
+  // --- Construtor de Palavras (todos opcionais: saves antigos continuam valendo sem migração) ---
+  /** Trilha escolhida no card da Aventura da home. */
+  adventureMode?: "crossword" | "builder";
+  /** Estrelas da trilha do Construtor (ids "c:<mundo>:<n>"), separadas das de palavras cruzadas. */
+  builderStars?: Record<string, number>;
+  builderChestsOpened?: number;
+  builderStats?: BuilderStats;
+  /** Partidas offline do Construtor em andamento (e as últimas terminadas). */
+  builderGames?: Record<string, LocalBuilderGame>;
+  builderTutorialDone?: boolean;
+  /** Duelos online do Construtor cujo prêmio já foi creditado (uma vez só). */
+  builderCredited?: Record<string, true>;
+  /** Resgates de prêmio em andamento: sala → claimId (refeitos se o app fechar no meio). */
+  builderPendingClaims?: Record<string, string>;
 }
 export interface PlayAccount {
   name: string;
@@ -208,14 +287,30 @@ export interface StoredAsset {
   blob: Blob;
   savedAt: number;
 }
+/** Dicionário do Construtor de Palavras (DAWG), guardado por versão (cada uma é imutável). */
+export interface StoredDictionary {
+  version: string;
+  lang: string;
+  sha256: string;
+  data: ArrayBuffer;
+  savedAt: number;
+}
 class Database extends Dexie {
   players!: Table<{ id: string; data: Player }, string>;
   content!: Table<StoredContent, string>;
   assets!: Table<StoredAsset, string>;
+  dictionaries!: Table<StoredDictionary, string>;
   constructor() {
     super("wordquest");
     this.version(1).stores({ players: "id" });
     this.version(2).stores({ players: "id", content: "id", assets: "url" });
+    // Só acrescenta a tabela dos dicionários: nada do que já está guardado muda.
+    this.version(3).stores({
+      players: "id",
+      content: "id",
+      assets: "url",
+      dictionaries: "version, lang",
+    });
   }
 }
 const db = new Database();
@@ -240,6 +335,22 @@ export const contentStore = {
   async pruneAssets(keep: Set<string>) {
     const urls = (await db.assets.toCollection().primaryKeys()) as string[];
     await db.assets.bulkDelete(urls.filter((u) => !keep.has(u)));
+  },
+};
+/** Dicionários do Construtor guardados no aparelho (services/builderDictionary). */
+export const dictionaryStore = {
+  get: (version: string) => db.dictionaries.get(version),
+  put: (d: StoredDictionary) => db.dictionaries.put(d),
+  async newest(lang: string) {
+    const all = await db.dictionaries.where("lang").equals(lang).toArray();
+    return all.sort((a, b) => b.savedAt - a.savedAt)[0];
+  },
+  /** Apaga as versões antigas de um idioma, menos as que `keep` lista (partidas em andamento). */
+  async prune(lang: string, keep: Set<string>) {
+    const all = await db.dictionaries.where("lang").equals(lang).toArray();
+    await db.dictionaries.bulkDelete(
+      all.filter((d) => !keep.has(d.version)).map((d) => d.version),
+    );
   },
 };
 export const repository: PlayerRepository = {

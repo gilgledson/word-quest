@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import { PurchaseResume } from "./features/CoinPacks";
+import { PremiumResume } from "./features/Premium";
 import ReactDOM from "react-dom/client";
 import {
   BrowserRouter,
@@ -11,7 +12,7 @@ import {
 import { followLinks } from "./services/links";
 import { followReminderTaps, syncReminders } from "./services/reminders";
 import { followPushTaps } from "./services/push";
-import { currentStreak } from "./game/dailyShare";
+import { streakOf } from "./game/streak";
 import { today } from "./data/catalog";
 import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
@@ -34,6 +35,7 @@ import {
 import { Credits } from "./features/Credits";
 import { Shop } from "./features/Shop";
 import { CasualSetup } from "./features/CasualSetup";
+import { TemaIAPage } from "./features/TemaIAPage";
 // A partida (motor, animações, confete) só é baixada ao abrir uma fase.
 // O duelo ao vivo (salas e servidor) só é baixado por quem abre o modo online.
 const OnlineLobby = lazy(() =>
@@ -54,15 +56,75 @@ const OnlineSearch = lazy(() =>
     default: m.OnlineSearchRoute,
   })),
 );
+const BookPage = lazy(() =>
+  import("./features/book/Book").then((m) => ({ default: m.BookPage })),
+);
+const BookCollectionPage = lazy(() =>
+  import("./features/book/Book").then((m) => ({
+    default: m.BookCollectionPage,
+  })),
+);
 const Tower = lazy(() =>
   import("./features/Tower").then((m) => ({ default: m.Tower })),
 );
 const PuzzlePage = lazy(() =>
   import("./features/PuzzlePage").then((m) => ({ default: m.PuzzlePage })),
 );
+// Construtor de Palavras: motor, bot e tela só são baixados por quem abre o modo.
+const BuilderGame = lazy(() =>
+  import("./features/builder/BuilderPage").then((m) => ({
+    default: m.BuilderRoute,
+  })),
+);
+const BuilderSetup = lazy(() =>
+  import("./features/builder/BuilderSetup").then((m) => ({
+    default: m.BuilderSetup,
+  })),
+);
+function BuilderGameRoute() {
+  const { pathname } = useLocation();
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      <BuilderGame key={pathname} />
+    </Suspense>
+  );
+}
+const BuilderSearch = lazy(() =>
+  import("./features/builder/OnlineBuilder").then((m) => ({
+    default: m.BuilderSearch,
+  })),
+);
+const BuilderOnline = lazy(() =>
+  import("./features/builder/OnlineBuilder").then((m) => ({
+    default: m.BuilderOnlineGame,
+  })),
+);
+function BuilderLazy({ view }: { view: "search" | "online" }) {
+  const { pathname, search } = useLocation();
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      {view === "search" ? (
+        <BuilderSearch key={pathname + search} />
+      ) : (
+        <BuilderOnline key={pathname} />
+      )}
+    </Suspense>
+  );
+}
+function BuilderSetupRoute() {
+  return (
+    <Suspense fallback={<div className="loading">{shellT.openingLevel}</div>}>
+      <BuilderSetup />
+    </Suspense>
+  );
+}
 import { usePlayer } from "./stores/player";
 import { watchCoins } from "./services/coinFlow";
 import { lang, setLang } from "./i18n";
+import { startClarity } from "./services/clarity";
+import { applyPlayerTags } from "./services/playerTags";
+import { noteScreen, startExitTracking } from "./services/exitTracking";
+import { reached } from "./game/funnel";
 import { shellT } from "./i18n/screens";
 import { refreshContent, startContent } from "./content/content";
 import {
@@ -70,12 +132,16 @@ import {
   checkLiveUpdate,
   confirmBundle,
 } from "./services/liveUpdate";
+import { checkStoreUpdate } from "./services/storeUpdate";
 import "./app/styles.css";
 import "./animations/animations.css";
 // Depois das animações: refina a janela de resultado definida lá.
 import "./app/styles/result.css";
 import "./app/styles/result-sheet.css";
+import "./app/styles/daily-rank.css";
+import "./app/styles/daily-week.css";
 import "./animations/mood.css";
+import "./app/styles/builder.css";
 import { unlockAudio } from "./services/sound";
 import { keepScreenOn } from "./services/wakeLock";
 import { resumeMusic } from "./services/music";
@@ -83,10 +149,13 @@ import { MusicController } from "./components/MusicController";
 import { Toasts } from "./components/ResumeMatchToast";
 import { PlayGamesSync } from "./features/PlayGamesCard";
 import { LeaguePage, LeagueSync } from "./features/League";
+import { DailyRankSync } from "./features/DailyRank";
+import { maybeDailyRankDemo } from "./services/dailyRankDemo";
 import { PlayerProfilePage } from "./features/PlayerProfile";
 import {
   installErrorReporting,
   trackAppReady,
+  screenOf,
   trackLanguage,
   trackScreen,
 } from "./services/telemetry";
@@ -104,7 +173,10 @@ keepScreenOn();
 /** Registra cada tela aberta na medição de uso (só no app Android). Não desenha nada. */
 function ScreenTracker() {
   const { pathname } = useLocation();
-  useEffect(() => trackScreen(pathname), [pathname]);
+  useEffect(() => {
+    trackScreen(pathname);
+    noteScreen(screenOf(pathname));
+  }, [pathname]);
   return null;
 }
 function GameRoute() {
@@ -155,13 +227,22 @@ function ReminderSync() {
   const reminders = usePlayer((s) => s.player.reminders);
   const loginReward = usePlayer((s) => s.player.loginReward);
   const daily = usePlayer((s) => s.player.daily);
+  const streak = usePlayer((s) => s.player.streak);
   useEffect(() => {
     const date = today();
+    // A sequência do lembrete é a de dias jogados (🔥 do topo), a mesma que o jogador vê.
+    const now = streakOf(streak, date);
     void syncReminders(
-      { reminders, loginReward, daily, streak: currentStreak(daily, date) },
+      {
+        reminders,
+        loginReward,
+        daily,
+        streak: now.count,
+        streakDone: now.doneToday,
+      },
       date,
     );
-  }, [reminders, loginReward, daily]);
+  }, [reminders, loginReward, daily, streak]);
   return null;
 }
 function Guarded({ children }: { children: React.ReactNode }) {
@@ -172,18 +253,35 @@ function App() {
   const { ready, hydrate, player } = usePlayer();
   useEffect(() => {
     // O conteúdo baixado (fases, rivais, mapas) entra antes do progresso e da primeira tela.
-    void startContent().then(hydrate);
+    void startContent()
+      .then(hydrate)
+      .then(() => import("./services/bookSync"))
+      .then((m) => m.syncBook())
+      .catch(() => {});
   }, [hydrate]);
   useEffect(() => {
     if (!ready) return;
     // O app abriu e carregou o progresso: esta versão do pacote está boa (senão o plugin a desfaz).
     void confirmBundle();
     trackAppReady(bundleVersion());
+    // Gravação de sessão (só no Android com o plugin): etiquetas para achar os novatos no painel.
+    startClarity({
+      lang: lang(),
+      bundle: bundleVersion(),
+      novato: reached(usePlayer.getState().player, "first_duel_end")
+        ? "nao"
+        : "sim",
+    });
+    // Origem da instalação, faixas de progresso e o mesmo ID anônimo no GA4 e no Clarity.
+    applyPlayerTags(usePlayer.getState().player);
+    // Saídas do app e desistências de partida (app_hidden, match_abandon).
+    startExitTracking();
     // Novidades do servidor (conteúdo e versão do app) ficam para a próxima abertura; a
     // conferência espera o app assentar.
     const t = window.setTimeout(() => {
       void refreshContent(usePlayer.getState().player);
       void checkLiveUpdate();
+      void checkStoreUpdate();
     }, 4000);
     return () => window.clearTimeout(t);
   }, [ready]);
@@ -203,10 +301,12 @@ function App() {
             <MusicController />
             <PlayGamesSync />
             <LeagueSync />
+            <DailyRankSync />
             <ScreenTracker />
             <LinkFollower />
             <ReminderSync />
             <PurchaseResume />
+            <PremiumResume />
             <Guarded>
               <Routes>
                 <Route element={<Layout />}>
@@ -215,6 +315,7 @@ function App() {
                   <Route path="map/:world" element={<WorldMap />} />
                   <Route path="casual" element={<Casual />} />
                   <Route path="casual/nova" element={<CasualSetup />} />
+                  <Route path="casual/tema" element={<TemaIAPage />} />
                   <Route path="daily" element={<Daily />} />
                   <Route path="profile" element={<Profile />} />
                   <Route path="credits" element={<Credits />} />
@@ -228,6 +329,22 @@ function App() {
                       </Suspense>
                     }
                   />
+                  <Route
+                    path="livro"
+                    element={
+                      <Suspense fallback={<div className="loading" />}>
+                        <BookPage />
+                      </Suspense>
+                    }
+                  />
+                  <Route
+                    path="livro/:colecao"
+                    element={
+                      <Suspense fallback={<div className="loading" />}>
+                        <BookCollectionPage />
+                      </Suspense>
+                    }
+                  />
                   <Route path="jogador/:uid" element={<PlayerProfilePage />} />
                   <Route path="play/:id" element={<GameRoute />} />
                   <Route path="online" element={<OnlineRoute />} />
@@ -237,6 +354,19 @@ function App() {
                     element={<OnlineRoute search />}
                   />
                   <Route path="online/:code" element={<OnlineRoute match />} />
+                  <Route path="construtor" element={<BuilderSetupRoute />} />
+                  <Route
+                    path="construtor/online/buscar"
+                    element={<BuilderLazy view="search" />}
+                  />
+                  <Route
+                    path="construtor/online/:code"
+                    element={<BuilderLazy view="online" />}
+                  />
+                  <Route
+                    path="construtor/:key"
+                    element={<BuilderGameRoute />}
+                  />
                   <Route path="*" element={<Home />} />
                 </Route>
               </Routes>
@@ -255,6 +385,7 @@ installErrorReporting();
 trackLanguage();
 // Economia: cada ganho e gasto de moedas, com a origem, e a faixa do saldo (services/coinFlow).
 watchCoins(usePlayer);
+if (import.meta.env.DEV) maybeDailyRankDemo();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     {/* Konsta UI no estilo iOS (abas em pílula) e sempre claro; a classe k-ios fica no <html>. */}

@@ -204,7 +204,7 @@ describe("desafio direto (telas)", () => {
     setOnlineBackend(mem.as("gil"));
     open("/online/nova?desafio=priya&nome=Priya");
     expect(await screen.findByText("Priya")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Criar partida/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Enviar desafio/ }));
     expect(
       await screen.findByRole("heading", { name: "Esperando Priya aceitar" }),
     ).toBeInTheDocument();

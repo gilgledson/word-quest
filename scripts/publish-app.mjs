@@ -18,6 +18,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { keepLiveApp } from "./lib/live-app.mjs";
+import { keepLiveParts } from "./lib/live-parts.mjs";
+import { keepLiveDicts } from "./lib/live-dicts.mjs";
 
 const root = path.resolve(
   path.dirname(
@@ -85,8 +87,12 @@ try {
 }
 // Versão nova da loja em revisão: quem ainda está na anterior continua recebendo as atualizações
 // (o código novo precisa funcionar nas duas; um plugin nativo novo é usado só se existir).
+// Versões da loja que nunca entraram na lista (o main pulou de versão antes de elas irem à loja) e
+// têm jogadores (14/12/2026): o código ao vivo já roda nas vizinhas (6.0, 6.2, 6.5, 6.8).
+const MISSED_NATIVES = ["6.1", "6.6", "6.7"];
 if (!option("native") && live?.natives)
   natives = [...new Set([...live.natives, nativeVersion])];
+if (!option("native")) natives = [...new Set([...natives, ...MISSED_NATIVES])];
 
 // 3. Copia para o Hosting e monta a lista de arquivos com sha256.
 const target = path.join(appDir, version);
@@ -151,6 +157,48 @@ if (!args.includes("--deploy")) {
     "Sem --deploy: nada foi publicado (arquivos em content/hosting/app).",
   );
   process.exit(0);
+}
+// 6. As partes do conteúdo em vigor também vão no deploy (ver scripts/lib/live-parts.mjs).
+const CONTENT_LANGS = ["pt", "es", "en"];
+try {
+  const kept = await keepLiveParts({
+    host: HOST,
+    hostingDir: path.join(root, "content", "hosting"),
+    langs: CONTENT_LANGS,
+  });
+  const missing = CONTENT_LANGS.filter((l) => !(l in kept));
+  console.log(
+    `Partes do conteúdo mantidas: ${
+      Object.entries(kept)
+        .map(([l, v]) => `${l} v${v}`)
+        .join(", ") || "nenhuma"
+    }.`,
+  );
+  if (missing.length)
+    console.warn(
+      `⚠ Sem partes no ar para ${missing.join(", ")}: esses idiomas baixam do banco até o próximo publish-content.`,
+    );
+} catch (e) {
+  fail(
+    `Sem as partes do conteúdo em vigor; nada foi publicado (${e.message}).`,
+  );
+}
+// 7. Os dicionários do Construtor em vigor também (ver scripts/lib/live-dicts.mjs).
+try {
+  const kept = await keepLiveDicts({
+    host: HOST,
+    hostingDir: path.join(root, "content", "hosting"),
+    langs: CONTENT_LANGS,
+  });
+  console.log(
+    `Dicionários do Construtor: ${
+      Object.entries(kept)
+        .map(([l, v]) => `${l} ${v}`)
+        .join(", ") || "nenhum"
+    }.`,
+  );
+} catch (e) {
+  fail(`Sem os dicionários do Construtor; nada foi publicado (${e.message}).`);
 }
 try {
   // Versão fixa do CLI: a mesma aqui e no GitHub Actions. Lá a credencial vem da conta de

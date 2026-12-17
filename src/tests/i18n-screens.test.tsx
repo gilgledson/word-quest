@@ -60,9 +60,12 @@ describe("Idioma nas telas", () => {
     expect(
       screen.getByRole("link", { name: /Play first level/ }),
     ).toBeInTheDocument();
+    expect(screen.getByText("Solve clues and build words.")).toBeVisible();
+    // A logo aparece no topo e na tela de quem acabou de chegar.
     expect(
-      screen.getByRole("img", { name: "WordQuest — The Word Journey" }),
-    ).toBeInTheDocument();
+      screen.getAllByRole("img", { name: "WordQuest — The Word Journey" })
+        .length,
+    ).toBeGreaterThan(0);
   });
 
   it("em inglês, o perfil marca English como o idioma atual", () => {

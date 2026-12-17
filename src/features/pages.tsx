@@ -1,3 +1,5 @@
+import { BookProfileCard } from "./book/BookEntry";
+import { CLARITY_MASK } from "../services/clarity";
 import { GameTabs } from "../components/GameTabs";
 import { coinSource } from "../services/coinFlow";
 import { FriendsPanel } from "./Friends";
@@ -6,6 +8,7 @@ import { playerT } from "../i18n/player";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FramedAvatar } from "../components/FrameArt";
 import { currentFrame } from "../game/frames";
+import { isPlus } from "../game/premium";
 import {
   Link,
   useNavigate,
@@ -14,16 +17,17 @@ import {
 } from "react-router-dom";
 import {
   ArrowRight,
-  CalendarDays,
   Sparkles,
   LockKeyhole,
+  X,
   Flag,
   Volume2,
   Activity,
+  Lightbulb,
+  Hand,
   Timer,
   BellRing,
   Contrast,
-  Check,
   PawPrint,
   Utensils,
   Trees,
@@ -44,7 +48,10 @@ import {
   Backpack,
   Languages,
   MessageCircleHeart,
+  WandSparkles,
 } from "lucide-react";
+import { temaIAT } from "../i18n/temaIA";
+import { temaIAAvailable } from "../services/temaIA";
 import {
   achievementStatus,
   claimAchievement,
@@ -68,7 +75,11 @@ import {
 } from "../data/catalog";
 import { OPPONENT_LEVELS, OPPONENT_STYLES } from "../game/opponent";
 import { economy, PuzzleEngine } from "../game/crossword-engine";
-import { currentStreak, dailyShareText } from "../game/dailyShare";
+import {
+  currentStreak,
+  dailyFinished,
+  dailyShareText,
+} from "../game/dailyShare";
 import { ShareResultButton } from "../components/ShareResultButton";
 import type { Player } from "../services/repository";
 import {
@@ -79,6 +90,7 @@ import {
 } from "../game/opponents";
 import { avatarOf, pickableAvatars } from "../game/avatars";
 import { DailyRewardFlow } from "./DailyReward";
+import { DailyWeek } from "./DailyWeek";
 import { SeasonGiftFlow } from "./Gifts";
 import { FeedbackDialog, FeedbackFlow } from "./Feedback";
 import { feedbackAvailable } from "../services/feedback";
@@ -93,20 +105,26 @@ import { playSfx } from "../services/sound";
 import { buzz } from "../services/haptics";
 import { PlayGamesCard } from "./PlayGamesCard";
 import { DuelCard } from "./DuelCard";
+import { MT } from "../i18n/match";
+import { track } from "../services/telemetry";
 import { LeagueHomeCard, LeagueResultFlow } from "./League";
+import { DailyRankCard, DailyRankResultFlow } from "./DailyRank";
 import { WorldCard } from "./WorldCard";
+import { BuilderPromo } from "./builder/BuilderPromo";
+import { builderEnabled } from "../services/featureFlags";
+import {
+  builderLevels,
+  isBuilderUnlocked,
+  type BuilderLevel,
+} from "../game/builder/adventure";
 import { HomeVideo } from "./HomeCards";
+import { FirstHome, newcomer } from "./FirstHome";
+import { UpdateCard, UpdateRewardFlow } from "./UpdateNudge";
+import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
 import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
-import {
-  changeLang,
-  choosableLangs,
-  htmlLang,
-  lang,
-  locale,
-  type Lang,
-} from "../i18n";
+import { changeLang, choosableLangs, htmlLang, lang, type Lang } from "../i18n";
 import {
   campaignT,
   casualT,
@@ -119,10 +137,15 @@ export function Home() {
   const wins = usePlayer(
     (s) => levels.filter((l) => s.player.stars[l.id]).length,
   );
+  // Quem ainda não venceu nada vê só o convite para a primeira fase.
+  const first = usePlayer((s) => newcomer(s.player));
+  if (first) return <FirstHome />;
   return (
     <>
       {/* O título fica só para leitores de tela: a arte do mundo já abre a tela. */}
       <h1 className="sr-only">{wins ? homeT.titleGoing : homeT.titleStart}</h1>
+      {/* Versão da loja antiga (sem Appodeal): convite para atualizar, com prêmio. */}
+      <UpdateCard />
       {/* Um botão principal por vez: quem ainda não venceu fase começa pela Aventura (o tutorial
           está na fase 1); depois, o duelo online, que é o que o jogo quer popularizar. */}
       {!wins && <WorldCard primary />}
@@ -132,9 +155,12 @@ export function Home() {
       {/* Vídeo premiado: banner abaixo do mundo quando cabe; senão, botão flutuante. */}
       <HomeVideo />
       <DailyRewardFlow />
+      <UpdateRewardFlow />
       <LeagueResultFlow />
+      <DailyRankResultFlow home />
       <SeasonGiftFlow />
       <FeedbackFlow />
+      <PlusOpenFlow />
     </>
   );
 }
@@ -161,14 +187,37 @@ export function WorldMap() {
 export function Campaign({ world = "vila" }: { world?: string }) {
   const p = usePlayer((s) => s.player);
   const map = mapOf(world);
-  const list = worldLevels(map.id);
+  // Trilha escolhida no card da home: Palavras Cruzadas ou Construtor (mesmos mundos e mapas).
+  const builder = builderEnabled() && p.adventureMode === "builder";
+  const builderAll = builder ? builderLevels() : [];
+  const list: { id: string; number: number }[] = builder
+    ? builderAll.filter((l) => l.world === map.id)
+    : worldLevels(map.id);
+  const starsOf: Record<string, number> = builder
+    ? (p.builderStars ?? {})
+    : p.stars;
+  const levelPath = (id: string) =>
+    builder ? `/construtor/${encodeURIComponent(`adv:${id}`)}` : `/play/${id}`;
   const nextMap = maps[maps.indexOf(map) + 1];
   const prevMap = maps[maps.indexOf(map) - 1];
   const unlockedLevel = (l: (typeof list)[number]) =>
-    l.number === 1 || !!p.stars[levels[l.number - 2].id];
-  const worldDone = list.every((l) => p.stars[l.id]);
-  const remaining = list.filter((l) => !p.stars[l.id]).length;
-  const worldStars = list.reduce((n, l) => n + (p.stars[l.id] ?? 0), 0);
+    builder
+      ? isBuilderUnlocked(l as BuilderLevel, starsOf, builderAll)
+      : l.number === 1 || !!p.stars[levels[l.number - 2].id];
+  const worldDone = list.every((l) => starsOf[l.id]);
+  const remaining = list.filter((l) => !starsOf[l.id]).length;
+  const worldStars = list.reduce((n, l) => n + (starsOf[l.id] ?? 0), 0);
+  const navigate = useNavigate();
+  // Toque numa fase bloqueada: aviso com atalho para a fase que o jogador pode jogar agora (antes o
+  // toque era ignorado e, no Clarity, jogadores tocavam várias vezes e desistiam).
+  const [lockedTap, setLockedTap] = useState(false);
+  const playable = (builder ? builderAll : levels).find(
+    (l) => !starsOf[l.id] && unlockedLevel(l),
+  );
+  const tapLocked = (level: number) => {
+    setLockedTap(true);
+    track("map_locked_tap", { level, playable: playable?.number ?? 0 });
+  };
   const rivalOf = (number: number) => opponentById(OPPONENT_BY_LEVEL[number]);
   // As posições dependem do tamanho real da tela.
   const [box, setBox] = useState({ w: 360, h: 640 });
@@ -225,12 +274,12 @@ export function Campaign({ world = "vila" }: { world?: string }) {
     }
     return best;
   };
-  const current = list.findIndex((l) => !p.stars[l.id]);
+  const current = list.findIndex((l) => !starsOf[l.id]);
   const here = current === -1 ? list.length - 1 : current;
   // Trecho já percorrido: do início até a fase atual (e um pouco além se ela já foi vencida).
   const reachedY = Math.max(
     yTop,
-    stopY(here) - (p.stars[list[here].id] && here > 0 ? 24 : 0),
+    stopY(here) - (starsOf[list[here].id] && here > 0 ? 24 : 0),
   );
   const startY = yBottom + 60;
   const progress = Array.from(
@@ -284,7 +333,7 @@ export function Campaign({ world = "vila" }: { world?: string }) {
       <ol className="campaign-levels">
         {list.map((l, i) => {
           const unlocked = unlockedLevel(l);
-          const state = p.stars[l.id]
+          const state = starsOf[l.id]
             ? "complete"
             : unlocked
               ? "current"
@@ -302,21 +351,32 @@ export function Campaign({ world = "vila" }: { world?: string }) {
                 aria-label={campaignT.level(
                   l.number,
                   boss ? rival?.name : undefined,
-                  p.stars[l.id] ?? 0,
+                  starsOf[l.id] ?? 0,
                   unlocked,
                 )}
-                onClick={(e) => !unlocked && e.preventDefault()}
+                onClick={(e) => {
+                  if (unlocked) return;
+                  e.preventDefault();
+                  tapLocked(l.number);
+                }}
                 className={`level-node ${state}`}
-                to={`/play/${l.id}`}
+                to={levelPath(l.id)}
               >
                 {unlocked ? l.number : <LockKeyhole />}
                 {boss && (
                   <Crown className="boss-crown" size={18} aria-hidden="true" />
                 )}
               </Link>
-              <strong className="stop-tag">
+              {/* A etiqueta também leva à fase (jogadores tocavam no "Você está aqui"). */}
+              <strong
+                className="stop-tag"
+                aria-hidden="true"
+                onClick={() =>
+                  unlocked ? navigate(levelPath(l.id)) : tapLocked(l.number)
+                }
+              >
                 {state === "complete"
-                  ? "★".repeat(p.stars[l.id])
+                  ? "★".repeat(starsOf[l.id])
                   : state === "current"
                     ? boss
                       ? campaignT.bossTag(rival?.name)
@@ -336,6 +396,26 @@ export function Campaign({ world = "vila" }: { world?: string }) {
       ) : (
         <div className="campaign-start">
           <Flag size={16} /> {map.start}
+        </div>
+      )}
+      {lockedTap && (
+        <div className="map-locked" role="alert">
+          <button
+            type="button"
+            className="map-locked-close"
+            aria-label={campaignT.close}
+            onClick={() => setLockedTap(false)}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+          <LockKeyhole size={22} aria-hidden="true" />
+          <strong>{MT.lockedTitle}</strong>
+          <p>{MT.lockedText}</p>
+          {playable && (
+            <Link className="button primary" to={levelPath(playable.id)}>
+              {campaignT.playLevel(playable.number)}
+            </Link>
+          )}
         </div>
       )}
     </section>
@@ -370,6 +450,18 @@ export function Casual() {
         <h1>{casualT.title}</h1>
         <p>{casualT.sub}</p>
       </div>
+      {temaIAAvailable() && (
+        <Link className="tema-ia-entry" to="/casual/tema">
+          <span className="tema-ia-entry-icon" aria-hidden="true">
+            <WandSparkles size={26} />
+          </span>
+          <span>
+            <b>{temaIAT.entry}</b>
+            <small>{temaIAT.entrySub}</small>
+          </span>
+          <ArrowRight size={20} aria-hidden="true" />
+        </Link>
+      )}
       <Deck
         className="theme-deck"
         label={casualT.themes}
@@ -423,6 +515,7 @@ export function Casual() {
           );
         }}
       />
+      <BuilderPromo place="casual" />
       {onlineAvailable() && (
         <Link className="online-entry" to="/online">
           <Swords size={22} aria-hidden="true" />
@@ -434,90 +527,18 @@ export function Casual() {
 }
 export function Daily() {
   const date = today();
-  const [year, month, day] = date.split("-").map(Number);
   const p = usePlayer((s) => s.player);
-  const days = new Date(year, month, 0).getDate();
-  const offset = new Date(year, month - 1, 1).getDay();
-  const iso = (n: number) =>
-    `${year}-${String(month).padStart(2, "0")}-${String(n).padStart(2, "0")}`;
   // Sequência: dias seguidos vencidos até hoje (ou até ontem, se hoje ainda não foi vencido).
   const streak = currentStreak(p.daily, date);
   const shareResult = dailyResultText(p, date, streak);
+  // Uma chance por dia: depois da partida (vencida ou não) o botão só revisita a grade.
+  const played = p.daily.includes(date) || dailyFinished(p.sessions, date);
   return (
     <>
-      <div className="page-heading">
-        <span className="eyebrow">{dailyT.eyebrow}</span>
-        <h1>{dailyT.title}</h1>
-        <p>{dailyT.sub}</p>
-      </div>
-      <p className="streak-pill">
-        <Sparkles size={18} aria-hidden="true" />
-        {streak > 1 ? dailyT.streak(streak) : dailyT.completed(p.daily.length)}
-      </p>
-      <section className="calendar-card">
-        <div className="calendar-title">
-          <CalendarDays />
-          <h2>
-            {new Intl.DateTimeFormat(locale(), {
-              month: "long",
-              year: "numeric",
-            })
-              .format(new Date(year, month - 1, day))
-              .replace(/^./, (c) => c.toUpperCase())}
-          </h2>
-          {/* Só a vitória conta no diário (uma vez por dia): o selo diz a condição. */}
-          <span className="pill">
-            {p.daily.includes(date)
-              ? dailyT.wonToday
-              : dailyT.prize(economy.daily)}
-          </span>
-        </div>
-        <div className="calendar">
-          {dailyT.weekdays.map((d, i) => (
-            <b key={i}>{d}</b>
-          ))}
-          {Array.from({ length: offset }, (_, i) => (
-            <span key={`b${i}`} />
-          ))}
-          {Array.from({ length: days }, (_, i) => {
-            const n = i + 1;
-            const completed = p.daily.includes(iso(n));
-            const missed = !completed && n < day;
-            return (
-              <span
-                className={`${n === day ? "today" : ""} ${completed ? "done" : ""} ${n > day ? "future" : ""} ${missed ? "missed" : ""}`}
-                key={n}
-                role="img"
-                aria-label={dailyT.day(
-                  n,
-                  completed
-                    ? dailyT.dayDone
-                    : n === day
-                      ? dailyT.dayToday
-                      : n > day
-                        ? dailyT.dayFuture
-                        : dailyT.dayMissed,
-                )}
-              >
-                {completed ? <Check size={20} /> : n}
-              </span>
-            );
-          })}
-        </div>
-        <ul className="calendar-legend" aria-hidden="true">
-          <li>
-            <Check size={14} /> {dailyT.legendWon}
-          </li>
-          <li>
-            <i className="dot today" /> {dailyT.legendToday}
-          </li>
-          <li>
-            <i className="dot missed" /> {dailyT.legendMissed}
-          </li>
-          <li>
-            <i className="dot future" /> {dailyT.legendSoon}
-          </li>
-        </ul>
+      {/* Sem o topo grande: a semana e o ranking já abrem a tela. */}
+      <h1 className="sr-only">{dailyT.title}</h1>
+      <section className="calendar-card daily-first">
+        <DailyWeek date={date} won={p.daily} />
         {shareResult ? (
           <div className="daily-actions">
             <ShareResultButton text={shareResult} className="button primary" />
@@ -527,11 +548,20 @@ export function Daily() {
           </div>
         ) : (
           <Link className="button primary" to="/play/daily">
-            {p.daily.includes(date) ? dailyT.revisit : dailyT.playToday}{" "}
+            {played ? dailyT.revisit : dailyT.playToday}{" "}
+            {/* Só a vitória conta no diário (uma vez por dia): o selo diz quanto rende. */}
+            {!played && (
+              <span className="week-prize" title={dailyT.prize(economy.daily)}>
+                <CoinIcon size={14} />+{economy.daily}
+                <span className="sr-only"> {dailyT.prize(economy.daily)}</span>
+              </span>
+            )}
             <ArrowRight size={18} />
           </Link>
         )}
       </section>
+      <DailyRankCard date={date} />
+      <DailyRankResultFlow />
     </>
   );
 }
@@ -591,6 +621,7 @@ export function Profile() {
             opponent={avatarOf(p.avatar)}
             size={currentFrame(p) ? 46 : 84}
             frame={currentFrame(p)}
+            plus={isPlus(p)}
           />
           <span className="profile-avatar-edit" aria-hidden="true">
             <Pencil size={15} />
@@ -598,7 +629,7 @@ export function Profile() {
         </button>
         <div className="profile-who">
           <span className="eyebrow">{profileT.eyebrow}</span>
-          <h1>{p.name.trim() || profileT.defaultName}</h1>
+          <h1 {...CLARITY_MASK}>{p.name.trim() || profileT.defaultName}</h1>
           <p>
             {profileT.summary(
               Object.keys(p.stars).length,
@@ -637,6 +668,7 @@ export function Profile() {
       >
         {tab === "resumo" && (
           <>
+            <BookProfileCard />
             <PlayGamesCard />
             <ProfileStats />
           </>
@@ -686,6 +718,7 @@ function EditProfileDialog({ onClose }: { onClose: () => void }) {
         <label className="profile-dialog-name">
           {profileT.nameLabel}
           <input
+            {...CLARITY_MASK}
             value={p.name}
             maxLength={30}
             onChange={(e) => update((s) => ({ ...s, name: e.target.value }))}
@@ -786,6 +819,42 @@ function ProfileSettings() {
           onChange={(e) =>
             update((s) => ({ ...s, animations: e.target.checked }))
           }
+        />
+      </label>
+      <label className="toggle">
+        <span>
+          <Lightbulb />
+          <span className="toggle-text">
+            {profileT.assistAuto}
+            <small>{profileT.assistAutoHint}</small>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={p.assistAuto !== false}
+          onChange={(e) => {
+            const on = e.target.checked;
+            update((s) => ({ ...s, assistAuto: on }));
+            track("assist_setting_changed", { setting: "auto", on });
+          }}
+        />
+      </label>
+      <label className="toggle">
+        <span>
+          <Hand />
+          <span className="toggle-text">
+            {profileT.assistMotion}
+            <small>{profileT.assistMotionHint}</small>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={p.assistMotion !== false}
+          onChange={(e) => {
+            const on = e.target.checked;
+            update((s) => ({ ...s, assistMotion: on }));
+            track("assist_setting_changed", { setting: "motion", on });
+          }}
         />
       </label>
       <label className="toggle">

@@ -1,0 +1,320 @@
+[
+  {
+    "palavra": "IRMAO",
+    "tipo": "palavra",
+    "pista": "Filho dos pais",
+    "dica": "É filho dos mesmos pais que outra pessoa."
+  },
+  {
+    "palavra": "TIA",
+    "tipo": "palavra",
+    "pista": "Irmã dos pais",
+    "dica": "É irmã do pai ou da mãe."
+  },
+  {
+    "palavra": "TIO",
+    "tipo": "palavra",
+    "pista": "Irmão dos pais",
+    "dica": "É irmão do pai ou da mãe."
+  },
+  {
+    "palavra": "AVO",
+    "tipo": "palavra",
+    "pista": "Mãe dos pais",
+    "dica": "É a mãe do pai ou da mãe."
+  },
+  {
+    "palavra": "NETA",
+    "tipo": "palavra",
+    "pista": "Filha dos filhos",
+    "dica": "É filha de um filho ou de uma filha."
+  },
+  {
+    "palavra": "NETO",
+    "tipo": "palavra",
+    "pista": "Filho dos filhos",
+    "dica": "É filho de um filho ou de uma filha."
+  },
+  {
+    "palavra": "PRIMA",
+    "tipo": "palavra",
+    "pista": "Filha de tio",
+    "dica": "É filha de um tio ou de uma tia."
+  },
+  {
+    "palavra": "PRIMO",
+    "tipo": "palavra",
+    "pista": "Filho de tio",
+    "dica": "É filho de um tio ou de uma tia."
+  },
+  {
+    "palavra": "SOGRA",
+    "tipo": "palavra",
+    "pista": "Mãe do par",
+    "dica": "É a mãe do cônjuge."
+  },
+  {
+    "palavra": "SOGRO",
+    "tipo": "palavra",
+    "pista": "Pai do par",
+    "dica": "É o pai do cônjuge."
+  },
+  {
+    "palavra": "GENRO",
+    "tipo": "palavra",
+    "pista": "Marido da filha",
+    "dica": "É o marido de uma filha."
+  },
+  {
+    "palavra": "NORA",
+    "tipo": "palavra",
+    "pista": "Esposa do filho",
+    "dica": "É a esposa de um filho."
+  },
+  {
+    "palavra": "BEBE",
+    "tipo": "palavra",
+    "pista": "Filho bem novo",
+    "dica": "É uma criança nos primeiros meses ou anos."
+  },
+  {
+    "palavra": "GEMEA",
+    "tipo": "palavra",
+    "pista": "Nasceu em par",
+    "dica": "É uma menina nascida na mesma gestação que outra."
+  },
+  {
+    "palavra": "CASAL",
+    "tipo": "palavra",
+    "pista": "Par de cônjuges",
+    "dica": "Duas pessoas unidas por relação amorosa ou casamento."
+  },
+  {
+    "palavra": "CLA",
+    "tipo": "palavra",
+    "pista": "Grupo de parentes",
+    "dica": "Grupo de pessoas ligadas por parentesco."
+  },
+  {
+    "palavra": "PROLE",
+    "tipo": "palavra",
+    "pista": "Filhos de alguém",
+    "dica": "Conjunto de filhos de uma pessoa ou casal."
+  },
+  {
+    "palavra": "LAR",
+    "tipo": "palavra",
+    "pista": "Casa da família",
+    "dica": "Casa vista como lugar de convivência familiar."
+  },
+  {
+    "palavra": "AFETO",
+    "tipo": "palavra",
+    "pista": "Carinho familiar",
+    "dica": "Sentimento de carinho por alguém próximo."
+  },
+  {
+    "palavra": "UNIAO",
+    "tipo": "palavra",
+    "pista": "Família reunida",
+    "dica": "Vínculo que mantém pessoas próximas e juntas."
+  },
+  {
+    "palavra": "ADOCAO",
+    "tipo": "palavra",
+    "pista": "Filho por vínculo",
+    "dica": "Ato legal de acolher alguém como filho."
+  },
+  {
+    "palavra": "BODA",
+    "tipo": "palavra",
+    "pista": "Festa de casamento",
+    "dica": "Celebração que marca uma união matrimonial."
+  },
+  {
+    "palavra": "NOIVO",
+    "tipo": "palavra",
+    "pista": "Vai se casar",
+    "dica": "Homem que está prestes a se casar."
+  },
+  {
+    "palavra": "ALTAR",
+    "tipo": "palavra",
+    "pista": "Local da cerimônia",
+    "dica": "Lugar onde pode ocorrer a cerimônia de casamento."
+  },
+  {
+    "palavra": "BERCO",
+    "tipo": "palavra",
+    "pista": "Cama do bebê",
+    "dica": "Cama pequena usada por um bebê."
+  },
+  {
+    "palavra": "PARTO",
+    "tipo": "palavra",
+    "pista": "Chegada do bebê",
+    "dica": "Momento em que o bebê nasce."
+  },
+  {
+    "palavra": "GESTAR",
+    "tipo": "palavra",
+    "pista": "Gerar no ventre",
+    "dica": "Levar um bebê no útero durante a gravidez."
+  },
+  {
+    "palavra": "PARIR",
+    "tipo": "palavra",
+    "pista": "Dar à luz",
+    "dica": "Ação de dar à luz um bebê."
+  },
+  {
+    "palavra": "CRIAR",
+    "tipo": "palavra",
+    "pista": "Cuidar do filho",
+    "dica": "Acompanhar e educar uma criança enquanto cresce."
+  },
+  {
+    "palavra": "CUIDAR",
+    "tipo": "palavra",
+    "pista": "Dar atenção",
+    "dica": "Proteger e atender às necessidades de alguém."
+  },
+  {
+    "palavra": "EDUCAR",
+    "tipo": "palavra",
+    "pista": "Ensinar valores",
+    "dica": "Orientar uma criança e ajudá-la a aprender."
+  },
+  {
+    "palavra": "HERDAR",
+    "tipo": "palavra",
+    "pista": "Receber dos pais",
+    "dica": "Receber bens ou características de familiares."
+  },
+  {
+    "palavra": "GENE",
+    "tipo": "palavra",
+    "pista": "Unidade herdada",
+    "dica": "Unidade biológica transmitida de pais para filhos."
+  },
+  {
+    "palavra": "DNA",
+    "tipo": "sigla",
+    "pista": "Código herdado",
+    "dica": "Molécula que carrega informações hereditárias."
+  },
+  {
+    "palavra": "PAIS",
+    "tipo": "palavra",
+    "pista": "Mãe e pai",
+    "dica": "Termo que reúne a mãe e o pai de alguém."
+  },
+  {
+    "palavra": "ESPOSO",
+    "tipo": "palavra",
+    "pista": "Marido",
+    "dica": "Homem unido a alguém pelo casamento."
+  },
+  {
+    "palavra": "ESPOSA",
+    "tipo": "palavra",
+    "pista": "Mulher casada",
+    "dica": "Mulher unida a alguém pelo casamento."
+  },
+  {
+    "palavra": "MARIDO",
+    "tipo": "palavra",
+    "pista": "Cônjuge homem",
+    "dica": "Homem casado com outra pessoa."
+  },
+  {
+    "palavra": "BISAVO",
+    "tipo": "palavra",
+    "pista": "Avó dos pais",
+    "dica": "É a mãe de um avô ou de uma avó."
+  },
+  {
+    "palavra": "VOVO",
+    "tipo": "palavra",
+    "pista": "Avó querida",
+    "dica": "Forma carinhosa de chamar a avó."
+  },
+  {
+    "palavra": "ADULTO",
+    "tipo": "palavra",
+    "pista": "Filho crescido",
+    "dica": "Pessoa que já atingiu a maturidade."
+  },
+  {
+    "palavra": "ORIGEM",
+    "tipo": "palavra",
+    "pista": "Raiz da família",
+    "dica": "Procedência ou começo de uma linhagem familiar."
+  },
+  {
+    "palavra": "ARVORE",
+    "tipo": "palavra",
+    "pista": "Mapa de parentes",
+    "dica": "Diagrama que mostra relações entre gerações da família."
+  },
+  {
+    "palavra": "ALBUM",
+    "tipo": "palavra",
+    "pista": "Fotos da família",
+    "dica": "Livro ou coleção para guardar retratos de parentes."
+  },
+  {
+    "palavra": "VISITA",
+    "tipo": "palavra",
+    "pista": "Ida a parentes",
+    "dica": "Encontro feito ao ir à casa de familiares."
+  },
+  {
+    "palavra": "BODAS",
+    "tipo": "palavra",
+    "pista": "Anos de casamento",
+    "dica": "Comemoração de um marco da vida conjugal."
+  },
+  {
+    "palavra": "NATAL",
+    "tipo": "palavra",
+    "pista": "Festa em família",
+    "dica": "Data comemorativa frequentemente celebrada com parentes."
+  },
+  {
+    "palavra": "CEIA",
+    "tipo": "palavra",
+    "pista": "Refeição festiva",
+    "dica": "Refeição especial que costuma reunir familiares."
+  },
+  {
+    "palavra": "JANTAR",
+    "tipo": "palavra",
+    "pista": "Refeição da noite",
+    "dica": "Refeição noturna que pode reunir a família."
+  },
+  {
+    "palavra": "APOIO",
+    "tipo": "palavra",
+    "pista": "Ajuda familiar",
+    "dica": "Amparo que parentes podem oferecer uns aos outros."
+  },
+  {
+    "palavra": "APOIAR",
+    "tipo": "palavra",
+    "pista": "Dar amparo",
+    "dica": "Oferecer ajuda a alguém da família."
+  },
+  {
+    "palavra": "VO",
+    "tipo": "palavra",
+    "pista": "Mãe da mãe",
+    "dica": "Avó, em forma carinhosa e abreviada."
+  },
+  {
+    "palavra": "MAE",
+    "tipo": "palavra",
+    "pista": "Genitora de alguém",
+    "dica": "Mulher que tem um filho ou uma filha."
+  }
+]

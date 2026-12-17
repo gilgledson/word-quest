@@ -13,7 +13,7 @@ interface ReviewPlugin {
   requestReview(): Promise<void>;
 }
 const Review = registerPlugin<ReviewPlugin>("Review");
-const STORE_ID = "br.com.wordquest.game";
+export const STORE_ID = "br.com.wordquest.game";
 
 export const REVIEW_MIN_WINS = 3;
 /** Dias diferentes em que o jogador jogou para ele já contar como "voltou ao jogo". */

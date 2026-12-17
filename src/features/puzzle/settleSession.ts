@@ -4,6 +4,7 @@ import {
   economy,
   positions,
   type PuzzleEngine,
+  type PuzzleWord,
   type Session,
 } from "../../game/crossword-engine";
 import {
@@ -13,6 +14,18 @@ import {
 } from "../../services/repository";
 import { addLeagueXp, xpFor } from "../../game/league";
 import { applyTowerResult } from "../../game/tower";
+import { boostDuel, isPlus } from "../../game/premium";
+import {
+  bookDay,
+  bookMode,
+  bookSource,
+  recordBookWords,
+  refreshEarned,
+} from "../../game/book";
+import { bookCatalog } from "../../game/bookCatalog";
+import { lang as currentLang, type Lang } from "../../i18n";
+import { levels } from "../../data/catalog";
+import { reportError } from "../../services/telemetry";
 
 interface Context {
   engine: PuzzleEngine;
@@ -27,6 +40,8 @@ interface Context {
   now?: number;
   /** Andar da Torre das Palavras (a partida é da torre): vencer sobe o andar. */
   towerFloor?: number;
+  /** Idioma da partida (Grande Livro); padrão: o idioma atual. */
+  lang?: Lang;
 }
 /**
  * Grava a sessão no jogador, cobra `cost` moedas e, quando a grade acaba pela primeira vez,
@@ -47,6 +62,7 @@ export function settleSession(
     date,
     now,
     towerFloor,
+    lang,
   }: Context,
 ): Player {
   const settled = { ...next };
@@ -58,7 +74,9 @@ export function settleSession(
   let history = p.history ?? [];
   let cleanWins = p.cleanWins ?? 0;
   let tower = p.tower;
-  const wordsFound = discover(p, next, engine, puzzleId, sessionKey);
+  let paidWins = p.paidWins;
+  const closed = closedByPlayer(p, next, engine, sessionKey);
+  const wordsFound = discover(p, closed, puzzleId);
   if (engine.complete(settled) && !settled.claimed) {
     const { p: mine, ai } = settled.scores;
     const result = (
@@ -68,11 +86,20 @@ export function settleSession(
       // Desafio do dia: só a vitória conta, uma vez por dia.
       if (result === "win" && !days.includes(date)) {
         coins += economy.daily;
+        settled.paid = economy.daily;
         days = [...days, date];
       }
     } else if (!(sessionKey in duels)) {
-      coins = Math.max(0, coins + duelCoins(result, online));
+      const winsToday = paidWins?.date === date ? paidWins.count : 0;
+      // Plus: +50% nas moedas de vitória e empate (perder continua sem pagar).
+      const pay = boostDuel(
+        duelCoins(result, online, winsToday),
+        isPlus(p, now ?? Date.now()),
+      );
+      coins = Math.max(0, coins + pay);
+      settled.paid = pay;
       duels = { ...duels, [sessionKey]: result };
+      if (result === "win") paidWins = { date, count: winsToday + 1 };
     }
     // Vencer o oponente conclui a fase e libera a próxima (o modo casual não tem progresso).
     if (result === "win" && !daily && !casual)
@@ -111,23 +138,71 @@ export function settleSession(
     history,
     cleanWins,
     ...(tower ? { tower } : {}),
+    ...(paidWins ? { paidWins } : {}),
     wordsFound,
     sessions: { ...p.sessions, [sessionKey]: settled },
   };
-  return addLeagueXp(after, xpFor(p, after, { online }), now);
+  const book = writeBook(p, closed, {
+    daily,
+    casual,
+    online,
+    towerFloor,
+    puzzleId,
+    date,
+    lang: lang ?? currentLang(),
+  });
+  return addLeagueXp(
+    book === p.book ? after : { ...after, book },
+    xpFor(p, after, { online }),
+    now,
+  );
 }
+
 /**
- * Palavras que o jogador fechou nesta jogada (ao menos uma casa nova dela é dele), ainda não
- * descobertas naquela fase: refazer a fase não conta de novo.
+ * Grande Livro: registra as palavras que o jogador fechou nesta jogada, se o modo estiver na
+ * lista branca (Aventura, Diário, Torre). Qualquer erro fica só no livro: devolve o livro de antes
+ * e a partida segue com moedas, estrelas e progresso normais.
  */
-function discover(
+function writeBook(
+  p: Player,
+  closed: PuzzleWord[],
+  c: {
+    daily: boolean;
+    casual: boolean;
+    online?: boolean;
+    towerFloor?: number;
+    puzzleId: string;
+    date: string;
+    lang: Lang;
+  },
+) {
+  try {
+    if (!closed.length) return p.book;
+    const mode = bookMode({
+      ...c,
+      adventure: levels.some((l) => l.id === c.puzzleId),
+    });
+    if (!mode) return p.book;
+    const { book, added } = recordBookWords(
+      p.book,
+      c.lang,
+      closed.map((w) => w.answer),
+      bookSource(mode, c.puzzleId, c.towerFloor),
+      bookDay(c.date),
+    );
+    return added.length ? refreshEarned(book, bookCatalog(c.lang)) : p.book;
+  } catch (error) {
+    reportError(error);
+    return p.book;
+  }
+}
+/** Palavras que o jogador fechou nesta jogada: ao menos uma casa nova dela é dele. */
+function closedByPlayer(
   p: Player,
   next: Session,
   engine: PuzzleEngine,
-  puzzleId: string,
   sessionKey: string,
-) {
-  const found = p.wordsFound ?? {};
+): PuzzleWord[] {
   const before = p.sessions[sessionKey];
   const solvedBefore = new Set(
     before ? engine.solved(before).map((w) => w.id) : [],
@@ -137,15 +212,17 @@ function discover(
       (k) => !before?.locked.includes(k) && next.owners[k] === "p",
     ),
   );
-  const known = new Set(found[puzzleId] ?? []);
-  const added = engine
+  return engine
     .solved(next)
     .filter(
       (w) =>
-        !solvedBefore.has(w.id) &&
-        !known.has(w.id) &&
-        positions(w).some((c) => fresh.has(c.key)),
-    )
-    .map((w) => w.id);
+        !solvedBefore.has(w.id) && positions(w).some((c) => fresh.has(c.key)),
+    );
+}
+/** Das palavras fechadas, as ainda não descobertas naquela fase: refazer a fase não conta de novo. */
+function discover(p: Player, closed: PuzzleWord[], puzzleId: string) {
+  const found = p.wordsFound ?? {};
+  const known = new Set(found[puzzleId] ?? []);
+  const added = closed.map((w) => w.id).filter((id) => !known.has(id));
   return added.length ? { ...found, [puzzleId]: [...known, ...added] } : found;
 }

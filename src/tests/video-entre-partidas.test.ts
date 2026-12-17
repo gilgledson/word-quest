@@ -9,14 +9,27 @@ import {
 } from "../game/adBreak";
 import { ADS_CONFIG, interstitialUnit } from "../services/adsConfig";
 import {
+  BREAK_RETRY_MS,
+  BREAK_WAIT_MS,
   noteDuelEnd,
   playAdBreakIfDue,
   setBreakDriver,
   type BreakDriver,
 } from "../services/interstitialAds";
 import { setAdDriver } from "../services/rewardedAds";
+import * as telemetry from "../services/telemetry";
 import { initialPlayer } from "../services/repository";
 import { usePlayer } from "../stores/player";
+
+// O vídeo de tela cheia está desligado no app desde 16/12/2026; aqui a regra é testada ligada.
+const CONFIG = ADS_CONFIG as { interstitialEnabled: boolean };
+const SHIPPED = CONFIG.interstitialEnabled;
+beforeEach(() => {
+  CONFIG.interstitialEnabled = true;
+});
+afterEach(() => {
+  CONFIG.interstitialEnabled = SHIPPED;
+});
 
 const DAY = "2026-12-02";
 const video = (o: Partial<AdBreakState> = {}): AdBreakState => ({
@@ -35,20 +48,25 @@ describe("regra do vídeo a cada 3 partidas", () => {
     expect(next).toMatchObject({ date: "2026-12-03", duels: 1, shown: 0 });
   });
 
-  it("é hora a cada 3 partidas, até 4 por dia, com 3 min entre os vídeos", () => {
+  it("é hora a cada 3 partidas, sem limite prático por dia (teto 30), com 3 min entre os vídeos", () => {
     const NOW = 10_000_000;
-    expect(AD_BREAK).toMatchObject({ afterDuels: 3, maxPerDay: 4 });
+    expect(AD_BREAK).toMatchObject({ afterDuels: 3, maxPerDay: 30 });
     expect(adBreakDue(video({ duels: 2, since: 2 }), DAY, NOW)).toBe(false);
     expect(adBreakDue(video({ duels: 3, since: 3 }), DAY, NOW)).toBe(true);
     // Depois de um vídeo: mais 3 partidas e 3 minutos.
     let s = markShown(video({ duels: 3, since: 3 }), DAY, NOW);
-    for (let i = 0; i < 3; i++) s = countDuel(s, DAY);
+    for (let i = 0; i < 2; i++) s = countDuel(s, DAY);
+    expect(adBreakDue(s, DAY, NOW + AD_BREAK.minGapMs)).toBe(false);
+    s = countDuel(s, DAY);
     expect(adBreakDue(s, DAY, NOW + 60_000)).toBe(false);
     expect(adBreakDue(s, DAY, NOW + AD_BREAK.minGapMs)).toBe(true);
-    // Limite do dia.
+    // Quem joga muito continua vendo; só o teto de segurança para.
     expect(adBreakDue(video({ duels: 20, since: 3, shown: 4 }), DAY, NOW)).toBe(
-      false,
+      true,
     );
+    expect(
+      adBreakDue(video({ duels: 99, since: 3, shown: 30 }), DAY, NOW),
+    ).toBe(false);
     expect(adBreakDue(video({ duels: 4, since: 4 }), "2026-12-03")).toBe(false);
     expect(adBreakDue(undefined, DAY)).toBe(false);
   });
@@ -98,9 +116,10 @@ describe("vídeo ao sair do resultado", () => {
   it("toca depois da 3ª partida e de novo 3 partidas e 3 min depois", async () => {
     const t0 = Date.now();
     const now = vi.spyOn(Date, "now").mockReturnValue(t0);
-    noteDuelEnd();
-    noteDuelEnd();
-    await playAdBreakIfDue();
+    for (let i = 0; i < 2; i++) {
+      noteDuelEnd();
+      await playAdBreakIfDue();
+    }
     expect(shows).toBe(0);
     noteDuelEnd();
     await playAdBreakIfDue();
@@ -119,15 +138,15 @@ describe("vídeo ao sair do resultado", () => {
     expect(shows).toBe(2);
   });
 
-  it("para no 4º vídeo do dia", async () => {
+  it("para no teto de segurança do dia", async () => {
     let t = Date.now();
     vi.spyOn(Date, "now").mockImplementation(() => t);
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < AD_BREAK.maxPerDay * AD_BREAK.afterDuels + 6; i++) {
       noteDuelEnd();
       await playAdBreakIfDue();
       t += AD_BREAK.minGapMs;
     }
-    expect(shows).toBe(4);
+    expect(shows).toBe(AD_BREAK.maxPerDay);
   });
 
   it("se o vídeo falhar, tenta de novo na próxima saída", async () => {
@@ -153,5 +172,125 @@ describe("vídeo ao sair do resultado", () => {
       (ADS_CONFIG as { interstitialEnabled: boolean }).interstitialEnabled =
         before;
     }
+  });
+});
+
+describe("vídeo de tela cheia pronto a tempo", () => {
+  let shows = 0;
+  let loads = 0;
+  beforeEach(() => {
+    shows = 0;
+    loads = 0;
+    setAdDriver({
+      setup: async () => true,
+      load: async () => false,
+      show: async () => ({ earned: false, reason: "x" }),
+    });
+    usePlayer.setState({ player: { ...initialPlayer, tutorialDone: true } });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    setBreakDriver(undefined);
+    setAdDriver(undefined);
+  });
+  const show = async () => {
+    shows++;
+    return { shown: true };
+  };
+
+  it("carga que falha tenta de novo sozinha e o vídeo fica pronto para a saída", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const track = vi.spyOn(telemetry, "track");
+    let fail = true;
+    setBreakDriver({
+      load: async () => {
+        loads++;
+        if (fail)
+          throw { code: 0, message: "Unable to obtain a JavascriptEngine." };
+        return true;
+      },
+      show,
+    });
+    noteDuelEnd();
+    noteDuelEnd(); // falta uma partida: começa a carregar (e falha)
+    await vi.advanceTimersByTimeAsync(0);
+    expect(loads).toBe(1);
+    expect(track).toHaveBeenCalledWith(
+      "ad_break_unavailable",
+      expect.objectContaining({
+        step: "load",
+        code: "0",
+        reason: "Unable to obtain a JavascriptEngine.",
+        attempt: 0,
+      }),
+    );
+    fail = false;
+    await vi.advanceTimersByTimeAsync(BREAK_RETRY_MS[0]);
+    expect(loads).toBe(2);
+    noteDuelEnd();
+    await playAdBreakIfDue();
+    expect(shows).toBe(1);
+    expect(loads).toBe(3); // o próximo vídeo já começou a carregar
+  });
+
+  it("desiste depois de 3 novas tentativas", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    setBreakDriver({
+      load: async () => {
+        loads++;
+        return false;
+      },
+      show,
+    });
+    noteDuelEnd();
+    noteDuelEnd();
+    await vi.advanceTimersByTimeAsync(10 * 60_000);
+    expect(loads).toBe(1 + BREAK_RETRY_MS.length);
+  });
+
+  it("vídeo que demora não abre dentro da próxima partida; fica para a próxima saída", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let finish: (ok: boolean) => void = () => {};
+    setBreakDriver({
+      load: () =>
+        new Promise<boolean>((r) => {
+          loads++;
+          finish = r;
+        }),
+      show,
+    });
+    for (let i = 0; i < 3; i++) noteDuelEnd();
+    const exit = playAdBreakIfDue();
+    await vi.advanceTimersByTimeAsync(BREAK_WAIT_MS);
+    await exit;
+    finish(true);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(shows).toBe(0);
+    expect(usePlayer.getState().player.adBreak?.shown).toBe(0);
+    // Na saída seguinte o vídeo já está pronto.
+    noteDuelEnd();
+    await playAdBreakIfDue();
+    expect(shows).toBe(1);
+    expect(loads).toBe(2);
+  });
+
+  it("sem carregar o próximo depois do último vídeo do dia", async () => {
+    let t = Date.now();
+    vi.spyOn(Date, "now").mockImplementation(() => t);
+    setBreakDriver({
+      load: async () => {
+        loads++;
+        return true;
+      },
+      show,
+    });
+    for (let i = 0; i < AD_BREAK.maxPerDay * AD_BREAK.afterDuels + 3; i++) {
+      noteDuelEnd();
+      await playAdBreakIfDue();
+      t += AD_BREAK.minGapMs;
+    }
+    expect(shows).toBe(AD_BREAK.maxPerDay);
+    expect(loads).toBe(AD_BREAK.maxPerDay);
   });
 });

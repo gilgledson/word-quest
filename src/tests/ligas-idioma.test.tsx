@@ -132,7 +132,7 @@ describe("ligas separadas por idioma", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Criar partida/ }),
+      screen.getByRole("button", { name: /Enviar desafio/ }),
     ).toBeDisabled();
   });
 });

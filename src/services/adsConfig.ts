@@ -11,10 +11,12 @@ export const ADS_CONFIG = {
   /** Bloco de anúncio premiado do Android (ca-app-pub-XXXX/YYYY). Vazio = bloco de teste. */
   rewardedAndroid: "ca-app-pub-9508887934280684/7804245389",
   /**
-   * Vídeo de tela cheia a cada 3 partidas, até 4 por dia (ver game/adBreak). Para desligar, troque
-   * para `false` e publique uma atualização ao vivo.
+   * Vídeo de tela cheia a cada 3 partidas, sem limite prático por dia (ver game/adBreak). DESLIGADO em
+   * 16/12/2026 para crescer a base de jogadores (rendia < US$ 1/semana): sem ele, a loja também esconde
+   * o "Sem anúncios" e o benefício "Sem vídeos entre as partidas" do Plus. Para religar, troque para
+   * `true` e publique uma atualização ao vivo. Os vídeos premiados seguem ligados (`enabled`).
    */
-  interstitialEnabled: true,
+  interstitialEnabled: false,
   /** Bloco intersticial "video_apos_3_duelos" do app WordQuest no AdMob. Vazio = bloco de teste. */
   interstitialAndroid: "ca-app-pub-9508887934280684/4539534208",
 };

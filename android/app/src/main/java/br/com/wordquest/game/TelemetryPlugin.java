@@ -26,6 +26,10 @@ public class TelemetryPlugin extends Plugin {
   @PluginMethod
   public void logEvent(PluginCall call) {
     String name = call.getString("name");
+    // Os marcos de campanha também vão à Meta (Meta Ads), com ou sem o Firebase no build.
+    if (name != null) MetaEvents.track(getContext(), name);
+    // E ao AppsFlyer, pelo Appodeal, para comparar as campanhas.
+    if (name != null) AppsFlyerEvents.track(name, call.getObject("params", new JSObject()));
     if (name == null || !ready()) {
       call.resolve();
       return;

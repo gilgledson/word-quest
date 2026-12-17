@@ -74,3 +74,14 @@ if (!window.ResizeObserver) {
     disconnect() {}
   };
 }
+
+// Início direto na fase 1 (FirstHome): desligado nos testes para a tela inicial aparecer como antes;
+// src/tests/home.test.tsx liga de propósito para testar o início direto.
+import { beforeEach as setupBeforeEach } from "vitest";
+setupBeforeEach(() => {
+  try {
+    localStorage.setItem("wordquest.autostart", "0");
+  } catch {
+    /* ambiente sem localStorage */
+  }
+});

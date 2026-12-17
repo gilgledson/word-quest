@@ -1,0 +1,38 @@
+{
+  "pt": [
+    "Oi! Eu sou a Lia e vou te mostrar como jogar WordQuest. É rapidinho!",
+    "O tabuleiro é uma cruzadinha. Cada pista tem uma setinha, que mostra onde vai a resposta.",
+    "Olha: “Cai da chuva”. A resposta é ÁGUA. Toque nas letras lá embaixo para colocar nas casas.",
+    "Depois toque em confirmar. Letra certa vale 1 ponto. Letra errada tira 1 ponto e volta pra você.",
+    "Agora é a vez do rival. Vocês jogam um de cada vez, e as letras roxas são dele.",
+    "Atenção: nem sempre suas letras formam uma palavra. Use só as que encaixam e guarde o resto pra depois.",
+    "Olha a pista: “Bebê de mosca”. Eu sei que é LARVA, mas não tenho o L para completar.",
+    "Então eu jogo as letras que tenho, até em duas palavras de uma vez, e confirmo. Cada letra certa vale ponto!",
+    "Viu? O rival fechou LARVA e levou a palavra inteira! E as casas 2× e 3× multiplicam a letra.",
+    "Sem letra boa? Use Trocar ou Dica. No fim, quem tiver mais pontos vence. Bora jogar?"
+  ],
+  "es": [
+    "¡Hola! Soy Lia y te voy a enseñar a jugar WordQuest. ¡Es rapidito!",
+    "El tablero es un crucigrama. Cada pista tiene una flechita que muestra dónde va la respuesta.",
+    "Mira: “De la oveja”. La respuesta es LANA. Toca las letras de abajo para ponerlas en las casillas.",
+    "Luego toca confirmar. Letra correcta suma un punto. Letra incorrecta resta uno y vuelve a ti.",
+    "Ahora juega el rival. Juegan por turnos, y las letras moradas son suyas.",
+    "Ojo: tus letras no siempre forman una palabra. Usa solo las que encajan y guarda el resto.",
+    "Mira la pista: “En este momento”. Sé que es AHORA, pero no tengo la A para completarla.",
+    "Entonces juego las letras que tengo, incluso en dos palabras a la vez, y confirmo. ¡Cada letra correcta suma!",
+    "Cuidado: quien cierra una palabra se lleva todas sus letras. Y las casillas 2× y 3× multiplican la letra.",
+    "¿Sin buenas letras? Usa Cambiar o Ayuda. Al final, gana quien tenga más puntos. ¡A jugar!"
+  ],
+  "en": [
+    "Hi! I'm Lia, and I'll show you how to play WordQuest. It's quick!",
+    "The board is a crossword. Each clue has a little arrow showing where the answer goes.",
+    "Look: “Small fruit pie”. The answer is TART. Tap the letters below to place them in the squares.",
+    "Then tap confirm. A right letter scores a point. A wrong one loses a point and comes back to you.",
+    "Now it's your rival's turn. You take turns, and the purple letters are theirs.",
+    "Heads up: your letters won't always spell a word. Use only the ones that fit and save the rest.",
+    "Look at this clue: “Stretch to”. I know it's REACH, but I don't have the A and the C.",
+    "So I play the letters I have, even in two words at once, and confirm. Every right letter scores!",
+    "Careful: whoever finishes a word takes all its letters. And 2× and 3× squares multiply the letter.",
+    "No good letters? Use Swap or Hint. In the end, whoever has the most points wins. Let's play!"
+  ]
+}

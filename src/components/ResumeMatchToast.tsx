@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Slide, ToastContainer, toast } from "react-toastify";
 import { Swords } from "lucide-react";
@@ -18,6 +18,8 @@ export function ResumeMatchToast({
   title = T.inProgress,
   detail,
   action = T.back,
+  art,
+  variant,
 }: {
   code: string | undefined;
   visible: boolean;
@@ -30,6 +32,10 @@ export function ResumeMatchToast({
   detail?: string;
   /** Texto do botão que abre a partida. */
   action?: string;
+  /** No lugar das espadas (ex.: o rosto do rival na "Sua vez!"). */
+  art?: ReactNode;
+  /** Visual próprio do aviso (classe `resume-toast is-<variant>`). */
+  variant?: string;
 }) {
   const closedFor = useRef<string | undefined>(undefined);
   const leaving = useRef(false);
@@ -43,7 +49,7 @@ export function ResumeMatchToast({
     leaving.current = false;
     if (toast.isActive(id)) return;
     toast(
-      <div className="resume-toast">
+      <div className={`resume-toast${variant ? ` is-${variant}` : ""}`}>
         <div className="resume-toast-text">
           <strong>{title}</strong>
           <span>
@@ -82,7 +88,7 @@ export function ResumeMatchToast({
           )}
         </div>
         <span className="resume-toast-art" aria-hidden="true">
-          <Swords size={24} />
+          {art ?? <Swords size={24} />}
         </span>
       </div>,
       {
@@ -96,7 +102,7 @@ export function ResumeMatchToast({
         },
       },
     );
-  }, [code, visible, onEnd, id, title, detail, action]);
+  }, [code, visible, onEnd, id, title, detail, action, art, variant]);
   return null;
 }
 

@@ -1,4 +1,15 @@
-import { GameTabs } from "../components/GameTabs";
+import { BT } from "../i18n/builder";
+import { builderEnabled } from "../services/featureFlags";
+import { roomMode } from "../services/builderOnline";
+import { BuilderChallenge, ModeTabs } from "./builder/ModePicker";
+import { CLARITY_MASK } from "../services/clarity";
+import { canSay, type ChatId, type ChatLine } from "../game/duelChat";
+import {
+  withRival,
+  withRivalResult,
+  type RivalBook,
+  type RivalResult,
+} from "../game/rivals";
 import { coinSource } from "../services/coinFlow";
 import {
   useEffect,
@@ -13,8 +24,10 @@ import { addLeagueXp, LEAGUE_XP } from "../game/league";
 import { FramedAvatar } from "../components/FrameArt";
 import type { Player } from "../services/repository";
 import { currentFrame, isFrameId } from "../game/frames";
+import { isPlus } from "../game/premium";
 import {
   Link,
+  Navigate,
   useNavigate,
   useParams,
   useSearchParams,
@@ -22,11 +35,13 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  Bell,
+  Bot,
   Copy,
   Dices,
-  MailOpen,
   Search,
   Share2,
+  Sparkles,
   Swords,
   Timer,
   Users,
@@ -66,6 +81,7 @@ import {
   newCode,
   roomPuzzle,
   pickOnlinePuzzle,
+  roomThemeName,
   rivalProfile,
   rivalSeat,
   roleOf,
@@ -105,6 +121,10 @@ import {
 import { CoinIcon } from "../components/CoinIcon";
 import { RecaptchaNotice } from "../components/RecaptchaNotice";
 import { BoardSizePicker } from "./BoardSizePicker";
+import { ThemeCarousel } from "./ThemeCarousel";
+import { gradeParaJogar, temasDoIdioma, useTemasIA } from "../services/temaIA";
+import { TEMA_IA_SIZES, type TemaIASize } from "../game/temaIA";
+import { temaIAT } from "../i18n/temaIA";
 import { Choices } from "./Choices";
 import { onlineText as T } from "../i18n/online";
 import { lang } from "../i18n";
@@ -117,6 +137,8 @@ import {
   oldBotRooms,
   pickEntry,
   staleEntries,
+  LOBBY_FRESH_MS,
+  LOBBY_WAIT_MS,
   type BotRoom,
 } from "../game/matchmaking";
 
@@ -125,6 +147,8 @@ import {
 export const RIVAL_OFFLINE_MS = 120_000;
 /** Quanto a tela "Oponente encontrado!" fica antes de abrir a partida. */
 const FOUND_MS = 1_800;
+/** Quanto a procura espera o servidor apagar a própria sala antes de seguir com o rival do jogo. */
+const GIVE_UP_MS = 2_500;
 
 /** Assento do jogador na sala: nome, avatar e a moldura em uso (o amigo a vê no duelo). */
 const seatOf = (uid: string, p: Player): OnlineSeat => {
@@ -134,16 +158,21 @@ const seatOf = (uid: string, p: Player): OnlineSeat => {
     name: p.name.trim() || T.defaultPlayer,
     avatar: p.avatar,
     ...(frame ? { frame } : {}),
+    ...(isPlus(p) ? { plus: true } : {}),
   };
 };
 
-/** Tela de entrada do duelo ao vivo: criar uma partida ou entrar com o código do amigo. */
+/**
+ * Tela do duelo online (referência: docs/referencias/duelo-redesenho/referencia-duelo-v2.png):
+ * "Minhas partidas" no topo, depois "Procurar oponente" e o cartão "Jogar com um amigo" (criar
+ * partida abre uma tela própria; entrar com código abre o campo do código no próprio cartão).
+ */
 export function OnlineLobby() {
   const player = usePlayer((s) => s.player);
   const navigate = useNavigate();
   const [code, setCode] = useState("");
-  const [mode, setMode] = useState<"criar" | "entrar">("criar");
-  const [theme, setTheme] = useState(SURPRISE_THEME);
+  // "Entrar com código" abre o campo do código dentro do cartão do amigo.
+  const [joining, setJoining] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<OnlineRoom | null>(null);
@@ -208,88 +237,51 @@ export function OnlineLobby() {
     <>
       <div className="page-heading">
         <span className="eyebrow">{T.eyebrow}</span>
-        <h1>{T.playWithFriend}</h1>
+        <h1>{T.duelTitle}</h1>
       </div>
-      <MyMatches />
-      <section className="online-card online-quick" aria-label={T.findOpponent}>
-        <button
-          type="button"
-          className="button primary"
-          onClick={() => {
-            track("online_search_cta");
-            navigate("/online/procurar");
-          }}
-        >
-          <Search size={20} aria-hidden="true" /> {T.findOpponent}
-        </button>
-        <p className="online-hint">{T.findOpponentHint}</p>
-      </section>
-      <GameTabs
-        className="online-tabs"
-        panelId="online-panel"
-        value={mode}
-        onChange={(id) => {
-          setMode(id);
-          setError("");
-        }}
-        tabs={[
-          { id: "criar", label: T.createMatch },
-          { id: "entrar", label: T.joinWithCode },
-        ]}
-      />
-      {/* Título, partidas, "Procurar oponente" e abas ficam parados; só a aba rola. */}
       <div className="page-scroll online-scroll">
+        <MyMatches />
         <section
-          className="online-card"
-          role="tabpanel"
-          id="online-panel"
-          aria-label={mode === "criar" ? T.createMatch : T.joinWithCode}
+          className="online-card online-quick"
+          aria-label={T.findOpponent}
         >
-          {mode === "criar" ? (
-            <>
-              <h2 id="online-theme-title">{T.chooseTheme}</h2>
-              <div
-                className="online-themes"
-                role="radiogroup"
-                aria-labelledby="online-theme-title"
-              >
-                {onlineThemes().map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={theme === t.id}
-                    className={theme === t.id ? "selected" : ""}
-                    onClick={() => setTheme(t.id)}
-                  >
-                    {t.id === SURPRISE_THEME ? (
-                      <span className="online-theme-art surprise">
-                        <Dices size={30} aria-hidden="true" />
-                      </span>
-                    ) : (
-                      <AssetImage
-                        className="online-theme-art"
-                        src={themeArt(t)}
-                        alt=""
-                        width={96}
-                        height={96}
-                        draggable={false}
-                      />
-                    )}
-                    {t.nome.split(" ")[0]}
-                  </button>
-                ))}
-              </div>
+          <button
+            type="button"
+            className="button primary online-quick-cta"
+            onClick={() => {
+              track("online_search_cta");
+              navigate("/online/procurar");
+            }}
+          >
+            <Search size={22} aria-hidden="true" /> {T.findOpponent}
+          </button>
+          <p className="online-hint">{T.findOpponentSub}</p>
+        </section>
+        <section
+          className="online-card online-friend"
+          aria-labelledby="online-friend-title"
+        >
+          <h2 id="online-friend-title">{T.playWithFriend}</h2>
+          {!joining ? (
+            <div className="online-friend-actions">
               <button
                 type="button"
-                className="button primary"
-                onClick={() =>
-                  navigate(`/online/nova?tema=${encodeURIComponent(theme)}`)
-                }
+                className="button online-create"
+                onClick={() => navigate("/online/nova")}
               >
-                {T.setupMatch} <ArrowRight size={20} aria-hidden="true" />
+                {T.createMatch}
               </button>
-            </>
+              <button
+                type="button"
+                className="button online-join"
+                onClick={() => {
+                  setJoining(true);
+                  setError("");
+                }}
+              >
+                {T.joinWithCode}
+              </button>
+            </div>
           ) : preview ? (
             <RulesPreview
               room={preview}
@@ -305,9 +297,6 @@ export function OnlineLobby() {
                 if (code.length === CODE_LENGTH) void join();
               }}
             >
-              <span className="online-mail" aria-hidden="true">
-                <MailOpen size={44} />
-              </span>
               <label className="online-code-field">
                 {T.matchCode}
                 <span className="online-code-boxes">
@@ -343,11 +332,24 @@ export function OnlineLobby() {
               >
                 <Users size={20} aria-hidden="true" /> {T.join}
               </button>
+              <button
+                type="button"
+                className="button online-ghost"
+                onClick={() => {
+                  setJoining(false);
+                  setCode("");
+                  setError("");
+                }}
+              >
+                <ArrowLeft size={18} aria-hidden="true" /> {T.closeJoin}
+              </button>
             </form>
           )}
-          <p className="online-error" role="alert">
-            {error}
-          </p>
+          {error && (
+            <p className="online-error" role="alert">
+              {error}
+            </p>
+          )}
           <RecaptchaNotice />
         </section>
       </div>
@@ -355,12 +357,23 @@ export function OnlineLobby() {
   );
 }
 
-/** "Minhas partidas": os duelos por turnos do jogador, a vez dele primeiro. */
+/** "Minhas partidas": os duelos por turnos do jogador numa faixa que rola para o lado, a vez dele primeiro. */
 function MyMatches() {
   // Os desafios enviados ficam só na tela inicial (faixa do card do duelo + bottom sheet).
   const sentCodes = new Set(useSentChallenges().map((m) => m.code));
   const items = useMatchItems().filter((m) => !sentCodes.has(m.code));
   if (!items.length) return null;
+  const chip = ({ room, state }: MatchItem) =>
+    state === "yourTurn"
+      ? T.yourTurn
+      : state === "theirTurn"
+        ? T.theirTurnChip
+        : state === "waiting"
+          ? roomSource(room) === "busca"
+            ? T.queuedChip
+            : T.waitingChip
+          : T.endedChip;
+  // Texto completo para leitor de tela (nome, prazo e código ficam fora do cartão pequeno).
   const label = ({ room, state, rival, code }: MatchItem) =>
     state === "yourTurn"
       ? T.yourTurn
@@ -378,35 +391,41 @@ function MyMatches() {
     >
       <h2 id="my-matches-title">{T.myMatches}</h2>
       <ul>
-        {items.map((m) => (
-          <li key={m.code}>
-            <Link
-              className={`online-match ${m.state}`}
-              to={`/online/${m.code}`}
-            >
-              {m.rival ? (
-                <OpponentAvatar opponent={avatarOf(m.rival.avatar)} size={40} />
-              ) : (
-                <em className="online-match-unknown" aria-hidden="true">
-                  ?
-                </em>
-              )}
-              <span>
-                <b>
-                  {m.rival
-                    ? rivalProfile(m.rival).name
-                    : roomSource(m.room) === "busca"
-                      ? T.opponent
-                      : T.yourFriend}
-                </b>
-                <small>{label(m)}</small>
-              </span>
-              {m.state === "yourTurn" && (
-                <i className="online-match-play">{T.play}</i>
-              )}
-            </Link>
-          </li>
-        ))}
+        {items.map((m) => {
+          const builder = (m.room as { mode?: string }).mode === "builder";
+          const name = m.rival
+            ? rivalProfile(m.rival).name
+            : roomSource(m.room) === "busca"
+              ? T.opponent
+              : T.yourFriend;
+          return (
+            <li key={m.code}>
+              <Link
+                className={`online-match ${m.state}`}
+                to={
+                  builder ? `/construtor/online/${m.code}` : `/online/${m.code}`
+                }
+                aria-label={`${name}: ${label(m)}`}
+              >
+                {m.rival ? (
+                  <OpponentAvatar
+                    opponent={avatarOf(m.rival.avatar)}
+                    size={44}
+                  />
+                ) : (
+                  <em className="online-match-unknown" aria-hidden="true">
+                    ?
+                  </em>
+                )}
+                <b {...CLARITY_MASK}>{name}</b>
+                <span className="online-match-state">{chip(m)}</span>
+                <span className={`mode-badge ${builder ? "" : "classic"}`}>
+                  {builder ? BT.modeBadge : BT.classicBadge}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -430,7 +449,7 @@ function RulesSummary({
   return (
     <ul className="online-rules" aria-label={T.rulesAria}>
       <li>
-        {T.themeLabel} <b>{themeOfPuzzle(room.puzzleId)?.nome ?? T.surprise}</b>
+        {T.themeLabel} <b>{roomThemeName(room) ?? T.surprise}</b>
       </li>
       {size && (
         <li>
@@ -482,7 +501,7 @@ function RulesPreview({
   const short = coins < bet;
   return (
     <div className="online-preview">
-      <h2>{T.matchOf(room.host.name)}</h2>
+      <h2 {...CLARITY_MASK}>{T.matchOf(room.host.name)}</h2>
       <RulesSummary room={room} />
       {roomLang(room) !== lang() && (
         <p className="online-hint">{T.otherLang(T.langName[roomLang(room)])}</p>
@@ -514,14 +533,33 @@ export function OnlineSetup() {
   const update = usePlayer((s) => s.update);
   const navigate = useNavigate();
   const [search] = useSearchParams();
-  const chosenTheme = search.get("tema") ?? SURPRISE_THEME;
+  // Tema escolhido aqui mesmo (os criados com a IA têm o id "ia:<tema>"); o link pode trazer um.
+  const [pick, setPick] = useState(() => {
+    const ia = search.get("temaIA");
+    return ia ? `ia:${ia}` : (search.get("tema") ?? SURPRISE_THEME);
+  });
+  const temasIA = temasDoIdioma(useTemasIA((s) => s.temas));
+  const chosenTheme = pick.startsWith("ia:") ? SURPRISE_THEME : pick;
+  // Tema criado com a IA: a grade é montada no aparelho e vai inteira na sala (o amigo não precisa
+  // ter o tema). Só 6×6 e 7×7.
+  const temaIA = useTemasIA((s) =>
+    pick.startsWith("ia:")
+      ? s.temas.find((t) => t.id === pick.slice(3))
+      : undefined,
+  );
+  const [boardIA, setBoardIA] = useState<TemaIASize>("6x6");
   // Desafio direto (do perfil de outro jogador): só ele pode entrar na sala.
   const inviteUid = search.get("desafio")?.trim() || undefined;
   const inviteName = (search.get("nome")?.trim() || "?").slice(0, 30);
+  // Desafio direto com o Construtor ligado: escolhe a modalidade antes.
+  const [builderMode, setBuilderMode] = useState(
+    search.get("modo") === "construtor",
+  );
   // Tamanho: começa no médio quando o tema tem (os temas do Casual têm todos). Qualquer tamanho
   // pode ser escolhido; se o tema não tiver aquele, a partida vira Surpresa (com aviso).
   const [board, setBoard] = useState<BoardSize>(() => {
-    const sizes = themeSizes(chosenTheme);
+    const first = search.get("tema") ?? SURPRISE_THEME;
+    const sizes = themeSizes(first);
     return sizes.includes(DEFAULT_BOARD)
       ? DEFAULT_BOARD
       : (sizes.at(-1) ?? DEFAULT_BOARD);
@@ -532,7 +570,9 @@ export function OnlineSetup() {
   );
   const theme = themeFits ? chosenTheme : SURPRISE_THEME;
   const themeName =
-    onlineThemes().find((t) => t.id === theme)?.nome ?? T.surprise;
+    temaIA?.nome ??
+    onlineThemes().find((t) => t.id === theme)?.nome ??
+    T.surprise;
   // Por turnos: sem relógio por jogada (vale o prazo de 48 h, igual para todas as salas).
   const turnSeconds = 0;
   const [bet, setBet] = useState(0);
@@ -562,7 +602,18 @@ export function OnlineSetup() {
         inviteUid && inviteUid !== uid
           ? { uid: inviteUid, name: inviteName }
           : undefined;
-      const puzzle = pickOnlinePuzzle(theme, Math.random, board);
+      const iaGrid = temaIA ? gradeParaJogar(temaIA.id, boardIA) : undefined;
+      if (temaIA && !iaGrid) {
+        setError(temaIAT.errGrid);
+        return;
+      }
+      const puzzle =
+        (iaGrid &&
+          useTemasIA
+            .getState()
+            .temas.find((t) => t.id === temaIA?.id)
+            ?.grades.find((g) => g.id === iaGrid)) ||
+        pickOnlinePuzzle(theme, Math.random, board);
       // O código é sorteado; se já existir uma sala com ele, sorteia outro.
       for (let attempt = 0; attempt < 5; attempt++) {
         const fresh = newCode();
@@ -570,6 +621,7 @@ export function OnlineSetup() {
           code: fresh,
           puzzleId: puzzle.id,
           grid: puzzle,
+          ...(temaIA ? { themeName: temaIA.nome } : {}),
           lang: lang(),
           host: seatOf(uid, player),
           status: "waiting",
@@ -586,8 +638,10 @@ export function OnlineSetup() {
           return { ...p, sessions };
         });
         track("online_room_created", {
-          theme: themeOfPuzzle(puzzle.id)?.id ?? "aventura",
-          theme_choice: chosenTheme,
+          theme: temaIA
+            ? "tema_ia"
+            : (themeOfPuzzle(puzzle.id)?.id ?? "aventura"),
+          theme_choice: temaIA ? "tema_ia" : chosenTheme,
           board: sizeOf(puzzle) ?? board,
           turn_seconds: turnSeconds,
           bet,
@@ -606,68 +660,160 @@ export function OnlineSetup() {
       setBusy(false);
     }
   };
+  const builderPick = !!inviteUid && builderEnabled();
   return (
     <>
-      <div className="page-heading">
-        <span className="eyebrow">{T.eyebrow}</span>
-        <h1>{T.setupMatch}</h1>
-      </div>
-      <section className="online-card online-setup" aria-label={T.setupMatch}>
-        <div className="online-versus" aria-hidden="true">
-          <span>
-            <OpponentAvatar opponent={avatarOf(player.avatar)} size={60} />
-            <b>{player.name.trim() || T.you}</b>
-          </span>
-          <i>VS</i>
-          <span>
-            <em>?</em>
-            <b>{inviteUid ? inviteName : T.yourFriend}</b>
-          </span>
-        </div>
-        <p className="online-setup-theme">
-          {T.themeLabel} <b>{themeName}</b>
-          {/* No desafio, trocar o tema passaria pelo lobby e perderia o convidado. */}
-          {!inviteUid && (
-            <>
-              {" "}
-              · <Link to="/online">{T.change}</Link>
-            </>
-          )}
-        </p>
-        <BoardSizePicker value={board} onChange={setBoard} />
-        <Choices
-          title={T.bet}
-          options={BET_OPTIONS}
-          value={bet}
-          label={(v) => (v ? String(v) : T.none)}
-          disabled={(v) => v > player.coins}
-          onChange={setBet}
-        />
-        <p className="online-hint" role="status">
-          {bet
-            ? T.eachBets(bet, 2 * bet, player.coins)
-            : T.noBetMatch(player.coins)}
-        </p>
+      <div className="page-heading online-setup-heading">
         <button
           type="button"
-          className="button primary"
-          disabled={busy || bet > player.coins || !!otherLang}
-          onClick={() => void create()}
+          className="online-back"
+          aria-label={T.back}
+          onClick={() => (inviteUid ? navigate(-1) : navigate("/online"))}
         >
-          <Swords size={20} aria-hidden="true" /> {T.createMatch}
+          <ArrowLeft size={22} aria-hidden="true" />
         </button>
-        {otherLang && (
-          <p className="online-error" role="alert">
-            {T.challengeOtherLang(inviteName, T.langName[otherLang])}
-          </p>
-        )}
-        {error && (
-          <p className="online-error" role="alert">
-            {error}
-          </p>
-        )}
-        <RecaptchaNotice />
-      </section>
+        <h1>{T.createMatch}</h1>
+      </div>
+      <div className="page-scroll online-scroll">
+        <section
+          className="online-card online-setup"
+          aria-label={T.createMatch}
+        >
+          <div className="online-versus" aria-hidden="true">
+            <span>
+              <OpponentAvatar opponent={avatarOf(player.avatar)} size={60} />
+              <b {...CLARITY_MASK}>{player.name.trim() || T.you}</b>
+            </span>
+            <i>VS</i>
+            <span>
+              <em>?</em>
+              <b>{inviteUid ? inviteName : T.yourFriend}</b>
+            </span>
+          </div>
+          {builderPick && (
+            <>
+              <h2>{T.modeTitle}</h2>
+              <ModeTabs builder={builderMode} onChange={setBuilderMode} />
+            </>
+          )}
+          {builderPick && builderMode ? (
+            <BuilderChallenge invite={{ uid: inviteUid, name: inviteName }} />
+          ) : (
+            <>
+              <h2 id="online-theme-title">{T.themeTitle}</h2>
+              <ThemeCarousel
+                label={T.themeTitle}
+                labelledBy="online-theme-title"
+              >
+                {onlineThemes().flatMap((t) => [
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={pick === t.id}
+                    className={pick === t.id ? "selected" : ""}
+                    onClick={() => setPick(t.id)}
+                  >
+                    {t.id === SURPRISE_THEME ? (
+                      <span className="online-theme-art surprise">
+                        <Dices size={30} aria-hidden="true" />
+                      </span>
+                    ) : (
+                      <AssetImage
+                        className="online-theme-art"
+                        src={themeArt(t)}
+                        alt=""
+                        width={96}
+                        height={96}
+                        draggable={false}
+                      />
+                    )}
+                    {t.nome.split(" ")[0]}
+                  </button>,
+                  // "Crie seu tema" logo depois de Surpresa: abre a criação com a IA.
+                  ...(t.id === SURPRISE_THEME
+                    ? [
+                        <Link
+                          key="criar-tema"
+                          to="/casual/tema"
+                          className="online-theme-create"
+                          onClick={() => track("online_theme_create")}
+                        >
+                          <span className="online-theme-art tema-ia-art">
+                            <Sparkles size={28} aria-hidden="true" />
+                          </span>
+                          {T.createOwnTheme}
+                        </Link>,
+                      ]
+                    : []),
+                ])}
+                {temasIA.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={pick === `ia:${t.id}`}
+                    aria-label={`${temaIAT.friendThemeOption}: ${t.nome}`}
+                    className={pick === `ia:${t.id}` ? "selected" : ""}
+                    onClick={() => setPick(`ia:${t.id}`)}
+                  >
+                    <span className="online-theme-art tema-ia-art">
+                      <Sparkles size={28} aria-hidden="true" />
+                    </span>
+                    {t.nome.split(" ")[0]}
+                  </button>
+                ))}
+              </ThemeCarousel>
+              {temaIA ? (
+                <BoardSizePicker
+                  compact
+                  value={boardIA}
+                  onChange={(s) => setBoardIA(s as TemaIASize)}
+                  only={TEMA_IA_SIZES.map((s) => s.id)}
+                />
+              ) : (
+                <BoardSizePicker compact value={board} onChange={setBoard} />
+              )}
+              {!temaIA && !themeFits && (
+                <p className="online-hint">{T.themeNoSize}</p>
+              )}
+              <Choices
+                title={T.bet}
+                options={BET_OPTIONS}
+                value={bet}
+                label={(v) => (v ? String(v) : T.none)}
+                disabled={(v) => v > player.coins}
+                onChange={setBet}
+              />
+              <p className="online-hint" role="status">
+                {bet
+                  ? T.eachBets(bet, 2 * bet, player.coins)
+                  : T.noBetMatch(player.coins)}
+              </p>
+              <button
+                type="button"
+                className="button primary"
+                disabled={busy || bet > player.coins || !!otherLang}
+                onClick={() => void create()}
+              >
+                <Swords size={20} aria-hidden="true" />{" "}
+                {inviteUid ? T.sendChallenge : T.createAndCall}
+              </button>
+              {otherLang && (
+                <p className="online-error" role="alert">
+                  {T.challengeOtherLang(inviteName, T.langName[otherLang])}
+                </p>
+              )}
+              {error && (
+                <p className="online-error" role="alert">
+                  {error}
+                </p>
+              )}
+              <RecaptchaNotice />
+            </>
+          )}
+        </section>
+      </div>
     </>
   );
 }
@@ -876,6 +1022,47 @@ function LiveMatch({ code }: { code: string }) {
     setBetResult(payout - reserved);
   }, [bet, role, room, uid, code, update]);
 
+  // Rivais recentes: a pessoa do outro lado entra na lista da tela inicial e o resultado vai para o
+  // placar contra ela (uma vez por sala).
+  useEffect(() => {
+    if (!room || !role || !uid || !rival || rival.uid === uid) return;
+    if (room.status === "waiting") return;
+    let result: RivalResult | undefined;
+    if (room.status === "finished") {
+      const s = toView(room.state, role).scores;
+      result = s.p > s.ai ? "win" : s.p === s.ai ? "draw" : "loss";
+    }
+    if (
+      room.status === "abandoned" &&
+      room.left &&
+      !endedWithoutMatch(room.endedBy)
+    )
+      result = room.left === uid ? "loss" : "win";
+    const record = (book: RivalBook | undefined) => {
+      const next = withRival(book, rival, room.updatedAt ?? Date.now());
+      return result ? withRivalResult(next, rival.uid, code, result) : next;
+    };
+    const now = usePlayer.getState().player.rivals;
+    if (record(now) === now) return;
+    update((p) => ({ ...p, rivals: record(p.rivals) }));
+  }, [room, role, uid, rival, code, update]);
+
+  // Mensagens rápidas da sala (a última de cada um).
+  const [chat, setChat] = useState<Record<string, ChatLine>>({});
+  useEffect(() => {
+    if (!backend?.hear || !role) return;
+    return backend.hear(code, setChat);
+  }, [backend, code, role]);
+  const lastSaid = useRef(0);
+  const say = (id: ChatId) => {
+    if (!backend?.say || !uid || !canSay(lastSaid.current)) return false;
+    lastSaid.current = Date.now();
+    track("duel_chat_sent", { message: id });
+    setChat((c) => ({ ...c, [uid]: { m: id, at: Date.now() } }));
+    void backend.say(code, uid, id).catch(() => {});
+    return true;
+  };
+
   const heading = (
     title: string,
     text: string,
@@ -1057,6 +1244,7 @@ function LiveMatch({ code }: { code: string }) {
           puzzle,
           backTo: "/online",
           theme: undefined,
+          temaIA: undefined,
           botLevel: "medio",
           engine,
           // Duelo ao vivo não tem tutorial.
@@ -1068,6 +1256,10 @@ function LiveMatch({ code }: { code: string }) {
         online={{
           rival: rivalProfile(rival),
           rivalFrame: isFrameId(rival?.frame) ? rival.frame : undefined,
+          rivalPlus: rival?.plus === true,
+          chat: rival
+            ? { mine: chat[uid], theirs: chat[rival.uid], say }
+            : undefined,
           incoming: view,
           onTurn: send,
           source: roomSource(room),
@@ -1084,17 +1276,45 @@ function LiveMatch({ code }: { code: string }) {
 }
 
 /**
- * "Procurar oponente": entra na sala pública mais antiga do idioma ou abre uma e espera. Sem ninguém
- * em `searchWait()` (de 8 a 12 s), a partida segue contra o rival do jogo com cara de jogador (ver game/matchmaking).
- * Sair da tela (Cancelar ou voltar) tira a sala da lista e a apaga.
+ * "Procurar oponente": entra na sala pública mais antiga do idioma (a da procura ao vivo ou, sem
+ * nenhuma, a de quem pediu aviso) ou abre uma e espera. Sem ninguém em `searchWait()` (de 8 a 12 s,
+ * contados do início, mesmo sem rede): no 1º duelo, a partida segue contra o rival do jogo com cara
+ * de jogador (ver game/matchmaking); depois, o jogador escolhe entre deixar a sala aberta ("me
+ * avise quando alguém entrar": ela vai para `lobbyWait` e para "Minhas partidas") e jogar contra o
+ * computador. Sair da tela (Cancelar ou voltar) tira a sala da lista e a apaga.
  */
 export function OnlineSearch() {
   const navigate = useNavigate();
   const update = usePlayer((s) => s.update);
+  /**
+   * Veio do banner "Duelo contra pessoas" (`?pessoas=1`): o rival do jogo nunca entra sozinho com
+   * cara de gente. Sem ninguém na espera, a partida fica aberta para uma pessoa e o computador só
+   * joga se o jogador pedir, com o nome "Computador" (Clarity/dono, 16/12/2026).
+   */
+  const [params] = useSearchParams();
+  const people = params.get("pessoas") === "1";
   const [found, setFound] = useState<OnlineSeat | null>(null);
-  const [error, setError] = useState("");
+  /**
+   * Ninguém chegou na espera: as duas saídas (deixar a sala aberta ou jogar contra o computador).
+   * `offline`: sem sala no servidor, só dá para jogar contra o computador.
+   */
+  const [choice, setChoice] = useState<{
+    wait: () => void;
+    bot: () => void;
+    offline?: boolean;
+  } | null>(null);
   useEffect(() => {
     let alive = true;
+    // 1º duelo da vida: sem escolha, o rival do jogo entra no fim da espera (quem acabou de instalar
+    // quer jogar agora).
+    const veteran = (() => {
+      const p = usePlayer.getState().player;
+      return (
+        Object.keys(p.botRooms ?? {}).length > 0 ||
+        (p.onlineMatches?.length ?? 0) > 0
+      );
+    })();
+    let myUid: string | undefined;
     const timers: number[] = [];
     let stopRoom = () => {};
     /** Sala aberta por esta procura e ainda sem ninguém (é apagada se a procura parar). */
@@ -1108,8 +1328,14 @@ export function OnlineSearch() {
       timers.forEach((t) => window.clearTimeout(t));
       stopRoom();
     };
-    const go = (code: string, rival: OnlineSeat, how: string) => {
-      if (!alive) return;
+    /** `force`: segue mesmo depois de `stop()` (o computador começa depois de a sala ir para a espera). */
+    const go = (
+      code: string,
+      rival: OnlineSeat,
+      how: string,
+      force = false,
+    ) => {
+      if (!alive && !force) return;
       mine = undefined;
       stop();
       track("online_search_matched", { how, wait_s: waited() });
@@ -1120,16 +1346,23 @@ export function OnlineSearch() {
       );
     };
     /** Entra na sala pública mais antiga (antes de `before`); devolve a sala ou null. */
-    const tryJoin = async (b: OnlineBackend, uid: string, before?: number) => {
-      let entries = await b.lobby(clang);
-      for (const e of staleEntries(entries))
-        void b.unlist(clang, e.code).catch(() => {});
+    const tryJoin = async (
+      b: OnlineBackend,
+      uid: string,
+      before?: number,
+      /** A lista de quem pediu aviso (salas abertas há até 24 h), em vez da procura ao vivo. */
+      wait = false,
+    ) => {
+      const fresh = wait ? LOBBY_WAIT_MS : LOBBY_FRESH_MS;
+      let entries = await b.lobby(clang, wait);
+      for (const e of staleEntries(entries, Date.now(), fresh))
+        void b.unlist(clang, e.code, wait).catch(() => {});
       const me = usePlayer.getState().player;
       for (;;) {
-        const entry = pickEntry(entries, uid, Date.now(), before);
+        const entry = pickEntry(entries, uid, Date.now(), before, fresh);
         if (!entry || !alive) return null;
         entries = entries.filter((e) => e.code !== entry.code);
-        await b.unlist(clang, entry.code).catch(() => {});
+        await b.unlist(clang, entry.code, wait).catch(() => {});
         // Só entra em sala do mesmo idioma (as pistas são no idioma de quem criou).
         const found = await b.peek(entry.code).catch(() => null);
         if (!found || roomLang(found) !== clang) continue;
@@ -1138,13 +1371,17 @@ export function OnlineSearch() {
           return r.room;
       }
     };
-    /** Ninguém chegou: a partida contra o rival do jogo, guardada no aparelho. */
-    const startBot = () => {
-      if (!alive) return;
+    /**
+     * Ninguém chegou: a partida contra o rival do jogo, guardada no aparelho. Pelo banner de pessoas
+     * ele aparece como "Computador" (o jogador escolheu jogar contra ele).
+     */
+    const startBot = (force = false) => {
+      if (!alive && !force) return;
       const me = usePlayer.getState().player;
       const puzzle = pickOnlinePuzzle(SURPRISE_THEME, Math.random, MATCH_BOARD);
       const code = newCode();
-      const rival = fakeSeat(clang, me);
+      const seat = fakeSeat(clang, me);
+      const rival = people ? { ...seat, name: T.computerName } : seat;
       const room: BotRoom = {
         grid: puzzle,
         lang: clang,
@@ -1166,7 +1403,7 @@ export function OnlineSearch() {
         );
         return { ...p, botRooms, sessions };
       });
-      go(code, rival, "bot");
+      go(code, rival, "bot", force);
     };
     /** Desiste de esperar: tira a sala da lista e a apaga, a menos que alguém tenha acabado de entrar. */
     const giveUp = async (b: OnlineBackend, code: string) => {
@@ -1174,15 +1411,132 @@ export function OnlineSearch() {
       return b.withdraw(code);
     };
     track("online_search_start", { lang: clang });
+    if (!usePlayer.getState().player.onlineSearched)
+      update((p) => ({ ...p, onlineSearched: true }));
+    /** Jogar contra o rival do jogo: apaga a própria sala (se ninguém entrou nela) e começa. */
+    const playBot = async () => {
+      if (!alive) return;
+      const code = mine;
+      if (code && backend) {
+        // Apagar a sala também pode ficar sem resposta: depois de GIVE_UP_MS, o rival entra assim mesmo.
+        const withdrawn = await Promise.race([
+          giveUp(backend, code).catch(() => true),
+          new Promise<boolean>((ok) =>
+            window.setTimeout(() => ok(true), GIVE_UP_MS),
+          ),
+        ]);
+        // Alguém entrou na sala neste instante: a partida é com essa pessoa (o `watch` leva até ela).
+        if (!withdrawn || !alive) return;
+      }
+      mine = undefined;
+      startBot();
+    };
+    /**
+     * A sala que o jogador já deixou esperando na lista de espera longa (a mais antiga ainda aberta),
+     * para não abrir outra a cada procura (15/12/2026: um jogador ficou com 5 salas em 2 minutos).
+     * Entradas cuja sala já começou, acabou ou sumiu saem da lista.
+     */
+    const ownWaiting = async (b: OnlineBackend, uid: string) => {
+      const listed = (await b.lobby(clang, true))
+        .filter(
+          (e) => e.uid === uid && Date.now() - e.createdAt < LOBBY_WAIT_MS,
+        )
+        .sort((x, y) => x.createdAt - y.createdAt);
+      for (const e of listed) {
+        const room = await b.peek(e.code).catch(() => null);
+        if (room?.status === "waiting" && !room.guest && room.host.uid === uid)
+          return e.code;
+        void b.unlist(clang, e.code, true).catch(() => {});
+      }
+      return undefined;
+    };
+    /** "Me avise quando alguém entrar": a sala vai para a lista de espera longa e para "Minhas partidas". */
+    const waitForSomeone = async (thenBot = false) => {
+      const code = mine;
+      const b = backend;
+      if (!alive) return;
+      if (!code || !b || !myUid) return void playBot();
+      /** Depois de deixar a sala na espera: "Minhas partidas" ou, a pedido, o computador enquanto isso. */
+      const after = () =>
+        thenBot ? startBot(true) : navigate("/online", { replace: true });
+      // Já tem uma sala esperando alguém: apaga a nova e segue com a que já está na lista.
+      const kept = await ownWaiting(b, myUid).catch(() => undefined);
+      if (!alive || mine !== code) return;
+      if (kept) {
+        // Alguém entrou na sala nova neste instante: a partida é com essa pessoa (o `watch` leva até ela).
+        if (!(await giveUp(b, code).catch(() => true))) return;
+        mine = undefined;
+        stop();
+        track("online_wait_chosen", {
+          wait_s: waited(),
+          lang: clang,
+          reused: 1,
+        });
+        update((p) => withMatch(p, kept));
+        void enableDuelPush({ ask: true }).catch(() => {});
+        return after();
+      }
+      mine = undefined;
+      stop();
+      track("online_wait_chosen", {
+        wait_s: waited(),
+        lang: clang,
+        ...(people && { people: 1, bot: thenBot ? 1 : 0 }),
+      });
+      await b.unlist(clang, code).catch(() => {});
+      await b
+        .list(clang, { code, uid: myUid, createdAt: Date.now() }, true)
+        .catch(() => {});
+      update((p) => withMatch(p, code));
+      void enableDuelPush({ ask: true }).catch(() => {});
+      after();
+    };
+    // Ninguém de verdade na espera sorteada (8 a 12 s). Conta desde o toque em procurar, e não
+    // depois de a sala ficar pronta: sem rede, o login, o lobby ou a criação da sala podem nunca
+    // responder, e a procura ficava girando para sempre (Clarity, 12/2026).
+    timers.push(
+      window.setTimeout(() => {
+        if (!alive) return;
+        // Banner de pessoas: sempre a escolha (sem sala no servidor, só o computador, avisado).
+        if (people) {
+          track("online_search_choice", { lang: clang, people: 1 });
+          return void setChoice({
+            offline: !mine,
+            wait: () => void waitForSomeone(),
+            bot: () => {
+              track("online_bot_chosen", { wait_s: waited(), people: 1 });
+              void (mine ? waitForSomeone(true) : playBot());
+            },
+          });
+        }
+        // Sem sala no servidor (sem rede) ou no 1º duelo: o rival do jogo entra sozinho.
+        if (!veteran || !mine) return void playBot();
+        track("online_search_choice", { lang: clang });
+        setChoice({
+          wait: () => void waitForSomeone(),
+          bot: () => {
+            track("online_bot_chosen", { wait_s: waited() });
+            void playBot();
+          },
+        });
+      }, searchWait()),
+    );
     void (async () => {
       try {
         const b = (backend = await onlineBackend());
-        const uid = await b.uid();
-        const joined = await tryJoin(b, uid);
+        const uid = (myUid = await b.uid());
+        let joined = await tryJoin(b, uid);
+        let how = "joined";
+        // Ninguém na procura ao vivo: entra na sala de quem pediu aviso (ela recebe "entrou no seu duelo").
+        if (!joined && alive) {
+          // Falha nessa lista (regra ainda não publicada, sem rede) não derruba a procura.
+          joined = await tryJoin(b, uid, undefined, true).catch(() => null);
+          how = "waited";
+        }
         // Saiu da tela enquanto entrava: não deixa o outro esperando numa sala que não vai abrir.
         if (joined && !alive)
           return void b.abandon(joined.code, uid).catch(() => {});
-        if (joined) return go(joined.code, joined.host, "joined");
+        if (joined) return go(joined.code, joined.host, how);
         if (!alive) return;
         // Ninguém esperando: abre a sala pública e espera.
         const me = usePlayer.getState().player;
@@ -1216,6 +1570,8 @@ export function OnlineSearch() {
         mine = code;
         if (!alive) return void giveUp(b, code).catch(() => {});
         await b.list(clang, { code, uid, createdAt });
+        // O rival do jogo entrou enquanto a sala ia para a lista: ela já foi apagada, tira da lista.
+        if (!alive) return void b.unlist(clang, code).catch(() => {});
         update((p) => {
           const sessions = { ...p.sessions };
           delete sessions[sessionKeyOf(code)];
@@ -1241,6 +1597,13 @@ export function OnlineSearch() {
                   if (room && !alive)
                     return void b.abandon(room.code, uid).catch(() => {});
                   if (room) return go(room.code, room.host, "joined");
+                  // Pelo banner de pessoas, o computador não entra sozinho.
+                  if (people)
+                    return void setChoice({
+                      offline: true,
+                      wait: () => {},
+                      bot: () => startBot(),
+                    });
                   return startBot();
                 }
               } catch {
@@ -1250,22 +1613,13 @@ export function OnlineSearch() {
             }, SEARCH_POLL_MS),
           );
         poll();
-        // Ninguém de verdade na espera sorteada (8 a 12 s): o rival do jogo entra sozinho.
-        timers.push(
-          window.setTimeout(async () => {
-            if (!alive) return;
-            try {
-              if (await giveUp(b, code)) {
-                mine = undefined;
-                startBot();
-              }
-            } catch {
-              startBot();
-            }
-          }, searchWait()),
-        );
       } catch (e) {
-        if (alive) setError(onlineErrorText(e));
+        // Sem servidor (sem rede, login ou verificação recusada): a procura segue e o rival do jogo
+        // entra no fim da espera; a partida contra ele fica só no aparelho.
+        if (alive)
+          track("online_search_error", {
+            error: String((e as Error)?.message ?? e).slice(0, 90),
+          });
       }
     })();
     return () => {
@@ -1277,15 +1631,15 @@ export function OnlineSearch() {
         void backend.withdraw(left).catch(() => {});
       }
     };
-  }, [navigate, update]);
+  }, [navigate, update, people]);
   const player = usePlayer((s) => s.player);
   // Tempo de espera no relógio (para de contar quando o oponente aparece).
   const [waited, setWaited] = useState(0);
   useEffect(() => {
-    if (found || error) return;
+    if (found || choice) return;
     const t = window.setInterval(() => setWaited((n) => n + 1), 1000);
     return () => window.clearInterval(t);
-  }, [found, error]);
+  }, [found, choice]);
   const clock = `${String(Math.floor(waited / 60)).padStart(2, "0")}:${String(waited % 60).padStart(2, "0")}`;
   // Rostos que giram em volta do "?" enquanto procura (referência: procurar-oponente-chatgpt.png).
   const orbit = useMemo(
@@ -1297,15 +1651,24 @@ export function OnlineSearch() {
       className={`page-heading online-state online-search ${found ? "is-found" : "is-searching"}`}
     >
       <span className="eyebrow">{T.eyebrow}</span>
-      <h1>{error ? T.cantJoin : found ? T.found : T.searching}</h1>
+      <h1>
+        {found
+          ? T.found
+          : choice
+            ? people && !choice.offline
+              ? T.peopleOpenTitle
+              : T.nobodyOnline
+            : T.searching}
+      </h1>
       <div className="online-versus search-versus" aria-hidden="true">
         <span>
           <FramedAvatar
             opponent={avatarOf(player.avatar)}
             size={84}
             frame={currentFrame(player)}
+            plus={isPlus(player)}
           />
-          <b>{player.name.trim() || T.you}</b>
+          <b {...CLARITY_MASK}>{player.name.trim() || T.you}</b>
         </span>
         <i>VS</i>
         <span className={found ? "found" : "searching"}>
@@ -1314,6 +1677,7 @@ export function OnlineSearch() {
               opponent={avatarOf(found.avatar)}
               size={84}
               frame={isFrameId(found.frame) ? found.frame : undefined}
+              plus={found.plus === true}
             />
           ) : (
             <span className="search-radar">
@@ -1336,15 +1700,56 @@ export function OnlineSearch() {
       </div>
       {found ? (
         <p className="search-ribbon">{T.getReady}</p>
-      ) : error ? (
-        <p role="alert">{error}</p>
+      ) : choice && people ? (
+        <div className="search-choice">
+          <p role="status">
+            {choice.offline ? T.peopleOffline : T.peopleOpenText}
+          </p>
+          {!choice.offline && (
+            <button
+              type="button"
+              className="button primary"
+              onClick={choice.wait}
+            >
+              <Bell size={18} aria-hidden="true" /> {T.peopleOpenOk}
+            </button>
+          )}
+          <button
+            type="button"
+            className="button online-ghost"
+            onClick={choice.bot}
+          >
+            <Bot size={18} aria-hidden="true" />{" "}
+            {choice.offline ? T.playComputer : T.peopleMeanwhileBot}
+          </button>
+        </div>
+      ) : choice ? (
+        <div className="search-choice">
+          <p role="status">{T.nobodyOnlineText}</p>
+          <button
+            type="button"
+            className="button primary"
+            onClick={choice.wait}
+          >
+            <Bell size={18} aria-hidden="true" /> {T.notifyWhenJoins}
+          </button>
+          <button
+            type="button"
+            className="button online-ghost"
+            onClick={choice.bot}
+          >
+            <Bot size={18} aria-hidden="true" /> {T.playComputer}
+          </button>
+        </div>
       ) : (
         <>
           <p className="search-clock">
             <Timer size={20} aria-hidden="true" /> {T.waitTime}{" "}
             <b role="timer">{clock}</b>
           </p>
-          <p role="status">{T.searchingText}</p>
+          <p role="status">
+            {people ? T.peopleSearchingText : T.searchingText}
+          </p>
         </>
       )}
       {!found && (
@@ -1400,6 +1805,7 @@ function BotMatch({ code, room }: { code: string; room: BotRoom }) {
           puzzle,
           backTo: "/online",
           theme: undefined,
+          temaIA: undefined,
           botLevel: session.versus.level,
           engine,
           guidedWord: undefined,
@@ -1480,6 +1886,7 @@ export function OnlineProfileGate({
         <label className="profile-dialog-name">
           {T.yourName}
           <input
+            {...CLARITY_MASK}
             value={name}
             maxLength={NAME_MAX}
             placeholder={T.namePlaceholder}
@@ -1499,10 +1906,39 @@ export function OnlineProfileGate({
 /** Rotas do duelo ao vivo com o pedido de nome e avatar na frente. */
 export function OnlineMatchRoute() {
   return (
-    <OnlineProfileGate joining>
-      <OnlineMatch />
-    </OnlineProfileGate>
+    <BuilderRoomRedirect>
+      <OnlineProfileGate joining>
+        <OnlineMatch />
+      </OnlineProfileGate>
+    </BuilderRoomRedirect>
   );
+}
+/**
+ * Sala do Construtor aberta por um link antigo (/online/<código>: lista, push, desafio): vai para a
+ * tela do Construtor. Sem o módulo ligado, segue o fluxo de sempre.
+ */
+function BuilderRoomRedirect({ children }: { children: React.ReactNode }) {
+  const { code = "" } = useParams();
+  const [mode, setMode] = useState<string | null | undefined>(
+    builderEnabled() ? undefined : null,
+  );
+  useEffect(() => {
+    if (mode !== undefined) return;
+    let alive = true;
+    // Sem rede o login pode não responder: depois de 4 s segue como sala clássica.
+    const timer = setTimeout(() => alive && setMode(null), 4000);
+    void roomMode(code)
+      .then((m) => alive && setMode(m))
+      .catch(() => alive && setMode(null));
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, [code, mode]);
+  if (mode === undefined) return null;
+  if (mode === "builder")
+    return <Navigate to={`/construtor/online/${code}`} replace />;
+  return <>{children}</>;
 }
 export function OnlineSearchRoute() {
   return (

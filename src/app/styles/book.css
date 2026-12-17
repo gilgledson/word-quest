@@ -1,0 +1,599 @@
+/* Grande Livro das Palavras (features/book/Book.tsx). Capa provisória em CSS até a arte definitiva. */
+.book-page {
+  --book-ink: #3b2a12;
+  --book-paper: #fff8e8;
+  --book-edge: #e2c27a;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4px 2px 24px;
+  color: var(--book-ink);
+}
+.book-status {
+  margin: 24px 0;
+  text-align: center;
+  font-weight: 800;
+}
+.book-head {
+  display: grid;
+  /* Coluna na largura toda: sem isso ela encolhia (~270px) e a capa e o nível ficavam à esquerda. */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.book-head h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  line-height: 1.05;
+  text-shadow:
+    0 3px 0 #6b4512,
+    0 0 3px #6b4512,
+    0 6px 14px #3a250a80;
+}
+.book-cover {
+  width: clamp(120px, 38vw, 150px);
+  height: auto;
+  margin-bottom: -6px;
+  filter: drop-shadow(0 8px 14px #2a1a0559);
+}
+.book-title-chip {
+  margin: 0;
+  padding: 4px 16px;
+  border: 3px solid #e9b949;
+  border-radius: 999px;
+  background: linear-gradient(#fff6dc, #f7e2b0);
+  box-shadow: 0 3px 0 #c58f25;
+  color: #4a3416;
+  font-weight: 900;
+}
+.book-summary,
+.book-rewards,
+.book-collections,
+.book-others {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 3px solid var(--book-edge);
+  border-radius: 20px;
+  background: var(--book-paper);
+  box-shadow: 0 5px 14px #2a1d0526;
+}
+.book-page h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+.book-count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-weight: 800;
+}
+.book-count strong {
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+.book-sub,
+.book-next {
+  margin: 0;
+  color: #6b5631;
+  font-size: 0.92rem;
+}
+.book-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8a5a00;
+  font-weight: 800;
+}
+.book-rewards ul,
+.book-collections ul,
+.book-words {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.book-rewards li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 800;
+}
+.book-claim {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(#ffd75e, #f2b21c);
+  box-shadow: 0 3px 0 #b97f0a;
+  color: #4a3005;
+  font: inherit;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.book-claimed {
+  margin: 0;
+  color: #2f7a2a;
+  font-weight: 900;
+}
+.book-collections ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.book-col {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 9px 9px;
+  border: 2px solid #ecd6a2;
+  border-radius: 14px;
+  background: #fffdf6;
+  color: inherit;
+  text-decoration: none;
+}
+.book-col strong {
+  font-size: clamp(0.82rem, 3.6vw, 0.98rem);
+  font-weight: 900;
+  line-height: 1.15;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.book-col .book-col-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+.book-col .book-col-icon svg {
+  width: 18px;
+  height: 18px;
+}
+.book-col small {
+  color: #6b5631;
+  font-weight: 800;
+}
+.book-col.done {
+  border-color: #e9b949;
+  background: linear-gradient(#fff6dc, #fdebc0);
+}
+.book-col.done em {
+  color: #2f7a2a;
+  font-style: normal;
+}
+.book-others-list {
+  margin: 0;
+  font-weight: 800;
+  word-break: break-word;
+}
+.book-col-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.book-col-head > div {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.book-col-head h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.5rem, 6.5vw, 2rem);
+  text-shadow:
+    0 3px 0 #6b4512,
+    0 0 3px #6b4512;
+}
+.book-col-head p {
+  margin: 0;
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 1px 2px #3a250a;
+}
+.book-back {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--book-paper);
+  box-shadow: 0 3px 0 #c9a85c;
+  color: var(--book-ink);
+}
+.book-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.book-filters button {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border: 2px solid #e2c27a;
+  border-radius: 999px;
+  background: #fffdf6;
+  color: var(--book-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+.book-filters button[aria-pressed="true"] {
+  border-color: #a36a12;
+  background: #f7d77d;
+}
+.book-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 2px solid #e2c27a;
+  border-radius: 14px;
+  background: #fffdf6;
+}
+.book-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  outline: none;
+}
+.book-words {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.book-word {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid #ecd6a2;
+  border-radius: 12px;
+  background: #fffdf6;
+  color: var(--book-ink);
+  font: inherit;
+  text-align: left;
+}
+.book-word strong {
+  overflow: hidden;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.book-word small {
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+.book-word.hidden {
+  border-style: dashed;
+  background: #f4ead4;
+  color: #a08a5d;
+}
+/* Cores das raridades: Comum cinza, Incomum verde, Rara azul, Épica roxa, Lendária dourada. */
+.common small,
+.book-rarity.common {
+  color: #6f7783;
+}
+.uncommon small,
+.book-rarity.uncommon {
+  color: #2f8a3a;
+}
+.rare small,
+.book-rarity.rare {
+  color: #2a6fd6;
+}
+.epic small,
+.book-rarity.epic {
+  color: #8a3fd1;
+}
+.legendary small,
+.book-rarity.legendary {
+  color: #c27c00;
+}
+.book-word.epic {
+  border-color: #c9a2ef;
+}
+.book-word.legendary {
+  border-color: #f0c454;
+  background: linear-gradient(#fffaf0, #fff0c8);
+}
+.book-more {
+  justify-self: center;
+  padding: 8px 22px;
+  border: 2px solid #e2c27a;
+  border-radius: 999px;
+  background: #fffdf6;
+  box-shadow: 0 3px 0 #c9a85c;
+  color: var(--book-ink);
+  font: inherit;
+  font-weight: 900;
+}
+.book-sheet .book-rarity {
+  margin: 0 0 6px;
+  font-weight: 900;
+}
+.book-sheet dl {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+.book-sheet dt {
+  color: #6b5631;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.book-sheet dd {
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+
+/* Ícones e selos (referência: docs/referencias/livro/telas-livro-chatgpt.png). */
+.book-col-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.book-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.book-sheet-head .book-col-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+.book-sheet-col {
+  margin: 6px 0 0;
+  font-weight: 800;
+}
+.book-sheet-col b {
+  color: #c0722d;
+}
+.book-sheet-clue,
+.book-sheet-found {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+.book-sheet-clue {
+  border: 2px solid #f0d58f;
+  background: #fff4d6;
+}
+.book-sheet-found {
+  color: #4a3a22;
+}
+.book-word {
+  gap: 4px;
+}
+.book-word .book-pill {
+  justify-self: start;
+}
+.book-filters .uncommon {
+  color: #2f8a3a;
+  background: #e8f6e5;
+  border-color: #9fd39a;
+}
+.book-filters .rare {
+  color: #2a6fd6;
+  background: #e6effd;
+  border-color: #9dbdf0;
+}
+.book-filters .epic {
+  color: #8a3fd1;
+  background: #f1e6fc;
+  border-color: #c9a2ef;
+}
+.book-filters .legendary {
+  color: #b06f00;
+  background: #fff0c4;
+  border-color: #f0c454;
+}
+.book-filters button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #a36a12 inset;
+}
+
+/* Ilustrações das coleções: sem fundo, um pouco maiores que o ícone. */
+.book-col-icon.art {
+  background: none;
+  object-fit: contain;
+}
+.book-col .book-col-icon.art {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+}
+.book-sheet-head .book-col-icon.art {
+  width: 64px;
+  height: 64px;
+}
+/* Card da coleção: ilustração à esquerda do nome e da contagem; barra embaixo, na largura toda. */
+.book-col {
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-areas: "icon name" "icon count" "bar bar";
+  column-gap: 8px;
+  row-gap: 2px;
+}
+.book-col-text {
+  display: contents;
+}
+.book-col .book-col-icon {
+  grid-area: icon;
+}
+.book-col strong {
+  grid-area: name;
+  align-self: end;
+}
+.book-col small {
+  grid-area: count;
+  align-self: start;
+}
+.book-col .book-progress,
+.book-col > .book-col-text > :last-child {
+  grid-area: bar;
+  margin-top: 4px;
+}
+.book-col-head .book-col-icon.art {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 3px 4px #2a1a0559);
+}
+
+/* Folha da palavra no estilo da referência (docs/referencias/livro/telas-livro-chatgpt.png):
+   ilustração grande, palavra em destaque, selo maior, fechar no canto. */
+.book-sheet {
+  position: relative;
+  padding-top: 10px;
+}
+.book-sheet .bottom-sheet-head {
+  min-height: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+.book-sheet .bottom-sheet-head h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.book-sheet .bottom-sheet-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 1;
+  border: 2px solid #f0d27a;
+  background: #fffaf0;
+  box-shadow: 0 2px 0 #e2c88a;
+}
+.book-sheet .book-sheet-head {
+  gap: 16px;
+  margin: 4px 0 14px;
+  padding-right: 40px;
+}
+.book-sheet .book-sheet-head .book-col-icon.art {
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 6px 8px #2a1a0540);
+}
+.book-sheet-word {
+  margin: 0 0 6px;
+  color: #3a2410;
+  font-size: clamp(1.7rem, 8vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.book-sheet .book-pill {
+  gap: 6px;
+  padding: 4px 14px;
+  border: 0;
+  font-size: 1rem;
+  box-shadow: 0 2px 0 #00000026;
+}
+.book-sheet .book-pill svg {
+  width: 16px;
+  height: 16px;
+}
+.book-sheet .book-pill.legendary {
+  background: linear-gradient(#ffe27a, #f5b820);
+  color: #5a3300;
+}
+.book-sheet .book-pill.epic {
+  background: linear-gradient(#e4cbfb, #c59af0);
+  color: #4d1a85;
+}
+.book-sheet .book-pill.rare {
+  background: linear-gradient(#d6e6ff, #a9c8f7);
+  color: #164f9e;
+}
+.book-sheet .book-pill.uncommon {
+  background: linear-gradient(#ddf3d8, #b5e3ac);
+  color: #1f6a2a;
+}
+.book-sheet .book-pill.common {
+  background: #eceef1;
+  color: #4d5560;
+}
+.book-sheet .book-sheet-col {
+  margin-top: 10px;
+  color: #3a2410;
+  font-weight: 600;
+}
+.book-sheet .book-sheet-col b {
+  color: #12264a;
+  font-weight: 900;
+}
+.book-sheet .book-sheet-clue {
+  padding: 12px 14px;
+  border: 2px solid #f0d58f;
+  border-radius: 16px;
+  background: linear-gradient(#fff4d6, #ffeab8);
+  box-shadow: 0 2px 0 #e9cf8c;
+  color: #2a1a05;
+  font-size: 1.05rem;
+}
+.book-sheet .book-sheet-clue svg {
+  color: #a35a12;
+}
+.book-sheet .book-sheet-clue b {
+  font-weight: 900;
+}
+.book-sheet .book-sheet-found {
+  padding: 8px 4px 2px;
+  color: #2a1a05;
+  font-weight: 700;
+}
+
+/* Tela principal: capa, título e nível fixos; só o conteúdo abaixo rola. */
+.book-page.book-main {
+  flex: 1 1 auto;
+  align-self: stretch;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.book-scroll {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+  padding: 2px 2px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Some suavemente ao passar por baixo do título. */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+}
+/* Telas do livro: a área própria de rolagem termina com a folga do menu. */
+.app-secondary > main:has(> .book-main) {
+  padding-bottom: 0;
+}
+.book-scroll {
+  padding-bottom: var(--tabbar-space);
+}
+/* Coleção: cabeçalho, barra, filtros e busca fixos; só as palavras rolam. */
+.book-top {
+  display: grid;
+  gap: 12px;
+}

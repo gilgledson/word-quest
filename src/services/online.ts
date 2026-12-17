@@ -4,6 +4,7 @@
  * abre o modo online. Trocar de servidor depois (uma VPS, por exemplo) é escrever outra
  * implementação desta interface.
  */
+import type { ChatLine } from "../game/duelChat";
 import {
   ROOM_DECLINED,
   ROOM_EXPIRED,
@@ -28,6 +29,9 @@ export interface Challenge {
   name: string;
   avatar: string;
   frame?: string;
+  /** Desafio do Construtor de Palavras (sem: Palavras Cruzadas, como os antigos). */
+  mode?: "builder";
+  preset?: string;
   at: number;
 }
 
@@ -69,6 +73,14 @@ export interface OnlineBackend {
   /** Acompanha a sala; `null` quando ela não existe. Devolve como parar. */
   watch(code: string, onRoom: (room: OnlineRoom | null) => void): () => void;
   /**
+   * Acompanha só o resumo da sala (`roomInfo`, centenas de bytes): situação, jogadores, vez e placar,
+   * sem a grade e sem o estado inteiro. Para a lista "Minhas partidas"; a tela da partida usa `watch`.
+   */
+  watchInfo?(
+    code: string,
+    onRoom: (room: OnlineRoom | null) => void,
+  ): () => void;
+  /**
    * Grava a jogada `room.rev`. Só vale se a sala ainda está na jogada anterior: dois envios ao
    * mesmo tempo não se atropelam. Devolve se gravou.
    */
@@ -86,17 +98,27 @@ export interface OnlineBackend {
     uid: string,
     onOnline: (uids: string[]) => void,
   ): () => void;
-  /** Salas públicas esperando oponente num idioma ("Procurar oponente"). */
-  lobby(lang: string): Promise<LobbyEntry[]>;
+  /** Manda uma mensagem rápida (id de game/duelChat) na sala: fica como a última deste jogador. */
+  say?(code: string, uid: string, m: string): Promise<void>;
+  /** Acompanha a última mensagem de cada jogador da sala (uid → mensagem). Devolve como parar. */
+  hear?(
+    code: string,
+    onChat: (lines: Record<string, ChatLine>) => void,
+  ): () => void;
+  /**
+   * Salas públicas esperando oponente num idioma ("Procurar oponente"). `wait`: a lista de quem
+   * pediu "me avise quando alguém entrar" (`lobbyWait`), em vez da procura ao vivo (`lobby`).
+   */
+  lobby(lang: string, wait?: boolean): Promise<LobbyEntry[]>;
   /**
    * Grava o token de notificação deste aparelho (`push/<uid>`), com o idioma dos avisos: as Cloud
    * Functions avisam "é sua vez" por ele (ver functions/index.js).
    */
   savePushToken(token: string, lang: string): Promise<void>;
   /** Põe a sala na lista pública do idioma. */
-  list(lang: string, entry: LobbyEntry): Promise<void>;
+  list(lang: string, entry: LobbyEntry, wait?: boolean): Promise<void>;
   /** Tira a sala da lista pública (quem entrou, quem desistiu ou uma esquecida). */
-  unlist(lang: string, code: string): Promise<void>;
+  unlist(lang: string, code: string, wait?: boolean): Promise<void>;
   /**
    * Apaga a sala de quem desistiu de esperar, só se ninguém entrou nela. Devolve false quando
    * alguém acabou de entrar (a partida começa).
@@ -181,9 +203,10 @@ export function onlineErrorText(error: unknown) {
 export function memoryBackend() {
   const rooms = new Map<string, OnlineRoom>();
   const lobbies = new Map<string, Map<string, LobbyEntry>>();
-  const lobbyOf = (lang: string) => {
-    if (!lobbies.has(lang)) lobbies.set(lang, new Map());
-    return lobbies.get(lang)!;
+  const lobbyOf = (lang: string, wait = false) => {
+    const key = wait ? `wait:${lang}` : lang;
+    if (!lobbies.has(key)) lobbies.set(key, new Map());
+    return lobbies.get(key)!;
   };
   const online = new Map<string, Set<string>>();
   /** Tokens de notificação gravados (token → idioma). */
@@ -242,6 +265,11 @@ export function memoryBackend() {
     giftWatchers.get(uid)?.forEach((w) => w(copy([...giftBox(uid).values()])));
   let giftSeq = 0;
   const presenceWatchers = new Map<string, Set<(u: string[]) => void>>();
+  const chats = new Map<string, Record<string, ChatLine>>();
+  const chatWatchers = new Map<
+    string,
+    Set<(lines: Record<string, ChatLine>) => void>
+  >();
   const copy = <T>(v: T): T => JSON.parse(JSON.stringify(v));
   const tell = (code: string) =>
     roomWatchers
@@ -427,17 +455,29 @@ export function memoryBackend() {
         tellPresence(code);
       };
     },
+    async say(code, who, m) {
+      const lines = chats.get(code) ?? {};
+      chats.set(code, { ...lines, [who]: { m, at: Date.now() } });
+      chatWatchers.get(code)?.forEach((w) => w(copy(chats.get(code)!)));
+    },
+    hear(code, onChat) {
+      const set = chatWatchers.get(code) ?? new Set();
+      chatWatchers.set(code, set);
+      set.add(onChat);
+      queueMicrotask(() => onChat(copy(chats.get(code) ?? {})));
+      return () => set.delete(onChat);
+    },
     async savePushToken(token, lang) {
       pushTokens.set(token, lang);
     },
-    async lobby(lang) {
-      return copy([...lobbyOf(lang).values()]);
+    async lobby(lang, wait) {
+      return copy([...lobbyOf(lang, wait).values()]);
     },
-    async list(lang, entry) {
-      lobbyOf(lang).set(entry.code, copy(entry));
+    async list(lang, entry, wait) {
+      lobbyOf(lang, wait).set(entry.code, copy(entry));
     },
-    async unlist(lang, code) {
-      lobbyOf(lang).delete(code);
+    async unlist(lang, code, wait) {
+      lobbyOf(lang, wait).delete(code);
     },
     async withdraw(code) {
       const room = rooms.get(code);

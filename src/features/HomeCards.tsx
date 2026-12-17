@@ -6,6 +6,7 @@ import {
   type MouseEvent,
 } from "react";
 import { StarterOfferBanner, useStarterOfferUp } from "./CoinPacks";
+import { DuelHomeBanner } from "./DuelHome";
 import {
   animate,
   motion,
@@ -136,9 +137,12 @@ export interface Box {
   right: number;
   bottom: number;
 }
-/** O que o botão flutuante não pode cobrir: botões e títulos da tela inicial, o topo e a barra. */
+/**
+ * O que o botão flutuante não pode cobrir: botões e títulos da tela inicial, o topo, a barra e o
+ * banner do "Crie seu tema" inteiro (a arte fica no canto onde o botão costuma ficar).
+ */
 const FAB_AVOID =
-  ".app-home main a, .app-home main button, .app-home main h2, .app-home .bottom-nav, .app-home > header";
+  ".app-home main a, .app-home main button, .app-home main h2, .app-home main small, .app-home main .home-tema-card:not(.measuring), .app-home .bottom-nav, .app-home > header";
 /** Folga mínima entre o botão flutuante e um botão da tela. */
 const FAB_GAP_PX = 6;
 const overlaps = (a: Box, b: Box) =>
@@ -294,7 +298,14 @@ export function useBannerFits(active: boolean) {
       const top = above
         ? above.bottom + (parseFloat(style.rowGap) || 0)
         : box.top + (parseFloat(style.paddingTop) || 0);
-      const end = box.bottom - (parseFloat(style.paddingBottom) || 0);
+      // A barra de baixo é fixa e fica por cima do fim da área: o banner tem de acabar antes dela.
+      const bar = document
+        .querySelector(".game-tabbar")
+        ?.getBoundingClientRect().top;
+      const end = Math.min(
+        box.bottom - (parseFloat(style.paddingBottom) || 0),
+        bar ?? Infinity,
+      );
       setFits(top + card.getBoundingClientRect().height <= end + 1);
     };
     measure();
@@ -342,14 +353,17 @@ export function HomeVideo() {
   const offered = videoUp && !pending;
   // A oferta de início tem a vez no banner; o vídeo vai para o botão flutuante.
   const offerFirst = useStarterOfferUp();
+  // O aviso do duelo por turnos tem a vez no banner, sempre (depois da oferta de início). Tomou o
+  // lugar do aviso do Crie seu tema (14/12/2026): duelos trazem o jogador de volta.
+  const duelFirst = !offerFirst;
   const { ref: bannerRef, fits } = useBannerFits(
-    !offerFirst && (offered || !!note || pending),
+    !offerFirst && !duelFirst && (offered || !!note || pending),
   );
   const onResult = (o: AdOutcome, coins: number) => {
     setNote(o.earned ? t.videoEarned(coins) : rewardedMessage(o, coins));
     if (o.earned) playSfx(sound, "buy");
   };
-  const fab = offerFirst || fits === false;
+  const fab = offerFirst || duelFirst || fits === false;
   const {
     ref: fabRef,
     spot,
@@ -397,10 +411,10 @@ export function HomeVideo() {
     </motion.div>
   );
   // Oferta de início no ar, ou sem vídeo: o banner é o da oferta (pacotes de moedas).
-  if (offerFirst || (!offered && !note && !pending))
+  if (offerFirst || duelFirst || (!offered && !note && !pending))
     return (
       <>
-        <StarterOfferBanner />
+        {duelFirst ? <DuelHomeBanner /> : <StarterOfferBanner />}
         {fab && !pending && videoFab}
       </>
     );

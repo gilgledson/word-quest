@@ -4,6 +4,7 @@ import {
   fireEvent,
   cleanup,
   act,
+  within,
 } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, it, expect, vi } from "vitest";
@@ -18,6 +19,7 @@ import {
 } from "../game/crossword-engine";
 import { initialPlayer } from "../services/repository";
 import { usePlayer } from "../stores/player";
+import { withMilestone } from "../game/funnel";
 vi.mock("../services/repository", async (importOriginal) => {
   const mod = await importOriginal<typeof import("../services/repository")>();
   return {
@@ -38,11 +40,12 @@ for (const w of level.words)
 const firstWord = level.words[0];
 const [firstRow, firstCol] = positions(firstWord)[0].key.split(",").map(Number);
 
-function mount(path = "/play/vila-1?vs=medio") {
+function mount(path = "/play/vila-1?vs=medio", withLayout = false) {
+  const page = <Route path="/play/:id" element={<PuzzlePage />} />;
   render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/play/:id" element={<PuzzlePage />} />
+        {withLayout ? <Route element={<Layout />}>{page}</Route> : page}
       </Routes>
     </MemoryRouter>,
   );
@@ -199,6 +202,34 @@ it("letra errada confirmada custa 1 ponto, avisa na mensagem e não pinta nada d
   fireEvent.click(confirmButton());
   expect(document.querySelector(".incorrect, .word-error")).toBeNull();
   expect(session().scores.p).toBe(2);
+  // Antes do fim do primeiro duelo, a mensagem lembra que nem toda letra do banco serve.
+  expect(
+    screen.getByText(
+      "Nenhuma letra certa · −1 ponto · 1 letra voltou ao banco · Nem toda letra serve: use só as que encaixam",
+    ),
+  ).toBeInTheDocument();
+});
+it("depois do primeiro duelo, letra errada não repete o lembrete das letras úteis", () => {
+  const key = "vs:vila-1:medio";
+  const started = new PuzzleEngine(level).start(key, "medio");
+  usePlayer.setState({
+    player: withMilestone(
+      {
+        ...structuredClone(initialPlayer),
+        tutorialDone: true,
+        sessions: { [key]: { ...started, scores: { p: 3, ai: 0 } } },
+      },
+      "first_duel_end",
+    ),
+    ready: true,
+  });
+  mount();
+  const [letter] = rackLetters();
+  const wrongCell = positions(firstWord).find((c) => c.letter !== letter)!.key;
+  const [r, c] = wrongCell.split(",").map(Number);
+  const tile = dragTo(letter, cell(r, c, "vazia"));
+  fireEvent.click(tile, { detail: 1 });
+  fireEvent.click(confirmButton());
   expect(
     screen.getByText(
       "Nenhuma letra certa · −1 ponto · 1 letra voltou ao banco",
@@ -226,7 +257,7 @@ it("tocar numa peça pendente a devolve ao banco, sem cobrar", () => {
   expect(rackLetters().sort()).toEqual(before);
   expect(player().coins).toBe(100);
 });
-it("Dica custa 20 moedas e põe a letra certa, pendente; só ao confirmar vale ponto", () => {
+it("Dica custa 20 moedas e põe a letra certa, pendente; ao confirmar trava sem pontuar", () => {
   open();
   fireEvent.click(screen.getByRole("button", { name: "Dica" }));
   expect(player().coins).toBe(80);
@@ -239,7 +270,27 @@ it("Dica custa 20 moedas e põe a letra certa, pendente; só ao confirmar vale p
   fireEvent.click(screen.getByRole("button", { name: /^Confirmar/ }));
   expect(session().locked).toContain(hinted);
   expect(session().owners[hinted]).toBe("p");
-  expect(session().scores.p).toBe(1);
+  expect(session().scores.p).toBe(0);
+});
+it("Dica fica mais cara a cada uso (20, 40, 80) e segue a 80 enquanto houver moedas", () => {
+  open(500);
+  const hintBtn = () => screen.getByRole("button", { name: "Dica" });
+  expect(hintBtn()).toHaveTextContent("20");
+  fireEvent.click(hintBtn());
+  expect(player().coins).toBe(480);
+  expect(hintBtn()).toHaveTextContent("40");
+  fireEvent.click(hintBtn());
+  expect(player().coins).toBe(440);
+  expect(hintBtn()).toHaveTextContent("80");
+  fireEvent.click(hintBtn());
+  expect(player().coins).toBe(360);
+  expect(session().hints).toBe(3);
+  // Sem limite por partida: a 4ª também custa 80.
+  expect(hintBtn()).not.toBeDisabled();
+  expect(hintBtn()).toHaveTextContent("80");
+  fireEvent.click(hintBtn());
+  expect(player().coins).toBe(280);
+  expect(session().hints).toBe(4);
 });
 it("Trocar mostra o custo total, cobra 10 por peça e mantém o banco", () => {
   open();
@@ -550,59 +601,42 @@ it("versus com zero moedas: partida inteira, pontuação, recompensa única e pe
   expect(player().coins).toBe(Math.max(0, economy.duel[result]));
 }, 120_000);
 
-it("deita só o tabuleiro: transposto, leitura normal e o resto da tela igual", () => {
-  open();
-  const board = document.querySelector<HTMLElement>(".board")!;
-  expect(board.style.gridTemplateColumns).toContain(`repeat(${level.cols}`);
-  const turn = screen.getByRole("button", { name: "Girar tabuleiro" });
-  expect(turn).toHaveAttribute("aria-pressed", "false");
-  const [r, c] = positions(firstWord)[0].key.split(",").map(Number);
-  const label = `Linha ${r + 1}, coluna ${c + 1}: vazia`;
-  fireEvent.click(turn);
-  expect(turn).toHaveAttribute("aria-pressed", "true");
-  expect(board.style.gridTemplateColumns).toContain(`repeat(${level.rows}`);
-  expect(board.style.gridTemplateRows).toContain(`repeat(${level.cols}`);
-  // Transposto: (linha, coluna) vai para (coluna + 1, linha + 1). Nada é lido de baixo para cima.
-  const el = screen.getByLabelText(label);
-  expect(el.style.gridRow).toBe(String(c + 1));
-  expect(el.style.gridColumn).toBe(String(r + 1));
-  // "→" vira "↓" e "↓" vira "→"; nenhuma seta para cima.
-  expect(document.querySelector(".clue-arrow.to-up")).toBeNull();
-  expect(
-    document.querySelector(".clue-half .clue-arrow.to-right"),
-  ).not.toBeNull();
-  expect(
-    document.querySelector(".clue-half .clue-arrow.to-down"),
-  ).not.toBeNull();
-  // Cada palavra continua com as casas em sequência, na ordem de leitura da tela.
-  for (const w of level.words) {
-    const cells = positions(w).map(
-      (p) =>
-        document.querySelector<HTMLElement>(`[data-cell="${p.key}"]`)!.style,
-    );
-    // Deitado, a vertical dos dados aparece na horizontal da tela.
-    const across = w.direction === "vertical";
-    cells.forEach((s, i) => {
-      const [row, col] = [Number(s.gridRow), Number(s.gridColumn)];
-      const [r0, c0] = [Number(cells[0].gridRow), Number(cells[0].gridColumn)];
-      expect([row, col]).toEqual(across ? [r0, c0 + i] : [r0 + i, c0]);
-    });
-  }
-  // O restante do jogo não muda: banco, ações e jogo continuam iguais.
-  expect(rackButtons()).toHaveLength(5);
-  expect(screen.getByRole("button", { name: "Dica" })).toBeInTheDocument();
+it("reinicia a partida pela barra de cima, só depois de confirmar", () => {
+  // O botão fica na barra de cima (Layout), ao lado da engrenagem.
+  usePlayer.setState({
+    player: { ...structuredClone(initialPlayer), tutorialDone: true },
+    ready: true,
+  });
+  mount(undefined, true);
+  const restart = screen.getByRole("button", { name: "Reiniciar partida" });
   fireEvent.click(rackButtons()[0]);
   expect(Object.keys(session().letters)).toHaveLength(1);
-  // A escolha fica salva.
-  cleanup();
-  mount();
+  const before = session();
+  // Pergunta antes; Cancelar não mexe em nada.
+  fireEvent.click(restart);
+  const dialog = screen.getByRole("alertdialog", {
+    name: "Você realmente quer reiniciar a partida?",
+  });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+  expect(screen.queryByRole("alertdialog")).toBeNull();
+  expect(session()).toBe(before);
+  fireEvent.click(restart);
+  fireEvent.click(screen.getByRole("button", { name: "Reiniciar" }));
+  expect(screen.queryByRole("alertdialog")).toBeNull();
+  expect(session()).not.toBe(before);
+  expect(Object.keys(session().letters)).toHaveLength(0);
+  expect(session().scores).toEqual({ p: 0, ai: 0 });
+});
+
+it("sem reiniciar no Desafio do Dia", () => {
+  usePlayer.setState({
+    player: { ...structuredClone(initialPlayer), tutorialDone: true },
+    ready: true,
+  });
+  mount("/play/daily", true);
   expect(
-    document.querySelector<HTMLElement>(".board")!.style.gridTemplateColumns,
-  ).toContain(`repeat(${level.rows}`);
-  fireEvent.click(screen.getByRole("button", { name: "Girar tabuleiro" }));
-  expect(
-    document.querySelector<HTMLElement>(".board")!.style.gridTemplateColumns,
-  ).toContain(`repeat(${level.cols}`);
+    screen.queryByRole("button", { name: "Reiniciar partida" }),
+  ).toBeNull();
 });
 
 it("mostra '+N' animado sobre as casas que pontuaram e o brilho nelas, e some depois", () => {

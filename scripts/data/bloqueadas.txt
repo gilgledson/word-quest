@@ -83,3 +83,25 @@ OBESO
 VEADO
 VEADOS
 VENIAL
+
+# Revisão de 7/12/2026 (PR #103): duplo sentido sexual e restos mortais
+PAU
+OSSADA
+
+# Revisão de 13/12/2026 (Grande Livro): pista errada ou imprópria para família
+AMANTE
+CANCER
+ATOA
+MACA
+ROMA
+
+# Revisão de 14/12/2026: nojeira (secreções e excreções)
+CATARRO
+ESCARRO
+MUCO
+MELECA
+RANHO
+VOMITO
+VOMITAR
+FEZES
+DIARREIA

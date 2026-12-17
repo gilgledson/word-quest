@@ -14,20 +14,29 @@ export type CoinSource =
   | "online"
   | "aposta"
   | "diario_login"
+  | "sequencia"
   | "video"
   | "bau"
   | "conquista"
   | "liga"
+  | "ranking_diario"
   | "convite"
   | "loja_item"
   | "loja_avatar"
   | "loja_moldura"
   | "loja_tabuleiro"
+  | "bau_sorte"
+  | "dica"
   | "dobro_xp"
   | "presente"
   | "presente_enviado"
   | "nuvem"
-  | "compra";
+  | "compra"
+  | "tema_ia"
+  | "plus_video"
+  | "sem_anuncios"
+  | "livro"
+  | "atualizacao";
 
 let pending: CoinSource | undefined;
 /** Marca a origem da próxima mudança de moedas. */

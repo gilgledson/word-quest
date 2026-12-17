@@ -20,8 +20,8 @@ android {
         applicationId "br.com.wordquest.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 60
-        versionName "6.2"
+        versionCode 90
+        versionName "7.13"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -84,6 +84,45 @@ dependencies {
     // depuração só entra no build de teste (.teste).
     implementation "com.google.firebase:firebase-appcheck-playintegrity"
     debugImplementation "com.google.firebase:firebase-appcheck-debug"
+    // Vídeos do jogo pelo Appodeal (AdMediationPlugin.java): o SDK e só as redes que mais pagam em
+    // jogos casuais na América Latina e na Ásia (cada rede a mais aumenta o app). Versões tiradas do
+    // exemplo oficial do Appodeal (appodeal-android-sdk, SDK 4.4.0; núcleo 4.4.1); atualizar todas juntas.
+    implementation "com.appodeal.ads.sdk:core:4.4.1"
+    implementation "com.appodeal.ads.sdk.adapters:admob:25.2.0.0"
+    implementation "com.appodeal.ads.sdk.adapters:applovin:13.6.3.0"
+    implementation "com.appodeal.ads.sdk.adapters:bidmachine:3.7.1.0"
+    implementation "com.appodeal.ads.sdk.adapters:bidon:0.14.0.0"
+    implementation "com.appodeal.ads.sdk.adapters:iab:1.8.1.1"
+    implementation "com.appodeal.ads.sdk.adapters:ironsource:9.4.4.0"
+    implementation "com.appodeal.ads.sdk.adapters:mintegral:17.1.61.0"
+    implementation "com.appodeal.ads.sdk.adapters:unity_ads:4.17.0.0"
+    // Redes fortes na Ásia (Filipinas, Índia), onde a mediação acima não conseguia vídeo a tempo
+    // (14/12/2026: 34 de 72 "sem vídeo" eram das Filipinas). Mesmas versões do exemplo oficial.
+    implementation "com.appodeal.ads.sdk.adapters:bigo_ads:5.9.0.0"
+    implementation "com.appodeal.ads.sdk.adapters:dt_exchange:8.4.6.0"
+    implementation "com.appodeal.ads.sdk.adapters:inmobi:11.3.0.0"
+    implementation "com.appodeal.ads.sdk.adapters:vungle:7.7.4.0"
+    // As mesmas redes também nos leilões do BidMachine e do Bidon (do próprio Appodeal).
+    implementation "io.bidmachine:ads.networks.mintegral:17.1.61.1"
+    implementation "org.bidon:applovin-adapter:13.6.3.0"
+    implementation "org.bidon:bidmachine-adapter:3.7.1.1"
+    implementation "org.bidon:ironsource-adapter:9.4.4.0"
+    implementation "org.bidon:mintegral-adapter:17.1.61.0"
+    implementation "org.bidon:unityads-adapter:4.17.0.0"
+    implementation "io.bidmachine:ads.networks.vungle:7.7.4.0"
+    implementation "org.bidon:bigoads-adapter:5.9.0.0"
+    implementation "org.bidon:dtexchange-adapter:8.4.6.0"
+    implementation "org.bidon:inmobi-adapter:11.3.0.0"
+    implementation "org.bidon:vungle-adapter:7.7.4.0"
+    // Meta (campanhas no Meta Ads e o teste do Appodeal Accelerator): o adaptador do Appodeal traz o
+    // SDK da Meta (facebook-core), que mede instalações, abertura e os eventos de MetaEvents.java.
+    // O facebook-core vai também à compilação, na mesma versão que o adaptador pede.
+    implementation "com.appodeal.ads.sdk.services:facebook_analytics:4.0.0.0"
+    implementation "com.facebook.android:facebook-core:18.0.3"
+    // AppsFlyer (de qual rede e campanha veio cada instalação, com retenção e receita por campanha;
+    // exigido pelo Appodeal Accelerator). A chave do AppsFlyer (dev key) vai no painel do Appodeal;
+    // a receita dos vídeos sai sozinha e as compras da Play vão por AppsFlyerPurchases.java.
+    implementation "com.appodeal.ads.sdk.services:appsflyer:4.0.0.0"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

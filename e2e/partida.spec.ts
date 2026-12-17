@@ -132,9 +132,7 @@ test("tocar numa casa define onde a próxima peça entra", async ({ page }) => {
   await expect(third).toHaveClass(/pending/);
 });
 
-test("troca de letras abre e fecha; girar o tabuleiro mantém a grade na tela", async ({
-  page,
-}) => {
+test("troca de letras abre e fecha; a grade cabe na tela", async ({ page }) => {
   await page.getByRole("button", { name: "Trocar", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Trocar letras" });
   await expect(dialog).toBeVisible();
@@ -149,10 +147,7 @@ test("troca de letras abre e fecha; girar o tabuleiro mantém a grade na tela", 
   await dialog.getByRole("button", { name: "Cancelar" }).click();
   await expect(dialog).toBeHidden();
 
-  const rotate = page.getByRole("button", { name: "Girar tabuleiro" });
-  const before = await rotate.getAttribute("aria-pressed");
-  await rotate.click();
-  await expect(rotate).not.toHaveAttribute("aria-pressed", before!);
+  // O botão de girar o tabuleiro saiu com o tabuleiro por mundo (52965f1).
   const board = await box(page.locator(".board"));
   expect(board.x).toBeGreaterThanOrEqual(0);
   expect(board.x + board.width).toBeLessThanOrEqual(360);

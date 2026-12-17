@@ -1,15 +1,26 @@
 // Deriva a lista de palavras (sem acentos, 2–9 letras) a partir de um dicionário Hunspell, expandindo
 // os afixos do .aff (o .dic só traz lemas; "casa", "mesa" etc. vêm das regras).
 // Português: VERO (pt_BR). Espanhol (`--lang es`): RLA-ES (es_MX), com o Ñ mantido como letra.
-// Uso: node scripts/build-dictionary.mjs [--lang es] <dic> <aff> [saida]
+// Uso: node scripts/build-dictionary.mjs [--lang es] [--max 15] <dic> <aff> [saida]
 // O dicionário bruto e a lista expandida NÃO entram no repositório (ver scripts/README.md).
 import fs from "node:fs";
 import path from "node:path";
 import { LANG, scriptData, strip } from "./lib/lang.mjs";
 
+const flagArgs = ["--lang", "--max"];
+// Construtor de Palavras: sem as abreviações (o VERO traz "fev." e também "fev" sem o ponto).
+const NO_ABBREV = process.argv.includes("--sem-abrev");
 const args = process.argv
   .slice(2)
-  .filter((a, i, all) => a !== "--lang" && all[i - 1] !== "--lang");
+  .filter(
+    (a, i, all) =>
+      a !== "--sem-abrev" &&
+      !flagArgs.includes(a) &&
+      !flagArgs.includes(all[i - 1]),
+  );
+// Tamanho máximo das formas: 9 para as fases (padrão); o Construtor de Palavras usa --max 15.
+const maxAt = process.argv.indexOf("--max");
+const MAX = maxAt >= 0 ? Number(process.argv[maxAt + 1]) : 9;
 const [dicPath, affPath, output = path.join(scriptData, "dictionary.txt")] =
   args;
 if (!dicPath || !affPath) {
@@ -79,16 +90,37 @@ const words = new Set();
 const keep = (w) => {
   if (w !== w.toLowerCase()) return;
   const s = strip(w);
-  if (/^[a-zñ]{2,9}$/.test(s) && !BLOCKED.has(s)) words.add(s.toUpperCase());
+  if (
+    s.length >= 2 &&
+    s.length <= MAX &&
+    /^[a-zñ]+$/.test(s) &&
+    !BLOCKED.has(s)
+  )
+    words.add(s.toUpperCase());
 };
 const lines = fs
   .readFileSync(dicPath, "utf8")
   .replace(/^﻿/, "")
   .split("\n")
   .slice(1);
+/**
+ * Abreviações do dicionário ("fev.", "adj."). Só sai a forma SEM ponto que é idêntica à abreviação
+ * e não tem regras de flexão ("fev", "jan"); palavras de verdade com a mesma grafia sem acento
+ * continuam ("pé" × "pe.", "sol/…" × "sol.", "pá" × "pa.").
+ */
+const ABBREV = new Set(
+  NO_ABBREV
+    ? lines
+        .map((l) => l.trim().split("/")[0])
+        .filter((w) => /^[^.\s]+\.$/.test(w))
+        .map((w) => w.slice(0, -1).toLowerCase())
+    : [],
+);
 for (const line of lines) {
   const [stem, flagText = ""] = line.trim().split("/");
   if (!stem || stem !== stem.toLowerCase()) continue; // maiúscula = nome próprio/sigla
+  // abreviação sem o ponto e sem flexões (ex.: "fev"): não é palavra
+  if (!flagText && ABBREV.has(stem)) continue;
   const flags = [...flagText];
   keep(stem);
   const suffixed = [];

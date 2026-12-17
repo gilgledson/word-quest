@@ -58,3 +58,9 @@ Se trocar as peças, confira as posições do parapeito, da plaquinha e do rival
 `torre/nuvem.webp` (720 px): nuvem sobre o alto do andar mais alto da tela, para a torre sumir nela (a torre não tem topo). Gerada no ChatGPT com fundo transparente, junto com o mockup de referência (`docs/referencias/torre-nuvens-chatgpt.png`), e recortada com `cwebp -crop`.
 
 `torre/rivais/<id>.webp`: os 11 rivais da torre de corpo inteiro, em pé na varanda do andar atual (entre `varanda-fundo.webp` e `varanda-parapeito.webp`). Gerados no ChatGPT em três folhas com fundo transparente, a partir dos retratos `opponents/<id>-neutral.webp` (`docs/referencias/rivais-corpo-inteiro-{1,2,3}-chatgpt.png`), recortados com `cwebp -crop` e reduzidos à metade, na mesma escala. Rival novo sem desenho de corpo inteiro aparece pelo rosto redondo (lista `TOWER_BODIES` em src/features/Tower.tsx).
+
+## ranking/ (ranking do desafio diário)
+
+`podio.webp`: o panda de capa azul comemorando ao lado do troféu dourado, na janela "Ranking de ontem" de quem ficou no pódio. Gerado no ChatGPT (15/12/2026) a partir da referência das telas (`docs/referencias/ranking-diario-chatgpt.png`). A taça vem sem número, porque o lugar (1º, 2º ou 3º) entra por código no meio dela (x 66%, y 37%). O PNG de 1254 px com fundo transparente foi reduzido com `cwebp -q 86 -alpha_q 90 -resize 480 480`.
+
+`pedestais.webp`: os três pedestais do pódio (prata, ouro com louros e bronze), lado a lado e com fundo transparente, no fundo do pódio do cartão "Ranking de hoje". Também gerado no ChatGPT (15/12/2026). O PNG de 2172×724 foi reduzido com `cwebp -q 86 -alpha_q 90 -resize 720 0`. Os números entram por código; as posições em `daily-rank.css` (prata em ~22% da largura, ouro em 50%, bronze em ~78%) seguem esta arte, então ajuste o CSS se trocar a imagem.

@@ -18,6 +18,22 @@ describe("medição de uso", () => {
     expect(screenOf("/play/vila-1")).toBe("partida_aventura");
     expect(screenOf("/qualquer")).toBe("outra");
   });
+  it("separa as telas do Construtor de Palavras", () => {
+    expect(screenOf("/construtor")).toBe("construtor");
+    expect(screenOf("/construtor/online/buscar")).toBe("construtor_busca");
+    expect(screenOf("/construtor/online/H94ZBM")).toBe(
+      "partida_construtor_online",
+    );
+    expect(screenOf("/construtor/tutorial")).toBe("construtor_tutorial");
+    expect(screenOf(`/construtor/${encodeURIComponent("adv:vila-3")}`)).toBe(
+      "partida_construtor_aventura",
+    );
+    expect(screenOf(`/construtor/${encodeURIComponent("bot:H94ZBM")}`)).toBe(
+      "partida_construtor_bot",
+    );
+    expect(screenOf("/construtor/local-1")).toBe("partida_construtor");
+    expect(screenOf("/construtor/%E0%A4%A")).toBe("partida_construtor");
+  });
   it("no navegador não chama nada e não lança", () => {
     expect(() => track("duel_end", { result: "win" })).not.toThrow();
     expect(() => reportError(new Error("x"))).not.toThrow();

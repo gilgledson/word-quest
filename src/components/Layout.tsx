@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { BOARD_SCENERY, currentBoard } from "../game/boards";
+import { BOARD_SCENERY, boardInPlay } from "../game/boards";
+import { adventureWorld } from "../data/catalog";
 import { isPlayPath } from "../game/routes";
 import { Scenery } from "./Scenery";
 import { ResumeMatchToast } from "./ResumeMatchToast";
@@ -25,14 +27,23 @@ import {
   Volume2,
   VolumeX,
   Plus,
+  RotateCcw,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { usePlayer } from "../stores/player";
+import { useMatchRestart } from "../stores/matchRestart";
+import { RestartDialog } from "./RestartDialog";
+import { MT } from "../i18n/match";
 import { CoinIcon } from "./CoinIcon";
 import { claimableCount } from "../game/achievements";
 import { shellT as t } from "../i18n/screens";
 import { logoSrc } from "../i18n";
 import { CoinPacksHost, openCoinPacks, usePacks } from "../features/CoinPacks";
+import { StreakButton, StreakHost } from "../features/Streak";
+import { TemaIABanner } from "../features/TemaIAPage";
+import { OpponentAvatar } from "./OpponentAvatar";
+import { PremiumHost } from "../features/Premium";
+import { useKeyboardOpen } from "./useKeyboardOpen";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
   // Com os pacotes de moedas à venda, o "+" abre os pacotes (que têm o atalho para a loja).
@@ -41,6 +52,7 @@ export function Wallet() {
     // Só as moedas: as estrelas saíram do topo para sobrar espaço para o logo (elas continuam no
     // Perfil e no mapa).
     <div className="wallet">
+      <StreakButton />
       <span className="wallet-coins">
         <CoinIcon />
         {p.coins}
@@ -100,6 +112,8 @@ function scrollPageToTop() {
 }
 
 export function Layout() {
+  // Teclado aberto esconde a barra de baixo (ela subia junto e cobria o campo e o botão).
+  useKeyboardOpen();
   const error = usePlayer((s) => s.error);
   const { pathname } = useLocation();
   const enabled = usePlayer((s) => s.player.animations);
@@ -117,11 +131,14 @@ export function Layout() {
   const myTurn = pathname.startsWith("/online")
     ? undefined
     : turns.find((m) => m.state === "yourTurn");
-  // Cenário do tabuleiro comprado (game/boards), só na partida.
+  // Cenário do tabuleiro da partida (game/boards): o comprado ou, nas fases da Aventura, o do mundo.
+  const world = adventureWorld(/^\/play\/([^/]+)$/.exec(pathname)?.[1]);
   const themeScenery = usePlayer((s) => {
-    const b = currentBoard(s.player);
+    const b = boardInPlay(s.player, world);
     return b ? BOARD_SCENERY[b] : undefined;
   });
+  const restart = useMatchRestart((r) => r.restart);
+  const [asking, setAsking] = useState(false);
   const home = pathname === "/";
   const playing = isPlayPath(pathname);
   const map = pathname.startsWith("/map");
@@ -154,6 +171,16 @@ export function Layout() {
         <Wallet />
         {!playing && <MusicButton />}
         {!playing && <NotificationsButton />}
+        {playing && restart && (
+          <button
+            className="settings-button restart-match"
+            aria-label={MT.restartMatch}
+            disabled={restart.disabled}
+            onClick={() => setAsking(true)}
+          >
+            <RotateCcw />
+          </button>
+        )}
         {playing && (
           <Link
             className="settings-button"
@@ -164,8 +191,20 @@ export function Layout() {
           </Link>
         )}
       </header>
+      {asking && restart && (
+        <RestartDialog
+          onCancel={() => setAsking(false)}
+          onConfirm={() => {
+            setAsking(false);
+            restart.onRestart();
+          }}
+        />
+      )}
       <MatchesWatcher />
       <InboxWatcher />
+      <TemaIABanner
+        hidden={playing || map || pathname.startsWith("/casual/tema")}
+      />
       <ResumeMatchToast
         code={activeOnline}
         visible={!playing && !map}
@@ -178,6 +217,17 @@ export function Layout() {
         title={onlineT.yourTurn}
         detail={onlineT.yourTurnVs(rivalProfile(myTurn?.rival).name)}
         action={onlineT.play}
+        variant="turn"
+        art={
+          <>
+            <OpponentAvatar
+              opponent={rivalProfile(myTurn?.rival)}
+              size={52}
+              mood="happy"
+            />
+            <i className="resume-toast-badge">!</i>
+          </>
+        }
       />
       {/* Só na tela inicial (nas outras cobriria o título); o aviso de partida em andamento ocupa
           o mesmo lugar, então um de cada vez. */}
@@ -196,7 +246,9 @@ export function Layout() {
       >
         <Outlet />
         <CoinPacksHost />
+        <PremiumHost />
       </motion.main>
+      <StreakHost />
       {!playing && !map && (
         <>
           <footer>

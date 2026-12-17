@@ -284,6 +284,68 @@
 .result-sheet-note.invite {
   color: #1c4f9c;
 }
+/* Convite em destaque para o duelo online (fases 2 a 8, quem nunca procurou oponente). */
+.result-duel-push {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  width: 100%;
+  padding: 8px 12px 10px;
+  border: 3px solid #7fb2ff;
+  border-radius: 18px;
+  background: linear-gradient(#eaf3ff, #d4e6ff);
+  color: #173f7a;
+}
+.result-duel-push-faces {
+  display: flex;
+  align-items: center;
+}
+.result-duel-push-faces img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.result-duel-push-faces img.vs {
+  width: 30px;
+  height: 30px;
+  margin-inline: -6px;
+  border-radius: 0;
+  object-fit: contain;
+  z-index: 1;
+}
+.result-duel-push-text {
+  display: grid;
+  line-height: 1.2;
+}
+.result-duel-push-text strong {
+  font-size: 16px;
+  font-weight: 900;
+}
+.result-duel-push-text small {
+  font-size: 13px;
+  font-weight: 700;
+  color: #35598f;
+}
+.result-duel-push-cta {
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 2px solid #1d5fc4;
+  border-radius: 999px;
+  background: linear-gradient(#4b93ff, #2468d8);
+  box-shadow: 0 3px 0 #164a99;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+}
 .result-sheet-hint {
   margin: 0;
   color: #45525c;
@@ -564,4 +626,61 @@
   .result-double-text small {
     font-size: 14px;
   }
+}
+
+/* Nota do tabuleiro do Crie seu tema (fim da partida, uma vez por tema). */
+.tema-ia-rate {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 12px 6px;
+  border-radius: 18px;
+  border: 3px solid #f0dc9c;
+  background: #fff8e2;
+}
+.tema-ia-rate-ask {
+  margin: 0;
+  color: #2f5a1a;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+}
+.tema-ia-rate-stars {
+  display: flex;
+  gap: 4px;
+}
+.tema-ia-rate-star {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #e0b23a;
+  cursor: pointer;
+}
+.tema-ia-rate-star svg {
+  fill: transparent;
+  transition:
+    fill 0.12s,
+    transform 0.12s;
+}
+.tema-ia-rate-star.on svg,
+.tema-ia-rate-star:active svg {
+  fill: #ffcf3f;
+  transform: scale(1.12);
+}
+.tema-ia-rate-star:disabled {
+  cursor: default;
+  opacity: 1;
+  color: #e0b23a;
+}
+.tema-ia-rate-thanks {
+  margin: 0;
+  color: #2f5a1a;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
 }

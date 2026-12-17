@@ -128,6 +128,7 @@
    o que vem antes dele (título, cartão do jogador, saldo, abas) fica fixo no lugar. */
 main:has(> .page-scroll) {
   overflow: hidden;
+  padding-bottom: 0;
 }
 main:has(> .page-scroll) > :not(.page-scroll) {
   flex: none;
@@ -139,7 +140,7 @@ main:has(> .page-scroll) > :not(.page-scroll) {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-bottom: var(--space-4);
+  padding-bottom: var(--tabbar-space);
 }
 .shop-fixed {
   display: flex;
@@ -181,6 +182,20 @@ main:has(> .page-scroll) > :not(.page-scroll) {
 .game-tabbar {
   z-index: 20; /* abaixo das folhas e avisos do jogo, como a barra de antes */
 }
+/* Encostada no fim da tela (sem os 12px de folga embaixo); só a área segura do sistema fica. */
+.game-tabbar.game-tabbar {
+  padding: 0;
+}
+/* Barra na largura toda, presa embaixo: sem margens laterais nem folga; a área segura do
+   sistema fica por dentro da barra (o fundo creme cobre até a borda). */
+.game-tabbar.game-tabbar > ul {
+  max-width: none;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 22px 22px 0 0;
+}
 .game-tabbar > ul {
   max-width: 680px;
   padding: 6px;
@@ -209,6 +224,16 @@ main:has(> .page-scroll) > :not(.page-scroll) {
   font-weight: 900;
   line-height: 1.2;
 }
+/* Teclado aberto (useKeyboardOpen): a barra subia junto com ele e cobria o código do duelo e o
+   botão Entrar. Some enquanto o jogador digita, com o rodapé. */
+.keyboard-open .game-tabbar,
+.keyboard-open .app > footer {
+  display: none;
+}
+/* O espaço guardado para a barra (padding de .app) volta para a tela. */
+.keyboard-open .app {
+  padding-bottom: 8px;
+}
 /* A pílula da aba atual (o marcador que desliza). */
 .game-tabbar > ul > span[aria-hidden] > span {
   max-width: none;
@@ -218,35 +243,7 @@ main:has(> .page-scroll) > :not(.page-scroll) {
   box-shadow: inset 0 2px 0 #bcd6fd;
 }
 
-/* Duelo ("Jogar com um amigo"): com o topo parado, a lista "Minhas partidas" tem altura limitada
-   e rola sozinha, para não empurrar as abas e o cartão da aba para fora da tela. */
-main:has(> .online-scroll) > .online-matches {
-  max-height: 28dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
+/* Duelo online e Criar partida: os cartões rolam juntos abaixo do título. */
 .online-scroll > .online-card {
   flex: none;
-}
-
-/* Duelo, aba "Criar partida": o cartão ocupa o que sobra até a barra de baixo; "Escolha o tema" e o
-   botão "Configurar partida" ficam parados e sempre visíveis, e só a grade de temas rola. */
-.online-scroll:has(.online-themes) {
-  overflow: hidden;
-}
-.online-scroll:has(.online-themes) > .online-card {
-  flex: 1;
-  min-height: 0;
-}
-.online-card > :not(.online-themes) {
-  flex: none;
-}
-.online-card > .online-themes {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  align-content: flex-start;
-  /* folga para a borda e a sombra do tema escolhido não serem cortadas */
-  padding: 4px 2px 6px;
 }

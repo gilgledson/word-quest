@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { getParticles } from "../../animations/particles";
 
 export interface ScoreFloat {
@@ -6,7 +6,8 @@ export interface ScoreFloat {
   text: string;
   x: number;
   y: number;
-  kind: "p" | "ai" | "penalty" | "mult";
+  kind:
+    "p" | "ai" | "penalty" | "mult" | "book" | "book epic" | "book legendary";
 }
 /** Selo "Palavra completa! +N" no meio da grade (docs/referencias/pontos-palavra-chatgpt.png). */
 export interface WordBurst {
@@ -75,7 +76,22 @@ export function useScoreFloats(
       : (box?.height ?? 0) / 2;
     return { x, y };
   };
-  const later = (ms: number, fn: () => void) => window.setTimeout(fn, ms);
+  // Timers pendentes: saindo da partida eles são cancelados (nada atualiza uma tela desmontada).
+  const timers = useRef(new Set<number>());
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      for (const t of pending) window.clearTimeout(t);
+      pending.clear();
+    };
+  }, []);
+  const later = (ms: number, fn: () => void) => {
+    const t = window.setTimeout(() => {
+      timers.current.delete(t);
+      fn();
+    }, ms);
+    timers.current.add(t);
+  };
   /** Mostra "−N" sobre as casas das letras erradas devolvidas ao banco. */
   const popPenalty = (cells: string[], points: number) => {
     if (!animations || !cells.length || !points) return;
@@ -224,6 +240,25 @@ export function useScoreFloats(
       setFloats((f) => f.filter((x) => !made.some((m) => m.id === x.id))),
     );
   };
+  /**
+   * Grande Livro: "📖 +N" no alto da grade quando a jogada trouxe palavras inéditas (dourado se
+   * tiver Épica, com brilho se tiver Lendária). Sem pausa nem som; some com as animações desligadas.
+   */
+  const popBook = (count: number, rarity: number) => {
+    if (!animations || count <= 0) return;
+    const box = cardRef.current?.getBoundingClientRect();
+    const kind: ScoreFloat["kind"] =
+      rarity >= 4 ? "book legendary" : rarity === 3 ? "book epic" : "book";
+    const made: ScoreFloat = {
+      id: ++floatId,
+      text: `📖 +${count}`,
+      x: (box?.width ?? 0) / 2,
+      y: 28,
+      kind,
+    };
+    later(250, () => setFloats((f) => [...f, made]));
+    later(1250, () => setFloats((f) => f.filter((x) => x.id !== made.id)));
+  };
   return {
     floats,
     bursts,
@@ -233,5 +268,6 @@ export function useScoreFloats(
     popScore,
     popPenalty,
     popMultipliers,
+    popBook,
   };
 }

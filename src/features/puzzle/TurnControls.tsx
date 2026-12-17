@@ -1,4 +1,5 @@
 import { Check, Lightbulb, Shuffle, SkipForward } from "lucide-react";
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { economy, type Tile } from "../../game/crossword-engine";
 import { useRackSlots } from "../../hooks/useRackSlots";
@@ -28,15 +29,33 @@ interface Props {
   onSwap: () => void;
   onConfirm: () => void;
   onHint: () => void;
+  /** Preço da próxima Dica; `null` quando as dicas da partida acabaram. */
+  hintCost?: number | null;
   /** Usos de itens da loja no inventário (contador no botão "Loja"). */
   itemsCount?: number;
   /** Mostra o botão redondo "Loja" ao lado do banco (fora do tutorial): compra e usa itens. */
   showItems?: boolean;
   onItems?: () => void;
+  /** Botão do Grande Livro à esquerda do banco (partidas que contam para o livro). */
+  book?: ReactNode;
   /** Tutorial: ✓ desligado até a palavra guiada ficar inteira. */
   confirmLocked?: boolean;
   /** Tutorial: Trocar e Dica desligados durante a jogada guiada. */
   toolsLocked?: boolean;
+  /**
+   * Assistência automática, etapa 5: a Dica grátis pulsa com a frase (a paga nunca pulsa; quem
+   * chama só liga quando ela é grátis).
+   */
+  hintOffer?: boolean;
+  /** Assistência automática: a peça sugerida (uma só). */
+  assistTile?: string;
+  /** "pulse" (etapa 2, de leve) ou "glow" (etapas 3 a 5, junto com a casa). */
+  assistTileLevel?: "pulse" | "glow";
+  /**
+   * Botão de mensagens rápidas (duelo entre pessoas): fica à direita do banco, onde o polegar
+   * alcança, e a Loja passa para a esquerda.
+   */
+  chat?: ReactNode;
 }
 /** Banco de letras e a barra de ações (trocar, confirmar/passar, dica). */
 export function TurnControls({
@@ -55,23 +74,35 @@ export function TurnControls({
   onSwap,
   onConfirm,
   onHint,
+  hintCost = economy.hint[0],
   itemsCount = 0,
   showItems = itemsCount > 0,
   onItems,
   confirmLocked = false,
+  hintOffer = false,
+  assistTile,
+  assistTileLevel = "pulse",
   toolsLocked = false,
+  chat,
+  book,
 }: Props) {
   const slots = useRackSlots(
     rack.map((t) => t.id),
     economy.rackMax,
   );
   const hasPending = pendingCount > 0;
+  // A Dica só é empurrada quando sai de graça e o jogador pode usá-la agora.
+  const nudging = hintOffer && hintCost === 0 && mine && !toolsLocked;
   // O botão diz quantas letras a confirmação vale, em vez de um número solto no canto.
   const confirmLabel = MT.confirmN(pendingCount);
   const byId = new Map(rack.map((t) => [t.id, t]));
   return (
     <>
-      <div className={`bank-row ${showItems ? "with-shop" : ""}`}>
+      <div
+        className={`bank-row ${showItems || chat || book ? "with-shop" : ""} ${chat ? "with-chat" : ""}`}
+      >
+        {chat}
+        {!chat && book}
         <div className="letter-bank" role="group" aria-label={MT.rackLetters}>
           {slots.map((id, slot) => {
             const t = id ? byId.get(id) : undefined;
@@ -90,7 +121,7 @@ export function TurnControls({
             return (
               <motion.button
                 {...letterDrag.bind(t.id, t.joker ? "★" : t.letter)}
-                className={`${t.joker ? "joker" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""} ${flying?.has(t.id) ? "in-flight" : ""} ${spotlight === t.id ? "tutorial-pick" : ""}`}
+                className={`${t.joker ? "joker" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""} ${flying?.has(t.id) ? "in-flight" : ""} ${spotlight === t.id ? "tutorial-pick" : ""} ${assistTile === t.id ? (assistTileLevel === "glow" ? "stuck-tile" : "assist-tile") : ""}`}
                 draggable={false}
                 disabled={!mine}
                 initial={animated ? { scale: 0.6, opacity: 0 } : false}
@@ -152,15 +183,27 @@ export function TurnControls({
             <span key={pulse} className="confirm-pulse" aria-hidden="true" />
           )}
         </motion.button>
+        {nudging && (
+          // Camada sobreposta: a frase não empurra nada na tela.
+          <span className="stuck-tip" role="status">
+            {MT.stuckFree}
+          </span>
+        )}
         <button
-          className={hinting ? "fx-hint-btn" : ""}
-          disabled={!mine || toolsLocked}
+          className={`${hinting ? "fx-hint-btn" : ""} ${nudging ? "stuck-pulse" : ""}`}
+          disabled={!mine || toolsLocked || hintCost === null}
           onClick={onHint}
           aria-label={MT.hintButton}
+          title={hintCost === null ? MT.hintLimit : MT.hintLabel(hintCost)}
           data-hint-button=""
         >
           <Lightbulb />
-          {MT.hintButton} <span>{economy.hint} ◉</span>
+          {MT.hintButton}{" "}
+          {hintCost === 0 ? (
+            <span className="plus-free">{MT.hintFree}</span>
+          ) : (
+            hintCost !== null && <span>{hintCost} ◉</span>
+          )}
         </button>
       </div>
     </>

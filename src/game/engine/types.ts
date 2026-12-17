@@ -65,9 +65,20 @@ export interface VersusState {
   rounds?: number;
 }
 export const economy = {
-  hint: 20,
-  /** Moedas ao fim do duelo: vencer e empatar pagam; perder tira (o saldo não fica negativo). */
-  duel: { win: 50, draw: 25, loss: -10 },
+  /**
+   * Preço de cada Dica na mesma partida, na ordem (a 1ª é barata para quem travou; as seguintes
+   * dobram). Depois da última, cada nova Dica custa o último preço: na Aventura e nos duelos não há
+   * limite, vale enquanto o jogador puder pagar. O Construtor ainda usa o tamanho como limite.
+   */
+  hint: [20, 40, 80] as readonly number[],
+  /** Moedas ao fim do duelo: vencer e empatar pagam; perder não paga nem tira. */
+  duel: { win: 30, draw: 15, loss: 0 },
+  /**
+   * Vitórias pagas por inteiro no dia (data do jogo); a partir daí cada vitória paga `extraWin`,
+   * para quem joga muito não acumular moedas sem fim.
+   */
+  fullWinsPerDay: 10,
+  extraWin: 10,
   /**
    * Estrelas ao vencer, pela parte dos pontos do duelo que foi do jogador: vencer dá 1; com pelo
    * menos `starShare[0]` dos pontos, 2; com `starShare[1]`, 3.
@@ -78,12 +89,12 @@ export const economy = {
   wrongLetter: 1,
   /** Preço de cada peça trocada, na ordem: a terceira custa mais, para a troca não virar sorteio da mão toda. */
   swap: [10, 10, 15],
-  daily: 70,
+  daily: 40,
   /** Moedas para quem criou a sala quando um amigo novo termina um duelo ao vivo com ele (até `inviteMax` amigos). */
   invite: 30,
   inviteMax: 5,
   /** Baús da tela inicial: um a cada 25 palavras descobertas (sem repetir fases); prêmio crescente, em moedas, na ordem de abertura (o último vale para os seguintes). */
-  chest: [50, 75, 100, 125, 150],
+  chest: [30, 45, 60, 80, 100],
   chestWords: 25,
   rackStart: 5,
   rackMax: 5,
@@ -107,8 +118,17 @@ export const economy = {
 export function duelCoins(
   result: "win" | "draw" | "loss",
   online = false,
+  /** Vitórias já pagas hoje antes desta (ver `economy.fullWinsPerDay`). */
+  winsToday = 0,
 ): number {
+  if (result === "win" && winsToday >= economy.fullWinsPerDay)
+    return economy.extraWin;
   return online && result === "loss" ? 0 : economy.duel[result];
+}
+/** Preço da próxima Dica nesta partida (sem limite: da 4ª em diante, o último preço da tabela). */
+export function hintCost(s: Pick<Session, "hints">): number {
+  const used = Math.max(0, s.hints ?? 0);
+  return economy.hint[Math.min(used, economy.hint.length - 1)];
 }
 /** Estrelas de uma vitória (0 se não venceu), pela parte dos pontos que o jogador fez. */
 export function duelStars(scores: Record<Owner, number>) {
@@ -146,6 +166,8 @@ export interface Session {
   letters: Record<string, string>;
   locked: string[];
   claimed: boolean;
+  /** Moedas que o fim desta partida pagou (gravado ao pagar; partidas antigas não têm). */
+  paid?: number;
   tiles: Record<string, Tile>;
   /** Peças ainda não distribuídas (reserva virtual), em ordem de entrega. */
   supply: string[];
@@ -155,8 +177,10 @@ export interface Session {
   history: string[];
   /** Quem confirmou cada casa. */
   owners: Record<string, Owner>;
-  /** Casas travadas pela Dica (pontuam para o jogador, mas contam como ajuda). */
+  /** Casas colocadas pela Dica: ao confirmar não pontuam nem fecham palavra com bônus. */
   hinted?: string[];
+  /** Dicas já usadas nesta partida (preço crescente e limite em `economy.hint`). */
+  hints?: number;
   scores: Record<Owner, number>;
   /** Letras que o jogador confirmou no lugar errado nesta partida. */
   misses?: number;

@@ -14,10 +14,11 @@ dependencies {
     implementation project(':capacitor-local-notifications')
     implementation project(':capacitor-push-notifications')
     implementation project(':capacitor-share')
+    implementation project(':capawesome-capacitor-app-update')
     implementation project(':capgo-capacitor-updater')
 
 }
-
+apply from: "../../node_modules/cordova-clarity/src/android/build.gradle"
 
 if (hasProperty('postBuildExtras')) {
   postBuildExtras()

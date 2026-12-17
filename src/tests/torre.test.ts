@@ -76,11 +76,11 @@ describe("andares", () => {
     expect(parseTowerId("torre-0-0")).toBeUndefined();
     expect(parseTowerId("w1-1")).toBeUndefined();
   });
-  it("baú a cada 5 andares, de 60 até 200 moedas", () => {
+  it("baú a cada 5 andares, de 40 até 150 moedas", () => {
     expect(chestCoins(4)).toBe(0);
-    expect(chestCoins(5)).toBe(60);
-    expect(chestCoins(10)).toBe(70);
-    expect(chestCoins(500)).toBe(200);
+    expect(chestCoins(5)).toBe(40);
+    expect(chestCoins(10)).toBe(50);
+    expect(chestCoins(500)).toBe(150);
   });
 });
 
@@ -142,7 +142,7 @@ describe("resultado", () => {
     t = applyTowerResult(t, 1, "win").tower;
     expect(t).toMatchObject({ best: 1, attempts: 0, seed: 1 });
     const five = applyTowerResult({ ...t, best: 4 }, 5, "win");
-    expect(five.chest).toBe(60);
+    expect(five.chest).toBe(40);
     // Andar já vencido (partida reaberta) não muda nada.
     expect(applyTowerResult(five.tower, 3, "win")).toEqual({
       tower: five.tower,
@@ -184,7 +184,7 @@ describe("partida da torre", () => {
     const p = settleSession(p0, finished(30, 5), 0, ctx(5));
     expect(p.tower).toEqual({ best: 5, attempts: 0, seed: 1 });
     expect(p.stars).toEqual(p0.stars);
-    expect(p.coins).toBeGreaterThanOrEqual(60);
+    expect(p.coins).toBeGreaterThanOrEqual(40);
   });
   it("perder conta mais uma tentativa", () => {
     const p0 = player({ tower: { best: 4, attempts: 2, seed: 1 } });
