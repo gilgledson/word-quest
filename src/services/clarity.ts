@@ -6,7 +6,8 @@
  *
  * Privacidade: campos de texto são sempre mascarados pelo Clarity; nomes de outros jogadores e o
  * que o jogador escreve levam `data-clarity-mask` (ver `CLARITY_MASK`). Nenhum dado pessoal vai nas
- * etiquetas (só idioma, versão do pacote e se ainda é novato).
+ * etiquetas (idioma, versão do pacote, se ainda é novato, origem da instalação e faixas de progresso).
+ * O ID de usuário é um código aleatório do aparelho (o mesmo `wq_id` do GA4), sem dado pessoal.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
 
@@ -24,6 +25,7 @@ interface ClarityPluginApi {
     config?: { isIonic?: boolean; logLevel?: string },
   ): void;
   setCustomTag(key: string, value: string, success: Done, failure: Done): void;
+  setCustomUserId?(id: string, success: Done, failure: Done): void;
   LogLevel: Record<string, string>;
 }
 
@@ -104,6 +106,30 @@ export function startClarity(tags: Record<string, string>) {
       });
       for (const [k, v] of Object.entries(tags))
         c.setCustomTag(k, v, ignore, ignore);
+    } catch {
+      /* Medição é opcional. */
+    }
+  });
+}
+
+/** Etiqueta que chega depois da abertura (ex.: origem da instalação, lida de forma assíncrona). */
+export function clarityTag(key: string, value: string) {
+  if (!started) return;
+  whenDeviceReady(() => {
+    try {
+      plugin()?.setCustomTag(key, value, ignore, ignore);
+    } catch {
+      /* Medição é opcional. */
+    }
+  });
+}
+
+/** ID do jogador nas gravações: o mesmo código aleatório do GA4 (`wq_id`), para cruzar os dois. */
+export function clarityUser(id: string) {
+  if (!started) return;
+  whenDeviceReady(() => {
+    try {
+      plugin()?.setCustomUserId?.(id, ignore, ignore);
     } catch {
       /* Medição é opcional. */
     }

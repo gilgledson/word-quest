@@ -44,6 +44,7 @@ const CLARITY_EVENTS = new Set([
   "first_rival_turn",
   "first_duel_end",
   "first_duel_quit",
+  "level_quit",
   "tutorial_letter",
   "tutorial_word_done",
   "tutorial_skipped",
