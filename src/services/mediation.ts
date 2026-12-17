@@ -11,7 +11,7 @@
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import type { AdDriver, AdOutcome } from "./rewardedAds";
-import { AdUnavailable, askAdConsent } from "./rewardedAds";
+import { AdUnavailable, askAdConsent, NOT_LOADED_IN_TIME } from "./rewardedAds";
 import type { BreakDriver } from "./interstitialAds";
 import { track } from "./telemetry";
 
@@ -160,7 +160,7 @@ export function mediationRewardedDriver(): AdDriver {
     },
     async load() {
       if (await waitLoaded("rewarded")) return true;
-      throw new AdUnavailable("load", "mediation", "not_loaded_in_time");
+      throw new AdUnavailable("load", "mediation", NOT_LOADED_IN_TIME);
     },
     onLoaded(fn) {
       // O SDK segue baixando depois que `load` desistiu de esperar: sem este ouvinte, o vídeo que
