@@ -23,9 +23,20 @@ public class TelemetryPlugin extends Plugin {
     return !FirebaseApp.getApps(getContext()).isEmpty();
   }
 
+  /** Aparelho de robô da Play (Firebase Test Lab): o jogo não liga o Clarity nele. */
+  @PluginMethod
+  public void isRobot(PluginCall call) {
+    call.resolve(new JSObject().put("robot", Robots.isTestLab(getContext())));
+  }
+
   @PluginMethod
   public void logEvent(PluginCall call) {
     String name = call.getString("name");
+    // Robô da Play: nada vai para Meta, AppsFlyer nem Analytics (ver Robots).
+    if (Robots.isTestLab(getContext())) {
+      call.resolve();
+      return;
+    }
     // Os marcos de campanha também vão à Meta (Meta Ads), com ou sem o Firebase no build.
     if (name != null) MetaEvents.track(getContext(), name);
     // E ao AppsFlyer, pelo Appodeal, para comparar as campanhas.

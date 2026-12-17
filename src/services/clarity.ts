@@ -92,10 +92,34 @@ function whenDeviceReady(run: () => void) {
   else document.addEventListener("deviceready", run, { once: true });
 }
 
+/** Robô da Play (Firebase Test Lab), pelo plugin nativo; versões da loja sem o método: não é robô. */
+const Robot = registerPlugin<{ isRobot(): Promise<{ robot?: boolean }> }>(
+  "Telemetry",
+);
+const isRobot = async () => {
+  try {
+    return !!(await Robot.isRobot()).robot;
+  } catch {
+    return false;
+  }
+};
+
 /** Liga a gravação uma vez por abertura do app, com etiquetas para filtrar no painel. */
+/** Resolve `true` quando a gravação foi ligada (não liga fora do Android nem nos robôs). */
+let recording: Promise<boolean> = Promise.resolve(false);
+
 export function startClarity(tags: Record<string, string>) {
-  if (started || !clarityAvailable()) return;
+  if (started || !clarityAvailable()) return recording;
   started = true;
+  // Robôs da Play não são gravados (não contam como sessões de jogadores).
+  recording = isRobot().then((robot) => {
+    if (!robot) initClarity(tags);
+    return !robot;
+  });
+  return recording;
+}
+
+function initClarity(tags: Record<string, string>) {
   whenDeviceReady(() => {
     const c = plugin();
     if (!c) return;
@@ -114,7 +138,9 @@ export function startClarity(tags: Record<string, string>) {
 
 /** Etiqueta que chega depois da abertura (ex.: origem da instalação, lida de forma assíncrona). */
 export function clarityTag(key: string, value: string) {
-  if (!started) return;
+  void recording.then((on) => on && clarityTagNow(key, value));
+}
+function clarityTagNow(key: string, value: string) {
   whenDeviceReady(() => {
     try {
       plugin()?.setCustomTag(key, value, ignore, ignore);
@@ -126,7 +152,9 @@ export function clarityTag(key: string, value: string) {
 
 /** ID do jogador nas gravações: o mesmo código aleatório do GA4 (`wq_id`), para cruzar os dois. */
 export function clarityUser(id: string) {
-  if (!started) return;
+  void recording.then((on) => on && clarityUserNow(id));
+}
+function clarityUserNow(id: string) {
   whenDeviceReady(() => {
     try {
       plugin()?.setCustomUserId?.(id, ignore, ignore);

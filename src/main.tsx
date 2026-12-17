@@ -265,7 +265,7 @@ function App() {
     void confirmBundle();
     trackAppReady(bundleVersion());
     // Gravação de sessão (só no Android com o plugin): etiquetas para achar os novatos no painel.
-    startClarity({
+    void startClarity({
       lang: lang(),
       bundle: bundleVersion(),
       novato: reached(usePlayer.getState().player, "first_duel_end")
