@@ -37,6 +37,7 @@ import {
 } from "../services/adsConfig";
 import {
   AdUnavailable,
+  NOT_LOADED_IN_TIME,
   RETRY_GAP_MS,
   retryRewarded,
   setAdDriver,
@@ -306,6 +307,66 @@ describe("Nova tentativa de carregar o vídeo", () => {
     notify!();
     expect(useRewarded.getState().ready).toBe(false);
     expect(events("rewarded_ready")).toHaveLength(0);
+  });
+
+  /** Mediação que não deixa o vídeo pronto nas primeiras `fails` esperas de 30 s. */
+  function slow(fails: number) {
+    const d = { ...fakeDriver(), loads: 0 };
+    d.load = async () => {
+      d.loads++;
+      if (d.loads <= fails)
+        throw new AdUnavailable("load", "mediation", NOT_LOADED_IN_TIME);
+      return true;
+    };
+    return d;
+  }
+
+  it("espera que estoura várias vezes: um só not_loaded_in_time por espera", async () => {
+    const d = slow(3);
+    setAdDriver(d);
+    const t0 = Date.now();
+    await startRewarded();
+    for (let i = 0; i < 3; i++) await vi.advanceTimersByTimeAsync(60_000);
+    await vi.waitFor(() => expect(useRewarded.getState().ready).toBe(true));
+    expect(d.loads).toBe(4);
+    expect(events("rewarded_unavailable")).toEqual([
+      {
+        step: "load",
+        code: "mediation",
+        reason: NOT_LOADED_IN_TIME,
+        attempt: 0,
+      },
+    ]);
+    const ready = events("rewarded_ready")[0] as Record<string, unknown>;
+    expect(ready).toMatchObject({ attempt: 3, waits: 3 });
+    expect(ready.wait_s).toBe(Math.round((Date.now() - t0) / 1000));
+  });
+
+  it("vídeo que chega tarde fecha a espera; a próxima conta de novo", async () => {
+    const d = slow(9);
+    let notify: (() => void) | undefined;
+    setAdDriver({ ...d, onLoaded: (fn) => void (notify = fn) });
+    await startRewarded();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(events("rewarded_unavailable")).toHaveLength(1);
+    notify!();
+    expect(events("rewarded_ready")).toEqual([
+      { attempt: 0, from: "late", waits: 2, wait_s: 60 },
+    ]);
+    // Depois de tocar o vídeo, outra espera começa e volta a contar.
+    useRewarded.setState({ ready: false });
+    vi.setSystemTime(later());
+    expect(retryRewarded("screen")).toBe(true);
+    await vi.waitFor(() =>
+      expect(events("rewarded_unavailable")).toHaveLength(2),
+    );
+  });
+
+  it("outros erros continuam contando a cada tentativa", async () => {
+    setAdDriver(flaky(5));
+    await startRewarded();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(events("rewarded_unavailable")).toHaveLength(2);
   });
 
   it("com vídeo pronto ou sem o SDK iniciado, não tenta", async () => {
