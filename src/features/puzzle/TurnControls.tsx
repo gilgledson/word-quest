@@ -31,6 +31,10 @@ interface Props {
   onHint: () => void;
   /** Preço da próxima Dica; `null` quando as dicas da partida acabaram. */
   hintCost?: number | null;
+  /** Saldo: com moedas a menos que o preço, o preço da Dica fica em vermelho. */
+  coins?: number;
+  /** Dicas ganhas em vídeo: o botão mostra quantas restam ("grátis ×5"). */
+  videoHints?: number;
   /** Usos de itens da loja no inventário (contador no botão "Loja"). */
   itemsCount?: number;
   /** Mostra o botão redondo "Loja" ao lado do banco (fora do tutorial): compra e usa itens. */
@@ -75,6 +79,8 @@ export function TurnControls({
   onConfirm,
   onHint,
   hintCost = economy.hint[0],
+  coins,
+  videoHints = 0,
   itemsCount = 0,
   showItems = itemsCount > 0,
   onItems,
@@ -200,9 +206,20 @@ export function TurnControls({
           <Lightbulb />
           {MT.hintButton}{" "}
           {hintCost === 0 ? (
-            <span className="plus-free">{MT.hintFree}</span>
+            <span className="plus-free">
+              {MT.hintFree}
+              {videoHints > 0 && ` ×${videoHints}`}
+            </span>
           ) : (
-            hintCost !== null && <span>{hintCost} ◉</span>
+            hintCost !== null && (
+              <span
+                className={
+                  coins !== undefined && coins < hintCost ? "hint-short" : ""
+                }
+              >
+                {hintCost} ◉
+              </span>
+            )
           )}
         </button>
       </div>

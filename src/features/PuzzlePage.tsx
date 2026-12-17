@@ -55,6 +55,7 @@ import type { MatchSource } from "../game/online";
 import { usePlayer } from "../stores/player";
 import { isPlus, quoteHint } from "../game/premium";
 import { spendStarterHint, starterHintsLeft } from "../game/starterHints";
+import { spendVideoHint } from "../game/rewarded";
 import { useMatchRestart } from "../stores/matchRestart";
 import {
   buyItem,
@@ -65,6 +66,7 @@ import {
   type ItemId,
 } from "../game/shop";
 import { ItemsDialog } from "./puzzle/ItemsDialog";
+import { NoCoinsSheet } from "./puzzle/NoCoinsSheet";
 import { askReviewIfGood } from "../services/review";
 import {
   daysSinceFirstDuel,
@@ -258,9 +260,25 @@ export function Duel({
       easyDuel: easyDuel(s),
       online: !!online,
       starterLeft: starterHintsLeft(p),
+      videoHints: p.videoHints ?? 0,
     });
   // Trava síncrona da Dica: dois toques no mesmo quadro não aplicam (nem cobram) duas vezes.
   const hintBusy = useRef(false);
+  // Aviso de moedas que faltam para a dica; depois do vídeo, a dica é usada sozinha.
+  const [noCoins, setNoCoins] = useState<{
+    cost: number;
+    /** Parâmetros dos eventos do aviso (fase, modo, preço e saldo no toque). */
+    params: Record<string, string | number>;
+  } | null>(null);
+  const [hintAfterVideo, setHintAfterVideo] = useState(false);
+  // A Dica é declarada mais abaixo (depois dos retornos antecipados): o efeito chama pela ref.
+  const hintRef = useRef<(() => void) | null>(null);
+  // O vídeo pagou as dicas: usa a que o jogador pediu.
+  useEffect(() => {
+    if (!hintAfterVideo) return;
+    setHintAfterVideo(false);
+    hintRef.current?.();
+  }, [hintAfterVideo]);
   const sfx = (name: EffectName, count?: number) => {
     playSfx(player.sound, name, count);
     buzz(player.vibration, name);
@@ -1923,7 +1941,21 @@ export function Duel({
         return;
       }
       const cost = quote.cost;
-      if (coachOn || !mine || !target || complete || !afford(cost)) return;
+      if (coachOn || !mine || !target || complete) return;
+      if (fresh.coins < cost) {
+        // Sem moedas: aviso com o vídeo premiado (a dica entra sozinha depois dele).
+        sfx("error");
+        const params = {
+          ...sourceParam,
+          cost,
+          coins: fresh.coins,
+          mode,
+          ...(campaign && puzzle ? { level_number: puzzle.number } : {}),
+        };
+        setNoCoins({ cost, params });
+        track("hint_no_coins", params);
+        return;
+      }
       const next = engine.hint(now, target.id);
       if (!next) {
         // Dica não aplicada: nada é cobrado nem gasto.
@@ -1941,7 +1973,11 @@ export function Duel({
       commit(
         next,
         cost,
-        quote.consumeStarterHint ? spendStarterHint : undefined,
+        quote.consumeStarterHint
+          ? spendStarterHint
+          : quote.consumeVideoHint
+            ? spendVideoHint
+            : undefined,
         "dica",
       );
       track("hint_used", {
@@ -1962,6 +1998,7 @@ export function Duel({
       hintBusy.current = false;
     }
   };
+  hintRef.current = hint;
   const confirmSwap = () => {
     if (!swapping?.length) return;
     if (!swapResult) {
@@ -2403,6 +2440,8 @@ export function Duel({
             onConfirm={confirm}
             onHint={hint}
             hintCost={hintQuote(session)?.cost ?? null}
+            coins={player.coins}
+            videoHints={player.videoHints ?? 0}
             hintOffer={
               hintFreeNow &&
               mine &&
@@ -2460,6 +2499,19 @@ export function Duel({
         run={layer === "joker"}
         onFinish={() => update((p) => ({ ...p, jokerTourDone: true }))}
       />
+      {noCoins && (
+        <NoCoinsSheet
+          cost={noCoins.cost}
+          params={noCoins.params}
+          coins={player.coins}
+          online={!!online}
+          onEarned={() => {
+            setNoCoins(null);
+            setHintAfterVideo(true);
+          }}
+          onClose={() => setNoCoins(null)}
+        />
+      )}
       {itemsOpen && (
         <ItemsDialog
           counts={itemCounts}

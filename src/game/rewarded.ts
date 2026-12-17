@@ -8,6 +8,9 @@
  */
 import { duelCoins, economy } from "./engine/types";
 
+/** Dicas que o vídeo do aviso "Faltam moedas para a dica" dá (no lugar das moedas). */
+export const VIDEO_HINTS = 5;
+
 export const REWARDED = {
   /** Moedas por vídeo na loja. */
   coins: 50,
@@ -16,11 +19,12 @@ export const REWARDED = {
 } as const;
 
 /**
- * Onde o botão apareceu: card da loja, atalho de quem não tem moedas, fim do duelo e o tema grátis
- * do Crie seu tema (esse não paga moedas: libera um tema por dia).
+ * Onde o botão apareceu: card da loja, atalho de quem não tem moedas, fim do duelo, o tema grátis
+ * do Crie seu tema (esse não paga moedas: libera um tema por dia) e o aviso de moedas que faltam
+ * para a dica, na partida (`hint`).
  */
 export type RewardedPlace =
-  "home" | "shop" | "shop_short" | "duel_end" | "tema_ia";
+  "home" | "shop" | "shop_short" | "duel_end" | "tema_ia" | "hint";
 
 export interface RewardedState {
   /** Dia (AAAA-MM-DD) da contagem abaixo. */
@@ -70,6 +74,32 @@ export function creditVideo<
     },
   };
 }
+
+/**
+ * Credita um vídeo que paga dicas (aviso de moedas da Dica): soma `hints` ao saldo `videoHints` e
+ * conta no mesmo limite diário dos vídeos de moedas. Sem vídeo restante hoje, nada muda.
+ */
+export function creditVideoHints<
+  P extends { rewarded?: RewardedState; videoHints?: number },
+>(p: P, today: string, hints: number = VIDEO_HINTS): P {
+  if (!(hints > 0) || videosLeft(p.rewarded, today) <= 0) return p;
+  const same = p.rewarded?.date === today;
+  return {
+    ...p,
+    videoHints: (p.videoHints ?? 0) + Math.floor(hints),
+    rewarded: {
+      ...(same ? p.rewarded : {}),
+      date: today,
+      count: usedToday(p.rewarded, today) + 1,
+    },
+  };
+}
+
+/** Gasta uma dica do vídeo (nunca abaixo de zero). */
+export const spendVideoHint = <P extends { videoHints?: number }>(p: P): P => ({
+  ...p,
+  videoHints: Math.max(0, (p.videoHints ?? 0) - 1),
+});
 
 /**
  * Junta a contagem do aparelho com a da nuvem: vale o dia mais recente e, no mesmo dia, o maior

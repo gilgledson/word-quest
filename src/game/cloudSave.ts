@@ -68,6 +68,8 @@ export interface CloudSave {
   streak?: StreakState;
   /** Dicas de boas-vindas já usadas (só sobe: trocar de aparelho não devolve dicas). */
   starterHintsUsed?: number;
+  /** Dicas ganhas em vídeo ainda guardadas (junta pelo maior, como as moedas). */
+  videoHints?: number;
   /** Novos amigos já vistos no sino (trocar de aparelho não os mostra como novos de novo). */
   friendsSeen?: string[];
 }
@@ -92,6 +94,7 @@ export function toCloud(p: Player): CloudSave {
     ...(typeof p.starterHintsUsed === "number"
       ? { starterHintsUsed: p.starterHintsUsed }
       : {}),
+    ...(p.videoHints ? { videoHints: p.videoHints } : {}),
     ...(p.rewarded
       ? { rewarded: { date: p.rewarded.date, count: p.rewarded.count } }
       : {}),
@@ -197,6 +200,8 @@ export function parseCloud(text: string | null | undefined) {
       STARTER_HINTS,
       count(raw.starterHintsUsed),
     );
+  if (count(raw.videoHints) > 0)
+    save.videoHints = Math.min(100, count(raw.videoHints));
   const avatars = strings(raw.avatars).filter(isPremiumAvatar);
   if (avatars.length) save.avatars = avatars;
   const frames = strings(raw.frames).filter(isFrameId);
@@ -299,6 +304,9 @@ export function mergeCloud(local: Player, cloud: CloudSave): Player {
   return normalizeStarterHints({
     ...local,
     ...(starterHintsUsed !== undefined ? { starterHintsUsed } : {}),
+    ...(local.videoHints || cloud.videoHints
+      ? { videoHints: Math.max(local.videoHints ?? 0, cloud.videoHints ?? 0) }
+      : {}),
     name: followsAccount(local) && chosen ? cloud.name : local.name,
     avatar: untouched && cloud.avatar ? cloud.avatar : local.avatar,
     coins: Math.max(local.coins, cloud.coins),

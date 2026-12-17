@@ -49,6 +49,10 @@ const CLARITY_EVENTS = new Set([
   "tutorial_word_done",
   "tutorial_skipped",
   "tutorial_complete",
+  // Aviso de moedas da Dica (toques de raiva no Clarity, 17/12/2026).
+  "hint_no_coins",
+  "hint_no_coins_video",
+  "hint_no_coins_close",
   // Funil de compra: a janela da Play não aparece na gravação, então estes marcos dizem onde filtrar.
   "coins_packs_open",
   "coins_purchase_start",
