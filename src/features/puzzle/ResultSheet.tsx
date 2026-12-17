@@ -68,6 +68,11 @@ interface Props {
   shareResult?: string;
   /** Atalho para o duelo online (primeiras vitórias de quem ainda não chamou um amigo). */
   invite?: boolean;
+  /**
+   * Convite em destaque para o duelo online (número da fase vencida): quem nunca procurou oponente.
+   * Quem volta outro dia procura duelo online quase 3x mais (GA4, 10–15/12/2026).
+   */
+  duelPush?: number;
   /** Animações ligadas e sem "reduzir movimento". */
   enabled: boolean;
   onNext: () => void;
@@ -78,6 +83,32 @@ interface Props {
   doubleCoins?: number;
   /** Partida que o vídeo dobra (uma vez só). */
   doubleKey?: string;
+}
+
+/** Cartão "Agora contra gente de verdade": abre a procura de oponente (o rival do jogo entra se ninguém aparecer). */
+function DuelPush({ level }: { level: number }) {
+  useEffect(() => track("online_push_shown", { level }), [level]);
+  return (
+    <section className="result-duel-push" aria-label={t.duelPushTitle}>
+      <span className="result-duel-push-faces" aria-hidden="true">
+        <img src="/art/opponents/jogador-happy.webp" alt="" draggable={false} />
+        <img className="vs" src="/art/duelo/vs.webp" alt="" draggable={false} />
+        <img src="/art/opponents/latina-happy.webp" alt="" draggable={false} />
+      </span>
+      <span className="result-duel-push-text">
+        <strong>{t.duelPushTitle}</strong>
+        <small>{t.duelPushSub}</small>
+      </span>
+      <Link
+        className="button result-duel-push-cta"
+        to="/online/procurar"
+        onClick={() => track("online_push_click", { level })}
+      >
+        <Swords size={20} aria-hidden="true" />
+        {t.duelPushCta}
+      </Link>
+    </section>
+  );
 }
 
 const titleOf = (result: DuelResult, rival: string) =>
@@ -131,6 +162,7 @@ export function ResultSheet(props: Props) {
     backTo,
     shareResult,
     invite,
+    duelPush,
     enabled,
     onNext,
     onReplay,
@@ -347,6 +379,7 @@ export function ResultSheet(props: Props) {
                 {result === "win" ? t.dailyTomorrow : t.dailyHint}
               </p>
             )}
+            {duelPush && <DuelPush level={duelPush} />}
             {invite && (
               <Link
                 className="result-sheet-note invite"

@@ -29,6 +29,7 @@ import {
   chooseDailyRank,
   finishDailyRank,
   memoryDailyRank,
+  reportStartFailure,
   setDailyRankBackend,
   startDailyRank,
   syncDailyRank,
@@ -657,5 +658,18 @@ describe("dias para o pódio", () => {
       DAY,
     ]);
     expect(closeAt("pt", DAY) - Date.parse(`${DAY}T00:00:00Z`)).toBe(27 * H);
+  });
+});
+
+describe("falha no começo da partida que vale", () => {
+  it("mede uma vez por dia, com o código do erro", () => {
+    reportStartFailure("2026-12-01", { code: "functions/unavailable" });
+    reportStartFailure("2026-12-01", new Error("de novo"));
+    reportStartFailure("2026-12-02", new Error("sem código"));
+    const fails = tracked.filter(([n]) => n === "daily_rank_start_failed");
+    expect(fails.map(([, p]) => p.reason)).toEqual([
+      "functions/unavailable",
+      "unknown",
+    ]);
   });
 });

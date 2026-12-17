@@ -1411,6 +1411,8 @@ export function OnlineSearch() {
       return b.withdraw(code);
     };
     track("online_search_start", { lang: clang });
+    if (!usePlayer.getState().player.onlineSearched)
+      update((p) => ({ ...p, onlineSearched: true }));
     /** Jogar contra o rival do jogo: apaga a própria sala (se ninguém entrou nela) e começa. */
     const playBot = async () => {
       if (!alive) return;

@@ -174,6 +174,7 @@ public class AdMediationPlugin extends Plugin {
         new ApdInitializationCallback() {
           @Override
           public void onInitializationFinished(@Nullable List<ApdInitializationError> errors) {
+            AppsFlyerEvents.flush();
             JSArray list = new JSArray();
             if (errors != null)
               for (ApdInitializationError e : errors) list.put(String.valueOf(e.getMessage()));

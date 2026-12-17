@@ -154,6 +154,22 @@ export async function startDailyRank(
   );
 }
 
+/** Dias em que a falha do começo já foi medida nesta abertura (a nova tentativa vem a cada jogada). */
+const startFailures = new Set<string>();
+/**
+ * O começo da partida que vale não chegou ao servidor (sem internet, login ou Function): mede
+ * uma vez por dia e por abertura, com o código do erro, para achar quem joga e nunca entra.
+ */
+export function reportStartFailure(date: string, error: unknown) {
+  if (startFailures.has(date)) return;
+  startFailures.add(date);
+  const code = (error as { code?: unknown } | undefined)?.code;
+  track("daily_rank_start_failed", {
+    reason: String(typeof code === "string" ? code : "unknown").slice(0, 40),
+    lang: rankLang(),
+  });
+}
+
 /** Envia ao servidor uma partida que terminou e espera (ou esperava) a internet. */
 async function sendFinish(deps: RankDeps, date: string) {
   const rec = dailyRecord(deps.get(), date);
