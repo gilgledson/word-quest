@@ -115,7 +115,7 @@ describe("nome e avatar antes do duelo ao vivo", () => {
       screen.queryByRole("heading", { name: "Quem vai jogar?" }),
     ).toBeNull();
     expect(
-      screen.getByRole("heading", { name: "Configurar partida" }),
+      screen.getByRole("heading", { name: "Criar partida" }),
     ).toBeInTheDocument();
   });
 
@@ -126,7 +126,7 @@ describe("nome e avatar antes do duelo ao vivo", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /Continuar/ }));
     expect(
-      screen.getByRole("heading", { name: "Configurar partida" }),
+      screen.getByRole("heading", { name: "Criar partida" }),
     ).toBeInTheDocument();
   });
 });

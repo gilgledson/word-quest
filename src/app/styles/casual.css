@@ -1061,3 +1061,219 @@ a.campaign-start {
   font-style: normal;
   font-weight: 800;
 }
+
+/* Duelo online v2 (docs/referencias/duelo-redesenho/referencia-duelo-v2.png): "Minhas partidas"
+   numa faixa de cartõezinhos que rola para o lado, "Procurar oponente" grande e o cartão do amigo
+   com dois botões lado a lado. */
+.online-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+.online-matches ul {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+}
+.online-matches ul::-webkit-scrollbar {
+  display: none;
+}
+.online-matches li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.online-match {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  width: 92px;
+  min-height: 0;
+  padding: 8px 6px;
+  text-align: center;
+}
+.online-match .opponent-avatar,
+.online-match-unknown {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+.online-match-unknown {
+  background: linear-gradient(#ffe28a, #f0a81e);
+  color: #7a4d00;
+  font-size: 22px;
+}
+.online-match b {
+  max-width: 100%;
+  font-size: 14px;
+}
+.online-match-state {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eceff3;
+  color: #45525c;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.online-match.yourTurn .online-match-state {
+  background: #d9f3dd;
+  color: #1f6b3a;
+}
+.online-match .mode-badge {
+  font-size: 9.5px;
+}
+.online-quick {
+  margin-bottom: 0;
+}
+.button.online-quick-cta {
+  min-height: 62px;
+  font-size: 21px;
+}
+.online-quick .online-hint {
+  font-weight: 800;
+}
+.online-friend-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.online-friend-actions .button {
+  min-height: 50px;
+  padding: 0 6px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.button.online-create {
+  border: 0;
+  background: linear-gradient(#ffd75a, #f0a81e);
+  color: #5b3a00;
+  box-shadow: 0 4px 0 #b9770a;
+}
+.button.online-join {
+  border: 0;
+  background: linear-gradient(#edf6ff, #d2e5ff);
+  color: #123c86;
+  box-shadow: 0 4px 0 #9dbbe6;
+}
+.online-create:active,
+.online-join:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Criar partida (docs/referencias/duelo-redesenho/referencia-criar-partida.png): tela própria,
+   seta de voltar ao lado do título; temas numa fileira que rola para o lado e tamanhos em chips. */
+.online-setup-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+.online-back {
+  position: absolute;
+  left: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(#2f8cf5, #1c5fc4);
+  color: #fff;
+  box-shadow: 0 3px 0 #123c86;
+}
+.online-theme-row {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 4px 2px 6px;
+  scrollbar-width: none;
+}
+.online-theme-row::-webkit-scrollbar {
+  display: none;
+}
+.online-theme-row button {
+  flex: 0 0 82px;
+  width: 82px;
+  scroll-snap-align: start;
+  font-size: 12.5px;
+}
+.online-theme-row .online-theme-art {
+  height: 58px;
+}
+.board-sizes.compact button {
+  padding: 8px 2px;
+  border-radius: 999px;
+}
+.board-sizes.compact button.selected b {
+  color: #fff;
+}
+.online-setup h2 {
+  font-size: 15px;
+}
+.online-setup .track-switch {
+  margin-bottom: 0;
+}
+.online-theme-row .online-theme-create {
+  display: grid;
+  flex: 0 0 82px;
+  justify-items: center;
+  gap: 3px;
+  padding: 5px 5px 4px;
+  border: 3px solid #efe6c8;
+  border-radius: 16px;
+  background: #fffdf6;
+  color: #12264a;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #d9cfae;
+  scroll-snap-align: start;
+}
+/* Carrossel dos temas: setas redondas sobre as pontas, com um degradê que mostra que há mais. */
+.theme-carousel {
+  position: relative;
+  min-width: 0;
+}
+.theme-carousel .online-theme-row {
+  cursor: grab;
+  user-select: none;
+}
+.theme-carousel .online-theme-row img {
+  pointer-events: none;
+}
+.theme-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: -20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(#2f8cf5, #1c5fc4);
+  color: #fff;
+  box-shadow: 0 3px 8px #12264a55;
+}
+.theme-carousel-arrow.prev {
+  left: -6px;
+}
+.theme-carousel-arrow.next {
+  right: -6px;
+}

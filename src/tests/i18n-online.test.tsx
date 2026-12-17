@@ -59,13 +59,15 @@ describe("duelo ao vivo em inglês", () => {
       </MemoryRouter>,
     );
     expect(
-      screen.getByRole("heading", { name: "Set up match" }),
+      screen.getByRole("heading", { name: "Create match" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Board size")).toBeInTheDocument();
+    expect(screen.getByText("Board")).toBeInTheDocument();
     expect(
       screen.getByRole("radio", { name: /7×7, Medium, about 2 min/ }),
     ).toBeChecked();
-    expect(screen.getByRole("button", { name: /Create match/ })).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: /Create and invite friend/ }),
+    ).toBeVisible();
     expect(
       screen.getByText("No bet this match. You have 40 coins."),
     ).toBeInTheDocument();

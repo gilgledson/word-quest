@@ -357,12 +357,17 @@ describe("telas do duelo ao vivo", () => {
     );
   const bia = { uid: "guest", name: "Bia", avatar: "panda" };
   /** Cria a partida pela tela e devolve o código mostrado na sala de espera. */
-  /** No lobby, "Configurar partida"; na configuração, as escolhas e "Criar partida". */
+  /** No lobby, "Criar partida" abre a tela própria; lá, as escolhas e "Criar e chamar amigo". */
+  async function openSetup() {
+    fireEvent.click(screen.getByRole("button", { name: "Criar partida" }));
+    await screen.findByRole("heading", { name: "Criar partida" });
+  }
   async function configureAndCreate(choose?: () => void) {
-    fireEvent.click(screen.getByRole("button", { name: /Configurar partida/ }));
-    await screen.findByRole("heading", { name: "Configurar partida" });
+    await openSetup();
     choose?.();
-    fireEvent.click(screen.getByRole("button", { name: /Criar partida/ }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Criar e chamar amigo/ }),
+    );
     await screen.findByRole("heading", { name: "Chame seu amigo" });
   }
   async function createRoom(choose?: () => void) {
@@ -371,14 +376,20 @@ describe("telas do duelo ao vivo", () => {
     return [...mem.rooms.keys()][0];
   }
 
-  it("quem cria escolhe o tema no lobby e a sala sai com uma grade do tema no tamanho escolhido", async () => {
+  it("quem cria escolhe o tema na tela Criar partida e a sala sai com uma grade do tema no tamanho escolhido", async () => {
     open();
-    // Surpresa vem marcada; os nove temas do Casual completam as opções.
-    expect(screen.getAllByRole("radio")).toHaveLength(10);
-    expect(screen.getByRole("radio", { name: "Surpresa" })).toBeChecked();
-    fireEvent.click(screen.getByRole("radio", { name: "Natureza" }));
-    expect(screen.getByRole("radio", { name: "Natureza" })).toBeChecked();
-    await configureAndCreate();
+    await configureAndCreate(() => {
+      // Surpresa vem marcada; os nove temas do Casual completam o carrossel.
+      const themes = screen.getByRole("radiogroup", { name: "Tema" });
+      expect(within(themes).getAllByRole("radio")).toHaveLength(10);
+      expect(
+        within(themes).getByRole("radio", { name: "Surpresa" }),
+      ).toBeChecked();
+      fireEvent.click(within(themes).getByRole("radio", { name: "Natureza" }));
+      expect(
+        within(themes).getByRole("radio", { name: "Natureza" }),
+      ).toBeChecked();
+    });
     // O tema tem grades em todos os tamanhos do duelo: a sala sai com uma do tema, no 7×7.
     const room = [...mem.rooms.values()][0];
     expect(room.puzzleId).toMatch(/^casual-natureza-7x7-\d+$/);
@@ -426,8 +437,7 @@ describe("telas do duelo ao vivo", () => {
   });
   it("na configuração, quem cria escolhe o tamanho (médio marcado) e a sala sai com ele", async () => {
     open();
-    fireEvent.click(screen.getByRole("button", { name: /Configurar partida/ }));
-    await screen.findByRole("heading", { name: "Configurar partida" });
+    await openSetup();
     const group = screen.getByRole("radiogroup", {
       name: "Tamanho do tabuleiro",
     });
@@ -439,7 +449,9 @@ describe("telas do duelo ao vivo", () => {
     expect(
       within(group).getByRole("radio", { name: /^6×6, Rápido/ }),
     ).toBeChecked();
-    fireEvent.click(screen.getByRole("button", { name: /Criar partida/ }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Criar e chamar amigo/ }),
+    );
     await screen.findByRole("heading", { name: "Chame seu amigo" });
     const room = [...mem.rooms.values()][0];
     expect([room.grid!.cols, room.grid!.rows]).toEqual([6, 6]);
@@ -450,9 +462,8 @@ describe("telas do duelo ao vivo", () => {
   });
   it("com um tema do Casual, a partida fica no tema no tamanho escolhido", async () => {
     open();
+    await openSetup();
     fireEvent.click(screen.getByRole("radio", { name: "Natureza" }));
-    fireEvent.click(screen.getByRole("button", { name: /Configurar partida/ }));
-    await screen.findByRole("heading", { name: "Configurar partida" });
     const group = screen.getByRole("radiogroup", {
       name: "Tamanho do tabuleiro",
     });
@@ -462,13 +473,29 @@ describe("telas do duelo ao vivo", () => {
       within(group).getByRole("radio", { name: /^7×7, Médio/ }),
     ).toBeChecked();
     expect(within(group).queryByRole("radio", { name: /^8×10/ })).toBeNull();
-    expect(screen.getByText(/Tema:/)).toHaveTextContent("Tema: Natureza");
+    expect(screen.getByRole("radio", { name: "Natureza" })).toBeChecked();
     fireEvent.click(within(group).getByRole("radio", { name: /^6×7, Leve/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Criar partida/ }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /Criar e chamar amigo/ }),
+    );
     await screen.findByRole("heading", { name: "Chame seu amigo" });
     const room = [...mem.rooms.values()][0];
     expect([room.grid!.cols, room.grid!.rows]).toEqual([6, 7]);
     expect(room.puzzleId).toMatch(/^casual-natureza-6x7-\d+$/);
+  });
+  it("Criar partida: temas num carrossel com Crie seu tema logo depois de Surpresa; código abre e fecha no cartão", async () => {
+    open();
+    fireEvent.click(screen.getByRole("button", { name: "Entrar com código" }));
+    expect(screen.getByLabelText("Código da partida")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Fechar/ }));
+    expect(screen.queryByLabelText("Código da partida")).toBeNull();
+    await openSetup();
+    const themes = screen.getByRole("radiogroup", { name: "Tema" });
+    const cards = [...themes.children].map((c) => c.textContent);
+    expect(cards.slice(0, 2)).toEqual(["Surpresa", "Crie seu tema"]);
+    expect(
+      within(themes).getByRole("link", { name: "Crie seu tema" }),
+    ).toHaveAttribute("href", "/casual/tema");
   });
   it("criar uma partida mostra o código e espera o amigo", async () => {
     const code = await createRoom();
@@ -609,7 +636,7 @@ describe("telas do duelo ao vivo", () => {
       state: startOnline(puzzle.id, "semente"),
     });
     open();
-    fireEvent.click(screen.getByRole("tab", { name: "Entrar com código" }));
+    fireEvent.click(screen.getByRole("button", { name: "Entrar com código" }));
     const input = screen.getByLabelText("Código da partida");
     fireEvent.change(input, { target: { value: "zzz999" } });
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
@@ -746,7 +773,10 @@ describe("telas do duelo ao vivo", () => {
     // A lista mostra a partida, com a vez de Bia e o prazo.
     const list = await screen.findByRole("region", { name: "Minhas partidas" });
     expect(list).toHaveTextContent("Bia");
-    expect(list).toHaveTextContent("Vez de Bia · 48 h");
+    expect(list).toHaveTextContent("Vez do rival");
+    expect(
+      within(list).getByRole("link", { name: "Bia: Vez de Bia · 48 h" }),
+    ).toBeInTheDocument();
   });
   it("por turnos não há presença: o rosto do amigo não fica cinza nem vira botão de encerrar", async () => {
     const code = await createRoom();
@@ -890,7 +920,7 @@ describe("telas do duelo ao vivo", () => {
     });
     usePlayer.setState((st) => ({ player: { ...st.player, coins: 30 } }));
     open();
-    fireEvent.click(screen.getByRole("tab", { name: "Entrar com código" }));
+    fireEvent.click(screen.getByRole("button", { name: "Entrar com código" }));
     fireEvent.change(screen.getByLabelText("Código da partida"), {
       target: { value: "QWE234" },
     });
@@ -1058,10 +1088,14 @@ describe("Minhas partidas e o aviso Sua vez", () => {
     await at("/online");
     const list = await screen.findByRole("region", { name: "Minhas partidas" });
     await waitFor(() => expect(list.querySelectorAll("li")).toHaveLength(3));
-    const rows = [...list.querySelectorAll("li")].map((li) => li.textContent);
+    // Cartões curtos ("Sua vez!", "Vez do rival", "Na fila"); o texto completo fica no aria-label.
+    const rows = [...list.querySelectorAll("li a")].map((a) =>
+      a.getAttribute("aria-label"),
+    );
     expect(rows[0]).toContain("Sua vez!");
     expect(rows[1]).toContain("Vez de Bia · 48 h");
     expect(rows[2]).toContain("Na fila: esperando um oponente");
+    expect(list.querySelectorAll("li")[2]).toHaveTextContent("Na fila");
   });
   it("a marca antiga (uma partida só) passa para a lista", async () => {
     mem.rooms.set("ABC234", playing("ai"));
