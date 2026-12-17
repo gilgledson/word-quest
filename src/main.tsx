@@ -122,6 +122,8 @@ import { usePlayer } from "./stores/player";
 import { watchCoins } from "./services/coinFlow";
 import { lang, setLang } from "./i18n";
 import { startClarity } from "./services/clarity";
+import { applyPlayerTags } from "./services/playerTags";
+import { noteScreen, startExitTracking } from "./services/exitTracking";
 import { reached } from "./game/funnel";
 import { shellT } from "./i18n/screens";
 import { refreshContent, startContent } from "./content/content";
@@ -153,6 +155,7 @@ import { PlayerProfilePage } from "./features/PlayerProfile";
 import {
   installErrorReporting,
   trackAppReady,
+  screenOf,
   trackLanguage,
   trackScreen,
 } from "./services/telemetry";
@@ -170,7 +173,10 @@ keepScreenOn();
 /** Registra cada tela aberta na medição de uso (só no app Android). Não desenha nada. */
 function ScreenTracker() {
   const { pathname } = useLocation();
-  useEffect(() => trackScreen(pathname), [pathname]);
+  useEffect(() => {
+    trackScreen(pathname);
+    noteScreen(screenOf(pathname));
+  }, [pathname]);
   return null;
 }
 function GameRoute() {
@@ -266,6 +272,10 @@ function App() {
         ? "nao"
         : "sim",
     });
+    // Origem da instalação, faixas de progresso e o mesmo ID anônimo no GA4 e no Clarity.
+    applyPlayerTags(usePlayer.getState().player);
+    // Saídas do app e desistências de partida (app_hidden, match_abandon).
+    startExitTracking();
     // Novidades do servidor (conteúdo e versão do app) ficam para a próxima abertura; a
     // conferência espera o app assentar.
     const t = window.setTimeout(() => {

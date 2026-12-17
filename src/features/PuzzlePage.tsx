@@ -141,6 +141,8 @@ import {
 } from "./puzzle/useMasteryTracker";
 import { doubleableCoins } from "../game/rewarded";
 import { track } from "../services/telemetry";
+import { clarityEvent } from "../services/clarity";
+import { enterMatch, finishMatch } from "../services/exitTracking";
 import { clarityScreen } from "../services/clarity";
 import { noteDuelEnd, playAdBreakIfDue } from "../services/interstitialAds";
 import {
@@ -580,6 +582,40 @@ export function Duel({
     },
     [sessionKey],
   );
+  // Desistência em qualquer modo (services/exitTracking): retrato da partida na hora de sair, por
+  // voltar/outra tela ou mandando o app para segundo plano.
+  const abandonInfo = useRef<Record<string, string | number | boolean> | null>(
+    null,
+  );
+  abandonInfo.current =
+    session && puzzle && !finished
+      ? {
+          mode,
+          ...(campaign ? { level_number: puzzle.number } : {}),
+          round: session.versus.rngCount,
+          letters: session.locked.filter((k) => session.owners[k] === "p")
+            .length,
+          score_player: session.scores.p,
+          score_rival: session.scores.ai,
+          losing: session.scores.p < session.scores.ai,
+          tutorial: !reached(usePlayer.getState().player, "first_duel_end"),
+        }
+      : null;
+  useEffect(() => {
+    // O tempo é medido na hora de sair (o retrato acima é do último render).
+    const leave = enterMatch(sessionKey, () =>
+      abandonInfo.current
+        ? {
+            ...abandonInfo.current,
+            duration_s: Math.round((Date.now() - levelOpened.current) / 1000),
+          }
+        : null,
+    );
+    return () => leave();
+  }, [sessionKey]);
+  useEffect(() => {
+    if (finished) finishMatch(sessionKey);
+  }, [finished, sessionKey]);
   // Duelo terminado nesta tela: ao sair do resultado (próxima fase, revanche, voltar ou outra tela),
   // é a hora do vídeo de tela cheia, se for o caso (ver services/interstitialAds).
   const leftResult = useRef(false);
@@ -623,6 +659,8 @@ export function Duel({
       if (back) reach("second_day_duel", { mode, days_since_first: back });
       else
         update((pl) => (pl.firstDuelDay ? pl : { ...pl, firstDuelDay: day }));
+      // Derrota vira marco no Clarity: as gravações de quem perdeu (e talvez desistiu depois).
+      if (p < ai) clarityEvent("derrota");
       track("duel_end", {
         ...sourceParam,
         result: p > ai ? "win" : p === ai ? "draw" : "loss",

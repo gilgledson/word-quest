@@ -108,3 +108,13 @@ export function followLinks(go: (route: string) => void) {
     void handle?.remove();
   };
 }
+
+/** Referrer da instalação (Play Store), para saber de onde o jogador veio. Sem o plugin: vazio. */
+export async function readInstallReferrer(): Promise<string | undefined> {
+  if (!Capacitor.isNativePlatform() || !Capacitor.isPluginAvailable("Links"))
+    return undefined;
+  const { referrer } = await Links.installReferrer().catch(
+    () => ({}) as { referrer?: string },
+  );
+  return referrer;
+}
