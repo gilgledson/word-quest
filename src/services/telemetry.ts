@@ -36,6 +36,9 @@ const webLogger = () =>
 const CLARITY_EVENTS = new Set([
   "book_first_discovery",
   "book_onboarding_shown",
+  "first_autostart",
+  "first_home_shown",
+  "first_home_play",
   "first_move",
   "first_word",
   "first_rival_turn",

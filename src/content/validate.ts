@@ -18,7 +18,12 @@ export interface GameContent {
   catalog: Catalog;
   cast: Cast;
   /** Liga ou desliga módulos sem publicar app novo (ver services/featureFlags). */
-  flags?: { builder?: boolean; book?: boolean; dailyRank?: boolean };
+  flags?: {
+    builder?: boolean;
+    book?: boolean;
+    dailyRank?: boolean;
+    autostart?: boolean;
+  };
   /**
    * Catálogo do Grande Livro do idioma (game/book.ts). Vai só nas partes do Hosting (não no banco
    * dos apps antigos); apps sem o livro ignoram a parte.
