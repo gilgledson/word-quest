@@ -2,6 +2,7 @@ package br.com.wordquest.game;
 
 import android.app.Activity;
 import android.content.pm.ApplicationInfo;
+import android.provider.Settings;
 import androidx.annotation.Nullable;
 import com.appodeal.ads.Appodeal;
 import com.appodeal.ads.InterstitialCallbacks;
@@ -62,6 +63,19 @@ public class AdMediationPlugin extends Plugin {
     notifyListeners(event, data);
   }
 
+  /**
+   * Aparelho do Firebase Test Lab, onde rodam os robôs do relatório de pré-lançamento da Play.
+   * É o sinal que o Google recomenda para não mostrar anúncios reais a eles.
+   */
+  private boolean isTestLab() {
+    try {
+      return "true"
+          .equals(Settings.System.getString(getContext().getContentResolver(), "firebase.test.lab"));
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
   /** Inicia o SDK uma vez e devolve os erros das redes, se houver. */
   @PluginMethod
   public void initialize(PluginCall call) {
@@ -77,8 +91,10 @@ public class AdMediationPlugin extends Plugin {
     started = true;
     boolean debuggable =
         (getContext().getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
-    // Build de teste (.teste): anúncios de teste do Appodeal, nunca os reais.
-    Appodeal.setTesting(call.getBoolean("testing", debuggable));
+    // Build de teste (.teste) e robôs de teste da Play: anúncios de teste do Appodeal, nunca os
+    // reais. Os robôs do relatório de pré-lançamento tocam em tudo, inclusive nos anúncios, e o
+    // AdMob conta isso como tráfego inválido.
+    Appodeal.setTesting(isTestLab() || call.getBoolean("testing", debuggable));
     if (debuggable) Appodeal.setLogLevel(com.appodeal.ads.utils.Log.LogLevel.verbose);
     Appodeal.setRewardedVideoCallbacks(rewardedCallbacks);
     Appodeal.setInterstitialCallbacks(interstitialCallbacks);
