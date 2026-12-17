@@ -271,6 +271,14 @@ export function Duel({
     params: Record<string, string | number>;
   } | null>(null);
   const [hintAfterVideo, setHintAfterVideo] = useState(false);
+  // A Dica é declarada mais abaixo (depois dos retornos antecipados): o efeito chama pela ref.
+  const hintRef = useRef<(() => void) | null>(null);
+  // O vídeo pagou as dicas: usa a que o jogador pediu.
+  useEffect(() => {
+    if (!hintAfterVideo) return;
+    setHintAfterVideo(false);
+    hintRef.current?.();
+  }, [hintAfterVideo]);
   const sfx = (name: EffectName, count?: number) => {
     playSfx(player.sound, name, count);
     buzz(player.vibration, name);
@@ -1990,13 +1998,7 @@ export function Duel({
       hintBusy.current = false;
     }
   };
-  // O vídeo pagou (as moedas já entraram no saldo antes do aviso fechar): usa a dica pedida.
-  useEffect(() => {
-    if (!hintAfterVideo) return;
-    setHintAfterVideo(false);
-    hint();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hintAfterVideo]);
+  hintRef.current = hint;
   const confirmSwap = () => {
     if (!swapping?.length) return;
     if (!swapResult) {
