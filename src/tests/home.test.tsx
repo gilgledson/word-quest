@@ -7,12 +7,15 @@ import {
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, it, expect } from "vitest";
+import { Route, Routes } from "react-router-dom";
+import { resetAutostart } from "../features/FirstHome";
 import { Home, Profile } from "../features/pages";
 import { levels } from "../data/catalog";
 import { PuzzleEngine } from "../game/crossword-engine";
 import { initialPlayer } from "../services/repository";
 import { usePlayer } from "../stores/player";
 afterEach(cleanup);
+// O setup dos testes desliga o início direto; os testes do fim deste arquivo religam.
 it("quem acabou de chegar vê só o convite para a primeira fase", () => {
   usePlayer.setState({ player: structuredClone(initialPlayer), ready: true });
   render(
@@ -272,4 +275,64 @@ it("cada mundo da Aventura tem a própria cena no card (e o arquivo existe)", as
   for (const src of scenes) expect(existsSync(`public${src}`)).toBe(true);
   // Um mundo novo vindo do conteúdo, sem cena própria, usa a arte do mapa.
   expect(worldArt({ id: "novo", art: "/x.jpg" }).src).toBe("/x.jpg");
+});
+
+const AutoApp = () => (
+  <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/play/:id" element={<p>partida {"vila-1"}</p>} />
+  </Routes>
+);
+it("quem abre o app pela primeira vez cai direto na fase 1; ao voltar, vê a tela simples", () => {
+  resetAutostart();
+  localStorage.removeItem("wordquest.autostart");
+  usePlayer.setState({ player: structuredClone(initialPlayer), ready: true });
+  const first = render(
+    <MemoryRouter initialEntries={["/"]}>
+      <AutoApp />
+    </MemoryRouter>,
+  );
+  expect(screen.getByText("partida vila-1")).toBeInTheDocument();
+  expect(
+    screen.queryByRole("link", { name: /Jogar primeira fase/ }),
+  ).toBeNull();
+  first.unmount();
+  // Voltou da partida na mesma abertura do app: a tela simples aparece normalmente.
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <AutoApp />
+    </MemoryRouter>,
+  );
+  expect(
+    screen.getByRole("link", { name: /Jogar primeira fase/ }),
+  ).toBeInTheDocument();
+});
+it("quem já começou uma partida não é levado direto: vê a tela simples", () => {
+  resetAutostart();
+  localStorage.removeItem("wordquest.autostart");
+  usePlayer.setState({
+    player: {
+      ...structuredClone(initialPlayer),
+      sessions: { "vs:vila-1:1": { locked: [], claimed: false } } as never,
+    },
+    ready: true,
+  });
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <AutoApp />
+    </MemoryRouter>,
+  );
+  expect(screen.queryByText("partida vila-1")).toBeNull();
+  expect(
+    screen.getByRole("link", { name: /Jogar primeira fase/ }),
+  ).toBeInTheDocument();
+});
+it("com o início direto desligado, o novato vê a tela simples", () => {
+  usePlayer.setState({ player: structuredClone(initialPlayer), ready: true });
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <AutoApp />
+    </MemoryRouter>,
+  );
+  expect(screen.queryByText("partida vila-1")).toBeNull();
 });

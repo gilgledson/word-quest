@@ -62,3 +62,24 @@ export function dailyRankFlag(): boolean {
   }
   return contentFlags().dailyRank ?? DAILY_RANK_DEFAULT;
 }
+
+/**
+ * Início direto na primeira fase (aprovado pelo dono em 17/12/2026): quem abre o app pela primeira
+ * vez, sem nenhuma partida começada, cai direto na fase 1 (o tutorial), sem a tela inicial. Desde
+ * 15/12, 20–25% dos novos viam a tela e saíam sem tocar em "Jogar". LIGADO de fábrica; desliga pelo
+ * conteúdo (`flags.autostart: false`) ou, num aparelho de teste, `localStorage["wordquest.autostart"]`
+ * = "0" ("1" força ligado).
+ */
+export const AUTOSTART_DEFAULT = true;
+const AUTOSTART_KEY = "wordquest.autostart";
+
+export function autostartEnabled(): boolean {
+  try {
+    const local = localStorage.getItem(AUTOSTART_KEY);
+    if (local === "1") return true;
+    if (local === "0") return false;
+  } catch {
+    /* sem localStorage: segue para o conteúdo */
+  }
+  return contentFlags().autostart ?? AUTOSTART_DEFAULT;
+}
