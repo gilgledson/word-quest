@@ -11,7 +11,12 @@ import { coinSource } from "./coinFlow";
 import { create } from "zustand";
 import { Capacitor, type PluginListenerHandle } from "@capacitor/core";
 import { today } from "../data/catalog";
-import { creditVideo, videosLeft, type RewardedPlace } from "../game/rewarded";
+import {
+  creditVideo,
+  creditVideoHints,
+  videosLeft,
+  type RewardedPlace,
+} from "../game/rewarded";
 import { isPlus } from "../game/premium";
 import { usePlayer } from "../stores/player";
 import { track } from "./telemetry";
@@ -401,6 +406,8 @@ export async function watchRewarded(
   place: RewardedPlace,
   coins: number,
   doubleKey?: string,
+  /** Paga dicas (saldo `videoHints`) no lugar das moedas: o vídeo do aviso da Dica. */
+  hints?: number,
 ): Promise<AdOutcome> {
   const fail = (reason: string): AdOutcome => {
     track("rewarded_failed", { place, reason });
@@ -416,8 +423,12 @@ export async function watchRewarded(
     coinSource("plus_video");
     usePlayer
       .getState()
-      .update((p) => creditVideo(p, today(), coins, doubleKey));
-    track("plus_video_claimed", { place, coins });
+      .update((p) =>
+        hints
+          ? creditVideoHints(p, today(), hints)
+          : creditVideo(p, today(), coins, doubleKey),
+      );
+    track("plus_video_claimed", { place, coins, ...(hints ? { hints } : {}) });
     return { earned: true };
   }
   if (!driver || !ready) return fail("not_ready");
@@ -434,6 +445,11 @@ export async function watchRewarded(
   retries = 0;
   void load();
   if (!outcome.earned) return fail(outcome.reason);
+  if (hints) {
+    usePlayer.getState().update((p) => creditVideoHints(p, today(), hints));
+    track("rewarded_earned", { place, coins: 0, hints });
+    return outcome;
+  }
   coinSource("video");
   usePlayer.getState().update((p) => creditVideo(p, today(), coins, doubleKey));
   track("rewarded_earned", { place, coins });

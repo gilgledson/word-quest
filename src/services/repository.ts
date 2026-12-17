@@ -105,6 +105,8 @@ export interface Player {
    * (`normalizeStarterHints`) decidir entre jogador novo e quem já progrediu.
    */
   starterHintsUsed?: number;
+  /** Dicas ganhas no vídeo do aviso de moedas (game/rewarded `VIDEO_HINTS`), gastas antes das moedas. */
+  videoHints?: number;
   /** "Sem anúncios" e a assinatura Plus (game/premium), conferidos com a Play. */
   premium?: PremiumState;
   /** Dia (AAAA-MM-DD) em que o Plus foi oferecido depois de um vídeo de tela cheia (1 vez por dia). */

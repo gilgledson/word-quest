@@ -5,6 +5,7 @@ import {
   cleanup,
   act,
   within,
+  waitFor,
 } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, it, expect, vi } from "vitest";
@@ -19,7 +20,20 @@ import {
 } from "../game/crossword-engine";
 import { initialPlayer } from "../services/repository";
 import { usePlayer } from "../stores/player";
+import { DEV_FLAG_KEY } from "../services/adsConfig";
+import { setAdDriver, startRewarded } from "../services/rewardedAds";
 import { withMilestone } from "../game/funnel";
+const tracked: { name: string; params: Record<string, unknown> }[] = [];
+vi.mock("../services/telemetry", async (importOriginal) => {
+  const mod = await importOriginal<typeof import("../services/telemetry")>();
+  return {
+    ...mod,
+    track: (name: string, params: Record<string, unknown> = {}) => {
+      tracked.push({ name, params });
+      mod.track(name, params as never);
+    },
+  };
+});
 vi.mock("../services/repository", async (importOriginal) => {
   const mod = await importOriginal<typeof import("../services/repository")>();
   return {
@@ -349,12 +363,56 @@ it("as peças só são repostas ao confirmar o turno", () => {
   fireEvent.click(confirmButton());
   expect(rackButtons()).toHaveLength(5);
 });
-it("avisa e não cobra quando faltam moedas", () => {
+it("sem moedas para a dica: abre o aviso com quanto falta, não cobra e fecha no X", () => {
   open(5);
   fireEvent.click(screen.getByRole("button", { name: "Dica" }));
-  expect(screen.getByText(/Moedas insuficientes/)).toBeInTheDocument();
+  const sheet = screen.getByRole("dialog", {
+    name: "Faltam moedas para a dica",
+  });
+  expect(sheet).toHaveTextContent(/A dica custa \d+ moedas e você tem 5\./);
+  expect(sheet).toHaveTextContent(
+    "Você também ganha moedas vencendo partidas.",
+  );
   expect(player().coins).toBe(5);
   expect(session()).toBeUndefined();
+  expect(screen.queryByRole("link", { name: /loja/i })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Agora não" })).toBeNull();
+  tracked.length = 0;
+  fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
+  expect(
+    screen.queryByRole("dialog", { name: "Faltam moedas para a dica" }),
+  ).toBeNull();
+  expect(
+    tracked.find((e) => e.name === "hint_no_coins_close")?.params,
+  ).toMatchObject({ via: "fechar", coins: 5, has_video: 0 });
+});
+it("sem moedas: o vídeo do aviso dá 5 dicas, a 1ª entra sozinha e as outras saem grátis", async () => {
+  localStorage.setItem(DEV_FLAG_KEY, "1");
+  setAdDriver({
+    setup: async () => true,
+    load: async () => true,
+    show: async () => ({ earned: true as const }),
+  });
+  await startRewarded();
+  open(5);
+  fireEvent.click(screen.getByRole("button", { name: "Dica" }));
+  tracked.length = 0;
+  fireEvent.click(
+    await screen.findByRole("button", { name: /Ver vídeo: ganhe 5 dicas/ }),
+  );
+  expect(tracked.map((e) => e.name)).toContain("hint_no_coins_video");
+  await waitFor(() => expect(session()?.hints).toBe(1));
+  expect(player().coins).toBe(5);
+  expect(player().videoHints).toBe(4);
+  expect(player().rewarded?.count).toBe(1);
+  expect(
+    screen.queryByRole("dialog", { name: "Faltam moedas para a dica" }),
+  ).toBeNull();
+  expect(screen.getByRole("button", { name: "Dica" })).toHaveTextContent(
+    "grátis ×4",
+  );
+  setAdDriver(undefined);
+  localStorage.removeItem(DEV_FLAG_KEY);
 });
 it("✓ sem peças pendentes vira Passar a vez", () => {
   open();

@@ -23,6 +23,8 @@ interface Props {
   coins: number;
   /** Fim do duelo: a partida cujas moedas o vídeo dobra (uma vez por partida). */
   doubleKey?: string;
+  /** Paga dicas no lugar das moedas (aviso de moedas da Dica). */
+  hints?: number;
   label: ReactNode;
   ariaLabel?: string;
   /** Texto enquanto o vídeo abre (padrão: "Abrindo o vídeo…"). */
@@ -31,6 +33,8 @@ interface Props {
   /** Ícone antes do texto (padrão: a claquete). */
   icon?: ReactNode;
   onResult?: (o: AdOutcome, coins: number) => void;
+  /** Toque no botão, antes de o vídeo abrir (medição de quem chama o botão). */
+  onTap?: () => void;
   /** Enfeites dentro do botão (o selo ×2 do fim do duelo). */
   children?: ReactNode;
 }
@@ -44,12 +48,14 @@ export function RewardedButton({
   place,
   coins,
   doubleKey,
+  hints,
   label,
   ariaLabel,
   busyLabel = t.loading,
   className = "button rewarded-button",
   icon = <Clapperboard size={18} aria-hidden="true" />,
   onResult,
+  onTap,
   children,
 }: Props) {
   const state = usePlayer((s) => s.player.rewarded);
@@ -73,9 +79,12 @@ export function RewardedButton({
       type="button"
       className={className}
       disabled={busy}
-      aria-label={busy ? t.loading : plus ? premiumT.take(coins) : ariaLabel}
+      aria-label={
+        busy ? t.loading : plus && !hints ? premiumT.take(coins) : ariaLabel
+      }
       onClick={async () => {
-        const o = await watchRewarded(place, coins, doubleKey);
+        onTap?.();
+        const o = await watchRewarded(place, coins, doubleKey, hints);
         onResult?.(o, coins);
       }}
     >

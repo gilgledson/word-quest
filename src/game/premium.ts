@@ -176,8 +176,10 @@ export function yearlySaving(monthlyMicros?: number, yearlyMicros?: number) {
 /** Cotação da próxima Dica: preço, por que saiu grátis e se gasta uma dica de boas-vindas. */
 export type HintQuote = {
   cost: number;
-  freeReason: "plus" | "starter" | null;
+  freeReason: "plus" | "starter" | "video" | null;
   consumeStarterHint: boolean;
+  /** Sai do saldo de dicas ganhas em vídeo (game/rewarded `videoHints`). */
+  consumeVideoHint?: true;
 };
 
 /**
@@ -193,6 +195,8 @@ export function quoteHint(o: {
   easyDuel: boolean;
   online: boolean;
   starterLeft: number;
+  /** Dicas ganhas em vídeo ainda guardadas (valem em qualquer dica, depois das grátis acima). */
+  videoHints?: number;
 }): HintQuote | undefined {
   if (o.baseCost === undefined) return undefined;
   const first = o.hintsUsedInMatch === 0;
@@ -200,5 +204,12 @@ export function quoteHint(o: {
     return { cost: 0, freeReason: "plus", consumeStarterHint: false };
   if (first && o.easyDuel && !o.online && o.starterLeft > 0)
     return { cost: 0, freeReason: "starter", consumeStarterHint: true };
+  if ((o.videoHints ?? 0) > 0)
+    return {
+      cost: 0,
+      freeReason: "video",
+      consumeStarterHint: false,
+      consumeVideoHint: true,
+    };
   return { cost: o.baseCost, freeReason: null, consumeStarterHint: false };
 }
