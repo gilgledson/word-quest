@@ -55,3 +55,23 @@ FLEMA
 VOMITO
 VOMITAR
 DIARREA
+# Vulgares en algún país hispanohablante (18/12/2026; las regionales sin grosería van a regionais.txt)
+PICO
+PAPAYA
+COGER
+CONCHA
+CHUCHA
+POLLA
+PICHA
+PIJA
+PINGA
+PITO
+CAJETA
+CHOCHO
+BOLLO
+PAJA
+CHAQUETA
+ZORRA
+VERGA
+CULO
+TETA

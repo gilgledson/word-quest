@@ -7,7 +7,9 @@
 // - pistas-proibidas.txt: termos que não podem aparecer no texto da pista nem da dica. Um por
 //   linha; termo terminado em "*" pega o começo da palavra (VIOLENT* pega VIOLENTO e VIOLENTA).
 //
-// O evitar.txt continua separado, só para palavras raras ou difíceis demais.
+// O evitar.txt continua separado, só para palavras raras ou difíceis demais. O regionais.txt (por enquanto
+// só em es) junta as palavras de uma região só ou com duplo sentido leve em algum país: também ficam fora
+// do sorteio, e as que já estão em fases publicadas precisam de uma dica que nomeie a outra forma.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -34,9 +36,17 @@ const readList = (file) =>
         .filter(Boolean)
     : [];
 
-/** Palavras raras (evitar.txt): fora do sorteio, mas não são um erro se já estiverem numa grade. */
-export const loadAvoid = (lang) =>
-  readList(path.join(dataDir(lang), "evitar.txt"));
+/** Palavras regionais (regionais.txt): as de um país só ou com duplo sentido leve em algum país. */
+export const loadRegional = (lang) =>
+  readList(path.join(dataDir(lang), "regionais.txt"));
+
+/**
+ * Palavras fora do sorteio (evitar.txt e regionais.txt): não são um erro se já estiverem numa grade.
+ */
+export const loadAvoid = (lang) => [
+  ...readList(path.join(dataDir(lang), "evitar.txt")),
+  ...loadRegional(lang),
+];
 
 /**
  * O filtro de um idioma: `blocked(palavra)`, `badTerms(texto)` (os termos proibidos achados) e

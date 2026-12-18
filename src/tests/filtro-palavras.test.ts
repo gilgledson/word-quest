@@ -73,6 +73,27 @@ describe("filtro de palavras impróprias", () => {
     expect(es.badTerms("Encuentro brusco y violento")).toEqual(["VIOLENTO"]);
   });
 
+  it("espanhol neutro: regional fora do sorteio e, se já publicada, com dica", () => {
+    const regional: string[] = filtro.loadRegional("es");
+    expect(regional).toContain("ELOTE");
+    expect(filtro.loadAvoid("es")).toEqual(expect.arrayContaining(regional));
+    const ok: { word: string }[] = filtro.usableEntries(
+      [
+        { word: "ELOTE", clue: "Choclo" },
+        { word: "MAIZ", clue: "Grano" },
+      ],
+      "es",
+      { quiet: true },
+    );
+    expect(ok.map((e) => e.word)).toEqual(["MAIZ"]);
+    // A dica nomeia a outra forma: palavra regional publicada sem dica é erro.
+    const set = new Set(regional);
+    const semDica = publishedWords("es")
+      .filter((w) => set.has(w.answer) && !w.dica)
+      .map((w) => w.answer);
+    expect([...new Set(semDica)]).toEqual([]);
+  });
+
   it("os geradores não sorteiam as palavras bloqueadas", () => {
     const valid = [
       { word: "CASA", clue: "Lar" },

@@ -497,7 +497,8 @@
           "startCol": 4,
           "clueRow": 0,
           "clueCol": 4,
-          "arrow": "down"
+          "arrow": "down",
+          "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
         },
         {
           "id": "la",
@@ -1599,7 +1600,8 @@
           "startCol": 1,
           "clueRow": 2,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
         },
         {
           "id": "sal",
@@ -1752,7 +1754,8 @@
           "startCol": 3,
           "clueRow": 4,
           "clueCol": 2,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Fruto picante para dar sabor; en México le dicen chile."
         },
         {
           "id": "heroe",
@@ -2582,7 +2585,8 @@
           "startCol": 2,
           "clueRow": 0,
           "clueCol": 2,
-          "arrow": "down"
+          "arrow": "down",
+          "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
         },
         {
           "id": "sal",
@@ -4088,7 +4092,8 @@
           "startCol": 1,
           "clueRow": 2,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
         },
         {
           "id": "sal",
@@ -4929,7 +4934,8 @@
           "startCol": 1,
           "clueRow": 0,
           "clueCol": 1,
-          "arrow": "down"
+          "arrow": "down",
+          "dica": "Lentes que protegen los ojos; también anteojos."
         },
         {
           "id": "liso",
@@ -8090,7 +8096,8 @@
           "startCol": 1,
           "clueRow": 3,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Extremo trasero del cuerpo de muchos animales; también, fila."
         },
         {
           "id": "trae",
@@ -8772,14 +8779,15 @@
         },
         {
           "id": "enojar",
-          "clue": "Poner bravo",
+          "clue": "Causar enfado",
           "answer": "ENOJAR",
           "direction": "horizontal",
           "startRow": 5,
           "startCol": 1,
           "clueRow": 5,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Hacer que alguien se moleste o se ponga de mal humor."
         },
         {
           "id": "sonar",
@@ -9063,7 +9071,8 @@
           "startCol": 1,
           "clueRow": 1,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Animal con plumas y alas que vuela y canta."
         },
         {
           "id": "etapas",
@@ -9501,7 +9510,8 @@
           "startCol": 4,
           "clueRow": 0,
           "clueCol": 4,
-          "arrow": "down"
+          "arrow": "down",
+          "dica": "Fruto picante para dar sabor; en México le dicen chile."
         },
         {
           "id": "re",
@@ -9898,14 +9908,15 @@
         },
         {
           "id": "llamar",
-          "clue": "Dar un timbrazo",
+          "clue": "Marcar el teléfono",
           "answer": "LLAMAR",
           "direction": "horizontal",
           "startRow": 3,
           "startCol": 1,
           "clueRow": 3,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Hablar a alguien por teléfono o decir su nombre en voz alta."
         },
         {
           "id": "lava",
@@ -10211,7 +10222,8 @@
           "startCol": 1,
           "clueRow": 1,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Tubérculo dulce; también batata o boniato."
         },
         {
           "id": "pasar",
@@ -11261,7 +11273,8 @@
           "startCol": 1,
           "clueRow": 5,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Tubérculo dulce; también batata o boniato."
         },
         {
           "id": "asa",
@@ -11852,7 +11865,8 @@
           "startCol": 6,
           "clueRow": 0,
           "clueCol": 6,
-          "arrow": "down"
+          "arrow": "down",
+          "dica": "Animal con plumas y alas que vuela y canta."
         }
       ],
       "number": 40
