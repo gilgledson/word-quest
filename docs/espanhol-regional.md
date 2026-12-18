@@ -118,5 +118,5 @@ Lugares: "Aventura N" = fase N; "variantes 20.1" = 1ª variante da fase 20; Casu
 - As 21 palavras de risco alto e médio que faltavam entraram em `scripts/data/es/regionais.txt`.
 - As pistas regionais da tabela acima foram trocadas no catálogo e em todo o conteúdo, e as regionais que continuam no Casual e na Torre ganharam uma dica com a outra forma.
 - Aventura: as fases 2, 7, 11, 15, 17, 23, 30, 31, 34, 39, 42, 43 e 50 ganharam uma grade padrão nova, sem nenhuma palavra regional. O id, o tamanho e a dificuldade de cada fase continuam os mesmos.
-- Variantes: as 11 que tinham palavra regional saíram. As fases 20, 21, 32 e 42 ficaram só com a grade padrão.
+- Variantes: as 11 que tinham palavra regional saíram. As fases 20, 21, 32 e 42, que ficaram sem nenhuma, ganharam 2 variantes novas cada.
 - Os locais citados nas tabelas acima são os de antes da troca.

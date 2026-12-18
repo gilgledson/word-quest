@@ -1,6 +1,6 @@
 # Grande Livro: Épicas e Lendárias (es)
 
-## lendaria (37)
+## lendaria (40)
 
 | Palavra | Pista | Coleção | Primeira aparição |
 |---|---|---|---|
@@ -31,6 +31,9 @@
 | RIA | Brazo de mar | nature | L38 |
 | ANILLAS | Dos aros colgantes | sports | L39 |
 | PASANTE | Hace prácticas | jobs | L42 |
+| EFIMERO | Pasajero, breve | feelings | V42 |
+| OBOE | Usa lengüeta | culture | V42 |
+| PERENNE | Perpetuo | nature | V42 |
 | ESTEPA | Llano seco | nature | L43 |
 | OCELOTE | Gato salvaje | animals | L43 |
 | OCASO | Puesta de Sol | nature | L45 |
@@ -42,7 +45,7 @@
 | NARVAL | Unicornio marino | animals | V47 |
 | ANDAMIO | Armazón de obra | objects | L50 |
 
-## epica (64)
+## epica (66)
 
 | Palavra | Pista | Coleção | Primeira aparição |
 |---|---|---|---|
@@ -74,13 +77,16 @@
 | DENSO | Espeso | science | L32 |
 | ERE | Letra R suave | school | L32 |
 | SENDA | Sendero | places | L32 |
+| CARRIL | Calle de la pista | places | V32 |
+| COZ | Patada de mula | animals | V32 |
+| IRIS | Color del ojo | body | V32 |
+| OCA | Ave de corral | animals | V32 |
+| TRAS | Después de | culture | V32 |
 | KA | Letra K | school | L33 |
-| COZ | Patada de mula | animals | V33 |
 | ORACION | Frase completa | school | V33 |
 | GRANADA | Fruta de granos | food | V34 |
 | EDITAR | Corregir un texto | actions | L35 |
 | LOZA | Platos de cerámica | home | L35 |
-| OCA | Ave de corral | animals | L35 |
 | ACCESO | Vía de entrada | places | V35 |
 | ARADO | Abre surcos | jobs | V35 |
 | ARMONIA | Buena sintonía | culture | V35 |
@@ -91,7 +97,6 @@
 | PILAR | Columna | places | V36 |
 | ARCE | Hoja de Canadá | nature | L37 |
 | LADERA | Falda del cerro | nature | V37 |
-| IRIS | Color del ojo | body | L38 |
 | RIFAR | Sortear | actions | L38 |
 | ENVASE | Frasco o lata | objects | V38 |
 | ESFERA | Bola perfecta | school | V38 |
@@ -100,11 +105,11 @@
 | ESPONJA | Animal poroso | animals | V40 |
 | TEJA | Pieza del techo | home | V40 |
 | ÑANDU | Avestruz sureño | animals | L42 |
+| ORIGEN | Comienzo, raíz | science | V42 |
 | VID | Planta de uva | nature | L43 |
 | MERO | Pez de roca | animals | L44 |
 | ATLAS | Libro de mapas | school | V44 |
 | DUETO | Canto a dos | culture | L46 |
-| TRAS | Después de | culture | V46 |
 | ARCA | Baúl grande | objects | V47 |
 | SOCIAL | De la sociedad | culture | V47 |
 | HOZ | Hierro curvo | jobs | L48 |

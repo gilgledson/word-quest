@@ -2,47 +2,47 @@
 
 Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no catálogo 30%, complexidade 20%, comprimento 10%), não medição de frequência.
 
-- Palavras no livro: **1029** (elegíveis: 1029; sem classificação: 0)
+- Palavras no livro: **1058** (elegíveis: 1058; sem classificação: 0)
 - Adicionadas desde a última geração: 0; removidas: 0; mudanças de coleção/raridade: 0
 
 ## Por coleção
 
 | Coleção | Palavras | % | Aviso |
 |---|---:|---:|---|
-| animals | 83 | 8.1% |  |
-| nature | 70 | 6.8% |  |
-| food | 56 | 5.4% |  |
-| home | 88 | 8.6% |  |
-| body | 54 | 5.2% |  |
-| school | 68 | 6.6% |  |
-| sports | 46 | 4.5% |  |
-| jobs | 40 | 3.9% |  |
-| objects | 53 | 5.2% |  |
-| places | 42 | 4.1% |  |
-| actions | 176 | 17.1% |  |
-| feelings | 85 | 8.3% |  |
-| science | 34 | 3.3% | pequena |
-| culture | 134 | 13.0% |  |
+| animals | 88 | 8.3% |  |
+| nature | 72 | 6.8% |  |
+| food | 57 | 5.4% |  |
+| home | 90 | 8.5% |  |
+| body | 57 | 5.4% |  |
+| school | 70 | 6.6% |  |
+| sports | 46 | 4.3% |  |
+| jobs | 40 | 3.8% |  |
+| objects | 54 | 5.1% |  |
+| places | 44 | 4.2% |  |
+| actions | 181 | 17.1% |  |
+| feelings | 88 | 8.3% |  |
+| science | 35 | 3.3% | pequena |
+| culture | 136 | 12.9% |  |
 
 ## Por raridade (referência 45/30/15/7/3%)
 
 | Raridade | Palavras | % |
 |---|---:|---:|
-| comum | 420 | 40.8% |
-| incomum | 344 | 33.4% |
-| rara | 164 | 15.9% |
-| epica | 64 | 6.2% |
-| lendaria | 37 | 3.6% |
+| comum | 431 | 40.7% |
+| incomum | 350 | 33.1% |
+| rara | 171 | 16.2% |
+| epica | 66 | 6.2% |
+| lendaria | 40 | 3.8% |
 
 ## Primeira aparição por raridade
 
 | Raridade | Mundo 1 | Mundos 1–2 | Mundos 1–3 | Aventura (L/V) | Só Torre |
 |---|---:|---:|---:|---:|---:|
-| comum | 45 | 102 | 146 | 344 | 76 |
-| incomum | 15 | 50 | 88 | 259 | 85 |
-| rara | 10 | 25 | 38 | 133 | 31 |
-| epica | 1 | 2 | 2 | 64 | 0 |
-| lendaria | 0 | 1 | 1 | 37 | 0 |
+| comum | 45 | 102 | 146 | 360 | 71 |
+| incomum | 15 | 50 | 88 | 265 | 85 |
+| rara | 10 | 25 | 38 | 140 | 31 |
+| epica | 1 | 2 | 2 | 66 | 0 |
+| lendaria | 0 | 1 | 1 | 40 | 0 |
 
 ## Primeiras partidas (fases 1–3)
 
