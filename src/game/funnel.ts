@@ -76,6 +76,18 @@ export function daysSinceFirstDuel(
   return days > 0 ? days : undefined;
 }
 
+/**
+ * Jogador que voltou, a base do marco `second_day_duel`: quantos dias depois do primeiro dia de jogo
+ * (`firstPlayDay`, dia da primeira jogada) cai `today`. Quem jogou antes desse campo existir usa o dia
+ * do primeiro duelo terminado. O marco dispara na primeira jogada feita em outro dia (antes, só ao
+ * terminar um duelo), para chegar perto do D1 e dar volume às campanhas que otimizam por ele.
+ */
+export const daysSinceFirstPlay = (
+  p: { firstPlayDay?: string; firstDuelDay?: string },
+  today: string,
+) =>
+  daysSinceFirstDuel({ firstDuelDay: p.firstPlayDay ?? p.firstDuelDay }, today);
+
 /** Nome do modo da partida nos eventos. */
 export const duelMode = (m: {
   online?: boolean;
