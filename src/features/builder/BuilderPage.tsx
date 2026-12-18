@@ -54,6 +54,8 @@ import { useAnimationPrefs } from "../../animations/hooks/useAnimationPrefs";
 import { VersusPanel } from "../../components/VersusPanel";
 import { OpponentPortrait } from "../../components/OpponentPortrait";
 import { ResultSheet } from "../puzzle/ResultSheet";
+import { TutorialCoach } from "../puzzle/TutorialCoach";
+import type { GuidedState } from "../puzzle/tutorialPick";
 import { usePlayer } from "../../stores/player";
 import { playSfx } from "../../services/sound";
 import { buzz } from "../../services/haptics";
@@ -85,6 +87,7 @@ import {
 import {
   tutorialBotMove,
   tutorialGame,
+  tutorialGuide,
   tutorialTarget,
   tutorialWords,
 } from "./tutorial";
@@ -624,6 +627,55 @@ export function MatchView({
     .map((id) => byId.get(id))
     .filter((t): t is Tile => !!t && !pending[t.id]);
   const canConfirm = mine && !!analysis && !analysis.error && !sending;
+
+  // --- tutorial guiado, no formato das Palavras Cruzadas (TutorialCoach): tela escura, só as
+  // casas da palavra e as letras livres, mãozinha na próxima letra e, completa, no ✓ ---
+  const guideWord = tutorial ? tutorialGuide(lang, step) : null;
+  const guide: GuidedState | undefined = guideWord
+    ? (() => {
+        const cells = guideWord.cells;
+        const filled = cells.filter(
+          (c) => pendingByCell[c.key]?.letter === c.letter,
+        ).length;
+        return {
+          wordId: guideWord.word,
+          cells,
+          filled,
+          missing: cells.length - filled,
+          next: cells.find(
+            (c) => !pendingByCell[c.key] && !s.board.tiles[c.key],
+          ),
+          complete: filled === cells.length,
+          confirmed: false,
+        };
+      })()
+    : undefined;
+  // a mão ainda tem as letras da palavra (senão o tutorial volta ao texto simples)
+  const guideUsable =
+    !!guideWord &&
+    (() => {
+      const bank = rack.map((t) => t.letter);
+      return guideWord.cells.every((c) => {
+        const i = bank.indexOf(c.letter);
+        if (i < 0) return false;
+        bank.splice(i, 1);
+        return true;
+      });
+    })();
+  const coachOn =
+    !!guide &&
+    guideUsable &&
+    mine &&
+    s.status === "playing" &&
+    !exchanging &&
+    !sending;
+  // Primeiro passo de cada palavra: a letra do tabuleiro em que ela se apoia (como a pista).
+  const [introSeen, setIntroSeen] = useState(0);
+  const anchorLetter = guideWord
+    ? (s.board.tiles[guideWord.anchor]?.letter ?? "")
+    : "";
+  // A faixa "4/4" some no "Entendi"; a partida do tutorial continua até o saco esvaziar.
+  const [tipClosed, setTipClosed] = useState(false);
   const rivalName = online?.rival.name ?? rival.name;
   const turnText = solo
     ? BT.soloTurn
@@ -641,7 +693,7 @@ export function MatchView({
           rivalName,
           (last.words ?? []).map((w) => w.text).join(", "),
           last.score,
-        ) + (last.combo ? ` · ${BT.comboShort(last.combo)}` : "")
+        ) // o total já inclui o combo: na faixa fica curto, como "Bolota: SOL +4"
       : last.kind === "exchange"
         ? BT.lastExchange(rivalName, last.count ?? 0)
         : BT.lastPass(rivalName)
@@ -657,6 +709,52 @@ export function MatchView({
             ? BT.tut5
             : BT.tut4
     : "";
+  // --- faixa de informações (uma linha): jogada do rival | palavras | pontos, ou a dica do tutorial ---
+  const preview = message ? (
+    <p className="wb-preview bad">
+      <span>{message}</span>
+    </p>
+  ) : hintBusy ? (
+    <p className="wb-preview idle" role="status">
+      <span>{BT.hintSearching}</span>
+    </p>
+  ) : rackMoves === "impossible" && !placements.length ? (
+    <p className="wb-preview bad wb-no-moves" role="status">
+      <span>{canExchange(s, 1) ? BT.noMovesExchange : BT.noMovesPass}</span>
+    </p>
+  ) : placements.length || (!tutorial && !lastText && mine) ? (
+    // a dica de como jogar só aparece quando não há outra coisa para dizer
+    <MovePreview analysis={analysis} count={placements.length} />
+  ) : null;
+  // tutorial: nas jogadas guiadas fala o balão (TutorialCoach); entre elas, a faixa "n/4" das
+  // Palavras Cruzadas (a prévia da jogada tem prioridade); sem as letras da palavra, o texto de antes
+  const tutorialTip =
+    !tutorial || coachOn || placements.length || message ? null : step >= 4 ? (
+      !tipClosed && (
+        <div className="tutorial-tip wb-tip" role="note">
+          <b>4/4</b>
+          <span>{BT.tipLimited}</span>
+          <button type="button" onClick={() => setTipClosed(true)}>
+            {BT.tipGotIt}
+          </button>
+        </div>
+      )
+    ) : (
+      <div className="tutorial-tip wb-tip" role="note">
+        <b>{!mine || step === 2 ? 2 : step <= 1 ? 1 : 3}/4</b>
+        <span>{!mine || step === 2 ? BT.tipRival : tutText}</span>
+        <button type="button" onClick={skipTutorial}>
+          {BT.tipSkip}
+        </button>
+      </div>
+    );
+  const infoLine = tutorialTip || (
+    <>
+      {mine && lastText && <span className="wb-last">{lastText}</span>}
+      {preview}
+      {!mine && !preview && <span className="wb-turn">{turnText}</span>}
+    </>
+  );
   const outcome = outcomeOf(s, me);
   const result = outcome === "solo" ? "win" : outcome;
   const backTo =
@@ -797,43 +895,17 @@ export function MatchView({
       </div>
       {s.status === "playing" ? (
         <>
-          {/* Altura fixa (builder.css): o que aparece aqui a cada jogada não muda o tamanho do
-              tabuleiro. A vez e a última jogada do rival dividem a mesma linha. */}
-          <section className="selected-word wb-info">
-            <div className="wb-info-head">
-              <span className="eyebrow">{turnText}</span>
-              {mine && lastText && <span className="wb-last">{lastText}</span>}
-            </div>
-            {tutorial && (
-              <div className="wb-tutorial-box">
-                <p className={`wb-tutorial step-${step}`}>{tutText}</p>
-                <button
-                  type="button"
-                  className="wb-tutorial-skip"
-                  onClick={skipTutorial}
-                >
-                  {BT.tutSkip}
-                </button>
-              </div>
-            )}
-            {message ? (
-              <p className="wb-preview bad">{message}</p>
-            ) : hintBusy ? (
-              <p className="wb-preview idle" role="status">
-                {BT.hintSearching}
-              </p>
-            ) : hintText && placements.length ? (
-              <p className="wb-preview ok wb-hint-text" role="status">
+          {/* Faixa de informações numa linha só, de altura fixa (builder.css), como na referência:
+              "Bolota: SOL +4 | MEL FE | +17 · combo +5". A vez fica no placar; aqui ela só aparece
+              quando não há outra coisa para dizer (ex.: o rival pensando). */}
+          <section className="selected-word wb-info" aria-label={turnText}>
+            <div className="wb-info-line">{infoLine}</div>
+            {/* a dica aparece na faixa como a prévia (chips + pontos); a frase fica para o leitor de tela */}
+            {hintText && placements.length > 0 && (
+              <span className="sr-only wb-hint-text" role="status">
                 {hintText}
-              </p>
-            ) : rackMoves === "impossible" && !placements.length ? (
-              <p className="wb-preview bad wb-no-moves" role="status">
-                {canExchange(s, 1) ? BT.noMovesExchange : BT.noMovesPass}
-              </p>
-            ) : placements.length || (!tutorial && !lastText) ? (
-              // a dica de como jogar só aparece quando não há outra coisa para dizer (tela pequena)
-              <MovePreview analysis={analysis} count={placements.length} />
-            ) : null}
+              </span>
+            )}
           </section>
           <div className="bank-row">
             <div
@@ -845,6 +917,7 @@ export function MatchView({
                 <motion.button
                   {...letterDrag.bind(t.id, t.letter)}
                   key={t.id}
+                  data-tile={t.id}
                   type="button"
                   className={`${selected === t.id ? "wb-selected" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""}`}
                   disabled={!mine}
@@ -925,6 +998,70 @@ export function MatchView({
           {tutorial && <p className="wb-tutorial step-5">{BT.tut5}</p>}
           <div className="result-sheet-space" aria-hidden="true" />
         </section>
+      )}
+      {coachOn && guide && guideWord && (
+        <TutorialCoach
+          guide={guide}
+          word={guideWord.word}
+          clue=""
+          clueSeen={introSeen === step}
+          onClueSeen={() => setIntroSeen(step)}
+          rack={rackTiles}
+          gained={
+            guide.complete && analysis && !analysis.error
+              ? analysis.score
+              : undefined
+          }
+          animated={fx}
+          pressing={letterDrag.pressing}
+          onSkip={skipTutorial}
+          // o gesto do Construtor: a letra e depois a casa (a mão vai para a casa com a letra certa na mão)
+          handOnCell={
+            !!guide.next &&
+            !!selected &&
+            byId.get(selected)?.letter === guide.next.letter
+          }
+          introTarget={`.board [data-cell="${guideWord.anchor}"]`}
+          extraCells={[guideWord.anchor]}
+          copy={
+            step <= 1
+              ? {
+                  introTitle: BT.coachIntroTitle(anchorLetter),
+                  word: (
+                    <>
+                      {BT.coachTapBefore}
+                      <strong>{guideWord.word}</strong>
+                      {BT.coachEnd}
+                    </>
+                  ),
+                  intro: (
+                    <>
+                      {BT.coachIntroBefore}
+                      <strong>{guideWord.word}</strong>
+                      {BT.coachEnd}
+                    </>
+                  ),
+                }
+              : {
+                  introTitle: BT.coachRivalTitle,
+                  intro: (
+                    <>
+                      {BT.coachRivalBefore(anchorLetter)}
+                      <strong>{guideWord.word}</strong>
+                      {BT.coachEnd}
+                    </>
+                  ),
+                  wordTitle: BT.coachSpecialTitle,
+                  word: (
+                    <>
+                      {BT.coachTapBefore}
+                      <strong>{guideWord.word}</strong>
+                      {BT.coachSpecialAfter}
+                    </>
+                  ),
+                }
+          }
+        />
       )}
       {exchanging && (
         <ExchangeDialog

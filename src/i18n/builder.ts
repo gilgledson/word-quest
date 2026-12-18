@@ -103,7 +103,7 @@ export const BT = texts({
     zoomIn: "Aproximar o tabuleiro",
     zoomOut: "Ver o tabuleiro inteiro",
     lastMove: (name: string, words: string, n: number) =>
-      `${name}: ${words} (+${n})`,
+      `${name}: ${words} +${n}`,
     lastPass: (name: string) => `${name} passou a vez`,
     lastExchange: (name: string, n: number) =>
       `${name} trocou ${pl(n, "letra", "letras")}`,
@@ -165,6 +165,21 @@ export const BT = texts({
     tut5: "Quando as letras acabam, quem tiver mais pontos vence!",
     tutNext: "Continuar",
     tutSkip: "Pular tutorial",
+    // tutorial guiado (mesmo balão das Palavras Cruzadas)
+    coachIntroTitle: (l: string) => `Este é o ${l} do centro`,
+    coachIntroBefore:
+      "Toda palavra precisa encostar numa letra do tabuleiro. Use este A para formar ",
+    coachRivalTitle: "Use as letras do rival",
+    coachRivalBefore: (l: string) =>
+      `Suas palavras também podem usar as letras dele. Comece neste ${l} e forme `,
+    coachTapBefore: "Toque numa letra e depois na casa marcada para formar ",
+    coachEnd: ".",
+    coachSpecialTitle: "Use as casas especiais!",
+    coachSpecialAfter: ". O 2L dobra a letra e o 2P dobra a palavra.",
+    tipRival: "Vez do rival: as letras roxas são dele",
+    tipLimited: "As letras são limitadas. Aproveite cada jogada!",
+    tipGotIt: "Entendi",
+    tipSkip: "Pular",
     // aventura
     stage: (n: number, of: number) => `Fase ${n} de ${of}`,
     stageTitle: (world: string, n: number) => `${world} · Construtor ${n}`,
@@ -279,7 +294,7 @@ export const BT = texts({
     zoomIn: "Zoom in",
     zoomOut: "See the whole board",
     lastMove: (name: string, words: string, n: number) =>
-      `${name}: ${words} (+${n})`,
+      `${name}: ${words} +${n}`,
     lastPass: (name: string) => `${name} passed`,
     lastExchange: (name: string, n: number) =>
       `${name} swapped ${pl(n, "letter", "letters")}`,
@@ -337,6 +352,20 @@ export const BT = texts({
     tut5: "When the letters run out, the highest score wins!",
     tutNext: "Continue",
     tutSkip: "Skip tutorial",
+    coachIntroTitle: (l: string) => `This is the ${l} in the middle`,
+    coachIntroBefore:
+      "Every word must touch a letter on the board. Use this A to spell ",
+    coachRivalTitle: "Use your rival's letters",
+    coachRivalBefore: (l: string) =>
+      `Your words can use their letters too. Start on this ${l} and spell `,
+    coachTapBefore: "Tap a letter, then the marked square, to spell ",
+    coachEnd: ".",
+    coachSpecialTitle: "Use the special squares!",
+    coachSpecialAfter: ". 2L doubles the letter and 2P doubles the word.",
+    tipRival: "Rival's turn: the purple letters are theirs",
+    tipLimited: "Letters are limited. Make every move count!",
+    tipGotIt: "Got it",
+    tipSkip: "Skip",
     stage: (n: number, of: number) => `Stage ${n} of ${of}`,
     stageTitle: (world: string, n: number) => `${world} · Builder ${n}`,
     chooseMode: "Choose a mode",
@@ -448,7 +477,7 @@ export const BT = texts({
     zoomIn: "Acercar el tablero",
     zoomOut: "Ver todo el tablero",
     lastMove: (name: string, words: string, n: number) =>
-      `${name}: ${words} (+${n})`,
+      `${name}: ${words} +${n}`,
     lastPass: (name: string) => `${name} pasó el turno`,
     lastExchange: (name: string, n: number) =>
       `${name} cambió ${pl(n, "letra", "letras")}`,
@@ -507,6 +536,20 @@ export const BT = texts({
     tut5: "Cuando se acaban las letras, ¡gana quien tenga más puntos!",
     tutNext: "Continuar",
     tutSkip: "Saltar tutorial",
+    coachIntroTitle: (l: string) => `Esta es la ${l} del centro`,
+    coachIntroBefore:
+      "Toda palabra debe tocar una letra del tablero. Usa esta A para formar ",
+    coachRivalTitle: "Usa las letras del rival",
+    coachRivalBefore: (l: string) =>
+      `Tus palabras también pueden usar sus letras. Empieza en esta ${l} y forma `,
+    coachTapBefore: "Toca una letra y luego la casilla marcada para formar ",
+    coachEnd: ".",
+    coachSpecialTitle: "¡Usa las casillas especiales!",
+    coachSpecialAfter: ". La 2L duplica la letra y la 2P duplica la palabra.",
+    tipRival: "Turno del rival: las letras moradas son suyas",
+    tipLimited: "Las letras son limitadas. ¡Aprovecha cada jugada!",
+    tipGotIt: "Entendido",
+    tipSkip: "Saltar",
     stage: (n: number, of: number) => `Fase ${n} de ${of}`,
     stageTitle: (world: string, n: number) => `${world} · Constructor ${n}`,
     chooseMode: "Elige la modalidad",

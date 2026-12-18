@@ -13,7 +13,11 @@ export function MovePreview({
   count: number;
 }) {
   if (!analysis || !count)
-    return <p className="wb-preview idle">{BT.placeHint}</p>;
+    return (
+      <p className="wb-preview idle">
+        <span>{BT.placeHint}</span>
+      </p>
+    );
   const good = analysis.words.filter((w) => w.valid);
   const bad = analysis.words.filter((w) => !w.valid);
   if (!analysis.error)
@@ -26,15 +30,12 @@ export function MovePreview({
             </b>
           ))}
         </span>
+        {/* compacto, como na referência: "+17 · combo +5" (o verde dos chips já diz que vale) */}
         <span>
-          {good.length > 1 ? BT.validWords : BT.validWord} ·{" "}
-          <strong>{BT.points(analysis.score)}</strong>
+          <strong>+{analysis.score}</strong>
           {analysis.bonus > 0 && <em> · {BT.fullRack(analysis.bonus)}</em>}
           {(analysis.combo ?? 0) > 0 && (
-            <em className="wb-combo">
-              {" "}
-              · {BT.combo(good.length, analysis.combo!)}
-            </em>
+            <em className="wb-combo"> · {BT.comboShort(analysis.combo!)}</em>
           )}
         </span>
       </p>
