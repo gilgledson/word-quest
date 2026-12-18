@@ -107,6 +107,7 @@ import { useMatchItems, type MatchItem } from "./myMatches";
 import { cancelChallenge, useSentChallenges } from "./SentChallenges";
 import { loadProfile } from "../services/profile";
 import { enableDuelPush } from "../services/push";
+import { DuelPushGate, DuelPushRoute, duelPushBlocked } from "./DuelPushGate";
 import { copyText, shareText } from "../services/share";
 import { track } from "../services/telemetry";
 import { OpponentAvatar } from "../components/OpponentAvatar";
@@ -176,6 +177,8 @@ export function OnlineLobby() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<OnlineRoom | null>(null);
+  /** Entrar por código sem os avisos ligados: a tela que pede para ligar vem antes. */
+  const [pushGate, setPushGate] = useState(false);
   if (!onlineAvailable())
     return (
       <div className="page-heading">
@@ -216,8 +219,10 @@ export function OnlineLobby() {
         );
     });
   // Sala com tempo ou aposta: o convidado vê as regras antes de entrar.
-  const join = () => {
-    // Entrar numa sala por turnos: pede a permissão de avisos se ainda não foi dada.
+  const join = async (checked = false) => {
+    // Sala por turnos: sem os avisos ligados, a tela que pede para ligar vem antes.
+    if (!checked && (await duelPushBlocked().catch(() => false)))
+      return setPushGate(true);
     void enableDuelPush({ ask: true, from: "entrar" }).catch(() => {});
     return run(async (backend, uid) => {
       const room = await backend.peek(code);
@@ -285,6 +290,15 @@ export function OnlineLobby() {
                 {T.joinWithCode}
               </button>
             </div>
+          ) : pushGate ? (
+            <DuelPushGate
+              from="entrar"
+              onReady={() => {
+                setPushGate(false);
+                void join(true);
+              }}
+              onBack={() => setPushGate(false)}
+            />
           ) : preview ? (
             <RulesPreview
               room={preview}
@@ -1298,6 +1312,8 @@ export function OnlineSearch() {
    */
   const [params] = useSearchParams();
   const people = params.get("pessoas") === "1";
+  /** Escolheu "Jogar contra o computador" na tela dos avisos: começa direto, sem procurar pessoas. */
+  const computer = params.get("computador") === "1";
   const [found, setFound] = useState<OnlineSeat | null>(null);
   /**
    * Ninguém chegou na espera: as duas saídas (deixar a sala aberta ou jogar contra o computador).
@@ -1386,7 +1402,8 @@ export function OnlineSearch() {
       const puzzle = pickOnlinePuzzle(SURPRISE_THEME, Math.random, MATCH_BOARD);
       const code = newCode();
       const seat = fakeSeat(clang, me);
-      const rival = people ? { ...seat, name: T.computerName } : seat;
+      const rival =
+        people || computer ? { ...seat, name: T.computerName } : seat;
       const room: BotRoom = {
         grid: puzzle,
         lang: clang,
@@ -1415,6 +1432,11 @@ export function OnlineSearch() {
       await b.unlist(clang, code).catch(() => {});
       return b.withdraw(code);
     };
+    if (computer) {
+      track("online_bot_direct", { lang: clang });
+      startBot();
+      return () => stop();
+    }
     track("online_search_start", { lang: clang });
     // A partida que sair da busca é por turnos: pede a permissão de avisos se ainda não foi dada.
     void enableDuelPush({ ask: true, from: "busca" }).catch(() => {});
@@ -1638,7 +1660,7 @@ export function OnlineSearch() {
         void backend.withdraw(left).catch(() => {});
       }
     };
-  }, [navigate, update, people]);
+  }, [navigate, update, people, computer]);
   const player = usePlayer((s) => s.player);
   // Tempo de espera no relógio (para de contar quando o oponente aparece).
   const [waited, setWaited] = useState(0);
@@ -1947,17 +1969,29 @@ function BuilderRoomRedirect({ children }: { children: React.ReactNode }) {
     return <Navigate to={`/construtor/online/${code}`} replace />;
   return <>{children}</>;
 }
+/** Rota de jogar contra o computador, para quem não ligou os avisos. */
+const BOT_ROUTE = "/online/procurar?computador=1";
 export function OnlineSearchRoute() {
-  return (
+  const [params] = useSearchParams();
+  const search = (
     <OnlineProfileGate joining={false}>
       <OnlineSearch />
     </OnlineProfileGate>
   );
+  // Contra o computador não precisa de aviso (o nome continua: a partida também pede).
+  if (params.get("computador") === "1") return search;
+  return (
+    <DuelPushRoute from="busca" bot={BOT_ROUTE} exemptFirst>
+      {search}
+    </DuelPushRoute>
+  );
 }
 export function OnlineSetupRoute() {
   return (
-    <OnlineProfileGate joining={false}>
-      <OnlineSetup />
-    </OnlineProfileGate>
+    <DuelPushRoute from="criar" bot={BOT_ROUTE}>
+      <OnlineProfileGate joining={false}>
+        <OnlineSetup />
+      </OnlineProfileGate>
+    </DuelPushRoute>
   );
 }

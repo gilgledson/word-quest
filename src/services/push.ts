@@ -35,6 +35,8 @@ export async function pushState(): Promise<PushState> {
   }
 }
 let registered: Promise<void> | undefined;
+/** O token deste aparelho já foi registrado nesta abertura (os ouvintes do plugin já existem). */
+let live = false;
 
 /**
  * Liga os avisos do duelo neste aparelho: com `ask`, pede a permissão se ainda não foi decidida;
@@ -76,12 +78,38 @@ export function enableDuelPush({
         .catch(() => {});
     });
     await PushNotifications.register();
+    live = true;
   })();
   // Sem permissão ainda (ou falhou): pode tentar de novo depois, quando for a hora de pedir.
   registered = run.catch(() => {
     registered = undefined;
   });
   return registered;
+}
+
+/**
+ * Pede a permissão de avisos agora (botão "Ativar avisos" da tela do duelo por turnos), mesmo se o
+ * jogador já recusou uma vez: o Android ainda mostra a janela na 2ª vez e, depois disso, responde
+ * "negado" sem mostrar nada. Devolve se os avisos ficaram ligados. Fora do app Android: true.
+ */
+export async function askDuelPush(from: string): Promise<boolean> {
+  if (!pushSupported()) return true;
+  try {
+    const { PushNotifications } = await plugin();
+    let perm = await PushNotifications.checkPermissions();
+    if (perm.receive !== "granted") {
+      track("push_permission_asked", { from });
+      perm = await PushNotifications.requestPermissions();
+      track("push_permission", { granted: perm.receive === "granted", from });
+    }
+    if (perm.receive !== "granted") return false;
+    // Uma tentativa anterior sem permissão deixou `registered` resolvido sem registrar o token.
+    if (!live) registered = undefined;
+    await enableDuelPush({ ask: false });
+    return true;
+  } catch {
+    return true;
+  }
 }
 
 /** Tocar no aviso abre a partida (ou o lobby do duelo), o perfil, a liga ou a tela inicial (presente do jogo). */

@@ -33,6 +33,7 @@ import {
   Profile,
 } from "./features/pages";
 import { Credits } from "./features/Credits";
+import { DuelPushRoute } from "./features/DuelPushGate";
 import { Shop } from "./features/Shop";
 import { CasualSetup } from "./features/CasualSetup";
 import { TemaIAPage } from "./features/TemaIAPage";
@@ -357,7 +358,11 @@ function App() {
                   <Route path="construtor" element={<BuilderSetupRoute />} />
                   <Route
                     path="construtor/online/buscar"
-                    element={<BuilderLazy view="search" />}
+                    element={
+                      <DuelPushRoute from="construtor" bot="/construtor">
+                        <BuilderLazy view="search" />
+                      </DuelPushRoute>
+                    }
                   />
                   <Route
                     path="construtor/online/:code"
