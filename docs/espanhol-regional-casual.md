@@ -1,6 +1,6 @@
 # Casual: palavras fora do espanhol comum (levantamento de 18/12/2026)
 
-Todas as grades do Casual em espanhol (src/data/es/casual.json), tema por tema. Grades identificadas como `tema#n`, que é o id `casual-<tema>-<n>` do jogo, com o tamanho (colunas×linhas).
+Todas as grades do Casual em espanhol (src/data/es/casual.json), tema por tema. Grades pelo id do jogo, com o tamanho (colunas×linhas).
 
 ## Resumo
 
@@ -71,87 +71,87 @@ Todas as grades do Casual em espanhol (src/data/es/casual.json), tema por tema. 
 
 ### animales (2 de 38)
 
-| Grade       | Tamanho | Regionais | Candidatas médias |
-| ----------- | ------- | --------- | ----------------- |
-| animales#31 | 8×8     | COBAYA    | —                 |
-| animales#37 | 8×8     | CAMARON   | —                 |
+| Grade                 | Tamanho | Regionais | Candidatas médias |
+| --------------------- | ------- | --------- | ----------------- |
+| casual-animales-8x8-1 | 8×8     | COBAYA    | —                 |
+| casual-animales-8x8-7 | 8×8     | CAMARON   | —                 |
 
 ### alimentos (27 de 38)
 
-| Grade        | Tamanho | Regionais             | Candidatas médias |
-| ------------ | ------- | --------------------- | ----------------- |
-| alimentos#2  | 8×10    | CHILE, PLATANO        | TOSTADA           |
-| alimentos#3  | 8×10    | TORTILLA              | —                 |
-| alimentos#4  | 8×10    | ELOTE                 | —                 |
-| alimentos#5  | 8×10    | DONA                  | —                 |
-| alimentos#6  | 8×10    | CHILE                 | —                 |
-| alimentos#7  | 6×6     | PAPA                  | —                 |
-| alimentos#8  | 6×6     | DONA                  | —                 |
-| alimentos#9  | 6×6     | DONA                  | —                 |
-| alimentos#10 | 6×6     | MANI                  | —                 |
-| alimentos#11 | 6×6     | MANI                  | —                 |
-| alimentos#13 | 6×6     | ELOTE                 | —                 |
-| alimentos#15 | 6×7     | DONA                  | —                 |
-| alimentos#17 | 6×7     | FRESA                 | —                 |
-| alimentos#19 | 6×7     | PAPA, MANI            | —                 |
-| alimentos#21 | 6×7     | MANI                  | —                 |
-| alimentos#22 | 6×7     | ELOTE                 | —                 |
-| alimentos#23 | 7×7     | PAPA, CAMOTE, FRESA   | —                 |
-| alimentos#24 | 7×7     | PASTEL                | —                 |
-| alimentos#25 | 7×7     | ELOTE                 | —                 |
-| alimentos#27 | 7×7     | MANI, ELOTE, CAMOTE   | —                 |
-| alimentos#30 | 7×7     | ELOTE                 | —                 |
-| alimentos#31 | 8×8     | PASTEL, PAPA          | TOSTADA           |
-| alimentos#32 | 8×8     | PAPA, MANI            | —                 |
-| alimentos#33 | 8×8     | FRIJOL, ELOTE         | —                 |
-| alimentos#34 | 8×8     | FRIJOL, PALETA, ELOTE | —                 |
-| alimentos#36 | 8×8     | DONA                  | TOSTADA           |
-| alimentos#37 | 8×8     | FRESA                 | —                 |
+| Grade                  | Tamanho | Regionais             | Candidatas médias |
+| ---------------------- | ------- | --------------------- | ----------------- |
+| casual-alimentos-2     | 8×10    | CHILE, PLATANO        | TOSTADA           |
+| casual-alimentos-3     | 8×10    | TORTILLA              | —                 |
+| casual-alimentos-4     | 8×10    | ELOTE                 | —                 |
+| casual-alimentos-5     | 8×10    | DONA                  | —                 |
+| casual-alimentos-6     | 8×10    | CHILE                 | —                 |
+| casual-alimentos-6x6-1 | 6×6     | PAPA                  | —                 |
+| casual-alimentos-6x6-2 | 6×6     | DONA                  | —                 |
+| casual-alimentos-6x6-3 | 6×6     | DONA                  | —                 |
+| casual-alimentos-6x6-4 | 6×6     | MANI                  | —                 |
+| casual-alimentos-6x6-5 | 6×6     | MANI                  | —                 |
+| casual-alimentos-6x6-7 | 6×6     | ELOTE                 | —                 |
+| casual-alimentos-6x7-1 | 6×7     | DONA                  | —                 |
+| casual-alimentos-6x7-3 | 6×7     | FRESA                 | —                 |
+| casual-alimentos-6x7-5 | 6×7     | PAPA, MANI            | —                 |
+| casual-alimentos-6x7-7 | 6×7     | MANI                  | —                 |
+| casual-alimentos-6x7-8 | 6×7     | ELOTE                 | —                 |
+| casual-alimentos-7x7-1 | 7×7     | PAPA, CAMOTE, FRESA   | —                 |
+| casual-alimentos-7x7-2 | 7×7     | PASTEL                | —                 |
+| casual-alimentos-7x7-3 | 7×7     | ELOTE                 | —                 |
+| casual-alimentos-7x7-5 | 7×7     | MANI, ELOTE, CAMOTE   | —                 |
+| casual-alimentos-7x7-8 | 7×7     | ELOTE                 | —                 |
+| casual-alimentos-8x8-1 | 8×8     | PASTEL, PAPA          | TOSTADA           |
+| casual-alimentos-8x8-2 | 8×8     | PAPA, MANI            | —                 |
+| casual-alimentos-8x8-3 | 8×8     | FRIJOL, ELOTE         | —                 |
+| casual-alimentos-8x8-4 | 8×8     | FRIJOL, PALETA, ELOTE | —                 |
+| casual-alimentos-8x8-6 | 8×8     | DONA                  | TOSTADA           |
+| casual-alimentos-8x8-7 | 8×8     | FRESA                 | —                 |
 
 ### hogar (16 de 38)
 
-| Grade    | Tamanho | Regionais             | Candidatas médias |
-| -------- | ------- | --------------------- | ----------------- |
-| hogar#1  | 8×10    | FOCO, LICUADORA, TINA | —                 |
-| hogar#2  | 8×10    | ESTUFA                | CLORO             |
-| hogar#3  | 8×10    | LICUADORA             | —                 |
-| hogar#4  | 8×10    | TINA                  | —                 |
-| hogar#5  | 8×10    | REGADERA              | —                 |
-| hogar#6  | 8×10    | FOCO, FOSFORO         | —                 |
-| hogar#8  | 6×6     | FOCO                  | —                 |
-| hogar#9  | 6×6     | TINA, BALDE           | —                 |
-| hogar#14 | 6×6     | TINA                  | —                 |
-| hogar#16 | 6×7     | FOCO                  | —                 |
-| hogar#23 | 7×7     | GRIFO                 | —                 |
-| hogar#24 | 7×7     | FOCO                  | —                 |
-| hogar#28 | 7×7     | GRIFO                 | —                 |
-| hogar#30 | 7×7     | TAPETE                | —                 |
-| hogar#31 | 8×8     | LIBRERO               | —                 |
-| hogar#37 | 8×8     | BALDE, NEVERA         | —                 |
+| Grade              | Tamanho | Regionais             | Candidatas médias |
+| ------------------ | ------- | --------------------- | ----------------- |
+| casual-hogar-1     | 8×10    | FOCO, LICUADORA, TINA | —                 |
+| casual-hogar-2     | 8×10    | ESTUFA                | CLORO             |
+| casual-hogar-3     | 8×10    | LICUADORA             | —                 |
+| casual-hogar-4     | 8×10    | TINA                  | —                 |
+| casual-hogar-5     | 8×10    | REGADERA              | —                 |
+| casual-hogar-6     | 8×10    | FOCO, FOSFORO         | —                 |
+| casual-hogar-6x6-2 | 6×6     | FOCO                  | —                 |
+| casual-hogar-6x6-3 | 6×6     | TINA, BALDE           | —                 |
+| casual-hogar-6x6-8 | 6×6     | TINA                  | —                 |
+| casual-hogar-6x7-2 | 6×7     | FOCO                  | —                 |
+| casual-hogar-7x7-1 | 7×7     | GRIFO                 | —                 |
+| casual-hogar-7x7-2 | 7×7     | FOCO                  | —                 |
+| casual-hogar-7x7-6 | 7×7     | GRIFO                 | —                 |
+| casual-hogar-7x7-8 | 7×7     | TAPETE                | —                 |
+| casual-hogar-8x8-1 | 8×8     | LIBRERO               | —                 |
+| casual-hogar-8x8-7 | 8×8     | BALDE, NEVERA         | —                 |
 
 ### deportes (7 de 38)
 
-| Grade       | Tamanho | Regionais | Candidatas médias |
-| ----------- | ------- | --------- | ----------------- |
-| deportes#4  | 8×10    | GAFAS     | —                 |
-| deportes#5  | 8×10    | GAFAS     | —                 |
-| deportes#8  | 6×6     | GAFAS     | —                 |
-| deportes#14 | 6×6     | GAFAS     | —                 |
-| deportes#16 | 6×7     | GAFAS     | —                 |
-| deportes#24 | 7×7     | GAFAS     | —                 |
-| deportes#35 | 8×8     | GAFAS     | —                 |
+| Grade                 | Tamanho | Regionais | Candidatas médias |
+| --------------------- | ------- | --------- | ----------------- |
+| casual-deportes-4     | 8×10    | GAFAS     | —                 |
+| casual-deportes-5     | 8×10    | GAFAS     | —                 |
+| casual-deportes-6x6-2 | 6×6     | GAFAS     | —                 |
+| casual-deportes-6x6-8 | 6×6     | GAFAS     | —                 |
+| casual-deportes-6x7-2 | 6×7     | GAFAS     | —                 |
+| casual-deportes-7x7-2 | 7×7     | GAFAS     | —                 |
+| casual-deportes-8x8-5 | 8×8     | GAFAS     | —                 |
 
 ### cuerpo (2 de 37)
 
-| Grade     | Tamanho | Regionais | Candidatas médias |
-| --------- | ------- | --------- | ----------------- |
-| cuerpo#5  | 8×10    | TIRITA    | —                 |
-| cuerpo#24 | 7×7     | TIRITA    | —                 |
+| Grade               | Tamanho | Regionais | Candidatas médias |
+| ------------------- | ------- | --------- | ----------------- |
+| casual-cuerpo-6     | 8×10    | TIRITA    | —                 |
+| casual-cuerpo-7x7-3 | 7×7     | TIRITA    | —                 |
 
 ### oficios (3 de 32)
 
-| Grade      | Tamanho | Regionais | Candidatas médias |
-| ---------- | ------- | --------- | ----------------- |
-| oficios#16 | 8×8     | PLOMERO   | —                 |
-| oficios#22 | 8×8     | PLOMERO   | —                 |
-| oficios#25 | 6×7     | MESERO    | —                 |
+| Grade                | Tamanho | Regionais | Candidatas médias |
+| -------------------- | ------- | --------- | ----------------- |
+| casual-oficios-8x8-2 | 8×8     | PLOMERO   | —                 |
+| casual-oficios-8x8-8 | 8×8     | PLOMERO   | —                 |
+| casual-oficios-6x7-3 | 6×7     | MESERO    | —                 |
