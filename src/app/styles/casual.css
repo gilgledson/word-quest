@@ -1277,3 +1277,30 @@ a.campaign-start {
 .theme-carousel-arrow.next {
   right: -6px;
 }
+
+/* Duelo por turnos sem os avisos ligados (DuelPushGate): o sino, o motivo e os dois caminhos. */
+.duel-push-gate {
+  align-items: center;
+  margin-top: 24px;
+  padding: 22px 18px 18px;
+  text-align: center;
+}
+.duel-push-gate h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.2;
+}
+.duel-push-gate p {
+  margin: 0 0 4px;
+  color: #3b4a5c;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.duel-push-gate .button {
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+}
+.duel-push-gate-icon {
+  color: #f0a020;
+}

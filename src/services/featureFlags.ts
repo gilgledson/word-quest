@@ -83,3 +83,11 @@ export function autostartEnabled(): boolean {
   }
   return contentFlags().autostart ?? AUTOSTART_DEFAULT;
 }
+
+/**
+ * Duelo por turnos contra pessoas só com os avisos ligados (18/12/2026): sem eles o jogador não sabe
+ * que é a vez dele e a partida morre. Desligável pelo conteúdo (`flags.pushGate: false`).
+ */
+export function pushGateEnabled(): boolean {
+  return contentFlags().pushGate ?? true;
+}

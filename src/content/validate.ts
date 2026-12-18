@@ -23,6 +23,8 @@ export interface GameContent {
     book?: boolean;
     dailyRank?: boolean;
     autostart?: boolean;
+    /** Duelo por turnos contra pessoas só com os avisos ligados (DuelPushGate). Padrão: ligado. */
+    pushGate?: boolean;
   };
   /**
    * Catálogo do Grande Livro do idioma (game/book.ts). Vai só nas partes do Hosting (não no banco
