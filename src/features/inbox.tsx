@@ -21,6 +21,7 @@ import {
   type Challenge,
   type FriendEntry,
   type Gift,
+  type TeamMessage,
 } from "../services/online";
 import { isValidGift } from "../game/gifts";
 import { enableDuelPush } from "../services/push";
@@ -34,12 +35,15 @@ interface Inbox {
   friends: FriendEntry[];
   /** Presentes de amigos ainda fechados (só os válidos), o mais antigo primeiro. */
   gifts: Gift[];
+  /** Mensagens da equipe ainda não fechadas, a mais antiga primeiro. */
+  team: TeamMessage[];
 }
 export const useInbox = create<Inbox>(() => ({
   challenges: [],
   requests: [],
   friends: [],
   gifts: [],
+  team: [],
 }));
 
 /** Desafios ainda válidos (48 h), o mais novo primeiro. */
@@ -67,21 +71,26 @@ export function markFriendsSeen(uids: string[]) {
 export function useInboxCount() {
   const waiting = useInbox(
     (s) =>
-      liveChallenges(s.challenges).length + s.requests.length + s.gifts.length,
+      liveChallenges(s.challenges).length +
+      s.requests.length +
+      s.gifts.length +
+      s.team.length,
   );
   return waiting + useNewFriends().length;
 }
 
 /**
  * Quem já aparece para outros jogadores (está na liga ou já jogou online) acompanha a caixa de
- * entrada; os outros não recebem nada e não precisam abrir conexão.
+ * entrada; os outros não recebem nada e não precisam abrir conexão. Quem mandou uma sugestão também,
+ * para receber a resposta da equipe.
  */
 export const useInboxEnabled = () =>
   usePlayer(
     (s) =>
       onlineAvailable() &&
       (!!(s.player.league || s.player.leagueTier) ||
-        !!s.player.onlineMatches?.length),
+        !!s.player.onlineMatches?.length ||
+        !!s.player.feedbackSent),
   );
 
 /** Observador da caixa de entrada (fica no layout, uma vez só). */
@@ -125,6 +134,12 @@ export function InboxWatcher() {
               }),
             ),
           );
+        if (backend.teamMessages)
+          stops.push(
+            backend.teamMessages(uid, (l) =>
+              put({ team: [...l].sort((a, b) => a.at - b.at) }),
+            ),
+          );
       } catch {
         /* Sem internet: sem novidades. */
       }
@@ -137,6 +152,7 @@ export function InboxWatcher() {
         requests: [],
         friends: [],
         gifts: [],
+        team: [],
       });
     };
   }, [enabled]);

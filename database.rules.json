@@ -126,6 +126,14 @@
         }
       }
     },
+    "teamMessages": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$id": {
+          ".write": "auth != null && auth.uid === $uid && data.exists() && !newData.exists()"
+        }
+      }
+    },
     "gifts": {
       "$to": {
         ".read": "auth != null && auth.uid === $to",

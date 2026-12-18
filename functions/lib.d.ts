@@ -84,3 +84,8 @@ export function sweepAction(
   | { kind: "timeout"; loser: string }
   | { kind: "remind"; notice: Notice };
 export function tokenKey(token: string): string;
+
+/** Título e texto da notificação de uma mensagem da equipe; sem um deles, `null`. */
+export function teamMessageText(
+  value: unknown,
+): { title: string; body: string } | null;

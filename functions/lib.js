@@ -495,6 +495,17 @@ export function broadcastMessage(value, lang) {
 }
 
 /**
+ * Título e texto da notificação de uma mensagem da equipe (`teamMessages/{uid}/{id}`); sem um
+ * deles, `null` (não avisa). O cartão no app mostra o texto inteiro; a notificação corta.
+ */
+export function teamMessageText(value) {
+  const v = value && typeof value === "object" ? value : {};
+  const title = shortText(v.title, 80);
+  const body = shortText(v.body, 200);
+  return title && body ? { title, body } : null;
+}
+
+/**
  * O que a checagem de hora em hora faz com uma sala: encerrar por prazo (quem está na vez perde),
  * encerrar a espera sem ninguém, lembrar quem está na vez (uma vez por jogada) ou nada.
  */

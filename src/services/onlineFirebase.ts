@@ -36,6 +36,8 @@ import {
   type Challenge,
   type FriendEntry,
   type Gift,
+  type TeamMessage,
+  teamMessageOf,
   type JoinResult,
   type OnlineBackend,
 } from "./online";
@@ -426,6 +428,24 @@ export function firebaseBackend(): OnlineBackend {
         (current: unknown) => (current ? null : undefined),
       );
       return result.committed;
+    },
+    teamMessages(who, onList) {
+      return onValue(
+        ref(db, `teamMessages/${who}`),
+        (snap) => {
+          const all = (snap.val() ?? {}) as Record<string, unknown>;
+          onList(
+            Object.entries(all)
+              .map(([id, m]) => teamMessageOf(id, m))
+              .filter((m): m is TeamMessage => !!m),
+          );
+        },
+        () => onList([]),
+      );
+    },
+    async dismissTeamMessage(id) {
+      const me = await uid();
+      await remove(ref(db, `teamMessages/${me}/${id}`));
     },
     async withdraw(code) {
       // Na mesma transação: se o convidado entrou neste instante, a sala fica e a partida começa.
