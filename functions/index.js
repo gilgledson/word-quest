@@ -71,6 +71,7 @@ import {
   challengeIndex,
   friendLinkAction,
   broadcastMessage,
+  teamMessageText,
   messageFor,
   imageFor,
   noticesFor,
@@ -165,7 +166,9 @@ async function send(notice) {
     byLang.set(lang, [...(byLang.get(lang) ?? []), { key, token: v.token }]);
   }
   for (const [lang, list] of byLang) {
-    const { title, body } = messageFor(notice, lang);
+    // Mensagem da equipe: texto livre, igual em todos os aparelhos do jogador.
+    const { title, body } =
+      notice.title && notice.body ? notice : messageFor(notice, lang);
     const res = await getMessaging().sendEachForMulticast({
       tokens: list.map((t) => t.token),
       notification: { title, body },
@@ -362,6 +365,31 @@ export const giftNotice = onValueCreated(
       rival: gift.name?.trim() || "?",
       route: GIFTS_ROUTE,
     });
+  },
+);
+
+/**
+ * Mensagem da equipe para um jogador (ex.: resposta a uma sugestão): o dono grava
+ * `teamMessages/{uid}/{id}` ({ title, body, at }) pelo Firebase CLI; o app mostra no sino e esta
+ * Function avisa os aparelhos do jogador. Texto livre, no idioma que o dono escreveu.
+ */
+export const teamMessageNotice = onValueCreated(
+  { ref: "/teamMessages/{uid}/{id}", instance: INSTANCE },
+  async (event) => {
+    const { uid, id } = event.params;
+    const message = teamMessageText(event.data.val());
+    if (!message) {
+      logger.warn("mensagem da equipe sem título ou texto", { uid, id });
+      return;
+    }
+    const sent = await send({
+      uid,
+      kind: "team",
+      code: `equipe-${id}`,
+      route: "/",
+      ...message,
+    });
+    logger.info("mensagem da equipe avisada", { uid, id, sent });
   },
 );
 

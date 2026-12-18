@@ -5035,3 +5035,44 @@ small.offer-timer svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Mensagem da equipe no painel do sino (TeamMessages.tsx): cartão no topo, texto inteiro. */
+.team-messages {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.team-message {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 2px solid #f4c64d;
+  border-radius: 16px;
+  background: #fff8e3;
+  color: #4a3410;
+}
+.team-message-from {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #b0730a;
+  font-size: 13px;
+  font-weight: 800;
+}
+.team-message h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+.team-message-body {
+  margin: 0;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+.team-message .button {
+  justify-self: end;
+  min-width: 110px;
+}

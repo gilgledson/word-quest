@@ -21,6 +21,8 @@ export const onlineText = texts({
     noNotifications:
       "Nada novo por aqui. Desafios e pedidos de amizade aparecem aqui.",
     seeFriends: "Ver amigos",
+    teamFrom: "Mensagem da equipe WordQuest",
+    teamOk: "Entendi",
     inviteOnly: "Esse desafio é para outro jogador.",
     waitingFor: (n: string) => `Esperando ${n} aceitar`,
     challengeSent: (n: string) =>
@@ -276,6 +278,8 @@ export const onlineText = texts({
     noNotifications:
       "Nothing new here. Challenges and friend requests show up here.",
     seeFriends: "See friends",
+    teamFrom: "Message from the WordQuest team",
+    teamOk: "Got it",
     inviteOnly: "This challenge is for another player.",
     waitingFor: (n: string) => `Waiting for ${n} to accept`,
     challengeSent: (n: string) =>
@@ -516,6 +520,8 @@ export const onlineText = texts({
     noNotifications:
       "Nada nuevo por aquí. Los retos y las solicitudes de amistad aparecen aquí.",
     seeFriends: "Ver amigos",
+    teamFrom: "Mensaje del equipo de WordQuest",
+    teamOk: "Entendido",
     inviteOnly: "Este reto es para otro jugador.",
     waitingFor: (n: string) => `Esperando que ${n} acepte`,
     challengeSent: (n: string) =>

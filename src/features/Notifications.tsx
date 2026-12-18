@@ -7,6 +7,7 @@ import { enableDuelPush, pushState, type PushState } from "../services/push";
 import { onlineText as T } from "../i18n/online";
 import { track } from "../services/telemetry";
 import { GiftList } from "./Gifts";
+import { TeamMessageList } from "./TeamMessages";
 import {
   InboxFace,
   InboxList,
@@ -56,7 +57,10 @@ export function NotificationsPanel({ onClose }: { onClose: () => void }) {
   const fresh = useNewFriends();
   const hasWaiting = useInbox(
     (s) =>
-      s.challenges.length > 0 || s.requests.length > 0 || s.gifts.length > 0,
+      s.challenges.length > 0 ||
+      s.requests.length > 0 ||
+      s.gifts.length > 0 ||
+      s.team.length > 0,
   );
   // Os amigos novos que estavam na tela quando o painel abriu continuam até ele fechar.
   const [accepted] = useState(fresh);
@@ -92,6 +96,7 @@ export function NotificationsPanel({ onClose }: { onClose: () => void }) {
             <X size={20} aria-hidden="true" />
           </button>
         </div>
+        <TeamMessageList />
         <PushOffer />
         <GiftList />
         <InboxList />

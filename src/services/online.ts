@@ -58,6 +58,30 @@ export interface Gift extends GiftContent {
   frame?: string;
   at: number;
 }
+/**
+ * Mensagem da equipe para um jogador (`teamMessages/{eu}/{id}`), gravada pelo dono do jogo pelo
+ * Firebase CLI (ex.: resposta a uma sugestão). Só o jogador lê; fechar apaga.
+ */
+export interface TeamMessage {
+  id: string;
+  title: string;
+  body: string;
+  at: number;
+}
+/**
+ * Mensagem da equipe como veio do banco: título e texto obrigatórios (cortados em 80 e 600
+ * caracteres); sem eles, `null` (não aparece).
+ */
+export function teamMessageOf(id: string, raw: unknown): TeamMessage | null {
+  const v =
+    raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const text = (x: unknown, max: number) =>
+    typeof x === "string" && x.trim() ? x.trim().slice(0, max) : "";
+  const title = text(v.title, 80);
+  const body = text(v.body, 600);
+  if (!title || !body) return null;
+  return { id, title, body, at: typeof v.at === "number" ? v.at : 0 };
+}
 /** Situação da amizade com outro jogador, do ponto de vista de quem pergunta. */
 export type FriendStatus = "friend" | "sent" | "received" | "none";
 
@@ -167,6 +191,10 @@ export interface OnlineBackend {
    * aparelho, por exemplo): aí não se credita de novo.
    */
   claimGift?(id: string): Promise<boolean>;
+  /** Acompanha as mensagens da equipe para `uid`. Devolve como parar. */
+  teamMessages?(uid: string, onList: (list: TeamMessage[]) => void): () => void;
+  /** Fecha (apaga) a mensagem da equipe `id`. */
+  dismissTeamMessage?(id: string): Promise<void>;
 }
 
 let backend: Promise<OnlineBackend> | undefined;
@@ -264,6 +292,20 @@ export function memoryBackend() {
   const tellGifts = (uid: string) =>
     giftWatchers.get(uid)?.forEach((w) => w(copy([...giftBox(uid).values()])));
   let giftSeq = 0;
+  /** Mensagens da equipe (para → id → mensagem), como o banco. */
+  const teamBoxes = new Map<string, Map<string, TeamMessage>>();
+  const teamWatchers = new Map<string, Set<(l: TeamMessage[]) => void>>();
+  const teamBox = (uid: string) => {
+    if (!teamBoxes.has(uid)) teamBoxes.set(uid, new Map());
+    return teamBoxes.get(uid)!;
+  };
+  const tellTeam = (uid: string) =>
+    teamWatchers.get(uid)?.forEach((w) => w(copy([...teamBox(uid).values()])));
+  /** O que o dono grava pelo Firebase CLI. */
+  const sendTeamMessage = (to: string, m: TeamMessage) => {
+    teamBox(to).set(m.id, copy(m));
+    tellTeam(to);
+  };
   const presenceWatchers = new Map<string, Set<(u: string[]) => void>>();
   const chats = new Map<string, Record<string, ChatLine>>();
   const chatWatchers = new Map<
@@ -441,6 +483,17 @@ export function memoryBackend() {
       tellGifts(uid);
       return had;
     },
+    teamMessages(who, onList) {
+      const set = teamWatchers.get(who) ?? new Set();
+      teamWatchers.set(who, set);
+      set.add(onList);
+      queueMicrotask(() => onList(copy([...teamBox(who).values()])));
+      return () => set.delete(onList);
+    },
+    async dismissTeamMessage(id) {
+      teamBox(uid).delete(id);
+      tellTeam(uid);
+    },
     presence(code, who, onOnline) {
       const here = online.get(code) ?? new Set();
       online.set(code, here);
@@ -495,5 +548,6 @@ export function memoryBackend() {
     requests,
     friendships,
     gifts: giftBoxes,
+    sendTeamMessage,
   };
 }
