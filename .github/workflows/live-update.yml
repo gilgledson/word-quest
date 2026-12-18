@@ -6,6 +6,11 @@ name: Atualização ao vivo
 # o segredo do Firebase não fique ao alcance de código vindo de fora.
 on:
   workflow_dispatch:
+    inputs:
+      web_only:
+        description: "Só a versão web (jogar.wordquest.com.br), sem republicar a atualização ao vivo do app"
+        type: boolean
+        default: false
 
 # Uma publicação por vez (a segunda espera a primeira terminar).
 concurrency:
@@ -48,6 +53,7 @@ jobs:
           name: playwright-traces
           path: test-results/
       - name: Restaurar a credencial do Firebase
+        if: ${{ !inputs.web_only }}
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
@@ -61,6 +67,7 @@ jobs:
           chmod 600 "$dir/service-account.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$dir/service-account.json" >> "$GITHUB_ENV"
       - name: Gerar o pacote e publicar
+        if: ${{ !inputs.web_only }}
         run: node scripts/publish-app.mjs --deploy
       - name: Remover a credencial do runner
         if: always()
