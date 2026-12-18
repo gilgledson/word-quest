@@ -74,18 +74,30 @@ test("tutorial do Construtor: arrastar, prévia, rival e fim com o saco vazio", 
     page.getByRole("status", { name: /Saco de letras: 9 de 24/ }),
   ).toBeVisible();
 
+  // tutorial guiado (o balão das Palavras Cruzadas): primeiro a letra do centro, depois a palavra
+  await expect(page.locator(".coach-bubble")).toContainText(
+    "Este é o A do centro",
+  );
+  await page.getByRole("button", { name: "Entendi" }).click();
+  await expect(page.locator(".coach-bubble")).toContainText("0 de 3 letras");
   await drag(page, "C", "3,2");
   await drag(page, "S", "3,4");
   await drag(page, "A", "3,5");
   await expect(page.locator(".wb-preview.ok")).toContainText("CASA");
+  await expect(page.locator(".coach-bubble")).toContainText("+6 pontos");
   await page.getByRole("button", { name: "Confirmar" }).click();
+  await expect(page.locator(".wb-tip")).toContainText("2/4");
 
   // o rival liga AMOR no A do centro
   await expect(page.locator(".wb-last")).toContainText("AMOR", {
     timeout: 8000,
   });
-  // a mão foi reposta e a faixa de informação mudou de altura: espera a tela assentar
+  // a mão foi reposta; o balão mostra as letras do rival antes da segunda palavra
   await expect(page.locator(".wb-rack button")).toHaveCount(7);
+  await expect(page.locator(".coach-bubble")).toContainText(
+    "Use as letras do rival",
+  );
+  await page.getByRole("button", { name: "Entendi" }).click();
   await page.waitForTimeout(400);
   await drag(page, "A", "6,4");
   await drag(page, "T", "6,5");
