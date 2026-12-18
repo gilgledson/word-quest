@@ -797,8 +797,13 @@ export function MatchView({
       </div>
       {s.status === "playing" ? (
         <>
+          {/* Altura fixa (builder.css): o que aparece aqui a cada jogada não muda o tamanho do
+              tabuleiro. A vez e a última jogada do rival dividem a mesma linha. */}
           <section className="selected-word wb-info">
-            <span className="eyebrow">{turnText}</span>
+            <div className="wb-info-head">
+              <span className="eyebrow">{turnText}</span>
+              {mine && lastText && <span className="wb-last">{lastText}</span>}
+            </div>
             {tutorial && (
               <div className="wb-tutorial-box">
                 <p className={`wb-tutorial step-${step}`}>{tutText}</p>
@@ -811,7 +816,6 @@ export function MatchView({
                 </button>
               </div>
             )}
-            {mine && lastText && <p className="wb-last">{lastText}</p>}
             {message ? (
               <p className="wb-preview bad">{message}</p>
             ) : hintBusy ? (
