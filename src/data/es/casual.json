@@ -3671,7 +3671,7 @@
               "clueRow": 3,
               "clueCol": 2,
               "arrow": "right",
-              "dica": "Fruto rojo o verde que da sabor fuerte a las comidas."
+              "dica": "Fruto picante para dar sabor; en el sur le dicen ají."
             },
             {
               "id": "vitamina",
@@ -3726,7 +3726,8 @@
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Fruta amarilla; también banana, guineo o cambur."
             },
             {
               "id": "pan",
@@ -3791,7 +3792,8 @@
               "startCol": 5,
               "clueRow": 1,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "De maíz en México; en España, de huevo y papa."
             },
             {
               "id": "maiz",
@@ -3988,7 +3990,8 @@
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
             }
           ]
         },
@@ -4207,7 +4210,7 @@
               "clueRow": 4,
               "clueCol": 7,
               "arrow": "down",
-              "dica": "Fruto rojo o verde que da sabor fuerte a las comidas."
+              "dica": "Fruto picante para dar sabor; en el sur le dicen ají."
             },
             {
               "id": "sed",
@@ -4305,7 +4308,8 @@
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Tubérculo de puré y de fritas; en España, patata."
             }
           ]
         },
@@ -4522,7 +4526,8 @@
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Semilla tostada; también cacahuate o cacahuete."
             },
             {
               "id": "pure",
@@ -4609,7 +4614,8 @@
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Semilla tostada; también cacahuate o cacahuete."
             }
           ]
         },
@@ -4728,7 +4734,8 @@
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
             },
             {
               "id": "cafe",
@@ -5043,7 +5050,8 @@
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Fruta roja pequeña; en el sur le dicen frutilla."
             },
             {
               "id": "receta",
@@ -5173,7 +5181,8 @@
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Tubérculo de puré y de fritas; en España, patata."
             },
             {
               "id": "salsa",
@@ -5195,7 +5204,8 @@
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Semilla tostada; también cacahuate o cacahuete."
             },
             {
               "id": "caldo",
@@ -5347,7 +5357,8 @@
               "startCol": 0,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Semilla tostada; también cacahuate o cacahuete."
             },
             {
               "id": "sed",
@@ -5390,7 +5401,8 @@
               "startCol": 1,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
             },
             {
               "id": "miga",
@@ -5488,7 +5500,8 @@
               "startCol": 4,
               "clueRow": 2,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Tubérculo de puré y de fritas; en España, patata."
             },
             {
               "id": "camote",
@@ -5499,7 +5512,8 @@
               "startCol": 6,
               "clueRow": 0,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Tubérculo dulce; también batata o boniato."
             },
             {
               "id": "jamon",
@@ -5521,7 +5535,8 @@
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Fruta roja pequeña; en el sur le dicen frutilla."
             },
             {
               "id": "ajo",
@@ -5662,7 +5677,8 @@
               "startCol": 6,
               "clueRow": 1,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
             },
             {
               "id": "limon",
@@ -5803,7 +5819,8 @@
               "startCol": 1,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Semilla tostada; también cacahuate o cacahuete."
             },
             {
               "id": "aceite",
@@ -5836,7 +5853,8 @@
               "startCol": 2,
               "clueRow": 6,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
             },
             {
               "id": "camote",
@@ -5847,7 +5865,8 @@
               "startCol": 6,
               "clueRow": 0,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Tubérculo dulce; también batata o boniato."
             },
             {
               "id": "ajo",
@@ -6097,7 +6116,8 @@
               "startCol": 2,
               "clueRow": 6,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
             },
             {
               "id": "jugo",
@@ -6195,7 +6215,8 @@
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Tubérculo de puré y de fritas; en España, patata."
             },
             {
               "id": "galleta",
@@ -6249,7 +6270,8 @@
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Tubérculo de puré y de fritas; en España, patata."
             },
             {
               "id": "sopa",
@@ -6293,7 +6315,8 @@
               "startCol": 4,
               "clueRow": 7,
               "clueCol": 3,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Semilla tostada; también cacahuate o cacahuete."
             },
             {
               "id": "carne",
@@ -6347,7 +6370,8 @@
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Grano de olla; también poroto, judía o alubia."
             },
             {
               "id": "cafe",
@@ -6369,7 +6393,8 @@
               "startCol": 3,
               "clueRow": 2,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
             },
             {
               "id": "repollo",
@@ -6445,7 +6470,8 @@
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 1,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Grano de olla; también poroto, judía o alubia."
             },
             {
               "id": "canela",
@@ -6511,7 +6537,8 @@
               "startCol": 3,
               "clueRow": 5,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mazorca tierna de maíz; en el sur le dicen choclo."
             },
             {
               "id": "pan",
@@ -6806,7 +6833,8 @@
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Fruta roja pequeña; en el sur le dicen frutilla."
             },
             {
               "id": "batido",
@@ -10498,7 +10526,8 @@
               "startCol": 4,
               "clueRow": 7,
               "clueCol": 3,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Da luz en la lámpara; también bombilla o bombillo."
             },
             {
               "id": "peine",
@@ -11132,7 +11161,8 @@
               "startCol": 0,
               "clueRow": 4,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Da luz en la lámpara; también bombilla o bombillo."
             },
             {
               "id": "cesto",
@@ -11285,7 +11315,8 @@
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Da luz en la lámpara; también bombilla o bombillo."
             },
             {
               "id": "tazon",
@@ -11949,7 +11980,8 @@
               "startCol": 2,
               "clueRow": 6,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Da luz en la lámpara; también bombilla o bombillo."
             }
           ]
         },
@@ -12426,7 +12458,8 @@
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Llave por donde sale el agua; también canilla o caño."
             },
             {
               "id": "regla",
@@ -12579,7 +12612,8 @@
               "startCol": 2,
               "clueRow": 6,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Da luz en la lámpara; también bombilla o bombillo."
             }
           ]
         },
@@ -12851,7 +12885,8 @@
               "startCol": 1,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Llave por donde sale el agua; también canilla o caño."
             },
             {
               "id": "cajon",
@@ -13667,7 +13702,8 @@
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Enfría la comida; también refrigerador o heladera."
             }
           ]
         },
@@ -14154,7 +14190,8 @@
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Lentes que protegen los ojos; también anteojos."
             },
             {
               "id": "rival",
@@ -14285,7 +14322,8 @@
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Lentes que protegen los ojos; también anteojos."
             },
             {
               "id": "salto",
@@ -14613,7 +14651,8 @@
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Lentes que protegen los ojos; también anteojos."
             },
             {
               "id": "liga",
@@ -15049,7 +15088,8 @@
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 1,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Lentes que protegen los ojos; también anteojos."
             },
             {
               "id": "ficha",
@@ -15191,7 +15231,8 @@
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Lentes que protegen los ojos; también anteojos."
             },
             {
               "id": "bate",
@@ -15834,7 +15875,8 @@
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Lentes que protegen los ojos; también anteojos."
             },
             {
               "id": "valla",
@@ -16786,7 +16828,8 @@
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Lentes que protegen los ojos; también anteojos."
             },
             {
               "id": "lanzar",

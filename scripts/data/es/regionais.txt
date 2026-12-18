@@ -1,0 +1,37 @@
+# Palabras de una sola región o con doble sentido en algún país hispanohablante (ver scripts/lib/filtro.mjs).
+# Quedan fuera del sorteo de grillas nuevas, como las de evitar.txt. Las que ya están en fases publicadas
+# se quedan, pero su dica en catalogo.json nombra la otra forma ("en el sur le dicen choclo").
+# Las vulgares de verdad en algún país van a bloqueadas.txt.
+#
+# Comida
+ELOTE       # México; Sudamérica dice choclo
+MANI        # Cono Sur y Caribe; México cacahuate, España cacahuete
+PAPA        # América; España patata
+CAMOTE      # México y Andes; batata o boniato en otros
+FRIJOL      # México y Caribe; poroto en el Cono Sur, judía/alubia en España
+AJI         # Andes y Caribe; México chile
+CHILE       # México; Sudamérica ají
+FRESA       # México, Caribe y España; frutilla en el Cono Sur
+PLATANO     # España y Caribe; banana, guineo o cambur en otros
+TORTILLA    # de maíz en México, de huevo y papa en España
+MANTECA     # grasa de cerdo en España/México, mantequilla en el Río de la Plata
+DURAZNO     # América; España melocotón
+ARVEJA      # América del Sur; España guisante, México chícharo
+AGUACATE    # Cono Sur dice palta
+# Casa y objetos
+FOCO        # México y Andes; bombilla, bombillo o ampolleta en otros
+GRIFO       # España; canilla, llave o caño en América
+NEVERA      # España y Caribe; refrigerador, heladera o refri en otros
+GAFAS       # España; lentes o anteojos en América
+BOLIGRAFO   # España; pluma, lapicera, birome o esfero en América
+# Transporte
+COCHE       # España (en Guatemala, cerdo); carro o auto en América
+CARRO       # América del norte y Caribe; coche o auto en otros
+AUTO        # Cono Sur; coche o carro en otros
+AUTOBUS     # España; camión, guagua, colectivo o micro en América
+CAMION      # en México también es el autobús
+# Doble sentido leve en algún país (no es grosería en el diccionario)
+HUEVO       # México
+CALIENTE    # varios países
+COLA        # trasero en el Río de la Plata y Chile
+PAJARO      # Cuba

@@ -188,7 +188,7 @@
       {
         "id": "elote",
         "clue": "Choclo",
-        "dica": "Mazorca tierna de maíz que se come cocida.",
+        "dica": "Mazorca tierna de maíz; en el sur le dicen choclo.",
         "answer": "ELOTE",
         "direction": "horizontal",
         "startRow": 3,
@@ -1574,7 +1574,7 @@
       {
         "id": "aji",
         "clue": "Chile picante",
-        "dica": "Fruto picante que se usa para dar sabor a las comidas.",
+        "dica": "Fruto picante para dar sabor; en México le dicen chile.",
         "answer": "AJI",
         "direction": "horizontal",
         "startRow": 5,
@@ -2774,7 +2774,7 @@
       {
         "id": "aji",
         "clue": "Chile picante",
-        "dica": "Fruto picante que se usa para dar sabor a las comidas.",
+        "dica": "Fruto picante para dar sabor; en México le dicen chile.",
         "answer": "AJI",
         "direction": "vertical",
         "startRow": 1,
@@ -4118,7 +4118,7 @@
       {
         "id": "mani",
         "clue": "Cacahuate",
-        "dica": "Semilla tostada que se come de botana.",
+        "dica": "Semilla tostada; también cacahuate o cacahuete.",
         "answer": "MANI",
         "direction": "horizontal",
         "startRow": 6,
@@ -6940,7 +6940,7 @@
       {
         "id": "mani",
         "clue": "Cacahuate",
-        "dica": "Semilla tostada que se come de botana.",
+        "dica": "Semilla tostada; también cacahuate o cacahuete.",
         "answer": "MANI",
         "direction": "vertical",
         "startRow": 4,
@@ -8986,7 +8986,7 @@
       {
         "id": "coche",
         "clue": "Automóvil",
-        "dica": "Vehículo de cuatro ruedas para personas.",
+        "dica": "Automóvil de cuatro ruedas; también carro o auto.",
         "answer": "COCHE",
         "direction": "horizontal",
         "startRow": 4,

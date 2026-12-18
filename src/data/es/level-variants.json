@@ -3016,7 +3016,7 @@
       {
         "id": "mani",
         "clue": "Cacahuate",
-        "dica": "Semilla tostada que se come de botana.",
+        "dica": "Semilla tostada; también cacahuate o cacahuete.",
         "answer": "MANI",
         "direction": "horizontal",
         "startRow": 3,
@@ -3172,7 +3172,7 @@
       {
         "id": "papa",
         "clue": "Tubérculo",
-        "dica": "Tubérculo que se come frito, cocido o en puré.",
+        "dica": "Tubérculo de puré y de fritas; en España, patata.",
         "answer": "PAPA",
         "direction": "vertical",
         "startRow": 4,
@@ -5662,7 +5662,7 @@
       {
         "id": "coche",
         "clue": "Automóvil",
-        "dica": "Vehículo de cuatro ruedas para personas.",
+        "dica": "Automóvil de cuatro ruedas; también carro o auto.",
         "answer": "COCHE",
         "direction": "vertical",
         "startRow": 3,
@@ -8778,7 +8778,7 @@
       {
         "id": "manteca",
         "clue": "Grasa de cerdo",
-        "dica": "Grasa blanda de animal usada para cocinar.",
+        "dica": "Grasa de cerdo para cocinar (no la mantequilla).",
         "answer": "MANTECA",
         "direction": "horizontal",
         "startRow": 1,
@@ -10212,7 +10212,7 @@
       {
         "id": "aji",
         "clue": "Chile picante",
-        "dica": "Fruto picante que se usa para dar sabor a las comidas.",
+        "dica": "Fruto picante para dar sabor; en México le dicen chile.",
         "answer": "AJI",
         "direction": "horizontal",
         "startRow": 4,
@@ -10736,7 +10736,7 @@
       {
         "id": "aji",
         "clue": "Chile picante",
-        "dica": "Fruto picante que se usa para dar sabor a las comidas.",
+        "dica": "Fruto picante para dar sabor; en México le dicen chile.",
         "answer": "AJI",
         "direction": "vertical",
         "startRow": 5,
@@ -12182,7 +12182,7 @@
       {
         "id": "manteca",
         "clue": "Grasa de cerdo",
-        "dica": "Grasa blanda de animal usada para cocinar.",
+        "dica": "Grasa de cerdo para cocinar (no la mantequilla).",
         "answer": "MANTECA",
         "direction": "vertical",
         "startRow": 1,
@@ -12658,7 +12658,7 @@
       {
         "id": "gafas",
         "clue": "Lentes de nadar",
-        "dica": "Lentes que protegen los ojos al nadar.",
+        "dica": "Lentes que protegen los ojos; también anteojos.",
         "answer": "GAFAS",
         "direction": "vertical",
         "startRow": 3,
