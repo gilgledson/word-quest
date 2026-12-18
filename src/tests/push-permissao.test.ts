@@ -25,7 +25,8 @@ vi.mock("@capacitor/push-notifications", () => ({
     register: m.register,
   },
 }));
-vi.mock("../services/telemetry", () => ({ track: vi.fn() }));
+const track = vi.hoisted(() => vi.fn());
+vi.mock("../services/telemetry", () => ({ track }));
 
 describe("permissão de avisos no celular", () => {
   beforeEach(() => {
@@ -55,6 +56,27 @@ describe("permissão de avisos no celular", () => {
     // Depois, "Ativar avisos" (ou pedir amizade): a janela aparece.
     await enableDuelPush({ ask: true });
     expect(requestPermissions).toHaveBeenCalledTimes(1);
+    expect(register).toHaveBeenCalled();
+  });
+
+  it("o pedido leva onde aconteceu (criar, entrar, busca, construtor)", async () => {
+    track.mockClear();
+    const { enableDuelPush } = await import("../services/push");
+    await enableDuelPush({ ask: true, from: "busca" });
+    expect(track).toHaveBeenCalledWith("push_permission_asked", {
+      from: "busca",
+    });
+    expect(track).toHaveBeenCalledWith("push_permission", {
+      granted: true,
+      from: "busca",
+    });
+  });
+
+  it("com a permissão já dada, não pede de novo", async () => {
+    perm.receive = "granted";
+    const { enableDuelPush } = await import("../services/push");
+    await enableDuelPush({ ask: true, from: "criar" });
+    expect(requestPermissions).not.toHaveBeenCalled();
     expect(register).toHaveBeenCalled();
   });
 });

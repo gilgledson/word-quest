@@ -40,7 +40,14 @@ let registered: Promise<void> | undefined;
  * Liga os avisos do duelo neste aparelho: com `ask`, pede a permissão se ainda não foi decidida;
  * sem ela, só renova o token de quem já deu a permissão. Uma vez por abertura do jogo.
  */
-export function enableDuelPush({ ask }: { ask: boolean }) {
+export function enableDuelPush({
+  ask,
+  from,
+}: {
+  ask: boolean;
+  /** Onde o pedido aconteceu (medição): criar, entrar, busca, construtor... */
+  from?: string;
+}) {
   if (!pushSupported()) return Promise.resolve();
   if (registered) return registered;
   const run = (async () => {
@@ -48,9 +55,13 @@ export function enableDuelPush({ ask }: { ask: boolean }) {
     let perm = await PushNotifications.checkPermissions();
     if (perm.receive.startsWith("prompt")) {
       if (!ask) throw new Error("sem permissão ainda");
-      track("push_permission_asked");
+      const where: Record<string, string> = from ? { from } : {};
+      track("push_permission_asked", where);
       perm = await PushNotifications.requestPermissions();
-      track("push_permission", { granted: perm.receive === "granted" });
+      track("push_permission", {
+        granted: perm.receive === "granted",
+        ...where,
+      });
     }
     if (perm.receive !== "granted") return;
     await PushNotifications.createChannel({
