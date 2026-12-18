@@ -155,3 +155,8 @@ Todas as grades do Casual em espanhol (src/data/es/casual.json), tema por tema. 
 | casual-oficios-8x8-2 | 8×8     | PLOMERO   | —                 |
 | casual-oficios-8x8-8 | 8×8     | PLOMERO   | —                 |
 | casual-oficios-6x7-3 | 6×7     | MESERO    | —                 |
+
+## O que foi feito (18/12/2026)
+
+- As 57 grades da tabela acima foram trocadas por grades novas do mesmo tema e do mesmo tamanho, sem nenhuma palavra da lista de regionais. O id e o número de cada grade continuam os mesmos.
+- As novas candidatas (CLORO, PENAL, MORETON, COLETA, ESTUCHE, TOSTADA) continuam no Casual: ainda não entraram na lista.
