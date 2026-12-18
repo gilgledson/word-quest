@@ -2791,7 +2791,8 @@
               "startCol": 7,
               "clueRow": 1,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Roedor pequeño de mascota; también cuy o cobayo."
             },
             {
               "id": "melena",
@@ -3314,7 +3315,8 @@
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Crustáceo pequeño que se come; en España, gamba."
             },
             {
               "id": "gallo",
@@ -3797,14 +3799,15 @@
             },
             {
               "id": "maiz",
-              "clue": "Grano del elote",
+              "clue": "Cereal amarillo",
               "answer": "MAIZ",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 3,
               "clueRow": 6,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Cereal de granos amarillos que crece en mazorcas."
             },
             {
               "id": "tomate",
@@ -4049,14 +4052,15 @@
             },
             {
               "id": "tocino",
-              "clue": "Panceta",
+              "clue": "Lonja de cerdo",
               "answer": "TOCINO",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 3,
               "clueRow": 2,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Carne grasosa de cerdo que se fríe en tiras."
             },
             {
               "id": "cafe",
@@ -4089,7 +4093,8 @@
               "startCol": 4,
               "clueRow": 9,
               "clueCol": 3,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Pan dulce frito en forma de anillo; en España, dónut."
             },
             {
               "id": "miel",
@@ -4356,14 +4361,15 @@
             },
             {
               "id": "pure",
-              "clue": "Papa aplastada",
+              "clue": "Tubérculo molido",
               "answer": "PURE",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Comida suave de papa o patata cocida y aplastada."
             },
             {
               "id": "dona",
@@ -4374,7 +4380,8 @@
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Pan dulce frito en forma de anillo; en España, dónut."
             },
             {
               "id": "miga",
@@ -4417,7 +4424,8 @@
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Pan dulce frito en forma de anillo; en España, dónut."
             },
             {
               "id": "avena",
@@ -4454,14 +4462,15 @@
             },
             {
               "id": "pure",
-              "clue": "Papa aplastada",
+              "clue": "Tubérculo molido",
               "answer": "PURE",
               "direction": "horizontal",
               "startRow": 3,
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Comida suave de papa o patata cocida y aplastada."
             }
           ]
         },
@@ -4531,14 +4540,15 @@
             },
             {
               "id": "pure",
-              "clue": "Papa aplastada",
+              "clue": "Tubérculo molido",
               "answer": "PURE",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Comida suave de papa o patata cocida y aplastada."
             }
           ]
         },
@@ -4815,14 +4825,15 @@
             },
             {
               "id": "pure",
-              "clue": "Papa aplastada",
+              "clue": "Tubérculo molido",
               "answer": "PURE",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Comida suave de papa o patata cocida y aplastada."
             },
             {
               "id": "pan",
@@ -4865,7 +4876,8 @@
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Pan dulce frito en forma de anillo; en España, dónut."
             },
             {
               "id": "salsa",
@@ -4945,14 +4957,15 @@
             },
             {
               "id": "pure",
-              "clue": "Papa aplastada",
+              "clue": "Tubérculo molido",
               "answer": "PURE",
               "direction": "horizontal",
               "startRow": 3,
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Comida suave de papa o patata cocida y aplastada."
             },
             {
               "id": "melon",
@@ -5417,14 +5430,15 @@
             },
             {
               "id": "tocino",
-              "clue": "Panceta",
+              "clue": "Lonja de cerdo",
               "answer": "TOCINO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 4,
               "clueRow": 0,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Carne grasosa de cerdo que se fríe en tiras."
             },
             {
               "id": "sabor",
@@ -5568,7 +5582,8 @@
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Postre de fiesta con velitas; también torta o tarta."
             },
             {
               "id": "tarta",
@@ -5594,14 +5609,15 @@
             },
             {
               "id": "pure",
-              "clue": "Papa aplastada",
+              "clue": "Tubérculo molido",
               "answer": "PURE",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Comida suave de papa o patata cocida y aplastada."
             },
             {
               "id": "jamon",
@@ -5616,14 +5632,15 @@
             },
             {
               "id": "maiz",
-              "clue": "Grano del elote",
+              "clue": "Cereal amarillo",
               "answer": "MAIZ",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 0,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Cereal de granos amarillos que crece en mazorcas."
             },
             {
               "id": "leche",
@@ -6193,7 +6210,8 @@
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Postre de fiesta con velitas; también torta o tarta."
             },
             {
               "id": "manzana",
@@ -6504,7 +6522,8 @@
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Helado con palito; también polo o palito helado."
             },
             {
               "id": "limon",
@@ -6757,7 +6776,8 @@
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Pan dulce frito en forma de anillo; en España, dónut."
             }
           ]
         },
@@ -6925,14 +6945,15 @@
             },
             {
               "id": "tocino",
-              "clue": "Panceta",
+              "clue": "Lonja de cerdo",
               "answer": "TOCINO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 6,
               "clueRow": 1,
               "clueCol": 6,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Carne grasosa de cerdo que se fríe en tiras."
             },
             {
               "id": "coco",
@@ -10571,18 +10592,20 @@
               "startCol": 7,
               "clueRow": 0,
               "clueCol": 7,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Aparato que tritura y mezcla; en España, batidora."
             },
             {
               "id": "maceta",
-              "clue": "Tiesto",
+              "clue": "Lleva una planta",
               "answer": "MACETA",
               "direction": "horizontal",
               "startRow": 5,
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Recipiente con tierra para plantas."
             },
             {
               "id": "manta",
@@ -10615,7 +10638,8 @@
               "startCol": 3,
               "clueRow": 1,
               "clueCol": 3,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Recipiente grande donde uno se baña; también bañera."
             }
           ]
         },
@@ -10713,7 +10737,8 @@
               "startCol": 2,
               "clueRow": 7,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Aparato de cocina con fuegos; en otros países, cocina."
             },
             {
               "id": "patio",
@@ -10771,14 +10796,15 @@
             },
             {
               "id": "cuarto",
-              "clue": "Pieza de casa",
+              "clue": "Sala o alcoba",
               "answer": "CUARTO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Espacio con paredes dentro de una casa."
             },
             {
               "id": "cuna",
@@ -10800,7 +10826,8 @@
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Aparato que tritura y mezcla; en España, batidora."
             },
             {
               "id": "caja",
@@ -10891,14 +10918,15 @@
             },
             {
               "id": "maceta",
-              "clue": "Tiesto",
+              "clue": "Lleva una planta",
               "answer": "MACETA",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 2,
               "clueRow": 4,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Recipiente con tierra para plantas."
             },
             {
               "id": "vajilla",
@@ -10975,7 +11003,8 @@
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Recipiente grande donde uno se baña; también bañera."
             }
           ]
         },
@@ -11033,14 +11062,15 @@
             },
             {
               "id": "garaje",
-              "clue": "Para el carro",
+              "clue": "Guarda el vehículo",
               "answer": "GARAJE",
               "direction": "horizontal",
               "startRow": 5,
               "startCol": 2,
               "clueRow": 5,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Lugar cubierto donde se guarda el coche o carro."
             },
             {
               "id": "regadera",
@@ -11051,7 +11081,8 @@
               "startCol": 5,
               "clueRow": 1,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Recipiente con pico agujereado para regar plantas."
             },
             {
               "id": "taza",
@@ -11143,14 +11174,15 @@
             },
             {
               "id": "maceta",
-              "clue": "Tiesto",
+              "clue": "Lleva una planta",
               "answer": "MACETA",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Recipiente con tierra para plantas."
             },
             {
               "id": "foco",
@@ -11210,14 +11242,15 @@
             },
             {
               "id": "fosforo",
-              "clue": "Cerillo",
+              "clue": "Cerilla o cerillo",
               "answer": "FOSFORO",
               "direction": "horizontal",
               "startRow": 9,
               "startCol": 1,
               "clueRow": 9,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Palito que se enciende al frotar; también cerilla o cerillo."
             }
           ]
         },
@@ -11231,14 +11264,15 @@
           "words": [
             {
               "id": "cubo",
-              "clue": "Lleva agua",
+              "clue": "Figura de 6 caras",
               "answer": "CUBO",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Figura geométrica con seis caras cuadradas iguales."
             },
             {
               "id": "copa",
@@ -11393,18 +11427,20 @@
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Recipiente grande donde uno se baña; también bañera."
             },
             {
               "id": "balde",
-              "clue": "Cubeta",
+              "clue": "Lleva agua",
               "answer": "BALDE",
               "direction": "horizontal",
               "startRow": 5,
               "startCol": 1,
               "clueRow": 5,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Recipiente con asa para el agua; también cubeta o cubo."
             },
             {
               "id": "cable",
@@ -11538,14 +11574,15 @@
           "words": [
             {
               "id": "cubo",
-              "clue": "Lleva agua",
+              "clue": "Figura de 6 caras",
               "answer": "CUBO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Figura geométrica con seis caras cuadradas iguales."
             },
             {
               "id": "cojin",
@@ -11701,14 +11738,15 @@
             },
             {
               "id": "cajon",
-              "clue": "Se jala",
+              "clue": "Parte del mueble",
               "answer": "CAJON",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Caja que entra y sale de un mueble."
             },
             {
               "id": "cojin",
@@ -11745,14 +11783,15 @@
             },
             {
               "id": "cubo",
-              "clue": "Lleva agua",
+              "clue": "Figura de 6 caras",
               "answer": "CUBO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 1,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Figura geométrica con seis caras cuadradas iguales."
             }
           ]
         },
@@ -11773,7 +11812,8 @@
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Recipiente grande donde uno se baña; también bañera."
             },
             {
               "id": "plato",
@@ -12158,14 +12198,15 @@
             },
             {
               "id": "cajon",
-              "clue": "Se jala",
+              "clue": "Parte del mueble",
               "answer": "CAJON",
               "direction": "horizontal",
               "startRow": 6,
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Caja que entra y sale de un mueble."
             },
             {
               "id": "cesto",
@@ -12539,14 +12580,15 @@
           "words": [
             {
               "id": "ropero",
-              "clue": "Clóset",
+              "clue": "Armario de ropa",
               "answer": "ROPERO",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 1,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mueble alto donde se cuelga la ropa."
             },
             {
               "id": "olla",
@@ -12682,14 +12724,15 @@
             },
             {
               "id": "ropero",
-              "clue": "Clóset",
+              "clue": "Armario de ropa",
               "answer": "ROPERO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mueble alto donde se cuelga la ropa."
             }
           ]
         },
@@ -12890,25 +12933,27 @@
             },
             {
               "id": "cajon",
-              "clue": "Se jala",
+              "clue": "Parte del mueble",
               "answer": "CAJON",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Caja que entra y sale de un mueble."
             },
             {
               "id": "ropero",
-              "clue": "Clóset",
+              "clue": "Armario de ropa",
               "answer": "ROPERO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mueble alto donde se cuelga la ropa."
             },
             {
               "id": "plato",
@@ -13038,7 +13083,8 @@
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 1,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Alfombra pequeña; en España, también paño de mesa."
             },
             {
               "id": "silla",
@@ -13114,7 +13160,8 @@
               "startCol": 1,
               "clueRow": 6,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mueble con estantes para libros; también estantería."
             },
             {
               "id": "silla",
@@ -13379,14 +13426,15 @@
             },
             {
               "id": "basura",
-              "clue": "Va al tacho",
+              "clue": "Desechos",
               "answer": "BASURA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Desechos y restos que se tiran."
             },
             {
               "id": "llavero",
@@ -13412,14 +13460,15 @@
             },
             {
               "id": "cajon",
-              "clue": "Se jala",
+              "clue": "Parte del mueble",
               "answer": "CAJON",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 2,
               "clueRow": 7,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Caja que entra y sale de un mueble."
             },
             {
               "id": "tetera",
@@ -13640,14 +13689,15 @@
             },
             {
               "id": "balde",
-              "clue": "Cubeta",
+              "clue": "Lleva agua",
               "answer": "BALDE",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Recipiente con asa para el agua; también cubeta o cubo."
             },
             {
               "id": "salon",
@@ -13833,14 +13883,15 @@
             },
             {
               "id": "arco",
-              "clue": "Meta en fútbol",
+              "clue": "Portería, meta",
               "answer": "ARCO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Estructura con red donde se debe meter el balón."
             },
             {
               "id": "casco",
@@ -14534,14 +14585,15 @@
           "words": [
             {
               "id": "arco",
-              "clue": "Meta en fútbol",
+              "clue": "Portería, meta",
               "answer": "ARCO",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Estructura con red donde se debe meter el balón."
             },
             {
               "id": "remo",
@@ -14622,14 +14674,15 @@
             },
             {
               "id": "arco",
-              "clue": "Meta en fútbol",
+              "clue": "Portería, meta",
               "answer": "ARCO",
               "direction": "horizontal",
               "startRow": 2,
               "startCol": 2,
               "clueRow": 2,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Estructura con red donde se debe meter el balón."
             },
             {
               "id": "hoyo",
@@ -14799,14 +14852,15 @@
             },
             {
               "id": "arco",
-              "clue": "Meta en fútbol",
+              "clue": "Portería, meta",
               "answer": "ARCO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Estructura con red donde se debe meter el balón."
             },
             {
               "id": "buzo",
@@ -15498,14 +15552,15 @@
             },
             {
               "id": "arco",
-              "clue": "Meta en fútbol",
+              "clue": "Portería, meta",
               "answer": "ARCO",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Estructura con red donde se debe meter el balón."
             },
             {
               "id": "golf",
@@ -15705,14 +15760,15 @@
             },
             {
               "id": "arco",
-              "clue": "Meta en fútbol",
+              "clue": "Portería, meta",
               "answer": "ARCO",
               "direction": "horizontal",
               "startRow": 3,
               "startCol": 2,
               "clueRow": 3,
               "clueCol": 1,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Estructura con red donde se debe meter el balón."
             },
             {
               "id": "patin",
@@ -15857,14 +15913,15 @@
             },
             {
               "id": "arco",
-              "clue": "Meta en fútbol",
+              "clue": "Portería, meta",
               "answer": "ARCO",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 3,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Estructura con red donde se debe meter el balón."
             },
             {
               "id": "gafas",
@@ -17744,7 +17801,8 @@
               "startCol": 4,
               "clueRow": 3,
               "clueCol": 4,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Tira que se pega sobre una herida; en América, curita."
             },
             {
               "id": "tocar",
@@ -17846,14 +17904,15 @@
             },
             {
               "id": "rizo",
-              "clue": "Pelo enrulado",
+              "clue": "Bucle de pelo",
               "answer": "RIZO",
               "direction": "horizontal",
               "startRow": 0,
               "startCol": 1,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mechón de pelo que forma una curva."
             },
             {
               "id": "ceja",
@@ -18747,14 +18806,15 @@
             },
             {
               "id": "rizo",
-              "clue": "Pelo enrulado",
+              "clue": "Bucle de pelo",
               "answer": "RIZO",
               "direction": "vertical",
               "startRow": 3,
               "startCol": 0,
               "clueRow": 2,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mechón de pelo que forma una curva."
             },
             {
               "id": "puño",
@@ -18910,14 +18970,15 @@
             },
             {
               "id": "rizo",
-              "clue": "Pelo enrulado",
+              "clue": "Bucle de pelo",
               "answer": "RIZO",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 0,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mechón de pelo que forma una curva."
             },
             {
               "id": "arruga",
@@ -19232,7 +19293,8 @@
               "startCol": 1,
               "clueRow": 1,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Tira que se pega sobre una herida; en América, curita."
             },
             {
               "id": "arruga",
@@ -19912,14 +19974,15 @@
             },
             {
               "id": "rizo",
-              "clue": "Pelo enrulado",
+              "clue": "Bucle de pelo",
               "answer": "RIZO",
               "direction": "vertical",
               "startRow": 4,
               "startCol": 1,
               "clueRow": 3,
               "clueCol": 1,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Mechón de pelo que forma una curva."
             },
             {
               "id": "oir",
@@ -20414,14 +20477,15 @@
             },
             {
               "id": "rizo",
-              "clue": "Pelo enrulado",
+              "clue": "Bucle de pelo",
               "answer": "RIZO",
               "direction": "horizontal",
               "startRow": 4,
               "startCol": 4,
               "clueRow": 4,
               "clueCol": 3,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Mechón de pelo que forma una curva."
             },
             {
               "id": "dolor",
@@ -23920,14 +23984,15 @@
             },
             {
               "id": "patrulla",
-              "clue": "Auto policial",
+              "clue": "Vehículo policial",
               "answer": "PATRULLA",
               "direction": "vertical",
               "startRow": 2,
               "startCol": 5,
               "clueRow": 1,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Vehículo con que la policía recorre las calles."
             },
             {
               "id": "zapatero",
@@ -24192,14 +24257,15 @@
           "words": [
             {
               "id": "camionero",
-              "clue": "Maneja camiones",
+              "clue": "Lleva el camión",
               "answer": "CAMIONERO",
               "direction": "vertical",
               "startRow": 1,
               "startCol": 2,
               "clueRow": 0,
               "clueCol": 2,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Persona que conduce un camión de carga."
             },
             {
               "id": "pagar",
@@ -24301,14 +24367,15 @@
           "words": [
             {
               "id": "tractor",
-              "clue": "Auto del campo",
+              "clue": "Vehículo agrícola",
               "answer": "TRACTOR",
               "direction": "horizontal",
               "startRow": 7,
               "startCol": 1,
               "clueRow": 7,
               "clueCol": 0,
-              "arrow": "right"
+              "arrow": "right",
+              "dica": "Vehículo potente que tira de arados en el campo."
             },
             {
               "id": "correo",
@@ -25123,7 +25190,8 @@
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Repara cañerías; en España, fontanero; en Chile, gásfiter."
             },
             {
               "id": "sello",
@@ -25645,7 +25713,8 @@
               "startCol": 5,
               "clueRow": 0,
               "clueCol": 5,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Repara cañerías; en España, fontanero; en Chile, gásfiter."
             },
             {
               "id": "dueño",
@@ -25917,7 +25986,8 @@
               "startCol": 0,
               "clueRow": 0,
               "clueCol": 0,
-              "arrow": "down"
+              "arrow": "down",
+              "dica": "Sirve en el restaurante; también camarero o mozo."
             },
             {
               "id": "obra",

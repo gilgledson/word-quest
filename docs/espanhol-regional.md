@@ -112,3 +112,11 @@ Lugares: "Aventura N" = fase N; "variantes 20.1" = 1ª variante da fase 20; Casu
 | MACETA    | Tiesto          | tiesto = España                         | Casual hogar (3)                                  |
 | ARCO      | Meta en fútbol  | arco = América; portería en España      | Casual deportes (7)                               |
 | CUBO      | Lleva agua      | cubo de agua = España                   | variantes 12.1; Casual hogar (3)                  |
+
+## O que foi feito (18/12/2026)
+
+- As 21 palavras de risco alto e médio que faltavam entraram em `scripts/data/es/regionais.txt`.
+- As pistas regionais da tabela acima foram trocadas no catálogo e em todo o conteúdo, e as regionais que continuam no Casual e na Torre ganharam uma dica com a outra forma.
+- Aventura: as fases 2, 7, 11, 15, 17, 23, 30, 31, 34, 39, 42, 43 e 50 ganharam uma grade padrão nova, sem nenhuma palavra regional. O id, o tamanho e a dificuldade de cada fase continuam os mesmos.
+- Variantes: as 11 que tinham palavra regional saíram. As fases 20, 21, 32 e 42 ficaram só com a grade padrão.
+- Os locais citados nas tabelas acima são os de antes da troca.

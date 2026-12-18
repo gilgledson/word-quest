@@ -35,3 +35,25 @@ HUEVO       # México
 CALIENTE    # varios países
 COLA        # trasero en el Río de la Plata y Chile
 PAJARO      # Cuba
+# Levantamiento del 18/12/2026 (docs/espanhol-regional.md)
+COMAL       # México y Centroamérica
+MESERO      # México, Centroamérica, Colombia; camarero, mozo, garzón en otros
+PALETA      # helado de palito en México; polo, palito, chupete en otros
+TIRITA      # España; curita en América
+CAMARON     # América; gamba en España
+PLOMERO     # América; fontanero en España, gásfiter en Chile y Perú
+LICUADORA   # América; batidora en España
+LIBRERO     # estante en México; vendedor de libros en otros
+ESTUFA      # cocina en México y Colombia; calefactor en otros
+REGADERA    # riega plantas en España; ducha en México
+TAPETE      # alfombra en México; paño de mesa en España
+DONA        # México y Centroamérica; dónut o rosquilla en España
+SOYA        # México, Colombia, Perú; soja en España y Argentina
+TINA        # América; bañera en España
+FOSFORO     # Cono Sur y Andes; cerillo en México, cerilla en España
+COBAYA      # España; cuy o cobayo en América
+BALDE       # Cono Sur y Caribe; cubeta en México, cubo en España
+CANCHA      # América; campo o pista en España
+PASTEL      # tarta en México y España; torta o queque en el sur
+BOLETIN     # de notas en España; boleta o libreta en América
+UPA         # interjección del Cono Sur

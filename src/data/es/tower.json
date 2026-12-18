@@ -8779,14 +8779,15 @@
         },
         {
           "id": "enojar",
-          "clue": "Poner bravo",
+          "clue": "Causar enfado",
           "answer": "ENOJAR",
           "direction": "horizontal",
           "startRow": 5,
           "startCol": 1,
           "clueRow": 5,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Hacer que alguien se moleste o se ponga de mal humor."
         },
         {
           "id": "sonar",
@@ -9907,14 +9908,15 @@
         },
         {
           "id": "llamar",
-          "clue": "Dar un timbrazo",
+          "clue": "Marcar el teléfono",
           "answer": "LLAMAR",
           "direction": "horizontal",
           "startRow": 3,
           "startCol": 1,
           "clueRow": 3,
           "clueCol": 0,
-          "arrow": "right"
+          "arrow": "right",
+          "dica": "Hablar a alguien por teléfono o decir su nombre en voz alta."
         },
         {
           "id": "lava",
