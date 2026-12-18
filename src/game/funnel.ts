@@ -13,7 +13,8 @@ export type Milestone =
   | "first_free_word_started"
   | "first_free_word_completed"
   | "second_duel_started"
-  | "second_day_duel";
+  | "second_day_duel"
+  | "d1_open";
 
 /**
  * Versão da primeira experiência (tutorial + 1ª palavra livre + ajuda). Vai em todos os eventos do
@@ -38,6 +39,7 @@ export const ONBOARDING_EVENTS = new Set([
   "first_free_word_abandoned",
   "second_duel_started",
   "second_day_duel",
+  "d1_open",
   "stuck_nudge_shown",
   "assist_followed",
   "hint_used",
@@ -87,6 +89,39 @@ export const daysSinceFirstPlay = (
   today: string,
 ) =>
   daysSinceFirstDuel({ firstDuelDay: p.firstPlayDay ?? p.firstDuelDay }, today);
+
+/**
+ * D1: o jogador abriu o app no dia seguinte ao da instalação (`firstOpenDay`), antes de jogar.
+ * Devolve os parâmetros do evento `d1_open` quando ele deve ser medido agora, ou `null`.
+ * Só vale para quem instalou depois do campo existir; quem restaurou o progresso de outro aparelho
+ * (primeiro duelo antes do dia da instalação) não conta. Depois do dia 1, não mede mais.
+ */
+export function d1OpenParams(
+  p: {
+    firstOpenDay?: string;
+    firstDuelDay?: string;
+    milestones?: string[];
+  },
+  today: string,
+): Record<string, string | number | boolean> | null {
+  if (!p.firstOpenDay || reached(p, "d1_open")) return null;
+  if (p.firstDuelDay && p.firstDuelDay < p.firstOpenDay) return null;
+  const days = daysSinceFirstDuel({ firstDuelDay: p.firstOpenDay }, today);
+  if (days !== 1) return null;
+  return {
+    played_first_day: reached(p, "first_move"),
+    first_duel_done: reached(p, "first_duel_end"),
+  };
+}
+
+/** Já passou do dia 1 sem medir o D1: não há mais o que medir (para de conferir). */
+export const d1OpenExpired = (
+  p: { firstOpenDay?: string; milestones?: string[] },
+  today: string,
+) =>
+  !!p.firstOpenDay &&
+  !reached(p, "d1_open") &&
+  (daysSinceFirstDuel({ firstDuelDay: p.firstOpenDay }, today) ?? 0) > 1;
 
 /** Nome do modo da partida nos eventos. */
 export const duelMode = (m: {
