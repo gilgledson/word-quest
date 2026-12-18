@@ -216,8 +216,10 @@ export function OnlineLobby() {
         );
     });
   // Sala com tempo ou aposta: o convidado vê as regras antes de entrar.
-  const join = () =>
-    run(async (backend, uid) => {
+  const join = () => {
+    // Entrar numa sala por turnos: pede a permissão de avisos se ainda não foi dada.
+    void enableDuelPush({ ask: true, from: "entrar" }).catch(() => {});
+    return run(async (backend, uid) => {
       const room = await backend.peek(code);
       const member = room && (room.host.uid === uid || room.guest?.uid === uid);
       const rules = room?.rules ?? NO_RULES;
@@ -232,6 +234,7 @@ export function OnlineLobby() {
       }
       await enter(backend, uid);
     });
+  };
   const confirmJoin = () => run((backend, uid) => enter(backend, uid));
   return (
     <>
@@ -593,6 +596,8 @@ export function OnlineSetup() {
     };
   }, [inviteUid]);
   const create = async () => {
+    // Duelo por turnos: sem permissão de avisos, pede já ao criar a sala (o aviso "sua vez" depende dela).
+    void enableDuelPush({ ask: true, from: "criar" }).catch(() => {});
     setBusy(true);
     setError("");
     try {
@@ -1411,6 +1416,8 @@ export function OnlineSearch() {
       return b.withdraw(code);
     };
     track("online_search_start", { lang: clang });
+    // A partida que sair da busca é por turnos: pede a permissão de avisos se ainda não foi dada.
+    void enableDuelPush({ ask: true, from: "busca" }).catch(() => {});
     if (!usePlayer.getState().player.onlineSearched)
       update((p) => ({ ...p, onlineSearched: true }));
     /** Jogar contra o rival do jogo: apaga a própria sala (se ninguém entrou nela) e começa. */

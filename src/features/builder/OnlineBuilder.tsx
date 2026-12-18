@@ -33,6 +33,7 @@ import { builderEnabled } from "../../services/featureFlags";
 import { firebaseUid } from "../../services/firebaseUser";
 import { coinSource } from "../../services/coinFlow";
 import { setUserProperty, track } from "../../services/telemetry";
+import { enableDuelPush } from "../../services/push";
 import {
   actBuilder,
   cancelBuilderGame,
@@ -85,6 +86,8 @@ export function BuilderSearch() {
     void (async () => {
       try {
         track("builder_search", { preset });
+        // Partida do Construtor online é por turnos: pede a permissão de avisos se ainda não foi dada.
+        void enableDuelPush({ ask: true, from: "construtor" }).catch(() => {});
         setUserProperty("builder_player", "sim");
         const found = await findBuilderGame(lang, preset, seatOf(player));
         code = found.code;
