@@ -11,6 +11,7 @@ import {
   langOf,
   lerResposta,
   pedidoIA,
+  SYSTEM,
   slugTema,
 } from "../../functions/temaIA.js";
 import { slugTema as slugApp } from "../game/temaIA";
@@ -241,6 +242,10 @@ describe("Crie seu tema no servidor: pedido à IA", () => {
     expect(p.model).toBe(TEMA_MODEL);
     expect(p.input).toContain("espanhol");
     expect(p.input).toContain("Tema do jogador: Harry Potter");
+    expect(p.input).toContain("América Latina");
+    expect(SYSTEM).toContain("Idioma do jogador (prioridade máxima)");
+    expect(SYSTEM).toContain("TEMPESTADE");
+    expect(pedidoRevisao("Heróis", [], "pt").input).toContain("Brasil");
     expect(p.text.format).toMatchObject({ type: "json_schema", strict: true });
     expect(langOf("xx")).toBe("pt");
   });
