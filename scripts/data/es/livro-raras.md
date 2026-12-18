@@ -1,6 +1,6 @@
 # Grande Livro: Épicas e Lendárias (es)
 
-## lendaria (40)
+## lendaria (49)
 
 | Palavra | Pista | Coleção | Primeira aparição |
 |---|---|---|---|
@@ -44,8 +44,17 @@
 | AJOLOTE | Anfibio mexicano | animals | L47 |
 | NARVAL | Unicornio marino | animals | V47 |
 | ANDAMIO | Armazón de obra | objects | L50 |
+| ARTERIA | Vaso sanguíneo | body | fora das grades |
+| BIT | Unidad digital | science | fora das grades |
+| GEN | Unidad de herencia | science | fora das grades |
+| MARIMBA | Xilófono de madera | culture | fora das grades |
+| OPERA | Obra cantada | culture | fora das grades |
+| PIRUETA | Giro en un pie | sports | fora das grades |
+| SUMO | Grado máximo | feelings | fora das grades |
+| TEA | Antorcha | objects | fora das grades |
+| TORTOLA | Paloma chica | animals | fora das grades |
 
-## epica (66)
+## epica (82)
 
 | Palavra | Pista | Coleção | Primeira aparição |
 |---|---|---|---|
@@ -115,4 +124,20 @@
 | HOZ | Hierro curvo | jobs | L48 |
 | SOLER | Tener hábito | actions | V48 |
 | HIGADO | Víscera de res | body | L50 |
+| AGUDO | Sonido alto | science | fora das grades |
+| ALMA | Espíritu | culture | fora das grades |
+| APUROS | Aprietos | feelings | fora das grades |
+| ATICO | Bajo el tejado | home | fora das grades |
+| AZADA | Cava la tierra | jobs | fora das grades |
+| BOLETIN | Libreta de notas | school | fora das grades |
+| CAUSAR | Provocar | actions | fora das grades |
+| CIGARRA | Canta en verano | animals | fora das grades |
+| COMAL | Disco de barro | home | fora das grades |
+| INGENIO | Chispa creativa | feelings | fora das grades |
+| MONTO | Importe total | jobs | fora das grades |
+| OPACO | Sin brillo | science | fora das grades |
+| PEON | Pieza menor | sports | fora das grades |
+| RACION | Lo que toca | food | fora das grades |
+| ROER | Morder de a poco | actions | fora das grades |
+| VIL | Malvado, ruin | feelings | fora das grades |
 

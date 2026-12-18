@@ -184,6 +184,19 @@ for (const [k, e] of [...eligible].sort(([a], [b]) => a.localeCompare(b))) {
   const s = src.words[k];
   if (s) words[k] = [COLLECTIONS.indexOf(s.c), s.r, e.clue];
 }
+// Palavra que já esteve no livro nunca sai: quem a coletou continua com ela, mesmo que a grade de
+// onde veio tenha sido trocada (ex.: espanhol neutro, 18/12/2026). Fica com a entrada anterior.
+const retired = [];
+for (const [k, w] of Object.entries(previous.words))
+  if (!words[k]) {
+    words[k] = w;
+    retired.push(k);
+  }
+for (const k of Object.keys(words).sort((a, b) => a.localeCompare(b))) {
+  const w = words[k];
+  delete words[k];
+  words[k] = w;
+}
 const present = COLLECTIONS.filter((c, i) =>
   Object.values(words).some((w) => w[0] === i),
 );
@@ -214,7 +227,7 @@ const changed = Object.keys(words).filter(
     (previous.words[k][0] !== words[k][0] ||
       previous.words[k][1] !== words[k][1]),
 );
-const firstOf = (k) => eligible.get(k).first;
+const firstOf = (k) => eligible.get(k)?.first ?? "fora das grades";
 const levelNo = (k) => (/^[LV](\d+)/.exec(firstOf(k)) ?? [])[1];
 const worldNo = (k) => {
   const n = +levelNo(k);
@@ -324,7 +337,10 @@ const raras = [`# Grande Livro: Épicas e Lendárias (${LANG})`, ""];
 for (const i of [4, 3]) {
   const ks = rare(i)
     .filter((k) => words[k][1] === i)
-    .sort((a, b) => eligible.get(a).order - eligible.get(b).order);
+    .sort(
+      (a, b) =>
+        (eligible.get(a)?.order ?? 999) - (eligible.get(b)?.order ?? 999),
+    );
   raras.push(
     `## ${RARITIES[i]} (${ks.length})`,
     "",
