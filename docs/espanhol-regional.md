@@ -51,10 +51,27 @@ Lugares: "Aventura N" = fase N; "variantes 20.1" = 1ª variante da fase 20; Casu
 | BOLETIN   | España (de notas)                                       | boleta (México), libreta (Argentina)                            | Libreta de notas | Aventura 30                                                         | não      |
 | UPA       | Cono Sur (interjección)                                 | ¡arriba!, ¡aúpa! (España)                                       | ¡Arriba!         | Aventura 31                                                         | não      |
 
-## Baixa: se entende em quase todo lugar (0)
+## Baixa: se entende em quase todo lugar (17)
 
-| Palavra | Onde se usa | Outras formas | Pista atual | Onde está | Na lista |
-| ------- | ----------- | ------------- | ----------- | --------- | -------- |
+| Palavra | Onde se usa                                              | Outras formas                   | Pista atual        | Onde está                                                                         | Na lista |
+| ------- | -------------------------------------------------------- | ------------------------------- | ------------------ | --------------------------------------------------------------------------------- | -------- |
+| RAYUELA | Argentina, España                                        | avión (México), tejo (Colombia) | Juego de saltos    | Aventura 26                                                                       | não      |
+| PIÑA    | casi todos                                               | ananá (Río de la Plata)         | Fruta con corona   | Casual alimentos (4)                                                              | não      |
+| YUCA    | casi todos                                               | mandioca (Argentina, Paraguay)  | Raíz blanca        | Casual alimentos (3)                                                              | não      |
+| RES     | América                                                  | ternera (España)                | Carne de vaca      | Aventura 13, 20, 49; variantes 15.1, 34.1; Casual alimentos (3); Torre 7x7 (2)    | não      |
+| RESFRIO | América                                                  | resfriado (España)              | Gripe leve         | Aventura 23; Casual cuerpo (1)                                                    | não      |
+| LAVABO  | España                                                   | lavamanos (América)             | Lavamanos          | variantes 11.1; Casual hogar (2)                                                  | não      |
+| BATIDO  | España, Caribe                                           | licuado (México, Argentina)     | Licuado de leche   | Casual alimentos (1)                                                              | não      |
+| ACA     | América                                                  | aquí (España)                   | Aquí cerca         | Aventura 22, 28, 32, 39; variantes 15.1, 27.1, 28.1, 39.1; Torre 7x7 (2)          | não      |
+| HINCHA  | Sudamérica, España                                       | aficionado (México)             | Fanático           | Casual deportes (2)                                                               | não      |
+| OLE     | España                                                   | —                               | ¡Bravo!            | Aventura 33, 36, 40, 43; variantes 31.1, 31.2, 35.2, 37.1, 38.1, 40.1, 41.2, 43.1 | não      |
+| AJOLOTE | México (animal)                                          | —                               | Anfibio mexicano   | Aventura 47                                                                       | não      |
+| BURRITO | México (comida)                                          | —                               | Tortilla enrollada | Casual alimentos (2)                                                              | não      |
+| TAMAL   | América                                                  | —                               | En hoja de maíz    | variantes 27.2, 41.1                                                              | não      |
+| MATE    | Cono Sur (bebida)                                        | —                               | Té argentino       | Aventura 28, 40                                                                   | não      |
+| BUZO    | buceador; en Chile/Argentina/Perú también buzo deportivo | —                               | Nada en lo hondo   | Casual deportes (2)                                                               | não      |
+| NATA    | España = crema; América = capa de la leche               | —                               | Capa de la leche   | variantes 26.1                                                                    | não      |
+| GUAPOS  | España = bonitos; Caribe = valientes o enojados          | —                               | Bien parecidos     | Torre 7x7 (2)                                                                     | não      |
 
 ## Duplo sentido leve em algum país (8)
 
