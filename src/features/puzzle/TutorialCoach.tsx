@@ -1,4 +1,5 @@
 import {
+  type ReactNode,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -31,6 +32,20 @@ interface Props {
   /** Dedo apertado numa peça: a mãozinha sai do caminho. */
   pressing: boolean;
   onSkip: () => void;
+  /**
+   * Outros modos (Construtor): o que o primeiro passo destaca no lugar da pista, casas já no
+   * tabuleiro que fazem parte da palavra (entram no recorte) e textos próprios dos balões.
+   */
+  introTarget?: string;
+  extraCells?: string[];
+  /** A letra certa já foi escolhida: a mão toca a casa marcada (Construtor: letra e depois casa). */
+  handOnCell?: boolean;
+  copy?: {
+    introTitle?: ReactNode;
+    intro?: ReactNode;
+    wordTitle?: ReactNode;
+    word?: ReactNode;
+  };
 }
 type Geo = {
   w: number;
@@ -73,6 +88,10 @@ export function TutorialCoach({
   animated,
   pressing,
   onSkip,
+  introTarget = ".board .selected-clue",
+  extraCells = [],
+  handOnCell = false,
+  copy,
 }: Props) {
   const confirmStep = guide.complete;
   // Primeiro passo: a pista e as casas, antes de qualquer letra (antes o tutorial já abria pedindo
@@ -92,20 +111,22 @@ export function TutorialCoach({
     if (h) setBubbleH(h);
   }, [confirmStep, clueStep, guide.filled, geo?.w, geo?.h]);
   const measure = useCallback(() => {
-    const cells = guide.cells
-      .map((c) => boxOf(`.board [data-cell="${c.key}"]`))
+    const cells = [...guide.cells.map((c) => c.key), ...extraCells]
+      .map((key) => boxOf(`.board [data-cell="${key}"]`))
       .filter((b): b is Box => !!b);
     setGeo({
       w: window.innerWidth,
       h: window.innerHeight,
       word: unionBox(cells),
-      clue: boxOf(".board .selected-clue"),
+      clue: boxOf(introTarget),
       bank: boxOf(".letter-bank"),
       confirm: boxOf(".confirm-button"),
       next: guide.next && boxOf(`.board [data-cell="${guide.next.key}"]`),
       tile: nextTile && boxOf(`.letter-bank [data-tile="${nextTile.id}"]`),
     });
-  }, [guide.cells, guide.next, nextTile]);
+    // extraCells chega como lista nova a cada render: a chave em texto não remede à toa
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [guide.cells, guide.next, nextTile, introTarget, extraCells.join(" ")]);
   // Mede já e de novo sempre que algo pode ter mudado de lugar: tamanho da tela, rotação, rolagem,
   // grade e banco (inclusive a entrada animada das peças, por isso as medidas atrasadas).
   useLayoutEffect(() => {
@@ -150,13 +171,15 @@ export function TutorialCoach({
     ? undefined
     : confirmStep
       ? geo?.confirm && center(geo.confirm)
-      : geo?.tile && center(geo.tile);
+      : handOnCell
+        ? geo?.next && center(geo.next)
+        : geo?.tile && center(geo.tile);
   const showHand = !pressing && !!tap;
   // A mãozinha some no gesto e volta depois de uma pausa (sem competir com o dedo).
   const [handKey, setHandKey] = useState(0);
   useEffect(() => {
     if (!pressing) setHandKey((k) => k + 1);
-  }, [pressing, guide.filled]);
+  }, [pressing, guide.filled, handOnCell]);
   if (typeof document === "undefined") return null;
   return createPortal(
     <div
@@ -267,11 +290,15 @@ export function TutorialCoach({
       >
         {clueStep ? (
           <>
-            <b>{t.clueTitle}</b>
+            <b>{copy?.introTitle ?? t.clueTitle}</b>
             <p>
-              {t.clueBefore(clue)}
-              <strong>{word}</strong>
-              {t.clueAfter}
+              {copy?.intro ?? (
+                <>
+                  {t.clueBefore(clue)}
+                  <strong>{word}</strong>
+                  {t.clueAfter}
+                </>
+              )}
             </p>
             <button type="button" className="coach-go" onClick={onClueSeen}>
               {t.clueGo}
@@ -292,11 +319,15 @@ export function TutorialCoach({
           </>
         ) : (
           <>
-            <b>{t.firstWord}</b>
+            <b>{copy?.wordTitle ?? t.firstWord}</b>
             <p>
-              {t.dragBefore}
-              <strong>{word}</strong>
-              {t.dragAfter}
+              {copy?.word ?? (
+                <>
+                  {t.dragBefore}
+                  <strong>{word}</strong>
+                  {t.dragAfter}
+                </>
+              )}
             </p>
             <p className="coach-progress">
               {guide.next && (

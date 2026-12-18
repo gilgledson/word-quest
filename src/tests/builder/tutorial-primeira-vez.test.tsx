@@ -70,7 +70,7 @@ describe("tutorial na primeira vez", () => {
     expect(afterTutorial("")).toBe("/");
   });
 
-  it("Pular tutorial marca como feito e leva ao destino", () => {
+  it("Pular (no balão do tutorial) marca como feito e leva ao destino", () => {
     const game = tutorialGame("pt", dict.version);
     usePlayer.setState({
       player: saveGame(
@@ -102,7 +102,8 @@ describe("tutorial na primeira vez", () => {
         </Routes>
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Pular tutorial" }));
+    // o "Pular" fica no balão do tutorial guiado (o mesmo das Palavras Cruzadas)
+    fireEvent.click(screen.getByRole("button", { name: "Pular" }));
     expect(usePlayer.getState().player.builderTutorialDone).toBe(true);
     expect(usePlayer.getState().player.builderGames?.tutorial).toBeUndefined();
     expect(screen.getByTestId("where").textContent).toBe("/construtor");

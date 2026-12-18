@@ -190,11 +190,47 @@
   font-weight: 800;
 }
 
-/* --- informação da vez, prévia e tutorial --- */
-.wb-info {
-  padding-top: 6px;
-  display: grid;
-  gap: 4px;
+/* --- faixa de informações, prévia e tutorial --- */
+/* Uma linha só, de altura FIXA, como na referência (docs/referencias/construtor-partida-celular-e-
+   computador.jpg): "Bolota: SOL +4 | MEL FE | +17 · combo +5". Antes a faixa tinha a vez, a jogada
+   do rival e a prévia em linhas separadas, crescia a cada jogada e encolhia o tabuleiro. Um texto
+   longo (erro, aviso) quebra em no máximo duas linhas menores dentro da mesma altura. */
+.wb-page {
+  --wb-info-h: 40px;
+  --wb-info-font: 13px;
+}
+.app-playing .wb-page .wb-info {
+  height: var(--wb-info-h);
+  min-height: 0;
+  padding: 2px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.wb-info-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--wb-info-font);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #3b2d14;
+}
+/* separador "|" entre as partes: jogada do rival | palavras | pontos */
+.wb-info-line > * + *::before,
+.wb-preview > * + *::before {
+  content: "|";
+  margin: 0 7px;
+  font-weight: 700;
+  color: #c4b27a;
+}
+.wb-turn {
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+  color: #5b6c73;
 }
 /* sem palavra possível: o botão que resolve (Trocar ou Passar) pulsa de leve */
 .wb-tools .wb-nudge:not(:disabled) {
@@ -216,13 +252,35 @@
     animation: none;
   }
 }
-.wb-preview {
+.app-playing .wb-page .wb-preview {
   margin: 0;
-  display: grid;
-  gap: 3px;
-  font-size: 13px;
-  font-weight: 700;
-  min-height: 38px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: inherit;
+  font-weight: 800;
+}
+/* o texto da prévia: uma linha, ou duas menores quando é longo (aviso, erro) */
+.wb-preview > span:last-child {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+/* os pontos não quebram nem somem: quem encolhe (com reticências) é a jogada do rival */
+.wb-preview.ok > span:last-child {
+  display: block;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.wb-preview.idle > span,
+.wb-preview.bad > span:last-child {
+  font-size: 0.92em;
+}
+.wb-preview .wb-words {
+  flex-shrink: 0;
 }
 .wb-preview.idle {
   color: #5f745f;
@@ -235,14 +293,14 @@
 }
 .wb-words {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 4px;
 }
 .wb-words b {
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 1.05em;
   letter-spacing: 0.04em;
 }
 .wb-words b.ok {
@@ -255,10 +313,11 @@
   text-decoration: line-through;
 }
 .wb-last {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  color: #6a3f9e;
+  min-width: 0;
+  flex-shrink: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .wb-tutorial {
   margin: 0 auto;
@@ -270,6 +329,23 @@
   color: #0b3a73;
   font-weight: 800;
   font-size: 14px;
+}
+
+/* Faixa "n/4" do tutorial: a mesma das Palavras Cruzadas, ocupando a linha da faixa fixa. */
+.wb-info .tutorial-tip.wb-tip {
+  position: static;
+  justify-content: center;
+  padding: 3px 8px;
+  white-space: normal;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.wb-info .tutorial-tip.wb-tip span {
+  overflow: visible;
+  text-align: left;
+}
+.wb-info .tutorial-tip.wb-tip button {
+  font-size: 12px;
 }
 
 /* --- mão e ações --- */
@@ -453,9 +529,36 @@
   border-color: #9fcf9f;
 }
 
+/* Celular baixo (360×640): placar e saco de letras mais justos, para sobrar altura para a grade. */
 @media (max-height: 700px) {
   .wb-tools button {
     min-height: 50px;
+  }
+  .app-playing .wb-page .puzzle-status {
+    padding-block: 4px;
+  }
+  .app-playing .wb-page .puzzle-status .puzzle-top h2 {
+    font-size: 16px;
+  }
+  .wb-bag {
+    margin-top: 3px;
+    padding: 1px 8px 1px 4px;
+  }
+  .wb-bag-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .wb-bag-text {
+    font-size: 11px;
+  }
+  .wb-bag-bar {
+    height: 5px;
+  }
+  .wb-bag-count {
+    font-size: 13px;
+  }
+  .wb-page {
+    --wb-info-h: 38px;
   }
 }
 
@@ -577,23 +680,6 @@
   font-style: normal;
   font-weight: 900;
   color: #b8620b;
-}
-
-/* Tutorial: a dica com o "Pular tutorial" logo abaixo. */
-.wb-tutorial-box {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-}
-.wb-tutorial-skip {
-  min-height: 32px;
-  padding: 2px 12px;
-  border-radius: 10px;
-  background: transparent;
-  color: #5b6c73;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: underline;
 }
 
 /* --- Convite do Construtor (home e Casual), no formato do card da Liga --- */
@@ -756,4 +842,55 @@
   line-height: 1.3;
   color: #24456e;
   text-align: center;
+}
+
+/* --- tela larga deitada (computador, tablet deitado): duas colunas --- */
+/* Numa coluna só, a grade ficava limitada pela ALTURA que sobra depois do placar, das mensagens,
+   das letras e dos botões (256 px num notebook 1280×777). Deitada, a grade fica à esquerda com a
+   altura toda e o resto vai para uma coluna à direita. A página tem a largura da grade + coluna,
+   para as duas ficarem juntas no meio da tela. */
+@media (orientation: landscape) and (min-width: 900px),
+  (max-height: 500px) and (min-width: 600px) {
+  /* o cenário ocupa a tela toda; a partida fica no meio (largura da grade + coluna) */
+  .app-playing:has(.wb-page) {
+    max-width: none;
+  }
+  .app-playing .puzzle-page.wb-page {
+    --wb-side: clamp(340px, 34vw, 480px);
+    width: min(100%, calc(100dvh - 72px + 20px + var(--wb-side)));
+    max-width: none;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) var(--wb-side);
+    grid-template-rows: minmax(0, 1fr) auto auto auto auto minmax(0, 1fr);
+    gap: 10px 20px;
+  }
+  .wb-page > .board-card {
+    grid-area: 1 / 1 / 7 / 2;
+  }
+  .wb-page > .puzzle-status {
+    grid-area: 2 / 2;
+  }
+  .wb-page > .wb-info {
+    grid-area: 3 / 2;
+  }
+  .wb-page > .bank-row {
+    grid-area: 4 / 2;
+  }
+  .wb-page > .wb-tools {
+    grid-area: 5 / 2;
+  }
+  .wb-page {
+    --wb-info-h: 56px;
+    --wb-info-font: 16px;
+  }
+  /* como na referência: letras e botões grandes, ocupando a largura da coluna */
+  .app-playing .wb-page .wb-rack button {
+    width: min(60px, calc((var(--wb-side) - 52px) / 7));
+    min-width: 0;
+    height: 60px;
+    font-size: 28px;
+  }
+  .app-playing .wb-page .wb-tools button {
+    min-height: 78px;
+  }
 }

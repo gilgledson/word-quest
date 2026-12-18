@@ -126,3 +126,25 @@ export function tutorialBotMove(
   }
   return out;
 }
+
+/** Palavra guiada da vez (como a das Palavras Cruzadas): as casas novas, com a letra de cada uma. */
+export interface TutorialGuideWord {
+  word: string;
+  cells: { key: string; letter: string }[];
+  /** Casa já no tabuleiro em que a palavra se apoia (o A do centro, depois a última do rival). */
+  anchor: string;
+}
+export function tutorialGuide(
+  lang: BuilderLang,
+  step: number,
+): TutorialGuideWord | null {
+  const sc = SCRIPTS[lang];
+  if (step > 1 && step !== 3) return null;
+  const list = step <= 1 ? sc.first : sc.second;
+  const [, ar, ac] = sc.botMove[sc.botMove.length - 1];
+  return {
+    word: step <= 1 ? sc.words[0] : sc.words[2],
+    cells: list.map(([letter, r, c]) => ({ key: cellKey(r, c), letter })),
+    anchor: step <= 1 ? cellKey(3, 3) : cellKey(ar, ac),
+  };
+}
