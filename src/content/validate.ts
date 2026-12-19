@@ -25,6 +25,14 @@ export interface GameContent {
     autostart?: boolean;
     /** Duelo por turnos contra pessoas só com os avisos ligados (DuelPushGate). Padrão: ligado. */
     pushGate?: boolean;
+    /** Botões "Vincular conta Google" e boas-vindas da web (novas ligações). Padrão: desligado. */
+    googleLink?: boolean;
+    /** "Entrar com Google" para recuperar uma conta já ligada. Padrão: desligado até o lançamento. */
+    googleSignIn?: boolean;
+    /** Sincronização do progresso não econômico (`progress/{uid}`). Padrão: desligado. */
+    cloudSyncProgress?: boolean;
+    /** Login da web pelo proxy `/__/auth` do próprio domínio (só depois do Caddy configurado). */
+    authProxy?: boolean;
   };
   /**
    * Catálogo do Grande Livro do idioma (game/book.ts). Vai só nas partes do Hosting (não no banco

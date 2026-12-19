@@ -104,6 +104,7 @@ import { Deck } from "../components/Deck";
 import { playSfx } from "../services/sound";
 import { buzz } from "../services/haptics";
 import { PlayGamesCard } from "./PlayGamesCard";
+import { AccountCard, AccountWelcome } from "./AccountCard";
 import { DuelCard } from "./DuelCard";
 import { MT } from "../i18n/match";
 import { track } from "../services/telemetry";
@@ -146,6 +147,8 @@ export function Home() {
       <h1 className="sr-only">{wins ? homeT.titleGoing : homeT.titleStart}</h1>
       {/* Versão da loja antiga (sem Appodeal): convite para atualizar, com prêmio. */}
       <UpdateCard />
+      {/* Web: convite (não obrigatório) para salvar o progresso numa conta Google. */}
+      <AccountWelcome />
       {/* Um botão principal por vez: quem ainda não venceu fase começa pela Aventura (o tutorial
           está na fase 1); depois, o duelo online, que é o que o jogo quer popularizar. */}
       {!wins && <WorldCard primary />}
@@ -669,6 +672,7 @@ export function Profile() {
         {tab === "resumo" && (
           <>
             <BookProfileCard />
+            <AccountCard />
             <PlayGamesCard />
             <ProfileStats />
           </>

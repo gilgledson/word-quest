@@ -149,6 +149,7 @@ import { resumeMusic } from "./services/music";
 import { MusicController } from "./components/MusicController";
 import { Toasts } from "./components/ResumeMatchToast";
 import { PlayGamesSync } from "./features/PlayGamesCard";
+import { AccountSync } from "./features/AccountCard";
 import { LeaguePage, LeagueSync } from "./features/League";
 import { DailyRankSync } from "./features/DailyRank";
 import { maybeDailyRankDemo } from "./services/dailyRankDemo";
@@ -303,6 +304,7 @@ function App() {
             <Toasts />
             <MusicController />
             <PlayGamesSync />
+            <AccountSync />
             <LeagueSync />
             <DailyRankSync />
             <ScreenTracker />

@@ -530,3 +530,84 @@
 .profile-dialog .swap-actions .primary {
   flex: 1;
 }
+
+/* Conta vinculada (Perfil → Conta) e boas-vindas da web: cartão creme com borda dourada. */
+.account-card {
+  border-color: #e9c46a;
+}
+.account-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.account-card p {
+  margin: 0 0 10px;
+  color: #45525c;
+}
+.account-card .account-note {
+  font-size: 14px;
+}
+.account-card .account-warn,
+.account-conflict .account-warn {
+  color: #8a4b00;
+  font-weight: 700;
+}
+.account-sync {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.account-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin: 4px 0 12px;
+  border: 2px solid #2f6fd6;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f3a66;
+  font-weight: 800;
+}
+.account-guest,
+.account-signout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  background: #edf3f9;
+  font-weight: 800;
+}
+.account-notice {
+  font-weight: 700;
+}
+.account-notice.linked,
+.account-notice.switched {
+  color: #1d7a3a;
+}
+.account-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.account-compare > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 2px solid #e9c46a;
+  border-radius: 16px;
+  background: #fffcf5;
+  min-width: 0;
+}
+.account-compare b {
+  overflow-wrap: anywhere;
+}

@@ -32,3 +32,17 @@ export function keepAccount(linked, caller) {
   }
   return "linked";
 }
+
+/**
+ * O que o `playLink` faz quando o Play Games do celular já aponta para `linked` e o aparelho está
+ * em `caller` (plano: docs/planos/login-google.md, seção 7):
+ * - "link": grava `playLinks` para o aparelho (não havia ligação, ou já era a mesma conta);
+ * - "conflict": a conta do aparelho tem Google ligado — nunca é trocada nem mesclada pelo Play Games;
+ * - "keep-caller" / "switch": regra de sempre (fica a de maior progresso), só para contas sem Google.
+ * @param {{ linked?: string | null, caller: string, callerHasGoogle: boolean, keep?: () => "linked" | "caller" }} p
+ */
+export function playLinkAction({ linked, caller, callerHasGoogle, keep }) {
+  if (!linked || linked === caller) return "link";
+  if (callerHasGoogle) return "conflict";
+  return keep?.() === "caller" ? "keep-caller" : "switch";
+}

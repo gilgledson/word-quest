@@ -31,6 +31,14 @@ export function firebaseUid(): Promise<string> {
   return me;
 }
 
+/**
+ * A conta do aparelho mudou por fora de `firebaseUid` (entrou noutra conta Google ou saiu): o próximo
+ * pedido usa a conta nova (`uid`) ou, sem conta, cria um visitante.
+ */
+export function resetFirebaseUid(uid: string | undefined) {
+  me = uid ? Promise.resolve(uid) : undefined;
+}
+
 /** Liga desta semana da conta para onde o aparelho passou (para seguir dali). */
 export interface LinkedLeague {
   week: string;
@@ -41,6 +49,8 @@ export interface LinkedLeague {
 interface PlayLinkReply {
   uid: string;
   token?: string;
+  /** O Play Games deste celular é de outro jogador e esta conta tem Google: nada foi trocado. */
+  conflict?: boolean;
   tier?: Tier;
   league?: LinkedLeague | null;
 }
@@ -54,11 +64,14 @@ export interface AccountSwitch {
 
 /**
  * Liga a conta deste aparelho ao jogador do Play Games (`code`: código de servidor do Play Games).
- * Quando a conta que fica é outra, entra nela e devolve a troca; senão, `undefined`.
+ * Quando a conta que fica é outra, entra nela e devolve a troca; `"conflict"` quando o Play Games é
+ * de outro jogador e esta conta não pode ser trocada (tem conta Google ligada: `allowSwitch` falso);
+ * senão, `undefined` (ligada a esta conta).
  */
 export async function linkPlayGames(
   code: string,
-): Promise<AccountSwitch | undefined> {
+  opts: { allowSwitch: boolean } = { allowSwitch: true },
+): Promise<AccountSwitch | "conflict" | undefined> {
   const from = await firebaseUid();
   const app = firebaseApp();
   const call = httpsCallable<{ code: string }, PlayLinkReply>(
@@ -66,7 +79,11 @@ export async function linkPlayGames(
     "playLink",
   );
   const { data } = await call({ code });
+  if (data.conflict) return "conflict";
   if (!data.token || data.uid === from) return undefined;
+  // Conta com Google nunca é trocada pelo Play Games (mesmo que um servidor antigo mande o token):
+  // a troca só acontece pelo fluxo com confirmação (Perfil → Conta).
+  if (!opts.allowSwitch) return "conflict";
   const signed = await signInWithCustomToken(getAuth(app), data.token);
   me = Promise.resolve(signed.user.uid);
   return {

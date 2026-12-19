@@ -19,7 +19,19 @@ jogar.wordquest.com.br {
 		-Server
 	}
 
-	# Rotas do app (/online/CODIGO, /play/…): o que não é arquivo abre o index.html.
-	try_files {path} /index.html
-	file_server
+	# Login com Google (Firebase Auth) pelo próprio domínio: navegadores que bloqueiam armazenamento
+	# de terceiros (Safari, Firefox) não perdem a volta do redirecionamento. Só vale com
+	# `flags.authProxy` ligado no conteúdo (src/services/firebaseApp.ts). Os blocos `handle` são
+	# exclusivos: sem isto o `try_files` abaixo trocaria /__/auth/handler pelo index.html.
+	handle /__/auth/* {
+		reverse_proxy https://wordquest-online.firebaseapp.com {
+			header_up Host wordquest-online.firebaseapp.com
+		}
+	}
+
+	handle {
+		# Rotas do app (/online/CODIGO, /play/…): o que não é arquivo abre o index.html.
+		try_files {path} /index.html
+		file_server
+	}
 }
