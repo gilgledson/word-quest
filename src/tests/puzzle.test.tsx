@@ -72,6 +72,19 @@ function open(coins = initialPlayer.coins, path?: string) {
   });
   mount(path);
 }
+/** Jogador que já venceu fases da Aventura: a troca de letras volta a ser paga. */
+function openVeteran(coins = initialPlayer.coins) {
+  usePlayer.setState({
+    player: {
+      ...structuredClone(initialPlayer),
+      coins,
+      tutorialDone: true,
+      stars: { "vila-2": 1, "vila-3": 1, "vila-4": 1 },
+    },
+    ready: true,
+  });
+  mount();
+}
 const player = () => usePlayer.getState().player;
 const session = (key = "vs:vila-1:medio") => player().sessions[key];
 const rackButtons = () =>
@@ -307,7 +320,7 @@ it("Dica fica mais cara a cada uso (20, 40, 80) e segue a 80 enquanto houver moe
   expect(session().hints).toBe(4);
 });
 it("Trocar mostra o custo total, cobra 10 por peça e mantém o banco", () => {
-  open();
+  openVeteran();
   const [first] = rackLetters();
   fireEvent.click(screen.getByRole("button", { name: "Trocar" }));
   const dialog = screen.getByRole("dialog", { name: "Trocar letras" });
@@ -323,8 +336,33 @@ it("Trocar mostra o custo total, cobra 10 por peça e mantém o banco", () => {
   expect(player().coins).toBe(90);
   expect(rackButtons()).toHaveLength(5);
 });
-it("a troca vai até 3 peças e só uma vez por vez", () => {
+it("novato troca até as 5 letras de graça (uma vez por vez)", () => {
   open();
+  expect(screen.getByRole("button", { name: "Trocar" })).toHaveTextContent(
+    "grátis",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Trocar" }));
+  const dialog = screen.getByRole("dialog", { name: "Trocar letras" });
+  expect(dialog).toHaveTextContent("trocar letras é grátis");
+  expect(dialog).not.toHaveTextContent("Custo:");
+  for (const t of screen.getAllByRole("button", { name: /^Trocar letra / }))
+    fireEvent.click(t);
+  expect(dialog).toHaveTextContent("5/5 selecionadas");
+  fireEvent.click(screen.getByRole("button", { name: "Trocar grátis" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(player().coins).toBe(initialPlayer.coins);
+  expect(rackButtons()).toHaveLength(5);
+  expect(
+    tracked.filter((e) => e.name === "letters_swap").at(-1)?.params,
+  ).toMatchObject({
+    count: 5,
+    cost: "0",
+    free: "sim",
+  });
+  expect(screen.getByRole("button", { name: "Trocar" })).toBeDisabled();
+});
+it("a troca vai até 3 peças e só uma vez por vez", () => {
+  openVeteran();
   fireEvent.click(screen.getByRole("button", { name: "Trocar" }));
   const dialog = screen.getByRole("dialog", { name: "Trocar letras" });
   expect(dialog).toHaveTextContent(

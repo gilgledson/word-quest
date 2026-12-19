@@ -6,6 +6,10 @@ interface Props {
   rack: Tile[];
   selected: string[];
   cost: number;
+  /** Troca grátis (primeiras fases): sem preço nem saldo. */
+  free?: boolean;
+  /** Peças por troca (novato: o banco inteiro). */
+  max?: number;
   /** Moedas do jogador, para mostrar o saldo depois da troca. */
   coins: number;
   /** Existe uma troca possível para a seleção atual. */
@@ -19,6 +23,8 @@ export function SwapDialog({
   rack,
   selected,
   cost,
+  free = false,
+  max = economy.swapMax,
   coins,
   canSwap,
   animated,
@@ -45,12 +51,14 @@ export function SwapDialog({
       >
         <h2>{MT.swapTitle}</h2>
         <p>
-          {MT.swapRules(
-            economy.swapMax,
-            economy.swap
-              .map((_, i) => MT.swapPrice(i + 1, swapPrice(i + 1)))
-              .join(" · "),
-          )}
+          {free
+            ? MT.swapFreeRules(max)
+            : MT.swapRules(
+                economy.swapMax,
+                economy.swap
+                  .map((_, i) => MT.swapPrice(i + 1, swapPrice(i + 1)))
+                  .join(" · "),
+              )}
         </p>
         <div className="swap-tiles">
           {rack.map((t) => (
@@ -65,14 +73,16 @@ export function SwapDialog({
           ))}
         </div>
         <p className="swap-count" aria-live="polite">
-          {MT.selected(selected.length, economy.swapMax)}
+          {MT.selected(selected.length, max)}
         </p>
-        <p className="swap-cost" aria-live="polite">
-          {MT.cost(cost)}
-          <span className={coins < cost ? "short" : ""}>
-            {coins < cost ? MT.short(coins) : MT.after(coins - cost)}
-          </span>
-        </p>
+        {!free && (
+          <p className="swap-cost" aria-live="polite">
+            {MT.cost(cost)}
+            <span className={coins < cost ? "short" : ""}>
+              {coins < cost ? MT.short(coins) : MT.after(coins - cost)}
+            </span>
+          </p>
+        )}
         <div className="swap-actions">
           <button onClick={onCancel}>{MT.cancel}</button>
           <button
@@ -80,7 +90,11 @@ export function SwapDialog({
             disabled={!selected.length || !canSwap}
             onClick={onConfirm}
           >
-            {selected.length ? MT.swapFor(cost) : MT.pickLetters}
+            {!selected.length
+              ? MT.pickLetters
+              : free
+                ? MT.swapFree
+                : MT.swapFor(cost)}
           </button>
         </div>
         {!!selected.length && !canSwap && (

@@ -238,6 +238,9 @@ export interface OnlineDuel {
   chat?: DuelChatProps;
 }
 /** O jogo é um confronto: o oponente vem da fase (ou do sorteio no casual e no diário). */
+/** Fases da Aventura vencidas até as quais trocar letras sai de graça. */
+export const FREE_SWAP_WINS = 3;
+
 export function PuzzlePage() {
   return <Duel setup={useDuelSetup()} />;
 }
@@ -1350,9 +1353,18 @@ export function Duel({
   const revealedCells = effectCells("HINT_REVEALED");
   const hinting = revealedCells.size > 0;
   const rack = session.rack.map((tileId) => session.tiles[tileId]);
-  const swapCost = swapPrice(swapping?.length ?? 0);
+  /**
+   * Troca de letras grátis para quem venceu menos de FREE_SWAP_WINS fases da Aventura (fora do
+   * duelo ao vivo). 19/12/2026: jogador novo travou na fase 1 sem a letra da pista e sem moedas
+   * para trocar, e desistiu.
+   */
+  const freeSwap =
+    !online && levels.filter((l) => player.stars[l.id]).length < FREE_SWAP_WINS;
+  const swapCost = freeSwap ? 0 : swapPrice(swapping?.length ?? 0);
+  /** Novato troca o banco inteiro de uma vez; os demais, até economy.swapMax peças. */
+  const swapMax = freeSwap ? economy.rackMax : economy.swapMax;
   const swapResult = swapping?.length
-    ? engine.swap(session, swapping, word)
+    ? engine.swap(session, swapping, word, swapMax)
     : undefined;
   /** Revanche: na campanha troca de grade (quem perdeu não joga de novo as mesmas palavras). */
   const replay = () => {
@@ -2043,6 +2055,11 @@ export function Duel({
         }),
       );
     commit(swapResult, swapCost);
+    track("letters_swap", {
+      count: swapping.length,
+      cost: String(swapCost),
+      free: freeSwap ? "sim" : "nao",
+    });
     sfx("swap");
     setSwapping(null);
     setMessage(MT.swapped);
@@ -2053,7 +2070,7 @@ export function Duel({
         ? sel
         : sel.includes(tileId)
           ? sel.filter((t) => t !== tileId)
-          : sel.length < economy.swapMax
+          : sel.length < swapMax
             ? [...sel, tileId]
             : sel,
     );
@@ -2450,6 +2467,7 @@ export function Duel({
             flying={tileFlights.flying}
             onInsert={insert}
             swapped={!!session.swapped}
+            swapFree={freeSwap}
             onSwap={() => {
               if (coachOn) return;
               setSwapping([]);
@@ -2553,6 +2571,8 @@ export function Duel({
           rack={rack}
           selected={swapping}
           cost={swapCost}
+          free={freeSwap}
+          max={swapMax}
           coins={player.coins}
           canSwap={!!swapResult}
           animated={prefs.enabled}

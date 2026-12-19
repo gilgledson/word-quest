@@ -185,7 +185,9 @@ describe("Feedback das jogadas", () => {
     const first = screen.getAllByRole("button", { name: /^Trocar letra / })[0];
     fireEvent.click(first);
     fireEvent.click(
-      screen.getByRole("button", { name: /^Trocar por \d+ moedas$/ }),
+      screen.getByRole("button", {
+        name: /^Trocar (por \d+ moedas|grátis)$/,
+      }),
     );
     expect(document.querySelectorAll(".fx-swap-out").length).toBe(1);
     advance(800);

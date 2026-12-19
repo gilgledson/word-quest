@@ -22,6 +22,8 @@ interface Props {
   pulse: number;
   /** Já trocou letras nesta vez (só uma troca por vez). */
   swapped: boolean;
+  /** Troca grátis (primeiras fases): o botão mostra "grátis" no lugar do preço. */
+  swapFree?: boolean;
   hinting: boolean;
   /** Peças em voo (da grade para o banco ou o contrário): ficam invisíveis até a letra chegar. */
   flying?: ReadonlySet<string>;
@@ -73,6 +75,7 @@ export function TurnControls({
   pulse,
   hinting,
   swapped,
+  swapFree = false,
   flying,
   onInsert,
   onSwap,
@@ -172,7 +175,13 @@ export function TurnControls({
         >
           <Shuffle />
           {MT.swap}{" "}
-          <span>{swapped ? MT.onePerTurn : `${economy.swap[0]} ◉`}</span>
+          <span>
+            {swapped
+              ? MT.onePerTurn
+              : swapFree
+                ? MT.free
+                : `${economy.swap[0]} ◉`}
+          </span>
         </button>
         <motion.button
           className={`confirm-button ${hasPending ? "" : "is-pass"}`}
