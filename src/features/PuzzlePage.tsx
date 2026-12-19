@@ -1966,7 +1966,8 @@ export function Duel({
         sfx("error");
         const params = {
           ...sourceParam,
-          cost,
+          // Em texto: as dimensões do GA4 com parâmetro numérico chegavam vazias (19/12/2026).
+          cost: String(cost),
           coins: fresh.coins,
           mode,
           ...(campaign && puzzle ? { level_number: puzzle.number } : {}),

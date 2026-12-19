@@ -53,6 +53,7 @@ const CLARITY_EVENTS = new Set([
   "hint_no_coins",
   "hint_no_coins_video",
   "hint_no_coins_close",
+  "hint_no_coins_novideo",
   // Funil de compra: a janela da Play não aparece na gravação, então estes marcos dizem onde filtrar.
   "coins_packs_open",
   "coins_purchase_start",
