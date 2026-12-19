@@ -16,7 +16,8 @@ import java.util.Map;
  * a chave fica no painel do Appodeal). Servem para comparar a qualidade dos jogadores de cada
  * campanha no AppsFlyer:
  * - tutorial concluído (`af_tutorial_completion`, o evento padrão do AppsFlyer);
- * - jogador fiel: terminou um duelo em outro dia (`second_day_duel`, o mesmo nome do Google Ads e da Meta).
+ * - D1: abriu o app no dia seguinte ao da instalação (`d1_open`);
+ * - jogador fiel: voltou em outro dia (`second_day_duel`, o mesmo nome do Google Ads e da Meta).
  *
  * Vai só ao AppsFlyer ({@link AppodealServices#APPSFLYER}): a Meta já recebe esses marcos direto pelo
  * {@link MetaEvents}, e o Firebase pelo {@link TelemetryPlugin}; mandar a todos contaria duas vezes.
@@ -39,6 +40,8 @@ final class AppsFlyerEvents {
         return "af_tutorial_completion";
       case "second_day_duel":
         return "second_day_duel";
+      case "d1_open":
+        return "d1_open";
       default:
         return null;
     }

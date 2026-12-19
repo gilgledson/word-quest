@@ -16,7 +16,8 @@ import java.util.List;
  * Eventos para a Meta (campanhas no Meta Ads e o teste do Appodeal Accelerator). Instalação e
  * abertura do app a própria Meta mede; aqui vão só os marcos que servem de meta de campanha:
  * - tutorial concluído (evento padrão "Concluiu o tutorial");
- * - jogador fiel: terminou um duelo em outro dia (`second_day_duel`, o mesmo evento do Google Ads);
+ * - D1: abriu o app no dia seguinte ao da instalação (`d1_open`);
+ * - jogador fiel: voltou em outro dia (`second_day_duel`, o mesmo evento do Google Ads);
  * - compras pela Play, com valor e moeda (pacote de moedas, "Sem anúncios", Plus ou teste grátis).
  *
  * Nada sai sem o id do app da Meta (res/values/strings.xml) nem no build de teste (.teste), em que
@@ -33,6 +34,8 @@ final class MetaEvents {
         return AppEventsConstants.EVENT_NAME_COMPLETED_TUTORIAL;
       case "second_day_duel":
         return "second_day_duel";
+      case "d1_open":
+        return "d1_open";
       default:
         return null;
     }

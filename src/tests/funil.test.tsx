@@ -13,6 +13,7 @@ import { opponentFor } from "../game/opponents";
 import { PuzzleEngine } from "../game/crossword-engine";
 import {
   daysSinceFirstDuel,
+  daysSinceFirstPlay,
   duelMode,
   reached,
   withMilestone,
@@ -254,6 +255,62 @@ describe("funil da primeira experiência", () => {
     });
     expect(reached(usePlayer.getState().player, "second_day_duel")).toBe(true);
     expect(usePlayer.getState().player.firstDuelDay).toBe("2026-01-01");
+  });
+
+  /** Abre a fase 2 e confirma uma jogada de uma letra. */
+  function oneMove(patch: Partial<Player> = {}) {
+    vi.useFakeTimers();
+    open(2, patch);
+    fireEvent.click(
+      screen.queryAllByRole("button", { name: /^Inserir letra/ })[0],
+    );
+    act(() => {
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: /^(Confirmar \d+ letras?|Passar a vez)$/,
+        }),
+      );
+    });
+  }
+
+  it("a primeira jogada anota o dia de jogo e ainda não conta como volta", () => {
+    oneMove();
+    expect(events("second_day_duel")).toEqual([]);
+    expect(usePlayer.getState().player.firstPlayDay).toBe(today());
+  });
+
+  it("jogada em outro dia mede second_day_duel (trigger move), uma vez só", () => {
+    oneMove({ firstPlayDay: "2026-01-01", milestones: ["first_move"] });
+    expect(events("second_day_duel")).toHaveLength(1);
+    expect(events("second_day_duel")[0].params).toMatchObject({
+      mode: "aventura",
+      trigger: "move",
+    });
+    cleanup();
+    tracked.length = 0;
+    oneMove({ ...usePlayer.getState().player });
+    expect(events("second_day_duel")).toEqual([]);
+  });
+
+  it("quem só tem o dia do primeiro duelo (antes do campo novo) volta pela jogada", () => {
+    oneMove({ firstDuelDay: "2026-01-01", milestones: ["first_move"] });
+    expect(events("second_day_duel")[0].params).toMatchObject({
+      trigger: "move",
+    });
+    expect(usePlayer.getState().player.firstPlayDay).toBeUndefined();
+  });
+
+  it("daysSinceFirstPlay usa o dia da primeira jogada e, sem ele, o do primeiro duelo", () => {
+    expect(
+      daysSinceFirstPlay(
+        { firstPlayDay: "2026-12-08", firstDuelDay: "2026-12-01" },
+        "2026-12-09",
+      ),
+    ).toBe(1);
+    expect(
+      daysSinceFirstPlay({ firstDuelDay: "2026-12-01" }, "2026-12-09"),
+    ).toBe(8);
+    expect(daysSinceFirstPlay({}, "2026-12-09")).toBeUndefined();
   });
 
   it("daysSinceFirstDuel: sem primeiro dia ou no mesmo dia não há volta", () => {

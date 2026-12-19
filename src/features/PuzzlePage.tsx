@@ -69,7 +69,7 @@ import { ItemsDialog } from "./puzzle/ItemsDialog";
 import { NoCoinsSheet } from "./puzzle/NoCoinsSheet";
 import { askReviewIfGood } from "../services/review";
 import {
-  daysSinceFirstDuel,
+  daysSinceFirstPlay,
   duelMode,
   reached,
   withMilestone,
@@ -671,12 +671,16 @@ export function Duel({
         score_rival: ai,
         duration_s: Math.round((Date.now() - levelOpened.current) / 1000),
       });
-      // Jogador fiel: terminou um duelo em outro dia que não o do primeiro (uma vez só por jogador).
+      // Jogador que voltou (uma vez só): também conta ao terminar um duelo em outro dia.
       const day = today();
-      const back = daysSinceFirstDuel(usePlayer.getState().player, day);
-      if (back) reach("second_day_duel", { mode, days_since_first: back });
-      else
-        update((pl) => (pl.firstDuelDay ? pl : { ...pl, firstDuelDay: day }));
+      const back = daysSinceFirstPlay(usePlayer.getState().player, day);
+      if (back)
+        reach("second_day_duel", {
+          mode,
+          days_since_first: back,
+          trigger: "duel_end",
+        });
+      update((pl) => (pl.firstDuelDay ? pl : { ...pl, firstDuelDay: day }));
       // Derrota vira marco no Clarity: as gravações de quem perdeu (e talvez desistiu depois).
       if (p < ai) clarityEvent("derrota");
       track("duel_end", {
@@ -1818,13 +1822,28 @@ export function Duel({
         });
       }
     }
-    if (!r.passed)
+    if (!r.passed) {
       reach("first_move", {
         mode,
         correct: fresh.length,
         wrong: r.wrongCells.length,
         tutorial: inTutorial,
       });
+      // Jogador que voltou: a primeira jogada feita em outro dia que não o da primeira (uma vez só).
+      const now = usePlayer.getState().player;
+      if (!reached(now, "second_day_duel")) {
+        const day = today();
+        const back = daysSinceFirstPlay(now, day);
+        if (back)
+          reach("second_day_duel", {
+            mode,
+            days_since_first: back,
+            trigger: "move",
+          });
+        else if (!now.firstPlayDay && !now.firstDuelDay)
+          update((pl) => (pl.firstPlayDay ? pl : { ...pl, firstPlayDay: day }));
+      }
+    }
     if (closed.length)
       reach("first_word", {
         mode,

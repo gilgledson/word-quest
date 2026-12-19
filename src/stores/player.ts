@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { initialPlayer, repository, type Player } from "../services/repository";
 import { defaultOpponent, opponentById } from "../game/opponents";
-import { levels } from "../data/catalog";
+import { levels, today } from "../data/catalog";
 import { gameText } from "../i18n/game";
 import { normalizeStarterHints } from "../game/starterHints";
 import { normalizeAssistStart } from "../features/puzzle/assistanceConfig";
@@ -34,6 +34,8 @@ export const usePlayer = create<Store>((set) => ({
             // O tour de apresentação também só vale para quem ainda não fez o tutorial.
             tourDone: saved ? (saved.tourDone ?? true) : false,
             tipsSeen: saved?.tipsSeen ?? [],
+            // Dia da instalação (base do d1_open): só para quem abre o app pela primeira vez.
+            firstOpenDay: saved ? saved.firstOpenDay : today(),
             // Quem já tinha fases vencidas ganha, como descobertas, as palavras dessas fases.
             wordsFound:
               saved?.wordsFound ??
