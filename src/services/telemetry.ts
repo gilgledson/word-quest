@@ -70,13 +70,35 @@ const CLARITY_EVENTS = new Set([
 ]);
 
 /**
+ * Parâmetros usados como dimensão personalizada no GA4 que o jogo envia como número. No app Android,
+ * dimensão com valor numérico chega "(not set)" nos relatórios (19/12/2026: "Número da fase" vazio em
+ * ~9.300 eventos desde 26/11), então estes vão como texto. Métricas personalizadas (coins, wait_s,
+ * score...) continuam numéricas, para poderem ser somadas.
+ */
+export const DIMENSION_PARAMS = new Set([
+  "level_number",
+  "stars",
+  "size",
+  "has_video",
+  "cost",
+]);
+
+/** Converte para texto os parâmetros de dimensão que vierem como número. */
+export function dimensionsAsText(params: Params): Params {
+  const out: Params = { ...params };
+  for (const key of DIMENSION_PARAMS)
+    if (typeof out[key] === "number") out[key] = String(out[key]);
+  return out;
+}
+
+/**
  * Registra um evento do jogo. Falha de rede ou de plugin nunca chega ao jogador. Todo evento leva o
  * idioma do jogo (`lang`: pt ou en), para comparar o funil de cada público.
  */
 export function track(name: string, eventParams: Params = {}) {
   if (CLARITY_EVENTS.has(name)) clarityEvent(name);
   const params: Params = {
-    ...eventParams,
+    ...dimensionsAsText(eventParams),
     lang: lang(),
     ...(ONBOARDING_EVENTS.has(name)
       ? { tutorial_version: ONBOARDING_VERSION }

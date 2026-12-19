@@ -40,3 +40,28 @@ describe("medição de uso", () => {
     expect(() => reportError("texto solto")).not.toThrow();
   });
 });
+
+describe("dimensões do GA4 em texto", () => {
+  it("número da fase, estrelas e tamanho vão como texto; métricas continuam número", async () => {
+    const { dimensionsAsText } = await import("../services/telemetry");
+    expect(
+      dimensionsAsText({
+        level_number: 12,
+        stars: 4,
+        size: 7,
+        has_video: "sim",
+        coins: 100,
+        wait_s: 3,
+        mode: "aventura",
+      }),
+    ).toEqual({
+      level_number: "12",
+      stars: "4",
+      size: "7",
+      has_video: "sim",
+      coins: 100,
+      wait_s: 3,
+      mode: "aventura",
+    });
+  });
+});
