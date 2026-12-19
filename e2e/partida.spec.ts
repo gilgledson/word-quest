@@ -136,14 +136,18 @@ test("troca de letras abre e fecha; a grade cabe na tela", async ({ page }) => {
   await page.getByRole("button", { name: "Trocar", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Trocar letras" });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("0/3 selecionadas");
+  // Novato (menos de 3 fases vencidas): troca grátis de até as 5 letras.
+  await expect(dialog).toContainText("trocar letras é grátis");
+  await expect(dialog).toContainText("0/5 selecionadas");
   await dialog
     .getByRole("button", { name: /Trocar letra/ })
     .first()
     .click();
-  await expect(dialog).toContainText("1/3 selecionadas");
-  await expect(dialog).toContainText("Custo: 10 moedas");
-  await expect(dialog).toContainText("Saldo depois: 90");
+  await expect(dialog).toContainText("1/5 selecionadas");
+  await expect(dialog).not.toContainText("Custo:");
+  await expect(
+    dialog.getByRole("button", { name: "Trocar grátis" }),
+  ).toBeEnabled();
   await dialog.getByRole("button", { name: "Cancelar" }).click();
   await expect(dialog).toBeHidden();
 
