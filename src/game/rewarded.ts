@@ -13,7 +13,7 @@ export const VIDEO_HINTS = 5;
 
 export const REWARDED = {
   /** Moedas por vídeo na loja. */
-  coins: 50,
+  coins: 150,
   /** Vídeos premiados por dia (loja e fim do duelo, somados). */
   maxPerDay: 5,
 } as const;
