@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BottomSheet } from "../../components/BottomSheet";
 import {
   RewardedButton,
@@ -42,9 +42,25 @@ export function NoCoinsSheet({
   const { ready, busy } = useRewarded();
   const left = usePlayer((s) => videosLeft(s.player.rewarded, today()));
   const video = !online && (busy || canOffer(ready, left));
+  /**
+   * Sem o botão do vídeo, por quê (19/12/2026: o GA4 não separava "não quis o vídeo" de "não tinha
+   * vídeo"; os parâmetros numéricos chegavam vazios nas dimensões, então vão como texto).
+   */
+  const noVideo = online ? "duelo_ao_vivo" : left <= 0 ? "limite" : "sem_video";
+  // Um evento próprio quando o aviso abre sem vídeo: aparece na lista de eventos sem depender de dimensão.
+  useEffect(() => {
+    if (!video) track("hint_no_coins_novideo", { ...params, reason: noVideo });
+    // Só na abertura do aviso.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Fechar sem ver o vídeo: o X, tocar fora ou voltar.
   const close = (via: "fechar") => {
-    track("hint_no_coins_close", { ...params, via, has_video: video ? 1 : 0 });
+    track("hint_no_coins_close", {
+      ...params,
+      via,
+      has_video: video ? "sim" : "nao",
+      ...(video ? {} : { reason: noVideo }),
+    });
     onClose();
   };
   return (

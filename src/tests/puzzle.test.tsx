@@ -377,6 +377,13 @@ it("sem moedas para a dica: abre o aviso com quanto falta, não cobra e fecha no
   expect(session()).toBeUndefined();
   expect(screen.queryByRole("link", { name: /loja/i })).toBeNull();
   expect(screen.queryByRole("button", { name: "Agora não" })).toBeNull();
+  // Preço em texto e o evento próprio do aviso sem vídeo.
+  expect(tracked.find((e) => e.name === "hint_no_coins")?.params.cost).toEqual(
+    expect.any(String),
+  );
+  expect(
+    tracked.find((e) => e.name === "hint_no_coins_novideo")?.params,
+  ).toMatchObject({ reason: "sem_video" });
   tracked.length = 0;
   fireEvent.click(screen.getByRole("button", { name: "Fechar" }));
   expect(
@@ -384,7 +391,12 @@ it("sem moedas para a dica: abre o aviso com quanto falta, não cobra e fecha no
   ).toBeNull();
   expect(
     tracked.find((e) => e.name === "hint_no_coins_close")?.params,
-  ).toMatchObject({ via: "fechar", coins: 5, has_video: 0 });
+  ).toMatchObject({
+    via: "fechar",
+    coins: 5,
+    has_video: "nao",
+    reason: "sem_video",
+  });
 });
 it("sem moedas: o vídeo do aviso dá 5 dicas, a 1ª entra sozinha e as outras saem grátis", async () => {
   localStorage.setItem(DEV_FLAG_KEY, "1");
