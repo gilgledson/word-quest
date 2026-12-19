@@ -111,11 +111,11 @@ afterEach(() => {
 const flagOff = () => vi.stubEnv("VITE_REWARDED_ADS", "0");
 
 describe("Regra do vídeo premiado", () => {
-  it("50 moedas por vídeo e até 5 por dia", () => {
-    expect(REWARDED).toEqual({ coins: 50, maxPerDay: 5 });
+  it("150 moedas por vídeo e até 5 por dia", () => {
+    expect(REWARDED).toEqual({ coins: 150, maxPerDay: 5 });
     let p = base(10);
     for (let i = 0; i < 5; i++) p = creditVideo(p, D1);
-    expect(p.coins).toBe(10 + 5 * 50);
+    expect(p.coins).toBe(10 + 5 * 150);
     expect(videosLeft(p.rewarded, D1)).toBe(0);
     // O sexto do dia não paga nem conta.
     expect(creditVideo(p, D1)).toBe(p);
@@ -126,7 +126,7 @@ describe("Regra do vídeo premiado", () => {
     expect(videosLeft(p.rewarded, D2)).toBe(5);
     p = creditVideo(p, D2);
     expect(p.rewarded).toEqual({ date: D2, count: 1 });
-    expect(p.coins).toBe(6 * 50);
+    expect(p.coins).toBe(6 * 150);
   });
   it("moedas inválidas não creditam", () => {
     const p = base(5);
@@ -483,7 +483,7 @@ describe("Botões na loja", () => {
     setAdDriver(fakeDriver());
     usePlayer.setState({ player: base(100) });
     renderShop();
-    await screen.findByRole("button", { name: /Assistir vídeo: \+50/ });
+    await screen.findByRole("button", { name: /Assistir vídeo: \+150/ });
     expect(
       screen.getByRole("heading", { name: "Moedas grátis" }),
     ).toBeVisible();
@@ -495,7 +495,7 @@ describe("Botões na loja", () => {
     setAdDriver(fakeDriver({ earned: true }));
     renderShop();
     const watch = await screen.findByRole("button", {
-      name: /Assistir vídeo: \+50/,
+      name: /Assistir vídeo: \+150/,
     });
     expect(screen.getByRole("heading", { name: "Sem moedas?" })).toBeVisible();
     // Um botão só (nada de linha a mais em cada item).
@@ -506,12 +506,12 @@ describe("Botões na loja", () => {
     await act(async () => {
       fireEvent.click(watch);
     });
-    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(50));
+    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(150));
     expect(events("rewarded_earned")[0].params).toEqual({
       place: "shop_short",
-      coins: 50,
+      coins: 150,
     });
-    expect(screen.getByText(/\+50 moedas! Obrigado/)).toBeInTheDocument();
+    expect(screen.getByText(/\+150 moedas! Obrigado/)).toBeInTheDocument();
     expect(await screen.findByText(/restam 4 hoje/)).toBeInTheDocument();
   });
   it("some quando o limite do dia acaba", async () => {
@@ -562,7 +562,7 @@ describe.skip("Banner do vídeo na tela inicial (quando cabe)", () => {
     setAdDriver(fakeDriver({ earned: true }));
     const { container } = renderHome();
     const watch = await screen.findByRole("button", {
-      name: /Assistir vídeo: \+50/,
+      name: /Assistir vídeo: \+150/,
     });
     expect(watch).toHaveTextContent("Assistir");
     expect(container.querySelector(".home-video-card.measuring")).toBeNull();
@@ -571,8 +571,8 @@ describe.skip("Banner do vídeo na tela inicial (quando cabe)", () => {
     await act(async () => {
       fireEvent.click(watch);
     });
-    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(50));
-    expect(await screen.findByRole("status")).toHaveTextContent("+50 moedas!");
+    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(150));
+    expect(await screen.findByRole("status")).toHaveTextContent("+150 moedas!");
   });
   it("enquanto o vídeo carrega, o banner aparece em shimmer no lugar dele", async () => {
     fakeLayout(560);
@@ -594,7 +594,7 @@ describe.skip("Banner do vídeo na tela inicial (quando cabe)", () => {
     expect(container.querySelector(".home-video-fab")).toBeNull();
     await act(async () => loaded(true));
     expect(
-      await screen.findByRole("button", { name: /Assistir vídeo: \+50/ }),
+      await screen.findByRole("button", { name: /Assistir vídeo: \+150/ }),
     ).toBeInTheDocument();
     expect(
       container.querySelector(".home-video-card.video-loading"),
@@ -644,7 +644,7 @@ describe.skip("Banner do vídeo na tela inicial (quando cabe)", () => {
       await act(async () => loaded(true));
       expect(league).not.toHaveAttribute("aria-busy");
       expect(
-        await screen.findByRole("button", { name: /Assistir vídeo: \+50/ }),
+        await screen.findByRole("button", { name: /Assistir vídeo: \+150/ }),
       ).toBeInTheDocument();
     } finally {
       setLeagueBackend(undefined);
@@ -682,7 +682,7 @@ describe.skip("Banner do vídeo na tela inicial (quando cabe)", () => {
       expect(
         await screen.findByRole("region", { name: "Oferta de início" }),
       ).toBeTruthy();
-      await screen.findByRole("button", { name: /Assistir vídeo: \+50/ });
+      await screen.findByRole("button", { name: /Assistir vídeo: \+150/ });
       expect(container.querySelector(".home-video-fab")).not.toBeNull();
       expect(
         screen.queryByRole("region", { name: "Ganhe moedas grátis" }),
@@ -696,7 +696,7 @@ describe.skip("Banner do vídeo na tela inicial (quando cabe)", () => {
     flagOn();
     setAdDriver(fakeDriver());
     const { container } = renderHome();
-    await screen.findByRole("button", { name: /Assistir vídeo: \+50/ });
+    await screen.findByRole("button", { name: /Assistir vídeo: \+150/ });
     expect(
       container.querySelector(".home-video-card.measuring"),
     ).not.toBeNull();
@@ -723,24 +723,24 @@ describe("Botão flutuante do vídeo na tela inicial", () => {
     await act(async () => {});
     expect(container.querySelector(".home-video-fab")).toBeNull();
   });
-  it("com vídeo pronto: '+50' credita (place home) e o balão avisa", async () => {
+  it("com vídeo pronto: '+150' credita (place home) e o balão avisa", async () => {
     flagOn();
     setAdDriver(fakeDriver({ earned: true }));
     renderButton();
     const watch = await screen.findByRole("button", {
-      name: /Assistir vídeo: \+50/,
+      name: /Assistir vídeo: \+150/,
     });
-    expect(watch).toHaveTextContent("+50");
+    expect(watch).toHaveTextContent("+150");
     expect(events("rewarded_offer_shown")[0].params).toEqual({ place: "home" });
     await act(async () => {
       fireEvent.click(watch);
     });
-    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(50));
+    await waitFor(() => expect(usePlayer.getState().player.coins).toBe(150));
     expect(events("rewarded_earned")[0].params).toEqual({
       place: "home",
-      coins: 50,
+      coins: 150,
     });
-    expect(await screen.findByRole("status")).toHaveTextContent("+50 moedas!");
+    expect(await screen.findByRole("status")).toHaveTextContent("+150 moedas!");
   });
   it("solto em qualquer ponto, gruda na borda mais perto, longe do topo e da barra", () => {
     expect(dropSpot(50, 400, 360, 800)).toEqual({ side: "left", y: 0.5 });
@@ -780,7 +780,7 @@ describe("Botão flutuante do vídeo na tela inicial", () => {
     setAdDriver(fakeDriver({ earned: true }));
     const { container } = renderButton();
     const watch = await screen.findByRole("button", {
-      name: /Assistir vídeo: \+50/,
+      name: /Assistir vídeo: \+150/,
     });
     const fab = container.querySelector<HTMLElement>(".home-video-fab")!;
     expect(fab).toHaveClass("left");
