@@ -273,6 +273,105 @@
         }
       }
     },
+    "progress": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.hasChildren(['v', 'at'])",
+        "v": {
+          ".validate": "newData.val() === 1"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "avatar": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "stars": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "daily": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "duels": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "wordsFound": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "achievements": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "cleanWins": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "chestsOpened": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "tutorialDone": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "tourDone": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "tipsSeen": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "jokerTourDone": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "starterHintsUsed": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "builderStars": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "builderChestsOpened": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "builderStats": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "towerBest": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "book": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "friendsSeen": {
+          ".validate": "newData.isString() && newData.val().length <= 400000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "backups": {
+      "$uid": {
+        "$id": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['v', 'at', 'reason', 'data'])",
+          "v": {
+            ".validate": "newData.val() === 1"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "reason": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "data": {
+            ".validate": "newData.isString() && newData.val().length <= 2000000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "playLinks": {
       ".indexOn": ["uid"]
     },

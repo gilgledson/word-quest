@@ -70,6 +70,11 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
     implementation "com.google.android.gms:play-services-games-v2:22.1.0"
+    // Login com Google (GoogleSignInPlugin.java): Credential Manager + "Fazer login com o Google",
+    // bibliotecas do próprio Google. O Play Games acima continua igual.
+    implementation "androidx.credentials:credentials:1.5.0"
+    implementation "androidx.credentials:credentials-play-services-auth:1.5.0"
+    implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
     // Avaliação dentro do app (janela de estrelas do Google Play).
     implementation "com.google.android.play:review:2.0.2"
     // Pacotes de moedas pagos (Google Play Billing; BillingPlugin.java).

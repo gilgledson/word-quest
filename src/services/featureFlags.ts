@@ -91,3 +91,22 @@ export function autostartEnabled(): boolean {
 export function pushGateEnabled(): boolean {
   return contentFlags().pushGate ?? true;
 }
+
+type AccountFlag =
+  "googleLink" | "googleSignIn" | "cloudSyncProgress" | "authProxy";
+/**
+ * Conta Google e progresso na nuvem (plano: docs/planos/login-google.md). Tudo DESLIGADO de
+ * fábrica; liga pelo conteúdo (`flags.googleLink` etc.) ou, num aparelho de teste,
+ * `localStorage["wordquest.googleLink"]` = "1" ("0" força desligado). Desligar nunca encerra uma
+ * sessão nem apaga nada: só esconde botões (googleLink/googleSignIn) ou pausa envios (cloudSync).
+ */
+export function accountFlag(name: AccountFlag): boolean {
+  try {
+    const local = localStorage.getItem(`wordquest.${name}`);
+    if (local === "1") return true;
+    if (local === "0") return false;
+  } catch {
+    /* sem localStorage: segue para o conteúdo */
+  }
+  return contentFlags()[name] ?? false;
+}

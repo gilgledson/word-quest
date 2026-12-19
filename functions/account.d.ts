@@ -11,3 +11,9 @@ export function keepAccount(
   linked: AccountProgress,
   caller: AccountProgress,
 ): "linked" | "caller";
+export function playLinkAction(p: {
+  linked?: string | null;
+  caller: string;
+  callerHasGoogle: boolean;
+  keep?: () => "linked" | "caller";
+}): "link" | "conflict" | "keep-caller" | "switch";

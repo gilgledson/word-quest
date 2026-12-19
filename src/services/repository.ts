@@ -193,6 +193,14 @@ export interface Player {
    */
   playGames?: PlayAccount;
   /**
+   * Conta do Firebase em que este aparelho está, quando ela tem uma conta Google ligada (Perfil →
+   * Conta). Guardada no aparelho para mostrar o estado e decidir a sincronização sem baixar o
+   * Firebase na abertura. Só o uid e o e-mail/nome da conta Google, nunca tokens.
+   */
+  account?: AccountLink;
+  /** A web já mostrou o cartão de boas-vindas da conta (não volta a aparecer sozinho). */
+  accountWelcomeSeen?: boolean;
+  /**
    * XP da liga semanal feito no aparelho (ver game/league). Fica só aqui: a liga é do uid do duelo
    * ao vivo, não vai para a nuvem do Play Games.
    */
@@ -231,6 +239,12 @@ export interface Player {
   builderCredited?: Record<string, true>;
   /** Resgates de prêmio em andamento: sala → claimId (refeitos se o app fechar no meio). */
   builderPendingClaims?: Record<string, string>;
+}
+export interface AccountLink {
+  uid: string;
+  google?: { email?: string; name?: string };
+  /** Quando a conta Google foi ligada/entrou neste aparelho. */
+  at: number;
 }
 export interface PlayAccount {
   name: string;
@@ -301,11 +315,21 @@ export interface StoredDictionary {
   data: ArrayBuffer;
   savedAt: number;
 }
+/** Cópia completa do jogador guardada no aparelho (services/backups). */
+export interface StoredBackup {
+  id?: number;
+  /** Conta de onde a cópia saiu ("" = visitante sem conta conhecida). */
+  uid: string;
+  at: number;
+  reason: string;
+  data: Player;
+}
 class Database extends Dexie {
   players!: Table<{ id: string; data: Player }, string>;
   content!: Table<StoredContent, string>;
   assets!: Table<StoredAsset, string>;
   dictionaries!: Table<StoredDictionary, string>;
+  backups!: Table<StoredBackup, number>;
   constructor() {
     super("wordquest");
     this.version(1).stores({ players: "id" });
@@ -316,6 +340,14 @@ class Database extends Dexie {
       content: "id",
       assets: "url",
       dictionaries: "version, lang",
+    });
+    // Cópias de segurança do jogador antes de trocar de conta ou sair (services/backups).
+    this.version(4).stores({
+      players: "id",
+      content: "id",
+      assets: "url",
+      dictionaries: "version, lang",
+      backups: "++id, uid, at",
     });
   }
 }
@@ -366,4 +398,19 @@ export const repository: PlayerRepository = {
   async save(data) {
     await db.players.put({ id: "local", data });
   },
+};
+/** Cópias de segurança guardadas no aparelho (as mais recentes primeiro). */
+export const backupStore = {
+  add: (b: StoredBackup) => db.backups.add(b),
+  async list() {
+    return (await db.backups
+      .orderBy("at")
+      .reverse()
+      .toArray()) as StoredBackup[];
+  },
+  async latestFor(uid: string) {
+    const all = await db.backups.where("uid").equals(uid).toArray();
+    return all.sort((a, b) => b.at - a.at)[0];
+  },
+  delete: (ids: number[]) => db.backups.bulkDelete(ids),
 };

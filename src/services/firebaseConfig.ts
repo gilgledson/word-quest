@@ -19,3 +19,14 @@ export const firebaseConfig = {
   recaptchaSiteKey: "",
 };
 export const onlineConfigured = firebaseConfig.apiKey !== "";
+
+/**
+ * Client ID OAuth do tipo "Aplicativo da Web" do projeto `wordquest-online` (Google Cloud >
+ * Credenciais; criado ao ligar o provedor Google no Firebase Auth). Público por natureza: o login
+ * Google nativo do Android (Credential Manager) pede o ID token para este cliente. Vazio: o botão do
+ * Google não aparece no Android. Configurado em 19/12/2026 (provedor Google ativado pelo dono).
+ */
+export const googleWebClientId =
+  "896431008098-qpqeimapqbou9rf8rrf7q67pvt0j8de0.apps.googleusercontent.com";
+/** Domínio do jogo na web, onde o login usa o proxy `/__/auth` (deploy/caddy/jogo.caddy). */
+export const WEB_HOST = "jogar.wordquest.com.br";

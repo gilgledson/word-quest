@@ -105,7 +105,7 @@ import {
   rowsOf,
   staleDates,
 } from "./dailyRank.js";
-import { keepAccount } from "./account.js";
+import { keepAccount, playLinkAction } from "./account.js";
 import crypto from "node:crypto";
 import {
   LOBBY_FRESH_MS,
@@ -892,6 +892,16 @@ async function progressOf(db, uid) {
   };
 }
 
+/** A conta tem uma conta Google ligada no Firebase Auth (provedor `google.com`). */
+async function hasGoogle(uid) {
+  try {
+    const user = await getAuth().getUser(uid);
+    return user.providerData.some((p) => p.providerId === "google.com");
+  } catch {
+    return false;
+  }
+}
+
 export const playLink = onCall(
   { secrets: [PLAY_CLIENT_SECRET] },
   async (request) => {
@@ -906,10 +916,20 @@ export const playLink = onCall(
     const db = getDatabase();
     const linkRef = db.ref(`playLinks/${playerId}`);
     const linked = (await linkRef.child("uid").get()).val();
-    if (!linked || linked === uid) {
+    const first = playLinkAction({
+      linked,
+      caller: uid,
+      callerHasGoogle: linked && linked !== uid ? await hasGoogle(uid) : false,
+    });
+    if (first === "link") {
       await linkRef.set({ uid, at: Date.now() });
       if (!linked) logger.info("play: conta ligada");
       return { uid };
+    }
+    if (first === "conflict") {
+      // Conta com Google: não troca, não mexe em `playLinks` (o Play Games continua do outro jogador).
+      logger.info("play: conflito com conta Google");
+      return { uid, conflict: true };
     }
     const [theirs, mine] = await Promise.all([
       progressOf(db, linked),

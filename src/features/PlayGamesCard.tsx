@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { Gamepad2, Medal, Trophy } from "lucide-react";
 import { usePlayer } from "../stores/player";
-import { linkAccountOnce } from "../services/accountLink";
+import { linkAccountOnce, playSaveAllowed } from "../services/accountLink";
 import {
   hasLeaderboard,
   loadCloudSave,
@@ -79,10 +79,31 @@ export function PlayGamesSync() {
     return () => window.clearTimeout(timer);
   }, [ready, signedIn]);
 
+  // Conta com Google ligada: os Jogos salvos do Play Games só são lidos/gravados se o Play Games
+  // deste celular for da mesma conta (senão misturaria o progresso de dois jogadores). Sem Google,
+  // como sempre: lê na hora.
+  const hasGoogle = usePlayer((s) => !!s.player.account?.google);
+  const [saveOk, setSaveOk] = useState<boolean | undefined>(undefined);
+  useEffect(() => {
+    if (!signedIn) return;
+    if (!hasGoogle) {
+      setSaveOk(true);
+      return;
+    }
+    let alive = true;
+    setSaveOk(undefined);
+    void linkAccountOnce().then((r) => {
+      if (alive) setSaveOk(playSaveAllowed(true, r));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [signedIn, hasGoogle]);
+
   // Último texto que se sabe estar na nuvem; `undefined` = ainda não leu (não grava antes disso).
   const [inCloud, setInCloud] = useState<string | undefined>(undefined);
   useEffect(() => {
-    if (!signedIn) return;
+    if (!signedIn || !saveOk) return;
     let alive = true;
     void loadCloudSave().then((text) => {
       if (!alive || text === undefined) return;
@@ -97,9 +118,9 @@ export function PlayGamesSync() {
       alive = false;
       setInCloud(undefined);
     };
-  }, [signedIn]);
+  }, [signedIn, saveOk]);
   useEffect(() => {
-    if (!signedIn || inCloud === undefined) return;
+    if (!signedIn || !saveOk || inCloud === undefined) return;
     const text = cloudText(player);
     if (text === inCloud) return;
     const timer = setTimeout(() => {
@@ -111,7 +132,7 @@ export function PlayGamesSync() {
       );
     }, CLOUD_SAVE_DELAY);
     return () => clearTimeout(timer);
-  }, [signedIn, player, inCloud]);
+  }, [signedIn, saveOk, player, inCloud]);
 
   // Avisa uma vez quando o login acontece (ele é automático e, sem isso, passa despercebido).
   const name = usePlayGamesStatus((s) => s.name);
