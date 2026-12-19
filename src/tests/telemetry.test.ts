@@ -64,4 +64,12 @@ describe("dimensões do GA4 em texto", () => {
       mode: "aventura",
     });
   });
+  it("sim/não (boolean) vai como texto: 'Permissão concedida' deixa de ficar (not set)", async () => {
+    const { dimensionsAsText } = await import("../services/telemetry");
+    expect(dimensionsAsText({ granted: true, from: "busca" })).toEqual({
+      granted: "true",
+      from: "busca",
+    });
+    expect(dimensionsAsText({ granted: false })).toEqual({ granted: "false" });
+  });
 });

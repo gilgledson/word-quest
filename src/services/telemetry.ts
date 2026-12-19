@@ -83,11 +83,17 @@ export const DIMENSION_PARAMS = new Set([
   "cost",
 ]);
 
-/** Converte para texto os parâmetros de dimensão que vierem como número. */
+/**
+ * Converte para texto os parâmetros de dimensão que vierem como número e todo sim/não (boolean): no
+ * Android o plugin manda boolean como número 1/0, e dimensão do GA4 com número fica "(not set)"
+ * (ex.: `granted` de push_permission/reminder_permission, 19/12/2026).
+ */
 export function dimensionsAsText(params: Params): Params {
   const out: Params = { ...params };
   for (const key of DIMENSION_PARAMS)
     if (typeof out[key] === "number") out[key] = String(out[key]);
+  for (const [key, value] of Object.entries(out))
+    if (typeof value === "boolean") out[key] = String(value);
   return out;
 }
 
