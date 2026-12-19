@@ -347,7 +347,7 @@ Login Google na web, login/vinculação no Android, preservação do Play Games 
 
 ## 15. Implementação — autenticação e progresso não econômico (19/12/2026)
 
-Branch `login-google` (a partir do `main` a59dce3). **Nada publicado**: sem deploy de regras/Functions, sem atualização ao vivo, sem AAB. Todas as flags novas vêm **desligadas**.
+Branch `login-google` (a partir do `main` a59dce3), PR #229. **Publicado em 19/12/2026 com OK do dono:** provedor Google ativado (pelo dono), regras do banco (`progress`, `backups`) e Function `playLink`; conferido no ar com visitante descartável (progresso válido aceito, moedas recusadas, leitura/escrita de outro recusada, cópia não sobrescreve nem é lida; dados do teste apagados). **Não publicado:** atualização ao vivo, Caddy, AAB. Todas as flags novas vêm **desligadas**. Web client ID em `googleWebClientId`.
 
 ### O que foi feito
 
@@ -381,8 +381,8 @@ Branch `login-google` (a partir do `main` a59dce3). **Nada publicado**: sem depl
 
 ### Ainda não feito / depende do dono
 
-1. Console: provedor Google no Firebase Auth (`wordquest-online`); copiar o **Web client ID** para `googleWebClientId` (`src/services/firebaseConfig.ts`); SHA-1/SHA-256 das chaves de assinatura da Play, de upload e de debug no app Android do Firebase; domínio `jogar.wordquest.com.br` autorizado; URI `https://jogar.wordquest.com.br/__/auth/handler` no cliente OAuth web; tela de consentimento.
-2. Deploy (com OK): regras do banco, Function `playLink`, Caddy (`caddy validate` no servidor antes de recarregar). Só depois ligar `flags.authProxy`.
+1. Console (provedor Google e Web client ID já feitos): SHA-1/SHA-256 das chaves de assinatura da Play, de upload e de debug no app Android do Firebase; domínio `jogar.wordquest.com.br` autorizado; URI `https://jogar.wordquest.com.br/__/auth/handler` no cliente OAuth web; tela de consentimento.
+2. Deploy pendente: Caddy (`caddy validate` no servidor antes de recarregar); só depois ligar `flags.authProxy`. (Regras e `playLink` já publicadas.)
 3. Testes que exigem infraestrutura: regras no emulador do Firebase (`@firebase/rules-unit-testing`; o `firebase-tools` não está instalado aqui), E2E com emuladores, login real na matriz de navegadores, login nativo num celular (moto g14) e os 15 cenários manuais.
 4. Android chega só numa AAB nova; até lá o botão Google fica escondido no app (o plugin não existe nas versões da loja).
 5. Carteira: nada implementado (seção 14 aguarda aprovação).
