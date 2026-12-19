@@ -189,7 +189,9 @@ main:has(> .page-scroll) > :not(.page-scroll) {
 /* Barra na largura toda, presa embaixo: sem margens laterais nem folga; a área segura do
    sistema fica por dentro da barra (o fundo creme cobre até a borda). */
 .game-tabbar.game-tabbar > ul {
-  max-width: none;
+  /* No celular ocupa a tela toda; em tela larga (versão web) fica na largura do jogo (.app). */
+  max-width: 760px;
+  margin-inline: auto;
   padding-bottom: calc(6px + env(safe-area-inset-bottom));
   border-right: 0;
   border-bottom: 0;
