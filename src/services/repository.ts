@@ -171,6 +171,8 @@ export interface Player {
   milestones?: string[];
   /** Dia do jogo (AAAA-MM-DD) do primeiro duelo terminado (perfil do jogador e base antiga do `second_day_duel`). */
   firstDuelDay?: string;
+  /** Dia do jogo (AAAA-MM-DD) em que o app foi aberto pela primeira vez (instalação): base do `d1_open`. */
+  firstOpenDay?: string;
   /** Dia do jogo (AAAA-MM-DD) da primeira jogada: base do marco `second_day_duel` (voltou em outro dia). */
   firstPlayDay?: string;
   /** O jogador confirmou nome e avatar (pedidos antes do primeiro duelo ao vivo). */

@@ -276,6 +276,8 @@ function App() {
     applyPlayerTags(usePlayer.getState().player);
     // Saídas do app e desistências de partida (app_hidden, match_abandon).
     startExitTracking();
+    // D1: abriu o app no dia seguinte ao da instalação (d1_open).
+    void import("./services/d1Open").then((m) => m.startD1Open());
     // Novidades do servidor (conteúdo e versão do app) ficam para a próxima abertura; a
     // conferência espera o app assentar.
     const t = window.setTimeout(() => {
