@@ -115,9 +115,9 @@ export class PuzzleEngine {
   remove(s: Session, focus?: PuzzleWord, at?: string) {
     return this.refresh(this.rack.remove(s, at), focus);
   }
-  swap(s: Session, ids: string[], focus?: PuzzleWord) {
+  swap(s: Session, ids: string[], focus?: PuzzleWord, max?: number) {
     if (s.swapped) return undefined;
-    const next = this.rack.swap(s, ids, focus);
+    const next = this.rack.swap(s, ids, focus, max);
     return next && this.refresh({ ...next, swapped: true }, focus);
   }
   /**

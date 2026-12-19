@@ -241,11 +241,17 @@ export class RackManager {
     return s;
   }
   /** Substitui peças do banco por outras letras necessárias e diferentes. */
-  swap(input: Session, ids: string[], focus?: PuzzleWord) {
+  swap(
+    input: Session,
+    ids: string[],
+    focus?: PuzzleWord,
+    /** Peças por troca (novato pode trocar o banco inteiro). */
+    max: number = economy.swapMax,
+  ) {
     const out = [...new Set(ids)];
     if (
       !out.length ||
-      out.length > economy.swapMax ||
+      out.length > max ||
       out.some((id) => !input.rack.includes(id) || input.tiles[id].joker)
     )
       return undefined;

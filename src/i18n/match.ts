@@ -119,6 +119,7 @@ export const MT = texts({
     insertLetter: (l: string) => `Inserir letra ${l}`,
     swap: "Trocar",
     onePerTurn: "1 por vez",
+    free: "grátis",
     pass: "Passar a vez",
     hintButton: "Dica",
     hintLabel: (n: number) =>
@@ -138,6 +139,9 @@ export const MT = texts({
     after: (n: number) => `Saldo depois: ${n}`,
     cancel: "Cancelar",
     swapFor: (n: number) => `Trocar por ${n} moedas`,
+    swapFree: "Trocar grátis",
+    swapFreeRules: (max: number) =>
+      `Nas primeiras fases, trocar letras é grátis. Escolha até ${max} letras e receba novas sem perder a vez.`,
     pickLetters: "Escolha as letras",
     swapNone: "Não há letras diferentes e úteis para esta troca.",
     // Itens (ItemsDialog)
@@ -308,6 +312,7 @@ export const MT = texts({
     insertLetter: (l: string) => `Place letter ${l}`,
     swap: "Swap",
     onePerTurn: "1 per turn",
+    free: "free",
     pass: "Pass",
     hintButton: "Hint",
     hintLabel: (n: number) => (n === 0 ? "Free hint" : `Hint for ${n} coins`),
@@ -325,6 +330,9 @@ export const MT = texts({
     after: (n: number) => `Balance after: ${n}`,
     cancel: "Cancel",
     swapFor: (n: number) => `Swap for ${n} coins`,
+    swapFree: "Swap for free",
+    swapFreeRules: (max: number) =>
+      `Swapping letters is free in your first levels. Pick up to ${max} letters and get new ones without losing your turn.`,
     pickLetters: "Pick letters",
     swapNone: "No new useful letters for this swap.",
     uses: (n: number) => `${n} ${n === 1 ? "use" : "uses"}`,
@@ -490,6 +498,7 @@ export const MT = texts({
     insertLetter: (l: string) => `Poner letra ${l}`,
     swap: "Cambiar",
     onePerTurn: "1 por turno",
+    free: "gratis",
     pass: "Pasar turno",
     hintButton: "Ayuda",
     hintLabel: (n: number) =>
@@ -508,6 +517,9 @@ export const MT = texts({
     after: (n: number) => `Saldo después: ${n}`,
     cancel: "Cancelar",
     swapFor: (n: number) => `Cambiar por ${n} monedas`,
+    swapFree: "Cambiar gratis",
+    swapFreeRules: (max: number) =>
+      `En las primeras fases, cambiar letras es gratis. Elige hasta ${max} letras y recibe nuevas sin perder tu turno.`,
     pickLetters: "Elige las letras",
     swapNone: "No hay letras nuevas y útiles para este cambio.",
     uses: (n: number) => `${n} ${n === 1 ? "uso" : "usos"}`,
