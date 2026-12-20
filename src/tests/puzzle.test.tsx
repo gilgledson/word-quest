@@ -436,6 +436,38 @@ it("sem moedas para a dica: abre o aviso com quanto falta, não cobra e fecha no
     reason: "sem_video",
   });
 });
+it("sem moedas e sem vídeo: 1 dica grátis por partida, sem cobrar moedas", async () => {
+  open(5);
+  fireEvent.click(screen.getByRole("button", { name: "Dica" }));
+  const sheet = screen.getByRole("dialog", {
+    name: "Faltam moedas para a dica",
+  });
+  expect(sheet).toHaveTextContent("Esta é por nossa conta (1 por partida)");
+  expect(
+    tracked.find((e) => e.name === "hint_no_coins_novideo")?.params,
+  ).toMatchObject({ reason: "sem_video", free: "true" });
+  tracked.length = 0;
+  fireEvent.click(screen.getByRole("button", { name: "Usar 1 dica grátis" }));
+  expect(tracked.map((e) => e.name)).toContain("hint_free_novideo");
+  await waitFor(() => expect(session()?.hints).toBe(1));
+  expect(player().coins).toBe(5);
+  expect(player().videoHints ?? 0).toBe(0);
+  // O limite de vídeos do dia não muda: não houve vídeo.
+  expect(player().rewarded?.count ?? 0).toBe(0);
+  expect(
+    screen.queryByRole("dialog", { name: "Faltam moedas para a dica" }),
+  ).toBeNull();
+  // Já usou a desta partida: o aviso abre de novo sem a dica grátis.
+  tracked.length = 0;
+  fireEvent.click(screen.getByRole("button", { name: "Dica" }));
+  await screen.findByRole("dialog", { name: "Faltam moedas para a dica" });
+  expect(
+    screen.queryByRole("button", { name: "Usar 1 dica grátis" }),
+  ).toBeNull();
+  expect(
+    tracked.find((e) => e.name === "hint_no_coins_novideo")?.params,
+  ).toMatchObject({ free: "false" });
+});
 it("sem moedas: o vídeo do aviso dá 5 dicas, a 1ª entra sozinha e as outras saem grátis", async () => {
   localStorage.setItem(DEV_FLAG_KEY, "1");
   setAdDriver({

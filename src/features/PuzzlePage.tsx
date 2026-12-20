@@ -274,6 +274,8 @@ export function Duel({
     params: Record<string, string | number>;
   } | null>(null);
   const [hintAfterVideo, setHintAfterVideo] = useState(false);
+  /** Partida (`sessionKey`) que já usou a dica grátis do aviso sem vídeo: 1 por partida. */
+  const [freeHintKey, setFreeHintKey] = useState<string | null>(null);
   // A Dica é declarada mais abaixo (depois dos retornos antecipados): o efeito chama pela ref.
   const hintRef = useRef<(() => void) | null>(null);
   // O vídeo pagou as dicas: usa a que o jogador pediu.
@@ -2544,6 +2546,14 @@ export function Duel({
           coins={player.coins}
           online={!!online}
           onEarned={() => {
+            setNoCoins(null);
+            setHintAfterVideo(true);
+          }}
+          freeHint={freeHintKey !== sessionKey}
+          onFree={() => {
+            // Entra como uma dica guardada (gasta antes das moedas) e é usada na hora, como a do vídeo.
+            setFreeHintKey(sessionKey);
+            update((p) => ({ ...p, videoHints: (p.videoHints ?? 0) + 1 }));
             setNoCoins(null);
             setHintAfterVideo(true);
           }}
