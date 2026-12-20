@@ -111,6 +111,12 @@ function DuelPush({ level }: { level: number }) {
   );
 }
 
+/**
+ * Fim do duelo: com o vídeo ainda carregando, o botão "Dobrar com vídeo" aparece como "Carregando
+ * vídeo…" por até 15 s em vez de sumir (muitos aparelhos levam mais que a espera da abertura).
+ */
+export const DUEL_END_VIDEO_WAIT_MS = 15_000;
+
 const titleOf = (result: DuelResult, rival: string) =>
   result === "win" ? t.win : result === "draw" ? t.draw : t.loss(rival);
 
@@ -323,6 +329,7 @@ export function ResultSheet(props: Props) {
                 place="duel_end"
                 coins={doubleCoins}
                 doubleKey={doubleKey}
+                waitMs={DUEL_END_VIDEO_WAIT_MS}
                 label={
                   <span className="result-double-text">
                     <b>{rewardedT.doubleTitle}</b>
