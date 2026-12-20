@@ -44,6 +44,8 @@ import { TemaIABanner } from "../features/TemaIAPage";
 import { OpponentAvatar } from "./OpponentAvatar";
 import { PremiumHost } from "../features/Premium";
 import { useKeyboardOpen } from "./useKeyboardOpen";
+import { useWideWeb } from "../hooks/useWideWeb";
+import { PlayerChip, SideNav } from "./SideNav";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
   // Com os pacotes de moedas à venda, o "+" abre os pacotes (que têm o atalho para a loja).
@@ -143,11 +145,15 @@ export function Layout() {
   const playing = isPlayPath(pathname);
   const map = pathname.startsWith("/map");
   const secondary = !home && !playing && !map;
+  // Web em tela larga: menu lateral no lugar da barra de baixo (fora da partida e do mapa, que
+  // seguem ocupando a tela toda).
+  const wide = useWideWeb();
+  const sideNav = wide && !playing && !map;
   return (
     <div
-      className={`app ${home ? "app-home" : ""} ${playing ? "app-playing" : ""} ${map ? "app-map" : ""} ${secondary ? "app-secondary" : ""}`}
+      className={`app ${home ? "app-home" : ""} ${playing ? "app-playing" : ""} ${map ? "app-map" : ""} ${secondary ? "app-secondary" : ""} ${wide ? "app-wide" : ""} ${sideNav ? "app-sidenav" : ""}`}
     >
-      {(home || playing || secondary) && (
+      {(home || playing || secondary || sideNav) && (
         <div className="home-landscape" aria-hidden="true">
           <Scenery src={playing ? themeScenery : undefined} />
         </div>
@@ -171,6 +177,7 @@ export function Layout() {
         <Wallet />
         {!playing && <MusicButton />}
         {!playing && <NotificationsButton />}
+        {sideNav && <PlayerChip />}
         {playing && restart && (
           <button
             className="settings-button restart-match"
@@ -249,7 +256,8 @@ export function Layout() {
         <PremiumHost />
       </motion.main>
       <StreakHost />
-      {!playing && !map && (
+      {sideNav && <SideNav />}
+      {!playing && !map && !sideNav && (
         <>
           <footer>
             <span>{t.footer1}</span>
