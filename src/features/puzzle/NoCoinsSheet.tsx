@@ -21,6 +21,13 @@ interface Props {
   online: boolean;
   /** O vídeo pagou: a partida usa a dica sozinha. */
   onEarned: () => void;
+  /**
+   * A dica grátis desta partida ainda não foi usada (20/12/2026: muitos aparelhos nunca carregam o
+   * vídeo — rede, bloqueador de anúncios — e o jogador travado saía sem nada).
+   */
+  freeHint?: boolean;
+  /** Tocou em "Usar 1 dica grátis": a partida usa a dica sozinha. */
+  onFree?: () => void;
   onClose: () => void;
 }
 
@@ -35,6 +42,8 @@ export function NoCoinsSheet({
   params,
   online,
   onEarned,
+  freeHint = false,
+  onFree,
   onClose,
 }: Props) {
   const [note, setNote] = useState("");
@@ -47,9 +56,16 @@ export function NoCoinsSheet({
    * vídeo"; os parâmetros numéricos chegavam vazios nas dimensões, então vão como texto).
    */
   const noVideo = online ? "duelo_ao_vivo" : left <= 0 ? "limite" : "sem_video";
+  // Sem vídeo neste aparelho agora (não é o duelo ao vivo nem o limite do dia): 1 dica grátis por partida.
+  const free = !video && noVideo === "sem_video" && freeHint && !!onFree;
   // Um evento próprio quando o aviso abre sem vídeo: aparece na lista de eventos sem depender de dimensão.
   useEffect(() => {
-    if (!video) track("hint_no_coins_novideo", { ...params, reason: noVideo });
+    if (!video)
+      track("hint_no_coins_novideo", {
+        ...params,
+        reason: noVideo,
+        free: free ? "true" : "false",
+      });
     // Só na abertura do aviso.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -113,6 +129,27 @@ export function NoCoinsSheet({
             }}
           />
           <small className="no-coins-after">{MT.noCoinsHintAfter}</small>
+        </>
+      )}
+      {free && (
+        <>
+          <button
+            type="button"
+            className="button primary no-coins-video no-coins-free"
+            onClick={() => {
+              track("hint_free_novideo", params);
+              onFree?.();
+            }}
+          >
+            <img
+              src="/art/plus/lampada.webp"
+              alt=""
+              aria-hidden="true"
+              className="no-coins-video-icon"
+            />
+            {MT.noCoinsHintFree}
+          </button>
+          <small className="no-coins-after">{MT.noCoinsHintFreeAfter}</small>
         </>
       )}
       {note && (
