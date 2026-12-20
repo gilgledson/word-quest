@@ -254,6 +254,8 @@ export function Duel({
   online?: OnlineDuel;
 }) {
   const { player, update } = usePlayer();
+  // Web em tela larga: placar e ferramentas à esquerda, tabuleiro no meio, pistas e banco à direita.
+  const wide = useWideWeb();
   // Plus: a 1ª dica de cada partida sai grátis; no duelo fácil, o jogador novo tem 5 dicas de
   // boas-vindas (game/starterHints). Tudo numa cotação só (`quoteHint`).
   const plus = isPlus(player);
@@ -1283,8 +1285,6 @@ export function Duel({
   const word = puzzle.words.find((w) => w.id === selected);
   const active = word ? positions(word) : [];
   const solved = engine.solved(session);
-  // Web em tela larga: placar e ferramentas à esquerda, tabuleiro no meio, pistas e banco à direita.
-  const wide = useWideWeb();
   const complete = engine.complete(session);
   const shortDuel = roundOf(session);
   // Progresso da palavra escolhida: letras já na grade (confirmadas ou não) e o que fechar vale.
