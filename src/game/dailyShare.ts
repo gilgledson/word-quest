@@ -1,9 +1,12 @@
+import { isCrazyGames } from "../services/platform";
 import { key, positions, type Puzzle, type Session } from "./crossword-engine";
 import { sharedText as t } from "../i18n/result";
 
 /** Página do jogo na Play Store: vai em todo texto compartilhado. */
 export const STORE_URL =
   "https://play.google.com/store/apps/details?id=br.com.wordquest.game";
+/** Link no fim do texto: no portal CrazyGames, nenhum (links para fora são proibidos lá). */
+const storeLine = () => (isCrazyGames() ? [] : [STORE_URL]);
 
 /** Linha do resultado, do ponto de vista de quem compartilha. */
 const headline = (p: number, ai: number, rival: string) =>
@@ -67,7 +70,7 @@ export function dailyShareText(opts: {
     ...(streak > 1 ? [t.streak(streak)] : []),
     "",
     t.beatMe,
-    STORE_URL,
+    ...storeLine(),
   ].join("\n");
 }
 
@@ -129,7 +132,7 @@ export function boardShareText(opts: {
     ...(best ? [t.best(best)] : []),
     "",
     t.beatMe,
-    STORE_URL,
+    ...storeLine(),
   ].join("\n");
 }
 
