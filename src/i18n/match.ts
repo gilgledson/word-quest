@@ -181,6 +181,8 @@ export const MT = texts({
     offlineClaim: (name: string) =>
       `${name} está sem conexão: encerrar a partida e ficar com a vitória`,
     offline: (name: string) => `${name} está sem conexão`,
+    online: (name: string) => `${name} está online`,
+    away: (name: string) => `${name} está offline`,
     scorePoints: (n: number) => `${n} pontos`,
     pts: "pts",
     scoreboard: "Placar",
@@ -372,6 +374,8 @@ export const MT = texts({
     offlineClaim: (name: string) =>
       `${name} is offline: end the match and take the win`,
     offline: (name: string) => `${name} is offline`,
+    online: (name: string) => `${name} is online`,
+    away: (name: string) => `${name} is offline`,
     scorePoints: (n: number) => `${n} ${n === 1 ? "point" : "points"}`,
     pts: "pts",
     scoreboard: "Score",
@@ -566,6 +570,8 @@ export const MT = texts({
     offlineClaim: (name: string) =>
       `${name} está sin conexión: termina la partida y quédate con la victoria`,
     offline: (name: string) => `${name} está sin conexión`,
+    online: (name: string) => `${name} está en línea`,
+    away: (name: string) => `${name} no está en línea`,
     scorePoints: (n: number) => `${n} ${n === 1 ? "punto" : "puntos"}`,
     pts: "pts",
     scoreboard: "Marcador",
