@@ -2,10 +2,15 @@ import { useEffect, useState } from "react";
 import { Capacitor } from "@capacitor/core";
 
 /**
- * Largura a partir da qual a versão web troca a coluna do celular pelo painel de computador (menu
- * lateral + tela inicial em blocos). Referência: docs/referencias/web-larga-chatgpt.webp.
+ * Quando a versão web troca a coluna do celular pelo painel de computador (menu lateral + tela
+ * inicial em blocos). Referência: docs/referencias/web-larga-chatgpt.webp.
+ *
+ * Deitada, a partir de 1000px de largura (cobre os iframes da CrazyGames 1077×606 e 1080×607).
+ * Abaixo de 541px de altura fica o layout de celular deitado (`max-height: 540px` nos CSS), que
+ * cobre 907×510, 821×462 e 800×450: as duas faixas não se sobrepõem.
  */
-export const WIDE_QUERY = "(min-width: 1100px)";
+export const WIDE_QUERY =
+  "(min-width: 1000px) and (min-height: 541px) and (orientation: landscape)";
 
 const wideNow = () =>
   !Capacitor.isNativePlatform() &&

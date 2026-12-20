@@ -1642,12 +1642,14 @@ button.wallet-shop {
   }
 }
 /* Celular deitado: os dois itens lado a lado, sem a dica. */
-@media (max-height: 500px) and (min-width: 600px) {
+@media (max-height: 540px) and (min-width: 600px) {
   .shop-heading {
     display: none;
   }
+  /* Uma coluna: o painel da loja tem no máximo ~460px e, com duas, o Comprar cobria o nome do item
+     e a segunda coluna saía da tela (907×510). */
   .shop-list {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     max-width: 900px;
   }
   .shop-tip {

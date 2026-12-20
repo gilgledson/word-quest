@@ -385,6 +385,8 @@ export function Duel({
     puzzle?.rows ?? 10,
     "auto",
     board ? 2 + 2 * (BOARD_FRAME_INSET - BOARD_FRAME_OVERHANG) : 2,
+    // Na tela larga (três colunas) a grade fica quadrada: a sobra de altura é do cenário.
+    wide ? 1 : undefined,
   );
   // Sobra de altura em volta da grade vira letras e botões maiores. Liga com folga e só desliga
   // quando a sobra acaba, para não ficar ligando e desligando (aumentar os botões diminui a sobra).

@@ -2856,3 +2856,141 @@ body:has(.app-wide.app-playing) {
   font-size: 16px;
   font-weight: 900;
 }
+
+/* ===== Partida em janelas pequenas (iframes da CrazyGames, 20/12/2026) =====
+   Telas baixas (1077×606, 1080×607, 1216×684): placar e ações mais baixos, para Livro e Loja
+   caberem na coluna da esquerda sem cortar. */
+/* O placar fica só com a altura dele (antes a linha herdava a altura da lista de pistas e empurrava
+   a Loja para fora da tela em 1280×720, 1366×768 e 1536×864); as pistas descem até a pista atual
+   e rolam por dentro. */
+.app-wide .puzzle-page {
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas:
+    "status board clues"
+    "tools board clues"
+    "tools board word"
+    "tools board bank"
+    "tools board confirm";
+}
+.app-wide .puzzle-page > .clue-list {
+  min-height: 0;
+  overflow: auto;
+}
+@media (max-height: 700px) {
+  .app.app-wide.app-playing {
+    padding-bottom: 10px;
+  }
+  .app.app-wide.app-playing > header {
+    min-height: 52px;
+    padding: 2px 0;
+  }
+  .app.app-wide.app-playing > header .brand-wordmark {
+    height: 44px;
+  }
+  .app-wide .puzzle-page {
+    gap: 8px 16px;
+  }
+  .app-wide .puzzle-page > .puzzle-status,
+  .app-wide .puzzle-page > .clue-list,
+  .app-wide .puzzle-page > .selected-word {
+    padding: 8px 10px;
+    border-radius: 18px;
+  }
+  .app-wide .puzzle-heading h2 {
+    font-size: 18px;
+  }
+  .app-wide .puzzle-top > .words-pill.words-pill {
+    margin-top: -4px;
+    padding-bottom: 4px;
+    font-size: 15px;
+  }
+  .app-wide .puzzle-top > .words-pill small {
+    font-size: 14px;
+  }
+  .app-wide .versus-score > .duelist {
+    min-height: 46px;
+    padding: 3px 8px;
+  }
+  .app-wide .versus-score .duelist-frame {
+    width: 38px;
+    height: 38px;
+  }
+  .app-wide .versus-score .duelist-info {
+    gap: 2px;
+  }
+  .app-wide .versus-score .duelist-name {
+    font-size: 16px;
+  }
+  .app-wide .versus-score .duelist-score > strong {
+    font-size: 17px;
+  }
+  .app-wide .versus-score .duelist-score > small {
+    font-size: 13px;
+  }
+  .app-wide .wide-tools-card {
+    gap: 8px;
+    padding: 8px 8px 10px;
+    border-radius: 18px;
+  }
+  .app-wide .wide-tools-card > button {
+    min-height: 42px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 17px;
+  }
+  .app-wide .wide-tools-card > button > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .app-wide .wide-tools-card > button > span {
+    font-size: 16px;
+  }
+  .app-wide .wide-tools-card > .quick-shop-button {
+    min-height: 44px;
+    margin-top: 2px;
+    padding-left: 48px;
+  }
+  .app-wide .wide-tools-card > .quick-shop-button > img {
+    left: -12px;
+    width: 50px;
+    height: 50px;
+    padding: 4px;
+  }
+  .app-wide .wide-tools-card > .quick-shop-button > span {
+    font-size: 17px;
+  }
+  .app-wide .selected-word h2 {
+    font-size: 22px;
+  }
+  .app-wide .selected-word .message-slot p {
+    font-size: 14px;
+  }
+  .app-wide .clue-items button {
+    min-height: 34px;
+    font-size: 15px;
+  }
+  .app-wide .bank-row > .letter-bank > button {
+    height: 60px;
+    font-size: 30px;
+  }
+  .app-wide .puzzle-page .puzzle-tools > .confirm-button {
+    min-height: 52px;
+  }
+}
+/* Janelas estreitas (1000–1215px, como 1077×606): laterais mais finas para a grade (quadrada)
+   ganhar largura. */
+@media (max-width: 1215px) {
+  .app.app-wide.app-playing {
+    padding-inline: 12px;
+  }
+  .app-wide .puzzle-page {
+    grid-template-columns: 200px minmax(0, 1fr) 290px;
+    column-gap: 12px;
+  }
+  .app-wide .bank-row > .letter-bank {
+    gap: 6px;
+  }
+  .app-wide .wide-tools-card > button {
+    padding-inline: 10px;
+  }
+}
