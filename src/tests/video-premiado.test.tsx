@@ -20,6 +20,7 @@ import {
   flingSpot,
 } from "../features/HomeCards";
 import { ResultSheet } from "../features/puzzle/ResultSheet";
+import { RewardedButton } from "../components/RewardedButton";
 import { opponentById } from "../game/opponents";
 import {
   alreadyDoubled,
@@ -877,6 +878,71 @@ describe("Fim do duelo", () => {
     expect(
       screen.queryByRole("button", { name: /dobrar as moedas/ }),
     ).toBeNull();
+  });
+  it("vídeo ainda carregando: mostra 'Carregando vídeo…' e vira o botão quando chega", async () => {
+    flagOn();
+    let arrive!: (ok: boolean) => void;
+    setAdDriver({
+      setup: async () => true,
+      load: () => new Promise<boolean>((r) => (arrive = r)),
+      show: async () => ({ earned: true as const }),
+    });
+    void startRewarded();
+    await waitFor(() => expect(arrive).toBeDefined());
+    render(sheet(50));
+    const coming = screen.getByRole("button", { name: "Carregando vídeo…" });
+    expect(coming).toBeDisabled();
+    expect(events("rewarded_wait_shown")[0].params).toEqual({
+      place: "duel_end",
+    });
+    await act(async () => arrive(true));
+    expect(
+      await screen.findByRole("button", { name: /dobrar as moedas/ }),
+    ).toBeEnabled();
+    expect(screen.queryByText("Carregando vídeo…")).toBeNull();
+    expect(events("rewarded_wait_ready")[0].params).toMatchObject({
+      place: "duel_end",
+    });
+    expect(events("rewarded_offer_shown")).toHaveLength(1);
+  });
+  it("SDK que falhou ao iniciar: nada de 'Carregando vídeo…'", async () => {
+    flagOn();
+    setAdDriver({
+      setup: async () => false,
+      load: async () => true,
+      show: async () => ({ earned: true as const }),
+    });
+    await act(async () => {
+      await startRewarded();
+    });
+    render(sheet(50));
+    expect(screen.queryByText("Carregando vídeo…")).toBeNull();
+    expect(screen.queryByRole("button", { name: /dobrar/i })).toBeNull();
+  });
+  it("o vídeo não chega no tempo da espera: o 'Carregando vídeo…' some", async () => {
+    flagOn();
+    setAdDriver({
+      setup: async () => true,
+      load: () => new Promise<boolean>(() => {}),
+      show: async () => ({ earned: true as const }),
+    });
+    void startRewarded();
+    render(
+      <RewardedButton
+        place="duel_end"
+        coins={50}
+        doubleKey="duelo-y"
+        label="Dobrar"
+        waitMs={60}
+      />,
+    );
+    expect(screen.getByText("Carregando vídeo…")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByText("Carregando vídeo…")).toBeNull(),
+    );
+    expect(events("rewarded_wait_timeout")[0].params).toEqual({
+      place: "duel_end",
+    });
   });
   it("sem moedas a dobrar (partida reaberta, tutorial), sem botão", async () => {
     flagOn();

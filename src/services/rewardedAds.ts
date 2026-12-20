@@ -248,6 +248,8 @@ let driver: AdDriver | undefined;
 let started: Promise<void> | undefined;
 /** O SDK começou (consentimento e início ok): só então vale tentar carregar de novo. */
 let setupOk = false;
+/** O início do SDK falhou nesta abertura: não há vídeo a caminho (o "Carregando vídeo…" não aparece). */
+let setupFailed = false;
 /** Uma carga em andamento (as novas tentativas não se sobrepõem). */
 let loadingNow = false;
 let retries = 0;
@@ -276,6 +278,7 @@ export function setAdDriver(d: AdDriver | undefined) {
   driver = d;
   started = undefined;
   setupOk = false;
+  setupFailed = false;
   loadingNow = false;
   retries = 0;
   clearTimeout(retryTimer);
@@ -412,6 +415,7 @@ export function startRewarded() {
       return false;
     });
     setupOk = ok;
+    setupFailed = !ok;
     if (ok) {
       listenResume();
       const d = driver;
@@ -420,6 +424,16 @@ export function startRewarded() {
       await load();
     } else useRewarded.setState({ loading: false });
   })());
+}
+
+/**
+ * Há um vídeo a caminho: a opção está ligada, este aparelho tem quem toque o vídeo, o SDK não falhou
+ * ao iniciar e o vídeo ainda não ficou pronto. Base do "Carregando vídeo…" (20/12/2026).
+ */
+export function videoOnTheWay() {
+  if (!rewardedEnabled() || !driver || setupFailed) return false;
+  const { ready, busy } = useRewarded.getState();
+  return !ready && !busy;
 }
 
 /**

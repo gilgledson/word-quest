@@ -5076,3 +5076,22 @@ small.offer-timer svg {
   justify-self: end;
   min-width: 110px;
 }
+
+/* Vídeo premiado a caminho ("Carregando vídeo…", 20/12/2026): o botão fica apagado até o vídeo chegar. */
+.rewarded-coming {
+  opacity: 0.75;
+  cursor: progress;
+}
+.rewarded-coming-spin {
+  animation: rewarded-coming-spin 1s linear infinite;
+}
+@keyframes rewarded-coming-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rewarded-coming-spin {
+    animation: none;
+  }
+}

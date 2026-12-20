@@ -1292,6 +1292,7 @@ export const rewardedT = texts({
     doubleLabel: (coins: number) =>
       `Assistir a um vídeo para dobrar as moedas: mais ${coins}`,
     loading: "Abrindo o vídeo…",
+    coming: "Carregando vídeo…",
     earned: (coins: number) => `+${coins} moedas! Obrigado por assistir.`,
     closedEarly: "Assista até o fim para ganhar as moedas.",
     failed: "O vídeo não abriu agora. Tente mais tarde.",
@@ -1310,6 +1311,7 @@ export const rewardedT = texts({
     doubleLabel: (coins: number) =>
       `Watch a video to double your coins: ${coins} more`,
     loading: "Opening the video…",
+    coming: "Loading video…",
     earned: (coins: number) => `+${coins} coins! Thanks for watching.`,
     closedEarly: "Watch until the end to get the coins.",
     failed: "The video didn't open right now. Try again later.",
@@ -1329,6 +1331,7 @@ export const rewardedT = texts({
     doubleLabel: (coins: number) =>
       `Ver un video para duplicar tus monedas: ${coins} más`,
     loading: "Abriendo el video…",
+    coming: "Cargando video…",
     earned: (coins: number) => `¡+${coins} monedas! Gracias por mirar.`,
     closedEarly: "Mira el video hasta el final para ganar las monedas.",
     failed: "El video no se pudo abrir ahora. Inténtalo más tarde.",

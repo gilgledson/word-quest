@@ -1,5 +1,5 @@
-import { useEffect, useRef, type ReactNode } from "react";
-import { Clapperboard } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Clapperboard, LoaderCircle } from "lucide-react";
 import { today } from "../data/catalog";
 import {
   alreadyDoubled,
@@ -11,6 +11,7 @@ import {
   canOffer,
   startRewarded,
   useRewarded,
+  videoOnTheWay,
   watchRewarded,
   type AdOutcome,
 } from "../services/rewardedAds";
@@ -37,6 +38,11 @@ interface Props {
   onTap?: () => void;
   /** Enfeites dentro do botão (o selo ×2 do fim do duelo). */
   children?: ReactNode;
+  /**
+   * Com o vídeo ainda a caminho, mostra "Carregando vídeo…" (desligado) por até estes ms em vez de
+   * sumir; se ele ficar pronto nesse tempo, vira o botão normal (fim do duelo, 20/12/2026).
+   */
+  waitMs?: number;
 }
 
 /**
@@ -57,6 +63,7 @@ export function RewardedButton({
   onResult,
   onTap,
   children,
+  waitMs = 0,
 }: Props) {
   const state = usePlayer((s) => s.player.rewarded);
   // Plus: as moedas entram sem vídeo; o botão diz isso no lugar de "assistir".
@@ -67,12 +74,52 @@ export function RewardedButton({
   const doubled = !!doubleKey && alreadyDoubled(state, day, doubleKey);
   const visible = !doubled && (busy || canOffer(ready, left));
   useEffect(() => void startRewarded(), []);
+  // Espera pelo vídeo: decidida uma vez, na abertura (com vídeo a caminho e vídeos sobrando hoje).
+  const [waiting, setWaiting] = useState(
+    () => waitMs > 0 && !doubled && left > 0 && !plus && videoOnTheWay(),
+  );
+  const waitStart = useRef(Date.now());
+  useEffect(() => {
+    if (!waiting) return;
+    track("rewarded_wait_shown", { place });
+    const timer = window.setTimeout(() => {
+      setWaiting(false);
+      track("rewarded_wait_timeout", { place });
+    }, waitMs);
+    return () => window.clearTimeout(timer);
+    // Só na abertura da espera.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [waiting]);
+  useEffect(() => {
+    if (!waiting || !visible) return;
+    setWaiting(false);
+    track("rewarded_wait_ready", {
+      place,
+      wait_s: String(Math.round((Date.now() - waitStart.current) / 1000)),
+    });
+  }, [waiting, visible, place]);
   const shown = useRef(false);
   useEffect(() => {
     if (!visible || shown.current) return;
     shown.current = true;
     track("rewarded_offer_shown", { place });
   }, [visible, place]);
+  if (!visible && waiting && !doubled)
+    return (
+      <button
+        type="button"
+        className={`${className} rewarded-coming`}
+        disabled
+        aria-busy="true"
+      >
+        <LoaderCircle
+          size={18}
+          className="rewarded-coming-spin"
+          aria-hidden="true"
+        />
+        {t.coming}
+      </button>
+    );
   if (!visible) return null;
   return (
     <button
