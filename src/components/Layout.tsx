@@ -177,7 +177,7 @@ export function Layout() {
         <Wallet />
         {!playing && <MusicButton />}
         {!playing && <NotificationsButton />}
-        {sideNav && <PlayerChip />}
+        {(sideNav || (wide && playing)) && <PlayerChip />}
         {playing && restart && (
           <button
             className="settings-button restart-match"

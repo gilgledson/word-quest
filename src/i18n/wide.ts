@@ -3,6 +3,11 @@ import { plural, texts } from "./index";
 
 export const wideT = texts({
   pt: {
+    confirm: "Confirmar",
+    acrossTab: (n: number) => `Horizontais (${n})`,
+    downTab: (n: number) => `Verticais (${n})`,
+    cluesLabel: "Pistas da grade",
+    clueDone: "resolvida",
     league: "Liga",
     collections: "Coleções",
     standings: "Classificação do grupo",
@@ -36,6 +41,11 @@ export const wideT = texts({
     casualCta: "Escolher tema",
   },
   en: {
+    confirm: "Confirm",
+    acrossTab: (n: number) => `Across (${n})`,
+    downTab: (n: number) => `Down (${n})`,
+    cluesLabel: "Grid clues",
+    clueDone: "solved",
     league: "League",
     collections: "Collections",
     standings: "Group standings",
@@ -68,6 +78,11 @@ export const wideT = texts({
     casualCta: "Pick a theme",
   },
   es: {
+    confirm: "Confirmar",
+    acrossTab: (n: number) => `Horizontales (${n})`,
+    downTab: (n: number) => `Verticales (${n})`,
+    cluesLabel: "Pistas de la grilla",
+    clueDone: "resuelta",
     league: "Liga",
     collections: "Colecciones",
     standings: "Clasificación del grupo",
