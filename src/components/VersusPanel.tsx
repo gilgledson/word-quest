@@ -16,6 +16,11 @@ interface Side {
   moodKey: number;
   /** Sem conexão (duelo ao vivo): o rosto fica em cinza com o selo de wi-fi cortado. */
   offline?: boolean;
+  /**
+   * Duelo online com pessoa: bolinha no canto do rosto, verde com a partida aberta agora (`true`) e
+   * cinza fora dela (`false`). Sem valor (computador, partida acabada), sem bolinha.
+   */
+  online?: boolean;
   /** Tocar no rosto encerra a partida (o amigo sumiu há tempo demais); sem isso, não é botão. */
   onClaim?: () => void;
   /** Moldura de perfil em volta do rosto (a do jogador; no duelo online, também a do rival). */
@@ -64,6 +69,13 @@ export function VersusPanel({
       />
       {s.frame && <FrameArt frame={s.frame} />}
       {s.plus && <PlusStamp />}
+      {s.online !== undefined && !s.offline && (
+        <span
+          className={`online-dot${s.online ? "" : " away"}`}
+          data-testid={s.online ? "online-dot" : "away-dot"}
+          aria-hidden="true"
+        />
+      )}
       {s.offline && (
         <span className="offline-badge" aria-hidden="true">
           <WifiOff strokeWidth={3} />
@@ -89,8 +101,16 @@ export function VersusPanel({
       ) : (
         <span
           className={`duelist-frame ${s.frame ? "has-frame" : ""} ${s.plus ? "has-stamp" : ""}`}
-          aria-label={s.offline ? MT.offline(s.name) : undefined}
-          role={s.offline ? "img" : undefined}
+          aria-label={
+            s.offline
+              ? MT.offline(s.name)
+              : s.online === undefined
+                ? undefined
+                : s.online
+                  ? MT.online(s.name)
+                  : MT.away(s.name)
+          }
+          role={s.offline || s.online !== undefined ? "img" : undefined}
         >
           {portrait(s)}
         </span>
