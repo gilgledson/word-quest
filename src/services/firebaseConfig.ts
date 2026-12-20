@@ -21,12 +21,15 @@ export const firebaseConfig = {
 export const onlineConfigured = firebaseConfig.apiKey !== "";
 
 /**
- * Client ID OAuth do tipo "Aplicativo da Web" do projeto `wordquest-online` (Google Cloud >
- * Credenciais; criado ao ligar o provedor Google no Firebase Auth). Público por natureza: o login
- * Google nativo do Android (Credential Manager) pede o ID token para este cliente. Vazio: o botão do
- * Google não aparece no Android. Configurado em 19/12/2026 (provedor Google ativado pelo dono).
+ * Client ID OAuth "Aplicativo da Web" que o login Google nativo do Android (Credential Manager) usa
+ * como público do ID token. É o "WordQuest servidor" do projeto do Play Games (`wordquest-514901`),
+ * e não o do `wordquest-online`: o Google exige que o cliente Android (pacote + SHA-1 da chave da
+ * loja) esteja no MESMO projeto do cliente web, e o da chave da Play (30:3E…) já existe no projeto
+ * do Play Games (uma combinação pacote + SHA-1 só pode existir em um projeto). Com o cliente do
+ * `wordquest-online` o seletor de contas fechava sozinho ("Login cancelado", 20/12/2026).
+ * O Firebase aceita o token porque este ID está na lista de clientes externos do provedor Google
+ * (Authentication > Método de login > Google). Público por natureza. Vazio: sem botão no Android.
  */
 export const googleWebClientId =
-  "896431008098-qpqeimapqbou9rf8rrf7q67pvt0j8de0.apps.googleusercontent.com";
-/** Domínio do jogo na web, onde o login usa o proxy `/__/auth` (deploy/caddy/jogo.caddy). */
+  "185387215466-0fg78t1lsm6i9choldaum51uf6rkvboa.apps.googleusercontent.com";
 export const WEB_HOST = "jogar.wordquest.com.br";
