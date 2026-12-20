@@ -105,6 +105,8 @@ import { Board } from "./puzzle/Board";
 import { ScoreFloats } from "./puzzle/ScoreFloats";
 import { SwapDialog } from "./puzzle/SwapDialog";
 import { TurnControls } from "./puzzle/TurnControls";
+import { ClueList } from "./puzzle/ClueList";
+import { useWideWeb } from "../hooks/useWideWeb";
 import { JokerTour, TipTour, type TipId } from "./puzzle/GameTour";
 import { confirmMessage } from "./puzzle/messages";
 import { TutorialTip } from "./puzzle/TutorialTip";
@@ -1281,6 +1283,8 @@ export function Duel({
   const word = puzzle.words.find((w) => w.id === selected);
   const active = word ? positions(word) : [];
   const solved = engine.solved(session);
+  // Web em tela larga: placar e ferramentas à esquerda, tabuleiro no meio, pistas e banco à direita.
+  const wide = useWideWeb();
   const complete = engine.complete(session);
   const shortDuel = roundOf(session);
   // Progresso da palavra escolhida: letras já na grade (confirmadas ou não) e o que fechar vale.
@@ -2223,8 +2227,9 @@ export function Duel({
           >
             <ArrowLeft />
           </Link>
-          {/* Título só para leitor de tela: a linha de cima fica com os dois jogadores (tabuleiro maior). */}
-          <div className="sr-only">
+          {/* Título só para leitor de tela: a linha de cima fica com os dois jogadores (tabuleiro maior).
+              Na tela larga ele aparece no topo do placar, na coluna da esquerda. */}
+          <div className="sr-only puzzle-heading">
             <span className="eyebrow">
               {online ? (
                 MT.liveDuel
@@ -2321,6 +2326,7 @@ export function Duel({
           nudgeCell={assistCell}
           assistCells={assistWordCells}
           boardFrame={board ? boardArt(board) : undefined}
+          clueMax={wide ? 24 : undefined}
           puzzle={puzzle}
           engine={engine}
           session={session}
@@ -2346,6 +2352,17 @@ export function Duel({
         <div className="result-sheet-space" aria-hidden="true" />
       ) : (
         <>
+          {wide && (
+            <ClueList
+              words={puzzle.words}
+              selected={selected}
+              solved={new Set(solved.map((w) => w.id))}
+              rotated={grid.rotated}
+              onChoose={(id) => {
+                if (mine) choose(id);
+              }}
+            />
+          )}
           <section
             className={`selected-word ${assistStep >= 1 && suggestion?.wordId === selected ? "stuck-glow" : ""}`}
           >
@@ -2478,6 +2495,7 @@ export function Duel({
                 update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "trocar"] }));
             }}
             onConfirm={confirm}
+            split={wide}
             onHint={hint}
             hintCost={hintQuote(session)?.cost ?? null}
             coins={player.coins}

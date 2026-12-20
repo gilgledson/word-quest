@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { economy, type Tile } from "../../game/crossword-engine";
 import { useRackSlots } from "../../hooks/useRackSlots";
 import type { useLetterDrag } from "../../hooks/useLetterDrag";
+import { wideT } from "../../i18n/wide";
 import { MT } from "../../i18n/match";
 
 interface Props {
@@ -62,6 +63,11 @@ interface Props {
    * alcança, e a Loja passa para a esquerda.
    */
   chat?: ReactNode;
+  /**
+   * Web em tela larga: Trocar, Dica, Livro, Itens e chat saem do banco e da barra para uma coluna
+   * própria (`.wide-tools`, à esquerda do tabuleiro); o banco e o Confirmar ficam à direita.
+   */
+  split?: boolean;
 }
 /** Banco de letras e a barra de ações (trocar, confirmar/passar, dica). */
 export function TurnControls({
@@ -94,6 +100,7 @@ export function TurnControls({
   toolsLocked = false,
   chat,
   book,
+  split = false,
 }: Props) {
   const slots = useRackSlots(
     rack.map((t) => t.id),
@@ -105,13 +112,90 @@ export function TurnControls({
   // O botão diz quantas letras a confirmação vale, em vez de um número solto no canto.
   const confirmLabel = MT.confirmN(pendingCount);
   const byId = new Map(rack.map((t) => [t.id, t]));
+  const itemsButton = showItems ? (
+    <motion.button
+      type="button"
+      disabled={!mine}
+      onClick={onItems}
+      whileTap={fxEnabled ? { scale: 0.92 } : undefined}
+      aria-label={itemsCount > 0 ? MT.shopN(itemsCount) : MT.quickShop}
+      className="quick-shop-button"
+    >
+      <img src="/art/loja/mochila.webp" alt="" draggable={false} />
+      <span>{MT.shopShort}</span>
+      {itemsCount > 0 && <b aria-hidden="true">{itemsCount}</b>}
+    </motion.button>
+  ) : null;
+  const swapButton = (
+    <button
+      disabled={!mine || !rack.length || swapped || toolsLocked}
+      onClick={onSwap}
+      aria-label={MT.swap}
+    >
+      <Shuffle />
+      {MT.swap}{" "}
+      <span>
+        {swapped ? MT.onePerTurn : swapFree ? MT.free : `${economy.swap[0]} ◉`}
+      </span>
+    </button>
+  );
+  const hintButton = (
+    <button
+      className={`${hinting ? "fx-hint-btn" : ""} ${nudging ? "stuck-pulse" : ""}`}
+      disabled={!mine || toolsLocked || hintCost === null}
+      onClick={onHint}
+      aria-label={MT.hintButton}
+      title={hintCost === null ? MT.hintLimit : MT.hintLabel(hintCost)}
+      data-hint-button=""
+    >
+      <Lightbulb />
+      {MT.hintButton}{" "}
+      {hintCost === 0 ? (
+        <span className="plus-free">
+          {MT.hintFree}
+          {videoHints > 0 && ` ×${videoHints}`}
+        </span>
+      ) : (
+        hintCost !== null && (
+          <span
+            className={
+              coins !== undefined && coins < hintCost ? "hint-short" : ""
+            }
+          >
+            {hintCost} ◉
+          </span>
+        )
+      )}
+    </button>
+  );
   return (
     <>
+      {split && (
+        <div className="wide-tools">
+          <div className="wide-tools-card">
+            {swapButton}
+            <button
+              type="button"
+              className="pass-button"
+              disabled={!mine || confirmLocked || hasPending}
+              onClick={onConfirm}
+              aria-label={MT.pass}
+            >
+              <SkipForward />
+              {MT.pass}
+            </button>
+            {hintButton}
+            {book}
+            {itemsButton}
+          </div>
+          {chat}
+        </div>
+      )}
       <div
-        className={`bank-row ${showItems || chat || book ? "with-shop" : ""} ${chat ? "with-chat" : ""}`}
+        className={`bank-row ${!split && (showItems || chat || book) ? "with-shop" : ""} ${!split && chat ? "with-chat" : ""}`}
       >
-        {chat}
-        {!chat && book}
+        {!split && chat}
+        {!split && !chat && book}
         <div className="letter-bank" role="group" aria-label={MT.rackLetters}>
           {slots.map((id, slot) => {
             const t = id ? byId.get(id) : undefined;
@@ -152,47 +236,22 @@ export function TurnControls({
             );
           })}
         </div>
-        {showItems && (
-          <motion.button
-            type="button"
-            disabled={!mine}
-            onClick={onItems}
-            whileTap={fxEnabled ? { scale: 0.92 } : undefined}
-            aria-label={itemsCount > 0 ? MT.shopN(itemsCount) : MT.quickShop}
-            className="quick-shop-button"
-          >
-            <img src="/art/loja/mochila.webp" alt="" draggable={false} />
-            <span>{MT.shopShort}</span>
-            {itemsCount > 0 && <b aria-hidden="true">{itemsCount}</b>}
-          </motion.button>
-        )}
+        {!split && itemsButton}
       </div>
       <div className="puzzle-tools">
-        <button
-          disabled={!mine || !rack.length || swapped || toolsLocked}
-          onClick={onSwap}
-          aria-label={MT.swap}
-        >
-          <Shuffle />
-          {MT.swap}{" "}
-          <span>
-            {swapped
-              ? MT.onePerTurn
-              : swapFree
-                ? MT.free
-                : `${economy.swap[0]} ◉`}
-          </span>
-        </button>
+        {!split && swapButton}
         <motion.button
           className={`confirm-button ${hasPending ? "" : "is-pass"}`}
-          disabled={!mine || confirmLocked}
+          disabled={!mine || confirmLocked || (split && !hasPending)}
           onClick={onConfirm}
           whileTap={fxEnabled ? { scale: 0.94 } : undefined}
-          aria-label={hasPending ? confirmLabel : MT.pass}
+          aria-label={
+            hasPending ? confirmLabel : split ? wideT.confirm : MT.pass
+          }
         >
-          {hasPending ? <Check /> : <SkipForward />}
+          {hasPending || split ? <Check /> : <SkipForward />}
           <small data-testid="confirm-label">
-            {hasPending ? confirmLabel : MT.pass}
+            {hasPending ? confirmLabel : split ? wideT.confirm : MT.pass}
           </small>
           {fxEnabled && pulse > 0 && (
             <span key={pulse} className="confirm-pulse" aria-hidden="true" />
@@ -204,33 +263,7 @@ export function TurnControls({
             {MT.stuckFree}
           </span>
         )}
-        <button
-          className={`${hinting ? "fx-hint-btn" : ""} ${nudging ? "stuck-pulse" : ""}`}
-          disabled={!mine || toolsLocked || hintCost === null}
-          onClick={onHint}
-          aria-label={MT.hintButton}
-          title={hintCost === null ? MT.hintLimit : MT.hintLabel(hintCost)}
-          data-hint-button=""
-        >
-          <Lightbulb />
-          {MT.hintButton}{" "}
-          {hintCost === 0 ? (
-            <span className="plus-free">
-              {MT.hintFree}
-              {videoHints > 0 && ` ×${videoHints}`}
-            </span>
-          ) : (
-            hintCost !== null && (
-              <span
-                className={
-                  coins !== undefined && coins < hintCost ? "hint-short" : ""
-                }
-              >
-                {hintCost} ◉
-              </span>
-            )
-          )}
-        </button>
+        {!split && hintButton}
       </div>
     </>
   );

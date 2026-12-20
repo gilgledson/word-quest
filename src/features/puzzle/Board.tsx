@@ -47,6 +47,8 @@ interface Props {
   nudgeCell?: string;
   /** Assistência automática (etapa 1+): as casas da pista sugerida, com brilho suave. */
   assistCells?: string[];
+  /** Maior letra da pista, em px (web em tela larga: casas grandes, letra maior). */
+  clueMax?: number;
 }
 /** Grade 8×10 com as pistas, as letras e a interação por toque e arrasto. */
 export function Board({
@@ -71,6 +73,7 @@ export function Board({
   onChoose,
   onUnplace,
   boardFrame,
+  clueMax = 15,
 }: Props) {
   const { ref: gridRef, cell: cellSize, rotated } = grid;
   const cellH = grid.cellH ?? cellSize;
@@ -100,8 +103,8 @@ export function Board({
           cellSize - 6,
           double ? cellH / 2 - 3 : cellH - 5,
           double
-            ? Math.min(cellSize * 0.2, 12.5)
-            : Math.min(cellSize * 0.22, 15),
+            ? Math.min(cellSize * 0.2, (clueMax * 12.5) / 15)
+            : Math.min(cellSize * 0.22, clueMax),
           double ? 6.5 : 7,
           double ? 1 : 1.05,
         );
