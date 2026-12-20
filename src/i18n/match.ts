@@ -41,7 +41,8 @@ export const MT = texts({
     noCoinsHintVideo: (n: number) => `Ver vídeo: ganhe ${n} dicas`,
     noCoinsHintAfter: "A primeira entra logo depois do vídeo.",
     noCoinsHintFree: "Usar 1 dica grátis",
-    noCoinsHintFreeAfter: "Sem vídeo agora? Esta é por nossa conta (1 por partida).",
+    noCoinsHintFreeAfter:
+      "Sem vídeo agora? Esta é por nossa conta (1 por partida).",
     noCoinsHintOther: "Você também ganha moedas vencendo partidas.",
     buildFirst: (word: string) => `Monte ${word} primeiro.`,
     wordFound: "Palavra descoberta! Escolha outra pista.",
@@ -239,7 +240,8 @@ export const MT = texts({
     noCoinsHintVideo: (n: number) => `Watch a video: get ${n} hints`,
     noCoinsHintAfter: "The first one is used right after the video.",
     noCoinsHintFree: "Use 1 free hint",
-    noCoinsHintFreeAfter: "No video right now? This one is on us (1 per match).",
+    noCoinsHintFreeAfter:
+      "No video right now? This one is on us (1 per match).",
     noCoinsHintOther: "You also earn coins by winning matches.",
     buildFirst: (word: string) => `Build ${word} first.`,
     wordFound: "Word found! Pick another clue.",
@@ -426,7 +428,8 @@ export const MT = texts({
     noCoinsHintVideo: (n: number) => `Ver video: gana ${n} pistas`,
     noCoinsHintAfter: "La primera se usa justo después del video.",
     noCoinsHintFree: "Usar 1 pista gratis",
-    noCoinsHintFreeAfter: "¿Sin video ahora? Esta va por nuestra cuenta (1 por partida).",
+    noCoinsHintFreeAfter:
+      "¿Sin video ahora? Esta va por nuestra cuenta (1 por partida).",
     noCoinsHintOther: "También ganas monedas venciendo partidas.",
     buildFirst: (word: string) => `Arma ${word} primero.`,
     wordFound: "¡Palabra descubierta! Elige otra pista.",
