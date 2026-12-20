@@ -120,6 +120,8 @@ import {
 } from "../game/builder/adventure";
 import { HomeVideo } from "./HomeCards";
 import { FirstHome, newcomer } from "./FirstHome";
+import { WideHome } from "./WideHome";
+import { useWideWeb } from "../hooks/useWideWeb";
 import { UpdateCard, UpdateRewardFlow } from "./UpdateNudge";
 import { PlusOpenFlow } from "./Premium";
 import { onlineAvailable } from "../services/online";
@@ -140,6 +142,8 @@ export function Home() {
   );
   // Quem ainda não venceu nada vê só o convite para a primeira fase.
   const first = usePlayer((s) => newcomer(s.player));
+  // Web em tela larga: os mesmos cartões arrumados em painéis (features/WideHome).
+  const wide = useWideWeb();
   if (first) return <FirstHome />;
   return (
     <>
@@ -149,12 +153,18 @@ export function Home() {
       <UpdateCard />
       {/* Web: convite (não obrigatório) para salvar o progresso numa conta Google. */}
       <AccountWelcome />
-      {/* Um botão principal por vez: quem ainda não venceu fase começa pela Aventura (o tutorial
+      {wide ? (
+        <WideHome />
+      ) : (
+        <>
+          {/* Um botão principal por vez: quem ainda não venceu fase começa pela Aventura (o tutorial
           está na fase 1); depois, o duelo online, que é o que o jogo quer popularizar. */}
-      {!wins && <WorldCard primary />}
-      {onlineAvailable() && <DuelCard primary={!!wins} />}
-      {onlineAvailable() && <LeagueHomeCard />}
-      {!!wins && <WorldCard />}
+          {!wins && <WorldCard primary />}
+          {onlineAvailable() && <DuelCard primary={!!wins} />}
+          {onlineAvailable() && <LeagueHomeCard />}
+          {!!wins && <WorldCard />}
+        </>
+      )}
       {/* Vídeo premiado: banner abaixo do mundo quando cabe; senão, botão flutuante. */}
       <HomeVideo />
       <DailyRewardFlow />
@@ -446,6 +456,48 @@ export function Casual() {
   // "Jogar" abre a configuração da partida (tamanho do tabuleiro e tempo por jogada).
   const play = (theme: CasualTheme) =>
     navigate(`/casual/nova?tema=${theme.id}`);
+  // Web em tela larga: os temas numa grade (o carrossel é do celular).
+  const wide = useWideWeb();
+  const themeBody = (t: CasualTheme) => {
+    const Icon = THEME_ICONS[t.id] ?? Shapes;
+    const finished = t.puzzles.filter((g) => done(g.id)).length;
+    return (
+      <>
+        <AssetImage
+          className="theme-art"
+          src={themeArt(t)}
+          alt=""
+          width={512}
+          height={512}
+          draggable={false}
+        />
+        <span className="theme-icon" aria-hidden="true">
+          <Icon size={30} />
+        </span>
+        <strong>{t.nome}</strong>
+        <small>{casualT.won(finished, t.puzzles.length)}</small>
+        <span
+          className="theme-progress"
+          role="progressbar"
+          aria-label={casualT.progress(t.nome)}
+          aria-valuenow={finished}
+          aria-valuemin={0}
+          aria-valuemax={t.puzzles.length}
+        >
+          <i style={{ width: `${(finished / t.puzzles.length) * 100}%` }} />
+        </span>
+        <button
+          type="button"
+          className="button primary theme-play"
+          aria-label={casualT.playTheme(t.nome)}
+          onClick={() => play(t)}
+        >
+          {casualT.play}{" "}
+          <Play size={18} fill="currentColor" aria-hidden="true" />
+        </button>
+      </>
+    );
+  };
   return (
     <>
       <div className="page-heading">
@@ -465,66 +517,48 @@ export function Casual() {
           <ArrowRight size={20} aria-hidden="true" />
         </Link>
       )}
-      <Deck
-        className="theme-deck"
-        label={casualT.themes}
-        items={casualThemes}
-        keyOf={(t) => t.id}
-        cardProps={(t) => ({
-          className: "theme-card",
-          "data-theme": t.id,
-          style: themeColors(t),
-        })}
-        render={(t) => {
-          const Icon = THEME_ICONS[t.id] ?? Shapes;
-          const finished = t.puzzles.filter((g) => done(g.id)).length;
-          return (
-            <>
-              <AssetImage
-                className="theme-art"
-                src={themeArt(t)}
-                alt=""
-                width={512}
-                height={512}
-                draggable={false}
-              />
-              <span className="theme-icon" aria-hidden="true">
-                <Icon size={30} />
-              </span>
-              <strong>{t.nome}</strong>
-              <small>{casualT.won(finished, t.puzzles.length)}</small>
-              <span
-                className="theme-progress"
-                role="progressbar"
-                aria-label={casualT.progress(t.nome)}
-                aria-valuenow={finished}
-                aria-valuemin={0}
-                aria-valuemax={t.puzzles.length}
-              >
-                <i
-                  style={{ width: `${(finished / t.puzzles.length) * 100}%` }}
-                />
-              </span>
-              <button
-                type="button"
-                className="button primary theme-play"
-                aria-label={casualT.playTheme(t.nome)}
-                onClick={() => play(t)}
-              >
-                {casualT.play}{" "}
-                <Play size={18} fill="currentColor" aria-hidden="true" />
-              </button>
-            </>
-          );
-        }}
-      />
-      <BuilderPromo place="casual" />
-      {onlineAvailable() && (
-        <Link className="online-entry" to="/online">
-          <Swords size={22} aria-hidden="true" />
-          <b>{casualT.playFriend}</b>
-        </Link>
+      {wide ? (
+        <ul className="theme-grid" aria-label={casualT.themes}>
+          {casualThemes.map((t) => (
+            <li
+              key={t.id}
+              className="theme-card"
+              data-theme={t.id}
+              style={themeColors(t)}
+            >
+              {themeBody(t)}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Deck
+          className="theme-deck"
+          label={casualT.themes}
+          items={casualThemes}
+          keyOf={(t) => t.id}
+          cardProps={(t) => ({
+            className: "theme-card",
+            "data-theme": t.id,
+            style: themeColors(t),
+          })}
+          render={themeBody}
+        />
       )}
+      <div className="casual-extras">
+        <BuilderPromo place="casual" />
+        {onlineAvailable() && (
+          <Link className="online-entry" to="/online">
+            {wide && (
+              <span className="online-entry-faces" aria-hidden="true">
+                <img src="/art/opponents/jogador-happy.webp" alt="" />
+                <img src="/art/opponents/latina-happy.webp" alt="" />
+              </span>
+            )}
+            <Swords size={22} aria-hidden="true" />
+            <b>{casualT.playFriend}</b>
+          </Link>
+        )}
+      </div>
     </>
   );
 }
@@ -536,11 +570,19 @@ export function Daily() {
   const shareResult = dailyResultText(p, date, streak);
   // Uma chance por dia: depois da partida (vencida ou não) o botão só revisita a grade.
   const played = p.daily.includes(date) || dailyFinished(p.sessions, date);
+  // Web em tela larga: arte, título e os números da sequência no cartão da semana.
+  const wide = useWideWeb();
   return (
     <>
       {/* Sem o topo grande: a semana e o ranking já abrem a tela. */}
       <h1 className="sr-only">{dailyT.title}</h1>
       <section className="calendar-card daily-first">
+        {wide && (
+          <div className="daily-wide-head" aria-hidden="true">
+            <img src="/art/conquistas/diario-7.webp" alt="" draggable={false} />
+            <strong>{dailyT.title}</strong>
+          </div>
+        )}
         <DailyWeek date={date} won={p.daily} />
         {shareResult ? (
           <div className="daily-actions">
@@ -563,6 +605,17 @@ export function Daily() {
           </Link>
         )}
       </section>
+      {wide && (
+        <section className="daily-wide-stats" aria-label={dailyT.title}>
+          <span>
+            <b>{streak}</b> {dailyT.streak(streak).replace(/^\d+\s*/, "")}
+          </span>
+          <span>
+            <b>{p.daily.length}</b>{" "}
+            {dailyT.completed(p.daily.length).replace(/^\d+\s*/, "")}
+          </span>
+        </section>
+      )}
       <DailyRankCard date={date} />
       <DailyRankResultFlow />
     </>
@@ -610,6 +663,15 @@ export function Profile() {
   const ready = claimableCount(p);
   const friendRequests = useInbox((s) => s.requests.length);
   const stars = Object.values(p.stars).reduce((a, b) => a + b, 0);
+  const wide = useWideWeb();
+  const summary = (
+    <>
+      <BookProfileCard />
+      <AccountCard />
+      <PlayGamesCard />
+      <ProfileStats />
+    </>
+  );
   return (
     <>
       <section className="profile-header" aria-label={profileT.you}>
@@ -663,21 +725,22 @@ export function Profile() {
           }),
         }))}
       />
+      {/* Web em tela larga: o resumo (Livro, conta e progresso) fica sempre à esquerda; a aba
+          aberta vai num cartão à direita (no Resumo, a prévia das conquistas). */}
+      {wide && <div className="profile-left">{summary}</div>}
       <div
-        className="profile-panel page-scroll"
+        className={`profile-panel page-scroll profile-panel-${tab}`}
         role="tabpanel"
         id="profile-panel"
         aria-label={profileT.tabPanel(profileT.tabs[tab])}
       >
-        {tab === "resumo" && (
-          <>
-            <BookProfileCard />
-            <AccountCard />
-            <PlayGamesCard />
-            <ProfileStats />
-          </>
+        {wide && (
+          <h2 className="profile-panel-title">
+            {profileT.tabs[tab === "resumo" ? "conquistas" : tab]}
+          </h2>
         )}
-        {tab === "conquistas" && <Achievements />}
+        {tab === "resumo" && (wide ? <Achievements wide limit={3} /> : summary)}
+        {tab === "conquistas" && <Achievements wide={wide} />}
         {tab === "rivais" && <ProfileRivals />}
         {tab === "amigos" && <FriendsPanel />}
         {tab === "ajustes" && <ProfileSettings />}
@@ -1056,7 +1119,14 @@ function ProfileStats() {
   );
 }
 /** Conquistas, uma medalha por vez: as prontas para resgatar vêm primeiro; as já resgatadas, por último. */
-function Achievements() {
+function Achievements({
+  wide = false,
+  limit,
+}: {
+  /** Web em tela larga: lista em pé (sem carrossel); `limit` corta a lista da coluna do Resumo. */
+  wide?: boolean;
+  limit?: number;
+}) {
   const p = usePlayer((s) => s.player);
   const update = usePlayer((s) => s.update);
   const rank = (a: AchievementStatus) => (a.claimed ? 2 : a.done ? 0 : 1);
@@ -1067,6 +1137,62 @@ function Achievements() {
   const claimed = list.filter((a) => a.claimed).length;
   const ready = list.filter((a) => a.done && !a.claimed);
   const readyCoins = ready.reduce((n, a) => n + a.coins, 0);
+  const medal = (a: AchievementStatus) => (
+    <>
+      <img
+        className="medal-art"
+        src={`/art/conquistas/${a.id}.webp`}
+        alt=""
+        width={132}
+        height={132}
+        draggable={false}
+      />
+      <strong>{a.title}</strong>
+      <p>{a.text}</p>
+      {!a.done && (
+        <span className="achievement-progress">
+          <span
+            className="bar"
+            role="progressbar"
+            aria-label={profileT.achievementProgress(a.title)}
+            aria-valuenow={a.progress}
+            aria-valuemin={0}
+            aria-valuemax={a.goal}
+          >
+            <i style={{ width: `${(a.progress / a.goal) * 100}%` }} />
+          </span>
+          <small>
+            {a.progress}/{a.goal}
+          </small>
+        </span>
+      )}
+      {a.claimed ? (
+        <span className="achievement-prize">{profileT.claimedOne}</span>
+      ) : a.done ? (
+        <button
+          type="button"
+          className="achievement-claim"
+          aria-label={profileT.claimLabel(a.coins, a.title)}
+          onClick={() => {
+            coinSource("conquista");
+            update((s) => claimAchievement(s, a.id));
+          }}
+        >
+          {profileT.claim}{" "}
+          <span className="claim-reward">
+            <CoinIcon size={16} /> +{a.coins}
+          </span>
+        </button>
+      ) : (
+        <span
+          className="achievement-prize"
+          aria-label={profileT.prizeLabel(a.coins)}
+        >
+          <CoinIcon size={16} /> {profileT.coins(a.coins)}
+        </span>
+      )}
+    </>
+  );
   return (
     <>
       <div className="achievements-bar">
@@ -1090,68 +1216,29 @@ function Achievements() {
           </button>
         )}
       </div>
-      <Deck
-        className="medal-deck"
-        label={profileT.achievements}
-        items={list}
-        keyOf={(a) => a.id}
-        cardProps={(a) => ({
-          className: `medal ${a.done ? "earned" : ""} ${a.claimed ? "claimed" : ""}`,
-        })}
-        render={(a) => (
-          <>
-            <img
-              className="medal-art"
-              src={`/art/conquistas/${a.id}.webp`}
-              alt=""
-              width={132}
-              height={132}
-              draggable={false}
-            />
-            <strong>{a.title}</strong>
-            <p>{a.text}</p>
-            {!a.done && (
-              <span className="achievement-progress">
-                <span
-                  className="bar"
-                  role="progressbar"
-                  aria-label={profileT.achievementProgress(a.title)}
-                  aria-valuenow={a.progress}
-                  aria-valuemin={0}
-                  aria-valuemax={a.goal}
-                >
-                  <i style={{ width: `${(a.progress / a.goal) * 100}%` }} />
-                </span>
-                <small>
-                  {a.progress}/{a.goal}
-                </small>
-              </span>
-            )}
-            {a.claimed ? (
-              <span className="achievement-prize">{profileT.claimedOne}</span>
-            ) : a.done ? (
-              <button
-                type="button"
-                className="achievement-claim"
-                aria-label={profileT.claimLabel(a.coins, a.title)}
-                onClick={() => {
-                  coinSource("conquista");
-                  update((s) => claimAchievement(s, a.id));
-                }}
-              >
-                {profileT.claim} <CoinIcon size={16} /> +{a.coins}
-              </button>
-            ) : (
-              <span
-                className="achievement-prize"
-                aria-label={profileT.prizeLabel(a.coins)}
-              >
-                <CoinIcon size={16} /> {profileT.coins(a.coins)}
-              </span>
-            )}
-          </>
-        )}
-      />
+      {wide ? (
+        <ul className="medal-list" aria-label={profileT.achievements}>
+          {list.slice(0, limit).map((a) => (
+            <li
+              key={a.id}
+              className={`medal ${a.done ? "earned" : ""} ${a.claimed ? "claimed" : ""}`}
+            >
+              {medal(a)}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Deck
+          className="medal-deck"
+          label={profileT.achievements}
+          items={list}
+          keyOf={(a) => a.id}
+          cardProps={(a) => ({
+            className: `medal ${a.done ? "earned" : ""} ${a.claimed ? "claimed" : ""}`,
+          })}
+          render={medal}
+        />
+      )}
     </>
   );
 }
