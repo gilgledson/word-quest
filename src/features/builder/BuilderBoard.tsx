@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { cssUrl } from "../../services/platform";
 import { ZoomIn, ZoomOut } from "lucide-react";
 import { cellKey } from "../../game/builder/board";
 import type { Board, Tile } from "../../game/builder/types";
@@ -162,7 +163,7 @@ export function BuilderBoard({
           className={`board-wrap ${boardFrame ? "framed" : ""}`}
           style={
             boardFrame
-              ? ({ "--board-frame": `url(${boardFrame})` } as CSSProperties)
+              ? ({ "--board-frame": cssUrl(boardFrame) } as CSSProperties)
               : undefined
           }
         >

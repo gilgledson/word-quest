@@ -1,4 +1,5 @@
 import { CLARITY_MASK } from "../services/clarity";
+import { cssUrl } from "../services/platform";
 import { coinSource } from "../services/coinFlow";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Check } from "lucide-react";
@@ -378,7 +379,7 @@ export function BoardSwatch({
       data-board={board}
       style={
         board
-          ? ({ "--board-frame": `url(${boardArt(board)})` } as CSSProperties)
+          ? ({ "--board-frame": cssUrl(boardArt(board)) } as CSSProperties)
           : undefined
       }
       aria-hidden="true"

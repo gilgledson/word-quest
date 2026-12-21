@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PrivacyNotice } from "./PrivacyNotice";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { BOARD_SCENERY, boardInPlay } from "../game/boards";
 import { adventureWorld } from "../data/catalog";
@@ -244,6 +245,7 @@ export function Layout() {
       {/* Só na tela inicial (nas outras cobriria o título); o aviso de partida em andamento ocupa
           o mesmo lugar, então um de cada vez. */}
       <WebAppBar visible={home && !activeOnline && !myTurn} />
+      <PrivacyNotice visible={home && !activeOnline && !myTurn} />
       {error && (
         <p role="alert" className="error">
           {error}

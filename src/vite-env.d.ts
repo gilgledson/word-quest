@@ -9,6 +9,8 @@ interface ImportMetaEnv {
   readonly VITE_ONLY_BUNDLED_CONTENT?: string;
   /** "1" liga o vídeo premiado no build, "0" desliga (ver `src/services/adsConfig.ts`). */
   readonly VITE_REWARDED_ADS?: string;
+  /** Destino do build da web: `crazygames` no portal (ver `src/services/platform.ts`). */
+  readonly VITE_PLATFORM?: string;
   readonly VITE_TEMA_IA_DEMO?: string;
   /** Bloco de anúncio premiado do AdMob (Android) para o build da loja. */
   readonly VITE_ADMOB_REWARDED_ID?: string;

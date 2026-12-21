@@ -7,6 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "build:android": "tsc -b && vite build --mode capacitor && cap sync android",
+    "build:crazygames": "tsc -b && vite build --mode crazygames --outDir dist-crazygames && rm -f wordquest-crazygames.zip && cd dist-crazygames && zip -qr ../wordquest-crazygames.zip .",
     "test": "vitest run",
     "build:grade-servidor": "rolldown src/game/temaIA.ts --format esm --platform node --file functions/gradeTema.js --banner \"// Gerado de src/game/temaIA.ts (npm run build:grade-servidor). Não edite.\"",
     "preview": "vite preview --host 0.0.0.0",

@@ -1690,6 +1690,25 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
   > main {
   padding-top: 0;
 }
+/* Portal CrazyGames: aviso de privacidade no lugar da faixa (components/PrivacyNotice). */
+.first-home .privacy-notice {
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+}
+.privacy-notice a {
+  color: inherit;
+  font-weight: 800;
+}
+.privacy-notice-ok {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #f0a500;
+  color: #3b2600;
+  font-weight: 800;
+}
 .web-app-bar-main {
   display: flex;
   flex: 1;

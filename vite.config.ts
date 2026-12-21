@@ -17,10 +17,32 @@ self.addEventListener("activate", (event) => {
   );
 });
 `;
+/**
+ * Portal CrazyGames (docs/planos/crazygames.md): o jogo roda num endereço deles, dentro de uma pasta.
+ * Caminhos fixos como "/art/x.webp" apontariam para a raiz do site deles; aqui viram relativos
+ * ("./art/x.webp", resolvidos a partir do index.html) só nesse build, sem mexer nas telas. O conteúdo
+ * baixado durante o jogo passa por `portalPaths` (src/content/content.ts).
+ */
+const RELATIVE_PUBLIC = /(["'`])\/(art\/|audio\/|icon-)/g;
+const crazyGamesPaths = {
+  name: "crazygames-relative-paths",
+  enforce: "pre" as const,
+  transform(code: string, id: string) {
+    if (!/\/src\/.*\.(ts|tsx|json)$/.test(id) || id.includes("/src/tests/"))
+      return;
+    if (!RELATIVE_PUBLIC.test(code)) return;
+    RELATIVE_PUBLIC.lastIndex = 0;
+    return { code: code.replace(RELATIVE_PUBLIC, "$1./$2"), map: null };
+  },
+};
+
 export default defineConfig(({ mode }) => ({
+  // CrazyGames: tudo relativo à pasta do index.html (o portal serve o jogo numa subpasta).
+  base: mode === "crazygames" ? "./" : "/",
   // Web deitada: palco 800×450 ampliado por igual (scripts/postcss-web-stage.mjs, src/web/stage.ts).
   css: { postcss: { plugins: [webStage()] } },
   plugins: [
+    mode === "crazygames" && crazyGamesPaths,
     mode === "capacitor" && {
       name: "android-kill-switch-sw",
       generateBundle() {
@@ -76,7 +98,8 @@ export default defineConfig(({ mode }) => ({
     react(),
     tailwindcss(),
     VitePWA({
-      disable: mode === "capacitor",
+      // Sem service worker no app (arquivos no APK) nem no portal CrazyGames (iframe deles).
+      disable: mode === "capacitor" || mode === "crazygames",
       registerType: "autoUpdate",
       manifest: {
         name: "WordQuest — A Jornada das Palavras",

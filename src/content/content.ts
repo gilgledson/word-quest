@@ -1,4 +1,5 @@
 import { bundledCatalog, setCatalog } from "../data/catalog";
+import { isCrazyGames } from "../services/platform";
 import { bundledCast, MOODS, setCast } from "../game/opponents";
 import { currentMode } from "../services/appCheckMode";
 import { firebaseConfig } from "../services/firebaseConfig";
@@ -68,7 +69,19 @@ export const contentPath = (l: Lang) =>
   l === "pt" ? "content" : `content-${l}`;
 const contentUrl = () => `${firebaseConfig.databaseURL}/${contentPath(lang())}`;
 
-function apply(content: GameContent) {
+/**
+ * Portal CrazyGames: o jogo roda numa subpasta do site deles, e os caminhos "/art/..." do conteúdo
+ * apontariam para a raiz do site. Lá eles viram relativos ao index.html ("./art/...").
+ */
+export function portalPaths<T>(content: T): T {
+  if (!isCrazyGames()) return content;
+  return JSON.parse(
+    JSON.stringify(content).replace(/"\/(art|audio)\//g, '"./$1/'),
+  ) as T;
+}
+
+function apply(input: GameContent) {
+  const content = portalPaths(input);
   setCatalog(content.catalog);
   setCast(content.cast);
   // Catálogo do livro publicado junto com as fases: palavra nova e fase nova chegam juntas.

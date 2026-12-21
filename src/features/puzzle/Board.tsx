@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { cssUrl } from "../../services/platform";
 import type { useFitGrid } from "../../hooks/useFitGrid";
 import type { useLetterDrag } from "../../hooks/useLetterDrag";
 import type {
@@ -135,7 +136,7 @@ export function Board({
         className={`board-wrap ${boardFrame ? "framed" : ""}`}
         style={
           boardFrame
-            ? ({ "--board-frame": `url(${boardFrame})` } as CSSProperties)
+            ? ({ "--board-frame": cssUrl(boardFrame) } as CSSProperties)
             : undefined
         }
       >

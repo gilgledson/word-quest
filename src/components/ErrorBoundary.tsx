@@ -1,3 +1,4 @@
+import { isCrazyGames } from "../services/platform";
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
 interface Props {
@@ -47,7 +48,9 @@ export class ErrorBoundary extends Component<Props, State> {
           </button>
           <button
             className="text-link"
-            onClick={() => window.location.assign("/")}
+            onClick={() =>
+              window.location.assign(isCrazyGames() ? location.pathname : "/")
+            }
           >
             {shellT.errorHome}
           </button>

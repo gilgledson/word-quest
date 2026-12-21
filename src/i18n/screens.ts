@@ -95,6 +95,25 @@ export const shellT = texts({
   },
 });
 
+/** Aviso de privacidade do portal CrazyGames (components/PrivacyNotice). */
+export const privacyNoticeT = texts({
+  pt: {
+    label: "Privacidade",
+    text: "Salvamos seu progresso e medimos o uso do jogo. Saiba mais na",
+    link: "Política de Privacidade",
+  },
+  en: {
+    label: "Privacy",
+    text: "We save your progress and measure game usage. Learn more in our",
+    link: "Privacy Policy",
+  },
+  es: {
+    label: "Privacidad",
+    text: "Guardamos tu progreso y medimos el uso del juego. Más información en la",
+    link: "Política de Privacidad",
+  },
+});
+
 /** Faixa da versão web (baixar o app / pôr na Tela de Início). */
 export const webBarT = texts({
   pt: {

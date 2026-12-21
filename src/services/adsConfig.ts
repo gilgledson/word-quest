@@ -1,3 +1,4 @@
+import { isCrazyGames } from "./platform";
 /**
  * Configuração do vídeo premiado (AdMob). Ligado depois que a conta AdMob foi aprovada e o app
  * verificado (app-ads.txt em wordquest.com.br). Para desligar, troque `enabled` para `false` e
@@ -41,6 +42,8 @@ function devOverride() {
 
 /** O vídeo premiado está ligado nesta versão. */
 export function rewardedEnabled() {
+  // Portal CrazyGames: só anúncios do SDK deles (fase 2); até lá, nenhum botão de vídeo.
+  if (isCrazyGames()) return false;
   const env = import.meta.env.VITE_REWARDED_ADS;
   if (env === "0") return false;
   return ADS_CONFIG.enabled || env === "1" || devOverride();

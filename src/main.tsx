@@ -4,6 +4,7 @@ import { PremiumResume } from "./features/Premium";
 import ReactDOM from "react-dom/client";
 import {
   BrowserRouter,
+  MemoryRouter,
   Navigate,
   Routes,
   Route,
@@ -11,6 +12,12 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { followLinks } from "./services/links";
+import { isCrazyGames } from "./services/platform";
+import {
+  crazyGameplay,
+  crazyLoadingStart,
+  crazyLoadingStop,
+} from "./services/crazyGames";
 import { followReminderTaps, syncReminders } from "./services/reminders";
 import { followPushTaps } from "./services/push";
 import { streakOf } from "./game/streak";
@@ -173,6 +180,8 @@ function ScreenTracker() {
   useEffect(() => {
     trackScreen(pathname);
     noteScreen(screenOf(pathname));
+    // Portal CrazyGames: partida começou ou parou (só manda quando muda).
+    crazyGameplay(screenOf(pathname).startsWith("partida_"));
   }, [pathname]);
   return null;
 }
@@ -246,9 +255,17 @@ function Guarded({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
 }
+/**
+ * No portal CrazyGames o jogo roda numa subpasta do site deles, dentro de um iframe: a navegação fica
+ * na memória (o endereço da página não muda, e recarregar volta para a tela inicial).
+ */
+const AppRouter = isCrazyGames() ? MemoryRouter : BrowserRouter;
+
 function App() {
   const { ready, hydrate, player } = usePlayer();
   useEffect(() => {
+    // Portal CrazyGames: avisa o SDK que o jogo está preparando (para no `ready`).
+    crazyLoadingStart();
     // O conteúdo baixado (fases, rivais, mapas) entra antes do progresso e da primeira tela.
     void startContent()
       .then(hydrate)
@@ -258,6 +275,7 @@ function App() {
   }, [hydrate]);
   useEffect(() => {
     if (!ready) return;
+    crazyLoadingStop();
     // O app abriu e carregou o progresso: esta versão do pacote está boa (senão o plugin a desfaz).
     void confirmBundle();
     trackAppReady(bundleVersion());
@@ -295,7 +313,7 @@ function App() {
       <StudioSplash ready={ready} />
       {ready ? (
         <MotionConfig reducedMotion={player.animations ? "user" : "always"}>
-          <BrowserRouter>
+          <AppRouter>
             <Toasts />
             <MusicController />
             <PlayGamesSync />
@@ -376,7 +394,7 @@ function App() {
                 </Route>
               </Routes>
             </Guarded>
-          </BrowserRouter>
+          </AppRouter>
         </MotionConfig>
       ) : (
         loading

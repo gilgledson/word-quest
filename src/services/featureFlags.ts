@@ -1,3 +1,4 @@
+import { isCrazyGames } from "./platform";
 /**
  * Feature flags. O Construtor de Palavras está LIGADO desde 13/12/2026 (lançado para todos). A chave
  * de emergência é o conteúdo publicado: `flags.builder: false` (content/flags.json + publish-content)
@@ -89,6 +90,8 @@ export function autostartEnabled(): boolean {
  * que é a vez dele e a partida morre. Desligável pelo conteúdo (`flags.pushGate: false`).
  */
 export function pushGateEnabled(): boolean {
+  // Portal CrazyGames: os avisos do navegador não funcionam no iframe deles.
+  if (isCrazyGames()) return false;
   return contentFlags().pushGate ?? true;
 }
 
@@ -101,6 +104,8 @@ type AccountFlag =
  * sessão nem apaga nada: só esconde botões (googleLink/googleSignIn) ou pausa envios (cloudSync).
  */
 export function accountFlag(name: AccountFlag): boolean {
+  // Portal CrazyGames: login externo (Google) é proibido; todos jogam como visitantes.
+  if (isCrazyGames()) return false;
   try {
     const local = localStorage.getItem(`wordquest.${name}`);
     if (local === "1") return true;

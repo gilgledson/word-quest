@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { PrivacyNotice } from "../components/PrivacyNotice";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -90,6 +91,8 @@ export function FirstHome() {
           <ArrowRight size={28} aria-hidden="true" />
         </Link>
       </div>
+      {/* Portal CrazyGames: esta tela cobre o app (e a faixa do aviso); o aviso vem aqui. */}
+      <PrivacyNotice visible />
     </section>,
     document.body,
   );

@@ -65,6 +65,8 @@ export const onlineText = texts({
     inviteText: (code: string, link: string) =>
       `Te desafio no WordQuest! Toque para entrar no duelo: ${link}\n` +
       `Ou abra o jogo, toque em "Jogar com um amigo" e digite o código ${code}.`,
+    inviteCodeText: (code: string) =>
+      `Te desafio no WordQuest! Abra o jogo, toque em "Jogar com um amigo" e digite o código ${code}.`,
     // Erros
     unavailable:
       "Não foi possível falar com o servidor. Confira a internet e tente de novo.",
@@ -316,6 +318,8 @@ export const onlineText = texts({
     inviteText: (code, link) =>
       `I challenge you on WordQuest! Tap to join the duel: ${link}\n` +
       `Or open the game, tap "Play with a friend" and enter the code ${code}.`,
+    inviteCodeText: (code) =>
+      `I challenge you on WordQuest! Open the game, tap "Play with a friend" and enter the code ${code}.`,
     unavailable:
       "Couldn't reach the server. Check your connection and try again.",
     updateApp: "Update WordQuest on the Play Store to play live duels.",
@@ -558,6 +562,8 @@ export const onlineText = texts({
     inviteText: (code, link) =>
       `¡Te reto en WordQuest! Toca para entrar al duelo: ${link}\n` +
       `O abre el juego, toca "Jugar con un amigo" e ingresa el código ${code}.`,
+    inviteCodeText: (code) =>
+      `¡Te reto en WordQuest! Abre el juego, toca "Jugar con un amigo" e ingresa el código ${code}.`,
     unavailable:
       "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
     updateApp: "Actualiza WordQuest en Play Store para jugar duelos en vivo.",
