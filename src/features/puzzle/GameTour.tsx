@@ -41,6 +41,13 @@ const STYLES = {
 export type TipId = "inicio" | "duelo" | "pista" | "trocar";
 /** Pista em jogo, para a dica da charada mostrar um exemplo de verdade. */
 export type ClueExample = { clue: string; answer: string };
+/**
+ * Tela deitada (web e celular deitado): placar e pista ficam em colunas e não sobra altura acima ou
+ * abaixo; os balões do duelo e da charada abrem ao lado, sobre o tabuleiro, para o "Entendi" caber.
+ */
+const landscape = () =>
+  typeof window !== "undefined" &&
+  !!window.matchMedia?.("(orientation: landscape)").matches;
 /** Lidas a cada abertura, no idioma em uso. */
 const tips = (example?: ClueExample): Record<TipId, Step> => ({
   inicio: {
@@ -54,7 +61,7 @@ const tips = (example?: ClueExample): Record<TipId, Step> => ({
     target: ".versus-score",
     title: t.dueloTitle,
     content: t.duelo,
-    placement: "bottom",
+    placement: landscape() ? "right" : "bottom",
   },
   // Na palavra guiada o jogador só copiava AGUA; aqui ele vê que a pista é uma charada a resolver e,
   // no mesmo balão, que o banco não forma a palavra inteira (antes eram dois balões seguidos, e
@@ -63,7 +70,8 @@ const tips = (example?: ClueExample): Record<TipId, Step> => ({
     target: ".selected-word",
     title: t.pistaTitle,
     content: example ? t.pista(example.clue, example.answer) : t.pistaGeral,
-    placement: "top",
+    // Deitado não cabe acima nem abaixo (no celular deitado o "Entendi" saía da tela): abre ao lado.
+    placement: landscape() ? "left" : "top",
   },
   trocar: {
     target: ".puzzle-tools",
