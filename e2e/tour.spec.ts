@@ -93,7 +93,16 @@ test.describe("em 360×640", () => {
     await page.setViewportSize({ width: 640, height: 360 });
     await expect
       .poll(async () => {
-        const bank = (await page.locator(".letter-bank").boundingBox())!;
+        const box = (await page.locator(".letter-bank").boundingBox())!;
+        // Deitado (640×360) a tela entra no palco 800×450 reduzido: os recortes são desenhados em px
+        // do palco, a partir do canto do <body>. Leva a caixa do banco (px da janela) para lá.
+        const { z, left, top } = await page.evaluate(() => {
+          const b = document.body.getBoundingClientRect();
+          const zoom =
+            Number(getComputedStyle(document.documentElement).zoom) || 1;
+          return { z: zoom, left: b.left, top: b.top };
+        });
+        const bank = { x: (box.x - left) / z, y: (box.y - top) / z };
         const holes = await page
           .locator("#coach-mask rect[fill=black]")
           .evaluateAll((rs) =>
