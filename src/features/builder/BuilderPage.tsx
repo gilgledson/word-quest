@@ -236,8 +236,8 @@ export function MatchView({
   const [order, setOrder] = useState<string[]>(() => rack.map((t) => t.id));
   const [message, setMessage] = useState("");
   const [exchanging, setExchanging] = useState<string[] | null>(null);
-  // Passar/desistir pedem confirmação numa janela do jogo (sem alerta nativo).
-  const [asking, setAsking] = useState<"pass" | "resign" | null>(null);
+  // Desistir pede confirmação numa janela do jogo (sem alerta nativo); passar vai direto.
+  const [asking, setAsking] = useState<"resign" | null>(null);
   const [finalNotice, setFinalNotice] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [resultOpen, setResultOpen] = useState(true);
@@ -448,11 +448,15 @@ export function MatchView({
       tutorial ? { tutorialStep: step <= 1 ? 2 : step === 3 ? 4 : step } : {},
     );
   };
-  const doPass = () => setAsking("pass");
-  const passNow = () => {
+  const doPass = () => {
     setPending({});
     if (online) void send("pass");
-    else commit(pass(s, me, endOpts));
+    // No tutorial, passar encerra as jogadas guiadas (o roteiro não vale mais) e a partida segue.
+    else
+      commit(
+        pass(s, me, endOpts),
+        tutorial && step < 4 ? { tutorialStep: 4 } : {},
+      );
     playSfx(sound, "pass");
   };
   const doResign = () => setAsking("resign");
@@ -967,9 +971,7 @@ export function MatchView({
                   ? "wb-nudge"
                   : ""
               }`}
-              disabled={
-                placements.length ? !canConfirm : !mine || tutorial || sending
-              }
+              disabled={placements.length ? !canConfirm : !mine || sending}
               onClick={placements.length ? confirmMove : doPass}
               whileTap={fx ? { scale: 0.94 } : undefined}
               aria-label={placements.length ? BT.confirm : BT.pass}
@@ -1070,13 +1072,12 @@ export function MatchView({
       )}
       {asking && (
         <ConfirmDialog
-          title={asking === "pass" ? BT.passAsk : BT.resignAsk}
-          yes={asking === "pass" ? BT.pass : BT.resign}
+          title={BT.resignAsk}
+          yes={BT.resign}
           onCancel={() => setAsking(null)}
           onConfirm={() => {
             setAsking(null);
-            if (asking === "pass") passNow();
-            else resignNow();
+            resignNow();
           }}
         />
       )}
