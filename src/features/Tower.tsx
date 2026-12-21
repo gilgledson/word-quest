@@ -103,7 +103,7 @@ export function Tower() {
           <Lock aria-hidden="true" /> {t.title}
         </h1>
         <p>{t.locked}</p>
-        <Link className="button" to="/map">
+        <Link className="button" to="/">
           {t.back}
         </Link>
       </div>

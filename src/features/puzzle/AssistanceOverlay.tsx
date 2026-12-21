@@ -2,11 +2,12 @@ import { memo, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { Pointer } from "lucide-react";
+import { stageRect } from "../../web/stage";
 
 type Point = { x: number; y: number };
 const center = (el: Element | null): Point | undefined => {
   if (!el) return undefined;
-  const r = el.getBoundingClientRect();
+  const r = stageRect(el);
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 };
 

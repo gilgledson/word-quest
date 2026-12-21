@@ -1,7 +1,7 @@
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, describe, it, expect, vi } from "vitest";
-import { Campaign, Casual, Daily, Profile } from "../features/pages";
+import { Casual, Daily, Profile } from "../features/pages";
 import { ResultSheet } from "../features/puzzle/ResultSheet";
 import { levels, today } from "../data/catalog";
 import { OPPONENTS } from "../game/opponents";
@@ -22,22 +22,6 @@ const open = (ui: React.ReactElement, patch = {}) => {
     </MemoryRouter>,
   );
 };
-
-describe("mapa", () => {
-  it("a 5ª fase de cada mundo é marcada como chefe, com o nome dele", () => {
-    open(<Campaign world="vila" />);
-    const boss = screen.getByRole("link", { name: /Fase 5, chefe/ });
-    expect(boss.closest("li")).toHaveClass("boss");
-    expect(
-      screen.getAllByRole("listitem").filter((li) => li.matches(".boss")),
-    ).toHaveLength(1);
-  });
-  it("o portão diz quantas fases faltam e as estrelas do mundo", () => {
-    const stars = { [levels[0].id]: 3, [levels[1].id]: 2 };
-    open(<Campaign world="vila" />, { stars });
-    expect(screen.getByText(/Faltam 3 fases · ★ 5\/15/)).toBeInTheDocument();
-  });
-});
 
 describe("páginas secundárias", () => {
   it("Casual mostra a barra de progresso de cada tema", () => {

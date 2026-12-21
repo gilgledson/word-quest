@@ -5,6 +5,7 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { toStage } from "../web/stage";
 
 interface DragOrigin {
   tileId: string;
@@ -48,8 +49,10 @@ export function useLetterDrag(
   const [pressing, setPressing] = useState(false);
 
   const place = () => {
-    if (ghost.current)
-      ghost.current.style.transform = `translate3d(${pointer.current.x}px, ${pointer.current.y}px, 0) translate(-50%, -70%)`;
+    if (!ghost.current) return;
+    // Em px do palco (src/web/stage.ts): o fantasma é fixo dentro dele.
+    const at = toStage(pointer.current.x, pointer.current.y);
+    ghost.current.style.transform = `translate3d(${at.x}px, ${at.y}px, 0) translate(-50%, -70%)`;
   };
   /** Ref callback do fantasma: ao montar, já nasce na posição do ponteiro. */
   const ghostRef = useCallback((el: HTMLElement | null) => {

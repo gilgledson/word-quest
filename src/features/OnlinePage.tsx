@@ -116,7 +116,7 @@ import { RivalsList } from "./Rivals";
 import { LeagueHomeCard } from "./League";
 import { rivalsText as RT } from "../i18n/rivals";
 import { wideT } from "../i18n/wide";
-import { useWideWeb } from "../hooks/useWideWeb";
+import { useCompactWeb, useSideNavWeb } from "../hooks/useWideWeb";
 import { loadProfile } from "../services/profile";
 import { enableDuelPush } from "../services/push";
 import { DuelPushGate, DuelPushRoute, duelPushBlocked } from "./DuelPushGate";
@@ -188,11 +188,13 @@ export function OnlineLobby() {
   // atalho da tela inicial larga chega com ?entrar=1).
   const [search] = useSearchParams();
   const [joining, setJoining] = useState(() => search.get("entrar") === "1");
-  const wide = useWideWeb();
+  const wide = useSideNavWeb();
   // Web em tela larga: o modo do duelo escolhido no próprio cartão (no celular, só cruzadas aqui).
   const [duelMode, setDuelMode] = useState<"classic" | "builder">("classic");
-  // Na tela larga o campo do código fica sempre aberto, embaixo do "Criar partida".
-  const codeOpen = joining || wide;
+  // Na tela larga o campo do código fica sempre aberto, embaixo do "Criar partida"; no largo
+  // compacto (web deitada baixa) ele abre pelo botão, como no celular, para caber sem rolar.
+  const compact = useCompactWeb();
+  const codeOpen = joining || (wide && !compact);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<OnlineRoom | null>(null);
@@ -1991,6 +1993,10 @@ export function OnlineProfileGate({
   const [done, setDone] = useState(() => !needsProfile(player));
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState(() => avatarOf(player.avatar).id);
+  // Largo compacto: título dentro do cartão e prévia grande do avatar à esquerda (sem rolar). No largo
+  // grande, o mesmo cartão largo com a prévia, e o título no modelo das outras telas, por cima.
+  const compact = useCompactWeb();
+  const split = useSideNavWeb();
   if (done) return <>{children}</>;
   const clean = name.trim().replace(/\s+/g, " ");
   const valid = clean.length >= NAME_MIN;
@@ -2001,18 +2007,28 @@ export function OnlineProfileGate({
     track("online_profile_set", { avatar, joining });
     setDone(true);
   };
+  const heading = (
+    <div className={compact ? "online-profile-head" : "page-heading"}>
+      <span className="eyebrow">{T.eyebrow}</span>
+      <h1>{T.whoPlays}</h1>
+    </div>
+  );
   return (
     <>
-      <div className="page-heading">
-        <span className="eyebrow">{T.eyebrow}</span>
-        <h1>{T.whoPlays}</h1>
-      </div>
+      {!compact && heading}
       <form
-        className="online-card online-profile"
+        className={`online-card online-profile ${split ? "online-profile-split" : ""}`}
         aria-label={T.profileAria}
         onSubmit={save}
       >
+        {compact && heading}
         <p className="online-hint">{T.profileHint}</p>
+        {split && (
+          <div className="online-profile-preview" aria-hidden="true">
+            <OpponentAvatar opponent={avatarOf(avatar)} size={150} />
+            <strong>{clean || avatarOf(avatar).name}</strong>
+          </div>
+        )}
         <span className="profile-dialog-label">{T.chooseAvatar}</span>
         <ul className="avatar-picker" aria-label={T.avatars}>
           {pickableAvatars(player).map((a) => (

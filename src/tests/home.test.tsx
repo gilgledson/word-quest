@@ -32,10 +32,10 @@ it("quem acabou de chegar vê só o convite para a primeira fase", () => {
   expect(screen.getByText("Resolva pistas e monte palavras.")).toBeVisible();
   // Uma escolha só: nada de mapa, duelo, liga, vídeo ou loja antes da primeira vitória.
   expect(screen.getAllByRole("link")).toHaveLength(1);
-  expect(screen.queryByRole("link", { name: /Ver o mapa/ })).toBeNull();
+  expect(screen.queryByRole("link", { name: /^Jogar: / })).toBeNull();
   expect(screen.queryByRole("link", { name: /Duelo/ })).toBeNull();
 });
-it("depois da primeira vitória a tela inicial completa volta, com o mapa", () => {
+it("depois da primeira vitória a tela inicial completa volta; a arte do mundo abre a fase", () => {
   usePlayer.setState({
     player: { ...structuredClone(initialPlayer), stars: { "vila-1": 1 } },
     ready: true,
@@ -46,10 +46,10 @@ it("depois da primeira vitória a tela inicial completa volta, com o mapa", () =
     </MemoryRouter>,
   );
   expect(screen.queryByText("Resolva pistas e monte palavras.")).toBeNull();
-  expect(screen.getByRole("link", { name: /Ver o mapa/ })).toHaveAttribute(
-    "href",
-    "/map",
-  );
+  // Sem o mapa das fases: a arte do mundo leva direto à próxima fase, como o botão.
+  expect(
+    screen.getByRole("link", { name: "Jogar: Vila das Palavras" }),
+  ).toHaveAttribute("href", "/play/vila-2");
   expect(
     screen.getByRole("link", { name: /Continuar aventura/ }),
   ).toHaveAttribute("href", "/play/vila-2");
@@ -85,7 +85,7 @@ it("quem já venceu um duelo, mesmo sem vencer fase, vê a tela inicial completa
     </MemoryRouter>,
   );
   expect(screen.queryByText("Resolva pistas e monte palavras.")).toBeNull();
-  expect(screen.getByRole("link", { name: /Ver o mapa/ })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /^Jogar: / })).toBeInTheDocument();
 });
 it("a fase não tem escolha de oponente: o link da campanha é só o da fase", () => {
   usePlayer.setState({
