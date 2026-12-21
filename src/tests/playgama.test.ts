@@ -127,9 +127,19 @@ describe("Playgama Bridge", () => {
     (handlers.inter as (v: string) => void)("opened");
     b.advertisement.interstitialState = "opened";
     resyncGamePause();
-    expect(isGamePaused()).toBe(true); // anúncio ainda aberto: segue pausado
+    expect(isGamePaused()).toBe(true); // foco voltou mas o Bridge diz anúncio aberto: segue pausado
     b.advertisement.interstitialState = "closed";
     resyncGamePause();
+    expect(isGamePaused()).toBe(false);
+  });
+
+  it("toque na película solta mesmo com o Bridge ainda dizendo anúncio aberto", async () => {
+    const { b, handlers } = fakeBridge();
+    await initPlaygama();
+    (handlers.pause as (v: boolean) => void)(true);
+    (handlers.inter as (v: string) => void)("opened");
+    b.advertisement.interstitialState = "opened";
+    resyncGamePause(true);
     expect(isGamePaused()).toBe(false);
   });
 

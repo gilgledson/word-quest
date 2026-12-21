@@ -18,14 +18,16 @@ export const isGamePaused = () => paused;
 
 /**
  * Quem pausou pode conferir se a pausa ainda vale (a plataforma às vezes não avisa a volta, e a
- * película prendia o jogo). Chamado num toque na película e quando o jogo volta ao foco.
+ * película prendia o jogo). `byTouch`: o jogador tocou na película — o toque chegou ao jogo, então
+ * nada da plataforma (anúncio, menu) está por cima e a pausa pode soltar. Sem toque (o jogo voltou
+ * ao foco), só solta se a plataforma confirmar.
  */
-let resync: (() => void) | undefined;
-export function setPauseResync(fn: (() => void) | undefined) {
+let resync: ((byTouch: boolean) => void) | undefined;
+export function setPauseResync(fn: ((byTouch: boolean) => void) | undefined) {
   resync = fn;
 }
-export function resyncGamePause() {
-  if (paused) resync?.();
+export function resyncGamePause(byTouch = false) {
+  if (paused) resync?.(byTouch);
 }
 
 function subscribe(l: () => void) {

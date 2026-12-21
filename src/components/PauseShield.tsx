@@ -2,7 +2,8 @@ import { resyncGamePause, useGamePaused } from "../services/gamePause";
 
 /**
  * Película por cima do jogo enquanto a plataforma pausa: nenhum toque passa até ela soltar. Um toque
- * nela confere com a plataforma se a pausa ainda vale (se a volta do anúncio não foi avisada, solta).
+ * nela solta a pausa: se o toque chegou ao jogo, nenhum anúncio da plataforma está por cima (a volta
+ * do anúncio às vezes não é avisada e o jogo ficava preso).
  */
 export function PauseShield() {
   const paused = useGamePaused();
@@ -20,7 +21,7 @@ export function PauseShield() {
       }}
       onPointerDownCapture={(e) => {
         e.preventDefault();
-        resyncGamePause();
+        resyncGamePause(true);
       }}
     />
   );

@@ -98,7 +98,7 @@ export async function initPlaygama() {
   if (b.advertisement.interstitialState === "opened") hold("ad", true);
   // Volta do anúncio sem o aviso de "despausar": a película prendia o jogo. Ao tocar nela ou o jogo
   // voltar ao foco, confere o estado atual do Bridge e solta se nada mais estiver na tela.
-  setPauseResync(() => resyncPlaygamaPause(b));
+  setPauseResync((byTouch) => resyncPlaygamaPause(b, byTouch));
   const later = () => window.setTimeout(resyncGamePause, 300);
   window.addEventListener("focus", later);
   document.addEventListener("visibilitychange", () => {
@@ -106,10 +106,19 @@ export async function initPlaygama() {
   });
 }
 
-/** A pausa ainda vale? Só se a página está escondida, um anúncio está aberto ou o Bridge diz que sim. */
-function resyncPlaygamaPause(b: Bridge) {
+/**
+ * A pausa ainda vale? Toque na película (`byTouch`): não — o toque chegou ao jogo, então nada está
+ * por cima, mesmo que o Bridge ainda diga "anúncio aberto" (às vezes o fim não é avisado). Sem
+ * toque: só solta com a página visível e sem anúncio aberto segundo o Bridge.
+ */
+function resyncPlaygamaPause(b: Bridge, byTouch: boolean) {
   if (typeof document !== "undefined" && document.visibilityState === "hidden")
     return;
+  if (byTouch) {
+    hold("ad", false);
+    hold("paused", false);
+    return;
+  }
   const adOpen =
     b.advertisement.interstitialState === "opened" ||
     b.advertisement.rewardedState === "opened" ||
