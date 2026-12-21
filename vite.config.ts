@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import webStage from "./scripts/postcss-web-stage.mjs";
+import playgamaBridge from "@playgama/bridge/vite";
 // No app Android os arquivos já vêm dentro do APK: sem service worker, e um sw.js "kill switch"
 // remove o cache de versões antigas que o WebView guardou (senão o app continuaria mostrando a anterior).
 const KILL_SWITCH = `self.addEventListener("install", () => self.skipWaiting());
@@ -37,7 +38,31 @@ const crazyGamesPaths = {
 };
 
 /** Builds de portal (CrazyGames, GameDistribution, GameMonetize): o jogo roda numa subpasta do site deles. */
-const PORTAL_MODES = ["crazygames", "gamedistribution", "gamemonetize"];
+const PORTAL_MODES = [
+  "crazygames",
+  "gamedistribution",
+  "gamemonetize",
+  "playgama",
+];
+/** Playgama: o arquivo de configuração do Bridge vai ao lado do index.html (exigência deles). */
+const playgamaConfig = {
+  name: "playgama-bridge-config",
+  generateBundle(this: { emitFile(f: object): void }) {
+    this.emitFile({
+      type: "asset",
+      fileName: "playgama-bridge-config.json",
+      source: JSON.stringify(
+        {
+          advertisement: {
+            interstitial: { placements: [{ id: "match_start" }] },
+          },
+        },
+        null,
+        2,
+      ),
+    });
+  },
+};
 
 export default defineConfig(({ mode }) => ({
   // Portais: tudo relativo à pasta do index.html (o portal serve o jogo numa subpasta).
@@ -46,6 +71,9 @@ export default defineConfig(({ mode }) => ({
   css: { postcss: { plugins: [webStage()] } },
   plugins: [
     PORTAL_MODES.includes(mode) && crazyGamesPaths,
+    // Playgama: o SDK vai dentro do pacote e é o primeiro script do <head> (nada externo).
+    mode === "playgama" && playgamaBridge({ mode: "local" }),
+    mode === "playgama" && playgamaConfig,
     mode === "capacitor" && {
       name: "android-kill-switch-sw",
       generateBundle() {

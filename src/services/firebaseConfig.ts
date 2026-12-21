@@ -1,3 +1,4 @@
+import { isPlaygama } from "./platform";
 /**
  * Projeto do Firebase usado pelo duelo ao vivo (Console do Firebase > Configurações do projeto >
  * Seus apps > app da Web). Estes valores identificam o projeto e são públicos por natureza: quem
@@ -18,7 +19,11 @@ export const firebaseConfig = {
    */
   recaptchaSiteKey: "",
 };
-export const onlineConfigured = firebaseConfig.apiKey !== "";
+/**
+ * Na Playgama o modo online fica desligado: o jogo não pode falar com servidores de fora (regras
+ * 1.2.1 e 1.2.5 deles; só o Playgama Bridge). Duelo ao vivo, liga, ranking e amigos somem.
+ */
+export const onlineConfigured = firebaseConfig.apiKey !== "" && !isPlaygama();
 
 /**
  * Client ID OAuth "Aplicativo da Web" que o login Google nativo do Android (Credential Manager) usa
