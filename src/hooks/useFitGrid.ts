@@ -16,6 +16,8 @@ export function useFitGrid(
   rows: number,
   mode: BoardMode = "auto",
   border = 2,
+  /** Altura máxima da casa em relação à largura; 1 mantém as casas quadradas. */
+  tallest = TALLEST,
 ) {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const observer = useRef<ResizeObserver | null>(null);
@@ -51,7 +53,7 @@ export function useFitGrid(
     ? Math.max(
         cell,
         Math.min(
-          Math.floor(cell * TALLEST),
+          Math.floor(cell * tallest),
           Math.floor((size.h - border) / (rotated ? cols : rows)),
         ),
       )

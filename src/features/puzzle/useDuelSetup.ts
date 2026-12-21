@@ -5,7 +5,6 @@ import {
   casualGrid,
   casualThemes,
   dailyPuzzle,
-  mapOf,
   today,
 } from "../../data/catalog";
 import {
@@ -74,7 +73,8 @@ export function useDuelSetup() {
         ? "/casual/tema"
         : casual
           ? "/casual"
-          : mapOf(puzzle?.world).path;
+          : // O mapa das fases saiu: a Aventura volta para a tela inicial (o cartão do mundo).
+            "/";
   // Tema da IA (Crie seu tema): o nome é o do tema criado; as grades são as guardadas no aparelho.
   const temaIA = casual ? temaDaGradeIA(puzzle?.id) : undefined;
   const theme = casual

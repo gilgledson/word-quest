@@ -44,7 +44,7 @@ import { TemaIABanner } from "../features/TemaIAPage";
 import { OpponentAvatar } from "./OpponentAvatar";
 import { PremiumHost } from "../features/Premium";
 import { useKeyboardOpen } from "./useKeyboardOpen";
-import { useWideWeb } from "../hooks/useWideWeb";
+import { useCompactWeb, useSideNavWeb, useWideWeb } from "../hooks/useWideWeb";
 import { PlayerChip, SideNav } from "./SideNav";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
@@ -148,10 +148,15 @@ export function Layout() {
   // Web em tela larga: menu lateral no lugar da barra de baixo (fora da partida e do mapa, que
   // seguem ocupando a tela toda).
   const wide = useWideWeb();
-  const sideNav = wide && !playing && !map;
+  // Menu lateral também no "largo compacto" (web deitada baixa, 800×450…907×510).
+  const sideNavWeb = useSideNavWeb();
+  const sideNav = sideNavWeb && !playing && !map;
+  // Partida na web deitada baixa (800×450…907×510): o layout de celular deitado com ajustes
+  // (wide.css, `.app-compact-play`) para o tabuleiro caber e a coluna da direita não ficar vazia.
+  const compactPlay = useCompactWeb() && playing;
   return (
     <div
-      className={`app ${home ? "app-home" : ""} ${playing ? "app-playing" : ""} ${map ? "app-map" : ""} ${secondary ? "app-secondary" : ""} ${wide ? "app-wide" : ""} ${sideNav ? "app-sidenav" : ""}`}
+      className={`app ${home ? "app-home" : ""} ${playing ? "app-playing" : ""} ${map ? "app-map" : ""} ${secondary ? "app-secondary" : ""} ${wide ? "app-wide" : ""} ${sideNav ? "app-sidenav" : ""} ${compactPlay ? "app-compact-play" : ""}`}
     >
       {(home || playing || secondary || sideNav) && (
         <div className="home-landscape" aria-hidden="true">

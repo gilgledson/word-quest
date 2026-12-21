@@ -14,7 +14,7 @@ import {
   UserPlus,
   Trophy,
 } from "lucide-react";
-import { useWideWeb } from "../hooks/useWideWeb";
+import { useSideNavWeb } from "../hooks/useWideWeb";
 import { wideT } from "../i18n/wide";
 import { motion } from "motion/react";
 import { create } from "zustand";
@@ -340,7 +340,7 @@ export function XpBoostButton() {
 export function LeaguePage() {
   const player = usePlayer((s) => s.player);
   const { status, entries, me } = useLeague();
-  const wide = useWideWeb();
+  const wide = useSideNavWeb();
   useEffect(() => {
     track("league_view");
     void refreshLeague();

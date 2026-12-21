@@ -106,7 +106,7 @@ import { ScoreFloats } from "./puzzle/ScoreFloats";
 import { SwapDialog } from "./puzzle/SwapDialog";
 import { TurnControls } from "./puzzle/TurnControls";
 import { ClueList } from "./puzzle/ClueList";
-import { useWideWeb } from "../hooks/useWideWeb";
+import { useCompactWeb, useWideWeb } from "../hooks/useWideWeb";
 import { JokerTour, TipTour, type TipId } from "./puzzle/GameTour";
 import { confirmMessage } from "./puzzle/messages";
 import { TutorialTip } from "./puzzle/TutorialTip";
@@ -168,6 +168,7 @@ import {
   towerId,
   towerOpponent,
 } from "../game/tower";
+import { stageRect } from "../web/stage";
 /** Duração do relógio opcional do turno do jogador. */
 const TURN_SECONDS = 25;
 /** Até esta fase da campanha, a vitória convida para o duelo online (quem ainda não chamou amigo). */
@@ -261,6 +262,8 @@ export function Duel({
   const { player, update } = usePlayer();
   // Web em tela larga: placar e ferramentas à esquerda, tabuleiro no meio, pistas e banco à direita.
   const wide = useWideWeb();
+  // Web deitada baixa (800×450…907×510): três colunas, tabuleiro quadrado no meio (wide.css).
+  const compactWeb = useCompactWeb();
   // Plus: a 1ª dica de cada partida sai grátis; no duelo fácil, o jogador novo tem 5 dicas de
   // boas-vindas (game/starterHints). Tudo numa cotação só (`quoteHint`).
   const plus = isPlus(player);
@@ -390,6 +393,9 @@ export function Duel({
     puzzle?.rows ?? 10,
     "auto",
     board ? 2 + 2 * (BOARD_FRAME_INSET - BOARD_FRAME_OVERHANG) : 2,
+    // Na tela larga e na web deitada baixa (três colunas) a grade fica quadrada: a sobra de altura
+    // é do cenário.
+    wide || compactWeb ? 1 : undefined,
   );
   // Sobra de altura em volta da grade vira letras e botões maiores. Liga com folga e só desliga
   // quando a sobra acaba, para não ficar ligando e desligando (aumentar os botões diminui a sobra).
@@ -1269,7 +1275,7 @@ export function Duel({
     return (
       <div className="page-heading">
         <h1>{MT.levelNotFound}</h1>
-        <Link to="/map">{MT.backToMap}</Link>
+        <Link to="/">{MT.backToMap}</Link>
       </div>
     );
   if (
@@ -1475,13 +1481,12 @@ export function Duel({
         added.map((word) => {
           const w = fresh.find((f) => bookKey(f.answer) === word);
           const rects = (w ? positions(w) : [])
-            .map((c) =>
-              document
-                .querySelector(`[data-cell="${c.key}"]`)
-                ?.getBoundingClientRect(),
-            )
-            .filter((r): r is DOMRect => !!r);
-          const board = cardRef.current?.getBoundingClientRect();
+            .map((c) => document.querySelector(`[data-cell="${c.key}"]`))
+            .filter((el): el is Element => !!el)
+            .map(stageRect);
+          const board = cardRef.current
+            ? stageRect(cardRef.current)
+            : undefined;
           const x = rects.length
             ? (Math.min(...rects.map((r) => r.left)) +
                 Math.max(...rects.map((r) => r.right))) /

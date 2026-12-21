@@ -475,7 +475,7 @@
 }
 /* Celular deitado: duas colunas. À esquerda o resultado (troféu, faixa, estrelas, placar);
    à direita prêmios, progresso e botões. */
-@media (orientation: landscape) and (max-height: 520px) {
+@media (orientation: landscape) and (max-height: 540px) {
   .result-backdrop {
     padding-top: calc(env(safe-area-inset-top) + 36px);
   }

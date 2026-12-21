@@ -392,7 +392,7 @@
     display: none;
   }
 }
-@media (max-height: 500px) and (min-width: 600px) {
+@media (max-height: 540px) and (min-width: 600px) {
   .app-playing {
     max-width: 1000px;
   }

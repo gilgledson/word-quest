@@ -15,8 +15,6 @@ const violacoes = async (page: Page) => {
 
 for (const path of [
   "/",
-  "/map",
-  "/map/floresta",
   "/casual",
   "/daily",
   "/profile",

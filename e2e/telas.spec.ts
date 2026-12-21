@@ -22,12 +22,12 @@ test("páginas secundárias: cabeçalho numa linha só e sem rolagem lateral", a
   }
 });
 
-test("mapa: a fase 5 é o chefe e o portão mostra o que falta", async ({
-  page,
-}) => {
-  await page.goto("/map");
-  await expect(page.getByRole("link", { name: /Fase 5, chefe/ })).toBeVisible();
-  await expect(page.getByText(/Faltam 5 fases/)).toBeVisible();
+test("mapa de fases saiu: /map não abre mais o mapa", async ({ page }) => {
+  // Sem mapa, a rota antiga cai na tela inicial (que pode abrir a fase 1 para o novato).
+  for (const path of ["/map", "/map/floresta"]) {
+    await page.goto(path);
+    await expect(page).not.toHaveURL(/\/map/);
+  }
 });
 
 test("perfil mostra o progresso e as conquistas", async ({ page }) => {

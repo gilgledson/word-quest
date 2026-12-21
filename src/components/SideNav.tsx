@@ -51,10 +51,9 @@ export function sideNavActive(
  * Menu lateral da versão web em tela larga (no lugar da barra de baixo do celular). Referência:
  * docs/referencias/web-larga-chatgpt.webp.
  */
-export function SideNav() {
-  const { pathname } = useLocation();
+function useSideNavItems(): Item[] {
   const toClaim = usePlayer((s) => claimableCount(s.player));
-  const items: Item[] = [
+  return [
     {
       to: "/",
       label: t.navAdventure,
@@ -84,6 +83,11 @@ export function SideNav() {
       badge: toClaim > 0 ? toClaim : undefined,
     },
   ];
+}
+
+export function SideNav() {
+  const { pathname } = useLocation();
+  const items = useSideNavItems();
   const active = sideNavActive(items, pathname);
   return (
     <nav className="side-nav" aria-label={t.mainNav}>

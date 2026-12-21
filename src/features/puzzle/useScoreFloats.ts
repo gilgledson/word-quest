@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { getParticles } from "../../animations/particles";
+import { stageRect } from "../../web/stage";
 
 export interface ScoreFloat {
   id: number;
@@ -58,13 +59,16 @@ export function useScoreFloats(
     const card = cardRef.current;
     return cells
       .map((k) =>
-        card?.querySelector(`[data-cell="${k}"]`)?.getBoundingClientRect(),
+        (() => {
+          const el = card?.querySelector(`[data-cell="${k}"]`);
+          return el ? stageRect(el) : undefined;
+        })(),
       )
       .filter((r): r is DOMRect => !!r);
   };
   /** Centro das casas, em coordenadas do cartão do tabuleiro. */
   const centerOf = (cells: string[]) => {
-    const box = cardRef.current?.getBoundingClientRect();
+    const box = cardRef.current ? stageRect(cardRef.current) : undefined;
     const rects = rectsOf(cells);
     const x = rects.length
       ? rects.reduce((n, r) => n + r.left + r.width / 2, 0) / rects.length -
@@ -106,11 +110,10 @@ export function useScoreFloats(
   };
   /** Estrelas do meio da palavra até o placar de quem fez os pontos. */
   const flyToScore = (cells: string[], owner: "p" | "ai") => {
-    const target = document
-      .querySelector(
-        `[data-testid="${owner === "p" ? "duelist-player" : "duelist-rival"}"] .duelist-score`,
-      )
-      ?.getBoundingClientRect();
+    const targetEl = document.querySelector(
+      `[data-testid="${owner === "p" ? "duelist-player" : "duelist-rival"}"] .duelist-score`,
+    );
+    const target = targetEl ? stageRect(targetEl) : undefined;
     const rects = rectsOf(cells);
     if (!target || !rects.length) return;
     const from = {
@@ -177,7 +180,7 @@ export function useScoreFloats(
       setFlash((f) => f.filter((k) => !lit.includes(k))),
     );
     if (closed) {
-      const card = cardRef.current?.getBoundingClientRect();
+      const card = cardRef.current ? stageRect(cardRef.current) : undefined;
       const { y } = centerOf(wordCells);
       // O número com a fita (≈ 115 px de altura) vai para o lado da palavra com mais espaço
       // (embaixo ou em cima), sem cobri-la, e encolhe se o espaço for menor que ele.
@@ -246,7 +249,7 @@ export function useScoreFloats(
    */
   const popBook = (count: number, rarity: number) => {
     if (!animations || count <= 0) return;
-    const box = cardRef.current?.getBoundingClientRect();
+    const box = cardRef.current ? stageRect(cardRef.current) : undefined;
     const kind: ScoreFloat["kind"] =
       rarity >= 4 ? "book legendary" : rarity === 3 ? "book epic" : "book";
     const made: ScoreFloat = {

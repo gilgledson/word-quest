@@ -850,7 +850,7 @@
    altura toda e o resto vai para uma coluna à direita. A página tem a largura da grade + coluna,
    para as duas ficarem juntas no meio da tela. */
 @media (orientation: landscape) and (min-width: 900px),
-  (max-height: 500px) and (min-width: 600px) {
+  (max-height: 540px) and (min-width: 600px) {
   /* o cenário ocupa a tela toda; a partida fica no meio (largura da grade + coluna) */
   .app-playing:has(.wb-page) {
     max-width: none;

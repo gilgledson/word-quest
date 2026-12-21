@@ -1444,7 +1444,7 @@ a.wide-row:hover {
   gap: 18px;
   max-width: none;
 }
-.app-sidenav .shop-list > .shop-item {
+.app.app-sidenav .shop-list > .shop-item {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   grid-template-rows: 1fr auto;
@@ -1661,9 +1661,6 @@ a.wide-row:hover {
   .app.app-sidenav.app-secondary > main:has(> .tema-ia-entry) > .casual-extras,
   .app.app-sidenav.app-secondary > main:has(> .theme-grid) > .tema-ia-entry {
     grid-column: 1 / -1;
-  }
-  .app-sidenav .shop-list {
-    grid-template-columns: 1fr;
   }
   .app-sidenav .book-main .book-collections ul {
     grid-template-columns: 1fr;
@@ -1936,7 +1933,7 @@ body:has(.app-wide.app-playing) {
 .app.app-wide.app-playing > main {
   min-height: 0;
 }
-.app-wide .puzzle-page {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page {
   --cream-card: var(--wide-cream);
   max-width: none;
   width: 100%;
@@ -1957,35 +1954,35 @@ body:has(.app-wide.app-playing) {
   gap: 16px 26px;
   align-content: stretch;
 }
-.app-wide .puzzle-page > .puzzle-status {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .puzzle-status {
   grid-area: status;
 }
-.app-wide .puzzle-page > .board-card,
-.app-wide .puzzle-page > .result-sheet-space {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .board-card,
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .result-sheet-space {
   grid-area: board;
   min-height: 0;
   align-self: stretch;
 }
-.app-wide .puzzle-page > .clue-list {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .clue-list {
   grid-area: clues;
 }
-.app-wide .puzzle-page > .selected-word {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .selected-word {
   grid-area: word;
 }
-.app-wide .puzzle-page > .bank-row {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .bank-row {
   grid-area: bank;
 }
-.app-wide .puzzle-page > .wide-tools {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .wide-tools {
   grid-area: tools;
 }
-.app-wide .puzzle-page > .puzzle-tools {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .puzzle-tools {
   grid-area: confirm;
 }
 
 /* Cartões creme das colunas laterais. */
-.app-wide .puzzle-page > .puzzle-status,
-.app-wide .puzzle-page > .clue-list,
-.app-wide .puzzle-page > .selected-word {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .puzzle-status,
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .clue-list,
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .selected-word {
   padding: 16px;
   border: 3px solid #fff;
   border-radius: 24px;
@@ -1997,7 +1994,7 @@ body:has(.app-wide.app-playing) {
 }
 
 /* Placar em pé: título da partida, você, VS e o rival, e o contador de palavras. */
-.app-wide .puzzle-top {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top {
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas:
@@ -2007,10 +2004,10 @@ body:has(.app-wide.app-playing) {
   align-items: center;
   gap: 12px;
 }
-.app-wide .puzzle-top > .round-button {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top > .round-button {
   grid-area: back;
 }
-.app-wide .puzzle-top > .puzzle-heading {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top > .puzzle-heading {
   grid-area: heading;
   position: static;
   width: auto;
@@ -2021,19 +2018,19 @@ body:has(.app-wide.app-playing) {
   display: grid;
   gap: 2px;
 }
-.app-wide .puzzle-heading .eyebrow {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-heading .eyebrow {
   color: #2f8a3d;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.04em;
 }
-.app-wide .puzzle-heading h2 {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-heading h2 {
   margin: 0;
   color: var(--wide-ink);
   font-size: 24px;
   line-height: 1.1;
 }
-.app-wide .puzzle-top > .versus-score {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top > .versus-score {
   grid-area: score;
   display: grid;
   grid-template-columns: 1fr;
@@ -2041,7 +2038,7 @@ body:has(.app-wide.app-playing) {
   gap: 8px;
   width: 100%;
 }
-.app-wide .versus-score > .duelist {
+.app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist {
   width: 100%;
   min-height: 88px;
   padding: 10px 14px;
@@ -2051,31 +2048,31 @@ body:has(.app-wide.app-playing) {
   flex-direction: row;
   gap: 12px;
 }
-.app-wide .versus-score > .duelist.rival {
+.app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist.rival {
   border-color: #dcd0f1;
   background: #f7f2ff;
 }
-.app-wide .versus-score > .duelist.turn {
+.app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist.turn {
   border-color: #f0b400;
   box-shadow: 0 0 0 3px #ffd84d88;
 }
-.app-wide .versus-score .duelist-frame {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-frame {
   width: 64px;
   height: 64px;
   flex: none;
 }
-.app-wide .versus-score .duelist-name {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-name {
   font-size: 19px;
 }
-.app-wide .versus-score .duelist-score {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-score {
   font-size: 18px;
 }
-.app-wide .versus-score > .versus-center {
+.app-wide:not(:has(:where(.wb-page))) .versus-score > .versus-center {
   justify-self: center;
   transform: scale(1.4);
   margin: -4px 0;
 }
-.app-wide .puzzle-top > .words-pill {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top > .words-pill {
   grid-area: pill;
   justify-self: stretch;
   justify-content: center;
@@ -2084,20 +2081,20 @@ body:has(.app-wide.app-playing) {
 }
 
 /* Tabuleiro: ocupa a coluna do meio inteira. */
-.app-wide .puzzle-page > .board-card {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .board-card {
   display: grid;
 }
-.app-wide .puzzle-page > .board-card .board-area {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .board-card .board-area {
   height: 100%;
 }
 
 /* Ferramentas em botões grandes, um embaixo do outro. */
-.app-wide .wide-tools {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools {
   display: grid;
   align-content: start;
   gap: 14px;
 }
-.app-wide .wide-tools > button {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > button {
   display: grid;
   grid-template-columns: 34px 1fr auto;
   align-items: center;
@@ -2116,24 +2113,24 @@ body:has(.app-wide.app-playing) {
   font-weight: 900;
   text-align: left;
 }
-.app-wide .wide-tools > button:disabled {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > button:disabled {
   opacity: 0.6;
 }
-.app-wide .wide-tools > button > svg {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > button > svg {
   width: 30px;
   height: 30px;
 }
-.app-wide .wide-tools > button > span {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > button > span {
   font-size: 18px;
 }
-.app-wide .wide-tools > button[data-hint-button] {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > button[data-hint-button] {
   background: linear-gradient(#fff6cf, #ffe68a);
   box-shadow:
     0 5px 0 #d9a91a,
     0 10px 20px #8a5a0026;
 }
 /* Livro e Itens: o desenho à esquerda e o nome ao lado, como na referência. */
-.app-wide .wide-tools > .quick-shop-button {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > .quick-shop-button {
   position: relative;
   grid-template-columns: 52px 1fr;
   background: linear-gradient(#ffe27a, #f5b311);
@@ -2141,28 +2138,28 @@ body:has(.app-wide.app-playing) {
     0 5px 0 #c58500,
     0 10px 20px #8a5a0033;
 }
-.app-wide .wide-tools > .quick-shop-button img {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > .quick-shop-button img {
   width: 48px;
   height: 48px;
   object-fit: contain;
 }
-.app-wide .wide-tools > .quick-shop-button > span {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > .quick-shop-button > span {
   font-size: 22px;
 }
-.app-wide .wide-tools > .quick-shop-button > b {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools > .quick-shop-button > b {
   position: absolute;
   top: -8px;
   right: -8px;
 }
 
 /* Lista de pistas com abas. */
-.app-wide .clue-list {
+.app-wide:not(:has(:where(.wb-page))) .clue-list {
   display: flex;
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
 }
-.app-wide .clue-tabs {
+.app-wide:not(:has(:where(.wb-page))) .clue-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
@@ -2170,7 +2167,7 @@ body:has(.app-wide.app-playing) {
   border-radius: 999px;
   background: #f3e6c4;
 }
-.app-wide .clue-tabs > button {
+.app-wide:not(:has(:where(.wb-page))) .clue-tabs > button {
   min-height: 44px;
   border: 0;
   border-radius: 999px;
@@ -2179,12 +2176,12 @@ body:has(.app-wide.app-playing) {
   font-size: 18px;
   font-weight: 900;
 }
-.app-wide .clue-tabs > button.active {
+.app-wide:not(:has(:where(.wb-page))) .clue-tabs > button.active {
   background: linear-gradient(#4f8ff0, #2e6fd8);
   box-shadow: 0 3px 0 #1e4fa8;
   color: #fff;
 }
-.app-wide .clue-items {
+.app-wide:not(:has(:where(.wb-page))) .clue-items {
   display: grid;
   gap: 6px;
   margin: 12px 0 0;
@@ -2192,7 +2189,7 @@ body:has(.app-wide.app-playing) {
   overflow-y: auto;
   list-style: none;
 }
-.app-wide .clue-items button {
+.app-wide:not(:has(:where(.wb-page))) .clue-items button {
   display: grid;
   grid-template-columns: 30px 1fr 22px;
   align-items: center;
@@ -2207,60 +2204,60 @@ body:has(.app-wide.app-playing) {
   text-align: left;
   cursor: pointer;
 }
-.app-wide .clue-items button:hover {
+.app-wide:not(:has(:where(.wb-page))) .clue-items button:hover {
   background: #eef5ff;
 }
-.app-wide .clue-items button.active {
+.app-wide:not(:has(:where(.wb-page))) .clue-items button.active {
   background: #cfe2ff;
   box-shadow: inset 0 0 0 2px #7fb0f5;
 }
-.app-wide .clue-items button.done {
+.app-wide:not(:has(:where(.wb-page))) .clue-items button.done {
   color: #4d7f52;
 }
-.app-wide .clue-items button.done span {
+.app-wide:not(:has(:where(.wb-page))) .clue-items button.done span {
   text-decoration: line-through;
   text-decoration-color: #4d7f5288;
 }
-.app-wide .clue-items small {
+.app-wide:not(:has(:where(.wb-page))) .clue-items small {
   color: #6a7fa8;
   font-size: 16px;
 }
-.app-wide .clue-items svg {
+.app-wide:not(:has(:where(.wb-page))) .clue-items svg {
   width: 20px;
   height: 20px;
 }
 
 /* Pista atual, banco de letras e Confirmar. */
-.app-wide .puzzle-page > .selected-word {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .selected-word {
   text-align: center;
 }
-.app-wide .selected-word .eyebrow {
+.app-wide:not(:has(:where(.wb-page))) .selected-word .eyebrow {
   font-size: 13px;
 }
-.app-wide .selected-word h2 {
+.app-wide:not(:has(:where(.wb-page))) .selected-word h2 {
   color: var(--wide-ink);
   font-size: 28px;
 }
-.app-wide .selected-word .message-slot p {
+.app-wide:not(:has(:where(.wb-page))) .selected-word .message-slot p {
   font-size: 15px;
 }
-.app-wide .puzzle-page > .bank-row {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .bank-row {
   display: block;
 }
-.app-wide .bank-row > .letter-bank {
+.app-wide:not(:has(:where(.wb-page))) .bank-row > .letter-bank {
   display: flex;
   justify-content: center;
   gap: 10px;
 }
-.app-wide .bank-row > .letter-bank > button {
+.app-wide:not(:has(:where(.wb-page))) .bank-row > .letter-bank > button {
   width: 70px;
   height: 78px;
   font-size: 38px;
 }
-.app-wide .puzzle-page > .puzzle-tools {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .puzzle-tools {
   display: block;
 }
-.app-wide .puzzle-tools > .confirm-button {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-tools > .confirm-button {
   width: 100%;
   min-height: 78px;
   flex-direction: row;
@@ -2268,26 +2265,34 @@ body:has(.app-wide.app-playing) {
   border-radius: 24px;
   font-size: 28px;
 }
-.app-wide .puzzle-tools > .confirm-button small {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-tools > .confirm-button small {
   font-size: 28px;
 }
-.app-wide .puzzle-tools > .confirm-button svg {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-tools > .confirm-button svg {
   width: 34px;
   height: 34px;
 }
-.app-wide .puzzle-top > .words-pill.words-pill {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top > .words-pill.words-pill {
   width: auto;
   gap: 6px;
 }
-.app-wide .puzzle-page .puzzle-tools > .confirm-button > small {
+.app-wide:not(:has(:where(.wb-page)))
+  .puzzle-page
+  .puzzle-tools
+  > .confirm-button
+  > small {
   font-size: 26px;
   font-weight: 900;
 }
-.app-wide .puzzle-page .wide-tools > .quick-shop-button > span {
+.app-wide:not(:has(:where(.wb-page)))
+  .puzzle-page
+  .wide-tools
+  > .quick-shop-button
+  > span {
   justify-self: start;
   text-align: left;
 }
-.app-wide .versus-score .duelist-score {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-score {
   padding: 2px 12px;
   border-radius: 999px;
   font-size: 20px;
@@ -2295,18 +2300,18 @@ body:has(.app-wide.app-playing) {
 /* Janela menor: colunas laterais mais estreitas e botões mais baixos, para o tabuleiro crescer e
    a coluna da esquerda caber sem cortar. */
 @media (max-width: 1440px) {
-  .app-wide .puzzle-page {
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page {
     grid-template-columns: minmax(220px, 250px) minmax(0, 1fr) minmax(
         300px,
         350px
       );
     gap: 12px 18px;
   }
-  .app-wide .clue-items button {
+  .app-wide:not(:has(:where(.wb-page))) .clue-items button {
     font-size: 16px;
     min-height: 40px;
   }
-  .app-wide .bank-row > .letter-bank > button {
+  .app-wide:not(:has(:where(.wb-page))) .bank-row > .letter-bank > button {
     width: 58px;
     height: 64px;
     font-size: 30px;
@@ -2320,35 +2325,35 @@ body:has(.app-wide.app-playing) {
   .app.app-wide.app-playing > header .brand-wordmark {
     height: 52px;
   }
-  .app-wide .puzzle-page > .puzzle-status,
-  .app-wide .puzzle-page > .clue-list,
-  .app-wide .puzzle-page > .selected-word {
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page > .puzzle-status,
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page > .clue-list,
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page > .selected-word {
     padding: 12px;
   }
-  .app-wide .versus-score > .duelist {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist {
     min-height: 64px;
     padding: 6px 10px;
   }
-  .app-wide .versus-score .duelist-frame {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-frame {
     width: 48px;
     height: 48px;
   }
-  .app-wide .wide-tools {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools {
     gap: 10px;
   }
-  .app-wide .wide-tools > button {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools > button {
     min-height: 56px;
     padding: 6px 14px;
     font-size: 19px;
   }
-  .app-wide .wide-tools > .quick-shop-button img {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools > .quick-shop-button img {
     width: 38px;
     height: 38px;
   }
-  .app-wide .selected-word h2 {
+  .app-wide:not(:has(:where(.wb-page))) .selected-word h2 {
     font-size: 22px;
   }
-  .app-wide .puzzle-tools > .confirm-button {
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-tools > .confirm-button {
     min-height: 62px;
   }
 }
@@ -2366,13 +2371,13 @@ body:has(.app-wide.app-playing) {
 }
 
 /* Placar: cartão do título (modo + rodada) e os dois jogadores em cartões. */
-.app-wide .puzzle-top {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top {
   grid-template-areas:
     "back heading"
     "pill pill"
     "score score";
 }
-.app-wide .puzzle-top > .words-pill.words-pill {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top > .words-pill.words-pill {
   justify-content: space-between;
   min-height: 0;
   margin-top: -6px;
@@ -2386,33 +2391,33 @@ body:has(.app-wide.app-playing) {
   font-size: 20px;
   font-weight: 900;
 }
-.app-wide .puzzle-top > .words-pill small {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top > .words-pill small {
   color: #a0743a;
   font-size: 18px;
   text-transform: lowercase;
 }
-.app-wide .puzzle-heading h2 {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-heading h2 {
   font-size: 26px;
 }
-.app-wide .versus-score > .duelist {
+.app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist {
   min-height: 100px;
   border-color: #ecdcb5;
   background: #fff8ea;
 }
-.app-wide .versus-score .duelist-frame {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-frame {
   width: 78px;
   height: 78px;
 }
-.app-wide .versus-score .duelist-info {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-info {
   justify-items: start;
   gap: 6px;
 }
-.app-wide .versus-score .duelist-name {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-name {
   color: var(--wide-ink);
   font-size: 22px;
   font-weight: 900;
 }
-.app-wide .versus-score .duelist-score {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-score {
   padding: 3px 14px;
   border-radius: 999px;
   background: #2e6fd8;
@@ -2420,12 +2425,15 @@ body:has(.app-wide.app-playing) {
   font-size: 20px;
   font-weight: 900;
 }
-.app-wide .versus-score > .duelist.rival .duelist-score {
+.app-wide:not(:has(:where(.wb-page)))
+  .versus-score
+  > .duelist.rival
+  .duelist-score {
   background: #7b55d6;
 }
 
 /* Trocar, Passar a vez e Dica num cartão; Livro e Loja embaixo. */
-.app-wide .wide-tools-card {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card {
   display: grid;
   gap: 14px;
   padding: 16px;
@@ -2436,7 +2444,7 @@ body:has(.app-wide.app-playing) {
     0 0 0 2px var(--wide-line),
     0 10px 24px #1b2f5e2e;
 }
-.app-wide .wide-tools-card > button {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button {
   display: grid;
   grid-template-columns: 36px 1fr auto;
   align-items: center;
@@ -2455,80 +2463,86 @@ body:has(.app-wide.app-playing) {
   font-weight: 900;
   text-align: left;
 }
-.app-wide .wide-tools-card > button.pass-button {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button.pass-button {
   background: linear-gradient(#ffffff, #f2f2f6);
   box-shadow:
     0 5px 0 #cfd3de,
     0 8px 16px #1b2f5e1f;
 }
-.app-wide .wide-tools-card > button[data-hint-button] {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > button[data-hint-button] {
   background: linear-gradient(#fff8dc, #ffe795);
   box-shadow:
     0 5px 0 #e0b52a,
     0 8px 16px #8a5a0026;
 }
-.app-wide .wide-tools-card > button:disabled {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button:disabled {
   opacity: 0.55;
 }
-.app-wide .wide-tools-card > button > svg {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button > svg {
   width: 32px;
   height: 32px;
 }
-.app-wide .wide-tools-card > button > span {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button > span {
   font-size: 20px;
 }
 
 /* Tabuleiro: casas creme arredondadas com folga entre elas, pistas verdes e casas 2×/3× coloridas. */
-.app-wide .board-card .board {
+.app-wide:not(:has(:where(.wb-page))) .board-card .board {
   --grid-line: transparent;
   border: 0;
   background: #e6cf9c;
 }
-.app-wide .board-card .cell {
+.app-wide:not(:has(:where(.wb-page))) .board-card .cell {
   border: 3px solid #e6cf9c;
   border-radius: 14px;
 }
-.app-wide .board-card .cell.letter {
+.app-wide:not(:has(:where(.wb-page))) .board-card .cell.letter {
   background: linear-gradient(#fffaf0, #f8ecd2);
   box-shadow: inset 0 -4px 0 #ead9b4;
 }
-.app-wide .board-card .cell.letter.active {
+.app-wide:not(:has(:where(.wb-page))) .board-card .cell.letter.active {
   background: linear-gradient(#e4f0ff, #c9defc);
   box-shadow:
     inset 0 -4px 0 #9fc0ee,
     inset 0 0 0 2px #7fb0f5;
 }
-.app-wide .board-card .cell.clue {
+.app-wide:not(:has(:where(.wb-page))) .board-card .cell.clue {
   background: linear-gradient(#e3f3b5, #c3e38a);
   box-shadow: inset 0 -4px 0 #a6cd6a;
   color: #24361a;
   font-weight: 900;
 }
-.app-wide .board-card .clue-half.selected-clue {
+.app-wide:not(:has(:where(.wb-page))) .board-card .clue-half.selected-clue {
   background: linear-gradient(#4f8ff0, #2e6fd8);
   color: #fff;
 }
-.app-wide .board-card .cell.mult.mult-2:not(.filled) {
+.app-wide:not(:has(:where(.wb-page)))
+  .board-card
+  .cell.mult.mult-2:not(.filled) {
   background: linear-gradient(#e8f2ff, #c6dcfb);
   box-shadow:
     inset 0 -4px 0 #8db6ee,
     inset 0 0 0 2px #8db6ee;
 }
-.app-wide .board-card .cell.mult.mult-3:not(.filled) {
+.app-wide:not(:has(:where(.wb-page)))
+  .board-card
+  .cell.mult.mult-3:not(.filled) {
   background: linear-gradient(#fff0f5, #fbcfe0);
   box-shadow:
     inset 0 -4px 0 #ef9dbd,
     inset 0 0 0 2px #ef9dbd;
 }
-.app-wide .board-card .cell.letter.correct {
+.app-wide:not(:has(:where(.wb-page))) .board-card .cell.letter.correct {
   background: linear-gradient(#fff3cf, #ffe39a);
 }
 
 /* Banco grande e Confirmar amarelo. */
-.app-wide .bank-row > .letter-bank {
+.app-wide:not(:has(:where(.wb-page))) .bank-row > .letter-bank {
   gap: 12px;
 }
-.app-wide .bank-row > .letter-bank > button {
+.app-wide:not(:has(:where(.wb-page))) .bank-row > .letter-bank > button {
   flex: 1 1 0;
   max-width: 84px;
   width: auto;
@@ -2543,7 +2557,10 @@ body:has(.app-wide.app-playing) {
   font-size: 46px;
   font-weight: 900;
 }
-.app-wide .puzzle-page .puzzle-tools > .confirm-button {
+.app-wide:not(:has(:where(.wb-page)))
+  .puzzle-page
+  .puzzle-tools
+  > .confirm-button {
   border: 3px solid #fff3c4;
   background: linear-gradient(#ffd84d, #f5b311);
   box-shadow:
@@ -2551,46 +2568,53 @@ body:has(.app-wide.app-playing) {
     0 12px 20px #8a5a0040;
   color: #1b2f5e;
 }
-.app-wide .puzzle-page .puzzle-tools > .confirm-button:disabled {
+.app-wide:not(:has(:where(.wb-page)))
+  .puzzle-page
+  .puzzle-tools
+  > .confirm-button:disabled {
   opacity: 0.6;
   filter: saturate(0.6);
 }
-.app-wide .puzzle-page .puzzle-tools > .confirm-button > small {
+.app-wide:not(:has(:where(.wb-page)))
+  .puzzle-page
+  .puzzle-tools
+  > .confirm-button
+  > small {
   color: #1b2f5e;
 }
-.app-wide .selected-word .eyebrow {
+.app-wide:not(:has(:where(.wb-page))) .selected-word .eyebrow {
   display: flex;
   align-items: center;
   gap: 12px;
   color: #4a5872;
   letter-spacing: 0.08em;
 }
-.app-wide .selected-word .eyebrow::before,
-.app-wide .selected-word .eyebrow::after {
+.app-wide:not(:has(:where(.wb-page))) .selected-word .eyebrow::before,
+.app-wide:not(:has(:where(.wb-page))) .selected-word .eyebrow::after {
   content: "";
   flex: 1;
   height: 2px;
   background: var(--wide-line);
 }
 @media (max-width: 1440px) {
-  .app-wide .bank-row > .letter-bank > button {
+  .app-wide:not(:has(:where(.wb-page))) .bank-row > .letter-bank > button {
     height: 72px;
     font-size: 36px;
   }
 }
 @media (max-height: 860px) {
-  .app-wide .versus-score > .duelist {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist {
     min-height: 70px;
   }
-  .app-wide .versus-score .duelist-frame {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-frame {
     width: 52px;
     height: 52px;
   }
-  .app-wide .wide-tools-card {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card {
     gap: 10px;
     padding: 12px;
   }
-  .app-wide .wide-tools-card > button {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button {
     min-height: 54px;
     font-size: 19px;
   }
@@ -2603,23 +2627,23 @@ body:has(.app-wide.app-playing) {
 .app.app-wide.app-playing > header .brand {
   margin-right: auto;
 }
-.app-wide .puzzle-top > .words-pill.words-pill {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-top > .words-pill.words-pill {
   flex-direction: row;
   align-items: baseline;
 }
-.app-wide .versus-score .duelist-score {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-score {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
 }
-.app-wide .versus-score .duelist-score > strong {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-score > strong {
   font-size: 22px;
 }
-.app-wide .versus-score .duelist-score > small {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-score > small {
   font-size: 16px;
 }
 /* Pistas na altura delas; a pista atual fica com a sobra, como na referência. */
-.app-wide .puzzle-page {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page {
   grid-template-rows: auto 1fr auto auto;
   grid-template-areas:
     "status board clues"
@@ -2627,38 +2651,38 @@ body:has(.app-wide.app-playing) {
     "tools board bank"
     "tools board confirm";
 }
-.app-wide .puzzle-page > .clue-list {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .clue-list {
   align-self: start;
   max-height: 100%;
 }
-.app-wide .puzzle-page > .selected-word {
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .selected-word {
   display: grid;
   align-content: center;
   gap: 8px;
 }
-.app-wide .selected-word h2 {
+.app-wide:not(:has(:where(.wb-page))) .selected-word h2 {
   font-size: 32px;
 }
-.app-wide .selected-word .message-slot p {
+.app-wide:not(:has(:where(.wb-page))) .selected-word .message-slot p {
   font-size: 17px;
 }
-.app-wide .versus-score .duelist-name {
+.app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-name {
   overflow: visible;
   line-height: 1.25;
 }
 /* Cartão das ações como na referência: Trocar azul, Passar a vez cinza, Dica amarela com texto
    marrom e Livro/Loja em pílula dourada com o desenho num medalhão redondo saindo pela esquerda. */
-.app-wide .wide-tools-card {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card {
   gap: 16px;
   padding: 18px 16px 20px;
 }
-.app-wide .wide-tools-card > button {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button {
   min-height: 74px;
   border: 0;
   border-radius: 22px;
   font-size: 24px;
 }
-.app-wide .wide-tools-card > button:first-child {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button:first-child {
   background: linear-gradient(#e9f2ff, #cfe1fb);
   box-shadow:
     inset 0 2px 0 #ffffffcc,
@@ -2666,7 +2690,7 @@ body:has(.app-wide.app-playing) {
     0 8px 14px #1b2f5e22;
   color: #1b2f5e;
 }
-.app-wide .wide-tools-card > button.pass-button {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button.pass-button {
   background: linear-gradient(#ffffff, #e9ecf3);
   box-shadow:
     inset 0 2px 0 #fff,
@@ -2674,7 +2698,9 @@ body:has(.app-wide.app-playing) {
     0 8px 14px #1b2f5e1c;
   color: #1b2f5e;
 }
-.app-wide .wide-tools-card > button[data-hint-button] {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > button[data-hint-button] {
   background: linear-gradient(#fff3c8, #f9df8c);
   box-shadow:
     inset 0 2px 0 #fffbe8,
@@ -2682,10 +2708,13 @@ body:has(.app-wide.app-playing) {
     0 8px 14px #8a5a0022;
   color: #5b3b0c;
 }
-.app-wide .wide-tools-card > button[data-hint-button] > span {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > button[data-hint-button]
+  > span {
   color: #5b3b0c;
 }
-.app-wide .wide-tools-card > .quick-shop-button {
+.app-wide:not(:has(:where(.wb-page))) .wide-tools-card > .quick-shop-button {
   position: relative;
   grid-template-columns: 1fr;
   min-height: 76px;
@@ -2698,7 +2727,10 @@ body:has(.app-wide.app-playing) {
     0 8px 14px #8a5a0026;
   color: #3a2300;
 }
-.app-wide .wide-tools-card > .quick-shop-button > img {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > .quick-shop-button
+  > img {
   position: absolute;
   top: 50%;
   left: -16px;
@@ -2714,130 +2746,160 @@ body:has(.app-wide.app-playing) {
     0 4px 10px #3a230055;
   object-fit: contain;
 }
-.app-wide .wide-tools-card > .quick-shop-button > span {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > .quick-shop-button
+  > span {
   justify-self: start;
   font-size: 24px;
   font-weight: 900;
 }
-.app-wide .wide-tools-card > .quick-shop-button > b {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > .quick-shop-button
+  > b {
   top: -8px;
   right: -6px;
 }
 @media (max-height: 860px) {
-  .app-wide .wide-tools-card {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card {
     gap: 11px;
     padding: 12px 12px 14px;
   }
-  .app-wide .wide-tools-card > button {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button {
     min-height: 54px;
     font-size: 19px;
   }
-  .app-wide .wide-tools-card > .quick-shop-button {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > .quick-shop-button {
     min-height: 56px;
     padding-left: 58px;
   }
-  .app-wide .wide-tools-card > .quick-shop-button > img {
+  .app-wide:not(:has(:where(.wb-page)))
+    .wide-tools-card
+    > .quick-shop-button
+    > img {
     width: 62px;
     height: 62px;
     padding: 8px;
   }
-  .app-wide .wide-tools-card > .quick-shop-button > span {
+  .app-wide:not(:has(:where(.wb-page)))
+    .wide-tools-card
+    > .quick-shop-button
+    > span {
     font-size: 19px;
   }
 }
-@media (min-height: 861px) and (max-height: 1000px) {
-  .app-wide .versus-score > .duelist {
+@media (min-height: 861px) {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist {
     min-height: 82px;
     padding: 6px 12px;
   }
-  .app-wide .versus-score .duelist-frame {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-frame {
     width: 64px;
     height: 64px;
   }
-  .app-wide .wide-tools-card {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card {
     gap: 12px;
     padding: 14px 14px 16px;
   }
-  .app-wide .wide-tools-card > button {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button {
     min-height: 60px;
     font-size: 21px;
   }
-  .app-wide .wide-tools-card > .quick-shop-button {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > .quick-shop-button {
     min-height: 62px;
     margin-top: 2px;
     padding-left: 62px;
   }
-  .app-wide .wide-tools-card > .quick-shop-button > img {
+  .app-wide:not(:has(:where(.wb-page)))
+    .wide-tools-card
+    > .quick-shop-button
+    > img {
     width: 68px;
     height: 68px;
     padding: 9px;
   }
-  .app-wide .wide-tools-card > .quick-shop-button > span {
+  .app-wide:not(:has(:where(.wb-page)))
+    .wide-tools-card
+    > .quick-shop-button
+    > span {
     font-size: 21px;
   }
 }
 /* Telas baixas (até 860px): por último, para valer sobre as regras de cima. */
 @media (max-height: 860px) {
-  .app-wide .puzzle-page {
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page {
     row-gap: 10px;
   }
-  .app-wide .puzzle-page > .puzzle-status {
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page > .puzzle-status {
     padding: 10px 12px;
   }
-  .app-wide .puzzle-top {
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-top {
     gap: 8px;
   }
-  .app-wide .puzzle-heading h2 {
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-heading h2 {
     font-size: 20px;
   }
-  .app-wide .puzzle-top > .words-pill.words-pill {
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-top > .words-pill.words-pill {
     padding-bottom: 6px;
     font-size: 17px;
   }
-  .app-wide .versus-score {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score {
     gap: 4px;
   }
-  .app-wide .versus-score > .duelist {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist {
     min-height: 60px;
     padding: 4px 10px;
   }
-  .app-wide .versus-score .duelist-frame {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-frame {
     width: 48px;
     height: 48px;
   }
-  .app-wide .versus-score .duelist-name {
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-name {
     font-size: 18px;
   }
-  .app-wide .wide-tools-card {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card {
     gap: 9px;
     padding: 10px 10px 12px;
   }
-  .app-wide .wide-tools-card > button {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button {
     min-height: 50px;
     font-size: 18px;
   }
-  .app-wide .wide-tools-card > .quick-shop-button {
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > .quick-shop-button {
     min-height: 52px;
     padding-left: 54px;
   }
-  .app-wide .wide-tools-card > .quick-shop-button > img {
+  .app-wide:not(:has(:where(.wb-page)))
+    .wide-tools-card
+    > .quick-shop-button
+    > img {
     width: 58px;
     height: 58px;
     padding: 7px;
   }
 }
 /* Medalhão do Livro com a arte nova (livro solto): fundo creme quente e o livro ocupando o círculo. */
-.app-wide .wide-tools-card > .book-match-button > img {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > .book-match-button
+  > img {
   padding: 3px;
   background: radial-gradient(#fff6dc 40%, #f3d98f);
 }
 /* Loja igual ao Livro: medalhão creme (a mochila marrom sumia no fundo escuro) e o número de
    itens num selo vermelho no canto da pílula. */
-.app-wide .wide-tools-card > .quick-shop-button > img {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > .quick-shop-button
+  > img {
   padding: 4px;
   background: radial-gradient(#fff6dc 40%, #f3d98f);
 }
-.app-wide .wide-tools-card > .quick-shop-button > b {
+.app-wide:not(:has(:where(.wb-page)))
+  .wide-tools-card
+  > .quick-shop-button
+  > b {
   position: absolute;
   top: 50%;
   right: 14px;
@@ -2855,4 +2917,2979 @@ body:has(.app-wide.app-playing) {
   color: #fff;
   font-size: 16px;
   font-weight: 900;
+}
+
+/* ===== Partida em janelas pequenas (iframes da CrazyGames, 20/12/2026) =====
+   Telas baixas (1077×606, 1080×607, 1216×684): placar e ações mais baixos, para Livro e Loja
+   caberem na coluna da esquerda sem cortar. */
+/* O placar fica só com a altura dele (antes a linha herdava a altura da lista de pistas e empurrava
+   a Loja para fora da tela em 1280×720, 1366×768 e 1536×864); as pistas descem até a pista atual
+   e rolam por dentro. */
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page {
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas:
+    "status board clues"
+    "tools board clues"
+    "tools board word"
+    "tools board bank"
+    "tools board confirm";
+}
+.app-wide:not(:has(:where(.wb-page))) .puzzle-page > .clue-list {
+  min-height: 0;
+  overflow: auto;
+}
+@media (max-height: 700px) {
+  .app.app-wide.app-playing {
+    padding-bottom: 10px;
+  }
+  .app.app-wide.app-playing > header {
+    min-height: 52px;
+    padding: 2px 0;
+  }
+  .app.app-wide.app-playing > header .brand-wordmark {
+    height: 44px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page {
+    gap: 8px 16px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page > .puzzle-status,
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page > .clue-list,
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page > .selected-word {
+    padding: 8px 10px;
+    border-radius: 18px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-heading h2 {
+    font-size: 18px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-top > .words-pill.words-pill {
+    margin-top: -4px;
+    padding-bottom: 4px;
+    font-size: 15px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-top > .words-pill small {
+    font-size: 14px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .versus-score > .duelist {
+    min-height: 46px;
+    padding: 3px 8px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-frame {
+    width: 38px;
+    height: 38px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-info {
+    gap: 2px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-name {
+    font-size: 16px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-score > strong {
+    font-size: 17px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .versus-score .duelist-score > small {
+    font-size: 13px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card {
+    gap: 8px;
+    padding: 8px 8px 10px;
+    border-radius: 18px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button {
+    min-height: 42px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 17px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button > span {
+    font-size: 16px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > .quick-shop-button {
+    min-height: 44px;
+    margin-top: 2px;
+    padding-left: 48px;
+  }
+  .app-wide:not(:has(:where(.wb-page)))
+    .wide-tools-card
+    > .quick-shop-button
+    > img {
+    left: -12px;
+    width: 50px;
+    height: 50px;
+    padding: 4px;
+  }
+  .app-wide:not(:has(:where(.wb-page)))
+    .wide-tools-card
+    > .quick-shop-button
+    > span {
+    font-size: 17px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .selected-word h2 {
+    font-size: 22px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .selected-word .message-slot p {
+    font-size: 14px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .clue-items button {
+    min-height: 34px;
+    font-size: 15px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .bank-row > .letter-bank > button {
+    height: 60px;
+    font-size: 30px;
+  }
+  .app-wide:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .puzzle-tools
+    > .confirm-button {
+    min-height: 52px;
+  }
+}
+/* Janelas estreitas (1000–1215px, como 1077×606): laterais mais finas para a grade (quadrada)
+   ganhar largura. */
+@media (max-width: 1215px) {
+  .app.app-wide.app-playing {
+    padding-inline: 12px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .puzzle-page {
+    grid-template-columns: 200px minmax(0, 1fr) 290px;
+    column-gap: 12px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .bank-row > .letter-bank {
+    gap: 6px;
+  }
+  .app-wide:not(:has(:where(.wb-page))) .wide-tools-card > button {
+    padding-inline: 10px;
+  }
+}
+
+/* ===== Telas internas no painel largo estreito (1000–1500px; iframes da CrazyGames) =====
+   Com o corte do painel em 1000px, Loja, Casual, Diário, Perfil e Liga quebravam palavras no meio
+   e o Diário rolava para o lado em 1077×606. */
+@media (max-width: 1700px) {
+  /* Casual: o Jogar vai para baixo do nome, que fica com a largura toda do cartão. */
+  .app-sidenav .theme-grid > .theme-card {
+    grid-template-columns: 110px minmax(0, 1fr);
+    grid-template-areas:
+      "art name"
+      "art won"
+      "art bar"
+      "art play";
+  }
+  .app-sidenav .theme-grid .theme-art {
+    width: 110px;
+  }
+  .app-sidenav .theme-grid .theme-play {
+    justify-self: start;
+  }
+}
+@media (max-width: 1360px) {
+  /* Liga: nomes das ligas menores e sem quebrar ("Diamant e"). */
+  .app-sidenav .league-tiers span {
+    font-size: 13px;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+@media (max-width: 1215px) {
+  /* Menu lateral e margens mais finos: sobra largura para o conteúdo. */
+  .app.app-sidenav {
+    --nav-w: 196px;
+    --wide-gap: 16px;
+    --wide-pad: 16px;
+  }
+  /* Perfil: avatar e nome menores (o nome quebrava no meio: "Explora dor"). */
+  .app.app-sidenav.app-secondary > main:has(> .profile-header) .profile-avatar {
+    width: 104px;
+    height: 104px;
+  }
+  .app.app-sidenav.app-secondary > main:has(> .profile-header) .profile-who h1 {
+    font-size: 32px;
+    overflow-wrap: normal;
+  }
+  .app.app-sidenav.app-secondary > main:has(> .profile-header) .profile-who p {
+    font-size: 17px;
+  }
+  /* Liga: título menor. */
+  .app-sidenav .league-page > .league-heading h1 {
+    font-size: 40px;
+  }
+}
+/* Diário no painel estreito (1000–1400px): arte e título numa linha, semana com folga, botão numa
+   linha e os cartões só com a altura do conteúdo (antes desciam até a borda da tela). */
+@media (max-width: 1400px) {
+  .app.app-sidenav.app-secondary > main:has(> .daily-first) {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: 14px var(--wide-gap);
+  }
+  .app.app-sidenav.app-secondary > main:has(> .daily-first) > .daily-first {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px 20px 18px;
+  }
+  .daily-wide-head {
+    grid-auto-flow: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+  .daily-wide-head img {
+    width: 60px;
+    height: 60px;
+  }
+  .daily-wide-head strong {
+    font-size: 30px;
+    white-space: nowrap;
+  }
+  .app-sidenav .daily-first .week-head {
+    gap: 14px;
+    font-size: 18px;
+  }
+  .app-sidenav .daily-first .week-head > :not(.week-arrow) {
+    padding: 3px 18px;
+    white-space: nowrap;
+  }
+  .app-sidenav .daily-first .week-arrow svg {
+    width: 24px;
+    height: 24px;
+  }
+  .app-sidenav .daily-first .week-days {
+    gap: 6px;
+    margin: 0;
+  }
+  .app-sidenav .daily-first .week-days b {
+    font-size: 12px;
+  }
+  .app-sidenav .daily-first .week-days span {
+    width: auto;
+    min-width: 0;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 19px;
+  }
+  .app-sidenav .daily-first > .button {
+    min-height: 54px;
+    padding-inline: 16px;
+    gap: 10px;
+    font-size: 19px;
+    white-space: nowrap;
+  }
+  .app-sidenav .daily-first > .button .week-prize {
+    flex: none;
+  }
+  .daily-wide-stats {
+    padding: 12px 18px;
+    font-size: 16px;
+  }
+  .daily-wide-stats b {
+    min-width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+  .app-sidenav .daily-rank-card {
+    padding: 16px 18px;
+  }
+  .app-sidenav .daily-rank-card .daily-rank-head {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .app-sidenav .daily-rank-card .daily-rank-head h2,
+  .app-sidenav .daily-rank-card .daily-rank-head strong {
+    font-size: 24px;
+  }
+  .app-sidenav .daily-rank-card .daily-rank-closes {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .app-sidenav .daily-rank-card .daily-rank-prizes li {
+    padding: 6px 14px;
+    font-size: 19px;
+  }
+  .app-sidenav .daily-rank-card .daily-rank-empty {
+    margin: 28px 0 18px;
+    font-size: 19px;
+  }
+  .app-sidenav .daily-rank-card .daily-rank-me,
+  .app-sidenav .daily-rank-card .daily-rank-mebar {
+    font-size: 17px;
+    text-align: center;
+  }
+  .app-sidenav .daily-rank-card .daily-rank-mebar {
+    justify-content: center;
+  }
+  .app-sidenav .daily-rank-card .daily-rank-me {
+    flex: 1;
+  }
+}
+/* Telas baixas: o rodapé do menu lateral não cabe embaixo do Perfil e aparecia cortado. */
+@media (max-height: 700px) {
+  .side-nav-foot {
+    display: none;
+  }
+  .app-sidenav .daily-first > .button {
+    min-height: 60px;
+    font-size: 21px;
+  }
+}
+
+/* Conquistas com a coluna estreita: o "Resgatar +20" ganha uma linha só dele, na largura do
+   cartão (preso na coluna do texto, saía pela borda). Com espaço, o @container acima o leva à direita. */
+@container (max-width: 559px) {
+  .app-sidenav .medal-list > .medal {
+    grid-template-areas:
+      "art title"
+      "art text"
+      "art bar"
+      "claim claim";
+  }
+  .app-sidenav .medal-list .achievement-claim:not(.claim-all),
+  .app-sidenav .medal-list .achievement-prize {
+    justify-self: stretch;
+    justify-content: center;
+    max-width: 100%;
+    margin-top: 4px;
+  }
+}
+
+/* Liga: com o emblema em cima do texto (cartão estreito), o texto fica centralizado como o
+   escudo e o título; balance evita "Prata" sozinho na última linha. */
+@media (max-width: 1400px) {
+  .app.app-sidenav .league-page .league-info {
+    text-align: center;
+  }
+}
+.app.app-sidenav .league-page .league-info p {
+  text-wrap: balance;
+}
+
+/* Criar sala ("Quem vai jogar?"): o cartão fica no centro da área, alinhado com o título, e
+   mais largo para os avatares caberem numa fileira mais folgada. */
+.app.app-sidenav > main > .online-profile {
+  align-self: center;
+  width: min(100%, 640px);
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* --- Loja (aba Itens) como a referência: itens 2×2 com a arte grande à esquerda e nome, selos e
+   botão empilhados; à direita, Moedas grátis num cartão alto e a dica embaixo. --- */
+.app.app-sidenav .shop-scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.4fr);
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 18px;
+}
+.app.app-sidenav .shop-scroll > .shop-panel {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  order: 0;
+  max-width: none;
+}
+.app.app-sidenav .shop-scroll > .shop-video {
+  grid-column: 2;
+  grid-row: 1;
+}
+.app.app-sidenav .shop-scroll > .shop-tip {
+  grid-column: 2;
+  grid-row: 2;
+}
+.app.app-sidenav .shop-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 18px;
+}
+.app.app-sidenav .shop-list > .shop-item {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "art text"
+    "art buy";
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 12px;
+  min-height: 0;
+  padding: 18px 20px;
+}
+.app.app-sidenav .shop-list .shop-art {
+  justify-self: center;
+  zoom: 1.9;
+}
+/* O desenho do baú é menor que os outros: cresce mais para ficar do mesmo tamanho. */
+.app.app-sidenav .shop-list .shop-art.lucky {
+  zoom: 2.4;
+}
+.app.app-sidenav .shop-list .shop-item-text {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.app.app-sidenav .shop-list .shop-item-text h2 {
+  font-size: 28px;
+  line-height: 1.1;
+}
+/* A descrição fica na versão do celular; aqui o cartão mostra só nome, selos e o botão. */
+.app.app-sidenav .shop-list .shop-item-text p {
+  display: none;
+}
+.app.app-sidenav .shop-list .shop-item-text small,
+.app.app-sidenav .shop-list .shop-badge {
+  font-size: 16px;
+}
+.app.app-sidenav .shop-list .shop-buy {
+  grid-area: buy;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  font-size: 24px;
+}
+.app.app-sidenav .shop-scroll > .shop-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 22px 18px;
+  text-align: center;
+}
+.app.app-sidenav .shop-scroll > .shop-video > .shop-video-art {
+  width: min(70%, 190px);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+.app.app-sidenav .shop-video-text h2 {
+  color: var(--wide-ink);
+  font-size: 30px;
+  line-height: 1.1;
+}
+.app.app-sidenav .shop-video-text p {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+.app.app-sidenav .shop-video .rewarded-button {
+  width: 100%;
+  min-height: 62px;
+  font-size: 30px;
+}
+.app.app-sidenav .shop-scroll > .shop-tip {
+  margin: 0;
+  font-size: 18px;
+  text-align: left;
+}
+.app.app-sidenav .shop-tip .shop-tip-bag {
+  width: 56px;
+  height: 56px;
+}
+/* Painel mais estreito: tudo um pouco menor, mesmo arranjo. */
+@media (max-width: 1400px) {
+  .app.app-sidenav .shop-scroll {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 0.34fr);
+    gap: 14px;
+  }
+  .app.app-sidenav .shop-list {
+    gap: 14px;
+  }
+  .app.app-sidenav .shop-list > .shop-item {
+    padding: 14px;
+    column-gap: 10px;
+  }
+  .app.app-sidenav .shop-list .shop-art {
+    zoom: 1.4;
+  }
+  .app.app-sidenav .shop-list .shop-art.lucky {
+    zoom: 1.8;
+  }
+  .app.app-sidenav .shop-list .shop-item-text h2 {
+    font-size: 22px;
+  }
+  .app.app-sidenav .shop-list .shop-item-text small,
+  .app.app-sidenav .shop-list .shop-badge {
+    font-size: 13px;
+  }
+  .app.app-sidenav .shop-list .shop-buy {
+    min-height: 50px;
+    font-size: 20px;
+  }
+  .app.app-sidenav .shop-video-text h2 {
+    font-size: 22px;
+  }
+  .app.app-sidenav .shop-video-text p {
+    font-size: 14px;
+  }
+  .app.app-sidenav .shop-video .rewarded-button {
+    min-height: 52px;
+    font-size: 24px;
+  }
+  .app.app-sidenav .shop-scroll > .shop-tip {
+    font-size: 14px;
+  }
+  .app.app-sidenav .shop-tip .shop-tip-bag {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 1215px) {
+  .app.app-sidenav .shop-list > .shop-item {
+    padding: 12px;
+  }
+  .app.app-sidenav .shop-list .shop-item-text h2 {
+    font-size: 19px;
+  }
+}
+
+/* ===== Largo compacto: web deitada baixa (800×450, 821×462, 907×510 da CrazyGames) =====
+   Referências: docs/referencias/crazygames-800x450/. Mesmo arranjo em painéis da tela larga, com
+   topo fino, menu lateral estreito (ícone em cima do rótulo) e o conteúdo inteiro em escala menor
+   (zoom), para caber sem a barra de baixo nem a logo grande do celular. A partida, o mapa e o
+   Construtor não têm `.app-sidenav` e seguem no layout de celular deitado. */
+@media (max-height: 540px) {
+  .app.app-sidenav {
+    --nav-w: 74px;
+    --wide-gap: 10px;
+    --wide-pad: 10px;
+    --compact-zoom: 0.72;
+    padding-top: 0;
+  }
+  .app.app-sidenav > header {
+    min-height: 50px;
+    padding: 6px 0;
+    gap: 8px;
+  }
+  .app-sidenav > header .brand .art-book {
+    width: 28px;
+    height: 34px;
+  }
+  .app.app-sidenav > header .brand-wordmark {
+    width: 116px;
+  }
+  .app.app-sidenav .wallet {
+    gap: 6px;
+  }
+  .app.app-sidenav .wallet > span {
+    min-height: 32px;
+    padding: 3px 10px;
+    font-size: 14px;
+  }
+  .app-sidenav .wallet svg {
+    width: 18px;
+    height: 18px;
+  }
+  .app.app-sidenav > header .settings-button,
+  .app.app-sidenav > header .music-button,
+  .app.app-sidenav > header .notify-button {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  .app-sidenav .player-chip {
+    margin-left: 2px;
+    padding: 3px 12px 3px 3px;
+    gap: 6px;
+    max-width: 160px;
+  }
+  .app.app-sidenav > header .wallet > .wallet-streak,
+  .app.app-sidenav > header .wallet > .wallet-coins {
+    min-height: 32px;
+    height: 32px;
+    padding: 2px 10px;
+    font-size: 14px;
+  }
+  .app.app-sidenav > header .bell-button,
+  .app.app-sidenav > header .music-button {
+    width: 32px;
+    height: 32px;
+  }
+  .app-sidenav .player-chip > .framed-avatar {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .app-sidenav .player-chip b {
+    font-size: 13px;
+  }
+  .app-sidenav .player-chip small {
+    font-size: 11px;
+  }
+  .side-nav {
+    top: 56px;
+    padding: 6px 4px;
+    border-width: 2px;
+    border-radius: 18px;
+  }
+  .side-nav ul {
+    gap: 2px;
+  }
+  .side-nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 0;
+    padding: 5px 2px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    font-size: 11px;
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+  }
+  .side-nav a svg {
+    width: 22px;
+    height: 22px;
+  }
+  .side-nav a:hover {
+    transform: none;
+  }
+  .side-nav a.active {
+    box-shadow: 0 3px 0 #0f449f;
+  }
+  .side-nav-badge {
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+  .side-nav-foot {
+    display: none;
+  }
+  /* O conteúdo das telas de menu: o layout de painéis da tela larga, em escala. */
+  .app.app-sidenav > main {
+    zoom: var(--compact-zoom);
+  }
+}
+/* Online no largo compacto (referência WordQuest-Online-800x450): procurar oponente à esquerda,
+   ocupando a altura; amigo, partidas e liga empilhados à direita; o resto desce. */
+@media (max-height: 540px) {
+  .app.app-sidenav .online-scroll {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "quick friend"
+      "quick matches"
+      "quick league"
+      "sent rivals";
+    align-items: stretch;
+  }
+  .app.app-sidenav .online-scroll > .online-card {
+    min-height: 0;
+  }
+  /* Procurar oponente fica preso no alto enquanto a coluna da direita rola. */
+  .app.app-sidenav.app-secondary .online-scroll > .online-card.online-quick {
+    position: sticky;
+    top: 8px;
+    align-self: start;
+  }
+}
+/* Largo compacto, modelo único de topo e menu (referência WordQuest-Loja-800x450): faixa creme de
+   ponta a ponta, carteira e som em cápsulas escuras, divisor e o jogador sem cápsula; o menu é um
+   cartão separado do topo, com o item ativo em azul claro. Vale igual para todas as telas de menu. */
+@media (max-height: 540px) {
+  .app.app-sidenav > header {
+    min-height: 0;
+    margin-top: 4px;
+    padding: 4px 10px;
+    border: 2px solid var(--wide-gold);
+    border-radius: 14px;
+    background: var(--wide-cream);
+    box-shadow: 0 4px 10px #12243f33;
+  }
+  .app-sidenav > header .brand {
+    color: #15365e;
+  }
+  .app.app-sidenav > header .wallet > .wallet-streak,
+  .app.app-sidenav > header .wallet > .wallet-coins {
+    border-color: #1f4470;
+    background: #1f4470;
+    color: white;
+  }
+  .app.app-sidenav > header .music-button,
+  .app.app-sidenav > header .bell-button {
+    border-radius: 10px;
+  }
+  .app-sidenav > header .player-chip {
+    margin-left: 4px;
+    padding: 0 0 0 10px;
+    border: 0;
+    border-left: 2px solid #ead8a8;
+    border-radius: 0;
+    background: none;
+    color: #15365e;
+  }
+  .app-sidenav > header .player-chip:hover {
+    background: none;
+  }
+  .app-sidenav > header .player-chip small {
+    color: #b07a00;
+  }
+  .side-nav {
+    top: 62px;
+  }
+  .side-nav a {
+    color: #15365e;
+  }
+  .side-nav a.active {
+    border: 0;
+    background: #dcebff;
+    box-shadow: none;
+    color: #1458c9;
+  }
+}
+/* Largo compacto sem títulos de tela (pedido do dono): os títulos próprios saem nessa faixa. */
+@media (max-height: 540px) {
+  .app.app-sidenav > main > .page-heading:not(.online-setup-heading),
+  .app.app-sidenav > main .shop-heading,
+  .app.app-sidenav .league-page > .league-heading,
+  .app.app-sidenav .daily-wide-head,
+  .app.app-sidenav .online-setup-heading > h1 {
+    display: none;
+  }
+}
+@media (max-height: 540px) {
+  .app.app-sidenav.app-secondary > main:has(> .online-scroll) > .page-heading {
+    display: none;
+  }
+}
+@media (max-height: 540px) {
+  /* Folga entre o topo e o primeiro cartão, na altura do menu lateral. */
+  .app.app-sidenav.app-sidenav > main {
+    margin-top: 10px;
+  }
+  /* Liga do Online em uma linha: brasão, nome e "Ver liga" (referência Online 800×450). */
+  .app.app-sidenav .online-league .league-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+  }
+  .app.app-sidenav .online-league .league-emblem {
+    width: 60px;
+    height: 60px;
+  }
+  .app.app-sidenav .online-league .league-card-text {
+    flex: 1;
+    width: auto;
+  }
+  .app.app-sidenav .online-league .league-card-cta {
+    margin-left: auto;
+  }
+}
+/* Largo compacto sem rolagem da página (pedido do dono): a tela fica na altura da janela e o que
+   não cabe rola dentro do próprio cartão ou painel. `main` tem zoom, por isso a altura é dividida
+   por ele (72px = topo + folga de cima e de baixo). */
+@media (max-height: 540px) {
+  body:has(.app-sidenav) {
+    overflow: hidden;
+  }
+  .app.app-sidenav {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .app.app-sidenav.app-sidenav > main {
+    height: calc((100dvh - 72px) / var(--compact-zoom));
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+  /* Tela inicial: os painéis rolam dentro da área de conteúdo. */
+  .app.app-sidenav > main > .wide-home {
+    height: 100%;
+    overflow-y: auto;
+  }
+  /* Casual: a grade de temas rola; os atalhos ficam embaixo. */
+  .app.app-sidenav > main:has(> .theme-grid) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .app.app-sidenav > main > .theme-grid {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  /* Perfil: cada coluna rola por dentro. */
+  .app.app-sidenav.app-secondary > main:has(> .profile-header) {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .app.app-sidenav.app-secondary > main:has(> .profile-header) > .profile-left,
+  .app.app-sidenav.app-secondary
+    > main:has(> .profile-header)
+    > .profile-panel {
+    align-content: start;
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+  /* Liga: a classificação rola dentro do cartão dela. */
+  .app.app-sidenav > main > .league-page {
+    height: 100%;
+    grid-template-rows: 0 minmax(0, 1fr) auto;
+  }
+  .app.app-sidenav .league-page > .league-head {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .app.app-sidenav .league-page > .league-board {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  /* Online: os cartões rolam dentro do painel, com "Procurar oponente" fixo à esquerda. */
+  .app.app-sidenav > main > .online-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .app.app-sidenav > main > .online-profile {
+    max-height: 100%;
+    overflow-y: auto;
+  }
+}
+@media (max-height: 540px) {
+  /* Casual: os cartões de tema mantêm a altura natural dentro da grade que rola. */
+  .app.app-sidenav > main > .theme-grid {
+    grid-auto-rows: max-content;
+    align-content: start;
+  }
+  /* Liga: brasão menor e menos espaço para o cartão da esquerda caber sem rolar. */
+  .app.app-sidenav .league-page > .league-head {
+    gap: 10px;
+    overflow: hidden;
+  }
+  .app.app-sidenav .league-page .league-info .league-emblem {
+    width: 76px;
+    height: 76px;
+  }
+  .app.app-sidenav .league-page .league-info {
+    gap: 6px;
+  }
+}
+/* Perfil no largo compacto (referência WordQuest-Perfil-800x450-v2): tudo cabe sem rolar. À
+   esquerda o jogador, o Livro e o progresso em números lado a lado; à direita 2 conquistas
+   (pages.tsx: limit 2 com useCompactWeb), com o botão de resgatar na mesma linha da barra. */
+@media (max-height: 540px) {
+  .app.app-sidenav.app-secondary > main:has(> .profile-header) {
+    row-gap: 12px;
+  }
+  .app.app-sidenav.app-secondary
+    > main:has(> .profile-header)
+    > .profile-header {
+    gap: 16px;
+    padding: 10px 18px;
+  }
+  .app.app-sidenav.app-secondary
+    > main:has(> .profile-header)
+    > .profile-header
+    .profile-avatar {
+    zoom: 0.8;
+  }
+  .app.app-sidenav.app-secondary
+    > main:has(> .profile-header)
+    > .profile-header
+    .profile-who
+    p {
+    display: none;
+  }
+  .app.app-sidenav.app-secondary > main:has(> .profile-header) > .profile-left {
+    gap: 12px;
+  }
+  .app-sidenav .profile-left > .book-profile-card {
+    padding: 10px 18px;
+  }
+  .app.app-sidenav .profile-left > .profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    margin: 0;
+    padding: 10px 16px 12px;
+  }
+  .app.app-sidenav .profile-left > .profile-stats h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .app.app-sidenav .profile-left > .profile-stats .stats-group + .stats-group {
+    margin-top: 0;
+  }
+  .app.app-sidenav .profile-left > .profile-stats dl {
+    gap: 6px;
+  }
+  .app.app-sidenav .profile-left > .profile-stats dl > div {
+    padding: 6px 2px;
+  }
+  .app.app-sidenav .profile-left > .profile-stats dt {
+    font-size: 13px;
+  }
+  .app.app-sidenav .profile-left > .profile-stats dd {
+    font-size: 22px;
+  }
+  .app.app-sidenav.app-secondary
+    > main:has(> .profile-header)
+    > .profile-panel {
+    padding: 12px 16px;
+  }
+  .app-sidenav .profile-panel > .profile-panel-title {
+    padding-bottom: 6px;
+  }
+  .app-sidenav .profile-panel > :not(.profile-panel-title) + * {
+    margin-top: 10px;
+  }
+  .app.app-sidenav .medal-list {
+    gap: 10px;
+  }
+  .app.app-sidenav .medal-list > .medal {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "art title title"
+      "art text text"
+      "art bar claim";
+    padding: 10px 14px 10px 10px;
+    row-gap: 4px;
+  }
+  .app.app-sidenav .medal-list .medal-art {
+    width: 76px;
+    height: 76px;
+  }
+  .app.app-sidenav .medal-list strong {
+    font-size: 22px;
+  }
+  .app.app-sidenav .medal-list .achievement-claim:not(.claim-all),
+  .app.app-sidenav .medal-list .achievement-prize {
+    justify-self: end;
+    margin-top: 0;
+    min-height: 40px;
+    font-size: 17px;
+  }
+  .app.app-sidenav .profile-left .book-profile-card .book-profile-icon {
+    width: 84px;
+    height: 84px;
+  }
+  .app.app-sidenav .profile-left .book-profile-card .book-profile-icon img {
+    width: 100%;
+    height: 100%;
+  }
+  .app.app-sidenav .profile-left .book-profile-text strong {
+    font-size: 23px;
+    line-height: 1.15;
+  }
+  .app.app-sidenav .medal-list p {
+    font-size: 16px;
+  }
+}
+
+/* Perfil compacto, 2ª volta (referência do dono): conquistas do Resumo em páginas de 2 com
+   setas e "1/9" no pé do cartão, e uma divisória entre Aventura e Duelos. */
+.list-pager {
+  display: none;
+}
+@media (max-height: 540px) {
+  .app.app-sidenav.app-secondary
+    > main:has(> .profile-header)
+    > .profile-panel.profile-panel-resumo {
+    display: flex;
+    flex-direction: column;
+  }
+  .app-sidenav .profile-panel-resumo > .achievements-bar {
+    margin-top: 2px;
+  }
+  .app.app-sidenav .list-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 2px solid rgba(201, 162, 74, 0.28);
+    color: #15365e;
+    font-size: 24px;
+    font-weight: 900;
+  }
+  .app.app-sidenav .list-pager button {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 44px;
+    border: 2px solid #e6c46a;
+    border-radius: 12px;
+    background: #fffaf0;
+    color: #15365e;
+    box-shadow: 0 3px 0 #e6c46a;
+    cursor: pointer;
+  }
+  .app.app-sidenav .list-pager button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .app.app-sidenav .profile-left > .profile-stats .stats-group + .stats-group {
+    border-left: 2px solid rgba(201, 162, 74, 0.3);
+    padding-left: 12px;
+  }
+}
+@media (max-height: 540px) {
+  .app-sidenav .profile-panel-resumo > .profile-panel-title {
+    margin-bottom: 4px;
+  }
+  .app.app-sidenav .profile-panel-resumo > .achievements-bar {
+    min-height: 0;
+    margin: 0 0 2px;
+  }
+  .app.app-sidenav .profile-panel-resumo > .medal-list {
+    margin-top: 6px;
+  }
+  .app.app-sidenav .profile-panel-resumo .medal-list > .medal {
+    padding: 8px 14px 8px 10px;
+    row-gap: 2px;
+  }
+  .app.app-sidenav
+    .profile-panel-resumo
+    .medal-list
+    .achievement-claim:not(.claim-all),
+  .app.app-sidenav .profile-panel-resumo .medal-list .achievement-prize {
+    min-height: 36px;
+  }
+  .app.app-sidenav .list-pager button {
+    height: 38px;
+  }
+}
+
+/* Casual no largo compacto (referência do ChatGPT, 20/12): 4 temas por página numa grade 2×2,
+   setas "1/3" embaixo e a faixa do Construtor e do Jogar com um amigo — sem rolar. */
+@media (max-height: 540px) {
+  .app.app-sidenav.app-secondary > main:has(> .theme-grid) {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    row-gap: 10px;
+  }
+  .app.app-sidenav.app-secondary > main:has(> .theme-grid) > .list-pager {
+    grid-column: 1 / -1;
+    order: 2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .app.app-sidenav > main > .theme-grid {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 0;
+    align-content: stretch;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .app-sidenav .theme-grid > .theme-card {
+    grid-template-columns: 120px minmax(0, 1fr);
+    padding: 10px 16px 10px 12px;
+    row-gap: 4px;
+  }
+  .app-sidenav .theme-grid .theme-art {
+    width: 120px;
+    height: 112px;
+  }
+  .app-sidenav .theme-grid strong {
+    font-size: 26px;
+  }
+  .app-sidenav .theme-grid small {
+    font-size: 16px;
+  }
+  .app-sidenav .theme-grid .theme-play {
+    min-height: 44px;
+    font-size: 21px;
+  }
+  .app.app-sidenav.app-secondary > main:has(> .theme-grid) > .casual-extras {
+    gap: 12px;
+  }
+  .app.app-sidenav.app-secondary
+    > main:has(> .theme-grid)
+    > .casual-extras
+    > * {
+    min-height: 112px;
+  }
+}
+@media (max-height: 540px) {
+  /* Construtor: nome inteiro em duas linhas, sem a frase cortada embaixo. */
+  .app.app-sidenav .casual-extras .builder-promo .league-card-text strong {
+    overflow: visible;
+    font-size: 26px;
+    line-height: 1.1;
+    white-space: normal;
+    text-overflow: clip;
+  }
+  .app.app-sidenav .casual-extras .builder-promo .league-card-text small {
+    display: none;
+  }
+}
+
+/* Online no largo compacto, 2ª volta (referência do ChatGPT, 20/12): os seis cartões inteiros sem
+   rolar — cartões mais baixos, títulos menores e o "Ver liga" ao lado do texto da liga. */
+@media (max-height: 540px) {
+  .app.app-sidenav .online-scroll {
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    gap: 12px 14px;
+    overflow: hidden;
+  }
+  .app.app-sidenav.app-secondary .online-scroll > .online-card.online-quick {
+    position: static;
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  .app.app-sidenav .online-scroll > .online-card {
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 20px;
+  }
+  .app.app-sidenav .online-scroll > .online-card > h2 {
+    gap: 10px;
+    margin: 0;
+    padding-bottom: 8px;
+    font-size: 24px;
+  }
+  .app.app-sidenav .online-scroll > .online-card > h2 svg {
+    width: 26px;
+    height: 26px;
+  }
+  .app.app-sidenav .online-scroll .online-friend > h2 {
+    justify-content: center;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .app.app-sidenav .online-scroll .online-card .online-hint,
+  .app.app-sidenav .online-scroll .online-card .sent-empty,
+  .app.app-sidenav .online-scroll .online-card .rivals-sub {
+    margin: 0;
+    font-size: 17px;
+  }
+  .app.app-sidenav .online-scroll .online-card .rivals-empty {
+    display: none;
+  }
+  .app.app-sidenav .online-scroll .online-friend-actions .button {
+    min-height: 48px;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-emblem {
+    width: 54px;
+    height: 54px;
+    padding-right: 14px;
+    border-right: 2px solid var(--wide-line);
+    box-sizing: content-box;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card-cta {
+    position: static;
+    flex: none;
+    margin: 0;
+    transform: none;
+  }
+}
+
+/* Criar sala no largo compacto (referência do ChatGPT, 20/12): um cartão largo com o título dentro,
+   a prévia grande do avatar escolhido à esquerda e a grade, o nome e o Continuar à direita. */
+@media (max-height: 540px) {
+  .app.app-sidenav > main > .online-profile.online-profile-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-areas:
+      "head head"
+      "hint hint"
+      "preview label"
+      "preview picker"
+      "preview name"
+      "preview submit";
+    column-gap: 18px;
+    row-gap: 10px;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 18px 24px;
+    overflow: hidden;
+  }
+  .online-profile-split > .online-profile-head {
+    grid-area: head;
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--wide-line);
+  }
+  .online-profile-split > .online-profile-head .eyebrow {
+    padding: 2px 10px;
+    border-radius: 8px;
+    background: #ffc93c;
+    color: #15365e;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+  .online-profile-split > .online-profile-head h1 {
+    margin: 0;
+    color: var(--wide-ink);
+    font-size: 36px;
+    line-height: 1.05;
+  }
+  .online-profile-split > .online-hint {
+    grid-area: hint;
+    margin: 0;
+    font-size: 18px;
+    text-align: left;
+  }
+  .online-profile-split > .online-profile-preview {
+    grid-area: preview;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    border: 2px solid var(--wide-line);
+    border-radius: 20px;
+    background: #fffaf0;
+  }
+  .online-profile-split > .online-profile-preview strong {
+    color: var(--wide-ink);
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .online-profile-split > .profile-dialog-label {
+    grid-area: label;
+    margin: 0;
+    font-size: 20px;
+  }
+  .online-profile-split > .avatar-picker {
+    grid-area: picker;
+    margin: 0;
+  }
+  .online-profile-split > .profile-dialog-name {
+    grid-area: name;
+    margin: 0;
+    font-size: 18px;
+  }
+  .online-profile-split > button[type="submit"] {
+    grid-area: submit;
+    align-self: end;
+    min-height: 56px;
+    margin: 0;
+    font-size: 24px;
+  }
+}
+@media (max-height: 540px) {
+  .online-profile-split > .online-profile-preview > :first-child {
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 5px #fffdf6,
+      0 0 0 9px #2f7bea;
+  }
+}
+
+/* Online preenchido no largo compacto (referência do dono, 20/12): à esquerda o Duelo ao vivo e os
+   Rivais recentes; à direita Jogar com um amigo, a Liga e Minhas partidas, com os desafios enviados
+   colados embaixo das partidas (um cartão só). As listas rolam dentro do cartão se passarem. */
+@media (max-height: 540px) {
+  .app.app-sidenav .online-scroll {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "quick friend"
+      "quick league"
+      "rivals matches"
+      "rivals sent";
+    row-gap: 12px;
+  }
+  .app.app-sidenav .online-scroll > .online-sent {
+    margin-top: -12px;
+    padding-top: 0;
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    box-shadow: 0 10px 24px #2a1d0530;
+  }
+  .app.app-sidenav .online-scroll > .online-sent > h2 {
+    display: none;
+  }
+  .app.app-sidenav .online-scroll > .online-sent:not(:has(li, .sent-note)) {
+    display: none;
+  }
+  .app.app-sidenav .online-scroll > .online-matches:has(+ .online-sent li),
+  .app.app-sidenav .online-scroll:has(> .online-sent li) > .online-matches {
+    padding-bottom: 4px;
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  /* Minhas partidas: uma linha por duelo (no lugar da faixa que rola para o lado). */
+  .app.app-sidenav .online-scroll > .online-matches {
+    min-height: 0;
+  }
+  .app.app-sidenav .online-scroll > .online-matches > ul {
+    display: grid;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: 6px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .app.app-sidenav .online-scroll .online-match {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    min-height: 0;
+    padding: 4px 6px;
+    border-radius: 14px;
+    text-align: left;
+  }
+  .app.app-sidenav .online-scroll .online-match > b {
+    overflow: hidden;
+    font-size: 19px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .app.app-sidenav .online-scroll .online-match .online-match-state,
+  .app.app-sidenav .online-scroll .online-match .mode-badge {
+    position: static;
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  /* Desafios enviados: a mesma linha, com o "Cancelar" à direita. */
+  .app.app-sidenav .online-scroll .sent-challenges {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge {
+    min-height: 0;
+    padding: 4px 6px;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-expire {
+    display: none;
+  }
+  /* Rivais recentes: nome e Desafiar por linha; a explicação some quando há rivais. */
+  .app.app-sidenav .online-scroll > .online-rivals {
+    min-height: 0;
+  }
+  .app.app-sidenav .online-scroll > .online-rivals .rr-rivals {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .app.app-sidenav
+    .online-scroll
+    > .online-rivals
+    .rr-rivals:has(.rr-list)
+    > .rivals-sub,
+  .app.app-sidenav .online-scroll > .online-rivals .rivals-search {
+    display: none;
+  }
+  .app.app-sidenav .online-scroll > .online-rivals .rr-list {
+    display: grid;
+    gap: 4px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+  }
+  .app.app-sidenav .online-scroll > .online-rivals .rr-row {
+    padding: 4px 0;
+  }
+  .app.app-sidenav .online-scroll > .online-rivals .rr-row + .rr-row {
+    border-top: 2px solid var(--wide-line);
+  }
+}
+@media (max-height: 540px) {
+  /* Duelo ao vivo mais baixo, para sobrar altura às listas da direita. */
+  .app.app-sidenav .online-scroll .online-quick .duel-card-faces {
+    zoom: 0.62;
+  }
+  .app.app-sidenav .online-scroll > .online-friend,
+  .app.app-sidenav .online-scroll > .online-league {
+    justify-content: center;
+  }
+  /* Desafio enviado numa linha: rosto, nome, situação, há quanto tempo e Cancelar. */
+  .app.app-sidenav .online-scroll .sent-challenge {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-face {
+    width: 44px;
+    height: 44px;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-face img {
+    width: 100%;
+    height: 100%;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-top,
+  .app.app-sidenav .online-scroll .sent-challenge-times {
+    display: contents;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-body b {
+    font-size: 19px;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-status {
+    padding: 4px 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-status svg {
+    display: none;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-ago {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-cancel {
+    order: 9;
+    margin-left: auto;
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+  /* Rival numa linha: rosto, nome e Desafiar. */
+  .app.app-sidenav .online-scroll .rr-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .app.app-sidenav .online-scroll .rr-who {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .app.app-sidenav .online-scroll .rr-face {
+    zoom: 0.8;
+  }
+  .app.app-sidenav .online-scroll .rr-text small,
+  .app.app-sidenav .online-scroll .rr-add,
+  .app.app-sidenav .online-scroll .rr-friend {
+    display: none;
+  }
+  .app.app-sidenav .online-scroll .rr-text b {
+    font-size: 20px;
+  }
+  .app.app-sidenav .online-scroll .rr-challenge {
+    padding: 6px 14px;
+    font-size: 16px;
+  }
+}
+@media (max-height: 540px) {
+  /* Os cartões ocupam a coluna toda (sem o vão no meio). */
+  .app.app-sidenav .online-scroll > .online-card {
+    width: auto;
+    max-width: none;
+  }
+  .app.app-sidenav .online-scroll .online-match {
+    grid-template-areas: none;
+    grid-template-rows: auto;
+  }
+  .app.app-sidenav .online-scroll .online-match > * {
+    grid-area: auto;
+    justify-self: start;
+  }
+  .app.app-sidenav .online-scroll .online-match > .opponent-avatar,
+  .app.app-sidenav .online-scroll .online-match > .online-match-unknown {
+    width: 44px;
+    height: 44px;
+  }
+  .app.app-sidenav .online-scroll .online-quick .online-quick-cta {
+    min-height: 52px;
+  }
+}
+@media (max-height: 540px) {
+  .app.app-sidenav .online-scroll > .online-card.online-quick {
+    gap: 8px;
+  }
+  .app.app-sidenav .online-scroll .online-quick .track-switch button {
+    min-height: 0;
+    padding-block: 6px;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-status {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-body > * {
+    flex-shrink: 0;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-body .sent-challenge-status {
+    flex-shrink: 1;
+  }
+  .app.app-sidenav .online-scroll .online-match > b {
+    align-self: center;
+  }
+}
+@media (max-height: 540px) {
+  .app.app-sidenav .online-scroll > .online-card.online-quick {
+    padding-block: 10px;
+  }
+  .app.app-sidenav .online-scroll > .online-matches > h2,
+  .app.app-sidenav .online-scroll > .online-rivals > h2 {
+    padding-bottom: 6px;
+    font-size: 22px;
+  }
+  .app.app-sidenav .online-scroll > .online-matches,
+  .app.app-sidenav .online-scroll > .online-rivals {
+    gap: 4px;
+    padding-top: 10px;
+  }
+  .app.app-sidenav .online-scroll .online-match {
+    padding-block: 2px;
+  }
+  .app.app-sidenav .online-scroll > .online-rivals .rr-row {
+    padding-block: 2px;
+  }
+  .app.app-sidenav .online-scroll .rr-challenge {
+    padding-block: 4px;
+  }
+}
+@media (max-height: 540px) {
+  /* "Aguardando resposta" não cabe na linha: ficam nome, há quanto tempo e Cancelar. */
+  .app.app-sidenav .online-scroll .sent-challenge-body .sent-challenge-status {
+    display: none;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-body b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .app.app-sidenav .online-scroll .sent-challenge-body > b {
+    flex-shrink: 1;
+  }
+}
+@media (max-height: 540px) {
+  /* Os desafios enviados vêm logo abaixo das partidas; sem desafio, as partidas descem até o fim. */
+  .app.app-sidenav .online-scroll {
+    grid-template-rows: auto auto minmax(0, auto) minmax(0, 1fr);
+  }
+  .app.app-sidenav .online-scroll > .online-sent {
+    justify-content: flex-start;
+  }
+  .app.app-sidenav
+    .online-scroll:not(:has(> .online-sent li, > .online-sent .sent-note))
+    > .online-matches {
+    grid-row: 3 / 5;
+  }
+  .app.app-sidenav .online-scroll > .online-rivals {
+    grid-row: 3 / 5;
+  }
+}
+
+/* Partida na web deitada baixa (800×450…907×510, Layout: .app-compact-play), pela referência do
+   dono (20/12/2026): a faixa creme do topo (voltar, logo, moedas, reiniciar e ajustes), como nas
+   telas de menu, e três colunas embaixo:
+   - esquerda: voltar + logo, rodada, os dois jogadores um sobre o outro, "Sua vez", Livro | Loja;
+   - meio: o tabuleiro na altura toda;
+   - direita: a pista; as letras; Trocar e Dica; Passar a vez. */
+.app.app-compact-play {
+  --side: clamp(192px, 24vw, 240px);
+  --edge: 8px;
+  --play-cream: #fffaf0;
+  --play-gold: #f3d27a;
+  --play-line: #ead8a8;
+}
+.app.app-compact-play > header {
+  min-height: 0;
+  margin-top: 4px;
+  padding: 4px 10px 4px 60px;
+  gap: 8px;
+  border: 2px solid var(--play-gold);
+  border-radius: 14px;
+  background: var(--play-cream);
+  box-shadow: 0 4px 10px #12243f33;
+}
+.app-compact-play > header .brand {
+  margin-right: auto;
+  color: #15365e;
+}
+.app-compact-play > header .brand .art-book {
+  width: 28px;
+  height: 34px;
+}
+.app-compact-play > header .brand-wordmark {
+  width: 120px;
+}
+.app-compact-play > header .wallet > span,
+.app-compact-play > header .wallet > .wallet-coins {
+  min-height: 32px;
+  height: 32px;
+  padding: 2px 10px;
+  border-color: #1f4470;
+  background: #1f4470;
+  color: white;
+  font-size: 14px;
+}
+/* Divisor entre a carteira e os botões da partida, como no topo das telas de menu. */
+.app-compact-play > header .wallet:after {
+  content: "";
+  align-self: center;
+  width: 2px;
+  height: 28px;
+  margin-left: 8px;
+  border-radius: 2px;
+  background: var(--play-line);
+}
+.app-compact-play > header .restart-match,
+.app-compact-play > header > .settings-button {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  border-radius: 10px;
+}
+.app-compact-play > main {
+  padding-top: 8px;
+}
+/* O voltar sobe para o canto esquerdo da faixa do topo. */
+.app-compact-play .puzzle-top > .round-button {
+  position: fixed;
+  z-index: 30;
+  top: 11px;
+  left: calc(var(--edge) + 10px);
+  width: 38px;
+  height: 36px;
+  border: 2px solid #c9dcf3;
+  border-radius: 12px;
+  background: white;
+  color: #1c6fe0;
+  box-shadow: 0 3px 0 #b9cde6;
+}
+.app-compact-play .puzzle-page {
+  height: 100%;
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  column-gap: 8px;
+  row-gap: 0;
+}
+/* Os dois cartões creme: um fundo só por trás de cada coluna lateral. */
+.app-compact-play .puzzle-page:before,
+.app-compact-play .puzzle-page:after {
+  content: "";
+  grid-row: 1 / 5;
+  border: 2px solid var(--play-gold);
+  border-radius: 16px;
+  background: var(--play-cream);
+  box-shadow: 0 6px 14px #12243f40;
+  z-index: 0;
+}
+.app-compact-play .puzzle-page:before {
+  grid-column: 1;
+}
+.app-compact-play .puzzle-page:after {
+  grid-column: 3;
+}
+.app-compact-play .puzzle-page > * {
+  z-index: 1;
+}
+.app-compact-play .puzzle-page > .board-card {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  padding: 0;
+}
+/* Coluna da esquerda: rodada, jogadores e turno. */
+.app-compact-play .puzzle-page > .puzzle-status {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  margin: 0 12px;
+  padding: 12px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.app-compact-play .puzzle-top {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.app-compact-play .puzzle-top > .words-pill {
+  order: -1;
+  flex-direction: row;
+  align-items: baseline;
+  width: auto;
+  height: auto;
+  white-space: nowrap;
+  align-self: center;
+  gap: 6px;
+  padding: 3px 16px;
+  border: 2px solid var(--play-gold);
+  background: #ffefc2;
+  color: #5b3a00;
+  font-size: 18px;
+}
+.app-compact-play .puzzle-top > .words-pill small {
+  font-size: 13px;
+}
+.app.app-compact-play .puzzle-status .versus-score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.app.app-compact-play .puzzle-status .versus-score > .versus-center {
+  display: contents;
+}
+.app.app-compact-play .puzzle-status .versus-score .duelist {
+  flex-direction: row;
+  gap: 10px;
+}
+.app.app-compact-play .puzzle-status .versus-score .duelist.rival {
+  order: 3;
+}
+.app.app-compact-play
+  .puzzle-status
+  .versus-score
+  .duelist.rival
+  .duelist-info {
+  justify-items: start;
+}
+.app.app-compact-play .puzzle-status .versus-score .duelist-frame {
+  width: 58px;
+  height: 58px;
+}
+.app.app-compact-play .puzzle-status .versus-score .duelist-info {
+  font-size: 15px;
+}
+.app.app-compact-play .puzzle-status .versus-score .duelist-score {
+  padding: 2px 12px;
+}
+.app.app-compact-play .puzzle-status .versus-score .duelist-score strong {
+  font-size: 18px;
+}
+.app.app-compact-play .puzzle-status .versus-score .vs-badge,
+.app.app-compact-play .puzzle-status .versus-score .turn-clock {
+  order: 2;
+  justify-self: center;
+}
+.app.app-compact-play .puzzle-status .versus-score .turn-arrow {
+  position: static;
+  order: 4;
+  width: auto;
+  height: auto;
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  translate: none;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 22px;
+  text-align: center;
+  text-transform: none;
+}
+.app.app-compact-play .puzzle-status .versus-score .turn-arrow.p {
+  border-color: #9cc6f5;
+  background: #d9ebff;
+  color: #1756a8;
+}
+/* Livro | Loja no pé do cartão da esquerda. */
+.app-compact-play .puzzle-page > .bank-row {
+  display: contents;
+}
+.app-compact-play .bank-row > .quick-shop-button {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 4;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: calc(var(--side) / 2 - 14px);
+  height: auto;
+  margin: 0 0 12px 12px;
+  padding: 8px 0 0;
+  border: 0;
+  border-top: 2px solid var(--play-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  justify-self: start;
+}
+.app-compact-play .bank-row > .quick-shop-button:not(.book-match-button) {
+  margin: 0 12px 12px 0;
+  border-left: 2px solid var(--play-line);
+  justify-self: end;
+}
+.app-compact-play .bank-row > .quick-shop-button > img {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 50%;
+}
+.app-compact-play .bank-row > .quick-shop-button > span {
+  position: static;
+  color: #15365e;
+  font-size: 16px;
+  text-shadow: none;
+}
+/* Coluna da direita: pista, letras e botões. */
+.app-compact-play .puzzle-page > .selected-word {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0 12px;
+  padding: 12px 0 10px;
+  border: 0;
+  border-bottom: 2px solid var(--play-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.app-compact-play .puzzle-page > .selected-word h2 {
+  font-size: 22px;
+  line-height: 1.15;
+}
+.app-compact-play .puzzle-page > .bank-row > .letter-bank {
+  grid-column: 3;
+  grid-row: 2;
+  z-index: 1;
+  align-self: center;
+  margin: 0 10px;
+  padding: 0;
+  gap: 4px;
+}
+.app-compact-play .puzzle-page > .bank-row > .letter-bank > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  font-size: 24px;
+}
+.app-compact-play .puzzle-page > .puzzle-tools {
+  grid-column: 3;
+  grid-row: 3 / 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 12px 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--play-line);
+}
+.app-compact-play .puzzle-page > .puzzle-tools > * {
+  min-width: 0;
+  min-height: 62px;
+}
+.app-compact-play .puzzle-page > .puzzle-tools > .confirm-button {
+  grid-column: 1 / -1;
+  order: 2;
+  min-height: 54px;
+}
+/* "sua vez" vem em minúsculas (o selo antigo era em caixa alta): só a primeira letra sobe. */
+.app.app-compact-play .puzzle-status .versus-score .turn-arrow {
+  margin-inline: 4px;
+}
+.app.app-compact-play .puzzle-status .versus-score .turn-arrow::first-letter {
+  text-transform: uppercase;
+}
+/* Fim da partida: o resultado abre por cima (ResultSheet); a faixa reservada fica no cartão da direita. */
+.app-compact-play .puzzle-page > .result-sheet-space {
+  grid-column: 3;
+  grid-row: 2 / 5;
+}
+
+/* Construtor de Palavras na web deitada baixa: o mesmo desenho da Partida (faixa do topo e três
+   colunas). O Construtor tem layout deitado próprio (builder.css, duas colunas); aqui ele passa a
+   ter os jogadores e o saco de letras no cartão da esquerda e a mensagem, as letras e os botões no
+   da direita. A coluna lateral é mais larga: as 7 letras vão em duas linhas (4 + 3). */
+.app.app-compact-play .puzzle-page.wb-page {
+  --side: clamp(216px, 26vw, 260px);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 0 8px;
+}
+.app.app-compact-play .puzzle-page.wb-page:before,
+.app.app-compact-play .puzzle-page.wb-page:after {
+  grid-row: 1 / 5;
+}
+.app.app-compact-play .wb-page > .board-card {
+  grid-area: 1 / 2 / 5 / 3;
+}
+.app.app-compact-play .wb-page > .puzzle-status {
+  grid-area: 1 / 1 / 5 / 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 12px 12px;
+  padding-top: 12px;
+}
+.app.app-compact-play .wb-page .puzzle-top {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.app.app-compact-play .wb-page .puzzle-top > div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.app.app-compact-play .wb-page .puzzle-top h2 {
+  margin: 2px 0 0;
+  color: #15365e;
+  font-size: 17px;
+  line-height: 1.15;
+}
+/* Desistir (bandeira) fica no cartão, ao lado do título; só o voltar sobe para a faixa do topo. */
+.app.app-compact-play .wb-page .puzzle-top > .round-button.wb-resign {
+  position: static;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 #b9cde6;
+}
+.app.app-compact-play .wb-page .puzzle-top > .words-pill {
+  order: 0;
+}
+.app.app-compact-play .wb-page > .puzzle-status > .wb-bag {
+  margin-top: auto;
+}
+.app.app-compact-play .wb-page > .wb-info {
+  grid-area: 1 / 3;
+  min-height: 0;
+  height: auto;
+  padding: 14px 0 10px;
+  font-size: 15px;
+}
+/* A mensagem cabe em três linhas na coluna estreita (no celular deitado são duas). */
+.app.app-compact-play .wb-page > .wb-info .wb-preview > span:last-child {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.app.app-compact-play .wb-page .wb-bag-text {
+  white-space: normal;
+  line-height: 1.2;
+}
+.app.app-compact-play .wb-page > .wb-tools {
+  grid-area: 3 / 3 / 5 / 4;
+}
+.app.app-compact-play .wb-page .bank-row > .letter-bank.wb-rack {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 6px;
+}
+.app.app-compact-play .wb-page .bank-row > .letter-bank.wb-rack > button {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 50px;
+  min-height: 50px;
+  font-size: 24px;
+}
+.app.app-compact-play .wb-page .wb-tools button {
+  min-height: 62px;
+}
+.app.app-compact-play .wb-page .wb-tools > .confirm-button {
+  min-height: 52px;
+} /* ===== Revisão das folhas finais (dono, 21/12/2026) ===== */
+/* Um só modelo de título de tela no largo (Online, Construtor, Criar sala): selo + título grande,
+   centralizados sobre a coluna de conteúdo. */
+@media (min-height: 541px) {
+  .app.app-sidenav.app-secondary > main > .page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 0 0 14px;
+    text-align: center;
+  }
+  .app.app-sidenav.app-secondary > main > .page-heading h1 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 1.1;
+  }
+  .app.app-sidenav.app-secondary
+    > main:not(:has(> .online-scroll))
+    > .page-heading
+    .eyebrow {
+    padding: 7px 16px;
+    border: 3px solid #fff;
+    border-radius: 999px;
+    background: linear-gradient(#ffd75a, #f2b81d);
+    box-shadow: 0 4px 10px #5a3c0040;
+    color: #15365e;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Construtor, tela de configurar: cartão largo e centralizado em duas colunas (modo, tabuleiro e
+   peças à esquerda; dificuldade, relógio e Começar à direita), o VS em cima nos dois tamanhos. */
+.app.app-sidenav > main > .wb-setup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  align-content: start;
+  align-items: start;
+  column-gap: 32px;
+  row-gap: 14px;
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 22px 30px;
+}
+.app.app-sidenav > main > .wb-setup > .online-versus {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--wide-line, #f0dfb4);
+}
+/* Lugares fixos: as duas colunas andam juntas sem buracos (a dificuldade ocupa a altura do modo
+   e do tabuleiro; o relógio fica ao lado das peças; o tutorial ao lado do Começar). */
+.app.app-sidenav > main > .wb-setup > .wb-choice:nth-of-type(2) {
+  grid-area: 2 / 1;
+}
+.app.app-sidenav > main > .wb-setup > .wb-choice:nth-of-type(3) {
+  grid-area: 3 / 1;
+}
+.app.app-sidenav > main > .wb-setup > .wb-choice:nth-of-type(4) {
+  grid-area: 4 / 1;
+}
+.app.app-sidenav > main > .wb-setup > .wb-choice:nth-of-type(5) {
+  grid-area: 2 / 2 / 4 / 3;
+}
+.app.app-sidenav > main > .wb-setup > .wb-toggle {
+  grid-area: 4 / 2;
+  align-self: end;
+}
+.app.app-sidenav > main > .wb-setup > .button.primary {
+  grid-area: 5 / 2;
+}
+.app.app-sidenav > main > .wb-setup > .wb-tutorial-link {
+  grid-area: 5 / 1;
+  align-self: center;
+}
+.app.app-sidenav > main > .wb-setup > .wb-choice h2 {
+  margin: 0 0 8px;
+  color: var(--wide-ink, #1b2f5e);
+  font-size: 18px;
+  font-weight: 900;
+  text-align: left;
+}
+.app.app-sidenav > main > .wb-setup .wb-choice button {
+  min-height: 48px;
+  font-size: 17px;
+}
+.app.app-sidenav > main > .wb-setup > .button.primary {
+  min-height: 58px;
+  font-size: 22px;
+}
+.app.app-sidenav > main > .wb-setup > .wb-tutorial-link {
+  min-height: 46px;
+}
+/* O texto do Casual ("Crie palavras…") ficava solto embaixo do cartão. */
+.app.app-sidenav > main > .wb-setup + .online-hint {
+  display: none;
+}
+@media (max-height: 540px) {
+  .app.app-sidenav > main > .wb-setup {
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    row-gap: 8px;
+    column-gap: 24px;
+    align-content: center;
+    padding: 12px 22px;
+    overflow: hidden;
+  }
+  .app.app-sidenav > main > .wb-setup > .online-versus {
+    padding-bottom: 6px;
+  }
+  .app.app-sidenav > main > .wb-setup > .online-versus .opponent-avatar,
+  .app.app-sidenav > main > .wb-setup > .online-versus em {
+    width: 46px;
+    height: 46px;
+  }
+  .app.app-sidenav > main > .wb-setup > .wb-choice h2 {
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+  .app.app-sidenav > main > .wb-setup .wb-choice button {
+    min-height: 40px;
+    font-size: 15px;
+  }
+  .app.app-sidenav > main > .wb-setup > .button.primary {
+    min-height: 48px;
+    font-size: 19px;
+  }
+  .app.app-sidenav > main > .wb-setup > .wb-tutorial-link {
+    min-height: 36px;
+  }
+}
+
+/* Criar sala ("Quem vai jogar?") no largo grande: o mesmo cartão largo do compacto, maior, com a
+   prévia do avatar à esquerda e grade, nome e Continuar à direita. */
+@media (min-height: 541px) {
+  .app.app-sidenav > main > .online-profile.online-profile-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    grid-template-areas:
+      "hint hint"
+      "preview label"
+      "preview picker"
+      "preview name"
+      "preview submit";
+    column-gap: 28px;
+    row-gap: 14px;
+    width: 100%;
+    max-width: 1100px;
+    max-height: none;
+    margin: 0 auto;
+    padding: 26px 32px;
+  }
+  .online-profile-split > .online-hint {
+    grid-area: hint;
+    margin: 0 0 4px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--wide-line);
+    font-size: 20px;
+    text-align: left;
+  }
+  .online-profile-split > .online-profile-preview {
+    grid-area: preview;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 14px;
+    padding: 20px;
+    border: 2px solid var(--wide-line);
+    border-radius: 22px;
+    background: #fffaf0;
+  }
+  .online-profile-split > .online-profile-preview > :first-child {
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 5px #fffdf6,
+      0 0 0 9px #2f7bea;
+  }
+  .online-profile-split > .online-profile-preview strong {
+    color: var(--wide-ink);
+    font-size: 30px;
+    font-weight: 900;
+  }
+  .online-profile-split > .profile-dialog-label {
+    grid-area: label;
+    margin: 0;
+    font-size: 20px;
+  }
+  .online-profile-split > .avatar-picker {
+    grid-area: picker;
+    margin: 0;
+  }
+  .online-profile-split > .profile-dialog-name {
+    grid-area: name;
+    margin: 0;
+    font-size: 18px;
+  }
+  .online-profile-split > .profile-dialog-name input {
+    min-height: 52px;
+    font-size: 20px;
+  }
+  .online-profile-split > button[type="submit"] {
+    grid-area: submit;
+    min-height: 60px;
+    margin: 6px 0 0;
+    font-size: 24px;
+  }
+}
+/* Criar sala em janelas mais baixas (até 700px, como 1077×606): tudo cabe sem rolar. */
+@media (min-height: 541px) and (max-height: 700px) {
+  .app.app-sidenav.app-secondary
+    > main:has(> .online-profile-split)
+    > .page-heading {
+    padding-bottom: 8px;
+  }
+  .app.app-sidenav.app-secondary
+    > main:has(> .online-profile-split)
+    > .page-heading
+    h1 {
+    font-size: 36px;
+  }
+  .app.app-sidenav > main > .online-profile.online-profile-split {
+    row-gap: 8px;
+    padding: 16px 24px;
+  }
+  .online-profile-split > .online-hint {
+    padding-bottom: 8px;
+    font-size: 17px;
+  }
+  .online-profile-split > .online-profile-preview strong {
+    font-size: 24px;
+  }
+  .online-profile-split > .profile-dialog-label {
+    font-size: 17px;
+  }
+  .online-profile-split > .profile-dialog-name input {
+    min-height: 44px;
+    font-size: 17px;
+  }
+  .online-profile-split > button[type="submit"] {
+    min-height: 50px;
+    margin-top: 2px;
+    font-size: 20px;
+  }
+}
+
+/* Menu lateral em janelas altas: na altura dos itens, sem a coluna creme vazia até o pé da tela. */
+@media (min-height: 861px) {
+  .side-nav {
+    bottom: auto;
+    max-height: calc(100dvh - 104px - var(--wide-pad));
+  }
+  .side-nav-foot {
+    margin-top: 22px;
+  }
+}
+
+/* Online no largo grande (revisão 21/12): cartões na altura do conteúdo (vazios encolhem), Liga numa
+   linha (escudo, nome e Ver liga) como no compacto, e Rivais nunca estreito demais. */
+@media (min-height: 541px) {
+  .app-sidenav .online-scroll {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(330px, 1fr);
+    grid-template-rows: auto;
+    align-items: stretch;
+  }
+  .app-sidenav .online-scroll {
+    grid-template-areas:
+      "quick matches rivals"
+      "quick sent rivals"
+      "friend sent league";
+  }
+  .app-sidenav .online-scroll > .online-card {
+    width: 100%;
+    max-width: none;
+  }
+  .app.app-sidenav .online-scroll > .online-quick {
+    justify-content: center;
+  }
+  .app.app-sidenav .online-quick-cta {
+    min-height: 62px;
+    font-size: 24px;
+    white-space: nowrap;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card {
+    flex: none;
+    display: block;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-emblem {
+    width: 56px;
+    height: 56px;
+    padding-right: 14px;
+    border-right: 2px solid var(--wide-line);
+    box-sizing: content-box;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card-text {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card-text strong {
+    display: block;
+    overflow: hidden;
+    font-size: 21px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .app.app-sidenav .online-scroll .online-league .league-card-cta {
+    position: static;
+    flex: none;
+    min-height: 50px;
+    margin: 0;
+    padding: 0 20px;
+    font-size: 20px;
+    transform: none;
+  }
+}
+/* Até 1500px: duas colunas. O Duelo ocupa a altura de Minhas partidas + Desafios; Rivais, a de
+   Jogar com um amigo + Liga. */
+@media (min-height: 541px) and (max-width: 1500px) {
+  .app-sidenav .online-scroll {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "quick matches"
+      "quick sent"
+      "friend rivals"
+      "league rivals";
+  }
+}
+
+/* Casual: os dois cartões de baixo com o mesmo botão azul sólido dos temas ("Abrir"); o ícone
+   das espadas sai, o cartão do amigo fica como o do Construtor (rostos, nome e botão). */
+.app-sidenav .casual-extras .builder-promo-cta,
+.app-sidenav .casual-extras .online-entry-cta {
+  display: inline-grid;
+  place-items: center;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(#35b3ff, #1678ee);
+  box-shadow: 0 4px 0 #0f56b3;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.app-sidenav .casual-extras .online-entry > svg {
+  display: none;
+}
+.app-sidenav .casual-extras .online-entry {
+  justify-content: flex-start;
+  padding-inline: 20px;
+}
+.app-sidenav .casual-extras .online-entry > b {
+  flex: 1;
+  text-align: left;
+}
+@media (max-height: 540px) {
+  .app-sidenav .casual-extras .online-entry-faces img {
+    width: 64px;
+    height: 64px;
+  }
+  .app-sidenav .casual-extras .online-entry-faces {
+    padding-right: 12px;
+  }
+}
+
+/* Home larga (acima de 1360px): os atalhos de baixo ocupam as três colunas, para a coluna da direita
+   não deixar um vão embaixo dela; os painéis da direita dividem a altura da primeira linha. */
+@media (min-width: 1361px) {
+  .wide-home,
+  .wide-home.offline {
+    grid-template-areas:
+      "world duel side"
+      "short short short";
+  }
+  .wide-home.offline {
+    grid-template-areas:
+      "world world side"
+      "short short short";
+  }
+  .wide-side {
+    grid-auto-rows: 1fr;
+    align-content: stretch;
+  }
+}
+/* Botão flutuante do vídeo (+150) no largo: preso no canto de baixo à direita da janela, longe das
+   colunas (no celular ele continua arrastável). */
+.app-sidenav .home-video-fab {
+  top: auto !important;
+  right: 28px;
+  bottom: 28px;
+  left: auto !important;
+  transform: none !important;
+  cursor: pointer;
+}
+
+/* Partida em janelas grandes (de 1700×1001 para cima, como 1920×1080): topo, placar, pistas e pista
+   atual maiores, na escala das telas de menu; colunas laterais mais largas; a pista atual ocupa o
+   vão entre a lista e as letras. */
+@media (min-width: 1700px) and (min-height: 1001px) {
+  .app.app-wide.app-playing > header {
+    min-height: 96px;
+  }
+  .app.app-wide.app-playing > header .brand-wordmark {
+    height: 80px;
+  }
+  .app.app-wide.app-playing > header > :not(.brand) {
+    zoom: 1.25;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page))) .puzzle-page {
+    grid-template-columns: minmax(300px, 340px) minmax(0, 1fr) minmax(
+        400px,
+        460px
+      );
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      "status board clues"
+      "tools board word"
+      "tools board bank"
+      "tools board confirm";
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .puzzle-top
+    h2 {
+    font-size: 24px;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .puzzle-top
+    .versus-score
+    > .duelist {
+    min-height: 96px;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .puzzle-top
+    .versus-score
+    .duelist-frame {
+    width: 76px;
+    height: 76px;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .puzzle-top
+    .versus-score
+    .duelist-name {
+    font-size: 20px;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .puzzle-top
+    .versus-score
+    .duelist-score
+    > strong {
+    font-size: 28px;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .puzzle-top
+    .versus-score
+    .duelist-score
+    > small {
+    font-size: 18px;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    > .clue-list {
+    zoom: 1.15;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    > .selected-word {
+    align-self: stretch;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .selected-word
+    h2 {
+    font-size: 38px;
+  }
+  .app.app-wide.app-playing:not(:has(:where(.wb-page)))
+    .puzzle-page
+    .selected-word
+    .message-slot
+    p {
+    font-size: 20px;
+  }
+}
+
+/* Construtor de Palavras na tela larga (`.app-wide` com `.wb-page` dentro; de 1000×541 para cima): as mesmas
+   três colunas da partida compacta (jogadores, placar e saco à esquerda; tabuleiro no meio; mensagem,
+   letras e botões à direita), geradas a partir das regras de `.app-compact-play` acima, sem as do
+   topo (o topo do largo continua o de sempre). A escala maior fica no bloco seguinte. */
+.app.app-wide:has(.wb-page) {
+  --side: clamp(192px, 24vw, 240px);
+  --edge: 8px;
+  --play-cream: #fffaf0;
+  --play-gold: #f3d27a;
+  --play-line: #ead8a8;
+}
+.app-wide:has(.wb-page) .puzzle-page {
+  height: 100%;
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  column-gap: 8px;
+  row-gap: 0;
+}
+.app-wide:has(.wb-page) .puzzle-page:before,
+.app-wide:has(.wb-page) .puzzle-page:after {
+  content: "";
+  grid-row: 1 / 5;
+  border: 2px solid var(--play-gold);
+  border-radius: 16px;
+  background: var(--play-cream);
+  box-shadow: 0 6px 14px #12243f40;
+  z-index: 0;
+}
+.app-wide:has(.wb-page) .puzzle-page:before {
+  grid-column: 1;
+}
+.app-wide:has(.wb-page) .puzzle-page:after {
+  grid-column: 3;
+}
+.app-wide:has(.wb-page) .puzzle-page > * {
+  z-index: 1;
+}
+.app-wide:has(.wb-page) .puzzle-page > .board-card {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  padding: 0;
+}
+.app-wide:has(.wb-page) .puzzle-page > .puzzle-status {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  margin: 0 12px;
+  padding: 12px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.app-wide:has(.wb-page) .puzzle-top {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.app-wide:has(.wb-page) .puzzle-top > .words-pill {
+  order: -1;
+  flex-direction: row;
+  align-items: baseline;
+  width: auto;
+  height: auto;
+  white-space: nowrap;
+  align-self: center;
+  gap: 6px;
+  padding: 3px 16px;
+  border: 2px solid var(--play-gold);
+  background: #ffefc2;
+  color: #5b3a00;
+  font-size: 18px;
+}
+.app-wide:has(.wb-page) .puzzle-top > .words-pill small {
+  font-size: 13px;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score > .versus-center {
+  display: contents;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .duelist {
+  flex-direction: row;
+  gap: 10px;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .duelist.rival {
+  order: 3;
+}
+.app.app-wide:has(.wb-page)
+  .puzzle-status
+  .versus-score
+  .duelist.rival
+  .duelist-info {
+  justify-items: start;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .duelist-frame {
+  width: 58px;
+  height: 58px;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .duelist-info {
+  font-size: 15px;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .duelist-score {
+  padding: 2px 12px;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .duelist-score strong {
+  font-size: 18px;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .vs-badge,
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .turn-clock {
+  order: 2;
+  justify-self: center;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .turn-arrow {
+  position: static;
+  order: 4;
+  width: auto;
+  height: auto;
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  translate: none;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 22px;
+  text-align: center;
+  text-transform: none;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .turn-arrow.p {
+  border-color: #9cc6f5;
+  background: #d9ebff;
+  color: #1756a8;
+}
+.app-wide:has(.wb-page) .puzzle-page > .bank-row {
+  display: contents;
+}
+.app-wide:has(.wb-page) .bank-row > .quick-shop-button {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 4;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: calc(var(--side) / 2 - 14px);
+  height: auto;
+  margin: 0 0 12px 12px;
+  padding: 8px 0 0;
+  border: 0;
+  border-top: 2px solid var(--play-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  justify-self: start;
+}
+.app-wide:has(.wb-page) .bank-row > .quick-shop-button:not(.book-match-button) {
+  margin: 0 12px 12px 0;
+  border-left: 2px solid var(--play-line);
+  justify-self: end;
+}
+.app-wide:has(.wb-page) .bank-row > .quick-shop-button > img {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 50%;
+}
+.app-wide:has(.wb-page) .bank-row > .quick-shop-button > span {
+  position: static;
+  color: #15365e;
+  font-size: 16px;
+  text-shadow: none;
+}
+.app-wide:has(.wb-page) .puzzle-page > .selected-word {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0 12px;
+  padding: 12px 0 10px;
+  border: 0;
+  border-bottom: 2px solid var(--play-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.app-wide:has(.wb-page) .puzzle-page > .selected-word h2 {
+  font-size: 22px;
+  line-height: 1.15;
+}
+.app-wide:has(.wb-page) .puzzle-page > .bank-row > .letter-bank {
+  grid-column: 3;
+  grid-row: 2;
+  z-index: 1;
+  align-self: center;
+  margin: 0 10px;
+  padding: 0;
+  gap: 4px;
+}
+.app-wide:has(.wb-page) .puzzle-page > .bank-row > .letter-bank > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  font-size: 24px;
+}
+.app-wide:has(.wb-page) .puzzle-page > .puzzle-tools {
+  grid-column: 3;
+  grid-row: 3 / 5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 12px 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--play-line);
+}
+.app-wide:has(.wb-page) .puzzle-page > .puzzle-tools > * {
+  min-width: 0;
+  min-height: 62px;
+}
+.app-wide:has(.wb-page) .puzzle-page > .puzzle-tools > .confirm-button {
+  grid-column: 1 / -1;
+  order: 2;
+  min-height: 54px;
+}
+.app.app-wide:has(.wb-page) .puzzle-status .versus-score .turn-arrow {
+  margin-inline: 4px;
+}
+.app.app-wide:has(.wb-page)
+  .puzzle-status
+  .versus-score
+  .turn-arrow::first-letter {
+  text-transform: uppercase;
+}
+.app-wide:has(.wb-page) .puzzle-page > .result-sheet-space {
+  grid-column: 3;
+  grid-row: 2 / 5;
+}
+.app.app-wide:has(.wb-page) .puzzle-page.wb-page {
+  --side: clamp(216px, 26vw, 260px);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 0 8px;
+}
+.app.app-wide:has(.wb-page) .puzzle-page.wb-page:before,
+.app.app-wide:has(.wb-page) .puzzle-page.wb-page:after {
+  grid-row: 1 / 5;
+}
+.app.app-wide:has(.wb-page) .wb-page > .board-card {
+  grid-area: 1 / 2 / 5 / 3;
+}
+.app.app-wide:has(.wb-page) .wb-page > .puzzle-status {
+  grid-area: 1 / 1 / 5 / 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 12px 12px;
+  padding-top: 12px;
+}
+.app.app-wide:has(.wb-page) .wb-page .puzzle-top {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.app.app-wide:has(.wb-page) .wb-page .puzzle-top > div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.app.app-wide:has(.wb-page) .wb-page .puzzle-top h2 {
+  margin: 2px 0 0;
+  color: #15365e;
+  font-size: 17px;
+  line-height: 1.15;
+}
+.app.app-wide:has(.wb-page) .wb-page .puzzle-top > .round-button.wb-resign {
+  position: static;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 #b9cde6;
+}
+.app.app-wide:has(.wb-page) .wb-page .puzzle-top > .words-pill {
+  order: 0;
+}
+.app.app-wide:has(.wb-page) .wb-page > .puzzle-status > .wb-bag {
+  margin-top: auto;
+}
+.app.app-wide:has(.wb-page) .wb-page > .wb-info {
+  grid-area: 1 / 3;
+  min-height: 0;
+  height: auto;
+  padding: 14px 0 10px;
+  font-size: 15px;
+}
+.app.app-wide:has(.wb-page) .wb-page > .wb-info .wb-preview > span:last-child {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.app.app-wide:has(.wb-page) .wb-page .wb-bag-text {
+  white-space: normal;
+  line-height: 1.2;
+}
+.app.app-wide:has(.wb-page) .wb-page > .wb-tools {
+  grid-area: 3 / 3 / 5 / 4;
+}
+.app.app-wide:has(.wb-page) .wb-page .bank-row > .letter-bank.wb-rack {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 6px;
+}
+.app.app-wide:has(.wb-page) .wb-page .bank-row > .letter-bank.wb-rack > button {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 50px;
+  min-height: 50px;
+  font-size: 24px;
+}
+.app.app-wide:has(.wb-page) .wb-page .wb-tools button {
+  min-height: 62px;
+}
+.app.app-wide:has(.wb-page) .wb-page .wb-tools > .confirm-button {
+  min-height: 52px;
+}
+/* Construtor largo: colunas laterais e tudo dentro delas maiores conforme a janela cresce (zoom nos
+   itens das colunas; a coluna acompanha pela largura). */
+@media (min-width: 1200px) and (min-height: 661px) {
+  .app.app-wide:has(.wb-page) .puzzle-page.wb-page {
+    --side: 320px;
+    --wb-zoom: 1.2;
+    gap: 0 18px;
+  }
+}
+@media (min-width: 1500px) and (min-height: 841px) {
+  .app.app-wide:has(.wb-page) .puzzle-page.wb-page {
+    --side: 380px;
+    --wb-zoom: 1.4;
+    gap: 0 24px;
+  }
+}
+@media (min-width: 1800px) and (min-height: 1001px) {
+  .app.app-wide:has(.wb-page) .puzzle-page.wb-page {
+    --side: 430px;
+    --wb-zoom: 1.6;
+  }
+}
+.app.app-wide:has(.wb-page) .wb-page > .puzzle-status,
+.app.app-wide:has(.wb-page) .wb-page > .wb-info,
+.app.app-wide:has(.wb-page) .wb-page .bank-row > .letter-bank,
+.app.app-wide:has(.wb-page) .wb-page > .wb-tools {
+  zoom: var(--wb-zoom, 1);
+}
+
+/* Home no layout baixo (palco 800×450, pedido do dono 21/12/2026): tudo cabe sem rolar. Mundo e
+   duelo dividem a altura que sobra; os atalhos viram faixas baixas (arte à esquerda, título e botão
+   à direita); os painéis da direita (partidas, amigos, liga) saem daqui: ficam no Online e na Liga. */
+@media (max-height: 540px) {
+  .app.app-sidenav > main > .wide-home,
+  .app.app-sidenav > main > .wide-home.offline {
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "world duel"
+      "short short";
+    overflow: hidden;
+  }
+  .app.app-sidenav > main > .wide-home.offline {
+    grid-template-areas:
+      "world world"
+      "short short";
+  }
+  .app.app-sidenav > main > .wide-home > .wide-side {
+    display: none;
+  }
+  .app.app-sidenav > main > .wide-home > .wide-world,
+  .app.app-sidenav > main > .wide-home > .wide-duel {
+    min-height: 0;
+  }
+  .app-sidenav .wide-shortcut {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas:
+      "art title"
+      "art cta";
+    align-items: center;
+    justify-items: start;
+    gap: 4px 12px;
+    padding: 10px 14px;
+    border-radius: 20px;
+    text-align: left;
+  }
+  .app-sidenav .wide-shortcut img {
+    grid-area: art;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+  }
+  .app-sidenav .wide-shortcut h2 {
+    grid-area: title;
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .app-sidenav .wide-shortcut p {
+    display: none;
+  }
+  /* Botão do vídeo (+150) no canto de cima do cartão do duelo, que fica vazio (embaixo ele cobria
+     o botão do Modo Casual). */
+  .app-sidenav .home-video-fab {
+    top: 80px !important;
+    right: 20px;
+    bottom: auto;
+  }
+  .app-sidenav .wide-shortcut-cta {
+    grid-area: cta;
+    width: 100%;
+    min-height: 38px;
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+/* Casual no layout baixo: o "Jogar" (com a sombra) saía pelo pé do cartão de tema; nome, contagem,
+   barra e botão um pouco menores para caberem na altura do cartão. */
+@media (max-height: 540px) {
+  .app-sidenav .theme-grid > .theme-card {
+    align-content: center;
+    row-gap: 4px;
+    padding-block: 8px 12px;
+  }
+  .app-sidenav .theme-grid strong {
+    font-size: 23px;
+  }
+  .app-sidenav .theme-grid small {
+    font-size: 14px;
+  }
+  .app-sidenav .theme-grid .theme-progress {
+    height: 10px;
+  }
+  .app-sidenav .theme-grid .theme-play {
+    min-height: 38px;
+    margin-top: 2px;
+    font-size: 19px;
+  }
 }

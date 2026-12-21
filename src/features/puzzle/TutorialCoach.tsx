@@ -13,6 +13,7 @@ import type { Tile } from "../../game/crossword-engine";
 import type { GuidedState } from "./tutorialPick";
 import { complementRects, padBox, unionBox, type Box } from "./coachGeometry";
 import { coachText as t } from "../../i18n/tutorial";
+import { stageRect, stageSize } from "../../web/stage";
 
 interface Props {
   guide: GuidedState;
@@ -61,7 +62,7 @@ const PAD = 6;
 const boxOf = (selector: string): Box | undefined => {
   const el = document.querySelector(selector);
   if (!el) return undefined;
-  const r = el.getBoundingClientRect();
+  const r = stageRect(el);
   return r.width && r.height
     ? { left: r.left, top: r.top, right: r.right, bottom: r.bottom }
     : undefined;
@@ -115,8 +116,8 @@ export function TutorialCoach({
       .map((key) => boxOf(`.board [data-cell="${key}"]`))
       .filter((b): b is Box => !!b);
     setGeo({
-      w: window.innerWidth,
-      h: window.innerHeight,
+      w: stageSize().w,
+      h: stageSize().h,
       word: unionBox(cells),
       clue: boxOf(introTarget),
       bank: boxOf(".letter-bank"),

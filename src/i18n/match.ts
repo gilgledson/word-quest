@@ -24,7 +24,7 @@ export const MT = texts({
     jokerArrived:
       "Chegou o curinga ★! Coloque-o em qualquer casa: a letra certa só aparece ao confirmar.",
     levelNotFound: "Fase não encontrada",
-    backToMap: "Voltar ao mapa",
+    backToMap: "Voltar ao início",
     lockedTitle: "Um passo de cada vez",
     lockedText: "Complete a fase anterior para desbloquear este caminho.",
     newGrid: "Grade nova: toque em uma pista para começar.",
@@ -225,7 +225,7 @@ export const MT = texts({
     jokerArrived:
       "A Wild ★ is here! Put it on any square: the right letter shows up when you confirm.",
     levelNotFound: "Level not found",
-    backToMap: "Back to map",
+    backToMap: "Back to home",
     lockedTitle: "One step at a time",
     lockedText: "Finish the previous level to unlock this path.",
     newGrid: "New board: tap a clue to start.",
@@ -415,7 +415,7 @@ export const MT = texts({
     jokerArrived:
       "¡Llegó el comodín ★! Ponlo en cualquier casilla: la letra correcta aparece al confirmar.",
     levelNotFound: "Nivel no encontrado",
-    backToMap: "Volver al mapa",
+    backToMap: "Volver al inicio",
     lockedTitle: "Un paso a la vez",
     lockedText: "Completa el nivel anterior para desbloquear este camino.",
     newGrid: "Tablero nuevo: toca una pista para empezar.",

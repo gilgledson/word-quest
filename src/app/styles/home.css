@@ -305,7 +305,7 @@
     min-height: 44px;
   }
 }
-@media (max-height: 500px) and (min-width: 540px) {
+@media (max-height: 540px) and (min-width: 540px) {
   .app-home {
     max-width: 960px;
     grid-template-rows: 44px minmax(0, 1fr) 50px;
@@ -489,7 +489,7 @@
   font-weight: 900;
 }
 /* Celular deitado / tela baixa e larga: loja e botão principal dividem a segunda linha. */
-@media (max-height: 500px) and (min-width: 540px) {
+@media (max-height: 540px) and (min-width: 540px) {
   .app-home .shop-card {
     grid-area: 2 / 2;
     align-self: center;
@@ -853,7 +853,7 @@
 }
 /* Celular deitado (tela baixa): não cabe um card abaixo do outro, então o de duelo fica à esquerda
    e o do mundo à direita, tudo menor para caber entre o topo e o menu. */
-@media (max-height: 500px) and (min-width: 540px) {
+@media (max-height: 540px) and (min-width: 540px) {
   .app-home > main {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
     grid-template-rows: auto;
@@ -1283,7 +1283,7 @@
 }
 /* Celular deitado estreito (até 620 px, ex.: 568×320): o texto do mundo não cabe ao lado da arte,
    então a arte sai e o card fica só com o texto. */
-@media (orientation: landscape) and (max-height: 500px) and (min-width: 540px) and (max-width: 620px) {
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 540px) and (max-width: 620px) {
   .world-card {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1413,7 +1413,7 @@
   }
 }
 /* Celular deitado: o card do duelo fica numa coluna (rostos, texto e ações empilhados). */
-@media (max-height: 500px) and (min-width: 540px) {
+@media (max-height: 540px) and (min-width: 540px) {
   .app-home .duel-card {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -1510,7 +1510,7 @@
 }
 /* Celular deitado: o card da liga fica embaixo do mundo, na coluna da direita (mais larga), e o do
    duelo ocupa a coluna da esquerda nas duas linhas. */
-@media (max-height: 500px) and (min-width: 540px) {
+@media (max-height: 540px) and (min-width: 540px) {
   .app-home > main > .duel-card {
     grid-area: 1 / 1 / 3 / 2;
   }
@@ -1804,7 +1804,7 @@
   }
 }
 /* Celular deitado: a tela inicial é uma grade de duas colunas; os rivais ficam só na liga. */
-@media (max-height: 500px) and (min-width: 540px) {
+@media (max-height: 540px) and (min-width: 540px) {
   .league-rivals {
     display: none;
   }
@@ -1924,7 +1924,7 @@
   }
 }
 /* Celular deitado: menor, para cobrir menos o card do mundo. */
-@media (max-height: 500px) and (min-width: 540px) {
+@media (max-height: 540px) and (min-width: 540px) {
   .home-video-fab {
     width: 52px;
     height: 52px;
@@ -2352,5 +2352,24 @@ body:has(> .first-home) .app {
 @media (max-height: 560px) {
   .first-home-art {
     height: calc(54% - 18dvh);
+  }
+}
+/* Deitada e baixa (celular deitado, iframe 800×450 da CrazyGames): a logo encostava no nome do
+   mundo. Logo menor, arte mais alta e menos folga embaixo (o aviso do Play Games é só do app em pé). */
+@media (orientation: landscape) and (max-height: 540px) {
+  .first-home-art {
+    height: 52%;
+  }
+  .first-home-brand img {
+    width: min(42vw, 320px);
+  }
+  .first-home-body {
+    gap: 8px;
+    padding-bottom: calc(
+      env(safe-area-inset-bottom) + clamp(36px, 12dvh, 80px)
+    );
+  }
+  .first-home-body h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
   }
 }

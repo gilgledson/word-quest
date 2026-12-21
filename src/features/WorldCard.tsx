@@ -161,12 +161,15 @@ export function WorldCard({ primary = false }: { primary?: boolean }) {
       : wins === 0
         ? t.playFirst
         : t.continueAdventure;
+  // Sem o mapa das fases: tudo no card leva direto à fase (com a Aventura vencida, à primeira
+  // fase do último mundo, para jogar de novo).
+  const playTo = `/play/${(next ?? steps[0]?.level ?? levels[0]).id}`;
   return (
     <section className="world-card" aria-labelledby="world-card-title">
       <BookHomeButton />
       <Link
         className="world-card-art"
-        to={world.path}
+        to={playTo}
         aria-label={t.seeMap(world.nome)}
       >
         <img
@@ -221,7 +224,7 @@ export function WorldCard({ primary = false }: { primary?: boolean }) {
         </p>
         <Link
           className={`button continue-button ${primary ? "cta-main" : "cta-soft"}`}
-          to={next ? `/play/${next.id}` : (maps[0]?.path ?? "/map")}
+          to={playTo}
         >
           {action} <ArrowRight size={24} aria-hidden="true" />
         </Link>
@@ -250,6 +253,11 @@ function BuilderWorldCard({ toggle }: { toggle: ReactNode }) {
       : fresh
         ? BT.cardTry
         : t.continueAdventure;
+  // Sem o mapa das fases: tudo no card leva direto à fase do Construtor.
+  const target = next ?? steps[0]?.level;
+  const playTo = target
+    ? `/construtor/${encodeURIComponent(`adv:${target.id}`)}`
+    : "/";
   return (
     <section
       className="world-card builder-track"
@@ -257,7 +265,7 @@ function BuilderWorldCard({ toggle }: { toggle: ReactNode }) {
     >
       <Link
         className="world-card-art"
-        to={world.path}
+        to={playTo}
         aria-label={t.seeMap(world.nome)}
       >
         <img
@@ -312,14 +320,7 @@ function BuilderWorldCard({ toggle }: { toggle: ReactNode }) {
         <p className="world-card-total">
           <span>{t.adventureTotal(wins, total)}</span>
         </p>
-        <Link
-          className="button primary continue-button"
-          to={
-            next
-              ? `/construtor/${encodeURIComponent(`adv:${next.id}`)}`
-              : world.path
-          }
-        >
+        <Link className="button primary continue-button" to={playTo}>
           {action} <ArrowRight size={24} aria-hidden="true" />
         </Link>
       </div>

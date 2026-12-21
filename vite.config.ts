@@ -2,6 +2,7 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+import webStage from "./scripts/postcss-web-stage.mjs";
 // No app Android os arquivos já vêm dentro do APK: sem service worker, e um sw.js "kill switch"
 // remove o cache de versões antigas que o WebView guardou (senão o app continuaria mostrando a anterior).
 const KILL_SWITCH = `self.addEventListener("install", () => self.skipWaiting());
@@ -17,6 +18,8 @@ self.addEventListener("activate", (event) => {
 });
 `;
 export default defineConfig(({ mode }) => ({
+  // Web deitada: palco 800×450 ampliado por igual (scripts/postcss-web-stage.mjs, src/web/stage.ts).
+  css: { postcss: { plugins: [webStage()] } },
   plugins: [
     mode === "capacitor" && {
       name: "android-kill-switch-sw",
