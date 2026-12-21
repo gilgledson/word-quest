@@ -17,3 +17,11 @@ html.web-stage body {
   margin: var(--stage-top) 0 0;
   overflow: hidden;
 }
+/* Fundo escuro com o recorte das dicas do tutorial (react-joyride): a biblioteca mede o alvo em px da
+   janela (getBoundingClientRect já vem ampliado) e desenha nessas medidas dentro do palco, que amplia
+   de novo. Aqui o fundo desfaz o zoom e volta ao topo da janela (fora de 16:9 o palco desce
+   --stage-top), para o recorte cair em cima do placar, da pista etc. O balão em si já se posiciona certo. */
+html.web-stage .react-joyride__overlay {
+  zoom: calc(1 / var(--stage-zoom));
+  translate: 0 calc(-1 * var(--stage-top, 0px) * var(--stage-zoom));
+}
