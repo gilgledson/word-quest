@@ -1,5 +1,5 @@
 import type { Lang } from "../i18n";
-import { isCrazyGames } from "../services/platform";
+import { isPortal } from "../services/platform";
 import {
   casualPuzzles,
   casualThemes,
@@ -426,10 +426,8 @@ export function rivalProfile(seat: OnlineSeat | undefined): OpponentProfile {
 export const inviteLink = (code: string) =>
   `https://wordquest.com.br/c/${code}`;
 export const inviteText = (code: string) =>
-  // Portal CrazyGames: sem link para fora (o amigo entra pelo código).
-  isCrazyGames()
-    ? T.inviteCodeText(code)
-    : T.inviteText(code, inviteLink(code));
+  // Portal (CrazyGames, GameDistribution): sem link para fora (o amigo entra pelo código).
+  isPortal() ? T.inviteCodeText(code) : T.inviteText(code, inviteLink(code));
 /** Moedas de convite que este amigo rende ao anfitrião: só amigo novo, até o limite. */
 export const inviteReward = (
   invited: string[] | undefined,

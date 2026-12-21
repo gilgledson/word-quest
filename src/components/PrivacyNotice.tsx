@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { isCrazyGames, PRIVACY_URL } from "../services/platform";
+import { isPortal, PRIVACY_URL } from "../services/platform";
 import { track } from "../services/telemetry";
 import { privacyNoticeT as t } from "../i18n/screens";
 
@@ -20,7 +20,7 @@ const dismissed = () => {
  */
 export function PrivacyNotice({ visible }: { visible: boolean }) {
   const [closed, setClosed] = useState(dismissed);
-  if (!visible || closed || !isCrazyGames()) return null;
+  if (!visible || closed || !isPortal()) return null;
   const ok = () => {
     setClosed(true);
     track("privacy_notice_ok");

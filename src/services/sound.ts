@@ -189,9 +189,15 @@ function schedule({ c, out }: AudioGraph, name: EffectName, count?: number) {
   }
 }
 
+/** Anúncio de portal na tela: nenhum efeito toca até ele acabar. */
+let held = false;
+export function holdSfx(on: boolean) {
+  held = on;
+}
+
 /** Toca o efeito se os sons estiverem ligados; nunca lança erro. */
 export function playSfx(enabled: boolean, name: EffectName, count?: number) {
-  if (!enabled) return;
+  if (!enabled || held) return;
   const g = audio();
   if (!g) return;
   try {

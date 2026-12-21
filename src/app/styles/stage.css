@@ -25,3 +25,21 @@ html.web-stage .react-joyride__overlay {
   zoom: calc(1 / var(--stage-zoom));
   translate: 0 calc(-1 * var(--stage-top, 0px) * var(--stage-zoom));
 }
+
+/*
+ * Anúncio dos portais (GameMonetize `#sdk__advertisement`, GameDistribution `#gdsdk__advertisement`):
+ * o SDK põe a camada do anúncio dentro do <body>, que no palco está ampliado (`zoom` no <html>) e é o
+ * bloco de contenção dos elementos fixos (com overflow escondido). Desfaz a ampliação, cobre o palco
+ * inteiro (fora de 16:9 a sobra continua com a paisagem) e fica acima de tudo do jogo (balões do
+ * tutorial, folhas, avisos).
+ */
+html.web-stage :is(#sdk__advertisement, #gdsdk__advertisement) {
+  zoom: calc(1 / var(--stage-zoom, 1));
+  top: 0 !important;
+  left: 0 !important;
+  width: calc(var(--stage-w) * var(--stage-zoom, 1)) !important;
+  height: calc(var(--stage-h) * var(--stage-zoom, 1)) !important;
+}
+:is(#sdk__advertisement, #gdsdk__advertisement) {
+  z-index: 2147483000 !important;
+}

@@ -7,21 +7,38 @@
  * deles, sem conteúdo gerado por usuário sem moderação e sem pedir os avisos do navegador. Tudo
  * que muda por causa disso pergunta aqui, num lugar só.
  */
-export type Platform = "web" | "crazygames";
+export type Platform =
+  "web" | "crazygames" | "gamedistribution" | "gamemonetize";
 
 export function platform(): Platform {
-  return import.meta.env.VITE_PLATFORM === "crazygames" ? "crazygames" : "web";
+  const p = import.meta.env.VITE_PLATFORM;
+  return p === "crazygames" || p === "gamedistribution" || p === "gamemonetize"
+    ? p
+    : "web";
 }
 
 /** Versão do portal CrazyGames. */
 export const isCrazyGames = () => platform() === "crazygames";
+/**
+ * Versão da GameDistribution (`npm run build:gamedistribution`; plano:
+ * docs/planos/gamedistribution-envio.md): distribui o jogo para os sites parceiros deles.
+ */
+export const isGameDistribution = () => platform() === "gamedistribution";
+/** Versão da GameMonetize (`npm run build:gamemonetize`), mesmo modelo da GameDistribution. */
+export const isGameMonetize = () => platform() === "gamemonetize";
+/**
+ * Qualquer portal (CrazyGames, GameDistribution, GameMonetize): o jogo roda no iframe de outro site e segue as
+ * mesmas regras (sem links para fora, login externo, compras, anúncios de terceiros, avisos do
+ * navegador nem conteúdo gerado por IA sem moderação).
+ */
+export const isPortal = () => platform() !== "web";
 
 /**
  * `url(...)` para pôr numa variável de CSS (`--board-frame`). No portal, o caminho relativo
  * ("./art/...") viraria relativo ao arquivo CSS que usa a variável; lá vai o endereço completo.
  */
 export function cssUrl(src: string) {
-  if (isCrazyGames() && src.startsWith("./") && typeof document !== "undefined")
+  if (isPortal() && src.startsWith("./") && typeof document !== "undefined")
     return `url(${new URL(src, document.baseURI).href})`;
   return `url(${src})`;
 }

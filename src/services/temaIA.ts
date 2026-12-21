@@ -7,7 +7,7 @@
  * tema sai de graça (o crédito do vídeo só é gasto quando o tema fica pronto).
  */
 import { create } from "zustand";
-import { isCrazyGames } from "./platform";
+import { isPortal } from "./platform";
 import { today } from "../data/catalog";
 import { lang } from "../i18n";
 import {
@@ -146,8 +146,8 @@ const setSaved = (fn: (s: Store) => Partial<Store>) => {
  * verificado; o jogo web sem chave do reCAPTCHA fica sem o recurso, em vez de dar erro sempre).
  */
 export const temaIAAvailable = () =>
-  // Portal CrazyGames: texto livre é conteúdo gerado por usuário (exige moderação lá).
-  !isCrazyGames() &&
+  // Portal (CrazyGames, GameDistribution): texto livre é conteúdo gerado por usuário (exige moderação lá).
+  !isPortal() &&
   ((onlineConfigured && currentMode() !== "off") || fake() !== null);
 
 /** Temas do idioma em uso (as pistas são do idioma em que o tema foi criado). */
