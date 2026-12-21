@@ -1,5 +1,4 @@
-import { Capacitor } from "@capacitor/core";
-import { SIDENAV_QUERY } from "../hooks/useWideWeb";
+import { stageQuery } from "../hooks/useWideWeb";
 
 /**
  * Palco da web deitada (pedido do dono, 21/12/2026): de 780×440 para cima, na web, o jogo é desenhado
@@ -11,7 +10,8 @@ import { SIDENAV_QUERY } from "../hooks/useWideWeb";
  * - `--stage-vw/--stage-vh` substituem vw/vh/dvh no palco.
  * - Fora de 16:9 a largura do palco acompanha a janela; a altura fica entre 450 e 540 (o layout
  *   baixo) e a sobra é preenchida pelo fundo.
- * - Celular (em pé ou deitado) e o app Android não entram: lá nada muda.
+ * - Celular deitado (web e app, até 439px de altura) também entra, com o palco reduzido (zoom < 1):
+ *   780×360 fica com escala 0,8. Celular em pé e tablet no app não entram.
  */
 export const STAGE_W = 800;
 export const STAGE_H = 450;
@@ -63,12 +63,27 @@ function apply(on: boolean) {
 
 /** Liga o palco antes do primeiro desenho e o mantém ao redimensionar. */
 export function initWebStage() {
-  if (Capacitor.isNativePlatform() || typeof window === "undefined") return;
-  const mq = window.matchMedia?.(SIDENAV_QUERY);
+  if (typeof window === "undefined") return;
+  const mq = window.matchMedia?.(stageQuery());
   if (!mq) return;
-  const update = () => apply(mq.matches);
+  let last = { w: 0, h: 0 };
+  const update = () => {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    // Teclado aberto (mesma largura, altura menor, campo de texto em foco): mantém a escala, senão o
+    // palco encolheria a cada letra no celular deitado. O teclado cobre o fim da tela, como antes.
+    const typing =
+      zoom !== 1 &&
+      W === last.w &&
+      H < last.h &&
+      document.activeElement?.matches?.("input, textarea, [contenteditable]");
+    if (typing) return;
+    last = { w: W, h: H };
+    apply(mq.matches);
+  };
   update();
   window.addEventListener("resize", update);
+  mq.addEventListener?.("change", update);
 }
 
 /**

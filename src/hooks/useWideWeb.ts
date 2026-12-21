@@ -21,6 +21,42 @@ export const WIDE_QUERY =
 export const SIDENAV_QUERY =
   "(min-width: 780px) and (min-height: 440px) and (orientation: landscape)";
 
+/**
+ * Celular deitado (pedido do dono, 21/12/2026): 780×360, 844×390, 915×412… Abaixo de 440px de altura
+ * o topo e a barra de baixo do celular em pé comiam quase a tela toda; agora o celular deitado (na
+ * web e no app Android) usa o mesmo palco 800×450 da web, reduzido (src/web/stage.ts). Referências:
+ * docs/referencias/celular-deitado/. Largura mínima de 600px deixa de fora celulares muito pequenos.
+ */
+export const PHONE_LANDSCAPE_QUERY =
+  "(orientation: landscape) and (min-width: 600px) and (max-height: 439px)";
+
+/**
+ * Onde o palco vale: na web, a web deitada (SIDENAV_QUERY) ou o celular deitado; no app, só o
+ * celular deitado (tablet deitado no app segue com o layout de celular).
+ */
+export function stageQuery() {
+  return Capacitor.isNativePlatform()
+    ? PHONE_LANDSCAPE_QUERY
+    : `${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`;
+}
+
+const stageNow = () =>
+  typeof window !== "undefined" && !!window.matchMedia?.(stageQuery()).matches;
+
+/** Verdadeiro enquanto o palco está ligado (web deitada ou celular deitado, também no app). */
+export function useStage() {
+  const [on, setOn] = useState(stageNow);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia(stageQuery());
+    const update = () => setOn(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
+  return on;
+}
+
 const matchesNow = (query: string) =>
   !Capacitor.isNativePlatform() &&
   typeof window !== "undefined" &&
@@ -48,13 +84,16 @@ export function useWideWeb() {
   // tamanhos: o layout largo só vale onde o palco não entra (nunca, hoje: toda janela larga também
   // casa com SIDENAV_QUERY). Mantido para o dia em que o palco for desligado.
   const wide = useWebQuery(WIDE_QUERY);
-  const stage = useWebQuery(SIDENAV_QUERY);
+  const stage = useStage();
   return wide && !stage;
 }
 
-/** Verdadeiro quando as telas de menu usam o menu lateral (larga ou largo compacto). Só na web. */
+/**
+ * Verdadeiro quando as telas de menu usam o menu lateral: no palco (web deitada e, desde 21/12/2026,
+ * o celular deitado, também no app).
+ */
 export function useSideNavWeb() {
-  return useWebQuery(SIDENAV_QUERY);
+  return useStage();
 }
 
 /**
