@@ -231,6 +231,14 @@
 .result-duelists .pts small {
   font-size: 15px;
 }
+/* O rosto do rival herda um layout em grade: os pontos e o "pts" ficam na mesma linha, como os do jogador. */
+.result-duelists .pts.rival {
+  display: block;
+  white-space: nowrap;
+}
+.result-duelists .pts.rival small {
+  display: inline;
+}
 .result-duelists .pts.player {
   background: linear-gradient(#3a97ff, #1c5fc4);
 }
@@ -683,4 +691,47 @@
   font-size: 14px;
   font-weight: 700;
   text-align: center;
+}
+
+/* Placar e avisos/botões em grupos: no celular em pé eles não existem para o layout. */
+.result-sheet-main,
+.result-sheet-side {
+  display: contents;
+}
+/* Tela deitada da web (o palco tem sempre 450 a 540 px de altura, só ampliado na tela grande): o
+   cartão em pé não cabia e rolava. Vira duas colunas: placar à esquerda, avisos e botões à direita. */
+.app-compact-play .result-sheet {
+  width: min(calc(100% - 20px), 720px);
+}
+.app-compact-play .result-sheet-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: center;
+}
+.app-compact-play .result-sheet-main,
+.app-compact-play .result-sheet-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.app-compact-play .result-sheet-side {
+  align-items: stretch;
+}
+.app-compact-play .result-ribbon {
+  width: 88%;
+  font-size: 19px;
+}
+.app-compact-play .result-duelists {
+  --face: 58px;
+  width: 100%;
+}
+.app-compact-play .result-face {
+  margin: 6px 0 8px;
+}
+.app-compact-play .result-duelists .pts {
+  min-width: 72px;
+  font-size: 20px;
 }

@@ -268,173 +268,186 @@ export function ResultSheet(props: Props) {
         </button>
         {open && (
           <div className="result-sheet-body">
-            {/* Faixa do título: arte gerada no ChatGPT (public/art/resultado), o texto é do app. */}
-            <h2 className={`result-ribbon ${result}`}>
-              <span>{title}</span>
-            </h2>
-            <div className="result-duelists" aria-label={t.finalScore}>
-              <span className={result === "win" ? "winner" : undefined}>
-                <span className="result-face player">
-                  <OpponentAvatar opponent={playerFace} size={84} />
-                  {result === "win" && <WinnerFrame />}
+            {/* Placar de um lado e avisos + botões do outro na tela deitada (palco da web); no
+                celular em pé as duas partes somem do layout (`display: contents`). */}
+            <div className="result-sheet-main">
+              {/* Faixa do título: arte gerada no ChatGPT (public/art/resultado), o texto é do app. */}
+              <h2 className={`result-ribbon ${result}`}>
+                <span>{title}</span>
+              </h2>
+              <div className="result-duelists" aria-label={t.finalScore}>
+                <span className={result === "win" ? "winner" : undefined}>
+                  <span className="result-face player">
+                    <OpponentAvatar opponent={playerFace} size={84} />
+                    {result === "win" && <WinnerFrame />}
+                  </span>
+                  <b>{playerName}</b>
+                  <strong className="pts player">
+                    {scores.p} <small>{t.pts}</small>
+                  </strong>
                 </span>
-                <b>{playerName}</b>
-                <strong className="pts player">
-                  {scores.p} <small>{t.pts}</small>
-                </strong>
-              </span>
-              <i aria-hidden="true">×</i>
-              <span className={result === "loss" ? "winner" : undefined}>
-                <span className="result-face rival">
-                  <OpponentPortrait
-                    opponent={rival}
-                    mood={mood}
-                    moodKey={moodKey}
-                    size={84}
-                    animate={enabled}
-                  />
-                  {result === "loss" && <WinnerFrame />}
+                <i aria-hidden="true">×</i>
+                <span className={result === "loss" ? "winner" : undefined}>
+                  <span className="result-face rival">
+                    <OpponentPortrait
+                      opponent={rival}
+                      mood={mood}
+                      moodKey={moodKey}
+                      size={84}
+                      animate={enabled}
+                    />
+                    {result === "loss" && <WinnerFrame />}
+                  </span>
+                  <b {...CLARITY_MASK}>{rival.name}</b>
+                  <strong className="pts rival">
+                    {scores.ai} <small>{t.pts}</small>
+                  </strong>
                 </span>
-                <b {...CLARITY_MASK}>{rival.name}</b>
-                <strong className="pts rival">
-                  {scores.ai} <small>{t.pts}</small>
-                </strong>
-              </span>
-            </div>
-            {(coins !== 0 || stars > 0) && (
-              <div className="result-sheet-rewards">
-                {coins !== 0 && (
-                  <p
-                    className={`result-sheet-coins ${coins < 0 ? "lost" : ""}`}
-                    aria-label={
-                      coins < 0
-                        ? t.lossCost(-coins)
-                        : daily
-                          ? t.dailyReward(coins)
-                          : t.duelReward(coins)
-                    }
-                  >
-                    <CoinIcon size={26} />
-                    {coins > 0 ? `+${coins}` : `−${-coins}`}{" "}
-                    {t.coins(Math.abs(coins))}
-                  </p>
-                )}
-                {stars > 0 && (
-                  <VictoryStars count={stars} total={3} enabled={enabled} />
-                )}
               </div>
-            )}
-            {doubleCoins > 0 && doubleKey && (
-              <RewardedButton
-                place="duel_end"
-                coins={doubleCoins}
-                doubleKey={doubleKey}
-                waitMs={DUEL_END_VIDEO_WAIT_MS}
-                label={
-                  <span className="result-double-text">
-                    <b>{rewardedT.doubleTitle}</b>
-                    <small>
-                      {rewardedT.doubleTotal(Math.max(coins, 0) + doubleCoins)}
-                      <CoinIcon size={18} />
-                    </small>
+              {(coins !== 0 || stars > 0) && (
+                <div className="result-sheet-rewards">
+                  {coins !== 0 && (
+                    <p
+                      className={`result-sheet-coins ${coins < 0 ? "lost" : ""}`}
+                      aria-label={
+                        coins < 0
+                          ? t.lossCost(-coins)
+                          : daily
+                            ? t.dailyReward(coins)
+                            : t.duelReward(coins)
+                      }
+                    >
+                      <CoinIcon size={26} />
+                      {coins > 0 ? `+${coins}` : `−${-coins}`}{" "}
+                      {t.coins(Math.abs(coins))}
+                    </p>
+                  )}
+                  {stars > 0 && (
+                    <VictoryStars count={stars} total={3} enabled={enabled} />
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="result-sheet-side">
+              {doubleCoins > 0 && doubleKey && (
+                <RewardedButton
+                  place="duel_end"
+                  coins={doubleCoins}
+                  doubleKey={doubleKey}
+                  waitMs={DUEL_END_VIDEO_WAIT_MS}
+                  label={
+                    <span className="result-double-text">
+                      <b>{rewardedT.doubleTitle}</b>
+                      <small>
+                        {rewardedT.doubleTotal(
+                          Math.max(coins, 0) + doubleCoins,
+                        )}
+                        <CoinIcon size={18} />
+                      </small>
+                    </span>
+                  }
+                  icon={
+                    <span className="result-double-icon" aria-hidden="true">
+                      <Clapperboard size={26} strokeWidth={2.5} />
+                    </span>
+                  }
+                  ariaLabel={rewardedT.doubleLabel(doubleCoins)}
+                  className="button rewarded-button result-sheet-double"
+                  onResult={(o, c) => setVideoNote(rewardedMessage(o, c))}
+                >
+                  <span className="result-double-badge" aria-hidden="true">
+                    ×2
                   </span>
-                }
-                icon={
-                  <span className="result-double-icon" aria-hidden="true">
-                    <Clapperboard size={26} strokeWidth={2.5} />
+                </RewardedButton>
+              )}
+              {videoNote && (
+                <p className="result-sheet-note" role="status">
+                  {videoNote}
+                </p>
+              )}
+              {achievements.length > 0 && (
+                <p className="result-sheet-note" role="status">
+                  <Award size={18} aria-hidden="true" />
+                  <span className="sr-only">
+                    {t.achievements(achievements.length)}:{" "}
                   </span>
-                }
-                ariaLabel={rewardedT.doubleLabel(doubleCoins)}
-                className="button rewarded-button result-sheet-double"
-                onResult={(o, c) => setVideoNote(rewardedMessage(o, c))}
-              >
-                <span className="result-double-badge" aria-hidden="true">
-                  ×2
-                </span>
-              </RewardedButton>
-            )}
-            {videoNote && (
-              <p className="result-sheet-note" role="status">
-                {videoNote}
-              </p>
-            )}
-            {achievements.length > 0 && (
-              <p className="result-sheet-note" role="status">
-                <Award size={18} aria-hidden="true" />
-                <span className="sr-only">
-                  {t.achievements(achievements.length)}:{" "}
-                </span>
-                <b>{achievements.join(", ")}</b>
-                <span className="sr-only">{t.claimInProfile}</span>
-              </p>
-            )}
-            {note && (
-              <p className="result-sheet-note" role="status">
-                <b>{note}</b>
-              </p>
-            )}
-            {extra}
-            {unlocked && (
-              <p className="result-sheet-note" role="status">
-                {t.newWorld}
-                <b>{unlocked}</b>
-                {t.newWorldEnd}
-              </p>
-            )}
-            {daily && (
-              <p className="result-sheet-hint">
-                {result === "win" ? t.dailyTomorrow : t.dailyHint}
-              </p>
-            )}
-            {duelPush && <DuelPush level={duelPush} />}
-            {invite && (
-              <Link
-                className="result-sheet-note invite"
-                to="/online"
-                aria-label={t.inviteLabel}
-                onClick={() => track("online_cta_clicked", { from: "result" })}
-              >
-                <Swords size={18} aria-hidden="true" />
-                {t.invite}
-                <b>
-                  +{economy.invite} {t.coins(economy.invite)}
-                </b>
-              </Link>
-            )}
-            <div className="result-sheet-actions">
-              {nextTo ? (
+                  <b>{achievements.join(", ")}</b>
+                  <span className="sr-only">{t.claimInProfile}</span>
+                </p>
+              )}
+              {note && (
+                <p className="result-sheet-note" role="status">
+                  <b>{note}</b>
+                </p>
+              )}
+              {extra}
+              {unlocked && (
+                <p className="result-sheet-note" role="status">
+                  {t.newWorld}
+                  <b>{unlocked}</b>
+                  {t.newWorldEnd}
+                </p>
+              )}
+              {daily && (
+                <p className="result-sheet-hint">
+                  {result === "win" ? t.dailyTomorrow : t.dailyHint}
+                </p>
+              )}
+              {duelPush && <DuelPush level={duelPush} />}
+              {invite && (
                 <Link
-                  className="button primary result-sheet-go"
-                  to={nextTo}
-                  onClick={onNext}
-                  aria-label={
-                    nextRival
-                      ? (nextLabelVs ?? t.nextLevelVs)(nextRival)
-                      : (nextLabel ?? t.nextLevel)
+                  className="result-sheet-note invite"
+                  to="/online"
+                  aria-label={t.inviteLabel}
+                  onClick={() =>
+                    track("online_cta_clicked", { from: "result" })
                   }
                 >
-                  {nextRivalId && (
-                    <OpponentAvatar opponent={{ id: nextRivalId }} size={32} />
-                  )}
-                  {nextLabel ?? t.nextLevel}
-                  <ArrowRight size={22} aria-hidden="true" />
+                  <Swords size={18} aria-hidden="true" />
+                  {t.invite}
+                  <b>
+                    +{economy.invite} {t.coins(economy.invite)}
+                  </b>
                 </Link>
-              ) : (
-                revanche
               )}
-              <div className="result-sheet-row">
-                {shareResult && (
-                  // Com "Próxima fase", a linha de baixo já tem dois botões: compartilhar fica só com o ícone.
-                  <ShareResultButton
-                    text={shareResult}
-                    label={nextTo ? "" : t.share}
-                    className={`button result-sheet-ghost share${nextTo ? " icon" : ""}`}
-                  />
+              <div className="result-sheet-actions">
+                {nextTo ? (
+                  <Link
+                    className="button primary result-sheet-go"
+                    to={nextTo}
+                    onClick={onNext}
+                    aria-label={
+                      nextRival
+                        ? (nextLabelVs ?? t.nextLevelVs)(nextRival)
+                        : (nextLabel ?? t.nextLevel)
+                    }
+                  >
+                    {nextRivalId && (
+                      <OpponentAvatar
+                        opponent={{ id: nextRivalId }}
+                        size={32}
+                      />
+                    )}
+                    {nextLabel ?? t.nextLevel}
+                    <ArrowRight size={22} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  revanche
                 )}
-                {nextTo && !noRematch && revanche}
-                <Link className="button result-sheet-ghost back" to={backTo}>
-                  <ArrowLeft size={20} aria-hidden="true" /> {backLabel}
-                </Link>
+                <div className="result-sheet-row">
+                  {shareResult && (
+                    // Com "Próxima fase", a linha de baixo já tem dois botões: compartilhar fica só com o ícone.
+                    <ShareResultButton
+                      text={shareResult}
+                      label={nextTo ? "" : t.share}
+                      className={`button result-sheet-ghost share${nextTo ? " icon" : ""}`}
+                    />
+                  )}
+                  {nextTo && !noRematch && revanche}
+                  <Link className="button result-sheet-ghost back" to={backTo}>
+                    <ArrowLeft size={20} aria-hidden="true" /> {backLabel}
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
