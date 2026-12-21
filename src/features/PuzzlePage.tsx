@@ -227,6 +227,11 @@ export interface OnlineDuel {
   notice?: string;
   /** O amigo está sem conexão: o rosto dele no placar fica em cinza com o selo de wi-fi cortado. */
   rivalOffline?: boolean;
+  /**
+   * O amigo está com a partida aberta agora: bolinha verde no rosto dele no placar (cinza com
+   * `false`; sem valor, sem bolinha).
+   */
+  rivalOnline?: boolean;
   /** Depois de um tempo sem conexão do amigo: tocar no rosto dele encerra e dá a vitória. */
   onClaimWin?: () => void;
   /** Pergunta antes de sair pela seta de voltar (partida em andamento). */
@@ -2285,6 +2290,7 @@ export function Duel({
               moodKey: reaction.key,
               missKey: online ? undefined : rivalMiss || undefined,
               offline: !!online?.rivalOffline && !complete,
+              online: complete ? undefined : online?.rivalOnline,
               frame: online?.rivalFrame,
               plus: online?.rivalPlus,
               onClaim: complete ? undefined : online?.onClaimWin,

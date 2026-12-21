@@ -591,6 +591,31 @@ describe("telas do duelo ao vivo", () => {
       screen.getByText(/Pode sair do jogo: Bia tem até 48 h/),
     ).toBeInTheDocument();
     expect(usePlayer.getState().player.onlineMatches).toEqual([code]);
+    // Bia ainda não abriu a partida: bolinha cinza, não a verde.
+    expect(screen.queryByTestId("online-dot")).toBeNull();
+    expect(screen.getByTestId("away-dot")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Bia está offline" }),
+    ).toBeInTheDocument();
+
+    // Bia abre a partida: bolinha verde no rosto dela e sem o "pode sair do jogo".
+    let stopBia = () => {};
+    act(() => {
+      stopBia = mem.as("guest").presence(code, "guest", () => {});
+    });
+    expect(await screen.findByTestId("online-dot")).toBeInTheDocument();
+    expect(screen.queryByTestId("away-dot")).toBeNull();
+    expect(
+      screen.getByRole("img", { name: "Bia está online" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Pode sair do jogo/)).toBeNull();
+    // Bia fecha a partida: a bolinha some e o aviso volta.
+    act(() => stopBia());
+    await waitFor(() => expect(screen.queryByTestId("online-dot")).toBeNull());
+    expect(screen.getByTestId("away-dot")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Pode sair do jogo: Bia tem até 48 h/),
+    ).toBeInTheDocument();
 
     // Vez do convidado, direto no servidor: a tela do host mostra a jogada dele.
     const start = mem.rooms.get(code)!;

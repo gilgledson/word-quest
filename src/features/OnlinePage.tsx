@@ -974,6 +974,8 @@ function LiveMatch({ code }: { code: string }) {
   const [conn, setConn] = useState<Loaded>({ kind: "loading" });
   const [room, setRoom] = useState<OnlineRoom | null | undefined>(undefined);
   const [copied, setCopied] = useState("");
+  /** Quem está com esta partida aberta agora (presença na sala): o rival ganha a bolinha verde. */
+  const [online, setOnline] = useState<string[]>([]);
   const me = useRef(player);
   me.current = player;
 
@@ -1002,8 +1004,19 @@ function LiveMatch({ code }: { code: string }) {
           return;
         }
         setConn({ kind: "ready", backend, uid });
-        // Por turnos: ninguém precisa estar conectado ao mesmo tempo (sem presença), vale o prazo.
-        stop = backend.watch(code, (r) => alive && setRoom(r));
+        // Por turnos: ninguém precisa estar conectado ao mesmo tempo (vale o prazo de 48 h), mas a
+        // presença mostra quem está com a partida aberta agora (bolinha verde no rosto do rival).
+        // Ela só muda ao entrar e ao sair da tela: pouco tráfego.
+        const stopRoom = backend.watch(code, (r) => alive && setRoom(r));
+        const stopPresence = backend.presence(
+          code,
+          uid,
+          (uids) => alive && setOnline(uids),
+        );
+        stop = () => {
+          stopRoom();
+          stopPresence();
+        };
       } catch (e) {
         if (alive) setConn({ kind: "error", text: onlineErrorText(e) });
       }
@@ -1026,6 +1039,7 @@ function LiveMatch({ code }: { code: string }) {
   const view = room && role ? toView(room.state, role) : undefined;
   const stored = player.sessions[sessionKey];
   const rival = room && role ? rivalSeat(room, role) : undefined;
+  const rivalOnline = !!rival && online.includes(rival.uid);
 
   // Quem estava na vez passou do prazo: a partida acaba e o outro vence (qualquer um dos dois grava).
   const timedOut = room ? timedOutUid(room) : undefined;
@@ -1403,9 +1417,11 @@ function LiveMatch({ code }: { code: string }) {
           onTurn: send,
           source: roomSource(room),
           turnSeconds: room.rules?.turnSeconds,
+          rivalOnline,
           // Por turnos: na vez do amigo, quanto tempo ele ainda tem (e que dá para sair do app).
+          // Com o amigo online, ele está jogando agora: nada de "pode sair do jogo".
           notice:
-            room.status === "playing" && turnUid(room) !== uid
+            room.status === "playing" && turnUid(room) !== uid && !rivalOnline
               ? T.theirTurn(rivalProfile(rival).name, hoursLeft(room) ?? 48)
               : undefined,
         }}
