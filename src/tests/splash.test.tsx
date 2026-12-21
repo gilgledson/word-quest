@@ -69,4 +69,14 @@ describe("abertura do app", () => {
     render(<StudioSplash ready />);
     expect(splash()).toBeNull();
   });
+  it("é pulada nos portais (eles já têm o carregador deles)", async () => {
+    vi.stubEnv("VITE_PLATFORM", "playgama");
+    try {
+      const StudioSplash = await load();
+      render(<StudioSplash ready={false} />);
+      expect(splash()).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
 });

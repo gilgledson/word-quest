@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { getParticles } from "../../animations/particles";
 import { stageRect } from "../../web/stage";
 
+/** Espera para baixar o PixiJS depois que a partida abre (ms). */
+export const PIXI_DELAY_MS = 1500;
+
 export interface ScoreFloat {
   id: number;
   text: string;
@@ -45,9 +48,12 @@ export function useScoreFloats(
   cardRef: RefObject<HTMLElement | null>,
   animations: boolean,
 ) {
-  // Baixa o PixiJS ao abrir a partida, para as partículas da primeira palavra não atrasarem.
+  // Baixa o PixiJS logo depois que a partida aparece (não junto com ela: são ~600 KB que
+  // disputavam a rede com a primeira tela), a tempo das partículas da primeira palavra.
   useEffect(() => {
-    if (animations) void getParticles();
+    if (!animations) return;
+    const t = window.setTimeout(() => void getParticles(), PIXI_DELAY_MS);
+    return () => window.clearTimeout(t);
   }, [animations]);
   const [floats, setFloats] = useState<ScoreFloat[]>([]);
   const [bursts, setBursts] = useState<WordBurst[]>([]);

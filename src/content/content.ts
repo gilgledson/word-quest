@@ -43,11 +43,19 @@ export const BUNDLED_CONTENT: GameContent = {
   cast: bundledCast,
 };
 /**
+ * Build com o português fora do pacote principal (`VITE_LAZY_PT=1`, Playgama): as fases em
+ * português vêm de src/data/pt, baixadas só por quem joga em português.
+ */
+const LAZY_PT = import.meta.env.VITE_LAZY_PT === "1";
+/**
  * Conteúdo que vem no app para cada idioma. O português é o de sempre (dentro do pacote principal); o
  * inglês (src/data/en) e o espanhol (src/data/es) só são baixados por quem joga no idioma.
  */
 async function bundledFor(l: Lang): Promise<GameContent> {
-  if (l === "pt") return BUNDLED_CONTENT;
+  if (l === "pt")
+    return LAZY_PT
+      ? { ...BUNDLED_CONTENT, catalog: (await import("../data/pt")).catalog }
+      : BUNDLED_CONTENT;
   const own =
     l === "es" ? await import("../data/es") : await import("../data/en");
   return { ...BUNDLED_CONTENT, catalog: own.catalog, cast: own.cast };
