@@ -12,7 +12,8 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { followLinks } from "./services/links";
-import { isCrazyGames } from "./services/platform";
+import { isPortal } from "./services/platform";
+import { portalGameplay, startPortalAds } from "./services/portalAds";
 import {
   crazyGameplay,
   crazyLoadingStart,
@@ -180,8 +181,10 @@ function ScreenTracker() {
   useEffect(() => {
     trackScreen(pathname);
     noteScreen(screenOf(pathname));
-    // Portal CrazyGames: partida começou ou parou (só manda quando muda).
+    // Portal (CrazyGames, GameDistribution): partida começou ou parou (só manda quando muda).
     crazyGameplay(screenOf(pathname).startsWith("partida_"));
+    // GameDistribution/GameMonetize: anúncio ao entrar numa partida (o SDK controla o intervalo).
+    portalGameplay(screenOf(pathname).startsWith("partida_"));
   }, [pathname]);
   return null;
 }
@@ -259,13 +262,15 @@ function Guarded({ children }: { children: React.ReactNode }) {
  * No portal CrazyGames o jogo roda numa subpasta do site deles, dentro de um iframe: a navegação fica
  * na memória (o endereço da página não muda, e recarregar volta para a tela inicial).
  */
-const AppRouter = isCrazyGames() ? MemoryRouter : BrowserRouter;
+const AppRouter = isPortal() ? MemoryRouter : BrowserRouter;
 
 function App() {
   const { ready, hydrate, player } = usePlayer();
   useEffect(() => {
-    // Portal CrazyGames: avisa o SDK que o jogo está preparando (para no `ready`).
+    // Portal (CrazyGames, GameDistribution): avisa o SDK que o jogo está preparando (para no `ready`).
     crazyLoadingStart();
+    // GameDistribution/GameMonetize: o SDK carrega no início (a regra deles), antes do 1º anúncio.
+    startPortalAds();
     // O conteúdo baixado (fases, rivais, mapas) entra antes do progresso e da primeira tela.
     void startContent()
       .then(hydrate)

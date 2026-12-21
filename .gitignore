@@ -2,6 +2,10 @@ node_modules/
 dist/
 dist-crazygames/
 wordquest-crazygames.zip
+dist-gamedistribution/
+wordquest-gamedistribution.zip
+dist-gamemonetize/
+wordquest-gamemonetize.zip
 *.local
 coverage/
 test-results/

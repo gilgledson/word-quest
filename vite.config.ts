@@ -36,13 +36,16 @@ const crazyGamesPaths = {
   },
 };
 
+/** Builds de portal (CrazyGames, GameDistribution, GameMonetize): o jogo roda numa subpasta do site deles. */
+const PORTAL_MODES = ["crazygames", "gamedistribution", "gamemonetize"];
+
 export default defineConfig(({ mode }) => ({
-  // CrazyGames: tudo relativo à pasta do index.html (o portal serve o jogo numa subpasta).
-  base: mode === "crazygames" ? "./" : "/",
+  // Portais: tudo relativo à pasta do index.html (o portal serve o jogo numa subpasta).
+  base: PORTAL_MODES.includes(mode) ? "./" : "/",
   // Web deitada: palco 800×450 ampliado por igual (scripts/postcss-web-stage.mjs, src/web/stage.ts).
   css: { postcss: { plugins: [webStage()] } },
   plugins: [
-    mode === "crazygames" && crazyGamesPaths,
+    PORTAL_MODES.includes(mode) && crazyGamesPaths,
     mode === "capacitor" && {
       name: "android-kill-switch-sw",
       generateBundle() {
@@ -99,7 +102,7 @@ export default defineConfig(({ mode }) => ({
     tailwindcss(),
     VitePWA({
       // Sem service worker no app (arquivos no APK) nem no portal CrazyGames (iframe deles).
-      disable: mode === "capacitor" || mode === "crazygames",
+      disable: mode === "capacitor" || PORTAL_MODES.includes(mode),
       registerType: "autoUpdate",
       manifest: {
         name: "WordQuest — A Jornada das Palavras",

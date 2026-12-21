@@ -1,5 +1,5 @@
 import { bundledCatalog, setCatalog } from "../data/catalog";
-import { isCrazyGames } from "../services/platform";
+import { isPortal } from "../services/platform";
 import { bundledCast, MOODS, setCast } from "../game/opponents";
 import { currentMode } from "../services/appCheckMode";
 import { firebaseConfig } from "../services/firebaseConfig";
@@ -74,7 +74,7 @@ const contentUrl = () => `${firebaseConfig.databaseURL}/${contentPath(lang())}`;
  * apontariam para a raiz do site. Lá eles viram relativos ao index.html ("./art/...").
  */
 export function portalPaths<T>(content: T): T {
-  if (!isCrazyGames()) return content;
+  if (!isPortal()) return content;
   return JSON.parse(
     JSON.stringify(content).replace(/"\/(art|audio)\//g, '"./$1/'),
   ) as T;

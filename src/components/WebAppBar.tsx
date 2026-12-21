@@ -1,4 +1,4 @@
-import { isCrazyGames } from "../services/platform";
+import { isPortal } from "../services/platform";
 import { useState } from "react";
 import { Capacitor } from "@capacitor/core";
 import { Download, Share, X } from "lucide-react";
@@ -45,8 +45,8 @@ const dismissed = () => {
 export function WebAppBar({ visible }: { visible: boolean }) {
   const [kind] = useState(kindOf);
   const [closed, setClosed] = useState(dismissed);
-  // Portal CrazyGames: nada de levar para a Play ou para a tela de início.
-  if (!visible || !kind || closed || isCrazyGames()) return null;
+  // Portal (CrazyGames, GameDistribution): nada de levar para a Play ou para a tela de início.
+  if (!visible || !kind || closed || isPortal()) return null;
   const close = () => {
     setClosed(true);
     try {
