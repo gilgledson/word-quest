@@ -4,6 +4,8 @@ import type { RivalBook } from "../game/rivals";
 import type { TowerState } from "../game/tower";
 import type { BookState } from "../game/book";
 import Dexie, { type Table } from "dexie";
+import { isPlaygama } from "./platform";
+import { playgamaStore } from "./playgamaStore";
 import type { BotLevel, Session } from "../game/crossword-engine";
 import { defaultName } from "../game/avatars";
 import type { BotRoom } from "../game/matchmaking";
@@ -393,9 +395,12 @@ export const dictionaryStore = {
 };
 export const repository: PlayerRepository = {
   async load() {
+    // Playgama: o progresso fica no armazenamento da plataforma (regra deles: nada de IndexedDB).
+    if (isPlaygama()) return playgamaStore.load();
     return (await db.players.get("local"))?.data;
   },
   async save(data) {
+    if (isPlaygama()) return playgamaStore.save(data);
     await db.players.put({ id: "local", data });
   },
 };

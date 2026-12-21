@@ -15,6 +15,12 @@ import { followLinks } from "./services/links";
 import { isPortal } from "./services/platform";
 import { portalGameplay, startPortalAds } from "./services/portalAds";
 import {
+  initPlaygama,
+  playgamaGameReady,
+  playgamaMatchStart,
+} from "./services/playgama";
+import { PauseShield } from "./components/PauseShield";
+import {
   crazyGameplay,
   crazyLoadingStart,
   crazyLoadingStop,
@@ -185,6 +191,8 @@ function ScreenTracker() {
     crazyGameplay(screenOf(pathname).startsWith("partida_"));
     // GameDistribution/GameMonetize: anúncio ao entrar numa partida (o SDK controla o intervalo).
     portalGameplay(screenOf(pathname).startsWith("partida_"));
+    // Playgama: anúncio ao entrar numa partida (pausa natural; o SDK decide a frequência).
+    if (screenOf(pathname).startsWith("partida_")) playgamaMatchStart();
   }, [pathname]);
   return null;
 }
@@ -281,6 +289,8 @@ function App() {
   useEffect(() => {
     if (!ready) return;
     crazyLoadingStop();
+    // Playgama: a primeira tela jogável está na tela (game_ready).
+    playgamaGameReady();
     // O app abriu e carregou o progresso: esta versão do pacote está boa (senão o plugin a desfaz).
     void confirmBundle();
     trackAppReady(bundleVersion());
@@ -416,13 +426,17 @@ watchCoins(usePlayer);
 if (import.meta.env.DEV) maybeDailyRankDemo();
 // Web deitada: palco 800×450 ampliado (antes do primeiro desenho).
 initWebStage();
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    {/* Konsta UI no estilo iOS (abas em pílula) e sempre claro; a classe k-ios fica no <html>. */}
-    <KonstaProvider theme="ios" dark={false}>
-      <ErrorBoundary>
-        <App />
-      </ErrorBoundary>
-    </KonstaProvider>
-  </React.StrictMode>,
+// Playgama: o SDK inicializa antes do primeiro desenho (idioma, som e o progresso salvo nele).
+void initPlaygama().finally(() =>
+  ReactDOM.createRoot(document.getElementById("root")!).render(
+    <React.StrictMode>
+      {/* Konsta UI no estilo iOS (abas em pílula) e sempre claro; a classe k-ios fica no <html>. */}
+      <KonstaProvider theme="ios" dark={false}>
+        <ErrorBoundary>
+          <App />
+        </ErrorBoundary>
+        <PauseShield />
+      </KonstaProvider>
+    </React.StrictMode>,
+  ),
 );

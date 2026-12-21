@@ -50,6 +50,7 @@ import {
   type Session,
 } from "../game/crossword-engine";
 import { OPPONENT_LEVELS, opponentTurn } from "../game/opponent";
+import { useGamePaused } from "../services/gamePause";
 import { humanThinkMs } from "../game/matchmaking";
 import type { MatchSource } from "../game/online";
 import { usePlayer } from "../stores/player";
@@ -742,8 +743,10 @@ export function Duel({
     wasFinished.current = finished;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished]);
+  // Pausa da plataforma (aba escondida, portal, anúncio): a vez do rival espera e recomeça ao voltar.
+  const platformPaused = useGamePaused();
   useEffect(() => {
-    if (!botTurn) return;
+    if (!botTurn || platformPaused) return;
     botStep.current();
     return () => {
       botTimers.current.forEach((t) => window.clearTimeout(t));
@@ -751,7 +754,13 @@ export function Duel({
       botSkip.current = null;
       setBotReveal(null);
     };
-  }, [botTurn, session?.versus?.rngCount, sessionKey, player.animations]);
+  }, [
+    botTurn,
+    platformPaused,
+    session?.versus?.rngCount,
+    sessionKey,
+    player.animations,
+  ]);
   // Ao vivo: a jogada do amigo chega do servidor (uma jogada nova tem número maior que o da tela).
   const incoming = online?.incoming;
   const incomingRev = incoming?.versus.rngCount;

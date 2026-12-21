@@ -8,11 +8,14 @@
  * que muda por causa disso pergunta aqui, num lugar só.
  */
 export type Platform =
-  "web" | "crazygames" | "gamedistribution" | "gamemonetize";
+  "web" | "crazygames" | "gamedistribution" | "gamemonetize" | "playgama";
 
 export function platform(): Platform {
   const p = import.meta.env.VITE_PLATFORM;
-  return p === "crazygames" || p === "gamedistribution" || p === "gamemonetize"
+  return p === "crazygames" ||
+    p === "gamedistribution" ||
+    p === "gamemonetize" ||
+    p === "playgama"
     ? p
     : "web";
 }
@@ -27,7 +30,12 @@ export const isGameDistribution = () => platform() === "gamedistribution";
 /** Versão da GameMonetize (`npm run build:gamemonetize`), mesmo modelo da GameDistribution. */
 export const isGameMonetize = () => platform() === "gamemonetize";
 /**
- * Qualquer portal (CrazyGames, GameDistribution, GameMonetize): o jogo roda no iframe de outro site e segue as
+ * Versão da Playgama (`npm run build:playgama`): usa o Playgama Bridge (src/services/playgama.ts)
+ * para anúncios, pausa/som, idioma e para GUARDAR O PROGRESSO (a Playgama não aceita IndexedDB).
+ */
+export const isPlaygama = () => platform() === "playgama";
+/**
+ * Qualquer portal (CrazyGames, GameDistribution, GameMonetize, Playgama): o jogo roda no iframe de outro site e segue as
  * mesmas regras (sem links para fora, login externo, compras, anúncios de terceiros, avisos do
  * navegador nem conteúdo gerado por IA sem moderação).
  */
