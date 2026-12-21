@@ -1,11 +1,12 @@
-// Playgama (npm run build:playgama): o jogo não pode buscar nada fora do pacote, então os
+// Playgama e GamePix (npm run build:playgama / build:gamepix): o jogo não pode buscar nada fora do pacote, então os
 // dicionários do Construtor que estão no ar vão dentro do zip, em dict/<idioma>/ (o build da
 // Playgama lê de "./dict"; ver DICT_HOST em src/services/builderDictionary.ts).
 import { keepLiveDicts } from "./lib/live-dicts.mjs";
 
 const kept = await keepLiveDicts({
   host: "https://wordquest-online.web.app",
-  hostingDir: "dist-playgama",
+  // Pasta do build: dist-playgama (padrão) ou a passada no comando (dist-gamepix).
+  hostingDir: process.argv[2] ?? "dist-playgama",
   langs: ["pt", "es", "en"],
 });
 if (Object.keys(kept).length !== 3)

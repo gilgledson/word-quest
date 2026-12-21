@@ -4,7 +4,7 @@
  * (tela aberta, partida iniciada ou terminada), nunca quem é o jogador nem o que ele digitou.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
-import { isPlaygama, isPortal } from "./platform";
+import { isPortal, isSealedPortal } from "./platform";
 import { ONBOARDING_EVENTS, ONBOARDING_VERSION } from "../game/funnel";
 import { consumeLangChange, deviceLanguage, lang, langOrigin } from "../i18n";
 import { clarityEvent, clarityScreen } from "./clarity";
@@ -28,8 +28,8 @@ const publishedWeb = () =>
   typeof location !== "undefined" &&
   (/(^|\.)wordquest\.com\.br$/.test(location.hostname) ||
     (isPortal() &&
-      // Playgama não aceita análise externa (GA4): lá só o que o Bridge mede.
-      !isPlaygama() &&
+      // Playgama e GamePix não aceitam análise externa (GA4): lá só o que o SDK deles mede.
+      !isSealedPortal() &&
       !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)));
 type Logger = ((name: string, params: Params) => void) & {
   setUser?: (props: Record<string, string>) => void;

@@ -19,6 +19,11 @@ import {
   playgamaGameReady,
   playgamaMatchStart,
 } from "./services/playgama";
+import {
+  gamepixGameReady,
+  gamepixMatchStart,
+  initGamePix,
+} from "./services/gamepix";
 import { PauseShield } from "./components/PauseShield";
 import {
   crazyGameplay,
@@ -193,6 +198,8 @@ function ScreenTracker() {
     portalGameplay(screenOf(pathname).startsWith("partida_"));
     // Playgama: anúncio ao entrar numa partida (pausa natural; o SDK decide a frequência).
     if (screenOf(pathname).startsWith("partida_")) playgamaMatchStart();
+    // GamePix: início do jogo e, da segunda partida em diante, anúncio (pausa natural).
+    if (screenOf(pathname).startsWith("partida_")) gamepixMatchStart();
   }, [pathname]);
   return null;
 }
@@ -291,6 +298,8 @@ function App() {
     crazyLoadingStop();
     // Playgama: a primeira tela jogável está na tela (game_ready).
     playgamaGameReady();
+    // GamePix: o portal tira a barra de carregamento dele.
+    gamepixGameReady();
     // O app abriu e carregou o progresso: esta versão do pacote está boa (senão o plugin a desfaz).
     void confirmBundle();
     trackAppReady(bundleVersion());
@@ -433,6 +442,8 @@ watchCoins(usePlayer);
 if (import.meta.env.DEV) maybeDailyRankDemo();
 // Web deitada: palco 800×450 ampliado (antes do primeiro desenho).
 initWebStage();
+// GamePix: pausa/som e idioma do portal antes do primeiro desenho.
+initGamePix();
 // Playgama: o SDK inicializa antes do primeiro desenho (idioma, som e o progresso salvo nele).
 void initPlaygama().finally(() =>
   ReactDOM.createRoot(document.getElementById("root")!).render(

@@ -3,7 +3,7 @@ import { startAppCheck } from "./appCheck";
 import { Capacitor } from "@capacitor/core";
 import { accountFlag } from "./featureFlags";
 import { firebaseConfig, WEB_HOST } from "./firebaseConfig";
-import { isPlaygama } from "./platform";
+import { isSealedPortal } from "./platform";
 
 /**
  * Na web, com o proxy de autenticação no ar (`flags.authProxy`), o login por redirecionamento usa o
@@ -26,8 +26,8 @@ export function authDomain(): string {
  * O App Check é ligado junto, antes de qualquer login ou leitura do banco.
  */
 export const firebaseApp = (): FirebaseApp => {
-  // Playgama: nada de servidor de fora (quem chama já trata a falha como "sem rede").
-  if (isPlaygama()) throw new Error("firebase-off-playgama");
+  // Playgama/GamePix: nada de servidor de fora (quem chama já trata a falha como "sem rede").
+  if (isSealedPortal()) throw new Error("firebase-off-portal");
   const existing = getApps()[0];
   if (existing) return existing;
   const app = initializeApp({ ...firebaseConfig, authDomain: authDomain() });
