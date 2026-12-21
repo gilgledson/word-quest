@@ -308,6 +308,13 @@ function App() {
     startExitTracking();
     // D1: abriu o app no dia seguinte ao da instalação (d1_open).
     void import("./services/d1Open").then((m) => m.startD1Open());
+    // Atribuição das campanhas: o Appodeal (e o AppsFlyer junto) liga logo na abertura do app.
+    void import("./services/mediation").then((m) =>
+      window.setTimeout(
+        () => m.startMediationEarly("app_open"),
+        m.APP_OPEN_START_DELAY_MS,
+      ),
+    );
     // Novidades do servidor (conteúdo e versão do app) ficam para a próxima abertura; a
     // conferência espera o app assentar.
     const t = window.setTimeout(() => {

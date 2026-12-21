@@ -99,6 +99,47 @@ describe("vídeos pela mediação (Appodeal)", () => {
     vi.restoreAllMocks();
   });
 
+  it("mede o início do SDK uma vez, com quem pediu (abertura do app)", async () => {
+    vi.spyOn(Capacitor, "isNativePlatform").mockReturnValue(true);
+    vi.spyOn(Capacitor, "isPluginAvailable").mockReturnValue(true);
+    const track = vi.spyOn(telemetry, "track").mockImplementation(() => {});
+    plugin.initialize = vi.fn(async () => ({ errors: ["unity"] }));
+    startMediationEarly("app_open");
+    await new Promise((r) => setTimeout(r, 0));
+    startMediationEarly("first_match");
+    await mediationRewardedDriver().setup();
+    const started = track.mock.calls.filter(
+      (c) => c[0] === "mediation_started",
+    );
+    expect(started).toHaveLength(1);
+    expect(started[0][1]).toMatchObject({ from: "app_open", errors: "1" });
+    expect(typeof (started[0][1] as { secs: unknown }).secs).toBe("string");
+    vi.restoreAllMocks();
+  });
+
+  it("falha ao ligar na abertura vira evento de erro e o fim da partida tenta de novo", async () => {
+    vi.spyOn(Capacitor, "isNativePlatform").mockReturnValue(true);
+    vi.spyOn(Capacitor, "isPluginAvailable").mockReturnValue(true);
+    const track = vi.spyOn(telemetry, "track").mockImplementation(() => {});
+    plugin.initialize = vi.fn(async () => {
+      throw new Error("sem rede");
+    });
+    startMediationEarly("app_open");
+    await new Promise((r) => setTimeout(r, 0));
+    expect(track).toHaveBeenCalledWith("mediation_start_error", {
+      from: "app_open",
+      reason: "sem rede",
+    });
+    plugin.initialize = vi.fn(async () => ({ errors: [] }));
+    startMediationEarly("first_match");
+    await new Promise((r) => setTimeout(r, 0));
+    expect(track).toHaveBeenCalledWith(
+      "mediation_started",
+      expect.objectContaining({ from: "first_match", errors: "0" }),
+    );
+    vi.restoreAllMocks();
+  });
+
   it("inicia o SDK uma vez só", async () => {
     const d = mediationRewardedDriver();
     await d.setup();
@@ -192,7 +233,9 @@ describe("vídeos pela mediação (Appodeal)", () => {
     fire({ stage: "shown", status: "Required" });
     fire({ stage: "closed", status: "Obtained" });
     fire({ stage: "error", detail: "sem rede" });
-    expect(track.mock.calls).toEqual([
+    expect(
+      track.mock.calls.filter((c) => c[0].startsWith("ad_consent")),
+    ).toEqual([
       ["ad_consent_required"],
       ["ad_consent_shown"],
       ["ad_consent_closed"],
