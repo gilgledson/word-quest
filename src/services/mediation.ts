@@ -49,6 +49,7 @@ export function setMediationPlugin(p: MediationPlugin) {
   plugin = p;
   initialized = undefined;
   consentHeard = false;
+  startedOnce = false;
 }
 
 /** Esta versão do app traz a mediação. */
@@ -82,17 +83,53 @@ async function listenConsent() {
   });
 }
 
+/** Quem pediu o início: abertura do app, fim da 1ª partida ou o primeiro vídeo. */
+export type MediationStartFrom = "app_open" | "first_match" | "video";
+let startedOnce = false;
+
+/**
+ * Mede quantos jogadores chegam a ligar o Appodeal (e o AppsFlyer junto): `mediation_started`
+ * (`from`, `errors` = redes que falharam, `secs` desde o pedido) na primeira vez em que liga nesta
+ * abertura do app, ou `mediation_start_error` (`from`, `reason`). Comparado com as instalações do
+ * GA4, diz que parte delas o AppsFlyer enxerga.
+ */
+function trackStart(
+  from: MediationStartFrom,
+  t0: number,
+  errors?: string[],
+  fail?: unknown,
+) {
+  if (startedOnce) return;
+  if (fail === undefined) {
+    startedOnce = true;
+    track("mediation_started", {
+      from,
+      errors: String(errors?.length ?? 0),
+      secs: String(Math.round((Date.now() - t0) / 1000)),
+    });
+  } else
+    track("mediation_start_error", {
+      from,
+      reason: (fail instanceof Error ? fail.message : String(fail ?? "")).slice(
+        0,
+        90,
+      ),
+    });
+}
+
 let initialized: Promise<void> | undefined;
 /** Consentimento e início do SDK, uma vez; erros de uma rede não impedem as outras. */
-function init() {
+function init(from: MediationStartFrom = "video") {
+  const t0 = Date.now();
   initialized ??= askAdConsent()
     // Versões da loja sem o aviso simplesmente não o enviam; falha ao ouvir não impede os vídeos.
     .then(() => listenConsent())
     .then(() => plugin.initialize())
     .then(
-      () => undefined,
+      (r) => trackStart(from, t0, r?.errors),
       (e: unknown) => {
         initialized = undefined;
+        trackStart(from, t0, undefined, e ?? "erro");
         if (e instanceof AdUnavailable) throw e;
         throw new AdUnavailable(
           "init",
@@ -106,17 +143,21 @@ function init() {
 
 /** Espera após o fim da partida antes de ligar o SDK: a janela de consentimento não cobre a festa. */
 export const EARLY_START_DELAY_MS = 3_000;
+/** Espera após a primeira tela aparecer, para o SDK não disputar a abertura do app. */
+export const APP_OPEN_START_DELAY_MS = 2_000;
 
 /**
- * Liga o Appodeal ao fim da primeira partida, sem esperar o primeiro vídeo. Junto com ele sobe o
- * AppsFlyer (adaptador do Appodeal), que só conta a instalação de quem teve o SDK ligado: antes,
- * quem saía depois do tutorial, sem chegar a um vídeo, sumia da atribuição das campanhas (Meta,
- * Google, Appodeal Accelerator). No Brasil a janela de consentimento (LGPD) do Appodeal passa a
- * aparecer aqui. Aprovado pelo dono em 15/12/2026. Falhas ficam para o primeiro vídeo tentar de novo.
+ * Liga o Appodeal cedo, sem esperar o primeiro vídeo. Junto com ele sobe o AppsFlyer (adaptador
+ * do Appodeal), que só conta a instalação de quem teve o SDK ligado. Desde 15/12/2026 ligava ao fim
+ * da 1ª partida; em 21/12/2026 o dono aprovou ligar já ao abrir o app (`app_open`), porque quem
+ * saía antes de terminar a 1ª partida sumia da atribuição (Meta, Google, Appodeal Accelerator).
+ * A janela de consentimento do Appodeal (LGPD no Brasil, GDPR na Europa) passa a aparecer na
+ * abertura. O fim da 1ª partida continua pedindo (`first_match`) caso a abertura tenha falhado.
+ * Falhas ficam para o próximo pedido ou o primeiro vídeo tentar de novo.
  */
-export function startMediationEarly() {
+export function startMediationEarly(from: MediationStartFrom = "first_match") {
   if (!mediationAvailable()) return;
-  void init().catch(() => {});
+  void init(from).catch(() => {});
 }
 
 /** Espera o vídeo do tipo ficar pronto; sem vídeo a tempo, `false` (o SDK continua tentando). */
