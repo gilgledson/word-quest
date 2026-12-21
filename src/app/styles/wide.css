@@ -5893,3 +5893,190 @@ body:has(.app-wide.app-playing) {
     font-size: 19px;
   }
 }
+
+/* --- Grande Livro no largo compacto (web deitada 800×450 a 1067×540, revisão de 21/12/2026) ---
+   Tela principal: à esquerda capa e nível lado a lado, o resumo e as recompensas (que rolam); à
+   direita as coleções em 3 colunas, rolando dentro do cartão. Coleção: uma coluna só, com o topo
+   (voltar, nome, filtros e busca) num cartão creme e as palavras em 4 colunas rolando embaixo. */
+.app.app-sidenav .book-main:has(> .book-top) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: none;
+  gap: 12px;
+}
+.app.app-sidenav .book-main:has(> .book-top)::before {
+  display: none;
+}
+.app.app-sidenav .book-main > .book-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 18px;
+  border: 3px solid var(--wide-gold);
+  border-radius: 22px;
+  background: linear-gradient(#fffdf6, #fff6e2);
+  box-shadow: 0 10px 24px #2a1d0530;
+}
+.app.app-sidenav .book-main > .book-top > .book-col-head {
+  grid-column: 1;
+}
+.app.app-sidenav .book-main > .book-top > :not(.book-col-head, .book-search) {
+  grid-column: 1 / -1;
+}
+.app.app-sidenav .book-main > .book-top > .book-search {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 280px;
+}
+.app.app-sidenav .book-main > .book-top .book-col-head h1,
+.app.app-sidenav .book-main > .book-top .book-col-head p {
+  color: var(--wide-ink);
+  text-shadow: none;
+}
+.app.app-sidenav .book-main > .book-top .book-filters {
+  justify-content: flex-start;
+}
+.app.app-sidenav .book-main:has(> .book-top) > .book-scroll {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+}
+.app.app-sidenav .book-main:has(> .book-top) .book-words {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* As recompensas para resgatar ficam na coluna da esquerda, abaixo do resumo. */
+.app.app-sidenav .book-main:not(:has(> .book-top)) {
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas:
+    "head cols"
+    "summary cols"
+    "rewards cols"
+    "others cols";
+}
+.app.app-sidenav .book-main:not(:has(> .book-top))::before {
+  grid-area: 1 / 1 / 5 / 2;
+}
+.app.app-sidenav .book-main .book-rewards {
+  grid-area: rewards;
+  z-index: 1;
+  margin: 0 22px;
+}
+.app.app-sidenav .book-main .book-count {
+  gap: 10px;
+}
+.app.app-sidenav .book-main .book-count strong {
+  white-space: nowrap;
+}
+@media (max-height: 540px) {
+  .app.app-sidenav > main > .book-page.book-main {
+    height: 100%;
+    min-height: 0;
+  }
+  .app.app-sidenav .book-main:not(:has(> .book-top)) {
+    grid-template-columns: 330px minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 12px 18px;
+  }
+  .app.app-sidenav .book-main .book-head {
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-areas:
+      "cover title"
+      "cover chip";
+    align-items: center;
+    justify-items: start;
+    column-gap: 14px;
+    row-gap: 6px;
+    padding: 16px 18px 0;
+    text-align: left;
+  }
+  .app.app-sidenav .book-main .book-head .book-cover {
+    grid-area: cover;
+    width: 92px;
+    height: 92px;
+    margin: 0;
+  }
+  .app.app-sidenav .book-main .book-head h1 {
+    grid-area: title;
+    align-self: end;
+    font-size: 26px;
+  }
+  .app.app-sidenav .book-main .book-title-chip {
+    grid-area: chip;
+    align-self: start;
+    padding: 3px 12px;
+    font-size: 15px;
+  }
+  .app.app-sidenav .book-main .book-summary {
+    margin: 0 16px;
+    padding: 10px 14px;
+    gap: 6px;
+    font-size: 16px;
+  }
+  .app.app-sidenav .book-main .book-count strong {
+    font-size: 24px;
+  }
+  .app.app-sidenav .book-main .book-rewards {
+    align-self: stretch;
+    align-content: start;
+    min-height: 0;
+    margin: 0 16px 16px;
+    padding: 10px 14px;
+    overflow-y: auto;
+    font-size: 16px;
+  }
+  .app.app-sidenav .book-main .book-others {
+    max-height: 120px;
+    margin: 0 16px 16px;
+    padding: 10px 14px;
+    overflow-y: auto;
+  }
+  .app.app-sidenav .book-main .book-collections {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+    padding: 14px 16px;
+  }
+  .app.app-sidenav .book-main .book-collections > h2 {
+    margin: 0 0 10px;
+    padding: 0;
+    font-size: 26px;
+  }
+  .app.app-sidenav .book-main .book-collections ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 10px;
+    min-height: 0;
+    padding: 2px 4px 4px 2px;
+    overflow-y: auto;
+  }
+  .app.app-sidenav .book-main .book-col {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 8px;
+    min-height: 0;
+    padding: 10px 10px 10px 8px;
+    border-radius: 16px;
+  }
+  .app.app-sidenav .book-main .book-col > :first-child {
+    width: 52px;
+    height: 52px;
+  }
+  .app.app-sidenav .book-main .book-col-text strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .app.app-sidenav .book-main .book-col-text small {
+    font-size: 15px;
+  }
+  .app.app-sidenav .book-main > .book-top {
+    padding: 10px 18px 12px;
+  }
+  .app.app-sidenav .book-main > .book-top .book-col-head h1 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+  .app.app-sidenav .book-main > .book-top .book-col-head .book-col-icon {
+    width: 48px;
+    height: 48px;
+  }
+}

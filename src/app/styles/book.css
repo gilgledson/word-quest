@@ -597,3 +597,32 @@
   display: grid;
   gap: 12px;
 }
+
+/* Celular deitado (fora do palco da web): capa pequena ao lado do título, para o resumo e as
+   coleções aparecerem sem rolar a tela inteira só para passar a capa. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .book-head {
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-areas:
+      "cover title"
+      "cover chip";
+    justify-items: start;
+    column-gap: 12px;
+    row-gap: 4px;
+    text-align: left;
+  }
+  .book-head .book-cover {
+    grid-area: cover;
+    width: 72px;
+    margin: 0;
+  }
+  .book-head h1 {
+    grid-area: title;
+    align-self: end;
+    font-size: 1.5rem;
+  }
+  .book-head .book-title-chip {
+    grid-area: chip;
+    align-self: start;
+  }
+}
