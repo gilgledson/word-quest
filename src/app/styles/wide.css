@@ -4909,6 +4909,22 @@ body:has(.app-wide.app-playing) {
   -webkit-line-clamp: 3;
   line-clamp: 3;
 }
+/* Coluna estreita: as palavras e os pontos quebram em linhas, nunca saem da faixa. */
+.app.app-compact-play .wb-page > .wb-info .wb-preview {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 4px;
+}
+.app.app-compact-play .wb-page > .wb-info .wb-preview .wb-words {
+  flex-wrap: wrap;
+  flex-shrink: 1;
+  min-width: 0;
+}
+.app.app-compact-play .wb-page > .wb-info .wb-preview.ok > span:last-child {
+  white-space: normal;
+  flex-shrink: 1;
+  text-align: center;
+}
 .app.app-compact-play .wb-page .wb-bag-text {
   white-space: normal;
   line-height: 1.2;
@@ -5749,6 +5765,26 @@ body:has(.app-wide.app-playing) {
 .app.app-wide:has(.wb-page) .wb-page > .wb-info .wb-preview > span:last-child {
   -webkit-line-clamp: 3;
   line-clamp: 3;
+}
+/* Coluna estreita: as palavras e os pontos quebram em linhas, nunca saem da faixa. */
+.app.app-wide:has(.wb-page) .wb-page > .wb-info .wb-preview {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 4px;
+}
+.app.app-wide:has(.wb-page) .wb-page > .wb-info .wb-preview .wb-words {
+  flex-wrap: wrap;
+  flex-shrink: 1;
+  min-width: 0;
+}
+.app.app-wide:has(.wb-page)
+  .wb-page
+  > .wb-info
+  .wb-preview.ok
+  > span:last-child {
+  white-space: normal;
+  flex-shrink: 1;
+  text-align: center;
 }
 .app.app-wide:has(.wb-page) .wb-page .wb-bag-text {
   white-space: normal;
