@@ -67,6 +67,7 @@ import { builderEnabled } from "../../services/featureFlags";
 import { BagMeter } from "./BagMeter";
 import { BuilderBoard } from "./BuilderBoard";
 import { ExchangeDialog } from "./ExchangeDialog";
+import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { MovePreview } from "./MovePreview";
 import {
   runBot,
@@ -235,6 +236,8 @@ export function MatchView({
   const [order, setOrder] = useState<string[]>(() => rack.map((t) => t.id));
   const [message, setMessage] = useState("");
   const [exchanging, setExchanging] = useState<string[] | null>(null);
+  // Passar/desistir pedem confirmação numa janela do jogo (sem alerta nativo).
+  const [asking, setAsking] = useState<"pass" | "resign" | null>(null);
   const [finalNotice, setFinalNotice] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [resultOpen, setResultOpen] = useState(true);
@@ -445,15 +448,15 @@ export function MatchView({
       tutorial ? { tutorialStep: step <= 1 ? 2 : step === 3 ? 4 : step } : {},
     );
   };
-  const doPass = () => {
-    if (!window.confirm(BT.passAsk)) return;
+  const doPass = () => setAsking("pass");
+  const passNow = () => {
     setPending({});
     if (online) void send("pass");
     else commit(pass(s, me, endOpts));
     playSfx(sound, "pass");
   };
-  const doResign = () => {
-    if (!window.confirm(BT.resignAsk)) return;
+  const doResign = () => setAsking("resign");
+  const resignNow = () => {
     if (online) void send("resign");
     else commit(resign(s, me));
   };
@@ -1063,6 +1066,18 @@ export function MatchView({
                   ),
                 }
           }
+        />
+      )}
+      {asking && (
+        <ConfirmDialog
+          title={asking === "pass" ? BT.passAsk : BT.resignAsk}
+          yes={asking === "pass" ? BT.pass : BT.resign}
+          onCancel={() => setAsking(null)}
+          onConfirm={() => {
+            setAsking(null);
+            if (asking === "pass") passNow();
+            else resignNow();
+          }}
         />
       )}
       {exchanging && (
