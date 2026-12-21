@@ -46,6 +46,9 @@ import {
   Timer,
   Users,
   X,
+  Gamepad2,
+  Send,
+  Trophy,
 } from "lucide-react";
 import { themeArt, today } from "../data/catalog";
 import { AssetImage } from "../components/AssetImage";
@@ -104,7 +107,16 @@ import {
 import { usePlayer } from "../stores/player";
 import { Duel } from "./PuzzlePage";
 import { useMatchItems, type MatchItem } from "./myMatches";
-import { cancelChallenge, useSentChallenges } from "./SentChallenges";
+import {
+  cancelChallenge,
+  SentChallengesList,
+  useSentChallenges,
+} from "./SentChallenges";
+import { RivalsList } from "./Rivals";
+import { LeagueHomeCard } from "./League";
+import { rivalsText as RT } from "../i18n/rivals";
+import { wideT } from "../i18n/wide";
+import { useCompactWeb, useSideNavWeb } from "../hooks/useWideWeb";
 import { loadProfile } from "../services/profile";
 import { enableDuelPush } from "../services/push";
 import { DuelPushGate, DuelPushRoute, duelPushBlocked } from "./DuelPushGate";
@@ -172,8 +184,17 @@ export function OnlineLobby() {
   const player = usePlayer((s) => s.player);
   const navigate = useNavigate();
   const [code, setCode] = useState("");
-  // "Entrar com código" abre o campo do código dentro do cartão do amigo.
-  const [joining, setJoining] = useState(false);
+  // "Entrar com código" abre o campo do código dentro do cartão do amigo (já aberto quando o
+  // atalho da tela inicial larga chega com ?entrar=1).
+  const [search] = useSearchParams();
+  const [joining, setJoining] = useState(() => search.get("entrar") === "1");
+  const wide = useSideNavWeb();
+  // Web em tela larga: o modo do duelo escolhido no próprio cartão (no celular, só cruzadas aqui).
+  const [duelMode, setDuelMode] = useState<"classic" | "builder">("classic");
+  // Na tela larga o campo do código fica sempre aberto, embaixo do "Criar partida"; no largo
+  // compacto (web deitada baixa) ele abre pelo botão, como no celular, para caber sem rolar.
+  const compact = useCompactWeb();
+  const codeOpen = joining || (wide && !compact);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<OnlineRoom | null>(null);
@@ -248,17 +269,62 @@ export function OnlineLobby() {
         <h1>{T.duelTitle}</h1>
       </div>
       <div className="page-scroll online-scroll">
-        <MyMatches />
+        <MyMatches wide={wide} />
         <section
           className="online-card online-quick"
           aria-label={T.findOpponent}
         >
+          {wide && (
+            <span className="duel-card-faces" aria-hidden="true">
+              <img
+                className="duel-face me"
+                src="/art/opponents/jogador-happy.webp"
+                alt=""
+                draggable={false}
+              />
+              <img
+                className="duel-vs"
+                src="/art/duelo/vs.webp"
+                alt=""
+                draggable={false}
+              />
+              <img
+                className="duel-face friend"
+                src="/art/opponents/latina-happy.webp"
+                alt=""
+                draggable={false}
+              />
+            </span>
+          )}
+          {wide && builderEnabled() && (
+            <div
+              className="track-switch"
+              role="tablist"
+              aria-label={BT.chooseMode}
+            >
+              {(["classic", "builder"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="tab"
+                  aria-selected={m === duelMode}
+                  className={m === duelMode ? "selected" : ""}
+                  onClick={() => setDuelMode(m)}
+                >
+                  {m === "builder" ? BT.mode : BT.classic}
+                </button>
+              ))}
+            </div>
+          )}
           <button
             type="button"
             className="button primary online-quick-cta"
             onClick={() => {
               track("online_search_cta");
-              navigate("/online/procurar");
+              if (duelMode === "builder") {
+                track("duel_mode", { mode: "builder", preset: "rapida" });
+                navigate("/construtor/online/buscar?tipo=rapida");
+              } else navigate("/online/procurar");
             }}
           >
             <Search size={22} aria-hidden="true" /> {T.findOpponent}
@@ -270,7 +336,7 @@ export function OnlineLobby() {
           aria-labelledby="online-friend-title"
         >
           <h2 id="online-friend-title">{T.playWithFriend}</h2>
-          {!joining ? (
+          {!codeOpen ? (
             <div className="online-friend-actions">
               <button
                 type="button"
@@ -314,6 +380,15 @@ export function OnlineLobby() {
                 if (code.length === CODE_LENGTH) void join();
               }}
             >
+              {wide && (
+                <button
+                  type="button"
+                  className="button online-create"
+                  onClick={() => navigate("/online/nova")}
+                >
+                  {T.createMatch}
+                </button>
+              )}
               <label className="online-code-field">
                 {T.matchCode}
                 <span className="online-code-boxes">
@@ -322,7 +397,7 @@ export function OnlineLobby() {
                     inputMode="text"
                     autoCapitalize="characters"
                     autoComplete="off"
-                    autoFocus
+                    autoFocus={!wide}
                     maxLength={CODE_LENGTH + 2}
                     onChange={(e) => setCode(cleanCode(e.target.value))}
                   />
@@ -341,16 +416,18 @@ export function OnlineLobby() {
                   ))}
                 </span>
               </label>
-              <p className="online-hint">{T.codeHint}</p>
+              {!wide && <p className="online-hint">{T.codeHint}</p>}
               <button
                 type="submit"
-                className="button primary"
+                className={`button ${wide ? "online-join" : "primary"}`}
                 disabled={busy || code.length !== CODE_LENGTH}
               >
-                <Users size={20} aria-hidden="true" /> {T.join}
+                <Users size={20} aria-hidden="true" />{" "}
+                {wide ? T.joinWithCode : T.join}
               </button>
               <button
                 type="button"
+                hidden={wide}
                 className="button online-ghost"
                 onClick={() => {
                   setJoining(false);
@@ -369,17 +446,31 @@ export function OnlineLobby() {
           )}
           <RecaptchaNotice />
         </section>
+        {/* Web em tela larga: desafios enviados, rivais e liga numa coluna ao lado. */}
+        {wide && <WideOnlineSide />}
       </div>
     </>
   );
 }
 
 /** "Minhas partidas": os duelos por turnos do jogador numa faixa que rola para o lado, a vez dele primeiro. */
-function MyMatches() {
+function MyMatches({ wide = false }: { wide?: boolean }) {
   // Os desafios enviados ficam só na tela inicial (faixa do card do duelo + bottom sheet).
   const sentCodes = new Set(useSentChallenges().map((m) => m.code));
   const items = useMatchItems().filter((m) => !sentCodes.has(m.code));
-  if (!items.length) return null;
+  // Na tela larga a coluna das partidas fica sempre no lugar, com um aviso quando está vazia.
+  if (!items.length)
+    return wide ? (
+      <section
+        className="online-card online-matches"
+        aria-labelledby="my-matches-title"
+      >
+        <h2 id="my-matches-title">
+          <Gamepad2 aria-hidden="true" /> {T.myMatches}
+        </h2>
+        <p className="online-hint">{wideT.matchesEmpty}</p>
+      </section>
+    ) : null;
   const chip = ({ room, state }: MatchItem) =>
     state === "yourTurn"
       ? T.yourTurn
@@ -406,7 +497,9 @@ function MyMatches() {
       className="online-card online-matches"
       aria-labelledby="my-matches-title"
     >
-      <h2 id="my-matches-title">{T.myMatches}</h2>
+      <h2 id="my-matches-title">
+        {wide && <Gamepad2 aria-hidden="true" />} {T.myMatches}
+      </h2>
       <ul>
         {items.map((m) => {
           const builder = (m.room as { mode?: string }).mode === "builder";
@@ -445,6 +538,33 @@ function MyMatches() {
         })}
       </ul>
     </section>
+  );
+}
+
+/** Online na tela larga: desafios enviados (embaixo das partidas), rivais recentes e a liga. */
+function WideOnlineSide() {
+  const sent = useSentChallenges();
+  return (
+    <>
+      <section className="online-card online-sent" aria-label={T.sentTitle}>
+        <h2>
+          <Send aria-hidden="true" /> {T.sentTitle}
+        </h2>
+        <SentChallengesList items={sent} showEmpty />
+      </section>
+      <section className="online-card online-rivals" aria-label={RT.title}>
+        <h2>
+          <Users aria-hidden="true" /> {RT.title}
+        </h2>
+        <RivalsList />
+      </section>
+      <section className="online-card online-league" aria-label={wideT.league}>
+        <h2>
+          <Trophy aria-hidden="true" /> {wideT.league}
+        </h2>
+        <LeagueHomeCard />
+      </section>
+    </>
   );
 }
 
@@ -1873,6 +1993,10 @@ export function OnlineProfileGate({
   const [done, setDone] = useState(() => !needsProfile(player));
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState(() => avatarOf(player.avatar).id);
+  // Largo compacto: título dentro do cartão e prévia grande do avatar à esquerda (sem rolar). No largo
+  // grande, o mesmo cartão largo com a prévia, e o título no modelo das outras telas, por cima.
+  const compact = useCompactWeb();
+  const split = useSideNavWeb();
   if (done) return <>{children}</>;
   const clean = name.trim().replace(/\s+/g, " ");
   const valid = clean.length >= NAME_MIN;
@@ -1883,18 +2007,28 @@ export function OnlineProfileGate({
     track("online_profile_set", { avatar, joining });
     setDone(true);
   };
+  const heading = (
+    <div className={compact ? "online-profile-head" : "page-heading"}>
+      <span className="eyebrow">{T.eyebrow}</span>
+      <h1>{T.whoPlays}</h1>
+    </div>
+  );
   return (
     <>
-      <div className="page-heading">
-        <span className="eyebrow">{T.eyebrow}</span>
-        <h1>{T.whoPlays}</h1>
-      </div>
+      {!compact && heading}
       <form
-        className="online-card online-profile"
+        className={`online-card online-profile ${split ? "online-profile-split" : ""}`}
         aria-label={T.profileAria}
         onSubmit={save}
       >
+        {compact && heading}
         <p className="online-hint">{T.profileHint}</p>
+        {split && (
+          <div className="online-profile-preview" aria-hidden="true">
+            <OpponentAvatar opponent={avatarOf(avatar)} size={150} />
+            <strong>{clean || avatarOf(avatar).name}</strong>
+          </div>
+        )}
         <span className="profile-dialog-label">{T.chooseAvatar}</span>
         <ul className="avatar-picker" aria-label={T.avatars}>
           {pickableAvatars(player).map((a) => (

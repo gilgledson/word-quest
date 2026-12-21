@@ -5,6 +5,7 @@ import ReactDOM from "react-dom/client";
 import {
   BrowserRouter,
   MemoryRouter,
+  Navigate,
   Routes,
   Route,
   useLocation,
@@ -31,14 +32,7 @@ import "@fontsource/nunito/latin-800.css";
 import { Layout } from "./components/Layout";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { StudioSplash } from "./components/StudioSplash";
-import {
-  Home,
-  Campaign,
-  WorldMap,
-  Casual,
-  Daily,
-  Profile,
-} from "./features/pages";
+import { Home, Casual, Daily, Profile } from "./features/pages";
 import { Credits } from "./features/Credits";
 import { DuelPushRoute } from "./features/DuelPushGate";
 import { Shop } from "./features/Shop";
@@ -141,6 +135,7 @@ import {
   confirmBundle,
 } from "./services/liveUpdate";
 import { checkStoreUpdate } from "./services/storeUpdate";
+import { initWebStage } from "./web/stage";
 import "./app/styles.css";
 import "./animations/animations.css";
 // Depois das animações: refina a janela de resultado definida lá.
@@ -334,8 +329,9 @@ function App() {
               <Routes>
                 <Route element={<Layout />}>
                   <Route index element={<Home />} />
-                  <Route path="map" element={<Campaign />} />
-                  <Route path="map/:world" element={<WorldMap />} />
+                  {/* O mapa das fases saiu (20/12/2026): o cartão do mundo leva direto à fase.
+                      Links antigos (notificações, atalhos) caem na tela inicial. */}
+                  <Route path="map/*" element={<Navigate to="/" replace />} />
                   <Route path="casual" element={<Casual />} />
                   <Route path="casual/nova" element={<CasualSetup />} />
                   <Route path="casual/tema" element={<TemaIAPage />} />
@@ -413,6 +409,8 @@ trackLanguage();
 // Economia: cada ganho e gasto de moedas, com a origem, e a faixa do saldo (services/coinFlow).
 watchCoins(usePlayer);
 if (import.meta.env.DEV) maybeDailyRankDemo();
+// Web deitada: palco 800×450 ampliado (antes do primeiro desenho).
+initWebStage();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     {/* Konsta UI no estilo iOS (abas em pílula) e sempre claro; a classe k-ios fica no <html>. */}

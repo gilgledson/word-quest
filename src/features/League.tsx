@@ -12,7 +12,10 @@ import {
   UserCheck,
   Zap,
   UserPlus,
+  Trophy,
 } from "lucide-react";
+import { useSideNavWeb } from "../hooks/useWideWeb";
+import { wideT } from "../i18n/wide";
 import { motion } from "motion/react";
 import { create } from "zustand";
 import {
@@ -337,6 +340,7 @@ export function XpBoostButton() {
 export function LeaguePage() {
   const player = usePlayer((s) => s.player);
   const { status, entries, me } = useLeague();
+  const wide = useSideNavWeb();
   useEffect(() => {
     track("league_view");
     void refreshLeague();
@@ -400,14 +404,26 @@ export function LeaguePage() {
               <Clock3 size={16} aria-hidden="true" />{" "}
               {t.endsIn(weekEnd(cur.week) - now)}
             </span>
-            {(rows.length > 0 || cur.xp > 0) && <XpBoostButton />}
+            {!wide && (rows.length > 0 || cur.xp > 0) && <XpBoostButton />}
           </span>
         </section>
       </div>
+      {/* Web em tela larga: o que vale XP e o impulso num cartão embaixo das ligas. */}
+      {wide && (
+        <section className="league-xp-card" aria-label={t.howXp}>
+          <p>{t.howXp}</p>
+          {(rows.length > 0 || cur.xp > 0) && <XpBoostButton />}
+        </section>
+      )}
       <section
         className={`league-board ${actions ? "has-actions" : ""}`}
         aria-label={t.groupLabel}
       >
+        {wide && (
+          <h2 className="league-board-title">
+            <Trophy aria-hidden="true" /> {wideT.standings}
+          </h2>
+        )}
         {!rows.length ? (
           <p className="league-empty">
             {status === "loading"

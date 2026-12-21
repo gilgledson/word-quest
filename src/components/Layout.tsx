@@ -45,6 +45,8 @@ import { TemaIABanner } from "../features/TemaIAPage";
 import { OpponentAvatar } from "./OpponentAvatar";
 import { PremiumHost } from "../features/Premium";
 import { useKeyboardOpen } from "./useKeyboardOpen";
+import { useCompactWeb, useSideNavWeb, useWideWeb } from "../hooks/useWideWeb";
+import { PlayerChip, SideNav } from "./SideNav";
 export function Wallet() {
   const p = usePlayer((s) => s.player);
   // Com os pacotes de moedas à venda, o "+" abre os pacotes (que têm o atalho para a loja).
@@ -144,11 +146,20 @@ export function Layout() {
   const playing = isPlayPath(pathname);
   const map = pathname.startsWith("/map");
   const secondary = !home && !playing && !map;
+  // Web em tela larga: menu lateral no lugar da barra de baixo (fora da partida e do mapa, que
+  // seguem ocupando a tela toda).
+  const wide = useWideWeb();
+  // Menu lateral também no "largo compacto" (web deitada baixa, 800×450…907×510).
+  const sideNavWeb = useSideNavWeb();
+  const sideNav = sideNavWeb && !playing && !map;
+  // Partida na web deitada baixa (800×450…907×510): o layout de celular deitado com ajustes
+  // (wide.css, `.app-compact-play`) para o tabuleiro caber e a coluna da direita não ficar vazia.
+  const compactPlay = useCompactWeb() && playing;
   return (
     <div
-      className={`app ${home ? "app-home" : ""} ${playing ? "app-playing" : ""} ${map ? "app-map" : ""} ${secondary ? "app-secondary" : ""}`}
+      className={`app ${home ? "app-home" : ""} ${playing ? "app-playing" : ""} ${map ? "app-map" : ""} ${secondary ? "app-secondary" : ""} ${wide ? "app-wide" : ""} ${sideNav ? "app-sidenav" : ""} ${compactPlay ? "app-compact-play" : ""}`}
     >
-      {(home || playing || secondary) && (
+      {(home || playing || secondary || sideNav) && (
         <div className="home-landscape" aria-hidden="true">
           <Scenery src={playing ? themeScenery : undefined} />
         </div>
@@ -172,6 +183,7 @@ export function Layout() {
         <Wallet />
         {!playing && <MusicButton />}
         {!playing && <NotificationsButton />}
+        {(sideNav || (wide && playing)) && <PlayerChip />}
         {playing && restart && (
           <button
             className="settings-button restart-match"
@@ -251,7 +263,8 @@ export function Layout() {
         <PremiumHost />
       </motion.main>
       <StreakHost />
-      {!playing && !map && (
+      {sideNav && <SideNav />}
+      {!playing && !map && !sideNav && (
         <>
           <footer>
             <span>{t.footer1}</span>

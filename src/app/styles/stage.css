@@ -1,0 +1,19 @@
+/* Palco da web deitada (src/web/stage.ts): o <body> tem o tamanho do palco (800×450 a 1067×540 em
+   px do CSS, ampliado pelo zoom do <html>) e é o container `vp` das media queries convertidas
+   (scripts/postcss-web-stage.mjs). Ele também contém os elementos fixos (modais, folhas, toasts),
+   que assim escalam junto. A sobra fora de 16:9 fica com a mesma paisagem, desfocada. */
+html.web-stage {
+  overflow: hidden;
+  background: #5f9fdc url("/art/web/fundo-larga.webp") center / cover fixed;
+}
+html.web-stage body {
+  container: vp / size;
+  /* Sem isso os elementos fixos se prendem à janela, não ao palco (fora de 16:9 há sobra). */
+  contain: layout;
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  min-height: 0;
+  margin: var(--stage-top) 0 0;
+  overflow: hidden;
+}

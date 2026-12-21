@@ -34,7 +34,7 @@ import {
 } from "../data/catalog";
 import { OPPONENTS, opponentFace, opponentFor } from "../game/opponents";
 import { ACHIEVEMENTS } from "../game/achievements";
-import { Casual, Campaign } from "../features/pages";
+import { Casual } from "../features/pages";
 import { OpponentAvatar } from "../components/OpponentAvatar";
 import { contentStore, initialPlayer } from "../services/repository";
 import { usePlayer } from "../stores/player";
@@ -366,7 +366,7 @@ describe("Imagens do conteúdo", () => {
     expect(img.getAttribute("src")).toMatch(/^data:image\/svg/);
     await waitFor(() => expect(img.getAttribute("src")).toMatch(/^blob:/));
   });
-  it("tema e mundo novos aparecem nas telas com a arte baixada", async () => {
+  it("tema novo aparece na tela com a arte baixada", async () => {
     const c = published();
     await contentStore.save(c);
     await startContent();
@@ -384,21 +384,6 @@ describe("Imagens do conteúdo", () => {
     expect(card.style.getPropertyValue("--theme")).toBe("#0a7d8c");
     await waitFor(() =>
       expect(card.querySelector("img")?.getAttribute("src")).toMatch(/^blob:/),
-    );
-    cleanup();
-    await act(async () => {
-      render(
-        <MemoryRouter>
-          <Campaign world="cometa" />
-        </MemoryRouter>,
-      );
-    });
-    // O mapa do mundo novo traz as fases dele, com o chefe novo na última.
-    expect(screen.getByLabelText(/^Fase 55, chefe Brasa/)).toBeInTheDocument();
-    await waitFor(() =>
-      expect(
-        document.querySelector(".campaign-art")?.getAttribute("src"),
-      ).toMatch(/^blob:/),
     );
   });
 });

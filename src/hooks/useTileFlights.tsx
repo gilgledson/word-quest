@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { RETURN_MS } from "./useLetterDrag";
+import { toStage } from "../web/stage";
 
 interface Flight {
   id: number;
@@ -10,10 +11,9 @@ interface Flight {
   /** Onde a letra chega; lido já com a tela atualizada (a casa ou o lugar no banco). */
   to: () => DOMRect | null | undefined;
 }
-const centre = (r: DOMRect) => ({
-  x: r.left + r.width / 2,
-  y: r.top + r.height / 2,
-});
+// Em px do palco (src/web/stage.ts): a peça que voa é fixa dentro dele.
+const centre = (r: DOMRect) =>
+  toStage(r.left + r.width / 2, r.top + r.height / 2);
 
 /**
  * Voos curtos de uma letra entre o banco e a grade (tocar numa peça, devolver uma letra,

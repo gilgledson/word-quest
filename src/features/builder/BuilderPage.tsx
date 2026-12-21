@@ -758,8 +758,7 @@ export function MatchView({
   const outcome = outcomeOf(s, me);
   const result = outcome === "solo" ? "win" : outcome;
   const backTo =
-    online?.backTo ??
-    (game.kind === "adventure" ? (world?.path ?? "/map") : "/casual");
+    online?.backTo ?? (game.kind === "adventure" ? "/" : "/casual");
   const nextLevel =
     game.kind === "adventure" && outcome === "win" && level
       ? builderLevels().find((l) => l.number === level.number + 1)

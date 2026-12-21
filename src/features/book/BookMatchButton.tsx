@@ -15,8 +15,12 @@ import { bookT as t } from "../../i18n/book";
 import { useBookSession } from "./bookSession";
 import { CollectionIcon, RARITY_CLASS, RarityPill } from "./bookIcons";
 import { useBookCatalog } from "./BookEntry";
+import { useWideWeb } from "../../hooks/useWideWeb";
+import { stageRect } from "../../web/stage";
 
 const BOOK_ICON = "/art/livro/icone.webp";
+/** Web em tela larga: o livro solto (sem moldura quadrada) cabe no medalhão redondo do botão. */
+const BOOK_ICON_WIDE = "/art/livro/icone-larga.webp";
 /** Duração do voo de cada palavra, a espera (a comemoração da palavra completa passa antes) e o
  * intervalo entre duas palavras do mesmo lance. */
 const FLIGHT_MS = 1000;
@@ -80,10 +84,12 @@ export function BookMatchButton({
   // Destino do voo: o meio do botão na tela, medido quando há palavra no ar.
   const [to, setTo] = useState<{ x: number; y: number }>();
   useLayoutEffect(() => {
-    const box = inAir ? ref.current?.getBoundingClientRect() : undefined;
+    // Em px do palco (src/web/stage.ts): a palavra voa num elemento fixo.
+    const box = inAir && ref.current ? stageRect(ref.current) : undefined;
     if (box)
       setTo({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
   }, [inAir]);
+  const wide = useWideWeb();
   return (
     <>
       <motion.button
@@ -98,7 +104,7 @@ export function BookMatchButton({
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 500, damping: 14 }}
       >
-        <img src={BOOK_ICON} alt="" draggable={false} />
+        <img src={wide ? BOOK_ICON_WIDE : BOOK_ICON} alt="" draggable={false} />
         <span>{t.matchShort}</span>
         {shown > 0 && <b aria-hidden="true">{shown}</b>}
       </motion.button>
