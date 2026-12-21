@@ -750,7 +750,10 @@ export function MatchView({
     );
   const infoLine = tutorialTip || (
     <>
-      {mine && lastText && <span className="wb-last">{lastText}</span>}
+      {/* montando uma jogada, a faixa é dela: a jogada do rival sai para os pontos caberem */}
+      {mine && lastText && !placements.length && (
+        <span className="wb-last">{lastText}</span>
+      )}
       {preview}
       {!mine && !preview && <span className="wb-turn">{turnText}</span>}
     </>
