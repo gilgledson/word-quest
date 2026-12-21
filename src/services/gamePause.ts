@@ -16,6 +16,18 @@ export function setGamePaused(on: boolean) {
 
 export const isGamePaused = () => paused;
 
+/**
+ * Quem pausou pode conferir se a pausa ainda vale (a plataforma às vezes não avisa a volta, e a
+ * película prendia o jogo). Chamado num toque na película e quando o jogo volta ao foco.
+ */
+let resync: (() => void) | undefined;
+export function setPauseResync(fn: (() => void) | undefined) {
+  resync = fn;
+}
+export function resyncGamePause() {
+  if (paused) resync?.();
+}
+
 function subscribe(l: () => void) {
   listeners.add(l);
   return () => {
