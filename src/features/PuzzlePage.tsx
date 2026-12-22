@@ -540,6 +540,7 @@ export function Duel({
       opponent: session.versus.opponent ?? "",
       rounds: session.versus.rounds ?? 0,
       attempt,
+      tutorial: puzzle.number === 1 && !player.tutorialDone,
     });
     // Uma vez por partida aberta (a revanche começa outra com outra semente).
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -617,7 +618,12 @@ export function Duel({
   useEffect(
     () => () => {
       // Saiu da fase no meio da partida (voltar, outra tela ou fechar o app pela navegação).
-      if (quit.current) track("level_quit", quit.current);
+      // O tempo é o da hora de sair (o do retrato é o do último render).
+      if (quit.current)
+        track("level_quit", {
+          ...quit.current,
+          duration_s: Math.round((Date.now() - levelOpened.current) / 1000),
+        });
     },
     [sessionKey],
   );

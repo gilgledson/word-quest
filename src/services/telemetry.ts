@@ -5,6 +5,7 @@
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { isPortal, isSealedPortal } from "./platform";
+import { sendPlaygamaEvents } from "./playgamaEvents";
 import { ONBOARDING_EVENTS, ONBOARDING_VERSION } from "../game/funnel";
 import { consumeLangChange, deviceLanguage, lang, langOrigin } from "../i18n";
 import { clarityEvent, clarityScreen } from "./clarity";
@@ -112,6 +113,8 @@ export function dimensionsAsText(params: Params): Params {
  */
 export function track(name: string, eventParams: Params = {}) {
   if (CLARITY_EVENTS.has(name)) clarityEvent(name);
+  // Playgama: só o funil principal, pela telemetria do SDK deles (os números continuam números).
+  sendPlaygamaEvents(name, eventParams);
   const params: Params = {
     ...dimensionsAsText(eventParams),
     lang: lang(),

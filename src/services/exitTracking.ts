@@ -136,8 +136,10 @@ export function startExitTracking() {
   if (started || typeof document === "undefined") return;
   started = true;
   flushAbandon();
-  document.addEventListener("visibilitychange", onVisibility);
-  window.addEventListener("pagehide", onHidden);
+  // Na captura, antes de quem escuta no `document`: o SDK da Playgama manda a fila de eventos no
+  // listener dele, e o que entrasse depois se perderia com a aba fechada.
+  window.addEventListener("visibilitychange", onVisibility, true);
+  window.addEventListener("pagehide", onHidden, true);
   window.addEventListener("pageshow", onVisible);
   // Saiu pela navegação e ficou no app: os 5 minutos contam com o app aberto também.
   // Com o app em segundo plano espera: ele pode voltar direto para a partida.
@@ -149,8 +151,8 @@ export function startExitTracking() {
 /** Só para os testes. */
 export function resetExitTracking() {
   if (started) {
-    document.removeEventListener("visibilitychange", onVisibility);
-    window.removeEventListener("pagehide", onHidden);
+    window.removeEventListener("visibilitychange", onVisibility, true);
+    window.removeEventListener("pagehide", onHidden, true);
     window.removeEventListener("pageshow", onVisible);
     window.clearInterval(timer);
     started = false;
