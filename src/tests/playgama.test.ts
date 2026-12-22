@@ -8,7 +8,7 @@ import {
 } from "../services/playgama";
 import { playgamaStore } from "../services/playgamaStore";
 import { initialPlayer } from "../services/repository";
-import { isGamePaused } from "../services/gamePause";
+import { isGamePaused, resyncGamePause } from "../services/gamePause";
 import { setLang } from "../i18n";
 
 type Handler = (v: never) => void;
@@ -116,6 +116,30 @@ describe("Playgama Bridge", () => {
     (handlers.inter as (v: string) => void)("opened");
     expect(isGamePaused()).toBe(true);
     (handlers.inter as (v: string) => void)("closed");
+    expect(isGamePaused()).toBe(false);
+  });
+
+  it("volta do anúncio sem o aviso de despausar: um toque na película solta o jogo", async () => {
+    const { b, handlers } = fakeBridge();
+    await initPlaygama();
+    // O anúncio abre e o Bridge pausa; ele fecha, mas a volta da pausa nunca chega.
+    (handlers.pause as (v: boolean) => void)(true);
+    (handlers.inter as (v: string) => void)("opened");
+    b.advertisement.interstitialState = "opened";
+    resyncGamePause();
+    expect(isGamePaused()).toBe(true); // foco voltou mas o Bridge diz anúncio aberto: segue pausado
+    b.advertisement.interstitialState = "closed";
+    resyncGamePause();
+    expect(isGamePaused()).toBe(false);
+  });
+
+  it("toque na película solta mesmo com o Bridge ainda dizendo anúncio aberto", async () => {
+    const { b, handlers } = fakeBridge();
+    await initPlaygama();
+    (handlers.pause as (v: boolean) => void)(true);
+    (handlers.inter as (v: string) => void)("opened");
+    b.advertisement.interstitialState = "opened";
+    resyncGamePause(true);
     expect(isGamePaused()).toBe(false);
   });
 

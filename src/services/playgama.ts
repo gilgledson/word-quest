@@ -15,7 +15,7 @@ import { isPlaygama } from "./platform";
 import { holdMusic } from "./music";
 import { holdSfx } from "./sound";
 import { setPlaygamaStoreReady } from "./playgamaStore";
-import { setGamePaused } from "./gamePause";
+import { resyncGamePause, setGamePaused, setPauseResync } from "./gamePause";
 import { LANG_KEY, setLang } from "../i18n";
 
 interface Bridge {
@@ -25,12 +25,14 @@ interface Bridge {
   platform: {
     language?: string;
     isAudioEnabled?: boolean;
+    isPaused?: boolean;
     sendMessage(message: string): unknown;
     on(event: string, cb: (value: boolean) => void): void;
   };
   advertisement: {
     isInterstitialSupported?: boolean;
     interstitialState?: string;
+    rewardedState?: string;
     showInterstitial(placement?: string): unknown;
     on(event: string, cb: (state: string) => void): void;
   };
@@ -94,6 +96,37 @@ export async function initPlaygama() {
     hold("ad", state === "opened"),
   );
   if (b.advertisement.interstitialState === "opened") hold("ad", true);
+  // Volta do anúncio sem o aviso de "despausar": a película prendia o jogo. Ao tocar nela ou o jogo
+  // voltar ao foco, confere o estado atual do Bridge e solta se nada mais estiver na tela.
+  setPauseResync((byTouch) => resyncPlaygamaPause(b, byTouch));
+  const later = () => window.setTimeout(resyncGamePause, 300);
+  window.addEventListener("focus", later);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") later();
+  });
+}
+
+/**
+ * A pausa ainda vale? Toque na película (`byTouch`): não — o toque chegou ao jogo, então nada está
+ * por cima, mesmo que o Bridge ainda diga "anúncio aberto" (às vezes o fim não é avisado). Sem
+ * toque: só solta com a página visível e sem anúncio aberto segundo o Bridge.
+ */
+function resyncPlaygamaPause(b: Bridge, byTouch: boolean) {
+  if (typeof document !== "undefined" && document.visibilityState === "hidden")
+    return;
+  if (byTouch) {
+    hold("ad", false);
+    hold("paused", false);
+    return;
+  }
+  const adOpen =
+    b.advertisement.interstitialState === "opened" ||
+    b.advertisement.rewardedState === "opened" ||
+    b.advertisement.rewardedState === "rewarded";
+  if (adOpen) return;
+  hold("ad", false);
+  // O Bridge junta as pausas (aba, anúncio, portal); sem anúncio aberto, a dele também não prende.
+  hold("paused", false);
 }
 
 let announced = false;
@@ -130,4 +163,5 @@ export function resetPlaygamaForTests() {
   matches = 0;
   holds.audioOff = holds.paused = holds.ad = false;
   setGamePaused(false);
+  setPauseResync(undefined);
 }

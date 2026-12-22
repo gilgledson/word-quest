@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -96,17 +97,64 @@ const playgamaConfig = {
   },
 };
 
+/**
+ * Playgama (`VITE_LAZY_PT=1`): o catálogo principal (src/data/catalog.ts) começa vazio e as fases em
+ * português vêm de src/data/pt, baixadas só por quem joga em português. Os mesmos arquivos lidos por
+ * src/data/pt não são trocados.
+ */
+const LAZY_PT_FILES = [
+  "./levels.json",
+  "./level-variants.json",
+  "./casual.json",
+];
+const EMPTY_PT: Record<string, string> = {
+  "./levels.json": "[]",
+  "./level-variants.json": "{}",
+  "./casual.json": '{ "themes": [] }',
+};
+const lazyPortuguese = {
+  name: "lazy-portuguese-catalog",
+  enforce: "pre" as const,
+  resolveId(source: string, importer?: string) {
+    if (
+      LAZY_PT_FILES.includes(source) &&
+      importer?.replace(/\\/g, "/").endsWith("/src/data/catalog.ts")
+    )
+      return `\0lazy-pt:${source}`;
+    return null;
+  },
+  load(id: string) {
+    return id.startsWith("\0lazy-pt:") ? EMPTY_PT[id.slice(9)] : null;
+  },
+};
+
 export default defineConfig(({ mode }) => ({
   // Portais: tudo relativo à pasta do index.html (o portal serve o jogo numa subpasta).
   base: PORTAL_MODES.includes(mode) ? "./" : "/",
   // Web deitada: palco 800×450 ampliado por igual (scripts/postcss-web-stage.mjs, src/web/stage.ts).
   css: { postcss: { plugins: [webStage()] } },
+  // Playgama é portal fechado (sem servidor): o SDK do Firebase vira um módulo que só recusa
+  // (src/services/firebaseOff.ts), e ~280 KB saem da abertura.
+  resolve:
+    mode === "playgama"
+      ? {
+          alias: [
+            {
+              find: /^firebase\/.+$/,
+              replacement: fileURLToPath(
+                new URL("./src/services/firebaseOff.ts", import.meta.url),
+              ),
+            },
+          ],
+        }
+      : undefined,
   plugins: [
     PORTAL_MODES.includes(mode) && crazyGamesPaths,
     // Playgama: o SDK vai dentro do pacote e é o primeiro script do <head> (nada externo).
     mode === "playgama" && playgamaBridge({ mode: "local" }),
     mode === "playgama" && playgamaConfig,
     mode === "gamepix" && gamepixSdk,
+    mode === "playgama" && lazyPortuguese,
     mode === "capacitor" && {
       name: "android-kill-switch-sw",
       generateBundle() {

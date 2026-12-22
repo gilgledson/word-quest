@@ -67,6 +67,7 @@ import { builderEnabled } from "../../services/featureFlags";
 import { BagMeter } from "./BagMeter";
 import { BuilderBoard } from "./BuilderBoard";
 import { ExchangeDialog } from "./ExchangeDialog";
+import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { MovePreview } from "./MovePreview";
 import {
   runBot,
@@ -235,6 +236,8 @@ export function MatchView({
   const [order, setOrder] = useState<string[]>(() => rack.map((t) => t.id));
   const [message, setMessage] = useState("");
   const [exchanging, setExchanging] = useState<string[] | null>(null);
+  // Desistir pede confirmação numa janela do jogo (sem alerta nativo); passar vai direto.
+  const [asking, setAsking] = useState<"resign" | null>(null);
   const [finalNotice, setFinalNotice] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [resultOpen, setResultOpen] = useState(true);
@@ -446,14 +449,18 @@ export function MatchView({
     );
   };
   const doPass = () => {
-    if (!window.confirm(BT.passAsk)) return;
     setPending({});
     if (online) void send("pass");
-    else commit(pass(s, me, endOpts));
+    // No tutorial, passar encerra as jogadas guiadas (o roteiro não vale mais) e a partida segue.
+    else
+      commit(
+        pass(s, me, endOpts),
+        tutorial && step < 4 ? { tutorialStep: 4 } : {},
+      );
     playSfx(sound, "pass");
   };
-  const doResign = () => {
-    if (!window.confirm(BT.resignAsk)) return;
+  const doResign = () => setAsking("resign");
+  const resignNow = () => {
     if (online) void send("resign");
     else commit(resign(s, me));
   };
@@ -964,9 +971,7 @@ export function MatchView({
                   ? "wb-nudge"
                   : ""
               }`}
-              disabled={
-                placements.length ? !canConfirm : !mine || tutorial || sending
-              }
+              disabled={placements.length ? !canConfirm : !mine || sending}
               onClick={placements.length ? confirmMove : doPass}
               whileTap={fx ? { scale: 0.94 } : undefined}
               aria-label={placements.length ? BT.confirm : BT.pass}
@@ -1063,6 +1068,17 @@ export function MatchView({
                   ),
                 }
           }
+        />
+      )}
+      {asking && (
+        <ConfirmDialog
+          title={BT.resignAsk}
+          yes={BT.resign}
+          onCancel={() => setAsking(null)}
+          onConfirm={() => {
+            setAsking(null);
+            resignNow();
+          }}
         />
       )}
       {exchanging && (
