@@ -13,7 +13,8 @@ export type Platform =
   | "gamedistribution"
   | "gamemonetize"
   | "playgama"
-  | "gamepix";
+  | "gamepix"
+  | "y8";
 
 export function platform(): Platform {
   const p = import.meta.env.VITE_PLATFORM;
@@ -21,7 +22,8 @@ export function platform(): Platform {
     p === "gamedistribution" ||
     p === "gamemonetize" ||
     p === "playgama" ||
-    p === "gamepix"
+    p === "gamepix" ||
+    p === "y8"
     ? p
     : "web";
 }
@@ -46,10 +48,15 @@ export const isPlaygama = () => platform() === "playgama";
  */
 export const isGamePix = () => platform() === "gamepix";
 /**
- * Portal fechado (Playgama, GamePix): nada de servidor, SDK ou medição de fora. Duelo ao vivo, liga,
+ * Versão da Y8 (`npm run build:y8`): usa o SDK da Y8 (src/services/y8.ts) para anúncios, idioma e
+ * pausa; o progresso fica no aparelho (IndexedDB), como no site.
+ */
+export const isY8 = () => platform() === "y8";
+/**
+ * Portal fechado (Playgama, GamePix, Y8): nada de servidor, SDK ou medição de fora. Duelo ao vivo, liga,
  * ranking, amigos e GA4 ficam desligados; o conteúdo e os dicionários vão dentro do pacote.
  */
-export const isSealedPortal = () => isPlaygama() || isGamePix();
+export const isSealedPortal = () => isPlaygama() || isGamePix() || isY8();
 /**
  * Qualquer portal (CrazyGames, GameDistribution, GameMonetize, Playgama): o jogo roda no iframe de outro site e segue as
  * mesmas regras (sem links para fora, login externo, compras, anúncios de terceiros, avisos do

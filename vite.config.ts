@@ -45,6 +45,7 @@ const PORTAL_MODES = [
   "gamemonetize",
   "playgama",
   "gamepix",
+  "y8",
 ];
 /**
  * GamePix: o SDK deles é o primeiro script do <head>, antes do jogo (o localStorage que ele
@@ -70,6 +71,29 @@ const gamepixSdk = {
           tag: "script",
           attrs: {
             src: "https://integration.gamepix.com/sdk/v3/gamepix.sdk.js",
+          },
+          injectTo: "head-prepend" as const,
+        },
+      ],
+    }),
+  },
+};
+/**
+ * Y8: o SDK deles (async, do CDN da Y8) no <head>; o jogo o inicia quando ele avisa `y8sdk.ready`
+ * (src/services/y8.ts).
+ */
+const y8Sdk = {
+  name: "y8-sdk",
+  transformIndexHtml: {
+    order: "pre" as const,
+    handler: (html: string) => ({
+      html,
+      tags: [
+        {
+          tag: "script",
+          attrs: {
+            src: "https://cdn.y8.com/minimal-sdk/2-0/y8.min.js",
+            async: true,
           },
           injectTo: "head-prepend" as const,
         },
@@ -154,6 +178,7 @@ export default defineConfig(({ mode }) => ({
     mode === "playgama" && playgamaBridge({ mode: "local" }),
     mode === "playgama" && playgamaConfig,
     mode === "gamepix" && gamepixSdk,
+    mode === "y8" && y8Sdk,
     mode === "playgama" && lazyPortuguese,
     mode === "capacitor" && {
       name: "android-kill-switch-sw",

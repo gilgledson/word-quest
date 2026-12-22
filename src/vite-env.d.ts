@@ -11,8 +11,11 @@ interface ImportMetaEnv {
   readonly VITE_LAZY_PT?: string;
   /** "1" liga o vídeo premiado no build, "0" desliga (ver `src/services/adsConfig.ts`). */
   readonly VITE_REWARDED_ADS?: string;
-  /** Destino do build da web: `crazygames`, `gamedistribution`, `gamemonetize`, `playgama` ou `gamepix` (`platform.ts`). */
+  /** Destino do build da web: `crazygames`, `gamedistribution`, `gamemonetize`, `playgama`, `gamepix` ou `y8` (`platform.ts`). */
   readonly VITE_PLATFORM?: string;
+  /** Y8: App ID e Game ID do jogo (Developer Portal → SDK Initialization; `.env.y8`). */
+  readonly VITE_Y8_APP_ID?: string;
+  readonly VITE_Y8_GAME_ID?: string;
   /** Id do jogo no painel do portal (`.env.gamedistribution`, `.env.gamemonetize`). */
   readonly VITE_PORTAL_GAME_ID?: string;
   readonly VITE_TEMA_IA_DEMO?: string;

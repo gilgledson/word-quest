@@ -14,12 +14,13 @@ import { dictionaryStore } from "./repository";
 
 /** Onde ficam os dicionários: o Hosting do projeto (no desenvolvimento, o próprio servidor do Vite). */
 // No APK de teste (VITE_BUILDER_TEST=1) os dicionários vão dentro do app, em /dict.
-// Na Playgama e na GamePix também vão dentro do pacote (nada de fora), ao lado do index.html: "./dict".
+// Na Playgama, na GamePix e na Y8 também vão dentro do pacote (nada de fora), ao lado do index.html: "./dict".
 export const DICT_HOST =
   import.meta.env.DEV || import.meta.env.VITE_BUILDER_TEST === "1"
     ? ""
     : import.meta.env.VITE_PLATFORM === "playgama" ||
-        import.meta.env.VITE_PLATFORM === "gamepix"
+        import.meta.env.VITE_PLATFORM === "gamepix" ||
+        import.meta.env.VITE_PLATFORM === "y8"
       ? "."
       : "https://wordquest-online.web.app";
 
