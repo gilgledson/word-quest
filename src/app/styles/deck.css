@@ -532,3 +532,12 @@
     height: 36px !important;
   }
 }
+
+/* Tela baixa sem o palco (navegador antigo deitado): o baralho encolhia até sumir e as cartas ficavam
+   por cima do título e dos cartões vizinhos. Fica com altura própria e a tela rola. */
+@media (max-height: 540px) {
+  .deck {
+    flex: none;
+    min-height: 290px;
+  }
+}

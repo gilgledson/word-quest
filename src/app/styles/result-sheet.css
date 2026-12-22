@@ -14,14 +14,17 @@
 }
 .result-sheet {
   position: fixed;
-  left: 50%;
+  /* Centralizada pela margem: o motion anima o `transform`, e `translate` solto não existe no
+     Chrome até 103 (a folha saía pela direita). */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   bottom: calc(env(safe-area-inset-bottom) + 8px);
   z-index: 45;
   display: flex;
   flex-direction: column;
   width: min(calc(100% - 20px), 470px);
   max-height: calc(100dvh - env(safe-area-inset-top) - 70px);
-  translate: -50% 0;
   padding: 0 16px 16px;
   border: 5px solid #f2b52a;
   border-radius: 30px;
@@ -92,8 +95,12 @@
 /* Faixa do título: arte da faixa (vitória com coroa; derrota e empate só a fita) e o texto por cima,
    centralizado na parte reta da fita. */
 .result-ribbon {
-  display: grid;
-  place-items: center;
+  /* flex, não grid: com a altura vinda do aspect-ratio, o Chrome 91 centralizava o título ~12px
+     abaixo na grade. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   width: 100%;
   margin: 0;
   padding: 4.8% 17% 0;
@@ -109,6 +116,7 @@
   text-shadow: 0 2px 0 #fff3b0;
 }
 .result-ribbon span {
+  min-width: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;

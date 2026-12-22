@@ -71,7 +71,7 @@ export function ScoreFloats({
         <span
           key={b.id}
           className={`word-burst ${b.owner}`}
-          style={{ left: b.x, top: b.y, scale: b.scale }}
+          style={{ left: b.x, top: b.y, transform: `scale(${b.scale})` }}
           aria-hidden="true"
         >
           <motion.span

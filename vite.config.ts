@@ -250,7 +250,7 @@ export default defineConfig(({ mode }) => ({
         theme_color: "#3689f5",
         background_color: "#e6f3fe",
         display: "standalone",
-        orientation: "portrait",
+        orientation: "any",
         icons: [
           {
             src: "/icon-192.png",

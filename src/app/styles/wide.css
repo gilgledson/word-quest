@@ -6118,3 +6118,92 @@ body:has(.app-wide.app-playing) {
     height: 48px;
   }
 }
+
+/* Casual no app deitado: o "Crie seu tema" (não existe nos portais) mantém o roxo do celular — o texto
+   é branco e sumia no creme dos outros cartões. */
+.app.app-sidenav.app-secondary > main:has(> .theme-grid) > .tema-ia-entry {
+  max-width: none;
+  background: linear-gradient(135deg, #7a4ddb, #3a6ff0);
+}
+/* No largo compacto ele divide a linha de baixo com o Construtor e o amigo: numa linha só dele, os
+   quatro temas ficavam espremidos (visto no celular deitado, 22/12/2026). */
+@media (max-height: 540px) {
+  .app.app-sidenav.app-secondary > main:has(> .tema-ia-entry) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .app.app-sidenav.app-secondary > main:has(> .theme-grid) > .tema-ia-entry {
+    grid-column: 1;
+    min-height: 0;
+    padding: 8px 14px;
+  }
+  .app.app-sidenav.app-secondary > main:has(> .tema-ia-entry) > .casual-extras {
+    grid-column: 2 / -1;
+  }
+  .app.app-sidenav main:has(> .tema-ia-entry) > .tema-ia-entry b {
+    font-size: 20px;
+    line-height: 1.1;
+  }
+  .app.app-sidenav main:has(> .tema-ia-entry) > .tema-ia-entry small {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .app.app-sidenav
+    main:has(> .tema-ia-entry)
+    > .casual-extras
+    .builder-promo
+    .league-card-text
+    strong,
+  .app.app-sidenav
+    main:has(> .tema-ia-entry)
+    > .casual-extras
+    .online-entry
+    > b {
+    font-size: 19px;
+  }
+  .app.app-sidenav
+    main:has(> .tema-ia-entry)
+    > .casual-extras
+    :is(.builder-promo-cta, .online-entry-cta) {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 17px;
+  }
+  .app.app-sidenav main:has(> .tema-ia-entry) > .casual-extras > .online-entry {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .app.app-sidenav
+    main:has(> .tema-ia-entry)
+    > .casual-extras
+    .online-entry-faces
+    img {
+    width: 48px;
+    height: 48px;
+  }
+  .app.app-sidenav
+    main:has(> .tema-ia-entry)
+    > .casual-extras
+    > .builder-promo {
+    padding-inline: 10px 12px;
+  }
+  .app.app-sidenav
+    main:has(> .tema-ia-entry)
+    > .casual-extras
+    .league-card-head {
+    gap: 8px;
+  }
+  .app.app-sidenav
+    main:has(> .tema-ia-entry)
+    > .casual-extras
+    .builder-promo-art {
+    zoom: 1.15;
+  }
+  .app.app-sidenav
+    main:has(> .tema-ia-entry)
+    > .casual-extras
+    :is(.league-card-text strong, .online-entry > b) {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}

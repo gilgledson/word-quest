@@ -445,13 +445,13 @@ trackLanguage();
 watchCoins(usePlayer);
 if (import.meta.env.DEV) maybeDailyRankDemo();
 // Web deitada: palco 800×450 ampliado (antes do primeiro desenho).
-initWebStage();
+const stageReady = initWebStage();
 // GamePix: pausa/som e idioma do portal antes do primeiro desenho.
 initGamePix();
 // Y8: pausa por foco/aba, idioma do site e o SDK (quando ele carregar).
 initY8();
 // Playgama: o SDK inicializa antes do primeiro desenho (idioma, som e o progresso salvo nele).
-void initPlaygama().finally(() =>
+void Promise.all([initPlaygama(), stageReady]).finally(() =>
   ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       {/* Konsta UI no estilo iOS (abas em pílula) e sempre claro; a classe k-ios fica no <html>. */}

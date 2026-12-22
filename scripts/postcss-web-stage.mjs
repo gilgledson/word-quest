@@ -89,10 +89,112 @@ const guardRules = (node) => {
   });
 };
 
+/** "a calc(b (c) d) e" → ["a", "calc(b (c) d)", "e"]. */
+function splitTop(value) {
+  const out = [""];
+  let depth = 0;
+  for (const c of value.trim()) {
+    if (c === "(") depth++;
+    if (c === ")") depth--;
+    if (/\s/.test(c) && depth === 0) out.push("");
+    else out[out.length - 1] += c;
+  }
+  return out.filter(Boolean);
+}
+
+/**
+ * `translate`, `rotate` e `scale` soltos só existem no Chrome 104 e no Safari 14.1: o equivalente em
+ * `transform` para quem não os conhece, ou null se não há (a tela só perde o enfeite).
+ */
+export function transformFallback(decls) {
+  const own = {};
+  for (const { prop, value } of decls) own[prop] = value;
+  const parts = [];
+  for (const [prop, fn] of [
+    ["translate", "translate"],
+    ["rotate", "rotate"],
+    ["scale", "scale"],
+  ]) {
+    const value = own[prop];
+    if (!value || value === "none") continue;
+    // Porcentagem em scale() também é nova demais.
+    if (prop === "scale" && /%|var\(/.test(value)) continue;
+    parts.push(`${fn}(${splitTop(value).join(", ")})`);
+  }
+  if (own.transform && own.transform !== "none") parts.push(own.transform);
+  if (parts.length) return parts.join(" ");
+  return own.translate === "none" ? "none" : null;
+}
+
+/** Repete, logo depois da regra, o `transform` equivalente só para navegador antigo. */
+function addTransformFallbacks(root, { AtRule }) {
+  const rules = [];
+  root.walkRules((rule) => {
+    if (rule.parent?.type === "atrule" && /keyframes$/i.test(rule.parent.name))
+      return;
+    if (rule.nodes.some((n) => /^(translate|rotate|scale)$/.test(n.prop ?? "")))
+      rules.push(rule);
+  });
+  for (const rule of rules) {
+    const value = transformFallback(
+      rule.nodes.filter((n) => n.type === "decl"),
+    );
+    if (!value) continue;
+    const copy = rule.clone({ nodes: [] });
+    copy.append({ prop: "transform", value, source: rule.source });
+    const at = new AtRule({
+      name: "supports",
+      params: "not (translate: 0)",
+      source: rule.source,
+    });
+    at.append(copy);
+    rule.after(at);
+  }
+}
+
+/** ".a:hover::before" → ":where(.a:hover)::before" (especificidade zero). */
+export function flatSelector(sel) {
+  const s = sel.trim();
+  const at = s.search(/::|:(before|after|first-line|first-letter)$/);
+  const head = at < 0 ? s : s.slice(0, at);
+  return (head ? `:where(${head})` : "") + (at < 0 ? "" : s.slice(at));
+}
+
+/**
+ * `@layer` só existe no Chrome 99 e no Safari 15.4; antes disso o navegador ignora o bloco inteiro e
+ * somem as classes do Tailwind (barra de baixo, abas). Cada bloco ganha uma cópia fora da camada, com
+ * especificidade zero para continuar perdendo do nosso CSS, que só navegador sem `:has()` lê (não há
+ * `@supports` para `@layer`; `:has()` chegou depois ou junto em todos).
+ */
+function addLayerFallbacks(root, { AtRule }) {
+  for (const layer of root.nodes.filter(
+    (n) => n.type === "atrule" && n.name === "layer" && n.nodes?.length,
+  )) {
+    const copy = new AtRule({
+      name: "supports",
+      params: "not selector(:has(a))",
+      source: layer.source,
+    });
+    copy.append(layer.clone().nodes);
+    copy.walkRules((rule) => {
+      if (rule.parent.type === "rule") return;
+      let up = rule.parent;
+      while (up !== copy) {
+        if (up.type === "rule" || /keyframes$/i.test(up.name ?? "")) return;
+        up = up.parent;
+      }
+      rule.selectors = rule.selectors.map(flatSelector);
+    });
+    layer.after(copy);
+  }
+}
+
 export default function webStage() {
   return {
     postcssPlugin: "web-stage",
-    Once(root) {
+    Once(root, postcss) {
+      addTransformFallbacks(root, postcss);
+      addLayerFallbacks(root, postcss);
       root.walkDecls((decl) => {
         if (decl.prop === "--dvh") return;
         if (decl.prop.startsWith("--") && !/\d(v[hw]|d?v[hw])/.test(decl.value))
