@@ -193,5 +193,10 @@ describe("SDK real do PostHog com rede simulada", () => {
       );
     const ready = events.find((e) => e.event === "app_ready");
     expect(ready?.properties.app_version).toBe("7.18");
+    // O app roda em localhost: jogador anônimo não vira "usuário de teste" nem perfil de pessoa.
+    expect(location.hostname).toBe("localhost");
+    expect(ready?.properties.$process_person_profile).toBe(false);
+    expect(events.map((e) => e.event)).not.toContain("$set");
+    expect(JSON.stringify(events)).not.toContain("$internal_or_test_user");
   }, 10_000);
 });

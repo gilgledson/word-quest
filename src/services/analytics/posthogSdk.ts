@@ -130,6 +130,9 @@ export function posthogOptions(config: PosthogConfig) {
     feature_flag_request_timeout_ms: 1500,
     // Identidade e armazenamento: localStorage do jogo (iframes bloqueiam cookie de terceiros).
     person_profiles: "identified_only" as const,
+    // O app Android roda em https://localhost: com o padrão do SDK, todo jogador do app viraria
+    // "usuário interno/de teste" (perfil de pessoa criado e sumiria com o filtro de teste ligado).
+    internal_or_test_user_hostname: null,
     persistence: "localStorage" as const,
     save_referrer: false,
     save_campaign_params: false,
