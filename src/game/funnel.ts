@@ -25,6 +25,7 @@ export type Milestone =
  */
 export const ONBOARDING_VERSION = "v3";
 export const ONBOARDING_EVENTS = new Set([
+  "tutorial_clue_viewed",
   "tutorial_letter",
   "tutorial_word_done",
   "tutorial_complete",

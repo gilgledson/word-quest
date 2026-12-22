@@ -33,6 +33,8 @@ export interface GameContent {
     cloudSyncProgress?: boolean;
     /** Login da web pelo proxy `/__/auth` do próprio domínio (só depois do Caddy configurado). */
     authProxy?: boolean;
+    /** Chave de emergência do PostHog: `false` desliga a coleta sem publicar app (privacy.ts). */
+    posthog?: boolean;
   };
   /**
    * Catálogo do Grande Livro do idioma (game/book.ts). Vai só nas partes do Hosting (não no banco

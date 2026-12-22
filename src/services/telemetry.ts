@@ -1,10 +1,20 @@
 /**
- * Medição de uso (Firebase Analytics) e relatório de falhas (Crashlytics), só no app Android. No
- * navegador nada é chamado. Os eventos são poucos e sem dado pessoal: dizem o que aconteceu no jogo
- * (tela aberta, partida iniciada ou terminada), nunca quem é o jogador nem o que ele digitou.
+ * Ponto único de medição do jogo: cada evento é disparado uma vez aqui e distribuído às
+ * ferramentas liberadas para o build (services/analytics/privacy.ts):
+ * - GA4 + Crashlytics: plugin nativo no app Android; Firebase JS no site e nos portais abertos;
+ * - Clarity: marcos do funil, só no app Android com o plugin;
+ * - telemetria da Playgama: só no build da Playgama;
+ * - PostHog: lista permitida de eventos, só com a coleta liberada (services/analytics/posthog.ts).
+ * Os eventos dizem o que aconteceu no jogo, nunca quem é o jogador nem o que ele digitou.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
-import { isPortal, isSealedPortal } from "./platform";
+import { providerAllowed } from "./analytics/privacy";
+import {
+  markPosthogReady,
+  posthogCapture,
+  posthogError,
+  setPosthogScreen,
+} from "./analytics/posthog";
 import { sendPlaygamaEvents } from "./playgamaEvents";
 import { ONBOARDING_EVENTS, ONBOARDING_VERSION } from "../game/funnel";
 import { consumeLangChange, deviceLanguage, lang, langOrigin } from "../i18n";
@@ -21,17 +31,10 @@ interface TelemetryPlugin {
 const Telemetry = registerPlugin<TelemetryPlugin>("Telemetry");
 const native = () => Capacitor.isNativePlatform();
 /**
- * Versão web publicada (jogar.wordquest.com.br) ou o build do portal CrazyGames (num endereço deles):
- * mede também; localhost e testes, nunca.
+ * GA4 na web: site publicado (jogar.wordquest.com.br) e portais abertos fora de localhost.
+ * Portais fechados (Playgama, GamePix, Y8) nunca (regra central em analytics/privacy.ts).
  */
-const publishedWeb = () =>
-  !native() &&
-  typeof location !== "undefined" &&
-  (/(^|\.)wordquest\.com\.br$/.test(location.hostname) ||
-    (isPortal() &&
-      // Playgama e GamePix não aceitam análise externa (GA4): lá só o que o SDK deles mede.
-      !isSealedPortal() &&
-      !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)));
+const publishedWeb = () => !native() && providerAllowed("ga4");
 type Logger = ((name: string, params: Params) => void) & {
   setUser?: (props: Record<string, string>) => void;
 };
@@ -122,6 +125,14 @@ export function track(name: string, eventParams: Params = {}) {
       ? { tutorial_version: ONBOARDING_VERSION }
       : {}),
   };
+  // PostHog: recebe os números como números (a conversão em texto é só para o GA4).
+  posthogCapture(name, {
+    ...eventParams,
+    lang: params.lang,
+    ...(params.tutorial_version
+      ? { tutorial_version: params.tutorial_version }
+      : {}),
+  });
   if (native()) {
     void Telemetry.logEvent({ name, params }).catch(() => {});
     return;
@@ -213,6 +224,7 @@ function builderScreen(pathname: string) {
  * `session_start`, diz quantas aberturas morrem no carregamento e quanto ele demora.
  */
 export function trackAppReady(bundle: string) {
+  markPosthogReady();
   track("app_ready", {
     load_ms: Math.round(performance.now()),
     bundle,
@@ -241,6 +253,7 @@ export function trackWebView() {
 /** Tela aberta: vira `screen_view` no Analytics e contexto do próximo relatório de falha. */
 export function trackScreen(pathname: string) {
   const name = screenOf(pathname);
+  setPosthogScreen(name);
   track("screen_view", { screen_name: name, screen_class: "WordQuest" });
   clarityScreen(name);
   if (!native()) return;
@@ -249,8 +262,13 @@ export function trackScreen(pathname: string) {
 
 /** Tamanho máximo do texto de erro enviado (o Crashlytics corta entradas longas). */
 const ERROR_MAX = 1500;
-/** Envia ao Crashlytics um erro de JavaScript que o jogo capturou. */
-export function reportError(error: unknown) {
+/**
+ * Erro de JavaScript que o jogo capturou: vai ao Crashlytics (Android) e ao PostHog (se a coleta
+ * estiver liberada). `source` diz de onde veio: `render`, `window_error`, `unhandled_rejection`,
+ * `resource` ou `caught` (try/catch do jogo).
+ */
+export function reportError(error: unknown, source = "caught") {
+  posthogError(error, source);
   if (!native()) return;
   const e = error instanceof Error ? error : new Error(String(error));
   void Telemetry.recordError({
@@ -258,14 +276,39 @@ export function reportError(error: unknown) {
     stack: (e.stack ?? "").slice(0, ERROR_MAX),
   }).catch(() => {});
 }
-/** Passa a relatar os erros que escapam do React: exceções soltas e promessas rejeitadas. */
+/**
+ * Passa a relatar os erros que escapam do React: exceções soltas, promessas rejeitadas e arquivos
+ * do jogo que não carregaram (script/CSS). Instalado antes do primeiro desenho, então pega também
+ * as falhas antes do `app_ready` (no PostHog elas esperam numa fila em memória e só saem se a
+ * coleta for liberada).
+ */
 export function installErrorReporting() {
-  if (!native()) return;
-  void Telemetry.setContext({ key: "idioma", value: lang() }).catch(() => {});
+  if (native())
+    void Telemetry.setContext({ key: "idioma", value: lang() }).catch(() => {});
   window.addEventListener("error", (event) =>
-    reportError(event.error ?? event.message),
+    reportError(event.error ?? event.message, "window_error"),
   );
   window.addEventListener("unhandledrejection", (event) =>
-    reportError(event.reason),
+    reportError(event.reason, "unhandled_rejection"),
+  );
+  window.addEventListener(
+    "error",
+    (event) => {
+      const el = event.target;
+      if (!(el instanceof HTMLScriptElement || el instanceof HTMLLinkElement))
+        return;
+      const url = el instanceof HTMLScriptElement ? el.src : el.href;
+      // Só os arquivos do próprio jogo: script de fora (Google, portal) bloqueado por extensão ou
+      // rede seria ruído, não defeito do jogo.
+      if (!url.startsWith(location.origin + "/")) return;
+      // Só no PostHog: o Crashlytics nunca recebeu falha de recurso.
+      posthogError(
+        Object.assign(new Error(url.replace(/[?#].*$/, "")), {
+          name: "ResourceLoadError",
+        }),
+        "resource",
+      );
+    },
+    true,
   );
 }

@@ -274,6 +274,8 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webp,woff2}"],
+        // SDK do PostHog: só quem tem a coleta liberada baixa (sob demanda), não todo visitante.
+        globIgnores: ["**/posthogSdk-*.js"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         // /__/auth/* é o login do Google pelo proxy do Firebase (deploy/caddy/jogo.caddy): o
         // service worker não pode responder com o index.html no lugar dele.

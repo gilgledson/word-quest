@@ -30,7 +30,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error("Erro de renderização", error, info.componentStack);
-    reportError(error);
+    reportError(error, "render");
   }
   render() {
     if (!this.state.failed) return this.props.children;
