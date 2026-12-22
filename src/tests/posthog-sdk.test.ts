@@ -93,4 +93,68 @@ describe("SDK real do PostHog com rede simulada", () => {
         /^eu(-assets)?\.i\.posthog\.com$/,
       );
   }, 10_000);
+
+  it("URL, referrer, propriedades internas, identidade e erro saem sem dado sensível", async () => {
+    requests.length = 0;
+    localStorage.clear();
+    // Página com caminho, código de sala, token e e-mail na URL; referrer com campanha e e-mail.
+    history.pushState(
+      {},
+      "",
+      "/sala/QWERT?token=segredoSegredo123456789012&email=ana%40exemplo.com#frag",
+    );
+    Object.defineProperty(document, "referrer", {
+      configurable: true,
+      get: () =>
+        "https://anuncio.exemplo.net/caminho?utm_source=fb&email=ana@exemplo.com",
+    });
+    const { startPosthogClient } =
+      await import("../services/analytics/posthogSdk");
+    const config = readPosthogConfig({
+      VITE_POSTHOG_ENABLED: "1",
+      VITE_POSTHOG_PROJECT_TOKEN: "phc_" + "u".repeat(40),
+      VITE_POSTHOG_COLLECTION_RULE: "notice",
+      VITE_POSTHOG_ERROR_TRACKING_ENABLED: "1",
+    } as ImportMetaEnv);
+    const client = await startPosthogClient(config, {
+      platform: "web",
+      buildVersion: "teste",
+      native: false,
+      lang: () => "pt",
+      appVersion: async () => undefined,
+      accountUid: () => "uidOriginalDoFirebase123",
+      onAccountChange: () => {},
+      setFlagSource: () => {},
+    });
+    client!.capture("duel_end", { result: "win" });
+    const dirty = new Error(
+      "falhou para ana@exemplo.com com token segredoSegredo123456789012",
+    );
+    dirty.stack = `Error: x\n    at f (https://wordquest.com.br/assets/a.js?token=segredoSegredo123456789012:1:2)`;
+    client!.captureException(dirty, { source: "caught" });
+    await new Promise((r) => setTimeout(r, 4000));
+    const bodies = requests.filter((r) => r.body.startsWith("{"));
+    const events = bodies.flatMap(
+      (r) => (JSON.parse(r.body) as { batch: { event: string }[] }).batch,
+    );
+    expect(events.map((e) => e.event)).toEqual(
+      expect.arrayContaining(["$identify", "duel_end", "$exception"]),
+    );
+    const all = bodies.map((r) => r.body).join("\n");
+    for (const leaked of [
+      "ana@exemplo.com",
+      "ana%40exemplo.com",
+      "segredoSegredo",
+      "QWERT",
+      "/sala",
+      "utm_source=fb",
+      '"utm_source":"fb"',
+      "/caminho",
+      "uidOriginalDoFirebase123",
+    ])
+      expect(all, leaked).not.toContain(leaked);
+    // O pseudônimo é o que identifica a conta.
+    expect(all).toMatch(/"p_[0-9a-f]{32}"/);
+    history.pushState({}, "", "/");
+  }, 10_000);
 });

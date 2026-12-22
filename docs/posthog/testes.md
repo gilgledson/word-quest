@@ -8,6 +8,16 @@
 | `src/tests/posthog-sdk.test.ts`                  | o **SDK real** (`posthog-js` 1.467.6) com a rede simulada: não cria `<script>`, só fala com hosts da EU, não pede `/flags`, nem `.js`; os eventos do jogo e o `$exception` chegam no lote, sem `$pageview`/`$autocapture`                                                                                                                                                                                                    |
 | `src/tests/telemetry.test.ts`, `clarity.test.ts` | o comportamento antigo do GA4 e do Clarity continua igual                                                                                                                                                                                                                                                                                                                                                                    |
 
+Também:
+
+- `posthog-sdk.test.ts`, 2º caso: com o SDK real, URL com sala/token/e-mail, referrer com campanha, conta com
+  uid original e erro com e-mail/token: nada disso aparece em nenhum byte enviado (só origem e pseudônimo).
+- `posthog.test.ts`: nada retroativo (regra indefinida, `opt_in` com aceite tardio, recusa durante o
+  carregamento).
+- `playgama-eventos.test.ts`: com as variáveis do PostHog no build, a Playgama manda o mesmo funil ao Bridge,
+  o PostHog fica `sealed_portal` sem fila e os ouvintes de erro da web nem são instalados.
+- `posthog-paineis.test.ts`: os painéis só usam eventos e propriedades enviados.
+
 ## Ponta a ponta (Playwright, com a rede simulada)
 
 `e2e-responsivo/posthog.spec.ts` (17 casos) só roda com `POSTHOG_E2E=1` e com os pacotes gerados com um

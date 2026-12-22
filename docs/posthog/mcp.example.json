@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "posthog": {
+      "type": "http",
+      "url": "https://mcp.posthog.com/mcp?readonly=true&features=product_analytics,insights,sql,events,error_tracking,dashboards,flags,experiments,surveys,docs&project_id=ID_DO_PROJETO",
+      "headers": {
+        "x-posthog-read-only": "true"
+      }
+    }
+  }
+}

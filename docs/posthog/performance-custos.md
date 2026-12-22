@@ -26,8 +26,10 @@ Leitura:
   `app_ready`** e só quando a coleta está liberada. Fica fora do pré-cache do service worker. Com o
   PostHog desligado, nunca é baixado.
 - **Portais fechados** (Playgama, GamePix, Y8): sem o arquivo do SDK; o pacote cresce só a fachada inerte.
-- ES2021 (Chrome 90 / Safari 14.1): ok em todos, menos na Playgama, que já falhava antes por causa do
-  `playgama-bridge.js` do próprio portal (não é desta mudança).
+- ES2021 (Chrome 90 / Safari 14.1): ok em todos os arquivos nossos. Na Playgama, o `playgama-bridge.js`
+  (SDK do portal, pacote `@playgama/bridge`) usa campos de classe (ES2022) e já falhava antes desta
+  mudança. `npm run check:browsers:portais` confere esse arquivo em ES2022 e o resto em ES2021, sem
+  esconder outras falhas.
 - Opções que pesariam e estão desligadas: autocapture, pageview, heatmaps, dead clicks, web vitals,
   gravação, pesquisas, toolbar. O SDK não baixa script nenhum (`disable_external_dependency_loading`);
   faz um pedido de configuração (JSON) em `eu-assets.i.posthog.com` e manda os eventos em lote para

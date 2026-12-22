@@ -9,6 +9,7 @@
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { providerAllowed } from "./analytics/privacy";
+import { isSealedPortal } from "./platform";
 import {
   markPosthogReady,
   posthogCapture,
@@ -285,6 +286,9 @@ export function reportError(error: unknown, source = "caught") {
 export function installErrorReporting() {
   if (native())
     void Telemetry.setContext({ key: "idioma", value: lang() }).catch(() => {});
+  // Portal fechado (Playgama, GamePix, Y8): nenhum destino de erro existe; nem escuta, para não
+  // disputar nada com o SDK do portal.
+  else if (isSealedPortal()) return;
   window.addEventListener("error", (event) =>
     reportError(event.error ?? event.message, "window_error"),
   );

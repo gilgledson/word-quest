@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { playgamaEvents } from "../services/playgamaEvents";
-import { track } from "../services/telemetry";
+import { installErrorReporting, track } from "../services/telemetry";
+import {
+  posthogState,
+  resetPosthogForTests,
+  startPosthog,
+} from "../services/analytics/posthog";
 import {
   enterMatch,
   noteScreen,
@@ -154,5 +159,34 @@ describe("eventos na telemetria da Playgama", () => {
     vi.stubEnv("VITE_PLATFORM", "");
     track("tutorial_complete");
     expect(send).not.toHaveBeenCalled();
+  });
+});
+
+describe("Playgama com o PostHog configurado no build", () => {
+  afterEach(() => resetPosthogForTests());
+
+  it("o Bridge recebe o funil igual; o PostHog fica desligado e sem fila", async () => {
+    vi.stubEnv("VITE_POSTHOG_ENABLED", "1");
+    vi.stubEnv("VITE_POSTHOG_PROJECT_TOKEN", "phc_" + "t".repeat(40));
+    vi.stubEnv("VITE_POSTHOG_COLLECTION_RULE", "notice");
+    vi.stubEnv("VITE_POSTHOG_PLATFORMS", "android,web,playgama");
+    await startPosthog();
+    track("level_start", { level_number: 1, attempt: 1, tutorial: true });
+    expect(sent()).toEqual(["tutorial_step", "level_started"]);
+    expect(posthogState()).toMatchObject({
+      state: "off",
+      reason: "sealed_portal",
+      queued: 0,
+    });
+  });
+
+  it("não instala os ouvintes de erro da web", () => {
+    const add = vi.spyOn(window, "addEventListener");
+    installErrorReporting();
+    expect(add.mock.calls.map(([type]) => type)).not.toContain("error");
+    expect(add.mock.calls.map(([type]) => type)).not.toContain(
+      "unhandledrejection",
+    );
+    add.mockRestore();
   });
 });

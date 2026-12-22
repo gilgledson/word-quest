@@ -1,9 +1,30 @@
-# Painéis (dashboards) sugeridos
+# Painéis (dashboards)
 
-Criar à mão no PostHog depois da ativação, ou pedir a um agente pelo MCP (com escrita liberada só para
-isso). Nenhum painel foi criado: o projeto ainda não existe.
+Os 6 painéis pedidos estão definidos em [paineis.json](paineis.json), como consultas nos formatos que a
+documentação do endpoint `/query/` mostra (FunnelsQuery, RetentionQuery, HogQLQuery):
 
-Filtro padrão de todos: `platform` (Android × web × portais), `build_version`, `language`, `layout_category`.
+| Painel                         | Consultas                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------- |
+| 1. Funil do tutorial           | funil de 6 passos (30 min), o mesmo por plataforma, mediana de segundos até cada marco |
+| 2. Retenção D1 e D7            | retenção diária (8 dias), D1 e D7 por dia de entrada                                   |
+| 3. Primeira e segunda partidas | 1ª jogada → 2ª partida (1 dia), resultado da 1ª, desistências por motivo               |
+| 4. Erros por versão            | erros e sessões por pacote, taxa de sessões com erro, erros mais comuns                |
+| 5. Conversão por layout        | abertura → 2ª partida por `layout_category`, pessoas e abandono por layout             |
+| 6. Plataformas autorizadas     | abertura → 2ª partida por `platform`, resumo por plataforma                            |
+
+- `node scripts/posthog-paineis.mjs` confere o arquivo; com `--rodar` executa cada consulta, só leitura
+  (ver mcp.md).
+- O teste `src/tests/posthog-paineis.test.ts` garante que os painéis só usam eventos e propriedades que o
+  jogo manda de fato.
+- **Ainda não validadas num projeto real** (não existe). Na primeira execução, corrigir o que o PostHog
+  recusar. Depois, com OK do dono, salvar como dashboards pela interface ou pelo MCP (conexão com escrita
+  só para isso).
+- A API REST de criar dashboards não foi conferida na documentação (as páginas não abriram), por isso não
+  há script que cria painéis.
+
+Filtros úteis em todos: `platform`, `build_version`, `language`, `layout_category`.
+
+Notas por painel:
 
 ## 1. Primeira experiência (o mais importante para o D1)
 

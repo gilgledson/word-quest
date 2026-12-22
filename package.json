@@ -18,6 +18,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "lint": "oxlint",
     "check:browsers": "es-check es2021 \"dist/**/*.js\" --module",
+    "check:browsers:portais": "es-check es2021 \"dist-crazygames/**/*.js\" \"dist-gamepix/**/*.js\" --module && es-check es2021 \"dist-playgama/**/*.js\" --module --not dist-playgama/playgama-bridge.js && es-check es2022 dist-playgama/playgama-bridge.js",
     "format:check": "prettier --check src e2e e2e-responsivo playwright.config.ts playwright.responsivo.config.ts scripts/*.mjs scripts/lib",
     "test:e2e": "playwright test",
     "build:responsivo": "npm run build && npm run build:playgama && npm run build:gamepix && npm run build:crazygames",

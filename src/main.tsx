@@ -444,6 +444,9 @@ function App() {
 // O idioma da sessão vale desde a primeira tela (e o `<html lang>` acompanha).
 setLang(lang());
 installErrorReporting();
+// PostHog: se a abertura travar ou quebrar antes do app_ready, liga mesmo assim aos 15 s (mesma
+// decisão de privacidade), para os erros da abertura não ficarem só na fila em memória.
+window.setTimeout(() => void startPosthog(posthogHost()), 15_000);
 trackLanguage();
 // Economia: cada ganho e gasto de moedas, com a origem, e a faixa do saldo (services/coinFlow).
 watchCoins(usePlayer);

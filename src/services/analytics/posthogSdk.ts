@@ -35,18 +35,16 @@ function sdkEventAllowed(event: string, config: PosthogConfig) {
   return false;
 }
 
-/** Endereço da página só com a origem: o caminho pode ter código de sala ou chave de partida. */
-const URL_KEYS = [
-  "$current_url",
-  "$referrer",
-  "$initial_referrer",
-  "$initial_current_url",
-  "$session_entry_url",
-  "$session_entry_referrer",
-];
-const PATH_KEYS = ["$pathname", "$initial_pathname", "$session_entry_pathname"];
-function originOnly(value: unknown) {
-  if (typeof value !== "string" || !/^https?:\/\//.test(value)) return value;
+/**
+ * Varredura de toda propriedade que o SDK põe sozinho (`$current_url`, `$referrer`, `$initial_*`,
+ * `$session_entry_*`, `$set`/`$set_once` do identify…), e não só de uma lista fixa:
+ * - endereço (qualquer valor http/https) vira só a origem: o caminho e a query podem ter código de
+ *   sala, chave de partida, e-mail ou parâmetro de campanha;
+ * - `*pathname*` some;
+ * - e-mail em qualquer texto vira `[email]`.
+ */
+const EMAIL_ANY = /[^\s@"']+@[^\s@"']+\.[^\s@"']+/g;
+function originOnly(value: string) {
   try {
     return new URL(value).origin;
   } catch {
@@ -55,8 +53,16 @@ function originOnly(value: unknown) {
 }
 function cleanUrls(props: Properties | undefined) {
   if (!props) return;
-  for (const k of URL_KEYS) if (k in props) props[k] = originOnly(props[k]);
-  for (const k of PATH_KEYS) delete props[k];
+  for (const [k, v] of Object.entries(props)) {
+    if (/pathname/i.test(k)) {
+      delete props[k];
+      continue;
+    }
+    if (typeof v !== "string") continue;
+    if (/^https?:\/\//i.test(v)) props[k] = originOnly(v);
+    else if (EMAIL_ANY.test(v)) props[k] = v.replace(EMAIL_ANY, "[email]");
+    EMAIL_ANY.lastIndex = 0;
+  }
 }
 const noQuery = (v: unknown) =>
   typeof v === "string" ? v.replace(/[?#].*$/, "") : v;
@@ -66,6 +72,7 @@ function cleanException(props: Properties) {
   if (!Array.isArray(list)) return;
   for (const item of list as Record<string, unknown>[]) {
     if (typeof item.value === "string") item.value = scrubText(item.value, 200);
+    if (typeof item.type === "string") item.type = scrubText(item.type, 80);
     const frames = (item.stacktrace as { frames?: Record<string, unknown>[] })
       ?.frames;
     for (const f of frames ?? []) {
@@ -81,7 +88,12 @@ export function beforeSend(config: PosthogConfig) {
     cleanUrls(cr.properties);
     cleanUrls(cr.$set);
     cleanUrls(cr.$set_once);
-    if (cr.event === "$exception") cleanException(cr.properties);
+    if (cr.event === "$exception") {
+      cleanException(cr.properties);
+      for (const [k, v] of Object.entries(cr.properties))
+        if (k.startsWith("$exception_") && typeof v === "string")
+          cr.properties[k] = scrubText(v, 200);
+    }
     return cr;
   };
 }

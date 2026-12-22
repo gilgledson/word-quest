@@ -1,0 +1,324 @@
+{
+  "_leia": "Painéis do PostHog (docs/posthog/paineis.md). Cada consulta usa os tipos documentados do endpoint /api/projects/:id/query/ (FunnelsQuery, RetentionQuery, HogQLQuery). Rodar só leitura: node scripts/posthog-paineis.mjs --rodar. Criar os painéis salvos no PostHog: com OK do dono, pela interface ou pelo MCP.",
+  "paineis": [
+    {
+      "nome": "1. Funil do tutorial",
+      "consultas": [
+        {
+          "nome": "Tutorial passo a passo (30 min)",
+          "query": {
+            "kind": "FunnelsQuery",
+            "series": [
+              {
+                "kind": "EventsNode",
+                "event": "app_ready"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "level_start",
+                "properties": [
+                  {
+                    "key": "tutorial",
+                    "value": [true],
+                    "operator": "exact",
+                    "type": "event"
+                  }
+                ]
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_clue_viewed"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_letter"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_word_done"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_complete"
+              }
+            ],
+            "dateRange": {
+              "date_from": "-14d"
+            },
+            "funnelsFilter": {
+              "funnelWindowInterval": 30,
+              "funnelWindowIntervalUnit": "minute",
+              "funnelOrderType": "ordered"
+            }
+          }
+        },
+        {
+          "nome": "Tutorial por plataforma",
+          "query": {
+            "kind": "FunnelsQuery",
+            "series": [
+              {
+                "kind": "EventsNode",
+                "event": "app_ready"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "level_start",
+                "properties": [
+                  {
+                    "key": "tutorial",
+                    "value": [true],
+                    "operator": "exact",
+                    "type": "event"
+                  }
+                ]
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_clue_viewed"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_letter"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_word_done"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_complete"
+              }
+            ],
+            "dateRange": {
+              "date_from": "-14d"
+            },
+            "funnelsFilter": {
+              "funnelWindowInterval": 30,
+              "funnelWindowIntervalUnit": "minute",
+              "funnelOrderType": "ordered"
+            },
+            "breakdownFilter": {
+              "breakdown": "platform",
+              "breakdown_type": "event"
+            }
+          }
+        },
+        {
+          "nome": "Mediana de segundos até cada marco",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "SELECT event, quantile(0.5)(toFloat(properties.ms_since_ready)) / 1000 AS mediana_s, count() AS n FROM events WHERE event IN ('first_autostart','tutorial_clue_viewed','tutorial_letter','tutorial_word_done','tutorial_complete','first_rival_turn','first_duel_end') AND timestamp > now() - INTERVAL 14 DAY GROUP BY event ORDER BY mediana_s"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "2. Retenção D1 e D7",
+      "consultas": [
+        {
+          "nome": "Retenção diária (primeira abertura → nova abertura)",
+          "query": {
+            "kind": "RetentionQuery",
+            "dateRange": {
+              "date_from": "-30d"
+            },
+            "retentionFilter": {
+              "period": "Day",
+              "totalIntervals": 8,
+              "retentionType": "retention_first_time",
+              "targetEntity": {
+                "id": "app_ready",
+                "type": "events"
+              },
+              "returningEntity": {
+                "id": "app_ready",
+                "type": "events"
+              }
+            }
+          }
+        },
+        {
+          "nome": "D1 e D7 por dia de entrada",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "WITH primeiro AS (SELECT person_id, min(toDate(timestamp)) AS dia FROM events WHERE event = 'app_ready' GROUP BY person_id), volta AS (SELECT DISTINCT person_id, toDate(timestamp) AS dia FROM events WHERE event = 'app_ready') SELECT p.dia AS entrada, count() AS novos, round(100 * countIf(v1.person_id IS NOT NULL) / count(), 1) AS d1_pct, round(100 * countIf(v7.person_id IS NOT NULL) / count(), 1) AS d7_pct FROM primeiro p LEFT JOIN volta v1 ON v1.person_id = p.person_id AND v1.dia = p.dia + 1 LEFT JOIN volta v7 ON v7.person_id = p.person_id AND v7.dia = p.dia + 7 WHERE p.dia >= today() - 30 GROUP BY entrada ORDER BY entrada"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "3. Primeira e segunda partidas",
+      "consultas": [
+        {
+          "nome": "1ª jogada → 2ª partida (1 dia)",
+          "query": {
+            "kind": "FunnelsQuery",
+            "series": [
+              {
+                "kind": "EventsNode",
+                "event": "first_move"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "first_rival_turn"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "first_duel_end"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "second_duel_started"
+              }
+            ],
+            "dateRange": {
+              "date_from": "-14d"
+            },
+            "funnelsFilter": {
+              "funnelWindowInterval": 1,
+              "funnelWindowIntervalUnit": "day",
+              "funnelOrderType": "ordered"
+            }
+          }
+        },
+        {
+          "nome": "Resultado da 1ª partida",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "SELECT properties.result AS resultado, count() AS n FROM events WHERE event = 'first_duel_end' AND timestamp > now() - INTERVAL 14 DAY GROUP BY resultado ORDER BY n DESC"
+          }
+        },
+        {
+          "nome": "Desistências da 1ª partida por motivo",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "SELECT event, properties.reason AS motivo, count() AS n FROM events WHERE event IN ('first_duel_quit','match_abandon') AND timestamp > now() - INTERVAL 14 DAY GROUP BY event, motivo ORDER BY n DESC"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "4. Erros por versão",
+      "consultas": [
+        {
+          "nome": "Erros e sessões afetadas por pacote",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "SELECT properties.build_version AS pacote, count() AS erros, uniq($session_id) AS sessoes_com_erro FROM events WHERE event = '$exception' AND timestamp > now() - INTERVAL 14 DAY GROUP BY pacote ORDER BY erros DESC LIMIT 50"
+          }
+        },
+        {
+          "nome": "Taxa de sessões com erro por pacote",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "SELECT properties.build_version AS pacote, uniqIf($session_id, event = 'app_ready') AS sessoes, round(100 * uniqIf($session_id, event = '$exception') / greatest(uniqIf($session_id, event = 'app_ready'), 1), 2) AS pct_com_erro FROM events WHERE event IN ('app_ready','$exception') AND timestamp > now() - INTERVAL 14 DAY GROUP BY pacote HAVING sessoes >= 20 ORDER BY pct_com_erro DESC"
+          }
+        },
+        {
+          "nome": "Erros mais comuns por origem",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "SELECT properties.source AS origem, properties.$exception_list[1].type AS tipo, properties.$exception_list[1].value AS mensagem, count() AS n FROM events WHERE event = '$exception' AND timestamp > now() - INTERVAL 7 DAY GROUP BY origem, tipo, mensagem ORDER BY n DESC LIMIT 30"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "5. Conversão por categoria de layout",
+      "consultas": [
+        {
+          "nome": "Abertura → 2ª partida por layout",
+          "query": {
+            "kind": "FunnelsQuery",
+            "series": [
+              {
+                "kind": "EventsNode",
+                "event": "app_ready"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_complete"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "first_duel_end"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "second_duel_started"
+              }
+            ],
+            "dateRange": {
+              "date_from": "-14d"
+            },
+            "funnelsFilter": {
+              "funnelWindowInterval": 1,
+              "funnelWindowIntervalUnit": "day",
+              "funnelOrderType": "ordered"
+            },
+            "breakdownFilter": {
+              "breakdown": "layout_category",
+              "breakdown_type": "event"
+            }
+          }
+        },
+        {
+          "nome": "Jogadores e abandono por layout",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "SELECT properties.layout_category AS layout, uniq(person_id) AS pessoas, countIf(event = 'duel_start') AS partidas, round(100 * countIf(event = 'match_abandon') / greatest(countIf(event = 'duel_start'), 1), 1) AS abandono_pct FROM events WHERE event IN ('app_ready','duel_start','match_abandon') AND timestamp > now() - INTERVAL 14 DAY GROUP BY layout ORDER BY pessoas DESC"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "6. Plataformas autorizadas",
+      "consultas": [
+        {
+          "nome": "Abertura → 2ª partida por plataforma",
+          "query": {
+            "kind": "FunnelsQuery",
+            "series": [
+              {
+                "kind": "EventsNode",
+                "event": "app_ready"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "tutorial_complete"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "first_duel_end"
+              },
+              {
+                "kind": "EventsNode",
+                "event": "second_duel_started"
+              }
+            ],
+            "dateRange": {
+              "date_from": "-14d"
+            },
+            "funnelsFilter": {
+              "funnelWindowInterval": 1,
+              "funnelWindowIntervalUnit": "day",
+              "funnelOrderType": "ordered"
+            },
+            "breakdownFilter": {
+              "breakdown": "platform",
+              "breakdown_type": "event"
+            }
+          }
+        },
+        {
+          "nome": "Resumo por plataforma",
+          "query": {
+            "kind": "HogQLQuery",
+            "query": "SELECT properties.platform AS plataforma, uniq(person_id) AS pessoas, uniq($session_id) AS sessoes, countIf(event = 'tutorial_complete') AS tutoriais, countIf(event = 'duel_end') AS partidas, round(quantile(0.5)(toFloat(properties.load_ms)) / 1000, 1) AS carga_mediana_s FROM events WHERE event IN ('app_ready','tutorial_complete','duel_end') AND timestamp > now() - INTERVAL 14 DAY GROUP BY plataforma ORDER BY pessoas DESC"
+          }
+        }
+      ]
+    }
+  ]
+}

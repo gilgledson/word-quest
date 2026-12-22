@@ -373,6 +373,54 @@ describe("PostHog: dados sensíveis", () => {
   });
 });
 
+describe("PostHog: nada retroativo sem regra válida", () => {
+  it("opt_in: o que aconteceu antes do aceite nunca é enviado", async () => {
+    allowCollection();
+    vi.stubEnv("VITE_POSTHOG_COLLECTION_RULE", "opt_in");
+    const f = fakeClient();
+    setPosthogLoaderForTests(async () => f.client);
+    track("level_start", { attempt: 1 });
+    await startPosthog();
+    expect(posthogState()).toMatchObject({ state: "off", queued: 0 });
+    track("duel_start", {});
+    setAnalyticsConsent("granted");
+    await vi.waitFor(() => expect(posthogState().state).toBe("on"));
+    track("duel_end", { result: "win" });
+    expect(f.sent.map((e) => e.name)).toEqual(["duel_end"]);
+  });
+
+  it("regra indefinida: a fila da abertura é jogada fora", async () => {
+    allowCollection();
+    vi.stubEnv("VITE_POSTHOG_COLLECTION_RULE", "");
+    const f = fakeClient();
+    setPosthogLoaderForTests(async () => f.client);
+    track("level_start", { attempt: 1 });
+    await startPosthog();
+    expect(posthogState()).toMatchObject({
+      state: "off",
+      reason: "collection_rule_undefined",
+      queued: 0,
+    });
+    expect(f.sent).toEqual([]);
+  });
+
+  it("recusa no meio da sessão: para na hora e não manda a fila", async () => {
+    allowCollection();
+    const f = fakeClient();
+    let release!: () => void;
+    setPosthogLoaderForTests(
+      () => new Promise((r) => (release = () => r(f.client))),
+    );
+    const started = startPosthog();
+    track("duel_start", {});
+    setAnalyticsConsent("denied");
+    release();
+    await started;
+    expect(f.sent).toEqual([]);
+    expect(posthogState().state).toBe("off");
+  });
+});
+
 describe("PostHog: falhas de carregamento", () => {
   it("arquivo do próprio jogo que não carregou vira erro; script de fora não", async () => {
     allowCollection();

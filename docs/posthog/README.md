@@ -113,7 +113,12 @@ O SDK descarta em silêncio eventos de navegadores com cara de robô (`HeadlessC
 - O que nunca sai do aparelho: senha, token, e-mail, uid original, nome de jogador/sala, texto digitado
   (temas, palavras livres, mensagens), dinheiro/pagamento. Lista permitida de propriedades em `allowlist.ts`;
   textos passam por `scrubText` (tira e-mail, sequências longas tipo token/código, query de URL).
-- URLs: `$current_url`/referrers vão só com a origem; `$pathname` é removido (pode ter código de sala).
+- URLs e propriedades internas do SDK: o `before_send` varre **todas** as propriedades do evento e do
+  `$set`/`$set_once` (não uma lista fixa): todo endereço http(s) vira só a origem (`$current_url`,
+  `$referrer`, `$initial_*`, `$session_entry_*`…), todo `*pathname*` some e e-mail em qualquer texto vira
+  `[email]`. Erros: mensagem, tipo e campos `$exception_*` passam por `scrubText`; arquivos da pilha sem
+  query. Testado com o SDK real (`posthog-sdk.test.ts`): URL com sala, token e e-mail, referrer com
+  campanha, uid original e erro com e-mail/token não aparecem em nenhum byte enviado.
 - Recomendação no painel do projeto: **Discard client IP data** ligado e retenção mínima necessária.
 
 ## 4. Identidade
@@ -133,7 +138,7 @@ O SDK descarta em silêncio eventos de navegadores com cara de robô (`HeadlessC
 
 - Exceções soltas, promessas rejeitadas, erros de renderização (`ErrorBoundary`), arquivos do próprio jogo que
   não carregaram (script/CSS da mesma origem) e erros pegos pelo jogo (`reportError`).
-- Antes do `app_ready` ficam numa fila em memória (até 100 itens) e só saem se a coleta for liberada.
+- Antes do `app_ready` ficam na fila em memória (ver §5.1) e só saem se a coleta for liberada.
 - Limite: o mesmo erro (origem + mensagem) uma vez por sessão; no máximo 20 por sessão.
 - Mensagem e pilha limpas; arquivos da pilha sem query string.
 - Falhas esperadas do jogo (sem moedas, palavra errada, sem rede no duelo, anúncio indisponível) continuam
@@ -142,6 +147,30 @@ O SDK descarta em silêncio eventos de navegadores com cara de robô (`HeadlessC
 - Source maps (para ver a pilha legível): `@posthog/rollup-plugin` no `vite.config.ts`, rodando só no CI com
   `POSTHOG_PERSONAL_API_KEY` (escopo error tracking: escrita) e `POSTHOG_PROJECT_ID` como segredos, com
   `deleteAfterUpload: true` e `failOnError: false`. **Não instalado** (pacote novo; precisa de OK).
+
+### 5.1 Fila antes do SDK e o que nunca é enviado
+
+- Tudo que acontece antes de o SDK chegar (eventos e erros da abertura) fica numa **fila em memória**,
+  até 100 itens (os mais antigos saem primeiro), com a hora real de cada um.
+- O SDK inicia no `app_ready`; se a abertura travar ou quebrar, inicia aos **15 s** mesmo assim (mesma
+  decisão de privacidade), para os erros da abertura não se perderem.
+- **Limitação aceita:** a fila não é gravada no aparelho. Uma sessão que termina antes do SDK carregar
+  (fechou o app nos primeiros segundos, abertura que quebra e o jogador sai antes de 15 s, sem rede para
+  baixar o SDK) **não chega ao PostHog**. Gravar a fila em disco para mandar na próxima abertura seria
+  envio atrasado de dados de uma sessão anterior; ficou de fora de propósito. O GA4 e o Crashlytics
+  continuam cobrindo essas sessões no Android.
+- **Nada retroativo sem regra válida** (testado em `posthog.test.ts`):
+  - regra indefinida, plataforma fora da lista, portal fechado ou chave remota desligada → a fila é
+    jogada fora e nada mais entra nela;
+  - `opt_in` sem aceite → a fila é jogada fora; se o jogador aceitar depois, só o que acontecer **dali em
+    diante** é enviado;
+  - recusa no meio da sessão (inclusive enquanto o SDK carrega) → para na hora, `opt_out` no SDK, fila
+    descartada;
+  - `notice` → a fila da abertura é enviada, porque a regra já valia desde o início da sessão.
+- Marcos "uma vez por sessão" que aconteceram antes de um aceite tardio não se repetem depois dele (o funil
+  desse jogador começa no aceite).
+- Na partida de reserva dos 15 s, a chave remota `flags.posthog` pode ainda não ter chegado; nesse caso
+  vale o padrão do build.
 
 ## 6. Ativação gradual em produção (cada passo com OK do dono)
 
@@ -168,7 +197,35 @@ abertura), ou um build sem `VITE_POSTHOG_ENABLED`.
   robôs do SDK, parte não (OnePlus8Pro sem cidade etc.) — descontar como no GA4.
 - Erros de sessões que nunca liberam a coleta são perdidos (por desenho).
 - Sem source maps, a pilha dos erros vem minificada.
+- `check:browsers` só confere o site (`dist`). Os portais ganharam `npm run check:browsers:portais`. O
+  `playgama-bridge.js` (SDK da Playgama, do pacote `@playgama/bridge`) usa sintaxe ES2022 (campos de
+  classe) e **já falhava** no ES2021 antes desta mudança. A checagem nova confere esse arquivo à parte em
+  ES2022 e todo o resto em ES2021; um arquivo nosso fora do padrão continua falhando (testado plantando
+  um arquivo ES2022 no pacote).
 - O SDK busca a configuração do projeto (JSON) em `eu-assets.i.posthog.com` a cada abertura: é uma requisição
   a mais (não é script).
 - Replay em WebView do Capacitor não é documentado pelo PostHog; o piloto ficaria só na web.
 - A GA4 e o PostHog contam usuários de forma diferente (ver paineis.md); não comparar números absolutos.
+
+## 8. Outros destinos na mesma camada (GameAnalytics)
+
+O GameAnalytics está sendo preparado na branch `claude/gameanalytics-79730a`, que ainda não tem commits.
+Para os dois não duplicarem lógica, o combinado é:
+
+- **Um só `track()`** (`telemetry.ts`): o GameAnalytics entra como mais uma linha, como o PostHog
+  (`gameAnalyticsCapture(name, eventParams)`), recebendo os números como números.
+- **Uma só camada de privacidade** (`analytics/privacy.ts`): `providerAllowed("gameanalytics")` já existe
+  (hoje: desligado em Playgama, GamePix e Y8). A regra de coleta e o consentimento (`analyticsConsent`,
+  `onConsentChange`) devem valer para ele também; estender ali, não criar outra regra.
+- **Mesmo contexto** (`analytics/layout.ts`, `analyticsContext.ts`): `layoutCategory`, `gameModeOf`,
+  `worldOf`, `analyticsPlatform()` (as dimensões 01 plataforma e 02 layout do GameAnalytics saem daqui).
+- **Mesmos marcos**: `game/funnel.ts` (uma vez por jogador) e `ONCE_PER_SESSION`; nada de guardas novas
+  para o mesmo evento.
+- **Identidade**: nenhum ID de conta para o GameAnalytics sem necessidade; se precisar, o mesmo pseudônimo
+  `pseudonymOf()` (`identity.ts`), nunca o uid.
+- **Carga**: SDK por `import()` depois do `app_ready`, e o chunk dinâmico **não importa módulos do jogo**
+  (receber o que precisa como parâmetro, como o `posthogHost.ts`), senão o empacotador cria um chunk
+  compartilhado e a carga inicial cresce (~11 KB medidos aqui).
+- **Versão real nos portais**: já feita aqui (commit "Versão real nos builds…"), item 11 do diagnóstico
+  do GameAnalytics.
+- Ordem sugerida: o GameAnalytics parte desta branch (ou do `main` depois do merge deste PR).
