@@ -2355,7 +2355,8 @@ export function Duel({
           nudgeCell={assistCell}
           assistCells={assistWordCells}
           boardFrame={board ? boardArt(board) : undefined}
-          clueMax={wide ? 24 : undefined}
+          // Casas grandes (tablet em pé): a pista cresce com elas, em vez de parar em 15px.
+          clueMax={wide || grid.cell >= 75 ? 24 : undefined}
           puzzle={puzzle}
           engine={engine}
           session={session}

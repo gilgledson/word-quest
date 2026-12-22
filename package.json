@@ -18,8 +18,14 @@
     "preview": "vite preview --host 0.0.0.0",
     "lint": "oxlint",
     "check:browsers": "es-check es2021 \"dist/**/*.js\" --module",
-    "format:check": "prettier --check src e2e playwright.config.ts scripts/*.mjs scripts/lib",
-    "test:e2e": "playwright test"
+    "format:check": "prettier --check src e2e e2e-responsivo playwright.config.ts playwright.responsivo.config.ts scripts/*.mjs scripts/lib",
+    "test:e2e": "playwright test",
+    "build:responsivo": "npm run build && npm run build:playgama && npm run build:gamepix && npm run build:crazygames",
+    "test:responsivo": "playwright test -c playwright.responsivo.config.ts --project=layout",
+    "test:visual": "node scripts/visual-docker.mjs",
+    "test:visual:atualizar": "node scripts/visual-docker.mjs --update-snapshots=changed",
+    "report:responsivo": "playwright show-report playwright-report/responsivo",
+    "report:visual": "playwright show-report playwright-report/visual"
   },
   "dependencies": {
     "@capacitor-community/admob": "8.3.0",

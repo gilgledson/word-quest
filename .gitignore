@@ -10,6 +10,7 @@ wordquest-gamemonetize.zip
 coverage/
 test-results/
 playwright-report/
+blob-report/
 .DS_Store
 *.tsbuildinfo
 
