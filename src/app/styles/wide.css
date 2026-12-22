@@ -6207,3 +6207,39 @@ body:has(.app-wide.app-playing) {
     word-break: normal;
   }
 }
+/* Telas que não rolavam no palco (vistas nos tamanhos da CrazyGames, 22/12/2026): a página fica na
+   altura da tela, então quem rola é a lista. Na Loja, só os 8 primeiros avatares, molduras e
+   tabuleiros ficavam ao alcance. */
+@media (max-height: 540px) {
+  .app.app-sidenav > main > .shop-scroll,
+  .app.app-sidenav > main > .tema-ia-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    padding-bottom: 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  /* Sem o cartão Moedas grátis (a dica já não aparece nesta faixa), os itens usam a largura toda. */
+  .app.app-sidenav > main > .shop-scroll:not(:has(> .shop-video)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app.app-sidenav > main > .tema-ia-scroll > .tema-ia-form {
+    align-self: center;
+  }
+  .app.app-sidenav > main:has(> .player-page) {
+    overflow-y: auto;
+  }
+  /* Coleção do Grande Livro: sem esticar, a lista crescia além da tela em vez de rolar. */
+  .app.app-sidenav .book-main:has(> .book-top) > .book-scroll {
+    align-self: stretch;
+  }
+  /* Tutorial do Construtor: "Construtor de Palavras" ao lado de "0 Palavras" partia no meio da
+     palavra; a contagem desce para a linha de baixo. */
+  .app.app-compact-play .wb-page[data-tutorial-step] .puzzle-top {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .app.app-compact-play .wb-page[data-tutorial-step] .puzzle-top > div {
+    flex: 1 0 100%;
+  }
+}
