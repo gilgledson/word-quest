@@ -179,14 +179,18 @@
   stroke: #9a6a06;
   filter: drop-shadow(0 2px 0 #7a4f00);
 }
-/* Rival de corpo inteiro na varanda: em pé no arco, entre o fundo e o parapeito. */
+/* Rival de corpo inteiro na varanda: em pé no arco, entre o fundo e o parapeito. A caixa tem a altura
+   do vão (o alto do arco fica a ~81% da peça): o desenho alto encolhe em vez de sumir atrás do andar
+   de cima, e os pés ficam sempre no piso. */
 .tower-rival-body {
   position: absolute;
   z-index: calc(var(--z) + 1);
   left: 50%;
   bottom: 12%;
   width: 34%;
-  height: auto;
+  height: 65%;
+  object-fit: contain;
+  object-position: center bottom;
   transform: translateX(-50%);
   pointer-events: none;
   filter: drop-shadow(0 4px 6px #0000004d);
