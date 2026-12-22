@@ -1,0 +1,751 @@
+/* Partida em janelas médias, fora do palco (pedido do dono, 22/12/2026, com desenho
+   dele). São dois casos:
+   - janela deitada de 600 a 779px de largura e 440px ou mais de altura (quadros de portal 640×480,
+     720×540, 760×570…): tabuleiro à esquerda e um painel creme só à direita. Antes, acima de 540px de
+     altura valia a coluna do celular em pé, com o tabuleiro em 40% do quadro;
+   - janela em pé de 600px ou mais: tabuleiro no meio e os controles embaixo.
+   Referências do dono (ChatGPT, 22/12/2026) para 640×480, 760×570, 700×440, 600×700 e 768×1024.
+   A partir de 780×440 deitada entra o palco (src/hooks/useWideWeb.ts); o Construtor (`.wb-page`) tem
+   layout próprio. */
+@media (min-width: 600px) and (max-width: 779.98px) and (min-height: 439.02px) and (orientation: landscape),
+  (min-width: 600px) and (orientation: portrait) {
+  .app-playing:has(.puzzle-page:not(.wb-page)) {
+    --painel-ouro: #eebd4f;
+    --painel-creme: linear-gradient(#fff9e8, #f6e7c4);
+    max-width: none;
+    padding: env(safe-area-inset-top) 14px
+      max(12px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  /* Topo: voltar no canto (como no palco), logo, moedas e botões maiores. */
+  .app-playing:has(.puzzle-page:not(.wb-page)) > header {
+    min-height: 54px;
+    padding: 6px 0 0 50px;
+    gap: 10px;
+  }
+  .app-playing:has(.puzzle-page:not(.wb-page)) .art-book {
+    display: none;
+  }
+  .app-playing:has(.puzzle-page:not(.wb-page)) .brand-wordmark {
+    width: 132px;
+  }
+  .app-playing:has(.puzzle-page:not(.wb-page)) .wallet > span {
+    min-height: 34px;
+    padding: 3px 12px;
+    font-size: 17px;
+  }
+  .app-playing:has(.puzzle-page:not(.wb-page)) .settings-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top > .round-button {
+    position: fixed;
+    z-index: 30;
+    top: calc(env(safe-area-inset-top) + 9px);
+    left: calc(env(safe-area-inset-left) + 14px);
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    border: 2px solid #c9dcf3;
+    border-radius: 13px;
+    background: white;
+    color: #1c6fe0;
+    box-shadow: 0 3px 0 #b9cde6;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top > .round-button svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  /* O painel: um cartão creme de borda dourada por trás de tudo o que não é tabuleiro. */
+  .app-playing .puzzle-page:not(.wb-page) {
+    max-width: none;
+    row-gap: 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page)::before {
+    content: "";
+    border: 3px solid var(--painel-ouro);
+    border-radius: 20px;
+    background: var(--painel-creme);
+    box-shadow: 0 5px 12px #12243f40;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > * {
+    z-index: 1;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-status,
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word {
+    border: 1px solid #f0dcae;
+    border-radius: 15px;
+    background: #fffdf6;
+    box-shadow: 0 2px 0 #e0cb98;
+  }
+
+  /* Placar: rostos maiores e o contador de palavras embaixo do VS. */
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top {
+    position: relative;
+    display: block;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-frame {
+    width: var(--rosto);
+    height: var(--rosto);
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-name {
+    font-size: 14px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-score {
+    padding: 1px 8px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-score strong {
+    font-size: 16px;
+    line-height: 19px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .versus-center {
+    align-self: start;
+    min-width: 46px;
+    padding-bottom: 27px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .vs-badge {
+    width: 25px;
+    height: 25px;
+    font-size: 10.5px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .words-pill {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 46px;
+    padding: 1px 0 2px;
+    transform: translateX(-50%);
+    font-size: 11px;
+  }
+
+  /* Pista: a palavra em destaque; direção e progresso embaixo dela. */
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word h2 {
+    order: -1;
+    margin: 0;
+    font-size: clamp(21px, 5vh, 32px);
+    line-height: 1.1;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .eyebrow {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .message-slot p {
+    font-size: 13px;
+  }
+
+  /* Letras, Livro e Loja viram itens do painel. */
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row {
+    display: contents;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .letter-bank {
+    z-index: 1;
+    flex-wrap: nowrap;
+    min-height: 0;
+    padding: 0;
+    gap: 5px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .letter-bank > button {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 62px;
+    height: clamp(46px, 11.5vh, 66px);
+    font-size: 30px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .quick-shop-button {
+    position: relative;
+    inset: auto;
+    align-self: center;
+    justify-self: center;
+    width: var(--redondo);
+    height: var(--redondo);
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button
+    > img {
+    width: calc(var(--redondo) * 0.44);
+    height: calc(var(--redondo) * 0.44);
+    margin-top: -2px;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button
+    > span {
+    font-size: calc(var(--redondo) * 0.2);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > * {
+    min-width: 0;
+    font-size: 13px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button > small,
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button > span {
+    font-size: 13px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools svg {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+/* Painel estreito: sem o "pts", para o nome e os pontos caberem ao lado do rosto. */
+@media (min-width: 600px) and (max-width: 749.98px) and (min-height: 439.02px) and (orientation: landscape) {
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-score small {
+    display: none;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-name {
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+  /* A pista mais longa (18 letras) e a mensagem do rival cabem numa linha cada. */
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word h2 {
+    font-size: 20px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .message-slot p {
+    font-size: 11.5px;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Deitada: tabuleiro à esquerda na altura toda, painel à direita. */
+@media (min-width: 600px) and (max-width: 779.98px) and (min-height: 439.02px) and (orientation: landscape) {
+  .app-playing .puzzle-page:not(.wb-page) {
+    --redondo: clamp(50px, 21vh - 42px, 92px);
+    --rosto: clamp(36px, 6.4vw, 50px);
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.5fr) minmax(0, 0.5fr);
+    grid-template-rows: auto minmax(auto, 0.7fr) auto minmax(0, 1fr) auto;
+    column-gap: 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page)::before {
+    grid-area: 1 / 2 / 6 / 4;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .board-card {
+    grid-area: 1 / 1 / 6 / 2;
+    margin-right: 14px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-status {
+    grid-area: 1 / 2 / 2 / 4;
+    margin: 9px 9px 0;
+    padding: 5px 6px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word {
+    grid-area: 2 / 2 / 3 / 4;
+    max-height: 150px;
+    margin: 7px 9px 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .letter-bank {
+    grid-area: 3 / 2 / 4 / 4;
+    margin: 9px 10px 0;
+  }
+  /* Sem Livro nem Loja (tutorial): as letras ficam no meio do espaço livre. */
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row:not(.with-shop)
+    > .letter-bank {
+    grid-row: 3 / 5;
+    align-self: center;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .quick-shop-button {
+    grid-area: 4 / 3;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button:first-child {
+    grid-column: 2;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools {
+    grid-area: 5 / 2 / 6 / 4;
+    margin: 0 9px 10px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button {
+    min-height: clamp(66px, 18vh, 100px);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .result-sheet-space {
+    grid-area: 2 / 2 / 6 / 4;
+  }
+}
+
+/* 640×480: rosto e contador um pouco menores para o nome do rival não ser cortado. */
+@media (min-width: 600px) and (max-width: 679.98px) and (min-height: 439.02px) and (orientation: landscape) {
+  .app-playing .puzzle-page:not(.wb-page) {
+    --rosto: 35px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .versus-center,
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .words-pill {
+    min-width: 0;
+    width: 41px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-name {
+    font-size: 11.5px;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Deitada e baixa (700×440, 779×500): sem altura para o painel com os redondos. Cartões separados e, no
+   pé, Livro e Loja como botões largos. */
+@media (min-width: 600px) and (max-width: 779.98px) and (min-height: 439.02px) and (min-aspect-ratio: 3/2) {
+  .app-playing .puzzle-page:not(.wb-page) {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.5fr) minmax(0, 0.5fr);
+    grid-template-rows: auto minmax(auto, 1fr) auto minmax(62px, 1fr) minmax(
+        44px,
+        0.75fr
+      );
+  }
+  .app-playing .puzzle-page:not(.wb-page)::before {
+    display: none;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-status,
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word {
+    border: 2px solid var(--painel-ouro);
+    background: var(--painel-creme);
+    box-shadow: 0 4px 10px #12243f33;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-status {
+    margin: 0;
+    padding: 6px 10px 15px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .versus-center {
+    align-self: center;
+    padding-bottom: 0;
+  }
+  /* Sem o contador no meio, os pontos voltam a caber com o "pts". */
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-score small {
+    display: inline;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-name {
+    font-size: 14px;
+  }
+  /* O contador fica pendurado na borda de baixo do placar. */
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .words-pill {
+    bottom: -27px;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    width: auto;
+    padding: 2px 12px;
+    white-space: nowrap;
+    border: 1px solid var(--painel-ouro);
+    font-size: 13px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .words-pill small {
+    font-size: 10px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word {
+    max-height: none;
+    margin: 18px 0 0;
+    padding-block: 4px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .eyebrow {
+    order: -2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 2px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .eyebrow::before,
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .eyebrow::after {
+    content: "";
+    width: 20px;
+    border-top: 1.5px solid currentColor;
+    opacity: 0.6;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .letter-bank,
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row:not(.with-shop)
+    > .letter-bank {
+    grid-area: 3 / 2 / 4 / 4;
+    margin: 8px 4px 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools {
+    grid-area: 4 / 2 / 5 / 4;
+    margin: 9px 0 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button {
+    min-height: 0;
+    padding-block: 2px;
+    line-height: 1.15;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools svg {
+    width: 23px;
+    height: 23px;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row:not(.with-shop)
+    ~ .puzzle-tools {
+    grid-row: 4 / 6;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .quick-shop-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto;
+    border-radius: 18px;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button
+    > span {
+    margin: 0;
+    font-size: 17px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .quick-shop-button {
+    grid-row: 5;
+    align-self: stretch;
+    justify-self: stretch;
+    height: auto;
+    margin: 9px 0 4px 4px;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button:first-child {
+    margin: 9px 4px 4px 0;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button
+    > img {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+  }
+}
+
+/* Em pé: placar em cima, tabuleiro no meio, pista, letras e botões embaixo. */
+@media (min-width: 600px) and (orientation: portrait) {
+  .app-playing .puzzle-page:not(.wb-page) {
+    --rosto: clamp(38px, 5vh, 58px);
+    --redondo: clamp(62px, 9vh, 100px);
+    column-gap: 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-status,
+  .app-playing .puzzle-page:not(.wb-page)::before,
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word {
+    border-width: 2px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-status {
+    grid-area: 1 / 1 / 2 / 5;
+    padding: 4px 14px;
+    border: 2px solid var(--painel-ouro);
+    background: var(--painel-creme);
+    box-shadow: 0 4px 10px #12243f33;
+  }
+  /* Contador à direita, depois de um risco, como parte do mesmo cartão. */
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .versus-center {
+    align-self: center;
+    min-width: 0;
+    padding: 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .vs-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .words-pill {
+    position: static;
+    width: auto;
+    min-width: 84px;
+    padding: 4px 12px;
+    transform: none;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .words-pill small {
+    font-size: 11px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .duelist-name {
+    font-size: clamp(14px, 1.7vh, 20px);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .board-card {
+    grid-area: 2 / 1 / 3 / 5;
+    padding-block: 10px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .eyebrow {
+    order: -2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 2px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .eyebrow::before,
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .eyebrow::after {
+    content: "";
+    width: 20px;
+    border-top: 1.5px solid currentColor;
+    opacity: 0.6;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word h2 {
+    font-size: clamp(22px, 3vh, 38px);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .eyebrow {
+    font-size: clamp(11px, 1.45vh, 17px);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .message-slot p {
+    font-size: clamp(13px, 1.75vh, 20px);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button,
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button > small,
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button > span {
+    font-size: clamp(13px, 1.7vh, 19px);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button {
+    min-height: 0;
+    padding-block: 3px;
+    line-height: 1.15;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools svg {
+    width: clamp(22px, 3vh, 34px);
+    height: clamp(22px, 3vh, 34px);
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row:not(.with-shop)
+    ~ .puzzle-tools {
+    grid-column: 1 / 5;
+    margin-inline: 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .result-sheet-space {
+    grid-area: 3 / 1 / -1 / 5;
+  }
+}
+
+/* Em pé, quase quadrada (600×700): pista e letras no mesmo cartão; no pé, uma fileira só, com Livro e
+   Loja largos nas pontas. */
+@media (min-width: 600px) and (orientation: portrait) and (min-aspect-ratio: 4/5) {
+  .app-playing .puzzle-page:not(.wb-page) {
+    grid-template-columns:
+      minmax(0, 22fr) minmax(0, 28fr) minmax(0, 28fr)
+      minmax(0, 22fr);
+    grid-template-rows: auto minmax(0, 1fr) auto clamp(62px, 10.5vh, 96px);
+  }
+  .app-playing .puzzle-page:not(.wb-page)::before {
+    grid-area: 3 / 1 / 4 / 5;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top .versus-score {
+    padding-right: 14px;
+    border-right: 1.5px solid #cdb98a;
+    border-radius: 0;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word {
+    grid-area: 3 / 1 / 4 / 3;
+    margin: 7px 0;
+    padding: 2px 8px;
+    border: 0;
+    border-right: 1.5px solid #cdb98a;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .letter-bank {
+    grid-area: 3 / 3 / 4 / 5;
+    align-self: center;
+    margin: 0 12px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .letter-bank > button {
+    max-width: 70px;
+    height: clamp(50px, 8vh, 72px);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools {
+    grid-area: 4 / 2 / 5 / 4;
+    margin: 8px 6px 2px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .quick-shop-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto;
+    border-radius: 18px;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button
+    > span {
+    margin: 0;
+    font-size: 17px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .quick-shop-button {
+    grid-area: 4 / 4;
+    align-self: stretch;
+    justify-self: stretch;
+    height: auto;
+    margin: 8px 0 4px;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button:first-child {
+    grid-column: 1;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button
+    > img {
+    width: 38px;
+    height: 38px;
+    margin: 0;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button
+    > span {
+    font-size: 19px;
+  }
+  /* As etiquetas do rival sobem para a borda do cartão, sem cobrir a direção da palavra. */
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .last-move,
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word .skip-rival {
+    top: -23px;
+  }
+  /* Fim da partida: sem pista nem letras, o cartão vazio virava um risco. */
+  .app-playing .puzzle-page:not(.wb-page):has(> .result-sheet-space)::before {
+    display: none;
+  }
+}
+
+/* Em pé, tablet (768×1024): pista, letras e botões em três linhas, sem painel atrás. */
+@media (min-width: 600px) and (orientation: portrait) and (max-aspect-ratio: 799/1000) {
+  .app-playing:has(.puzzle-page:not(.wb-page)) > header {
+    padding-left: 0;
+  }
+  .app-playing:has(.puzzle-page:not(.wb-page)) .art-book {
+    display: block;
+    width: 38px;
+    height: 48px;
+  }
+  .app-playing:has(.puzzle-page:not(.wb-page)) .brand-wordmark {
+    width: 170px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  }
+  .app-playing .puzzle-page:not(.wb-page)::before {
+    display: none;
+  }
+  /* O voltar fica ao lado do placar, fora do cartão. */
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-status {
+    margin-left: 72px;
+    border-radius: 999px;
+    padding-inline: 10px 16px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top > .round-button {
+    position: absolute;
+    top: calc(50% - 29px);
+    left: -84px;
+    width: 58px;
+    height: 58px;
+    border: 2px solid var(--painel-ouro);
+    border-radius: 50%;
+    background: var(--painel-creme);
+  }
+  .app-playing .puzzle-page:not(.wb-page) .puzzle-top > .round-button svg {
+    width: 30px;
+    height: 30px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .selected-word {
+    grid-area: 3 / 1 / 4 / 5;
+    margin: 0 12px;
+    padding-block: 8px;
+    border: 2px solid var(--painel-ouro);
+    background: var(--painel-creme);
+    box-shadow: 0 4px 10px #12243f33;
+    border-radius: 20px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .letter-bank {
+    grid-area: 4 / 1 / 5 / 5;
+    margin: 10px 0 0;
+    gap: 10px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .letter-bank > button {
+    flex: 0 1 clamp(64px, 8.4vh, 110px);
+    max-width: none;
+    height: clamp(60px, 8vh, 106px);
+    font-size: clamp(32px, 4.4vh, 58px);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools {
+    grid-area: 5 / 2 / 6 / 4;
+    margin: 12px 10px 4px;
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .puzzle-tools > button {
+    min-height: var(--redondo);
+  }
+  .app-playing .puzzle-page:not(.wb-page) > .bank-row > .quick-shop-button {
+    grid-area: 5 / 4;
+    margin: 12px 0 4px;
+  }
+  .app-playing
+    .puzzle-page:not(.wb-page)
+    > .bank-row
+    > .quick-shop-button:first-child {
+    grid-column: 1;
+  }
+}
+
+/* Resultado na janela deitada: o cartão em pé escondia o botão principal embaixo da dobra. Duas colunas,
+   como no palco (result-sheet.css): placar à esquerda, avisos e botões à direita. */
+@media (min-width: 600px) and (max-width: 779.98px) and (min-height: 439.02px) and (orientation: landscape) {
+  .app-playing .result-sheet {
+    width: min(calc(100% - 20px), 720px);
+  }
+  .app-playing .result-sheet-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+  }
+  .app-playing .result-sheet-main,
+  .app-playing .result-sheet-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .app-playing .result-sheet-side {
+    align-items: stretch;
+  }
+  .app-playing .result-ribbon {
+    width: 92%;
+    font-size: 20px;
+  }
+  .app-playing .result-duelists {
+    --face: 58px;
+    width: 100%;
+  }
+  .app-playing .result-face {
+    margin: 6px 0 8px;
+  }
+  .app-playing .result-duelists .pts {
+    min-width: 72px;
+    font-size: 20px;
+  }
+}
