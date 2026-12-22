@@ -73,3 +73,23 @@ describe("dimensões do GA4 em texto", () => {
     expect(dimensionsAsText({ granted: false })).toEqual({ granted: "false" });
   });
 });
+
+describe("versão do WebView", () => {
+  it("lê só o número principal do Chrome do user agent", async () => {
+    const { webViewMajor, trackWebView } =
+      await import("../services/telemetry");
+    expect(
+      webViewMajor(
+        "Mozilla/5.0 (Linux; Android 14; moto g14 Build/UTLA; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/137.0.7151.89 Mobile Safari/537.36",
+      ),
+    ).toBe("137");
+    expect(
+      webViewMajor(
+        "Mozilla/5.0 (Linux; Android 7.0; SM-J530 Build/NRD90M; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/64.0.3282.137 Mobile Safari/537.36",
+      ),
+    ).toBe("64");
+    expect(webViewMajor("Mozilla/5.0 (iPhone) Safari/605.1.15")).toBe("?");
+    // No navegador não manda nada e não lança.
+    expect(() => trackWebView()).not.toThrow();
+  });
+});
