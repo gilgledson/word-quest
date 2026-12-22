@@ -1,3 +1,4 @@
+import "./polyfills";
 import React, { Suspense, lazy } from "react";
 import { PurchaseResume } from "./features/CoinPacks";
 import { PremiumResume } from "./features/Premium";

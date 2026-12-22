@@ -72,7 +72,7 @@ export const bookKey = (word: string) =>
     .trim()
     .toUpperCase()
     .normalize("NFD")
-    .replace(/(?<![nN])̃|[̀-̂̄-ͯ]/g, "")
+    .replace(/([nN]\u0303)|[\u0300-\u036f]/g, "$1")
     .normalize("NFC")
     .replace(/[^A-ZÑ]/g, "");
 

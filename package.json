@@ -17,6 +17,7 @@
     "build:grade-servidor": "rolldown src/game/temaIA.ts --format esm --platform node --file functions/gradeTema.js --banner \"// Gerado de src/game/temaIA.ts (npm run build:grade-servidor). Não edite.\"",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "oxlint",
+    "check:browsers": "es-check es2021 \"dist/**/*.js\" --module",
     "format:check": "prettier --check src e2e playwright.config.ts scripts/*.mjs scripts/lib",
     "test:e2e": "playwright test"
   },
@@ -61,6 +62,8 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.2",
+    "es-check": "9.9.2",
+    "eslint-plugin-compat": "7.0.2",
     "fake-indexeddb": "6.2.6",
     "jsdom": "26.1.0",
     "oxlint": "1.90.0",

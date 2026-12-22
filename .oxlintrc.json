@@ -1,11 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "react",
-    "react-hooks",
-    "oxc"
-  ],
+  "plugins": ["typescript", "react", "react-hooks", "oxc"],
   "categories": {
     "correctness": "error"
   },
@@ -17,10 +12,25 @@
     "react/purity": "off",
     "react/preserve-manual-memoization": "off"
   },
-  "ignorePatterns": [
-    "dist",
-    "android",
-    "node_modules",
-    "scripts/data"
+  "ignorePatterns": ["dist", "android", "node_modules", "scripts/data"],
+  "jsPlugins": ["eslint-plugin-compat"],
+  "settings": {
+    "browsers": [
+      "chrome >= 90",
+      "edge >= 90",
+      "firefox >= 90",
+      "safari >= 14.1",
+      "ios_saf >= 14.5"
+    ],
+    "polyfills": ["Array.at"]
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "excludeFiles": ["src/tests/**"],
+      "rules": {
+        "compat/compat": "error"
+      }
+    }
   ]
 }

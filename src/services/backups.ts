@@ -12,6 +12,12 @@ import { track } from "./telemetry";
 
 export const LOCAL_BACKUPS_MAX = 10;
 
+/** Cópia solta do progresso (que é todo JSON). Chrome até 97 e Safari até 15.3 não têm structuredClone. */
+function copyOf(player: Player): Player {
+  if (typeof structuredClone === "function") return structuredClone(player);
+  return JSON.parse(JSON.stringify(player)) as Player;
+}
+
 /** Guarda uma cópia no aparelho. Lança erro se não gravou (quem chama não segue sem a cópia). */
 export async function backupLocal(
   uid: string,
@@ -23,7 +29,7 @@ export async function backupLocal(
     uid,
     at: now,
     reason,
-    data: structuredClone(player),
+    data: copyOf(player),
   });
   track("backup_written", { where: "local", reason });
   const all = await backupStore.list();

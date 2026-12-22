@@ -43,3 +43,10 @@ html.web-stage :is(#sdk__advertisement, #gdsdk__advertisement) {
 :is(#sdk__advertisement, #gdsdk__advertisement) {
   z-index: 2147483000 !important;
 }
+
+/* `dvh` só onde existe (Chrome 108, Safari 15.4); sem a variável, vale vh (postcss-web-stage.mjs). */
+@supports (height: 1dvh) {
+  :root {
+    --dvh: 1dvh;
+  }
+}
