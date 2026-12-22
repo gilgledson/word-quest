@@ -42,6 +42,8 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      - name: Navegadores antigos leem o pacote (es-check)
+        run: npm run check:browsers
       - name: Instalar o navegador do Playwright
         run: npx playwright install --with-deps chromium
       - name: Testes de ponta a ponta (360×800)
