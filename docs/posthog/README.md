@@ -51,7 +51,7 @@ Pontos de contato com o resto do jogo (todos pequenos):
 - `main.tsx`: `startPosthog(posthogHost())` depois do `ready` (não bloqueia).
 - `ErrorBoundary.tsx`: erro de renderização vai com `source: "render"`.
 - `clarity.ts`: pergunta ao `privacy.ts` (mesma regra de antes).
-- `PuzzlePage.tsx`: novo marco `tutorial_clue_viewed` (uma vez por jogador; marca `funil_pista` em `tipsSeen`).
+- `PuzzlePage.tsx`: novo marco `tutorial_clue_viewed` (uma vez por jogador, em `milestones` como os outros marcos do funil).
 - `content/validate.ts`: chave remota `flags.posthog` (`false` desliga sem publicar app).
 - `vite.config.ts`: o service worker não guarda o SDK de antemão (`globIgnores`).
 

@@ -5,6 +5,7 @@
  * instalou o jogo para antes de chegar ao fim do primeiro duelo.
  */
 export type Milestone =
+  | "tutorial_clue_viewed"
   | "first_move"
   | "first_word"
   | "first_rival_turn"

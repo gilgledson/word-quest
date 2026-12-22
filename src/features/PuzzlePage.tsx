@@ -172,8 +172,6 @@ import {
 import { stageRect } from "../web/stage";
 /** Duração do relógio opcional do turno do jogador. */
 const TURN_SECONDS = 25;
-/** Marca em `tipsSeen` do evento `tutorial_clue_viewed` (uma vez por jogador). */
-const CLUE_FUNNEL_MARK = "funil_pista";
 /** Até esta fase da campanha, a vitória convida para o duelo online (quem ainda não chamou amigo). */
 const INVITE_UNTIL_LEVEL = 3;
 /** Última fase da Aventura em que a vitória convida para o duelo online (`duelPush`). */
@@ -839,13 +837,12 @@ export function Duel({
   useEffect(() => {
     if (coachPhase) clarityScreen(coachPhase);
   }, [coachPhase]);
-  // Funil do tutorial: o jogador passou da pista (tocou nela ou já pôs letra). Uma vez por jogador
-  // (marcada em `tipsSeen` como "funil_pista" — não "pista", que é a dica 3 do tutorial).
+  // Funil do tutorial: o jogador passou da pista (tocou nela ou já pôs letra). Uma vez por jogador,
+  // como os outros marcos do funil (`milestones`, não `tipsSeen`, que são as dicas do tutorial).
   const clueStep = inTutorial && clueSeen;
   useEffect(() => {
-    if (!clueStep || player.tipsSeen.includes(CLUE_FUNNEL_MARK)) return;
-    track("tutorial_clue_viewed", { word_length: guide?.cells.length ?? 0 });
-    update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, CLUE_FUNNEL_MARK] }));
+    if (clueStep)
+      reach("tutorial_clue_viewed", { word_length: guide?.cells.length ?? 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clueStep]);
   const letterSent = useRef(false);
