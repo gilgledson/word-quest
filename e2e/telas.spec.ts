@@ -41,3 +41,25 @@ test("perfil mostra o progresso e as conquistas", async ({ page }) => {
   await expect(list).toContainText("O primeiro passo");
   await expect(list.getByRole("button", { name: /^Resgatar/ })).toHaveCount(0);
 });
+
+test("loja na web deitada: a lista rola até o último avatar", async ({
+  browser,
+}) => {
+  // Menor tamanho da CrazyGames: a página não rola, então a lista precisa rolar sozinha.
+  const context = await browser.newContext({
+    viewport: { width: 800, height: 450 },
+    isMobile: false,
+    hasTouch: false,
+    locale: "pt-BR",
+  });
+  const page = await context.newPage();
+  await page.goto("/loja");
+  await page.getByRole("tab", { name: "Avatares" }).click();
+  const last = page.locator(".frames-item").last();
+  await expect(last).toBeAttached();
+  await expect(last).not.toBeInViewport();
+  await page.locator(".frames-item").first().hover();
+  await page.mouse.wheel(0, 5000);
+  await expect(last).toBeInViewport({ ratio: 0.9 });
+  await context.close();
+});
