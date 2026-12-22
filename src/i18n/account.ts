@@ -57,6 +57,10 @@ const pt = {
   switchWarn:
     "O perfil deste aparelho fica guardado numa cópia de segurança. Moedas e itens deste aparelho ficam com ele e não passam para o outro perfil.",
   confirmSwitch: "Sim, usar o perfil da conta Google",
+  moveHere: "Ligar o Google a este perfil",
+  moveWarn: (name: string) =>
+    `O perfil "${name}" deixa de abrir com esta conta Google (ele continua só no aparelho em que foi criado). O progresso deste aparelho não muda.`,
+  confirmMove: "Sim, ligar a este perfil",
   cancel: "Voltar",
   inAppBrowser:
     "Para entrar com Google, abra o jogo no navegador (Chrome ou Safari).",
@@ -121,6 +125,10 @@ export const accountT = texts<typeof pt>({
     switchWarn:
       "This device's profile is kept in a backup. This device's coins and items stay with it and don't move to the other profile.",
     confirmSwitch: "Yes, use the Google account's profile",
+    moveHere: "Link Google to this profile",
+    moveWarn: (name: string) =>
+      `The "${name}" profile will no longer open with this Google account (it stays only on the device where it was created). This device's progress doesn't change.`,
+    confirmMove: "Yes, link to this profile",
     cancel: "Back",
     inAppBrowser:
       "To sign in with Google, open the game in your browser (Chrome or Safari).",
@@ -181,6 +189,10 @@ export const accountT = texts<typeof pt>({
     switchWarn:
       "El perfil de este dispositivo queda en una copia de seguridad. Las monedas y los objetos de este dispositivo se quedan con él y no pasan al otro perfil.",
     confirmSwitch: "Sí, usar el perfil de la cuenta de Google",
+    moveHere: "Vincular Google a este perfil",
+    moveWarn: (name: string) =>
+      `El perfil "${name}" deja de abrirse con esta cuenta de Google (sigue solo en el dispositivo donde se creó). El progreso de este dispositivo no cambia.`,
+    confirmMove: "Sí, vincular a este perfil",
     cancel: "Volver",
     inAppBrowser:
       "Para entrar con Google, abre el juego en tu navegador (Chrome o Safari).",
