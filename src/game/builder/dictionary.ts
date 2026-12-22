@@ -15,7 +15,7 @@ import type { WordValidator } from "./types.ts";
 export const normalizeWord = (text: string) =>
   text
     .normalize("NFD")
-    .replace(/(?<![nN])̃|[̀-̂̄-ͯ]/g, "")
+    .replace(/([nN]\u0303)|[\u0300-\u036f]/g, "$1")
     .normalize("NFC")
     .toUpperCase()
     .replace(/[^A-ZÑ]/g, "");

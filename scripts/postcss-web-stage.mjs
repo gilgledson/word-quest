@@ -9,7 +9,7 @@
  * - a original passa a valer só fora do palco (`:where(html:not(.web-stage))`, sem mudar a
  *   especificidade);
  * - unidades da janela (vh, dvh, vw…) viram `calc(N * var(--stage-vh, 1dvh))`: fora do palco a
- *   variável não existe e vale a unidade original; no palco, a fração do palco em px.
+ *   variável não existe e vale a unidade original (dvh cai para vh em navegador antigo); no palco, a fração do palco em px.
  *
  * No celular e no app nada muda: sem `.web-stage`, as media queries valem como antes e as cópias
  * `@container vp` nunca casam (não há container com esse nome).
@@ -20,7 +20,8 @@ const OTHER_FEATURE =
 const UNIT =
   /(^|[^\w.-])(-?\d*\.?\d+)(dvh|svh|lvh|vh|dvw|svw|lvw|vw|vmin|vmax)\b/g;
 const VAR = {
-  dvh: "--stage-vh, 1dvh",
+  // `--dvh` vale 1dvh onde o navegador conhece a unidade (stage.css); senão, 1vh.
+  dvh: "--stage-vh, var(--dvh, 1vh)",
   svh: "--stage-vh, 1svh",
   lvh: "--stage-vh, 1lvh",
   vh: "--stage-vh, 1vh",
@@ -93,6 +94,7 @@ export default function webStage() {
     postcssPlugin: "web-stage",
     Once(root) {
       root.walkDecls((decl) => {
+        if (decl.prop === "--dvh") return;
         if (decl.prop.startsWith("--") && !/\d(v[hw]|d?v[hw])/.test(decl.value))
           return;
         decl.value = convertUnits(decl.value);

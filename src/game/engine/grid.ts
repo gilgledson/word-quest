@@ -1,10 +1,10 @@
 import type { PuzzleWord } from "./types";
 import { hash, random } from "./random";
-/** Tira os acentos (Á vira A), mas o Ñ do espanhol fica: é uma letra própria. */
+/** Tira os acentos (Á vira A), mas o Ñ do espanhol fica: é uma letra própria. Sem lookbehind: Safari até 16.3 não abre o arquivo. */
 export const normalize = (text: string) =>
   text
     .normalize("NFD")
-    .replace(/(?<![nN])\u0303|[\u0300-\u0302\u0304-\u036f]/g, "")
+    .replace(/([nN]\u0303)|[\u0300-\u036f]/g, "$1")
     .normalize("NFC")
     .toUpperCase();
 export const key = (row: number, col: number) => `${row},${col}`;

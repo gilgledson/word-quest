@@ -15,7 +15,7 @@ import { Dawg } from "./dawg.js";
 export const normalizeWord = (text        ) =>
   text
     .normalize("NFD")
-    .replace(/(?<![nN])̃|[̀-̂̄-ͯ]/g, "")
+    .replace(/([nN]\u0303)|[\u0300-\u036f]/g, "$1")
     .normalize("NFC")
     .toUpperCase()
     .replace(/[^A-ZÑ]/g, "");

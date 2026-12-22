@@ -157,6 +157,11 @@ export default defineConfig(({ mode }) => ({
   base: PORTAL_MODES.includes(mode) ? "./" : "/",
   // Web deitada: palco 800×450 ampliado por igual (scripts/postcss-web-stage.mjs, src/web/stage.ts).
   css: { postcss: { plugins: [webStage()] } },
+  // Navegador antigo: sem isto o build troca `(max-width: 600px)` por `(width <= 600px)`, que Chrome
+  // até 103 e Safari até 16.3 ignoram, e a tela desmonta.
+  build: {
+    cssTarget: ["chrome90", "edge90", "firefox90", "safari14.1", "ios14.5"],
+  },
   // Playgama é portal fechado (sem servidor): o SDK do Firebase vira um módulo que só recusa
   // (src/services/firebaseOff.ts), e ~280 KB saem da abertura.
   resolve:
