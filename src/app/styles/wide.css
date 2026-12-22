@@ -4624,7 +4624,9 @@ body:has(.app-wide.app-playing) {
 .app-compact-play .puzzle-page:after {
   grid-column: 3;
 }
-.app-compact-play .puzzle-page > * {
+/* `:where` (sem peso): a Compra rápida e as outras janelas abertas dentro da partida mantêm a camada delas,
+   acima de Livro e Loja. */
+:where(.app-compact-play .puzzle-page > *) {
   z-index: 1;
 }
 .app-compact-play .puzzle-page > .board-card {

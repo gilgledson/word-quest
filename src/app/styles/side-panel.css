@@ -70,7 +70,8 @@
     background: var(--painel-creme);
     box-shadow: 0 5px 12px #12243f40;
   }
-  .app-playing .puzzle-page:not(.wb-page) > * {
+  /* `:where` (sem peso): as janelas abertas dentro da partida ficam acima de Livro e Loja. */
+  :where(.app-playing .puzzle-page:not(.wb-page) > *) {
     z-index: 1;
   }
   .app-playing .puzzle-page:not(.wb-page) > .puzzle-status,

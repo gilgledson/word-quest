@@ -17,6 +17,45 @@ html.web-stage body {
   margin: var(--stage-top) 0 0 var(--stage-left, 0px);
   overflow: hidden;
 }
+/* Partida: o cenário do mundo, desfocado como em puzzle.css, atrás da janela toda (components/Layout).
+   Antes ele parava na borda do palco e a paisagem nítida aparecia em faixas em cima e embaixo. */
+.stage-scenery {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #57844f;
+  pointer-events: none;
+}
+.stage-scenery > .scenery {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  filter: blur(14px) brightness(0.74) saturate(0.55);
+  transform: scale(1.12);
+}
+html.web-stage:has(> .stage-scenery) body,
+.app.app-compact-play {
+  background: transparent;
+}
+/* Tutorial e janelas abertas na partida: o fundo escuro delas para na borda do palco; a sombra do <body>
+   escurece também a sobra, na mesma cor de cada um. */
+html.web-stage:has(> .stage-scenery) body:has(.react-joyride__overlay) {
+  box-shadow: 0 0 0 100vmax #0a285aa8;
+}
+html.web-stage:has(> .stage-scenery) body:has(.coach-dim) {
+  box-shadow: 0 0 0 100vmax #081834bd;
+}
+html.web-stage:has(> .stage-scenery) body:has(.swap-backdrop) {
+  box-shadow: 0 0 0 100vmax #1d2c3d99;
+}
+html.web-stage:has(> .stage-scenery) body:has(.items-backdrop) {
+  box-shadow: 0 0 0 100vmax #1d2c3d40;
+}
+html.web-stage:has(> .stage-scenery) body:has(.sheet-backdrop) {
+  box-shadow: 0 0 0 100vmax #0a1e3c66;
+}
 /* Fundo escuro com o recorte das dicas do tutorial (react-joyride): a biblioteca mede o alvo em px da
    janela (getBoundingClientRect já vem ampliado) e desenha nessas medidas dentro do palco, que amplia
    de novo. Aqui o fundo desfaz o zoom e volta ao topo da janela (fora de 16:9 o palco desce

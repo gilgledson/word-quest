@@ -4,7 +4,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { BOARD_SCENERY, boardInPlay } from "../game/boards";
 import { adventureWorld } from "../data/catalog";
 import { isPlayPath } from "../game/routes";
-import { Scenery } from "./Scenery";
+import { Scenery, StageScenery } from "./Scenery";
 import { ResumeMatchToast } from "./ResumeMatchToast";
 import { MatchesWatcher, useMatchItems } from "../features/myMatches";
 import { rivalProfile } from "../game/online";
@@ -159,10 +159,15 @@ export function Layout() {
     <div
       className={`app ${home ? "app-home" : ""} ${playing ? "app-playing" : ""} ${map ? "app-map" : ""} ${secondary ? "app-secondary" : ""} ${wide ? "app-wide" : ""} ${sideNav ? "app-sidenav" : ""} ${compactPlay ? "app-compact-play" : ""}`}
     >
-      {(home || playing || secondary || sideNav) && (
-        <div className="home-landscape" aria-hidden="true">
-          <Scenery src={playing ? themeScenery : undefined} />
-        </div>
+      {compactPlay ? (
+        // No palco o cenário fica atrás do <body>: fora de 16:9 (ex.: 1024×768) ele cobre também a sobra.
+        <StageScenery src={themeScenery} />
+      ) : (
+        (home || playing || secondary || sideNav) && (
+          <div className="home-landscape" aria-hidden="true">
+            <Scenery src={playing ? themeScenery : undefined} />
+          </div>
+        )
       )}
       <header>
         <Link className="brand" to="/">
