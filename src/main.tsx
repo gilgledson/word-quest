@@ -24,6 +24,7 @@ import {
   gamepixMatchStart,
   initGamePix,
 } from "./services/gamepix";
+import { initY8, y8MatchStart } from "./services/y8";
 import { PauseShield } from "./components/PauseShield";
 import {
   crazyGameplay,
@@ -200,6 +201,8 @@ function ScreenTracker() {
     if (screenOf(pathname).startsWith("partida_")) playgamaMatchStart();
     // GamePix: início do jogo e, da segunda partida em diante, anúncio (pausa natural).
     if (screenOf(pathname).startsWith("partida_")) gamepixMatchStart();
+    // Y8: da segunda partida em diante, anúncio (pausa natural; a Y8 controla o intervalo).
+    if (screenOf(pathname).startsWith("partida_")) y8MatchStart();
   }, [pathname]);
   return null;
 }
@@ -444,6 +447,8 @@ if (import.meta.env.DEV) maybeDailyRankDemo();
 initWebStage();
 // GamePix: pausa/som e idioma do portal antes do primeiro desenho.
 initGamePix();
+// Y8: pausa por foco/aba, idioma do site e o SDK (quando ele carregar).
+initY8();
 // Playgama: o SDK inicializa antes do primeiro desenho (idioma, som e o progresso salvo nele).
 void initPlaygama().finally(() =>
   ReactDOM.createRoot(document.getElementById("root")!).render(
