@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Página de teste: um portal de jogos de mentira com o jogo num iframe, como GamePix, Playgama e CrazyGames.
+  Endereço: /?portal=playgama&w=585&h=344 (cheio=1: o iframe ocupa a janela toda, como no celular).
+  O jogo vem de OUTRA origem (outra porta e outro host): armazenamento e foco se comportam como no portal.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal de teste</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #1b1c28;
+        color: #cfd2e6;
+        font: 14px/1.4 sans-serif;
+      }
+      header {
+        height: 48px;
+        padding: 14px 16px;
+        background: #11121b;
+      }
+      main {
+        padding: 16px;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        background: #000;
+      }
+      body.cheio header,
+      body.cheio footer {
+        display: none;
+      }
+      body.cheio main {
+        padding: 0;
+      }
+      body.cheio {
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="nome"></header>
+    <main></main>
+    <footer>Outros jogos</footer>
+    <script>
+      const q = new URLSearchParams(location.search);
+      const portal = q.get("portal") ?? "playgama";
+      if (!["playgama", "gamepix", "crazygames"].includes(portal))
+        throw new Error(`portal desconhecido: ${portal}`);
+      document.getElementById("nome").textContent = `Portal: ${portal}`;
+      document.body.classList.toggle("cheio", q.get("cheio") === "1");
+      const quadro = document.createElement("iframe");
+      quadro.id = "jogo";
+      quadro.name = "jogo";
+      quadro.title = "WordQuest";
+      quadro.allow = "autoplay; fullscreen";
+      /** Os testes chamam isto para mudar o tamanho do quadro no meio do jogo. */
+      window.redimensionar = (w, h) => {
+        quadro.style.width = `${w}px`;
+        quadro.style.height = `${h}px`;
+      };
+      window.redimensionar(q.get("w") ?? 800, q.get("h") ?? 450);
+      // O endereço dos pacotes: a porta vizinha, em 127.0.0.1 (esta página abre em localhost).
+      quadro.src = `http://127.0.0.1:${Number(location.port) + 1}/${portal}/index.html`;
+      document.querySelector("main").append(quadro);
+    </script>
+  </body>
+</html>

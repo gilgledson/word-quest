@@ -1,0 +1,7 @@
+/* Só durante as capturas: tira o que é sorteado ou se mexe sozinho. O layout não muda. */
+canvas {
+  visibility: hidden !important;
+}
+.coach-hand {
+  visibility: hidden !important;
+}

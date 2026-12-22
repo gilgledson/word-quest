@@ -18,7 +18,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Layout e imagens nos pacotes prontos, em todos os tamanhos: reprovou, nada é publicado.
+  responsivo:
+    uses: ./.github/workflows/responsivo.yml
   publish:
+    needs: responsivo
     runs-on: ubuntu-latest
     # Ambiente "production": em Settings > Environments dá para exigir aprovação antes de publicar.
     environment: production

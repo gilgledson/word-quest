@@ -1,0 +1,114 @@
+name: Responsividade
+
+# Testa os pacotes PRONTOS (site, Playgama, GamePix e CrazyGames) num iframe, em todos os tamanhos de
+# tela, e compara com as imagens de referência. Guia: docs/testes-responsivos.md.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # A publicação ao vivo (live-update.yml) passa por aqui antes de publicar.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  pacotes:
+    name: Gerar os pacotes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Os mesmos comandos que geram o que vai ao ar (o da Playgama inclui os dicionários e o zip).
+      - name: Gerar os pacotes de produção
+        run: npm run build:responsivo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacotes-responsivo
+          path: |
+            dist/
+            dist-playgama/
+            dist-gamepix/
+            dist-crazygames/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+
+  testes:
+    name: Testes (${{ matrix.parte }}/4)
+    needs: pacotes
+    runs-on: ubuntu-latest
+    # O navegador e as fontes das imagens de referência. A versão acompanha @playwright/test do
+    # package.json: diferente, o Playwright não acha o navegador e o teste falha avisando.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --ipc=host
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: pacotes-responsivo
+      - name: Layout e regressão visual
+        run: npx playwright test -c playwright.responsivo.config.ts --shard=${{ matrix.parte }}/4
+        env:
+          # O contêiner roda como root com outro HOME; o navegador da imagem precisa deste.
+          HOME: /root
+      - name: Guardar o resultado desta parte
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.parte }}
+          path: blob-report/
+          retention-days: 3
+
+  # A checagem exigida para o merge: um nome só, que não muda com o número de partes. Roda sempre
+  # (`always`), porque uma checagem pulada contaria como aprovada.
+  responsividade:
+    name: Responsividade
+    needs: [pacotes, testes]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: parte-*
+          path: partes
+          merge-multiple: true
+      # Um relatório só, com as capturas, os traces e as diferenças de imagem dos testes que falharam.
+      - name: Montar o relatório HTML
+        continue-on-error: true
+        run: npx playwright merge-reports --reporter=html partes
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-responsividade
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Aprovar só se tudo passou
+        if: ${{ needs.pacotes.result != 'success' || needs.testes.result != 'success' }}
+        run: |
+          echo "::error::Regressão de layout ou de imagem. Baixe relatorio-responsividade nesta página e veja docs/testes-responsivos.md."
+          exit 1
