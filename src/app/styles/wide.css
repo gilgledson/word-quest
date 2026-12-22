@@ -3648,7 +3648,9 @@ body:has(.app-wide.app-playing) {
 }
 /* Largo compacto sem títulos de tela (pedido do dono): os títulos próprios saem nessa faixa. */
 @media (max-height: 540px) {
-  .app.app-sidenav > main > .page-heading:not(.online-setup-heading),
+  .app.app-sidenav
+    > main
+    > .page-heading:not(.online-setup-heading):not(.tower-locked),
   .app.app-sidenav > main .shop-heading,
   .app.app-sidenav .league-page > .league-heading,
   .app.app-sidenav .daily-wide-head,

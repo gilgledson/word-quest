@@ -1,5 +1,6 @@
 package br.com.wordquest.game;
 
+import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.view.WindowManager;
 import androidx.activity.EdgeToEdge;
@@ -8,6 +9,12 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
+    // Tablet (lado menor de 600dp ou mais) fica deitado; celular segue em pé, como no manifesto.
+    // Pedido do dono (22/12/2026). No Android 16+ o sistema ignora a trava em telas grandes e o jogador
+    // gira à vontade: o jogo tem layout para os dois jeitos (palco deitado e coluna em pé).
+    if (getResources().getConfiguration().smallestScreenWidthDp >= 600) {
+      setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+    }
     registerPlugin(PlayGamesPlugin.class);
     registerPlugin(GoogleSignInPlugin.class);
     registerPlugin(TelemetryPlugin.class);

@@ -15,9 +15,9 @@ describe("palco no celular deitado", () => {
     expect(stageQuery()).toBe(`${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`);
   });
 
-  it("no app só o celular deitado (tablet segue com o layout de celular)", () => {
+  it("no app vale o mesmo: tablet deitado e celular deitado (22/12/2026)", () => {
     vi.spyOn(Capacitor, "isNativePlatform").mockReturnValue(true);
-    expect(stageQuery()).toBe(PHONE_LANDSCAPE_QUERY);
+    expect(stageQuery()).toBe(`${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`);
   });
 
   it("a faixa do celular deitado começa onde a web deitada termina", () => {

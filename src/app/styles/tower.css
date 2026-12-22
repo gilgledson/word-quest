@@ -337,3 +337,36 @@
 .world-card.tower-card .world-card-pill b {
   background: #9a2533;
 }
+
+/* Torre bloqueada: o aviso é a tela inteira, então não some como os subtítulos de tela em aparelhos
+   baixos (deck.css) nem no menu lateral baixo (wide.css). Na tela deitada vira um cartão no centro. */
+.app-secondary .page-heading.tower-locked p {
+  display: block;
+}
+.app.app-sidenav > main > .tower-locked {
+  align-self: center;
+  margin: auto;
+  max-width: 420px;
+  padding: 22px 26px;
+  border: 3px solid #f1c45a;
+  border-radius: 22px;
+  background: #fff9ea;
+  box-shadow: 0 6px 0 #d9a43a33;
+  text-align: center;
+}
+.app.app-sidenav > main > .tower-locked .eyebrow {
+  display: none;
+}
+.app.app-sidenav > main > .tower-locked h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #15365e;
+  text-shadow: none;
+}
+.app.app-sidenav > main > .tower-locked p {
+  margin: 6px 0 14px;
+  font-size: 15px;
+  text-shadow: none;
+}
