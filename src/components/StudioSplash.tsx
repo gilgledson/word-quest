@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { shellT } from "../i18n/screens";
 import { logoSrc } from "../i18n";
+import { isPortal } from "../services/platform";
 
 /** Quanto cada etapa fica na tela (ms). A dos estúdio some antes se o jogador tocar. */
 export const STUDIO_MS = 1500;
@@ -8,11 +9,16 @@ export const GAME_MIN_MS = 900;
 const FADE_MS = 300;
 let shown = false; // a abertura aparece só uma vez por abertura do app
 
-/** Navegadores automatizados (testes) pulam a abertura, a menos que a URL peça `?splash=1`. */
+/**
+ * Sem abertura: nos portais (eles já mostram o carregador deles; a nossa só atrasava a 1ª tela e
+ * baixava 3 imagens a mais) e em navegadores automatizados (testes), a menos que a URL peça
+ * `?splash=1`.
+ */
 const skipped = () =>
-  typeof navigator !== "undefined" &&
-  navigator.webdriver &&
-  !new URLSearchParams(window.location.search).has("splash");
+  isPortal() ||
+  (typeof navigator !== "undefined" &&
+    navigator.webdriver &&
+    !new URLSearchParams(window.location.search).has("splash"));
 
 type Phase = "studio" | "game" | "leaving" | "done";
 

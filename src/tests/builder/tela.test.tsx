@@ -1,5 +1,5 @@
 /** Tela da partida do Construtor: montar a jogada, prévia verde/vermelha, confirmar e o estado salvo. */
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   act,
   cleanup,
@@ -134,6 +134,19 @@ describe("tela da partida", () => {
     expect(document.querySelectorAll(".wb-rack button")).toHaveLength(7);
     expect(usePlayer.getState().player.builderGames![KEY].state.rev).toBe(0);
     expect(screen.getByRole("button", { name: "Passar" })).toBeTruthy();
+  });
+
+  it("no tutorial dá para passar a vez, sem pergunta: o roteiro para e a partida segue", async () => {
+    const native = vi.spyOn(window, "confirm");
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Passar" }));
+    });
+    const g = usePlayer.getState().player.builderGames![KEY];
+    expect(g.state.turn).toBe(1);
+    expect(g.tutorialStep).toBe(4);
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(native).not.toHaveBeenCalled();
+    native.mockRestore();
   });
 });
 

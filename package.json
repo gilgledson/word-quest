@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "build:android": "tsc -b && vite build --mode capacitor && cap sync android",
     "build:gamedistribution": "tsc -b && vite build --mode gamedistribution --outDir dist-gamedistribution && rm -f wordquest-gamedistribution.zip && cd dist-gamedistribution && zip -qr ../wordquest-gamedistribution.zip .",
-    "build:playgama": "tsc -b && vite build --mode playgama --outDir dist-playgama && node scripts/playgama-dicts.mjs && rm -f wordquest-playgama.zip && cd dist-playgama && zip -qr ../wordquest-playgama.zip .",
+    "build:playgama": "tsc -b && V=$(node scripts/portal-version.mjs) && BUNDLE_VERSION=playgama-$V vite build --mode playgama --outDir dist-playgama && node scripts/playgama-dicts.mjs && echo \"playgama-$V\" > dist-playgama/version.txt && rm -f wordquest-playgama*.zip && cd dist-playgama && zip -qr ../wordquest-playgama-$V.zip . && echo \"pacote: wordquest-playgama-$V.zip\"",
     "build:gamemonetize": "tsc -b && vite build --mode gamemonetize --outDir dist-gamemonetize && rm -f wordquest-gamemonetize.zip && cd dist-gamemonetize && zip -qr ../wordquest-gamemonetize.zip .",
     "build:crazygames": "tsc -b && vite build --mode crazygames --outDir dist-crazygames && rm -f wordquest-crazygames.zip && cd dist-crazygames && zip -qr ../wordquest-crazygames.zip .",
     "test": "vitest run",
