@@ -44,7 +44,39 @@ const PORTAL_MODES = [
   "gamedistribution",
   "gamemonetize",
   "playgama",
+  "gamepix",
 ];
+/**
+ * GamePix: o SDK deles é o primeiro script do <head>, antes do jogo (o localStorage que ele
+ * sincroniza precisa estar pronto na primeira leitura), com o ciclo de carregamento manual.
+ */
+const gamepixSdk = {
+  name: "gamepix-sdk",
+  transformIndexHtml: {
+    order: "pre" as const,
+    // Regra da GamePix: sem zoom do navegador (user-scalable=no) e o SDK antes de tudo.
+    handler: (html: string) => ({
+      html: html.replace(
+        'content="width=device-width, initial-scale=1.0, viewport-fit=cover"',
+        'content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"',
+      ),
+      tags: [
+        {
+          tag: "script",
+          children: "window.GamePixConfig = { lifecycle: 'manual' };",
+          injectTo: "head-prepend" as const,
+        },
+        {
+          tag: "script",
+          attrs: {
+            src: "https://integration.gamepix.com/sdk/v3/gamepix.sdk.js",
+          },
+          injectTo: "head-prepend" as const,
+        },
+      ],
+    }),
+  },
+};
 /** Playgama: o arquivo de configuração do Bridge vai ao lado do index.html (exigência deles). */
 const playgamaConfig = {
   name: "playgama-bridge-config",
@@ -121,6 +153,7 @@ export default defineConfig(({ mode }) => ({
     // Playgama: o SDK vai dentro do pacote e é o primeiro script do <head> (nada externo).
     mode === "playgama" && playgamaBridge({ mode: "local" }),
     mode === "playgama" && playgamaConfig,
+    mode === "gamepix" && gamepixSdk,
     mode === "playgama" && lazyPortuguese,
     mode === "capacitor" && {
       name: "android-kill-switch-sw",

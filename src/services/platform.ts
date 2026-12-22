@@ -8,14 +8,20 @@
  * que muda por causa disso pergunta aqui, num lugar só.
  */
 export type Platform =
-  "web" | "crazygames" | "gamedistribution" | "gamemonetize" | "playgama";
+  | "web"
+  | "crazygames"
+  | "gamedistribution"
+  | "gamemonetize"
+  | "playgama"
+  | "gamepix";
 
 export function platform(): Platform {
   const p = import.meta.env.VITE_PLATFORM;
   return p === "crazygames" ||
     p === "gamedistribution" ||
     p === "gamemonetize" ||
-    p === "playgama"
+    p === "playgama" ||
+    p === "gamepix"
     ? p
     : "web";
 }
@@ -34,6 +40,16 @@ export const isGameMonetize = () => platform() === "gamemonetize";
  * para anúncios, pausa/som, idioma e para GUARDAR O PROGRESSO (a Playgama não aceita IndexedDB).
  */
 export const isPlaygama = () => platform() === "playgama";
+/**
+ * Versão da GamePix (`npm run build:gamepix`): usa o SDK da GamePix (src/services/gamepix.ts) para
+ * anúncios, pausa/som, idioma e carregamento; o progresso fica no localStorage, que o SDK sincroniza.
+ */
+export const isGamePix = () => platform() === "gamepix";
+/**
+ * Portal fechado (Playgama, GamePix): nada de servidor, SDK ou medição de fora. Duelo ao vivo, liga,
+ * ranking, amigos e GA4 ficam desligados; o conteúdo e os dicionários vão dentro do pacote.
+ */
+export const isSealedPortal = () => isPlaygama() || isGamePix();
 /**
  * Qualquer portal (CrazyGames, GameDistribution, GameMonetize, Playgama): o jogo roda no iframe de outro site e segue as
  * mesmas regras (sem links para fora, login externo, compras, anúncios de terceiros, avisos do

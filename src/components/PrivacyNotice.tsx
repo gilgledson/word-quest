@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { isPortal, PRIVACY_URL } from "../services/platform";
+import { isPortal, isSealedPortal, PRIVACY_URL } from "../services/platform";
 import { track } from "../services/telemetry";
 import { privacyNoticeT as t } from "../i18n/screens";
 
@@ -20,7 +20,9 @@ const dismissed = () => {
  */
 export function PrivacyNotice({ visible }: { visible: boolean }) {
   const [closed, setClosed] = useState(dismissed);
-  if (!visible || closed || !isPortal()) return null;
+  // Portal fechado (Playgama, GamePix): o jogo não coleta nada fora do SDK deles, e a GamePix proíbe
+  // link para fora (inclusive o da política de privacidade).
+  if (!visible || closed || !isPortal() || isSealedPortal()) return null;
   const ok = () => {
     setClosed(true);
     track("privacy_notice_ok");
