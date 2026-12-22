@@ -31,13 +31,12 @@ export const PHONE_LANDSCAPE_QUERY =
   "(orientation: landscape) and (min-width: 600px) and (max-height: 439px)";
 
 /**
- * Onde o palco vale: na web, a web deitada (SIDENAV_QUERY) ou o celular deitado; no app, só o
- * celular deitado (tablet deitado no app segue com o layout de celular).
+ * Onde o palco vale, na web e no app: a tela deitada larga (SIDENAV_QUERY: computador, tablet) ou o
+ * celular deitado. Desde 22/12/2026 o tablet deitado no app também usa o palco (pedido do dono: tablet
+ * deitado); antes ele ficava com a coluna do celular no meio da tela.
  */
 export function stageQuery() {
-  return Capacitor.isNativePlatform()
-    ? PHONE_LANDSCAPE_QUERY
-    : `${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`;
+  return `${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`;
 }
 
 const stageNow = () =>

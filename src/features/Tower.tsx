@@ -97,7 +97,9 @@ export function Tower() {
   }, []);
   if (!unlocked)
     return (
-      <div className="page-heading">
+      // `tower-locked`: no menu lateral baixo os títulos de tela somem (wide.css), mas aqui o título é
+      // a tela inteira; sem a classe a Torre bloqueada ficava em branco na web e no tablet deitados.
+      <div className="page-heading tower-locked">
         <span className="eyebrow">{t.title}</span>
         <h1>
           <Lock aria-hidden="true" /> {t.title}

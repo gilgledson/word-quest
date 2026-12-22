@@ -11,7 +11,7 @@ import { stageQuery } from "../hooks/useWideWeb";
  * - Fora de 16:9 a largura do palco acompanha a janela; a altura fica entre 450 e 540 (o layout
  *   baixo) e a sobra é preenchida pelo fundo.
  * - Celular deitado (web e app, até 439px de altura) também entra, com o palco reduzido (zoom < 1):
- *   780×360 fica com escala 0,8. Celular em pé e tablet no app não entram.
+ *   780×360 fica com escala 0,8. Tablet deitado no app também entra (22/12/2026); em pé, nada muda.
  */
 export const STAGE_W = 800;
 export const STAGE_H = 450;
