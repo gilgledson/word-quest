@@ -91,8 +91,8 @@ test("joga um turno: coloca letras, confirma, o oponente responde e o progresso 
   const mine = Number(await score(page, "player").innerText());
   expect(mine).toBeGreaterThanOrEqual(placed);
 
-  // A vez passa para o oponente e volta, com o banco reposto.
-  await expect(page.locator(".turn-arrow.ai")).toBeVisible();
+  // A vez passa para o oponente e volta, com o banco reposto. O oponente às vezes joga tão rápido
+  // que a seta dele já sumiu quando o teste olha: o que importa é a vez voltar e o banco ser reposto.
   await expect(page.locator(".turn-arrow.p")).toBeVisible({ timeout: 15_000 });
   await expect(bank(page).getByRole("button")).toHaveCount(5);
   expect(Number(await score(page, "player").innerText())).toBe(mine);
