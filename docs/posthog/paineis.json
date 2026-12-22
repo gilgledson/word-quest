@@ -11,15 +11,11 @@
             "series": [
               {
                 "kind": "EventsNode",
-                "event": "app_ready"
-              },
-              {
-                "kind": "EventsNode",
                 "event": "level_start",
                 "properties": [
                   {
                     "key": "tutorial",
-                    "value": [true],
+                    "value": "true",
                     "operator": "exact",
                     "type": "event"
                   }
@@ -59,15 +55,11 @@
             "series": [
               {
                 "kind": "EventsNode",
-                "event": "app_ready"
-              },
-              {
-                "kind": "EventsNode",
                 "event": "level_start",
                 "properties": [
                   {
                     "key": "tutorial",
-                    "value": [true],
+                    "value": "true",
                     "operator": "exact",
                     "type": "event"
                   }
@@ -142,7 +134,7 @@
           "nome": "D1 e D7 por dia de entrada",
           "query": {
             "kind": "HogQLQuery",
-            "query": "WITH primeiro AS (SELECT person_id, min(toDate(timestamp)) AS dia FROM events WHERE event = 'app_ready' GROUP BY person_id), volta AS (SELECT DISTINCT person_id, toDate(timestamp) AS dia FROM events WHERE event = 'app_ready') SELECT p.dia AS entrada, count() AS novos, round(100 * countIf(v1.person_id IS NOT NULL) / count(), 1) AS d1_pct, round(100 * countIf(v7.person_id IS NOT NULL) / count(), 1) AS d7_pct FROM primeiro p LEFT JOIN volta v1 ON v1.person_id = p.person_id AND v1.dia = p.dia + 1 LEFT JOIN volta v7 ON v7.person_id = p.person_id AND v7.dia = p.dia + 7 WHERE p.dia >= today() - 30 GROUP BY entrada ORDER BY entrada"
+            "query": "SELECT entrada, count() AS novos, if(entrada + 1 < today(), round(100 * countIf(has(dias, entrada + 1)) / count(), 1), NULL) AS d1_pct, if(entrada + 7 < today(), round(100 * countIf(has(dias, entrada + 7)) / count(), 1), NULL) AS d7_pct FROM (SELECT person_id, min(toDate(timestamp)) AS entrada, groupUniqArray(toDate(timestamp)) AS dias FROM events WHERE event = 'app_ready' AND timestamp > now() - INTERVAL 40 DAY GROUP BY person_id) WHERE entrada >= today() - 30 GROUP BY entrada ORDER BY entrada"
           }
         }
       ]
@@ -205,14 +197,14 @@
           "nome": "Erros e sessões afetadas por pacote",
           "query": {
             "kind": "HogQLQuery",
-            "query": "SELECT properties.build_version AS pacote, count() AS erros, uniq($session_id) AS sessoes_com_erro FROM events WHERE event = '$exception' AND timestamp > now() - INTERVAL 14 DAY GROUP BY pacote ORDER BY erros DESC LIMIT 50"
+            "query": "SELECT concat(toString(properties.app_version), ' · ', toString(properties.build_version)) AS pacote, count() AS erros, uniq($session_id) AS sessoes_com_erro FROM events WHERE event = '$exception' AND timestamp > now() - INTERVAL 14 DAY GROUP BY pacote ORDER BY erros DESC LIMIT 50"
           }
         },
         {
           "nome": "Taxa de sessões com erro por pacote",
           "query": {
             "kind": "HogQLQuery",
-            "query": "SELECT properties.build_version AS pacote, uniqIf($session_id, event = 'app_ready') AS sessoes, round(100 * uniqIf($session_id, event = '$exception') / greatest(uniqIf($session_id, event = 'app_ready'), 1), 2) AS pct_com_erro FROM events WHERE event IN ('app_ready','$exception') AND timestamp > now() - INTERVAL 14 DAY GROUP BY pacote HAVING sessoes >= 20 ORDER BY pct_com_erro DESC"
+            "query": "SELECT concat(toString(properties.app_version), ' · ', toString(properties.build_version)) AS pacote, uniqIf($session_id, event = 'app_ready') AS sessoes, round(100 * uniqIf($session_id, event = '$exception') / greatest(uniqIf($session_id, event = 'app_ready'), 1), 2) AS pct_com_erro FROM events WHERE event IN ('app_ready','$exception') AND timestamp > now() - INTERVAL 14 DAY GROUP BY pacote HAVING sessoes >= 20 ORDER BY pct_com_erro DESC"
           }
         },
         {

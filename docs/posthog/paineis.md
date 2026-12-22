@@ -29,8 +29,12 @@ Notas por painel:
 ## 1. Primeira experiência (o mais importante para o D1)
 
 Funil (insight Funnels, janela de 30 min, ordem estrita, por pessoa):
-`app_ready` → `level_start` (tutorial=true) → `tutorial_clue_viewed` → `tutorial_letter` →
+`level_start` (tutorial=true) → `tutorial_clue_viewed` → `tutorial_letter` →
 `tutorial_word_done` → `tutorial_complete` → `first_rival_turn` → `first_duel_end` → `second_duel_started`.
+
+Não começa em `app_ready`: no primeiro acesso a fase 1 abre sozinha (`first_autostart`) e o
+`level_start` sai antes do `app_ready` (visto no Android em 22/12/2026); com `app_ready` como 1º passo o
+funil parava no 2º.
 
 - Quebrar por `layout_category` e `platform`: mostra se o celular deitado ou a janela pequena do portal
   perde mais gente.
@@ -70,8 +74,9 @@ ORDER BY plataforma, mediana_s
 
 ## 5. Erros
 
-- Error tracking: problemas agrupados por mensagem, com filtro `build_version` (achar o pacote ao vivo que
-  trouxe o erro).
+- Error tracking: problemas agrupados por mensagem, com filtro `app_version` (versão da loja) e
+  `build_version` (pacote ao vivo; no app sem atualização ao vivo vem `builtin`). As consultas juntam os
+  dois em `pacote` ("7.18 · builtin").
 - Taxa de sessões com erro = sessões com `$exception` / sessões com `app_ready`.
 - `ResourceLoadError` por `build_version`: arquivo do jogo que não chegou (troca de pacote, cache).
 
