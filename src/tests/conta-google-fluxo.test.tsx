@@ -5,11 +5,13 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OAuthCredential } from "firebase/auth";
 import { toProgress, type ProgressSave } from "../game/progressSync";
 import {
+  canMoveGoogleHere,
   hasPendingProgress,
   linkGoogleFlow,
   resolveConflict,
@@ -27,7 +29,7 @@ import {
   type Player,
 } from "../services/repository";
 import { usePlayer } from "../stores/player";
-import { AccountCard } from "../features/AccountCard";
+import { AccountCard, ConflictDialog } from "../features/AccountCard";
 
 /** Firebase falso: guarda o "banco" em memória e registra a ordem das chamadas. */
 function fakeGoogle() {
@@ -40,6 +42,7 @@ function fakeGoogle() {
     serverBackups: [] as { uid: string; reason: string; coins: number }[],
     failBackup: false,
     failSync: false,
+    failMove: false,
     peek: { uid: "B", google: { email: "b@x" } } as {
       uid: string;
       google: { email?: string };
@@ -65,6 +68,13 @@ function fakeGoogle() {
       calls.push("enter");
       state.session = { uid: state.peek.uid, google: state.peek.google };
       return { uid: state.peek.uid, google: state.peek.google };
+    }),
+    moveGoogleHere: vi.fn(async () => {
+      calls.push("move");
+      if (state.failMove)
+        throw Object.assign(new Error("x"), { code: "auth/internal-error" });
+      state.session = { uid: "A", google: state.peek.google };
+      return { uid: "A", google: state.peek.google };
     }),
     sessionNow: vi.fn(async () => state.session),
     signOutAccount: vi.fn(async () => {
@@ -267,6 +277,81 @@ describe("Conta Google que já tem outro perfil", () => {
     expect(usePlayer.getState().player.coins).toBe(333);
     expect(usePlayer.getState().player.stars).toEqual({ "v-1": 3 });
     expect(reload).not.toHaveBeenCalled();
+  });
+});
+
+describe("Ligar o Google a este perfil (conflito)", () => {
+  const small = { levels: 3, words: 31, name: "Explorador" };
+  beforeEach(() => {
+    fake.state.linkResult = { kind: "conflict", credential: cred, google: {} };
+    fake.state.peek = { uid: "B", google: { email: "b@x" }, summary: small };
+  });
+  const bigPlayer = {
+    coins: 420,
+    stars: { "v-1": 3, "v-2": 3, "v-3": 2, "v-4": 1 },
+    wordsFound: { "v-1": ["CASA", "SOL"], "v-2": Array(40).fill("X") },
+  };
+
+  it("perfil do aparelho maior: liga aqui, mantém tudo e guarda cópia antes", async () => {
+    setPlayer(bigPlayer);
+    await linkGoogleFlow();
+    await resolveConflict("move");
+    expect(fake.calls).toContain("move");
+    expect(fake.calls).not.toContain("enter");
+    const p = usePlayer.getState().player;
+    expect(p.account?.uid).toBe("A");
+    expect(p.account?.google).toEqual({ email: "b@x" });
+    expect(p.coins).toBe(420);
+    expect(p.stars).toEqual(bigPlayer.stars);
+    expect((await latestLocalBackup("A"))?.coins).toBe(420);
+    expect(useAccount.getState().conflict).toBeUndefined();
+    expect(useAccount.getState().notice).toBe("linked");
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it("perfil da conta Google maior: a opção não existe e o fluxo recusa", async () => {
+    setPlayer({ stars: { "v-1": 1 }, wordsFound: { "v-1": ["CASA"] } });
+    await linkGoogleFlow();
+    await resolveConflict("move");
+    expect(fake.calls).not.toContain("move");
+    expect(usePlayer.getState().player.account).toBeUndefined();
+    expect(canMoveGoogleHere(usePlayer.getState().player, small)).toBe(false);
+    expect(canMoveGoogleHere(usePlayer.getState().player, undefined)).toBe(
+      false,
+    );
+  });
+
+  it("falha ao ligar: nada muda e a escolha continua aberta", async () => {
+    setPlayer(bigPlayer);
+    fake.state.failMove = true;
+    await linkGoogleFlow();
+    await resolveConflict("move");
+    expect(usePlayer.getState().player.account).toBeUndefined();
+    expect(useAccount.getState().conflict).toBeDefined();
+    expect(useAccount.getState().notice).toBe("error");
+  });
+
+  it("janela: mostra 'Ligar o Google a este perfil' e pede confirmação", async () => {
+    setPlayer(bigPlayer);
+    await linkGoogleFlow();
+    render(<ConflictDialog />);
+    fireEvent.click(screen.getByText("Ligar o Google a este perfil"));
+    expect(
+      screen.getByText(/O perfil "Explorador" deixa de abrir/),
+    ).toBeTruthy();
+    expect(fake.calls).not.toContain("move");
+    await act(async () => {
+      fireEvent.click(screen.getByText("Sim, ligar a este perfil"));
+    });
+    await waitFor(() => expect(fake.calls).toContain("move"));
+  });
+
+  it("janela sem a opção quando o outro perfil é maior", async () => {
+    setPlayer({ stars: { "v-1": 1 } });
+    await linkGoogleFlow();
+    render(<ConflictDialog />);
+    expect(screen.queryByText("Ligar o Google a este perfil")).toBeNull();
+    expect(screen.getByText("Continuar neste perfil")).toBeTruthy();
   });
 });
 
