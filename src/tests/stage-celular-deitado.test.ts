@@ -3,6 +3,7 @@ import { Capacitor } from "@capacitor/core";
 import {
   PHONE_LANDSCAPE_QUERY,
   SIDENAV_QUERY,
+  SMALL_LANDSCAPE_QUERY,
   stageQuery,
 } from "../hooks/useWideWeb";
 
@@ -12,12 +13,16 @@ describe("palco no celular deitado", () => {
 
   it("na web vale a web deitada e o celular deitado", () => {
     vi.spyOn(Capacitor, "isNativePlatform").mockReturnValue(false);
-    expect(stageQuery()).toBe(`${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`);
+    expect(stageQuery()).toBe(
+      `${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}, ${SMALL_LANDSCAPE_QUERY}`,
+    );
   });
 
   it("no app vale o mesmo: tablet deitado e celular deitado (22/12/2026)", () => {
     vi.spyOn(Capacitor, "isNativePlatform").mockReturnValue(true);
-    expect(stageQuery()).toBe(`${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`);
+    expect(stageQuery()).toBe(
+      `${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}, ${SMALL_LANDSCAPE_QUERY}`,
+    );
   });
 
   it("a faixa do celular deitado começa onde a web deitada termina", () => {

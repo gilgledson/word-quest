@@ -31,6 +31,17 @@ export const PHONE_LANDSCAPE_QUERY =
   "(orientation: landscape) and (min-width: 600px) and (max-height: 439px)";
 
 /**
+ * Janela deitada estreita (22/12/2026): a página da Playgama abre o jogo num quadro de uns 585×344 num
+ * notebook. Abaixo de 600px de largura valia a coluna do celular em pé, sem altura para o tabuleiro:
+ * as casas ficavam com 5px. Agora entra o palco, reduzido.
+ * Com toque, a partir de 500px e bem deitada: o teclado aberto num celular em pé deixa a janela mais
+ * larga que alta, e ali o palco não pode entrar. Com mouse não há teclado na tela: vale desde 400px.
+ */
+export const SMALL_LANDSCAPE_QUERY =
+  "(min-width: 500px) and (max-width: 599px) and (min-aspect-ratio: 4/3), " +
+  "(pointer: fine) and (min-width: 400px) and (max-width: 599px) and (min-aspect-ratio: 6/5)";
+
+/**
  * O palco e o layout largo usam `@container` e `:has()` (Chrome 105, Safari 16). Sem eles, o palco só
  * entra depois que src/web/legacyCss.ts refaz as folhas de estilo; se não der, fica a coluna do celular.
  */
@@ -54,7 +65,7 @@ export function modernLayout() {
  */
 export function stageQuery() {
   if (!modernLayout()) return "not all";
-  return `${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`;
+  return `${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}, ${SMALL_LANDSCAPE_QUERY}`;
 }
 
 const stageNow = () =>
