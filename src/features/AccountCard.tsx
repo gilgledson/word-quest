@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Cloud, LogOut, UserRound } from "lucide-react";
 import { usePlayer } from "../stores/player";
 import {
+  canMoveGoogleHere,
   checkSession,
   finishRedirectFlow,
   hasPendingProgress,
@@ -199,9 +200,10 @@ export function ConflictDialog() {
   const conflict = useAccount((s) => s.conflict);
   const busy = useAccount((s) => s.busy);
   const me = usePlayer((s) => s.player);
-  const [confirm, setConfirm] = useState(false);
+  const [confirm, setConfirm] = useState<"switch" | "move">();
   if (!conflict) return null;
   const other = conflict.other.summary;
+  const canMove = canMoveGoogleHere(me, other);
   const myWords = Object.values(me.wordsFound).reduce(
     (a, l) => a + l.length,
     0,
@@ -234,35 +236,55 @@ export function ConflictDialog() {
             )}
           </div>
         </div>
-        {confirm && <p className="account-warn">{t.switchWarn}</p>}
+        {confirm === "switch" && <p className="account-warn">{t.switchWarn}</p>}
+        {confirm === "move" && (
+          <p className="account-warn">{t.moveWarn(other?.name ?? "—")}</p>
+        )}
         <div className="swap-actions">
           {confirm ? (
             <>
-              <button type="button" onClick={() => setConfirm(false)}>
+              <button type="button" onClick={() => setConfirm(undefined)}>
                 {t.cancel}
               </button>
               <button
                 type="button"
                 className="primary"
                 disabled={busy}
-                onClick={() => void resolveConflict("switch")}
+                onClick={() => void resolveConflict(confirm)}
               >
-                {busy ? t.busy : t.confirmSwitch}
+                {busy
+                  ? t.busy
+                  : confirm === "move"
+                    ? t.confirmMove
+                    : t.confirmSwitch}
               </button>
             </>
           ) : (
             <>
-              <button type="button" onClick={() => setConfirm(true)}>
+              <button type="button" onClick={() => setConfirm("switch")}>
                 {t.switchTo}
               </button>
               <button
                 type="button"
-                className="primary"
-                autoFocus
+                className={canMove ? undefined : "primary"}
+                autoFocus={!canMove}
                 onClick={() => void resolveConflict("stay")}
               >
                 {t.stay}
               </button>
+              {canMove && (
+                <button
+                  type="button"
+                  className="primary account-move"
+                  autoFocus
+                  onClick={() => {
+                    track("google_move_shown");
+                    setConfirm("move");
+                  }}
+                >
+                  {t.moveHere}
+                </button>
+              )}
             </>
           )}
         </div>

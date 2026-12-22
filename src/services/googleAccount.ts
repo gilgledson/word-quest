@@ -24,6 +24,7 @@ import {
   linkWithRedirect,
   signInWithCredential,
   signOut,
+  unlink,
   type Auth,
   type OAuthCredential,
   type User,
@@ -269,6 +270,56 @@ export function summaryOf(
     levels: Object.keys(progress?.stars ?? {}).length,
     words: words || (typeof p.words === "number" ? p.words : 0),
   };
+}
+
+/**
+ * Traz a conta Google para o jogador ATUAL (escolha do jogador no conflito, só quando o outro perfil
+ * tem menos progresso): entra no outro perfil num app secundário só em memória (o Firebase confere a
+ * credencial — é a prova de que o jogador é dono da conta Google), solta o Google dele, apaga o
+ * e-mail/nome que vieram do Google (senão o Firebase recusa a mesma conta em outro uid) e liga ao uid
+ * atual. O outro perfil continua existindo, sem conta. Se ligar aqui falhar, devolve o Google a ele.
+ */
+export async function moveGoogleHere(
+  credential: OAuthCredential,
+): Promise<{ uid: string; google: GoogleInfo }> {
+  const me = await currentUser();
+  const app = initializeApp(firebaseConfig, `move-${Date.now()}`);
+  try {
+    const otherAuth: Auth = initializeAuth(app, {
+      persistence: inMemoryPersistence,
+    });
+    const other = (await signInWithCredential(otherAuth, credential)).user;
+    if (other.uid === me.uid)
+      return { uid: me.uid, google: infoOf(other) ?? {} };
+    await unlink(other, "google.com");
+    await clearGoogleIdentity(await other.getIdToken(true));
+    try {
+      const res = await linkWithCredential(me, credential);
+      return { uid: res.user.uid, google: infoOf(res.user) ?? {} };
+    } catch (e) {
+      await linkWithCredential(other, credential).catch(() => {});
+      throw e;
+    }
+  } finally {
+    await deleteApp(app).catch(() => {});
+  }
+}
+
+/** Apaga e-mail, nome e foto que o Google deixou na conta (não há função no SDK para o e-mail). */
+async function clearGoogleIdentity(idToken: string): Promise<void> {
+  const res = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:update?key=${firebaseConfig.apiKey}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        idToken,
+        deleteAttribute: ["EMAIL", "DISPLAY_NAME", "PHOTO_URL"],
+      }),
+    },
+  );
+  if (!res.ok)
+    throw Object.assign(new Error("não limpou"), { code: "clear-identity" });
 }
 
 /** Entra na conta da credencial NESTE aparelho (troca confirmada pelo jogador). */

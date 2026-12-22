@@ -310,8 +310,51 @@ async function completeSwitch(
   reload();
 }
 
+/**
+ * O jogador pode trazer a conta Google para o perfil deste aparelho só quando o perfil da conta
+ * Google tem menos (ou o mesmo) progresso: assim ninguém solta, sem querer, um perfil maior.
+ */
+export function canMoveGoogleHere(me: Player, other?: AccountSummary) {
+  if (!other) return false;
+  const words = Object.values(me.wordsFound).reduce((a, l) => a + l.length, 0);
+  return other.levels <= Object.keys(me.stars).length && other.words <= words;
+}
+
+/** Liga a conta Google a ESTE perfil, soltando-a do outro (que continua existindo, sem conta). */
+async function moveHere(conflict: Conflict) {
+  if (!canMoveGoogleHere(player(), conflict.other.summary)) return;
+  const g = await loader();
+  const uid = player().account?.uid ?? (await g.sessionNow())?.uid ?? "";
+  try {
+    await backupLocal(uid, player(), "move");
+  } catch (e) {
+    track("backup_error", { code: codeOf(e).slice(0, 40) });
+    useAccount.setState({ notice: "error" });
+    return;
+  }
+  let linked: { uid: string; google: GoogleInfo };
+  try {
+    linked = await g.moveGoogleHere(conflict.credential);
+  } catch (e) {
+    const code = codeOf(e);
+    track("google_move_error", { code: code.slice(0, 40) });
+    useAccount.setState({
+      notice: code.includes("network") ? "offline" : "error",
+    });
+    return;
+  }
+  setAccount(linked.uid, linked.google);
+  track("google_conflict_choice", { choice: "move" });
+  useAccount.setState({
+    conflict: undefined,
+    notice: "linked",
+    mismatch: undefined,
+  });
+  void syncNow();
+}
+
 /** Botões do conflito. */
-export async function resolveConflict(choice: "stay" | "switch") {
+export async function resolveConflict(choice: "stay" | "switch" | "move") {
   const conflict = useAccount.getState().conflict;
   if (!conflict) return;
   if (choice === "stay") {
@@ -319,9 +362,10 @@ export async function resolveConflict(choice: "stay" | "switch") {
     useAccount.setState({ conflict: undefined });
     return;
   }
-  useAccount.setState({ busy: true });
+  useAccount.setState({ busy: true, notice: undefined });
   try {
-    await switchTo(conflict, "confirmed");
+    if (choice === "move") await moveHere(conflict);
+    else await switchTo(conflict, "confirmed");
   } finally {
     useAccount.setState({ busy: false });
   }

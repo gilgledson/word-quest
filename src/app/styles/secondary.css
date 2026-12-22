@@ -548,6 +548,9 @@
 .account-card .account-note {
   font-size: 14px;
 }
+.account-conflict .swap-actions .account-move {
+  grid-column: 1 / -1;
+}
 .account-card .account-warn,
 .account-conflict .account-warn {
   color: #8a4b00;
