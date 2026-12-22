@@ -1,7 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { normalize } from "../game/engine/grid";
 import { bookKey } from "../game/book";
 import { normalizeWord } from "../game/builder/dictionary";
+import { backupLocal } from "../services/backups";
+import { backupStore, initialPlayer } from "../services/repository";
 import { convertUnits } from "../../scripts/postcss-web-stage.mjs";
 
 const sources = import.meta.glob("../**/*.{ts,tsx}", {
@@ -11,13 +13,39 @@ const sources = import.meta.glob("../**/*.{ts,tsx}", {
 }) as Record<string, string>;
 
 describe("navegador antigo", () => {
-  it("nenhum arquivo do jogo usa lookbehind (Safari até 16.3 não abre)", () => {
-    const bad = Object.entries(sources)
-      .filter(([f]) => !f.startsWith("./") && !f.includes("/tests/"))
-      .filter(([, s]) => /\(\?<[=!]/.test(s))
-      .map(([f]) => f);
-    expect(Object.keys(sources).length).toBeGreaterThan(100);
-    expect(bad).toEqual([]);
+  /**
+   * Complemento do eslint-plugin-compat (.oxlintrc.json, `npm run lint`), que não sabe o tipo das
+   * variáveis: ele acusa `[1].toSorted()`, mas não `lista.toSorted()`.
+   */
+  const FORBIDDEN: Record<string, RegExp> = {
+    "lookbehind (Safari até 16.3 não abre)": /\(\?<[=!]/,
+    "findLast/findLastIndex": /\.findLast(Index)?\(/,
+    "toSorted/toReversed/toSpliced": /\.to(Sorted|Reversed|Spliced)\(/,
+    "Object.groupBy/Map.groupBy": /\b(Object|Map)\.groupBy\(/,
+    "Promise.withResolvers": /\bPromise\.withResolvers\b/,
+    "AbortSignal.timeout/any": /\bAbortSignal\.(timeout|any)\(/,
+  };
+  const game = Object.entries(sources).filter(
+    ([f]) => !f.startsWith("./") && !f.includes("/tests/"),
+  );
+  it.each(Object.entries(FORBIDDEN))("o jogo não usa %s", (_, re) => {
+    expect(game.length).toBeGreaterThan(100);
+    expect(game.filter(([, s]) => re.test(s)).map(([f]) => f)).toEqual([]);
+  });
+
+  it("a cópia de segurança funciona sem structuredClone", async () => {
+    vi.stubGlobal("structuredClone", undefined);
+    const add = vi.spyOn(backupStore, "add").mockResolvedValue(1);
+    vi.spyOn(backupStore, "list").mockResolvedValue([]);
+    try {
+      await backupLocal("u1", initialPlayer, "teste", 1);
+      const saved = add.mock.calls[0][0].data;
+      expect(saved).toEqual(JSON.parse(JSON.stringify(initialPlayer)));
+      expect(saved).not.toBe(initialPlayer);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    }
   });
 
   it("tira os acentos e mantém o Ñ igual à regra antiga", () => {
