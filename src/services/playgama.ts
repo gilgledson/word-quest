@@ -21,6 +21,7 @@ import { LANG_KEY, setLang } from "../i18n";
 interface Bridge {
   initialize(): Promise<void>;
   setGameLoadingProgress?(percent: number): void;
+  gameVersion?: string | null;
   EVENT_NAME: Record<string, string>;
   platform: {
     language?: string;
@@ -65,6 +66,8 @@ export async function initPlaygama() {
   const b = bridge();
   if (!b) return;
   try {
+    // Versão do pacote nos eventos e nos erros, para comparar um arquivo com o outro no painel deles.
+    b.gameVersion = __BUNDLE_VERSION__;
     await b.initialize();
     ready = true;
     setPlaygamaStoreReady(true);
