@@ -14,7 +14,7 @@ html.web-stage body {
   width: var(--stage-w);
   height: var(--stage-h);
   min-height: 0;
-  margin: var(--stage-top) 0 0;
+  margin: var(--stage-top) 0 0 var(--stage-left, 0px);
   overflow: hidden;
 }
 /* Fundo escuro com o recorte das dicas do tutorial (react-joyride): a biblioteca mede o alvo em px da
@@ -23,7 +23,8 @@ html.web-stage body {
    --stage-top), para o recorte cair em cima do placar, da pista etc. O balão em si já se posiciona certo. */
 html.web-stage .react-joyride__overlay {
   zoom: calc(1 / var(--stage-zoom));
-  translate: 0 calc(-1 * var(--stage-top, 0px) * var(--stage-zoom));
+  translate: calc(-1 * var(--stage-left, 0px) * var(--stage-zoom))
+    calc(-1 * var(--stage-top, 0px) * var(--stage-zoom));
 }
 
 /*

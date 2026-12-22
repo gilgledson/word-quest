@@ -333,10 +333,11 @@ export function BottomTabBar({
         aria-hidden="true"
         style={{
           width: box.width,
-          translate: `${box.left}px 0`,
+          // `transform`, não `translate`: o Chrome até 103 ignora a propriedade solta.
+          transform: `translateX(${box.left}px)`,
           transition:
             settled && !reduceMotion
-              ? `translate ${CSS_SPRING_SMOOTH}, width ${CSS_SPRING_SMOOTH}`
+              ? `transform ${CSS_SPRING_SMOOTH}, width ${CSS_SPRING_SMOOTH}`
               : "none",
         }}
         className={cn(

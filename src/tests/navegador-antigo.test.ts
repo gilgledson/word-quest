@@ -4,7 +4,13 @@ import { bookKey } from "../game/book";
 import { normalizeWord } from "../game/builder/dictionary";
 import { backupLocal } from "../services/backups";
 import { backupStore, initialPlayer } from "../services/repository";
-import { convertUnits } from "../../scripts/postcss-web-stage.mjs";
+import postcss from "postcss";
+import { stageQuery } from "../hooks/useWideWeb";
+import webStage, {
+  convertUnits,
+  flatSelector,
+  transformFallback,
+} from "../../scripts/postcss-web-stage.mjs";
 
 const sources = import.meta.glob("../**/*.{ts,tsx}", {
   query: "?raw",
@@ -48,6 +54,17 @@ describe("navegador antigo", () => {
     }
   });
 
+  it("sem @container o palco da tela deitada não liga", () => {
+    try {
+      vi.stubGlobal("CSS", { supports: () => false });
+      expect(stageQuery()).toBe("not all");
+      vi.stubGlobal("CSS", { supports: () => true });
+      expect(stageQuery()).toContain("landscape");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("tira os acentos e mantém o Ñ igual à regra antiga", () => {
     // Montada em texto para não ser confundida com uso no jogo.
     const old = new RegExp(
@@ -75,5 +92,50 @@ describe("navegador antigo", () => {
     expect(convertUnits("clamp(8px, 2dvh, 22px)")).toBe(
       "clamp(8px, calc(2 * var(--stage-vh, var(--dvh, 1vh))), 22px)",
     );
+  });
+
+  it("translate, rotate e scale soltos ganham um transform equivalente", () => {
+    const of = (css: Record<string, string>) =>
+      transformFallback(
+        Object.entries(css).map(([prop, value]) => ({ prop, value })),
+      );
+    expect(of({ translate: "-50% 0" })).toBe("translate(-50%, 0)");
+    expect(of({ translate: "0 calc(-1 * (1px + 2px) * 3)" })).toBe(
+      "translate(0, calc(-1 * (1px + 2px) * 3))",
+    );
+    expect(of({ transform: "skewX(1deg)", rotate: "45deg" })).toBe(
+      "rotate(45deg) skewX(1deg)",
+    );
+    expect(of({ translate: "none" })).toBe("none");
+    expect(of({ color: "red" })).toBeNull();
+  });
+
+  it("@layer ganha uma cópia que perde do nosso CSS", async () => {
+    expect(flatSelector(".a:hover::before")).toBe(":where(.a:hover)::before");
+    expect(flatSelector(":before")).toBe(":before");
+    const { css } = await postcss([webStage()]).process(
+      "@layer utilities{.fixed{position:fixed}}",
+      { from: undefined },
+    );
+    expect(css).toContain("@layer utilities{.fixed{position:fixed}}");
+    expect(css.replace(/\s+/g, "")).toContain(
+      "@supportsnotselector(:has(a)){:where(.fixed){position:fixed}}",
+    );
+  });
+
+  it("nenhum componente comum usa translate, rotate ou scale soltos no style", () => {
+    // Nos componentes do motion o próprio motion escreve `transform`.
+    const bad = game.flatMap(([f, s]) =>
+      [...s.matchAll(/<([\w.]+)[^<>]*?style=\{\{([^}]|\}(?!\}))*\}\}/g)]
+        .filter(
+          ([tag, name]) =>
+            !name.startsWith("motion.") &&
+            /\b(translate|rotate|scale):/.test(
+              tag.slice(tag.indexOf("style=")),
+            ),
+        )
+        .map(([, name]) => `${f} <${name}>`),
+    );
+    expect(bad).toEqual([]);
   });
 });

@@ -31,11 +31,29 @@ export const PHONE_LANDSCAPE_QUERY =
   "(orientation: landscape) and (min-width: 600px) and (max-height: 439px)";
 
 /**
+ * O palco e o layout largo usam `@container` e `:has()` (Chrome 105, Safari 16). Sem eles, o palco só
+ * entra depois que src/web/legacyCss.ts refaz as folhas de estilo; se não der, fica a coluna do celular.
+ */
+let legacyReady = false;
+export function setLegacyReady(ready: boolean) {
+  legacyReady = ready;
+}
+export function modernLayout() {
+  return (
+    legacyReady ||
+    typeof CSS === "undefined" ||
+    !CSS.supports ||
+    CSS.supports("container-type", "size")
+  );
+}
+
+/**
  * Onde o palco vale, na web e no app: a tela deitada larga (SIDENAV_QUERY: computador, tablet) ou o
  * celular deitado. Desde 22/12/2026 o tablet deitado no app também usa o palco (pedido do dono: tablet
  * deitado); antes ele ficava com a coluna do celular no meio da tela.
  */
 export function stageQuery() {
+  if (!modernLayout()) return "not all";
   return `${SIDENAV_QUERY}, ${PHONE_LANDSCAPE_QUERY}`;
 }
 
@@ -84,7 +102,7 @@ export function useWideWeb() {
   // casa com SIDENAV_QUERY). Mantido para o dia em que o palco for desligado.
   const wide = useWebQuery(WIDE_QUERY);
   const stage = useStage();
-  return wide && !stage;
+  return wide && !stage && modernLayout();
 }
 
 /**

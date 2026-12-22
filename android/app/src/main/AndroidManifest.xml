@@ -18,7 +18,7 @@
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait"
+            android:screenOrientation="user"
             android:exported="true">
 
             <intent-filter>
@@ -106,8 +106,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- O jogo fica em pé (screenOrientation="portrait"), mas isso não pode impedir a instalação em
-         aparelhos sem tela retrato (Chromebook, Play Games no PC, Android XR): o recurso é opcional. -->
+    <!-- O jogo gira com o aparelho, respeitando a trava de rotação do jogador (screenOrientation="user"),
+         e pode ser instalado em aparelhos sem tela retrato (Chromebook, Play Games no PC, Android XR): o recurso é opcional. -->
     <uses-feature
         android:name="android.hardware.screen.portrait"
         android:required="false" />

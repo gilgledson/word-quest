@@ -628,6 +628,18 @@
     display: none;
   }
 }
+/* Navegador sem :has() (Chrome antes do 105): sem isto o logo passava por baixo do 🔥 e das moedas. */
+@supports not selector(:has(a)) {
+  .app > header .brand {
+    min-width: 0;
+  }
+  .app > header .brand-wordmark {
+    min-width: 0;
+    flex-shrink: 1;
+    height: auto;
+    object-fit: contain;
+  }
+}
 
 /* Baú da sorte (aba Itens da loja). */
 .shop-lucky {

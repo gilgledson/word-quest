@@ -1,15 +1,19 @@
 package br.com.wordquest.game;
 
 import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.WindowManager;
 import androidx.activity.EdgeToEdge;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
   @Override
   public void onCreate(Bundle savedInstanceState) {
-    // Tablet (lado menor de 600dp ou mais) fica deitado; celular segue em pé, como no manifesto.
+    // Tablet (lado menor de 600dp ou mais) fica deitado; o celular gira com o jogador, como no manifesto.
     // Pedido do dono (22/12/2026). No Android 16+ o sistema ignora a trava em telas grandes e o jogador
     // gira à vontade: o jogo tem layout para os dois jeitos (palco deitado e coluna em pé).
     if (getResources().getConfiguration().smallestScreenWidthDp >= 600) {
@@ -31,5 +35,29 @@ public class MainActivity extends BridgeActivity {
     EdgeToEdge.enable(this);
     // A tela fica acesa enquanto o app está em primeiro plano; ao sair, volta ao normal.
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    updateStatusBar(getResources().getConfiguration());
+  }
+
+  @Override
+  public void onConfigurationChanged(Configuration config) {
+    super.onConfigurationChanged(config);
+    updateStatusBar(config);
+  }
+
+  /**
+   * Celular deitado: o relógio e a bateria ficavam por cima do topo do jogo. A barra de status some
+   * (volta por uns segundos ao arrastar da borda) e reaparece em pé. Tablet segue como estava.
+   */
+  private void updateStatusBar(Configuration config) {
+    WindowInsetsControllerCompat bars =
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+    bars.setSystemBarsBehavior(
+        WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+    if (config.orientation == Configuration.ORIENTATION_LANDSCAPE
+        && config.smallestScreenWidthDp < 600) {
+      bars.hide(WindowInsetsCompat.Type.statusBars());
+    } else {
+      bars.show(WindowInsetsCompat.Type.statusBars());
+    }
   }
 }

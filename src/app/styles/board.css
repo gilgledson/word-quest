@@ -566,7 +566,10 @@
   display: grid;
   justify-items: center;
   width: 210px;
-  translate: -50% -50%;
+  /* O motion anima o `transform`: a metade da largura sai na margem (Chrome até 103 não tem
+     `translate` solto). */
+  margin-left: -105px;
+  translate: 0 -50%;
 }
 /* "+N" montado com os algarismos 3D (public/art/resultado/numeros), um pouco sobrepostos. */
 .word-burst-number {
