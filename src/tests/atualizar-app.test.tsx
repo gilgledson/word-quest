@@ -4,6 +4,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -88,7 +89,10 @@ describe("convite e prêmio na tela inicial", () => {
     expect(
       await screen.findByText("Atualize na Play Store e ganhe 100 moedas"),
     ).toBeVisible();
-    expect(usePlayer.getState().player.oldNative).toBe("6.9");
+    // A versão é anotada num efeito depois da pintura: no CI isso pode vir um instante depois do texto.
+    await waitFor(() =>
+      expect(usePlayer.getState().player.oldNative).toBe("6.9"),
+    );
     fireEvent.click(screen.getByRole("button", { name: "Atualizar" }));
     expect(open).toHaveBeenCalledWith(
       "market://details?id=br.com.wordquest.game",
