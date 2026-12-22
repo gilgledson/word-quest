@@ -219,6 +219,24 @@ export function trackAppReady(bundle: string) {
   });
   // Versão ao vivo do jogo em todos os relatórios (a do Analytics é só a do app instalado).
   setUserProperty("bundle", bundle.slice(0, 36));
+  trackWebView();
+}
+
+/**
+ * Versão principal do Chrome que roda o jogo, lida do user agent (só o número, ex. "137"; "?" se
+ * não der para ler). No app é a do Android System WebView, que pode ficar velha em celulares sem
+ * atualização; o pacote mira Chrome 90+ (vite.config.ts). Só no app: na web o Analytics já mede o
+ * navegador.
+ */
+export function webViewMajor(ua = navigator.userAgent): string {
+  const m = /Chrome\/(\d+)\./.exec(ua);
+  return m ? m[1]! : "?";
+}
+export function trackWebView() {
+  if (!native()) return;
+  const major = webViewMajor();
+  setUserProperty("webview", major);
+  void Telemetry.setContext({ key: "webview", value: major }).catch(() => {});
 }
 /** Tela aberta: vira `screen_view` no Analytics e contexto do próximo relatório de falha. */
 export function trackScreen(pathname: string) {
