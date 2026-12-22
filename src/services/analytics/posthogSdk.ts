@@ -149,16 +149,24 @@ export async function startPosthogClient(
   // vazia e os eventos sumiriam). Usa sempre a que `init` devolve.
   const ph = new PostHog().init(config.token, posthogOptions(config));
   if (!ph) return undefined;
+  // Versão da loja: lida antes de soltar a fila (senão os eventos do carregamento saem com "?").
+  // Espera no máximo 1,5 s; se chegar depois, vale a partir dali.
+  const appVersion = host.appVersion().catch(() => undefined);
+  const early = await Promise.race([
+    appVersion,
+    new Promise<undefined>((r) => window.setTimeout(r, 1500)),
+  ]);
   ph.register({
     platform: host.platform,
     build_version: host.buildVersion,
-    app_version: host.native ? "?" : "web",
+    app_version: early ?? (host.native ? "?" : "web"),
     language: host.lang(),
     ...viewportContext(),
   });
-  void host.appVersion().then((v) => {
-    if (v) ph.register({ app_version: v });
-  });
+  if (!early)
+    void appVersion.then((v) => {
+      if (v) ph.register({ app_version: v });
+    });
   // Tamanho/orientação mudam (girar o celular, redimensionar a janela do portal).
   let resizeTimer: number | undefined;
   window.addEventListener("resize", () => {

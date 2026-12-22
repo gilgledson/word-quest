@@ -157,4 +157,41 @@ describe("SDK real do PostHog com rede simulada", () => {
     expect(all).toMatch(/"p_[0-9a-f]{32}"/);
     history.pushState({}, "", "/");
   }, 10_000);
+
+  it('no app, o primeiro evento já sai com a versão da loja (não com "?")', async () => {
+    requests.length = 0;
+    localStorage.clear();
+    const { startPosthogClient } =
+      await import("../services/analytics/posthogSdk");
+    const config = readPosthogConfig({
+      VITE_POSTHOG_ENABLED: "1",
+      VITE_POSTHOG_PROJECT_TOKEN: "phc_" + "v".repeat(40),
+      VITE_POSTHOG_COLLECTION_RULE: "notice",
+    } as ImportMetaEnv);
+    const client = await startPosthogClient(config, {
+      platform: "android",
+      buildVersion: "builtin",
+      native: true,
+      lang: () => "pt",
+      // A versão nativa chega um pouco depois (ponte do Capacitor).
+      appVersion: () => new Promise((r) => setTimeout(() => r("7.18"), 50)),
+      accountUid: () => undefined,
+      onAccountChange: () => {},
+      setFlagSource: () => {},
+    });
+    client!.capture("app_ready", { load_ms: 1 });
+    await new Promise((r) => setTimeout(r, 4000));
+    const events = requests
+      .filter((r) => r.body.startsWith("{"))
+      .flatMap(
+        (r) =>
+          (
+            JSON.parse(r.body) as {
+              batch: { event: string; properties: Record<string, unknown> }[];
+            }
+          ).batch,
+      );
+    const ready = events.find((e) => e.event === "app_ready");
+    expect(ready?.properties.app_version).toBe("7.18");
+  }, 10_000);
 });
