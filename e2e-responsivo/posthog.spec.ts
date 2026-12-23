@@ -101,7 +101,6 @@ for (const [alvo, tamanho, plataforma] of [
     test.setTimeout(150_000);
     const jogo = await abrir(alvo, tamanho, null);
     await expect(guia(jogo)).toBeVisible();
-    await jogo.$(".coach-go").click();
     while (await jogo.$('.coach[data-step="word"]').count())
       await tocarLetraGuiada(jogo);
     await jogo.$(".confirm-button").click();
@@ -157,7 +156,6 @@ for (const [alvo, tamanho] of [
     test.setTimeout(150_000);
     const jogo = await abrir(alvo, tamanho, null);
     await expect(guia(jogo)).toBeVisible();
-    await jogo.$(".coach-go").click();
     while (await jogo.$('.coach[data-step="word"]').count())
       await tocarLetraGuiada(jogo);
     await jogo.$(".confirm-button").click();

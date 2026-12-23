@@ -5,14 +5,14 @@ import { waitSaved } from "./storage";
 const dialog = (page: Page) =>
   page.locator("#react-joyride-portal [role=alertdialog]");
 const guide = (page: Page) => page.getByRole("region", { name: "Tutorial" });
-/** Abre a fase 1 e passa o primeiro passo do guia (a pista), que segura o banco até o "Entendi". */
+/** Abre a fase 1: o guia já começa nas letras (a pista fica acesa no tabuleiro). */
 const open = async (page: Page) => {
   await page.goto("/play/vila-1");
   await expect(page.locator(".board .cell")).toHaveCount(36);
-  await expect(guide(page)).toContainText("Esta é a pista");
-  await expect(guide(page)).toContainText('"Cai da chuva" é AGUA');
-  await guide(page).getByRole("button", { name: "Entendi" }).click();
-  await expect(guide(page)).toContainText("Monte sua primeira palavra!");
+  await expect(guide(page)).toContainText("Próxima letra: A");
+  await expect(page.locator(".board .selected-clue")).toContainText(
+    "Cai da chuva",
+  );
 };
 const center = async (l: Locator) => {
   const b = (await l.boundingBox())!;
@@ -40,7 +40,7 @@ test("jogada guiada: arrasta as letras pela tela escura, confirma e segue para a
   const height = () =>
     page.evaluate(() => document.querySelector(".board-area")!.clientHeight);
   const h0 = await height();
-  await expect(guide(page)).toContainText("Monte sua primeira palavra!");
+  await expect(guide(page)).toContainText("0 de 4 letras");
   await expect(
     page.getByRole("button", { name: /Passar a vez/ }),
   ).toBeDisabled();
@@ -87,9 +87,10 @@ test.describe("em 360×640", () => {
     page,
   }) => {
     await open(page);
+    // O Pular aparece com a primeira letra (ou depois de alguns segundos).
+    await dragSuggested(page);
     const skip = page.getByRole("button", { name: "Pular", exact: true });
     await expect(skip).toBeInViewport();
-    await dragSuggested(page);
     await page.setViewportSize({ width: 640, height: 360 });
     await expect
       .poll(async () => {

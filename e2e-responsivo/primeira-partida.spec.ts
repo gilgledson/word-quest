@@ -37,8 +37,7 @@ for (const [alvo, tamanhos] of CASOS)
       const jogo = await abrir(alvo, t, null);
       // Quem é novo cai direto na fase 1, com o guia.
       await expect(guia(jogo)).toBeVisible();
-      await conferirGuia(jogo, "pista");
-      await jogo.$(".coach-go").click();
+      // Começa já nas letras: sem balão de texto da pista.
       while (await jogo.$('.coach[data-step="word"]').count()) {
         await conferirGuia(jogo, "letra");
         await tocarLetraGuiada(jogo);

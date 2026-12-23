@@ -1801,6 +1801,22 @@
   gap: 14px;
   color: #45525c;
 }
+/* Fase 1 já nas letras: o balão vira só a próxima letra e o contador, curto e grande. */
+.coach-bubble.compact {
+  padding: 10px 52px 10px 16px;
+}
+.coach-bubble.no-skip {
+  padding-right: 16px;
+}
+.coach-bubble.compact .coach-progress {
+  align-items: baseline;
+  font-size: 17px;
+  font-weight: 800;
+  color: #12264a;
+}
+.coach-bubble.compact .coach-progress strong {
+  font-size: 22px;
+}
 .coach-skip {
   /* Discreto, no canto: o balão não pode parecer um aviso que se fecha com "Pular" (quase todos
      que pulavam o faziam antes de pôr a primeira letra). */

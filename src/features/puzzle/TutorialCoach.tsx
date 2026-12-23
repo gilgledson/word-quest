@@ -47,6 +47,13 @@ interface Props {
    * (Playgama, 22/12/2026: 65% saíam da fase 1 sem pôr letra).
    */
   bankOpenOnClue?: boolean;
+  /**
+   * Começa já nas letras, sem o balão de texto da pista: a pista e as casas ficam acesas no
+   * tabuleiro, a mãozinha toca a primeira letra e o balão vira só "Próxima letra · 0 de 4". O
+   * "Pular" só aparece depois de um tempo ou da primeira letra (Playgama, 23/12/2026: 57% saíam
+   * no balão da pista sem tocar em nada, metade em menos de 10 s; 5 de 22 apertavam Pular e saíam).
+   */
+  startOnLetters?: boolean;
   copy?: {
     introTitle?: ReactNode;
     intro?: ReactNode;
@@ -65,6 +72,8 @@ type Geo = {
   tile?: Box;
 };
 const PAD = 6;
+/** Sem balão de texto, o "Pular" aparece depois disso (ou da primeira letra). */
+export const SKIP_DELAY_MS = 8000;
 const boxOf = (selector: string): Box | undefined => {
   const el = document.querySelector(selector);
   if (!el) return undefined;
@@ -99,12 +108,22 @@ export function TutorialCoach({
   extraCells = [],
   handOnCell = false,
   bankOpenOnClue = false,
+  startOnLetters = false,
   copy,
 }: Props) {
   const confirmStep = guide.complete;
+  // Sem balão de texto, o Pular espera: quem abriu e ainda não leu não pula sem querer.
+  const [skipReady, setSkipReady] = useState(!startOnLetters);
+  useEffect(() => {
+    if (skipReady) return;
+    const id = window.setTimeout(() => setSkipReady(true), SKIP_DELAY_MS);
+    return () => window.clearTimeout(id);
+  }, [skipReady]);
+  const showSkip = skipReady || guide.filled > 0 || confirmStep;
   // Primeiro passo: a pista e as casas, antes de qualquer letra (antes o tutorial já abria pedindo
   // as letras, e o jogador copiava AGUA sem ligar a palavra à pista).
-  const clueStep = !confirmStep && !clueSeen && guide.filled === 0;
+  const clueStep =
+    !startOnLetters && !confirmStep && !clueSeen && guide.filled === 0;
   const nextTile =
     !confirmStep && !clueStep && guide.next
       ? rack.find((t) => !t.joker && t.letter === guide.next!.letter)
@@ -167,7 +186,9 @@ export function TutorialCoach({
         ? bankOpenOnClue
           ? [geo?.clue, geo?.word, geo?.bank]
           : [geo?.clue, geo?.word]
-        : [geo?.word, geo?.bank]
+        : startOnLetters
+          ? [geo?.clue, geo?.word, geo?.bank]
+          : [geo?.word, geo?.bank]
   )
     .filter((b): b is Box => !!b)
     .map((b) => padBox(b, PAD, geo!.w, geo!.h));
@@ -291,7 +312,13 @@ export function TutorialCoach({
         </motion.span>
       )}
       <div
-        className="coach-bubble"
+        className={[
+          "coach-bubble",
+          startOnLetters && !confirmStep && "compact",
+          !showSkip && "no-skip",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         role="region"
         aria-label={t.region}
         aria-live="polite"
@@ -327,6 +354,16 @@ export function TutorialCoach({
               .
             </p>
           </>
+        ) : startOnLetters ? (
+          <p className="coach-progress">
+            {guide.next && (
+              <span>
+                {t.nextLetter}
+                <strong>{guide.next.letter}</strong>
+              </span>
+            )}
+            <span>{t.progress(guide.filled, guide.cells.length)}</span>
+          </p>
         ) : (
           <>
             <b>{copy?.wordTitle ?? t.firstWord}</b>
@@ -350,9 +387,11 @@ export function TutorialCoach({
             </p>
           </>
         )}
-        <button type="button" className="coach-skip" onClick={onSkip}>
-          {t.skip}
-        </button>
+        {showSkip && (
+          <button type="button" className="coach-skip" onClick={onSkip}>
+            {t.skip}
+          </button>
+        )}
       </div>
     </div>,
     document.body,

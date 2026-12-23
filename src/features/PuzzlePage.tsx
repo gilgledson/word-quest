@@ -817,23 +817,9 @@ export function Duel({
   // Funil do tutorial no Clarity: cada fase da palavra guiada vira uma "tela" (as dicas 1/4 a 4/4
   // marcam a delas em `TutorialTip`); a primeira letra colocada vira marco. Ao sair do tutorial a
   // tela volta a ser a da partida.
-  // Primeiro passo do guia: a pista. Só na memória da tela (voltar à fase mostra de novo).
-  const [clueSeen, setClueSeen] = useState(false);
-  // Uma letra posta (até retomando a fase no meio) já passou da pista: devolver a letra não a reabre.
-  const guideFilled = guide?.filled ?? 0;
-  // Saída do balão da pista medida uma vez: pelo botão ou indo direto às letras (o banco fica livre).
-  const clueOkSent = useRef(false);
-  const clueOk = (via: "button" | "letter") => {
-    if (!inTutorial || clueOkSent.current) return;
-    clueOkSent.current = true;
-    track("tutorial_clue_ok", { via });
-  };
-  useEffect(() => {
-    if (guideFilled === 0) return;
-    if (!clueSeen) clueOk("letter");
-    setClueSeen(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [guideFilled]);
+  // A fase 1 começa já nas letras (`startOnLetters`): a pista fica acesa no tabuleiro, sem o balão de
+  // texto que pedia "Entendi" (Playgama 23/12/2026: 57% saíam nele sem tocar em nada).
+  const [clueSeen, setClueSeen] = useState(true);
   const coachPhase =
     coachOn && guide && !guide.confirmed
       ? guide.filled === 0
@@ -2577,11 +2563,8 @@ export function Duel({
           word={guideName}
           clue={guidedWord?.clue ?? ""}
           clueSeen={clueSeen}
-          onClueSeen={() => {
-            clueOk("button");
-            setClueSeen(true);
-          }}
-          bankOpenOnClue
+          onClueSeen={() => setClueSeen(true)}
+          startOnLetters
           rack={rack}
           gained={
             guide.complete

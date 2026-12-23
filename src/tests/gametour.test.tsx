@@ -8,6 +8,7 @@ import {
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PuzzlePage } from "../features/PuzzlePage";
+import { SKIP_DELAY_MS } from "../features/puzzle/TutorialCoach";
 import { initialPlayer, repository } from "../services/repository";
 import { usePlayer } from "../stores/player";
 vi.mock("../services/repository", async (importOriginal) => {
@@ -204,7 +205,13 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     expect(anyRunning()).toBe(false);
   });
   it("dispensar o tutorial no ‘Pular’ também encerra as dicas", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     open();
+    // O Pular do guia aparece depois de alguns segundos.
+    act(() => {
+      vi.advanceTimersByTime(SKIP_DELAY_MS);
+    });
+    vi.useRealTimers();
     fireEvent.click(screen.getByRole("button", { name: "Pular" }));
     expect(anyRunning()).toBe(false);
   });
