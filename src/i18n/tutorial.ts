@@ -13,7 +13,7 @@ export const coachText = texts({
     points: (n: number) => `+${n} pontos`,
     clueTitle: "Esta é a pista",
     clueBefore: (clue: string) => `"${clue}" é `,
-    clueAfter: ". A resposta vai nas casas destacadas, no sentido da seta.",
+    clueAfter: ". Toque nas letras para preencher as casas destacadas.",
     clueGo: "Entendi",
     firstWord: "Monte sua primeira palavra!",
     dragBefore: "Toque nas letras para formar ",
@@ -29,8 +29,7 @@ export const coachText = texts({
     points: (n: number) => `+${n} ${n === 1 ? "point" : "points"}`,
     clueTitle: "This is the clue",
     clueBefore: (clue: string) => `"${clue}" means `,
-    clueAfter:
-      ". The answer goes in the highlighted squares, following the arrow.",
+    clueAfter: ". Tap the letters to fill the highlighted squares.",
     clueGo: "Got it",
     firstWord: "Build your first word!",
     dragBefore: "Tap the letters to spell ",
@@ -47,8 +46,7 @@ export const coachText = texts({
     points: (n: number) => `+${n} ${n === 1 ? "punto" : "puntos"}`,
     clueTitle: "Esta es la pista",
     clueBefore: (clue: string) => `"${clue}" es `,
-    clueAfter:
-      ". La respuesta va en las casillas resaltadas, en el sentido de la flecha.",
+    clueAfter: ". Toca las letras para llenar las casillas resaltadas.",
     clueGo: "Entendido",
     firstWord: "¡Arma tu primera palabra!",
     dragBefore: "Toca las letras para formar ",

@@ -821,8 +821,18 @@ export function Duel({
   const [clueSeen, setClueSeen] = useState(false);
   // Uma letra posta (até retomando a fase no meio) já passou da pista: devolver a letra não a reabre.
   const guideFilled = guide?.filled ?? 0;
+  // Saída do balão da pista medida uma vez: pelo botão ou indo direto às letras (o banco fica livre).
+  const clueOkSent = useRef(false);
+  const clueOk = (via: "button" | "letter") => {
+    if (!inTutorial || clueOkSent.current) return;
+    clueOkSent.current = true;
+    track("tutorial_clue_ok", { via });
+  };
   useEffect(() => {
-    if (guideFilled > 0) setClueSeen(true);
+    if (guideFilled === 0) return;
+    if (!clueSeen) clueOk("letter");
+    setClueSeen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [guideFilled]);
   const coachPhase =
     coachOn && guide && !guide.confirmed
@@ -2559,7 +2569,11 @@ export function Duel({
           word={guideName}
           clue={guidedWord?.clue ?? ""}
           clueSeen={clueSeen}
-          onClueSeen={() => setClueSeen(true)}
+          onClueSeen={() => {
+            clueOk("button");
+            setClueSeen(true);
+          }}
+          bankOpenOnClue
           rack={rack}
           gained={
             guide.complete

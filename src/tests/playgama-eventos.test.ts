@@ -99,6 +99,12 @@ describe("eventos na telemetria da Playgama", () => {
     expect(playgamaEvents("duel_end", { mode: "torre" })).toEqual([]);
   });
 
+  it("saída do balão da pista vira clue_ok, com o caminho", () => {
+    expect(playgamaEvents("tutorial_clue_ok", { via: "letter" })).toEqual([
+      ["tutorial_step", { step_id: "clue_ok", step_index: 0, via: "letter" }],
+    ]);
+  });
+
   it("passos do tutorial, com o que foi pulado", () => {
     track("tutorial_letter", { word_length: 4 });
     track("tutorial_word_done", { word_length: 4 });

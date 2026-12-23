@@ -41,6 +41,12 @@ interface Props {
   extraCells?: string[];
   /** A letra certa já foi escolhida: a mão toca a casa marcada (Construtor: letra e depois casa). */
   handOnCell?: boolean;
+  /**
+   * Banco de letras livre já no passo da pista: tocar a letra certa põe a letra e passa do balão.
+   * Antes o banco ficava barrado até o "Entendi", e quem ia direto às letras achava que travou
+   * (Playgama, 22/12/2026: 65% saíam da fase 1 sem pôr letra).
+   */
+  bankOpenOnClue?: boolean;
   copy?: {
     introTitle?: ReactNode;
     intro?: ReactNode;
@@ -92,6 +98,7 @@ export function TutorialCoach({
   introTarget = ".board .selected-clue",
   extraCells = [],
   handOnCell = false,
+  bankOpenOnClue = false,
   copy,
 }: Props) {
   const confirmStep = guide.complete;
@@ -157,7 +164,9 @@ export function TutorialCoach({
     confirmStep
       ? [geo?.word, geo?.confirm]
       : clueStep
-        ? [geo?.clue, geo?.word]
+        ? bankOpenOnClue
+          ? [geo?.clue, geo?.word, geo?.bank]
+          : [geo?.clue, geo?.word]
         : [geo?.word, geo?.bank]
   )
     .filter((b): b is Box => !!b)
