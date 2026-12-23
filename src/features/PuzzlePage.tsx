@@ -847,6 +847,14 @@ export function Duel({
   useEffect(() => {
     if (coachPhase) clarityScreen(coachPhase);
   }, [coachPhase]);
+  // Funil do tutorial: o jogador passou da pista (tocou nela ou já pôs letra). Uma vez por jogador,
+  // como os outros marcos do funil (`milestones`, não `tipsSeen`, que são as dicas do tutorial).
+  const clueStep = inTutorial && clueSeen;
+  useEffect(() => {
+    if (clueStep)
+      reach("tutorial_clue_viewed", { word_length: guide?.cells.length ?? 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clueStep]);
   const letterSent = useRef(false);
   const guideStarted = inTutorial && (guide?.filled ?? 0) > 0;
   useEffect(() => {

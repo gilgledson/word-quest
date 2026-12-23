@@ -138,6 +138,8 @@ import { usePlayer } from "./stores/player";
 import { watchCoins } from "./services/coinFlow";
 import { lang, setLang } from "./i18n";
 import { startClarity } from "./services/clarity";
+import { startPosthog } from "./services/analytics/posthog";
+import { posthogHost } from "./services/analytics/posthogHost";
 import { applyPlayerTags } from "./services/playerTags";
 import { noteScreen, startExitTracking } from "./services/exitTracking";
 import { reached } from "./game/funnel";
@@ -319,6 +321,8 @@ function App() {
     applyPlayerTags(usePlayer.getState().player);
     // Saídas do app e desistências de partida (app_hidden, match_abandon).
     startExitTracking();
+    // PostHog: só com a coleta liberada (analytics/privacy.ts); o SDK chega depois, sem bloquear.
+    void startPosthog(posthogHost());
     // D1: abriu o app no dia seguinte ao da instalação (d1_open).
     void import("./services/d1Open").then((m) => m.startD1Open());
     // Atribuição das campanhas: o Appodeal (e o AppsFlyer junto) liga logo na abertura do app.
@@ -440,6 +444,9 @@ function App() {
 // O idioma da sessão vale desde a primeira tela (e o `<html lang>` acompanha).
 setLang(lang());
 installErrorReporting();
+// PostHog: se a abertura travar ou quebrar antes do app_ready, liga mesmo assim aos 15 s (mesma
+// decisão de privacidade), para os erros da abertura não ficarem só na fila em memória.
+window.setTimeout(() => void startPosthog(posthogHost()), 15_000);
 trackLanguage();
 // Economia: cada ganho e gasto de moedas, com a origem, e a faixa do saldo (services/coinFlow).
 watchCoins(usePlayer);

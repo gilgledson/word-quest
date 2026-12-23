@@ -5,6 +5,7 @@
  * instalou o jogo para antes de chegar ao fim do primeiro duelo.
  */
 export type Milestone =
+  | "tutorial_clue_viewed"
   | "first_move"
   | "first_word"
   | "first_rival_turn"
@@ -25,6 +26,7 @@ export type Milestone =
  */
 export const ONBOARDING_VERSION = "v3";
 export const ONBOARDING_EVENTS = new Set([
+  "tutorial_clue_viewed",
   "tutorial_letter",
   "tutorial_word_done",
   "tutorial_complete",

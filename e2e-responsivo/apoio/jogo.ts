@@ -113,9 +113,17 @@ function preparar({
   abrir.onsuccess = () => abrir.result.close();
 }
 
+/** Pedido que o jogo fez ao PostHog (respondido aqui, nunca enviado). */
+export interface PedidoPostHog {
+  url: string;
+  corpo: Buffer | null;
+}
+
 /** O jogo aberto: no site é a própria página; no portal, o iframe dentro dela. */
 export class Jogo {
   readonly erros: string[] = [];
+  /** Pedidos ao PostHog (só existem nos pacotes gerados com o PostHog ligado; ver e2e posthog). */
+  posthog: PedidoPostHog[] = [];
   private constructor(
     readonly alvo: Alvo,
     readonly page: Page,
@@ -146,12 +154,33 @@ export class Jogo {
       colorScheme: "light",
       // O service worker do site responderia no lugar das rotas abaixo.
       serviceWorkers: "block",
+      // Teste do PostHog: o SDK descarta, em silêncio, eventos de navegador "HeadlessChrome"
+      // (filtro de robôs). Só nesse teste o navegador se apresenta como um Chrome comum.
+      ...(process.env.POSTHOG_E2E === "1"
+        ? {
+            userAgent: toque
+              ? "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
+              : "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
+          }
+        : {}),
     });
     // Nada sai da máquina: conteúdo publicado, anúncios e medição mudariam a tela de um dia para o outro.
+    const posthog: PedidoPostHog[] = [];
     await context.route(
       (url) => !["localhost", "127.0.0.1"].includes(url.hostname),
       (route) => {
         const { hostname } = new URL(route.request().url());
+        // PostHog: guarda o pedido para o teste e responde como o servidor, sem rede.
+        if (hostname.endsWith(".posthog.com")) {
+          posthog.push({
+            url: route.request().url(),
+            corpo: route.request().postDataBuffer(),
+          });
+          return route.fulfill({
+            contentType: "application/json",
+            body: JSON.stringify({ status: 1 }),
+          });
+        }
         const sdk =
           hostname === "integration.gamepix.com"
             ? SDK_GAMEPIX
@@ -164,8 +193,19 @@ export class Jogo {
       },
     );
     await context.addInitScript(preparar, { agora: AGORA, progresso });
+    // Teste do PostHog: sem as marcas de automação que o SDK usa para descartar robôs.
+    if (process.env.POSTHOG_E2E === "1")
+      await context.addInitScript(() => {
+        Object.defineProperty(Navigator.prototype, "webdriver", {
+          get: () => false,
+        });
+        Object.defineProperty(Navigator.prototype, "userAgentData", {
+          get: () => undefined,
+        });
+      });
     const page = await context.newPage();
     const jogo = new Jogo(alvo, page, context, tamanho);
+    jogo.posthog = posthog;
     await page.goto(
       alvo === "web"
         ? `${SITE}/`

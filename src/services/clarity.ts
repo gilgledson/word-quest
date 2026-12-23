@@ -9,7 +9,8 @@
  * etiquetas (idioma, versão do pacote, se ainda é novato, origem da instalação e faixas de progresso).
  * O ID de usuário é um código aleatório do aparelho (o mesmo `wq_id` do GA4), sem dado pessoal.
  */
-import { Capacitor, registerPlugin } from "@capacitor/core";
+import { registerPlugin } from "@capacitor/core";
+import { providerAllowed } from "./analytics/privacy";
 
 export const CLARITY_PROJECT = "zpj6dkcal1";
 
@@ -33,8 +34,7 @@ const plugin = () =>
   (globalThis as { ClarityPlugin?: ClarityPluginApi }).ClarityPlugin;
 
 /** O Clarity pode rodar aqui (Android com o plugin na versão da loja). */
-export const clarityAvailable = () =>
-  Capacitor.getPlatform() === "android" && !!plugin();
+export const clarityAvailable = () => providerAllowed("clarity") && !!plugin();
 
 let started = false;
 
