@@ -4,7 +4,7 @@
  * O jogo já mede tudo por `track()` (GA4 no app e no site); na Playgama o GA4 é proibido e nada
  * saía. Aqui os poucos eventos que explicam onde o jogador para viram os nomes do guia da Playgama:
  *
- * - `tutorial_step` (started, first_letter, first_word) → `tutorial_completed` | `tutorial_skipped`
+ * - `tutorial_step` (started, clue_ok, first_letter, first_word) → `tutorial_completed` | `tutorial_skipped`
  * - `level_started` → `level_completed` | `level_failed` | `level_abandoned`
  * - `player_left`: a aba foi escondida ou fechada; diz a tela e, no meio de uma partida, qual e onde.
  *   Trocar de aba também conta e o jogador pode voltar: é o último evento da sessão que interessa.
@@ -39,9 +39,9 @@ function ended(result: unknown, data: Record<string, unknown>): Event {
     : ["level_completed", clean(data)];
 }
 
-const tutorialStep = (id: string, index: number): Event => [
+const tutorialStep = (id: string, index: number, extra: Data = {}): Event => [
   "tutorial_step",
-  { step_id: id, step_index: index },
+  { step_id: id, step_index: index, ...extra },
 ];
 
 /** Evento do jogo → eventos da Playgama (nenhum quando ele não interessa ao funil). */
@@ -129,6 +129,10 @@ export function playgamaEvents(
           }),
         ],
       ];
+    // Passou do balão da pista: pelo botão ou tocando direto uma letra. Mesmo índice do início
+    // (0): fica entre `started` e `first_letter` sem renumerar o funil que já está no ar.
+    case "tutorial_clue_ok":
+      return [tutorialStep("clue_ok", 0, clean({ via: p.via }))];
     case "tutorial_letter":
       return [tutorialStep("first_letter", 1)];
     case "tutorial_word_done":

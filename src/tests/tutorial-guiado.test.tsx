@@ -79,7 +79,7 @@ function dragTo(letter: string, target: Element | null) {
   fireEvent.pointerUp(tile, { pointerId: 1, clientX: 100, clientY: 250 });
 }
 const letterAt = (k: string) => session()?.letters[k];
-/** Primeiro passo do guia: a pista. "Entendi" libera o banco. */
+/** Primeiro passo do guia: a pista. "Entendi" fecha o balão (o banco já fica livre). */
 const passClue = () =>
   fireEvent.click(within(guide()!).getByRole("button", { name: "Entendi" }));
 
@@ -97,7 +97,7 @@ describe("primeira jogada guiada do tutorial", () => {
         .sort()
         .join(""),
     );
-    // Começa pela pista: o que ela pede e onde vai a resposta; o banco espera o "Entendi".
+    // Começa pela pista: o que ela pede e onde vai a resposta.
     expect(document.querySelector(".coach")).toHaveAttribute(
       "data-step",
       "clue",
@@ -116,6 +116,26 @@ describe("primeira jogada guiada do tutorial", () => {
     // Trocar e Dica ficam desligados durante a jogada guiada.
     expect(screen.getByRole("button", { name: "Trocar" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Dica" })).toBeDisabled();
+  });
+  it("sair da pista é medido uma vez: pelo Entendi", () => {
+    open();
+    passClue();
+    fireEvent.click(tileOf(cells[0].letter));
+    expect(tracked.filter((t) => t.name === "tutorial_clue_ok")).toEqual([
+      { name: "tutorial_clue_ok", params: { via: "button" } },
+    ]);
+  });
+  it("tocar a letra direto na pista põe a letra, passa do balão e mede via letra", () => {
+    open();
+    fireEvent.click(tileOf(cells[0].letter));
+    expect(cells.some((c) => letterAt(c.key))).toBe(true);
+    expect(document.querySelector(".coach")).toHaveAttribute(
+      "data-step",
+      "word",
+    );
+    expect(tracked.filter((t) => t.name === "tutorial_clue_ok")).toEqual([
+      { name: "tutorial_clue_ok", params: { via: "letter" } },
+    ]);
   });
   it("letra errada numa casa e casa fora da palavra são recusadas", () => {
     open();
