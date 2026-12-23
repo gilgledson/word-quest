@@ -799,15 +799,54 @@ export function Duel({
   const inTutorial =
     !player.tutorialDone && !daily && !casual && puzzle?.number === 1;
   // Palavra guiada do tutorial: a primeira jogada monta essa palavra (ver `TutorialCoach`).
+  // Depois de confirmada (ou pulada) ela fica marcada em `tipsSeen` ("palavra").
+  const firstDone = player.tipsSeen.includes("palavra");
+  // Segunda palavra guiada: na volta da vez, a pista escolhida que o banco fecha inteira é guiada
+  // como a primeira (mão na letra e "“Some da vista” é SUMIR"). Ela ocupa o lugar dos balões "Por
+  // turnos" e "Resolva a charada", que travavam a tela logo depois da primeira palavra (Playgama,
+  // 23/12/2026: a maioria de quem fazia a 1ª palavra saía neles). Fica marcada em "pista".
+  const [secondId, setSecondId] = useState<string | null>(null);
+  const secondCandidate = (() => {
+    if (
+      secondId ||
+      !inTutorial ||
+      !firstDone ||
+      player.tipsSeen.includes("pista") ||
+      !puzzle ||
+      !session ||
+      session.versus?.turn !== "p" ||
+      // Só depois que o rival jogou: quem pulou a primeira palavra não cai direto noutra.
+      !session.versus.rngCount ||
+      engine?.complete(session) ||
+      session.history.some(
+        (k) => session.letters[k] && !session.locked.includes(k),
+      )
+    )
+      return undefined;
+    const fits = (id: string | undefined) => {
+      const w = id ? puzzle.words.find((x) => x.id === id) : undefined;
+      if (!w || w.id === guidedWord?.id) return undefined;
+      const g = guided(w, session);
+      return g.filled === 0 && guideUsable(g, session) ? g : undefined;
+    };
+    return fits(selected) ?? fits(tutorialPick(puzzle, session)?.wordId);
+  })();
+  useEffect(() => {
+    if (!secondCandidate) return;
+    setSecondId(secondCandidate.wordId);
+    setSelected(secondCandidate.wordId);
+    setTarget(secondCandidate.next?.key ?? null);
+  }, [secondCandidate?.wordId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const secondWord =
+    puzzle?.words.find((w) => w.id === (secondId ?? secondCandidate?.wordId)) ??
+    undefined;
+  const guideWord = firstDone ? secondWord : guidedWord;
   const guide =
-    inTutorial && guidedWord && session
-      ? guided(guidedWord, session)
-      : undefined;
-  // Depois de confirmada (ou pulada) a palavra guiada fica marcada em `tipsSeen` ("palavra").
+    inTutorial && guideWord && session ? guided(guideWord, session) : undefined;
   const guideActive =
     !!guide &&
     !!session &&
-    !player.tipsSeen.includes("palavra") &&
+    !player.tipsSeen.includes(firstDone ? "pista" : "palavra") &&
     guideUsable(guide, session);
   const coachOn =
     guideActive &&
@@ -821,7 +860,7 @@ export function Duel({
   // texto que pedia "Entendi" (Playgama 23/12/2026: 57% saíam nele sem tocar em nada).
   const [clueSeen, setClueSeen] = useState(true);
   const coachPhase =
-    coachOn && guide && !guide.confirmed
+    coachOn && !firstDone && guide && !guide.confirmed
       ? guide.filled === 0
         ? clueSeen
           ? "tutorial_1_palavra"
@@ -857,15 +896,30 @@ export function Duel({
     if (!wasDone.current && tutorialDone) clarityScreen("partida_aventura");
     wasDone.current = tutorialDone;
   }, [tutorialDone]);
-  // A palavra guiada foi confirmada: conta uma vez só (fica marcada em `tipsSeen`).
+  // A palavra guiada foi confirmada: conta uma vez só (fica marcada em `tipsSeen`). Confirmada a
+  // segunda, o tutorial termina ali: o jogador já montou duas palavras e leu uma charada.
   const guideConfirmed = !!guide?.confirmed;
   useEffect(() => {
-    if (!inTutorial || !guideConfirmed || player.tipsSeen.includes("palavra"))
-      return;
-    track("tutorial_word_done", { word_length: guide?.cells.length ?? 0 });
-    update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "palavra"] }));
+    if (!inTutorial || !guideConfirmed) return;
+    if (!firstDone) {
+      track("tutorial_word_done", { word_length: guide?.cells.length ?? 0 });
+      update((p) =>
+        p.tipsSeen.includes("palavra")
+          ? p
+          : { ...p, tipsSeen: [...p.tipsSeen, "palavra"] },
+      );
+    } else if (secondWord && !player.tipsSeen.includes("pista")) {
+      track("tutorial_complete");
+      update((p) => ({
+        ...p,
+        tutorialDone: true,
+        tipsSeen: p.tipsSeen.includes("pista")
+          ? p.tipsSeen
+          : [...p.tipsSeen, "pista"],
+      }));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inTutorial, guideConfirmed]);
+  }, [inTutorial, guideConfirmed, firstDone]);
   // Tutorial e primeiro duelo: quando a vez volta ao jogador, a palavra escolhida precisa fechar
   // com o banco (ou ao menos ter uma casa que ele preencha); senão, troca para uma que feche.
   const firstDuel = !daily && !casual && !online && easyDuel(session);
@@ -1344,19 +1398,22 @@ export function Duel({
     inTutorial && !player.tourDone && !complete
       ? !seen.includes("inicio") && !guidedWord
         ? "inicio"
-        : // A dica do rival aparece na vez dele e fica até o "Entendi", mesmo que ele jogue rápido
-          // (se sumisse com a vez dele, o jogador não chegava a fechá-la e ela não era marcada).
-          (botTurn || session.versus.rngCount > 0) && !seen.includes("duelo")
-          ? "duelo"
-          : mine && seen.includes("duelo") && !seen.includes("pista")
-            ? "pista"
-            : // Trocar e Dica esperam a vez seguinte: três balões seguidos era demais.
-              mine &&
-                seen.includes("pista") &&
-                !seen.includes("trocar") &&
-                session.versus.rngCount >= 4
-              ? "trocar"
-              : undefined
+        : // Sem balão "Por turnos": a jogada do rival já mostra o +1 e "Sua vez!". A charada vira a
+          // segunda palavra guiada; o balão "Resolva a charada" só fica para quando o banco não
+          // fecha nenhuma pista (sem segunda palavra guiada).
+          mine &&
+            (seen.includes("palavra") || !guidedWord) &&
+            session.versus.rngCount > 0 &&
+            !secondWord &&
+            !seen.includes("pista")
+          ? "pista"
+          : // Trocar e Dica esperam a vez seguinte: três balões seguidos era demais.
+            mine &&
+              seen.includes("pista") &&
+              !seen.includes("trocar") &&
+              session.versus.rngCount >= 4
+            ? "trocar"
+            : undefined
       : undefined;
   const hasPending = pendingCount > 0;
   // A vez do computador pode ser pulada (não no online: lá o tempo é do amigo ou imita uma pessoa).
@@ -1656,8 +1713,8 @@ export function Duel({
     sfx("error");
     return false;
   };
-  const guideName = guidedWord
-    ? positions(guidedWord)
+  const guideName = guideWord
+    ? positions(guideWord)
         .map((c) => c.letter)
         .join("")
     : "";
@@ -2165,9 +2222,12 @@ export function Duel({
     update((p) =>
       step === "rival"
         ? { ...p, tutorialDone: true }
-        : p.tipsSeen.includes("palavra")
+        : p.tipsSeen.includes(firstDone ? "pista" : "palavra")
           ? p
-          : { ...p, tipsSeen: [...p.tipsSeen, "palavra"] },
+          : {
+              ...p,
+              tipsSeen: [...p.tipsSeen, firstDone ? "pista" : "palavra"],
+            },
     );
   };
   const tutorialStep = botTurn ? 3 : hasPending ? 2 : 1;
@@ -2561,10 +2621,11 @@ export function Duel({
         <TutorialCoach
           guide={guide}
           word={guideName}
-          clue={guidedWord?.clue ?? ""}
+          clue={guideWord?.clue ?? ""}
           clueSeen={clueSeen}
           onClueSeen={() => setClueSeen(true)}
           startOnLetters
+          riddle={firstDone}
           rack={rack}
           gained={
             guide.complete
