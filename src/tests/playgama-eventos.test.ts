@@ -196,3 +196,71 @@ describe("Playgama com o PostHog configurado no build", () => {
     add.mockRestore();
   });
 });
+
+describe("aberturas seguidas da página (ciclo de recarga)", () => {
+  const mem = () => {
+    const data = new Map<string, string>();
+    return {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+    } as unknown as Storage;
+  };
+
+  it("conta as aberturas do último minuto e o intervalo desde a anterior", async () => {
+    const { noteLoad, resetLoadBurst } = await import("../services/loadBurst");
+    const store = mem();
+    resetLoadBurst();
+    expect(noteLoad(100_000, store)).toMatchObject({ quick: 1, gap_s: -1 });
+    resetLoadBurst();
+    expect(noteLoad(103_000, store)).toMatchObject({ quick: 2, gap_s: 3 });
+    resetLoadBurst();
+    expect(noteLoad(115_000, store)).toMatchObject({ quick: 3, gap_s: 12 });
+    // Mais de um minuto depois: abertura normal de novo.
+    resetLoadBurst();
+    expect(noteLoad(200_000, store)).toMatchObject({ quick: 1, gap_s: -1 });
+    resetLoadBurst();
+  });
+
+  it("uma vez por página: chamar de novo não conta outra abertura", async () => {
+    const { noteLoad, resetLoadBurst } = await import("../services/loadBurst");
+    const store = mem();
+    resetLoadBurst();
+    const first = noteLoad(1_000, store);
+    expect(noteLoad(2_000, store)).toBe(first);
+    expect(first.quick).toBe(1);
+    resetLoadBurst();
+  });
+
+  it("sem armazenamento, conta só esta abertura e não quebra", async () => {
+    const { noteLoad, resetLoadBurst } = await import("../services/loadBurst");
+    const broken = {
+      getItem: () => {
+        throw new Error("bloqueado");
+      },
+      setItem: () => {
+        throw new Error("bloqueado");
+      },
+    } as unknown as Storage;
+    resetLoadBurst();
+    expect(noteLoad(1_000, broken)).toMatchObject({ quick: 1, gap_s: -1 });
+    resetLoadBurst();
+  });
+
+  it("app_ready vira page_opened na Playgama, com o tipo de abertura", () => {
+    expect(
+      playgamaEvents("app_ready", {
+        load_ms: 900,
+        bundle: "x",
+        nav: "reload",
+        quick: 3,
+        gap_s: 4,
+        framed: true,
+      }),
+    ).toEqual([
+      [
+        "page_opened",
+        { nav: "reload", quick_loads: 3, gap_sec: 4, framed: true },
+      ],
+    ]);
+  });
+});

@@ -6,6 +6,7 @@
  *
  * - `tutorial_step` (started, clue_ok, first_letter, first_word) → `tutorial_completed` | `tutorial_skipped`
  * - `level_started` → `level_completed` | `level_failed` | `level_abandoned`
+ * - `page_opened`: como a página abriu (F5 ou nova) e quantas aberturas houve no último minuto.
  * - `player_left`: a aba foi escondida ou fechada; diz a tela e, no meio de uma partida, qual e onde.
  *   Trocar de aba também conta e o jogador pode voltar: é o último evento da sessão que interessa.
  *
@@ -144,6 +145,19 @@ export function playgamaEvents(
         [
           "tutorial_skipped",
           clean({ step_id: p.step, letters_placed: p.letters_placed }),
+        ],
+      ];
+    // Abertura da página: F5 (`reload`) ou página nova (`navigate`) e aberturas no último minuto.
+    case "app_ready":
+      return [
+        [
+          "page_opened",
+          clean({
+            nav: p.nav,
+            quick_loads: p.quick,
+            gap_sec: p.gap_s,
+            framed: p.framed,
+          }),
         ],
       ];
     case "app_hidden":
