@@ -8,7 +8,8 @@
  * - em `SDK_GAME_PAUSE` o jogo fica MUDO; em `SDK_GAME_START` volta (regra obrigatória dos dois).
  * Qualquer falha do SDK (bloqueado, fora do portal, sem id) é ignorada: o jogo segue igual.
  */
-import { platform } from "./platform";
+import { isGameDistribution, platform } from "./platform";
+import type { AdDriver, AdOutcome } from "./rewardedAds";
 import { holdMusic } from "./music";
 import { holdSfx } from "./sound";
 
@@ -62,6 +63,12 @@ const current = () => SDKS[platform()];
 let started = false;
 let ready = false;
 let paused = false;
+/** Quem espera o `SDK_READY` (o início do vídeo premiado). */
+let readyWaiters: (() => void)[] = [];
+/** O vídeo premiado foi assistido até o fim (`SDK_REWARDED_WATCH_COMPLETE`). */
+let rewardedDone = false;
+/** O SDK abriu algum anúncio desde o último pedido (`SDK_GAME_PAUSE`). */
+let adOpened = false;
 
 /** O anúncio começou ou terminou: som e música param e voltam junto. */
 function setPaused(on: boolean) {
@@ -86,8 +93,13 @@ export function startPortalAds() {
       switch (e.name) {
         case "SDK_READY":
           ready = true;
+          readyWaiters.splice(0).forEach((fn) => fn());
+          break;
+        case "SDK_REWARDED_WATCH_COMPLETE":
+          rewardedDone = true;
           break;
         case "SDK_GAME_PAUSE":
+          adOpened = true;
           setPaused(true);
           break;
         case "SDK_GAME_START":
@@ -107,6 +119,8 @@ export function startPortalAds() {
 }
 
 let playing = false;
+/** Um vídeo premiado está tocando (a partida que começa agora não pede outro anúncio por cima). */
+let rewardedShowing = false;
 /**
  * Avisa da partida (`partida_*` em `screenOf`). Ao ENTRAR numa partida pede um anúncio (o 1º da
  * sessão é o que ativa o SDK no painel do portal; o SDK decide se mostra os seguintes).
@@ -116,7 +130,7 @@ export function portalGameplay(inMatch: boolean) {
   playing = inMatch;
   const cfg = current();
   const sdk = cfg && win()[cfg.global];
-  if (!inMatch || !ready || !cfg || !sdk) return;
+  if (!inMatch || !ready || !cfg || !sdk || rewardedShowing) return;
   try {
     void Promise.resolve(cfg.show(sdk))
       .catch(() => {})
@@ -129,12 +143,84 @@ export function portalGameplay(inMatch: boolean) {
   }
 }
 
+/** Espera o `SDK_READY` por até `ms` (bloqueador de anúncio ou fora do portal: desiste). */
+function whenReady(ms: number) {
+  if (ready) return Promise.resolve(true);
+  return new Promise<boolean>((resolve) => {
+    const timer = setTimeout(() => resolve(false), ms);
+    readyWaiters.push(() => {
+      clearTimeout(timer);
+      resolve(true);
+    });
+  });
+}
+
+/** Segundos de espera pelo SDK antes de desistir do vídeo premiado nesta abertura. */
+export const GD_READY_TIMEOUT_MS = 15_000;
+
+/**
+ * Vídeo premiado pelo SDK da GameDistribution (static.gamedistribution.com/developer/
+ * rewarded-ad-rules-and-samples.pdf): só por escolha do jogador, nos mesmos botões do vídeo do app
+ * (moedas grátis na loja, dobrar o prêmio do duelo, dicas). `preloadAd("rewarded")` diz se há vídeo;
+ * a recompensa só vale com `SDK_REWARDED_WATCH_COMPLETE` (fechar antes não paga). Sem anúncio para
+ * mostrar, o `showAd` termina normal (visto em 23/12/2026): sem `SDK_GAME_PAUSE`, o motivo é `no_ad`.
+ * O som para no `SDK_GAME_PAUSE` como no anúncio comum.
+ */
+export function gdRewardedDriver(): AdDriver {
+  const sdk = () =>
+    win().gdsdk as
+      | {
+          showAd?: (type?: string) => unknown;
+          preloadAd?: (type?: string) => unknown;
+        }
+      | undefined;
+  return {
+    async setup() {
+      if (!isGameDistribution()) return false;
+      startPortalAds();
+      return whenReady(GD_READY_TIMEOUT_MS);
+    },
+    async load() {
+      const s = sdk();
+      if (!s?.showAd) return false;
+      if (!s.preloadAd) return true;
+      try {
+        await s.preloadAd("rewarded");
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    async show(): Promise<AdOutcome> {
+      const s = sdk();
+      if (!s?.showAd) return { earned: false, reason: "not_ready" };
+      rewardedDone = false;
+      adOpened = false;
+      rewardedShowing = true;
+      try {
+        await s.showAd("rewarded");
+      } catch {
+        // Sem vídeo ou fechado: só paga se o SDK avisou que foi até o fim.
+      } finally {
+        rewardedShowing = false;
+        setPaused(false);
+      }
+      if (rewardedDone) return { earned: true };
+      return { earned: false, reason: adOpened ? "closed_early" : "no_ad" };
+    },
+  };
+}
+
 /** Testes: volta ao começo. */
 export function resetPortalAdsForTests() {
   started = false;
   ready = false;
   playing = false;
   paused = false;
+  rewardedDone = false;
+  adOpened = false;
+  rewardedShowing = false;
+  readyWaiters = [];
   const w = win();
   delete w.GD_OPTIONS;
   delete w.SDK_OPTIONS;

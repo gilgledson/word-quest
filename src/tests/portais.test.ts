@@ -13,6 +13,8 @@ import { temaIAAvailable } from "../services/temaIA";
 import {
   GD_SDK_URL,
   GM_SDK_URL,
+  GD_READY_TIMEOUT_MS,
+  gdRewardedDriver,
   portalAdShowing as gdAdShowing,
   portalGameplay as gdGameplay,
   resetPortalAdsForTests as resetGameDistributionForTests,
@@ -43,12 +45,11 @@ describe("destino do build (GameDistribution)", () => {
     expect(isPortal()).toBe(true);
   });
 
-  it("segue as regras de portal: sem vídeo do app, login Google, avisos, IA nem link da loja", () => {
+  it("segue as regras de portal: sem login Google, avisos, IA nem link da loja", () => {
     localStorage.setItem("wordquest.googleLink", "1");
     portal();
     expect(accountFlag("googleLink")).toBe(false);
     expect(pushGateEnabled()).toBe(false);
-    expect(rewardedEnabled()).toBe(false);
     expect(temaIAAvailable()).toBe(false);
     expect(inviteText("ABCD")).not.toContain("http");
     const args = {
@@ -129,6 +130,100 @@ describe("SDK da GameDistribution", () => {
       }
     ).GD_OPTIONS!.onEvent({ name: "SDK_GAME_START" });
     expect(gdAdShowing()).toBe(false);
+  });
+});
+
+type GdWindow = {
+  GD_OPTIONS?: { gameId: string; onEvent(e: { name: string }): void };
+  gdsdk?: unknown;
+};
+const gdEvent = (name: string) =>
+  (window as unknown as GdWindow).GD_OPTIONS!.onEvent({ name });
+
+describe("vídeo premiado da GameDistribution", () => {
+  it("só a GameDistribution com id do jogo liga os botões de vídeo; os outros portais não", () => {
+    portal();
+    expect(rewardedEnabled()).toBe(true);
+    portal("");
+    expect(rewardedEnabled()).toBe(false);
+    vi.stubEnv("VITE_PLATFORM", "gamemonetize");
+    vi.stubEnv("VITE_PORTAL_GAME_ID", "gm-1");
+    expect(rewardedEnabled()).toBe(false);
+    vi.stubEnv("VITE_PLATFORM", "crazygames");
+    expect(rewardedEnabled()).toBe(false);
+  });
+
+  it("início espera o SDK_READY; sem ele, desiste depois do prazo", async () => {
+    vi.useFakeTimers();
+    try {
+      portal();
+      const late = gdRewardedDriver().setup();
+      await vi.advanceTimersByTimeAsync(GD_READY_TIMEOUT_MS + 1);
+      expect(await late).toBe(false);
+      resetGameDistributionForTests();
+      portal();
+      const ok = gdRewardedDriver().setup();
+      gdEvent("SDK_READY");
+      expect(await ok).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("carrega com preloadAd('rewarded'); sem vídeo, não fica pronto", async () => {
+    portal();
+    const preloadAd = vi.fn(() => Promise.resolve());
+    (window as unknown as GdWindow).gdsdk = { showAd: vi.fn(), preloadAd };
+    const d = gdRewardedDriver();
+    expect(await d.load()).toBe(true);
+    expect(preloadAd).toHaveBeenCalledWith("rewarded");
+    preloadAd.mockImplementationOnce(() =>
+      Promise.reject(new Error("no fill")),
+    );
+    expect(await d.load()).toBe(false);
+  });
+
+  it("paga só com SDK_REWARDED_WATCH_COMPLETE; fechar antes não paga", async () => {
+    portal();
+    startGameDistribution();
+    const showAd = vi.fn(async () => {
+      gdEvent("SDK_GAME_PAUSE");
+      gdEvent("SDK_REWARDED_WATCH_COMPLETE");
+      gdEvent("SDK_GAME_START");
+    });
+    (window as unknown as GdWindow).gdsdk = { showAd };
+    const d = gdRewardedDriver();
+    expect(await d.show()).toEqual({ earned: true });
+    expect(showAd).toHaveBeenCalledWith("rewarded");
+    expect(gdAdShowing()).toBe(false);
+    showAd.mockImplementationOnce(async () => {
+      gdEvent("SDK_GAME_PAUSE");
+    });
+    expect(await d.show()).toEqual({ earned: false, reason: "closed_early" });
+    expect(gdAdShowing()).toBe(false);
+    // Sem anúncio: o SDK resolve sem abrir nada (ou rejeita).
+    showAd.mockImplementationOnce(async () => {});
+    expect(await d.show()).toEqual({ earned: false, reason: "no_ad" });
+    showAd.mockImplementationOnce(() => Promise.reject(new Error("no fill")));
+    expect(await d.show()).toEqual({ earned: false, reason: "no_ad" });
+  });
+
+  it("partida que começa durante o vídeo premiado não pede outro anúncio por cima", async () => {
+    portal();
+    startGameDistribution();
+    gdEvent("SDK_READY");
+    let finish!: () => void;
+    const showAd = vi.fn((type?: string) =>
+      type === "rewarded"
+        ? new Promise<void>((r) => (finish = r))
+        : Promise.resolve(),
+    );
+    (window as unknown as GdWindow).gdsdk = { showAd };
+    const shown = gdRewardedDriver().show();
+    gdGameplay(true);
+    expect(showAd).toHaveBeenCalledTimes(1);
+    finish();
+    await shown;
   });
 });
 
