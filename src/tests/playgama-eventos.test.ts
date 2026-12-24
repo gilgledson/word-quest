@@ -255,11 +255,24 @@ describe("aberturas seguidas da página (ciclo de recarga)", () => {
         quick: 3,
         gap_s: 4,
         framed: true,
+        vw: 585,
+        vh: 344,
+        game_lang: "en",
+        platform_lang: "ru",
       }),
     ).toEqual([
       [
         "page_opened",
-        { nav: "reload", quick_loads: 3, gap_sec: 4, framed: true },
+        {
+          nav: "reload",
+          quick_loads: 3,
+          gap_sec: 4,
+          framed: true,
+          frame_w: 585,
+          frame_h: 344,
+          game_lang: "en",
+          platform_lang: "ru",
+        },
       ],
     ]);
   });

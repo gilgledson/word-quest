@@ -157,6 +157,10 @@ export function playgamaEvents(
             quick_loads: p.quick,
             gap_sec: p.gap_s,
             framed: p.framed,
+            frame_w: p.vw,
+            frame_h: p.vh,
+            game_lang: p.game_lang,
+            platform_lang: p.platform_lang,
           }),
         ],
       ];

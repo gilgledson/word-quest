@@ -17,6 +17,21 @@ export interface LoadInfo {
   gap_s: number;
   /** O jogo roda dentro de outra página (iframe de portal). */
   framed: boolean;
+  /** Tamanho da área do jogo em px CSS na abertura (no portal, o quadro em que ele foi aberto). */
+  vw: number;
+  vh: number;
+}
+
+/**
+ * Idioma que o portal informou, como veio (ex.: "ru", "pt_br"); o jogo só tem pt, es e en, e o
+ * resto abre em inglês. Fica guardado para ir junto com a abertura.
+ */
+let platformLang: string | undefined;
+export function notePlatformLang(raw: string | undefined) {
+  platformLang = (raw ?? "").trim().slice(0, 16) || "?";
+}
+export function platformLanguageSeen(): string | undefined {
+  return platformLang;
 }
 
 function navType(): string {
@@ -68,6 +83,8 @@ export function noteLoad(at = Date.now(), storage?: Storage): LoadInfo {
     quick: recent.length,
     gap_s: last === undefined ? -1 : Math.round((at - last) / 1000),
     framed: framed(),
+    vw: Math.round(window.innerWidth || 0),
+    vh: Math.round(window.innerHeight || 0),
   };
   return info;
 }
@@ -75,4 +92,5 @@ export function noteLoad(at = Date.now(), storage?: Storage): LoadInfo {
 /** Só para os testes. */
 export function resetLoadBurst() {
   info = undefined;
+  platformLang = undefined;
 }

@@ -17,7 +17,7 @@ import {
   setPosthogScreen,
 } from "./analytics/posthog";
 import { sendPlaygamaEvents } from "./playgamaEvents";
-import { noteLoad } from "./loadBurst";
+import { noteLoad, platformLanguageSeen } from "./loadBurst";
 import { ONBOARDING_EVENTS, ONBOARDING_VERSION } from "../game/funnel";
 import { consumeLangChange, deviceLanguage, lang, langOrigin } from "../i18n";
 import { clarityEvent, clarityScreen } from "./clarity";
@@ -233,6 +233,9 @@ export function trackAppReady(bundle: string) {
     bundle,
     // Como a página abriu e quantas vezes no último minuto (ciclo de recarga na Playgama).
     ...noteLoad(),
+    // Idioma em que o jogo abriu e, no portal, o que ele informou (pt/es/en; o resto vira inglês).
+    game_lang: lang(),
+    ...(platformLanguageSeen() ? { platform_lang: platformLanguageSeen()! } : {}),
   });
   // Versão ao vivo do jogo em todos os relatórios (a do Analytics é só a do app instalado).
   setUserProperty("bundle", bundle.slice(0, 36));
