@@ -140,7 +140,7 @@ describe("Feedback das jogadas", () => {
     );
     expect(indexes).toContain("0");
   });
-  it("letra errada no ✓: a peça-fantasma treme e volta ao banco, sem mudar o motor", () => {
+  it("letra errada no ✓: a casa fica marcada em vermelho com a letra, sem mudar o motor", () => {
     const sc = crossScenario();
     load(sc.key, sc.session);
     mount(sc.puzzle.id);
@@ -156,7 +156,10 @@ describe("Feedback das jogadas", () => {
     expect(wordFx()).toHaveLength(0);
     // A casa continua vazia: o motor devolveu a peça ao banco.
     expect(cellEl(sc.cross)).toHaveAccessibleName(/vazia/);
-    advance(600);
+    // A marca fica mais de um segundo, para o jogador ver onde errou.
+    advance(1000);
+    expect(document.querySelector(".fx-reject")).not.toBeNull();
+    advance(500);
     expect(document.querySelector(".fx-reject")).toBeNull();
   });
   it("Dica: estrela e brilho na casa, botão iluminado, custo cobrado uma só vez", () => {

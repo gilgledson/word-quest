@@ -28,6 +28,8 @@ interface Props {
   hinting: boolean;
   /** Peças em voo (da grade para o banco ou o contrário): ficam invisíveis até a letra chegar. */
   flying?: ReadonlySet<string>;
+  /** Peças recusadas agora há pouco (letra errada): piscam em vermelho no banco. */
+  rejected?: ReadonlySet<string>;
   onInsert: (tileId: string) => void;
   onSwap: () => void;
   onConfirm: () => void;
@@ -83,6 +85,7 @@ export function TurnControls({
   swapped,
   swapFree = false,
   flying,
+  rejected,
   onInsert,
   onSwap,
   onConfirm,
@@ -214,7 +217,7 @@ export function TurnControls({
             return (
               <motion.button
                 {...letterDrag.bind(t.id, t.joker ? "★" : t.letter)}
-                className={`${t.joker ? "joker" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""} ${flying?.has(t.id) ? "in-flight" : ""} ${spotlight === t.id ? "tutorial-pick" : ""} ${assistTile === t.id ? (assistTileLevel === "glow" ? "stuck-tile" : "assist-tile") : ""}`}
+                className={`${t.joker ? "joker" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""} ${flying?.has(t.id) ? "in-flight" : ""} ${rejected?.has(t.id) ? "rejected" : ""} ${spotlight === t.id ? "tutorial-pick" : ""} ${assistTile === t.id ? (assistTileLevel === "glow" ? "stuck-tile" : "assist-tile") : ""}`}
                 draggable={false}
                 disabled={!mine}
                 initial={animated ? { scale: 0.6, opacity: 0 } : false}

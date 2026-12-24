@@ -147,6 +147,10 @@ describe("primeira jogada guiada do tutorial", () => {
     expect(
       screen.getByText(`Essa casa pede o ${first.letter}.`),
     ).toBeInTheDocument();
+    // A peça recusada fica marcada em vermelho no banco.
+    expect(
+      screen.getByRole("button", { name: `Inserir letra ${other.letter}` }),
+    ).toHaveClass("rejected");
     // Casa de outra palavra (fora da guiada).
     const outside = levels[0].words
       .flatMap((w) => positions(w))
