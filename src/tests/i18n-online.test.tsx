@@ -2,6 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setLang } from "../i18n";
+import { onlineText as T } from "../i18n/online";
 import { BOARD_SIZES, inviteText, turnLabel } from "../game/online";
 import {
   memoryBackend,
@@ -48,6 +49,35 @@ describe("duelo ao vivo em inglês", () => {
     expect(onlineErrorText(new Error("x"))).toMatch(/Check your connection/);
     setLang("pt");
     expect(BOARD_SIZES[0].nome).toBe("Rápido");
+  });
+
+  it("avisos do convite e da aposta: curtos, nos três idiomas", () => {
+    const all = () => [
+      T.inviteRewarded(30),
+      T.betWon(25),
+      T.betDraw,
+      T.betLost(25),
+    ];
+    expect(all()).toEqual([
+      "+30 coins · Invite reward",
+      "Bet won · +25",
+      "Draw · your bet came back",
+      "Bet lost · −25",
+    ]);
+    setLang("es");
+    expect(all()).toEqual([
+      "+30 monedas · Premio por invitar",
+      "Apuesta ganada · +25",
+      "Empate · recuperaste tu apuesta",
+      "Apuesta perdida · −25",
+    ]);
+    setLang("pt");
+    expect(all()).toEqual([
+      "+30 moedas · Convite recompensado",
+      "Aposta ganha · +25",
+      "Empate · sua aposta voltou",
+      "Aposta perdida · −25",
+    ]);
   });
 
   it("a configuração da partida aparece em inglês", () => {

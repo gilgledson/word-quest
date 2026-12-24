@@ -777,9 +777,11 @@ describe("telas do duelo ao vivo", () => {
         .as("guest")
         .play({ ...room, rev: room.rev + 1, status: "finished" });
     });
-    expect(
-      await screen.findByText(/Convite recompensado: \+30/),
-    ).toBeInTheDocument();
+    // Flutua no topo (MatchToast), fora da página: não empurra o tabuleiro.
+    const toast = await screen.findByText(/\+30 moedas · Convite recompensado/);
+    expect(toast).toHaveClass("match-toast", "win");
+    expect(toast.closest(".match-toasts")?.parentElement).toBe(document.body);
+    expect(document.querySelector(".online-banner")).toBeNull();
     const after = usePlayer.getState().player;
     expect(after.coins).toBe(before + economy.invite);
     expect(after.invitedFriends).toEqual(["guest"]);
@@ -906,9 +908,10 @@ describe("telas do duelo ao vivo", () => {
         state: { ...room.state, scores: { p: 12, ai: 5 } },
       });
     });
-    expect(
-      await screen.findByText(/Aposta ganha: \+25 moedas/),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Aposta ganha · \+25/)).toHaveClass(
+      "match-toast",
+      "win",
+    );
     const after = usePlayer.getState().player;
     // Devolve as duas apostas (a dele e a do amigo); fora isso, o convite de amigo novo.
     expect(after.coins - (before - 25)).toBe(50 + economy.invite);
