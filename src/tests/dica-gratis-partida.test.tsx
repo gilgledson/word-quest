@@ -186,9 +186,8 @@ describe("assistência automática na partida", () => {
     expect(hintBtn()).not.toHaveClass("stuck-pulse");
     advance(T[5] - T[4]);
     expect(hintBtn()).toHaveClass("stuck-pulse");
-    expect(
-      screen.getByText("Travou? Sua primeira dica é grátis!"),
-    ).toBeInTheDocument();
+    // Sem balão de texto: no layout largo ele cobria as letras do banco (24/12/2026).
+    expect(document.querySelector(".stuck-tip")).toBeNull();
     expect(document.querySelector(".stuck-drag-hand")).toBeNull();
     // Nada colocado, nada gasto.
     expect(session()?.letters[key]).toBeUndefined();
@@ -263,14 +262,12 @@ describe("assistência automática na partida", () => {
     expect(events("assist_followed")).toHaveLength(1);
   });
 
-  it("sem dica grátis: a Dica paga não pulsa nem aparece a frase", () => {
+  it("sem dica grátis: a Dica paga não pulsa", () => {
     vi.useFakeTimers();
     open({ starterHintsUsed: 5 });
     advance(60_000);
     expect(hintBtn()).not.toHaveClass("stuck-pulse");
-    expect(
-      screen.queryByText("Travou? Sua primeira dica é grátis!"),
-    ).toBeNull();
+    expect(document.querySelector(".stuck-tip")).toBeNull();
     expect(document.querySelector(".stuck-drag-hand")).not.toBeNull();
     expect(player().coins).toBe(100);
     flushNudges();

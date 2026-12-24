@@ -257,12 +257,6 @@ export function TurnControls({
             <span key={pulse} className="confirm-pulse" aria-hidden="true" />
           )}
         </motion.button>
-        {nudging && (
-          // Camada sobreposta: a frase não empurra nada na tela.
-          <span className="stuck-tip" role="status">
-            {MT.stuckFree}
-          </span>
-        )}
         {!split && hintButton}
       </div>
     </>
