@@ -235,7 +235,9 @@ export function trackAppReady(bundle: string) {
     ...noteLoad(),
     // Idioma em que o jogo abriu e, no portal, o que ele informou (pt/es/en; o resto vira inglês).
     game_lang: lang(),
-    ...(platformLanguageSeen() ? { platform_lang: platformLanguageSeen()! } : {}),
+    ...(platformLanguageSeen()
+      ? { platform_lang: platformLanguageSeen()! }
+      : {}),
   });
   // Versão ao vivo do jogo em todos os relatórios (a do Analytics é só a do app instalado).
   setUserProperty("bundle", bundle.slice(0, 36));
