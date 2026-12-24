@@ -43,13 +43,29 @@ for (const [alvo, tamanhos] of CASOS)
         await tocarLetraGuiada(jogo);
       }
       await conferirGuia(jogo, "confirmar");
-      await jogo.$(".confirm-button").click();
-      await expect(guia(jogo)).toHaveCount(0);
+      // O guia da primeira palavra sai. Com o rival rápido, o da segunda já pode estar na tela e
+      // trocar o ✓ (travado de novo) no meio do toque: vale o efeito, a palavra confirmada.
+      await expect(async () => {
+        if (await jogo.$('.coach[data-step="confirm"]').count())
+          await jogo.$(".confirm-button").dispatchEvent("click");
+        await expect(jogo.$('.coach[data-step="confirm"]')).toHaveCount(0, {
+          timeout: 1000,
+        });
+      }).toPass({ timeout: 15_000 });
       await expect(jogo.$(".board .cell.correct").first()).toBeVisible();
 
+      let livre = false;
       await jogarAteOFim(jogo, async (vez) => {
-        if (vez === 1) await conferirPartida(jogo, "depois do tutorial");
+        // Na volta da vez, a segunda palavra vem guiada, com a charada resolvida (sem balão).
+        if (vez === 1) {
+          await expect(jogo.$(".coach-riddle")).toBeVisible();
+          await conferirGuia(jogo, "letra");
+        } else if (!livre) {
+          await conferirPartida(jogo, "depois do tutorial");
+          livre = true;
+        }
       });
+      expect(livre).toBe(true);
       await expect(resultado(jogo)).toBeVisible();
       await conferirResultado(jogo);
     });

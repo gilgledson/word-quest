@@ -54,6 +54,12 @@ interface Props {
    * no balão da pista sem tocar em nada, metade em menos de 10 s; 5 de 22 apertavam Pular e saíam).
    */
   startOnLetters?: boolean;
+  /**
+   * Segunda palavra guiada (`startOnLetters`): o balão mostra a charada resolvida ("Some da vista"
+   * é SUMIR) no lugar do balão "Resolva a charada", que travava a tela logo depois da primeira
+   * palavra (Playgama, 23/12/2026: a maioria dos que faziam a 1ª palavra saía ali).
+   */
+  riddle?: boolean;
   copy?: {
     introTitle?: ReactNode;
     intro?: ReactNode;
@@ -109,6 +115,7 @@ export function TutorialCoach({
   handOnCell = false,
   bankOpenOnClue = false,
   startOnLetters = false,
+  riddle = false,
   copy,
 }: Props) {
   const confirmStep = guide.complete;
@@ -355,15 +362,23 @@ export function TutorialCoach({
             </p>
           </>
         ) : startOnLetters ? (
-          <p className="coach-progress">
-            {guide.next && (
-              <span>
-                {t.nextLetter}
-                <strong>{guide.next.letter}</strong>
-              </span>
+          <>
+            {riddle && (
+              <p className="coach-riddle">
+                {t.riddle(clue)}
+                <strong>{word}</strong>
+              </p>
             )}
-            <span>{t.progress(guide.filled, guide.cells.length)}</span>
-          </p>
+            <p className="coach-progress">
+              {guide.next && (
+                <span>
+                  {t.nextLetter}
+                  <strong>{guide.next.letter}</strong>
+                </span>
+              )}
+              <span>{t.progress(guide.filled, guide.cells.length)}</span>
+            </p>
+          </>
         ) : (
           <>
             <b>{copy?.wordTitle ?? t.firstWord}</b>

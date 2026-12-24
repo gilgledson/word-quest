@@ -33,7 +33,7 @@ async function dragSuggested(page: Page) {
 const progress = (page: Page) =>
   guide(page).locator(".coach-progress").innerText();
 
-test("jogada guiada: arrasta as letras pela tela escura, confirma e segue para a dica do duelo", async ({
+test("jogada guiada: arrasta as letras pela tela escura, confirma e a segunda palavra também é guiada", async ({
   page,
 }) => {
   await open(page);
@@ -53,14 +53,22 @@ test("jogada guiada: arrasta as letras pela tela escura, confirma e segue para a
   // O guia não mexe no tamanho da grade.
   expect(await height()).toBe(h0);
   await page.getByRole("button", { name: /^Confirmar/ }).click();
-  await expect(guide(page)).toHaveCount(0);
-  await expect(dialog(page)).toContainText("Um de cada vez");
-  // O "Entendi" da dica (o painel do tutorial também tem um, quando a vez volta ao jogador).
-  await dialog(page).getByRole("button", { name: "Entendi" }).click();
-  // Se o rival já jogou, a próxima dica (trocar) pode abrir logo em seguida.
-  await expect(dialog(page)).not.toContainText("Um de cada vez");
-  // ÁGUA passa por uma casa 2×: pontuar nela também marca a legenda dos multiplicadores como vista.
-  await waitSaved(page, "tipsSeen", ["mult", "palavra", "duelo"]);
+  // Na volta da vez, nenhum balão: a segunda palavra já vem guiada, com a charada resolvida.
+  await expect(guide(page).locator(".coach-riddle")).toHaveText(
+    /^".+" é [A-Z]+$/,
+    { timeout: 15_000 },
+  );
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(guide(page)).toContainText(/0 de \d letras/);
+  for (let i = 0; i < 6; i++) {
+    if (await guide(page).getByText("Palavra completa!").count()) break;
+    await dragSuggested(page);
+  }
+  await expect(guide(page)).toContainText("Palavra completa!");
+  await page.getByRole("button", { name: /^Confirmar/ }).click();
+  // Duas palavras e uma charada: o tutorial termina ali, sem balão.
+  await waitSaved(page, "tutorialDone", true);
+  await expect(dialog(page)).toHaveCount(0);
 });
 
 test("toques fora das letras e da palavra não chegam ao jogo", async ({
@@ -129,20 +137,26 @@ test.describe("em 360×640", () => {
   });
 });
 
-test("‘Dispensar’ desliga as dicas seguintes e a escolha é lembrada", async ({
+test("‘Pular’ na segunda palavra guiada é lembrado e nenhum balão abre", async ({
   page,
 }) => {
   await open(page);
   for (let i = 0; i < 4; i++) await dragSuggested(page);
   await page.getByRole("button", { name: /^Confirmar/ }).click();
-  await expect(dialog(page)).toContainText("Um de cada vez");
-  await page.getByRole("button", { name: "Dispensar" }).click();
-  await expect(dialog(page)).toHaveCount(0);
-  await waitSaved(page, "tourDone", true);
+  await expect(guide(page).locator(".coach-riddle")).toBeVisible({
+    timeout: 15_000,
+  });
+  // O "Pular" do guia aparece depois de alguns segundos.
+  await guide(page)
+    .getByRole("button", { name: "Pular", exact: true })
+    .click({ timeout: 15_000 });
+  await expect(guide(page)).toHaveCount(0);
+  await waitSaved(page, "tipsSeen", ["mult", "palavra", "pista"]);
   await page.reload();
   await expect(page.locator(".board .cell")).toHaveCount(36);
   await page.waitForTimeout(1500);
   await expect(dialog(page)).toHaveCount(0);
+  await expect(guide(page)).toHaveCount(0);
 });
 
 test("a apresentação do curinga aparece uma vez e depois não volta", async ({

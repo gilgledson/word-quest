@@ -128,7 +128,6 @@ export const MT = texts({
     hintLabel: (n: number) =>
       n === 0 ? "Dica grátis" : `Dica por ${n} moedas`,
     hintFree: "grátis",
-    stuckFree: "Travou? Sua primeira dica é grátis!",
     hintLimit: "As 3 dicas desta partida já foram usadas.",
     // Troca (SwapDialog)
     swapTitle: "Trocar letras",
@@ -325,7 +324,6 @@ export const MT = texts({
     hintButton: "Hint",
     hintLabel: (n: number) => (n === 0 ? "Free hint" : `Hint for ${n} coins`),
     hintFree: "free",
-    stuckFree: "Stuck? Your first hint is free!",
     hintLimit: "You've used all 3 hints in this match.",
     swapTitle: "Swap letters",
     swapRules: (max: number, prices: string) =>
@@ -517,7 +515,6 @@ export const MT = texts({
     hintLabel: (n: number) =>
       n === 0 ? "Ayuda gratis" : `Ayuda por ${n} monedas`,
     hintFree: "gratis",
-    stuckFree: "¿Te trabaste? ¡Tu primera ayuda es gratis!",
     hintLimit: "Ya usaste las 3 ayudas de esta partida.",
     swapTitle: "Cambiar letras",
     swapRules: (max: number, prices: string) =>

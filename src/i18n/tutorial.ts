@@ -20,6 +20,7 @@ export const coachText = texts({
     dragAfter: ".",
     nextLetter: "Próxima letra: ",
     progress: (filled: number, total: number) => `${filled} de ${total} letras`,
+    riddle: (clue: string) => `"${clue}" é `,
     skip: "Pular",
   },
   en: {
@@ -37,6 +38,7 @@ export const coachText = texts({
     nextLetter: "Next letter: ",
     progress: (filled: number, total: number) =>
       `${filled} of ${total} letters`,
+    riddle: (clue: string) => `"${clue}" means `,
     skip: "Skip",
   },
   es: {
@@ -53,6 +55,7 @@ export const coachText = texts({
     dragAfter: ".",
     nextLetter: "Siguiente letra: ",
     progress: (filled: number, total: number) => `${filled} de ${total} letras`,
+    riddle: (clue: string) => `"${clue}" es `,
     skip: "Saltar",
   },
 });

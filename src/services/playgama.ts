@@ -17,6 +17,7 @@ import { holdSfx } from "./sound";
 import { setPlaygamaStoreReady } from "./playgamaStore";
 import { resyncGamePause, setGamePaused, setPauseResync } from "./gamePause";
 import { LANG_KEY, setLang } from "../i18n";
+import { notePlatformLang } from "./loadBurst";
 
 interface Bridge {
   initialize(): Promise<void>;
@@ -78,6 +79,7 @@ export async function initPlaygama() {
   // Idioma: só o da plataforma (regra 3.4.2 da Playgama), inglês quando ela não manda um que o jogo
   // tem. A escolha feita dentro do jogo vale enquanto a plataforma não trocar de idioma; se trocar,
   // o jogo segue a plataforma (o último idioma visto fica em `PLATFORM_LANG_KEY`).
+  notePlatformLang(b.platform.language);
   try {
     const mapped = platformLanguage(b.platform.language);
     if (
