@@ -102,8 +102,9 @@ describe("tutorial da fase 1", () => {
     const guide = screen.getByRole("region", { name: "Tutorial" });
     // Começa já nas letras: só a próxima letra e o contador.
     expect(guide).not.toHaveTextContent("Esta é a pista");
-    expect(guide).toHaveTextContent(/Próxima letra: \w/);
-    expect(guide).toHaveTextContent(/0 de \d letras/);
+    // Antes da 1ª letra: o gesto dito com todas as letras, sem o "0 de N".
+    expect(guide).toHaveTextContent(/Toque na letra \w/);
+    expect(guide).not.toHaveTextContent(/0 de \d letras/);
     // O passo de rival ainda não aparece; o ✓ espera a palavra inteira.
     expect(screen.queryByRole("note")).toBeNull();
     expect(screen.getByRole("button", { name: /Passar a vez/ })).toBeDisabled();

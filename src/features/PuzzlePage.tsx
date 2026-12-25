@@ -883,11 +883,16 @@ export function Duel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clueStep]);
   const letterSent = useRef(false);
+  // Como a primeira letra entrou (banco, casa do tabuleiro ou teclado), para o funil do tutorial.
+  const letterVia = useRef<"rack" | "cell" | "key">("rack");
   const guideStarted = inTutorial && (guide?.filled ?? 0) > 0;
   useEffect(() => {
     if (!guideStarted || letterSent.current) return;
     letterSent.current = true;
-    track("tutorial_letter", { word_length: guide?.cells.length ?? 0 });
+    track("tutorial_letter", {
+      word_length: guide?.cells.length ?? 0,
+      via: letterVia.current,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [guideStarted]);
   // Volta à tela da partida só quando o tutorial termina de fato (concluído ou pulado), não a cada
@@ -1401,6 +1406,16 @@ export function Duel({
     },
     [sessionKey],
   );
+  // Teclado no computador: digitar a letra joga a peça, Backspace devolve a última e Enter
+  // confirma. Na Playgama 93% jogam no Windows e quase metade saía da fase 1 sem pôr letra (25/12):
+  // digitar era o gesto natural e não fazia nada. O tratador real é montado depois que a partida
+  // carrega (`onKey.current`); aqui fica só a escuta, uma vez.
+  const onKey = useRef<((e: KeyboardEvent) => void) | null>(null);
+  useEffect(() => {
+    const handle = (e: KeyboardEvent) => onKey.current?.(e);
+    window.addEventListener("keydown", handle);
+    return () => window.removeEventListener("keydown", handle);
+  }, []);
   if (towerLoading)
     return (
       <div className="page-heading">
@@ -1783,6 +1798,19 @@ export function Duel({
     : "";
   const choose = (wordId: string, cell?: string) => {
     const w = puzzle.words.find((w) => w.id === wordId)!;
+    // Tutorial: clicar numa casa vazia da palavra guiada joga a letra dela (no computador o gesto
+    // natural é clicar no tabuleiro, e antes nada acontecia).
+    const spot =
+      coachOn && guide && mine && cell
+        ? guide.cells.find((c) => c.key === cell && !session.letters[c.key])
+        : undefined;
+    const tile =
+      spot && rack.find((t) => !t.joker && normalize(t.letter) === spot.letter);
+    if (tile) {
+      letterVia.current = "cell";
+      if (!insert(tile.id, spot.key)) letterVia.current = "rack";
+      return w;
+    }
     // Tutorial: enquanto a palavra guiada não sai, as outras pistas esperam.
     if (coachOn && guide && wordId !== guide.wordId) {
       setMessage(MT.buildFirst(guideName));
@@ -2058,6 +2086,40 @@ export function Duel({
           : result,
       );
     }
+  };
+  onKey.current = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (!mine || complete || swapping !== null || itemsOpen) return;
+    const el = e.target as HTMLElement | null;
+    if (el?.closest?.("input, textarea, select, [contenteditable]")) return;
+    // Balão do tutorial, folha ou diálogo na frente: o teclado não joga por trás dele.
+    if (document.querySelector(".react-joyride__tooltip, [role='dialog']"))
+      return;
+    if (e.key === "Enter") {
+      if (!pendingCount) return;
+      e.preventDefault();
+      confirm();
+      return;
+    }
+    if (e.key === "Backspace") {
+      const last = [...session.history].reverse().find(pending);
+      if (!last) return;
+      e.preventDefault();
+      unplace(last);
+      return;
+    }
+    if (e.key.length !== 1) return;
+    const letter = normalize(e.key);
+    if (!/^[A-ZÑ]$/.test(letter)) return;
+    // Tutorial: a casa da palavra guiada que pede essa letra; fora dele, a casa da vez.
+    const tile = rack.find((t) => !t.joker && t.letter === letter);
+    if (!tile) {
+      if (coachOn) setMessage(MT.notInWord(guideName));
+      return;
+    }
+    e.preventDefault();
+    letterVia.current = "key";
+    if (!insert(tile.id)) letterVia.current = "rack";
   };
   const firstOpen = () =>
     word && !solved.some((s) => s.id === word.id)

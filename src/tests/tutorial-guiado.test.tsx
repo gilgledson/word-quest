@@ -111,8 +111,9 @@ describe("primeira jogada guiada do tutorial", () => {
     );
     expect(guide()).not.toHaveTextContent("Esta é a pista");
     expect(guide()).not.toHaveTextContent("Entendi");
-    expect(guide()).toHaveTextContent(`Próxima letra: ${cells[0].letter}`);
-    expect(guide()).toHaveTextContent(`0 de ${cells.length} letras`);
+    // Antes da 1ª letra: o gesto dito com todas as letras, sem o "0 de N".
+    expect(guide()).toHaveTextContent(`Toque na letra ${cells[0].letter}`);
+    expect(guide()).not.toHaveTextContent(`0 de ${cells.length} letras`);
     expect(document.querySelector(".board .selected-clue")).toHaveTextContent(
       word.clue,
     );
@@ -188,7 +189,8 @@ describe("primeira jogada guiada do tutorial", () => {
     expect(placed?.letter).toBe(last.letter);
     fireEvent.click(cellEl(placed!.key));
     expect(letterAt(placed!.key)).toBeUndefined();
-    expect(guide()).toHaveTextContent(`0 de ${cells.length} letras`);
+    // De volta a zero letras: a instrução do primeiro gesto reaparece.
+    expect(guide()).toHaveTextContent(`Toque na letra ${cells[0].letter}`);
   });
   it("✓ só com a palavra inteira; o balão promete o ganho real; confirmar soma e o guia some", () => {
     open();

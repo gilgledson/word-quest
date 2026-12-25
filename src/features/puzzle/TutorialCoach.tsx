@@ -86,6 +86,10 @@ type Geo = {
 const PAD = 6;
 /** Sem balão de texto, o "Pular" aparece depois disso (ou da primeira letra). */
 export const SKIP_DELAY_MS = 8000;
+/** Mouse ou trackpad (computador): o texto diz "clique" e lembra que dá para digitar. */
+const finePointer = () =>
+  typeof window !== "undefined" &&
+  !!window.matchMedia?.("(pointer: fine)").matches;
 const boxOf = (selector: string): Box | undefined => {
   const el = document.querySelector(selector);
   if (!el) return undefined;
@@ -381,13 +385,23 @@ export function TutorialCoach({
               </p>
             )}
             <p className="coach-progress">
-              {guide.next && (
-                <span>
-                  {t.nextLetter}
-                  <strong>{guide.next.letter}</strong>
-                </span>
-              )}
-              {!free && (
+              {guide.next &&
+                (guide.filled === 0 && !free ? (
+                  // Primeiro gesto dito com todas as letras: o verbo certo para o aparelho e, no
+                  // computador, que dá para digitar (Playgama 25/12: quase metade saía sem pôr letra).
+                  <span className="coach-first">
+                    {finePointer() ? t.clickLetter : t.tapLetter}
+                    <strong>{guide.next.letter}</strong>
+                    {finePointer() && t.orType}
+                  </span>
+                ) : (
+                  <span>
+                    {t.nextLetter}
+                    <strong>{guide.next.letter}</strong>
+                  </span>
+                ))}
+              {/* "0 de 4 letras" só disputava espaço com a instrução do primeiro gesto. */}
+              {!free && guide.filled > 0 && (
                 <span>{t.progress(guide.filled, guide.cells.length)}</span>
               )}
             </p>

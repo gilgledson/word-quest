@@ -134,8 +134,9 @@ export function playgamaEvents(
     // (0): fica entre `started` e `first_letter` sem renumerar o funil que já está no ar.
     case "tutorial_clue_ok":
       return [tutorialStep("clue_ok", 0, clean({ via: p.via }))];
+    // `via`: como a 1ª letra entrou (rack = banco, cell = casa do tabuleiro, key = teclado).
     case "tutorial_letter":
-      return [tutorialStep("first_letter", 1)];
+      return [tutorialStep("first_letter", 1, clean({ via: p.via }))];
     case "tutorial_word_done":
       return [tutorialStep("first_word", 2)];
     case "tutorial_complete":
