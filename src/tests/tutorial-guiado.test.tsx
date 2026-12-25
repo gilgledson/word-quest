@@ -141,6 +141,31 @@ describe("primeira jogada guiada do tutorial", () => {
     expect(guide()).toHaveTextContent(`1 de ${cells.length} letras`);
     expect(tracked.some((t) => t.name === "tutorial_clue_ok")).toBe(false);
   });
+  it("antes da 1ª letra a peça certa ganha o farol e a mão escura; depois, volta ao normal", () => {
+    // jsdom não mede nada: toda caixa vira 40×40 para o guia achar a peça e a casa.
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({
+      x: 10,
+      y: 10,
+      left: 10,
+      top: 10,
+      right: 50,
+      bottom: 50,
+      width: 40,
+      height: 40,
+      toJSON: () => ({}),
+    });
+    open();
+    expect(
+      document.querySelector('[data-testid="coach-first-tile"]'),
+    ).not.toBeNull();
+    expect(document.querySelector(".coach-hand")).toHaveClass("first");
+    fireEvent.click(tileOf(cells[0].letter));
+    expect(
+      document.querySelector('[data-testid="coach-first-tile"]'),
+    ).toBeNull();
+    expect(document.querySelector(".coach-ring.tile")).not.toHaveClass("first");
+    expect(document.querySelector(".coach-hand")).not.toHaveClass("first");
+  });
   it("letra errada numa casa e casa fora da palavra são recusadas", () => {
     open();
     const first = cells[0];
