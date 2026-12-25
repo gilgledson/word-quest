@@ -321,6 +321,25 @@ describe("Tour do curinga", () => {
     expect(usePlayer.getState().player.jokerTourDone).toBe(true);
     expect(jokerTour().run).toBe(false);
   });
+  it("deitado o balão abre ao lado do banco (acima e abaixo o botão saía do quadro)", () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q.includes("landscape"),
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    })) as unknown as typeof window.matchMedia;
+    try {
+      open({ tutorialDone: true });
+      expect((jokerTour().steps[0] as { placement?: string }).placement).toBe(
+        "left",
+      );
+    } finally {
+      window.matchMedia = original;
+    }
+  });
   it("quem já viu a apresentação não a vê de novo", () => {
     open({ tutorialDone: true, jokerTourDone: true });
     withJoker();

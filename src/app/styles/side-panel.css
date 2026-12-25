@@ -735,6 +735,14 @@
   .app-playing .result-sheet-side {
     align-items: stretch;
   }
+  /* "Próxima fase" sempre à vista: os avisos rolam por baixo dos botões se não couberem. */
+  .app-playing .result-sheet-actions {
+    position: sticky;
+    bottom: -6px;
+    z-index: 1;
+    padding: 6px 0 4px;
+    background: linear-gradient(#fff2d600, #fff2d6 10px);
+  }
   .app-playing .result-ribbon {
     width: 92%;
     font-size: 20px;

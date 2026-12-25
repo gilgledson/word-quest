@@ -962,6 +962,30 @@ export function Duel({
     session?.versus?.rngCount,
     session?.versus?.turn,
   ]);
+  // Guia livre: depois das duas palavras guiadas, o resto do primeiro duelo da fase 1 segue com o
+  // mesmo balão (a charada resolvida, a próxima letra e a mãozinha), sem escurecer a tela nem barrar
+  // jogada nenhuma. Vale para a pista escolhida enquanto o banco a fecha; o jogador pode ocultar.
+  // Playgama, 23–24/12/2026: de 85 que terminavam o tutorial, 71 saíam no meio da fase 1, quase
+  // metade sem pôr uma letra sozinhos (a 3ª palavra em inglês era STEED, "Rider's horse").
+  const freeGuideWord =
+    !inTutorial &&
+    firstDuel &&
+    !!puzzle &&
+    puzzle.number === 1 &&
+    !player.stars[puzzle.id] &&
+    player.tipsSeen.includes("pista") &&
+    !player.tipsSeen.includes("guia") &&
+    !!session &&
+    session.versus?.turn === "p" &&
+    !engine?.complete(session)
+      ? puzzle.words.find((w) => w.id === selected)
+      : undefined;
+  const freeState =
+    freeGuideWord && session ? guided(freeGuideWord, session) : undefined;
+  const freeGuide =
+    freeState && session && guideUsable(freeState, session)
+      ? freeState
+      : undefined;
   // No duelo ao vivo vale o tempo da sala; nas outras partidas, a opção do jogador.
   const turnSeconds = online ? (online.turnSeconds ?? 0) : TURN_SECONDS;
   // O relógio aparece nas duas vezes (no lugar do VS); só a vez de quem joga aqui passa sozinha.
@@ -1020,8 +1044,9 @@ export function Duel({
       !!puzzle &&
       assistMode !== "online" &&
       assistMode !== "daily" &&
-      // Só a palavra guiada fica de fora: o resto da 1ª partida é jogo livre do iniciante.
-      !coachOn,
+      // As palavras guiadas ficam de fora (o guia dá a resposta): não medem o que ele sabe.
+      !coachOn &&
+      !freeGuide,
     control,
     puzzle,
     session,
@@ -1063,7 +1088,15 @@ export function Duel({
     puzzle,
     session,
     sessionKey,
-    prefer: userWord && userWord === selected ? userWord : undefined,
+    // No primeiro duelo a pista aberta na volta da vez é a que o banco fecha: a ajuda vai nela.
+    prefer: firstDuel
+      ? selected || undefined
+      : userWord && userWord === selected
+        ? userWord
+        : undefined,
+    turnKey: session?.versus
+      ? `${session.versus.turn}:${session.versus.rngCount}`
+      : undefined,
   });
   const suggestion = assist.suggestion;
   // Sem sugestão, nada para destacar (só a Dica grátis); palavra no limite de revelação: só a pista.
@@ -1426,7 +1459,9 @@ export function Duel({
     tip: !!tip,
     // Offline, a dica espera o rival terminar: o jogador vê a jogada antes de ler sobre ela.
     tipHeld: botTurn && !online,
-    joker: hasJoker && mine && !player.jokerTourDone,
+    // Com o guia livre na tela o balão do curinga espera a próxima partida: ele travava a 4ª
+    // jogada da fase 1, logo depois do tutorial.
+    joker: hasJoker && mine && !player.jokerTourDone && !freeGuide,
     strip: inTutorial,
   });
   // A ajuda conta o tempo só na vez do jogador, sem nada na frente (janela, coach, dica do tour,
@@ -1436,6 +1471,7 @@ export function Duel({
     !botTurn &&
     !complete &&
     !coachOn &&
+    !freeGuide &&
     layer !== "modal" &&
     layer !== "tip" &&
     layer !== "joker";
@@ -1860,6 +1896,9 @@ export function Duel({
       setMessage(MT.finishToConfirm(guideName));
       return;
     }
+    // Palavra inteira confirmada com o guia livre na tela: quantos passam da 3ª palavra.
+    if (freeGuide?.complete)
+      track("guide_word_done", { word_length: freeGuide.cells.length });
     const r = engine.confirm(session, "p");
     setLastBot(null);
     setTarget(null);
@@ -2219,15 +2258,30 @@ export function Duel({
       letters_placed: guide?.filled ?? 0,
       word_length: guide?.cells.length ?? 0,
     });
+    // Quem pula o tutorial também não recebe o guia livre do resto da partida ("guia").
+    const mark = (seen: string[], ...ids: string[]) => [
+      ...seen,
+      ...ids.filter((id) => !seen.includes(id)),
+    ];
     update((p) =>
       step === "rival"
-        ? { ...p, tutorialDone: true }
-        : p.tipsSeen.includes(firstDone ? "pista" : "palavra")
-          ? p
-          : {
-              ...p,
-              tipsSeen: [...p.tipsSeen, firstDone ? "pista" : "palavra"],
-            },
+        ? { ...p, tutorialDone: true, tipsSeen: mark(p.tipsSeen, "guia") }
+        : {
+            ...p,
+            tipsSeen: mark(p.tipsSeen, firstDone ? "pista" : "palavra", "guia"),
+          },
+    );
+  };
+  /** Ocultar o guia livre: ele não volta (a ajuda por inatividade continua). */
+  const hideFreeGuide = () => {
+    track("guide_hidden", {
+      letters_placed: freeGuide?.filled ?? 0,
+      word_length: freeGuide?.cells.length ?? 0,
+    });
+    update((p) =>
+      p.tipsSeen.includes("guia")
+        ? p
+        : { ...p, tipsSeen: [...p.tipsSeen, "guia"] },
     );
   };
   const tutorialStep = botTurn ? 3 : hasPending ? 2 : 1;
@@ -2241,7 +2295,8 @@ export function Duel({
   // O que a assistência mostra agora (sempre uma letra só, e nada fora da vez do jogador):
   // 1 a pista sugerida brilha; 2 a peça pulsa; 3 a peça e a casa brilham; 4 a mão arrasta;
   // 5 a Dica grátis pulsa (a peça e a casa continuam, sem a mão).
-  const assistStep = mine && !coachOn && suggestion ? stuckHelp.step : 0;
+  const assistStep =
+    mine && !coachOn && !freeGuide && suggestion ? stuckHelp.step : 0;
   const assistWordCells =
     assistStep >= 1 && suggestion
       ? positions(
@@ -2635,6 +2690,29 @@ export function Duel({
           animated={prefs.enabled}
           pressing={letterDrag.pressing}
           onSkip={() => skipTutorial(guide.complete ? "confirm" : "word")}
+        />
+      )}
+      {freeGuide && freeGuideWord && !coachOn && layer === "none" && (
+        <TutorialCoach
+          free
+          guide={freeGuide}
+          word={positions(freeGuideWord)
+            .map((c) => c.letter)
+            .join("")}
+          clue={freeGuideWord.clue}
+          clueSeen
+          onClueSeen={() => {}}
+          startOnLetters
+          riddle
+          rack={rack}
+          gained={
+            freeGuide.complete
+              ? engine.previewConfirm(session, "p").gained
+              : undefined
+          }
+          animated={prefs.enabled}
+          pressing={letterDrag.pressing}
+          onSkip={hideFreeGuide}
         />
       )}
       <TipTour

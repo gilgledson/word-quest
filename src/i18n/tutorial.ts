@@ -22,6 +22,7 @@ export const coachText = texts({
     progress: (filled: number, total: number) => `${filled} de ${total} letras`,
     riddle: (clue: string) => `"${clue}" é `,
     skip: "Pular",
+    hide: "Ocultar",
   },
   en: {
     region: "Tutorial",
@@ -40,6 +41,7 @@ export const coachText = texts({
       `${filled} of ${total} letters`,
     riddle: (clue: string) => `"${clue}" means `,
     skip: "Skip",
+    hide: "Hide",
   },
   es: {
     region: "Tutorial",
@@ -57,6 +59,7 @@ export const coachText = texts({
     progress: (filled: number, total: number) => `${filled} de ${total} letras`,
     riddle: (clue: string) => `"${clue}" es `,
     skip: "Saltar",
+    hide: "Ocultar",
   },
 });
 

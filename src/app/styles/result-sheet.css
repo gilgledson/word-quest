@@ -710,6 +710,25 @@
    cartão em pé não cabia e rolava. Vira duas colunas: placar à esquerda, avisos e botões à direita. */
 .app-compact-play .result-sheet {
   width: min(calc(100% - 20px), 720px);
+  /* O palco é baixo (no quadro da Playgama, 421 px): o cartão usa a altura quase toda. */
+  max-height: calc(100dvh - env(safe-area-inset-top) - 24px);
+}
+/* "Próxima fase" sempre à vista: se os avisos não couberem, eles rolam por baixo dos botões. */
+.app-compact-play .result-sheet-actions {
+  position: sticky;
+  bottom: -6px;
+  z-index: 1;
+  gap: 8px;
+  margin-top: 0;
+  padding: 6px 0 4px;
+  background: linear-gradient(#fff2d600, #fff2d6 10px);
+}
+.app-compact-play .result-sheet-actions .result-sheet-ghost {
+  min-height: 40px;
+}
+/* Primeira vitória (seção do livro na coluna): o convite ao duelo sai para tudo caber sem rolar. */
+.app-compact-play .result-sheet-side:has(.book-result.first) > .invite {
+  display: none;
 }
 .app-compact-play .result-sheet-body {
   display: grid;

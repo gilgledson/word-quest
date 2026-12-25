@@ -4,7 +4,7 @@
  * O jogo já mede tudo por `track()` (GA4 no app e no site); na Playgama o GA4 é proibido e nada
  * saía. Aqui os poucos eventos que explicam onde o jogador para viram os nomes do guia da Playgama:
  *
- * - `tutorial_step` (started, clue_ok, first_letter, first_word) → `tutorial_completed` | `tutorial_skipped`
+ * - `tutorial_step` (started, clue_ok, first_letter, first_word, free_word) → `tutorial_completed` | `tutorial_skipped`
  * - `level_started` → `level_completed` | `level_failed` | `level_abandoned`
  * - `page_opened`: como a página abriu (F5 ou nova) e quantas aberturas houve no último minuto.
  * - `player_left`: a aba foi escondida ou fechada; diz a tela e, no meio de uma partida, qual e onde.
@@ -145,6 +145,17 @@ export function playgamaEvents(
         [
           "tutorial_skipped",
           clean({ step_id: p.step, letters_placed: p.letters_placed }),
+        ],
+      ];
+    // Guia livre do resto do primeiro duelo: cada palavra inteira confirmada com ele na tela (a
+    // primeira é a 3ª palavra da partida) e quem o ocultou. Índice 3: depois de `first_word` (2).
+    case "guide_word_done":
+      return [tutorialStep("free_word", 3)];
+    case "guide_hidden":
+      return [
+        [
+          "tutorial_skipped",
+          clean({ step_id: "free_guide", letters_placed: p.letters_placed }),
         ],
       ];
     // Abertura da página: F5 (`reload`) ou página nova (`navigate`) e aberturas no último minuto.

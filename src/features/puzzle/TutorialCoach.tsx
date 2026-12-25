@@ -60,6 +60,12 @@ interface Props {
    * palavra (Playgama, 23/12/2026: a maioria dos que faziam a 1ª palavra saía ali).
    */
   riddle?: boolean;
+  /**
+   * Guia livre (resto do primeiro duelo, depois das duas palavras guiadas): o mesmo balão, os anéis
+   * e a mãozinha, mas sem escurecer a tela nem barrar toque nenhum; o botão do canto oculta o guia
+   * de vez (`onSkip`). O balão não segura toques: dá para tocar e soltar peças por baixo dele.
+   */
+  free?: boolean;
   copy?: {
     introTitle?: ReactNode;
     intro?: ReactNode;
@@ -116,17 +122,21 @@ export function TutorialCoach({
   bankOpenOnClue = false,
   startOnLetters = false,
   riddle = false,
+  free = false,
   copy,
 }: Props) {
   const confirmStep = guide.complete;
   // Sem balão de texto, o Pular espera: quem abriu e ainda não leu não pula sem querer.
-  const [skipReady, setSkipReady] = useState(!startOnLetters);
+  const [skipReady, setSkipReady] = useState(!startOnLetters || free);
   useEffect(() => {
     if (skipReady) return;
     const id = window.setTimeout(() => setSkipReady(true), SKIP_DELAY_MS);
     return () => window.clearTimeout(id);
   }, [skipReady]);
-  const showSkip = skipReady || guide.filled > 0 || confirmStep;
+  // Guia livre: no passo do ✓ o balão é só a linha "Toque em ✓" (ele fica sobre os botões da vez).
+  const showSkip = free
+    ? !confirmStep
+    : skipReady || guide.filled > 0 || confirmStep;
   // Primeiro passo: a pista e as casas, antes de qualquer letra (antes o tutorial já abria pedindo
   // as letras, e o jogador copiava AGUA sem ligar a palavra à pista).
   const clueStep =
@@ -200,7 +210,7 @@ export function TutorialCoach({
     .filter((b): b is Box => !!b)
     .map((b) => padBox(b, PAD, geo!.w, geo!.h));
   const blocks =
-    geo && holes.length ? complementRects(geo.w, geo.h, holes) : [];
+    !free && geo && holes.length ? complementRects(geo.w, geo.h, holes) : [];
   // Balão encostado acima do banco (ou do ✓), dentro da tela.
   const anchor = confirmStep ? geo?.confirm : geo?.bank;
   // A mão toca onde o texto manda tocar: a próxima letra do banco (a casa de destino fica só com o
@@ -223,8 +233,9 @@ export function TutorialCoach({
     <div
       className="coach"
       data-step={confirmStep ? "confirm" : clueStep ? "clue" : "word"}
+      data-free={free || undefined}
     >
-      {geo && (
+      {geo && !free && (
         <svg
           className="coach-dim"
           width={geo.w}
@@ -321,7 +332,7 @@ export function TutorialCoach({
       <div
         className={[
           "coach-bubble",
-          startOnLetters && !confirmStep && "compact",
+          startOnLetters && (free || !confirmStep) && "compact",
           !showSkip && "no-skip",
         ]
           .filter(Boolean)
@@ -330,7 +341,7 @@ export function TutorialCoach({
         aria-label={t.region}
         aria-live="polite"
         ref={bubble}
-        style={bubbleStyle(geo, anchor, geo?.word, bubbleH)}
+        style={bubbleStyle(geo, anchor, geo?.word, bubbleH, free)}
       >
         {clueStep ? (
           <>
@@ -350,7 +361,7 @@ export function TutorialCoach({
           </>
         ) : confirmStep ? (
           <>
-            <b>{t.complete}</b>
+            {!free && <b>{t.complete}</b>}
             <p>
               {t.tapConfirm}
               {gained ? (
@@ -376,7 +387,9 @@ export function TutorialCoach({
                   <strong>{guide.next.letter}</strong>
                 </span>
               )}
-              <span>{t.progress(guide.filled, guide.cells.length)}</span>
+              {!free && (
+                <span>{t.progress(guide.filled, guide.cells.length)}</span>
+              )}
             </p>
           </>
         ) : (
@@ -404,7 +417,7 @@ export function TutorialCoach({
         )}
         {showSkip && (
           <button type="button" className="coach-skip" onClick={onSkip}>
-            {t.skip}
+            {free ? t.hide : t.skip}
           </button>
         )}
       </div>
@@ -423,15 +436,23 @@ function ringStyle(b: Box) {
 /**
  * Onde o balão cabe sem cobrir a palavra: acima do banco (ou do ✓), abaixo da palavra, acima dela
  * ou, sem lugar melhor, no alto da tela. Na horizontal fica sobre a coluna da área destacada.
+ * No guia livre (`free`) ele não passa da largura do banco.
  */
 function bubbleStyle(
   geo: Geo | null,
   anchor: Box | undefined,
   word: Box | undefined,
   height: number,
+  free = false,
 ) {
   if (!geo || !anchor) return { left: 12, right: 12, bottom: 16 };
-  const width = Math.min(340, geo.w - 24);
+  // Guia livre: o balão fica na largura do banco (na tela larga, só a coluna dele) para não cobrir
+  // o tabuleiro, que segue em jogo.
+  const width = Math.min(
+    340,
+    geo.w - 24,
+    free ? Math.max(200, anchor.right - anchor.left + 16) : Infinity,
+  );
   const mid = (anchor.left + anchor.right) / 2;
   const left = Math.max(12, Math.min(geo.w - width - 12, mid - width / 2));
   const GAP = 12;

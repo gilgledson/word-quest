@@ -1845,6 +1845,18 @@
   font-weight: 700;
   cursor: pointer;
 }
+/* Guia livre (resto do primeiro duelo): o balão não segura toques, só o botão de ocultar, que
+   desce para a última linha (o balão é estreito, da largura do banco). */
+.coach[data-free] .coach-bubble {
+  padding: 8px 12px 4px;
+  pointer-events: none;
+}
+.coach[data-free] .coach-skip {
+  position: static;
+  justify-self: end;
+  min-height: 32px;
+  pointer-events: auto;
+}
 /* Botão do passo da pista: o único caminho adiante, então bem visível. */
 .coach-go {
   justify-self: center;
