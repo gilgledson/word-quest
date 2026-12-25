@@ -130,6 +130,7 @@ import { settleSession } from "./puzzle/settleSession";
 import { noteBookWords, resetBookSession } from "./book/bookSession";
 import { trackBookPlay } from "./book/bookTrack";
 import { BookResult } from "./book/BookEntry";
+import { ReminderNudge } from "./puzzle/ReminderNudge";
 import { BookMatchButton, flyBookWords } from "./book/BookMatchButton";
 import { bookKey } from "../game/book";
 import { bookCatalog } from "../game/bookCatalog";
@@ -1534,11 +1535,12 @@ export function Duel({
             !secondWord &&
             !seen.includes("pista")
           ? "pista"
-          : // Trocar e Dica esperam a vez seguinte: três balões seguidos era demais.
+          : // Trocar e Dica esperam a vez seguinte: três balões seguidos era demais. Na 3ª jogada do
+            // rival, a última rodada antes do fim do 1º duelo de 4 rodadas (era a 4ª, com 6).
             mine &&
               seen.includes("pista") &&
               !seen.includes("trocar") &&
-              session.versus.rngCount >= 4
+              session.versus.rngCount >= 3
             ? "trocar"
             : undefined
       : undefined;
@@ -3037,6 +3039,10 @@ export function Duel({
                   />
                 )}
                 <BookResult sessionKey={sessionKey} mode={bookModeName} />
+                {/* Vitória: o lembrete de amanhã, uma vez (só no app). */}
+                {!online && session.scores.p > session.scores.ai && (
+                  <ReminderNudge />
+                )}
               </>
             )
           }

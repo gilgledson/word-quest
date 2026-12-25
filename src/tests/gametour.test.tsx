@@ -193,7 +193,7 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     toRiddleTip();
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
     expect(currentTip().run).toBe(false);
-    backToPlayer(4);
+    backToPlayer(3);
     expect(tipAt(".puzzle-tools").run).toBe(true);
   });
   it("‘Entendi’ marca só essa dica como vista; passos intermediários não a encerram", () => {
@@ -221,7 +221,7 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     toRiddleTip();
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
     setRack(savedRack);
-    backToPlayer(4);
+    backToPlayer(3);
     expect(tipAt(".puzzle-tools").run).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /^Trocar/ }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
