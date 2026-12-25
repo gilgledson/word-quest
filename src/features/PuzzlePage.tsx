@@ -376,6 +376,13 @@ export function Duel({
   const [target, setTarget] = useState<string | null>(firstPick?.cell ?? null);
   const [message, setMessage] = useState(hintMessage);
   const [feedback, setFeedback] = useState(false);
+  // Letra digitada que não está no banco: aviso sobre o banco por um instante.
+  const [missing, setMissing] = useState<{ letter: string; n: number }>();
+  useEffect(() => {
+    if (!missing) return;
+    const id = window.setTimeout(() => setMissing(undefined), 1600);
+    return () => window.clearTimeout(id);
+  }, [missing]);
   // O jogador escolheu uma pista enquanto o rival joga (planejando a próxima jogada).
   const [chosenWhileWaiting, setChosenWhileWaiting] = useState(false);
   useEffect(() => {
@@ -2114,7 +2121,9 @@ export function Duel({
     // Tutorial: a casa da palavra guiada que pede essa letra; fora dele, a casa da vez.
     const tile = rack.find((t) => !t.joker && t.letter === letter);
     if (!tile) {
-      if (coachOn) setMessage(MT.notInWord(guideName));
+      e.preventDefault();
+      setMissing((m) => ({ letter, n: (m?.n ?? 0) + 1 }));
+      sfx("error");
       return;
     }
     e.preventDefault();
@@ -2742,6 +2751,7 @@ export function Duel({
             hinting={hinting}
             flying={tileFlights.flying}
             rejected={tileFlights.rejected}
+            missing={coachOn ? undefined : missing}
             onInsert={insert}
             swapped={!!session.swapped}
             swapFree={freeSwap}
@@ -2798,6 +2808,7 @@ export function Duel({
           }
           animated={prefs.enabled}
           pressing={letterDrag.pressing}
+          alert={missing ? MT.noLetter(missing.letter) : undefined}
           onSkip={() => skipTutorial(guide.complete ? "confirm" : "word")}
         />
       )}

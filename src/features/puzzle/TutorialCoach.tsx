@@ -33,6 +33,8 @@ interface Props {
   /** Dedo apertado numa peça: a mãozinha sai do caminho. */
   pressing: boolean;
   onSkip: () => void;
+  /** Aviso curto no topo do balão (ex.: letra digitada que não está no banco). */
+  alert?: string;
   /**
    * Outros modos (Construtor): o que o primeiro passo destaca no lugar da pista, casas já no
    * tabuleiro que fazem parte da palavra (entram no recorte) e textos próprios dos balões.
@@ -120,6 +122,7 @@ export function TutorialCoach({
   animated,
   pressing,
   onSkip,
+  alert,
   introTarget = ".board .selected-clue",
   extraCells = [],
   handOnCell = false,
@@ -347,6 +350,11 @@ export function TutorialCoach({
         ref={bubble}
         style={bubbleStyle(geo, anchor, geo?.word, bubbleH, free)}
       >
+        {alert && (
+          <p className="coach-alert" role="status">
+            {alert}
+          </p>
+        )}
         {clueStep ? (
           <>
             <b>{copy?.introTitle ?? t.clueTitle}</b>

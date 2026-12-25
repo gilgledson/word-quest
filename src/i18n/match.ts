@@ -47,6 +47,7 @@ export const MT = texts({
     buildFirst: (word: string) => `Monte ${word} primeiro.`,
     wordFound: "Palavra descoberta! Escolha outra pista.",
     notInWord: (word: string) => `Essa letra não entra em ${word}.`,
+    noLetter: (l: string) => `Você não tem a letra ${l}`,
     tapClue: "Toque em uma pista para começar.",
     assistNotice:
       "Assistente de jogo ligado. Desligue no botão acima da pista.",
@@ -252,6 +253,7 @@ export const MT = texts({
     buildFirst: (word: string) => `Build ${word} first.`,
     wordFound: "Word found! Pick another clue.",
     notInWord: (word: string) => `That letter isn't in ${word}.`,
+    noLetter: (l: string) => `You don't have the letter ${l}`,
     tapClue: "Tap a clue to start.",
     assistNotice:
       "Game assistant is on. Turn it off with the switch above the clue.",
@@ -444,6 +446,7 @@ export const MT = texts({
     buildFirst: (word: string) => `Arma ${word} primero.`,
     wordFound: "¡Palabra descubierta! Elige otra pista.",
     notInWord: (word: string) => `Esa letra no va en ${word}.`,
+    noLetter: (l: string) => `No tienes la letra ${l}`,
     tapClue: "Toca una pista para empezar.",
     assistNotice:
       "Asistente de juego activado. Desactívalo con el botón sobre la pista.",

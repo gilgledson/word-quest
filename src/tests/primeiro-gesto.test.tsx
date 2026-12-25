@@ -105,6 +105,22 @@ describe("Primeiro gesto da fase 1", () => {
     const absent = "QXZWYKJ".split("").find((l) => !bank.includes(l))!;
     press(absent);
     expect(pendingCells()).toBe(0);
+    // Aviso visível: no tutorial ele fica preso ao balão (a camada escura cobriria o banco).
+    expect(document.querySelector(".coach-alert")?.textContent).toBe(
+      `Você não tem a letra ${absent}`,
+    );
+  });
+
+  it("fora do tutorial a letra que falta aparece sob o banco", () => {
+    open({ tutorialDone: true, tourDone: true });
+    const bank = [...document.querySelectorAll(".letter-bank button")].map(
+      (b) => b.textContent?.trim().charAt(0),
+    );
+    const absent = "QXZWYKJ".split("").find((l) => !bank.includes(l))!;
+    press(absent);
+    expect(document.querySelector(".bank-missing")?.textContent).toBe(
+      `Você não tem a letra ${absent}`,
+    );
   });
 
   it("com Ctrl/Cmd apertado o teclado fica com o navegador", () => {

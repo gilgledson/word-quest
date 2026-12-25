@@ -2889,3 +2889,58 @@ button.duelist-frame.claim {
     transition: none;
   }
 }
+/* Letra digitada que não está no banco: balão vermelho logo abaixo dele e o banco treme. Abaixo
+   porque acima fica o balão do tutorial; cobre os botões só por um instante e não pega clique. */
+.letter-bank.no-letter {
+  position: relative;
+}
+.bank-missing {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(#ff8d7f, #dc4034);
+  box-shadow: 0 3px 0 #8f241b;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: bank-missing 1.6s ease-out forwards;
+}
+@keyframes bank-missing {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter-bank.no-letter {
+    animation: tile-rejected-shake 0.34s linear;
+  }
+}
+/* O mesmo aviso preso ao balão do tutorial (lá a camada escura cobriria o do banco): etiqueta logo
+   acima dele, sem mudar a altura do balão nem cobrir as peças. */
+.coach-alert {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(#ff8d7f, #dc4034);
+  box-shadow: 0 3px 0 #8f241b;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: bank-missing 1.6s ease-out forwards;
+}

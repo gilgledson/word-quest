@@ -30,6 +30,8 @@ interface Props {
   flying?: ReadonlySet<string>;
   /** Peças recusadas agora há pouco (letra errada): piscam em vermelho no banco. */
   rejected?: ReadonlySet<string>;
+  /** Letra digitada que não está no banco: aviso curto sobre ele (`n` reinicia a animação). */
+  missing?: { letter: string; n: number };
   onInsert: (tileId: string) => void;
   onSwap: () => void;
   onConfirm: () => void;
@@ -86,6 +88,7 @@ export function TurnControls({
   swapFree = false,
   flying,
   rejected,
+  missing,
   onInsert,
   onSwap,
   onConfirm,
@@ -199,7 +202,17 @@ export function TurnControls({
       >
         {!split && chat}
         {!split && !chat && book}
-        <div className="letter-bank" role="group" aria-label={MT.rackLetters}>
+        <div
+          className={`letter-bank ${missing ? "no-letter" : ""}`}
+          key={missing ? `falta-${missing.n}` : "banco"}
+          role="group"
+          aria-label={MT.rackLetters}
+        >
+          {missing && (
+            <span className="bank-missing" role="status">
+              {MT.noLetter(missing.letter)}
+            </span>
+          )}
           {slots.map((id, slot) => {
             const t = id ? byId.get(id) : undefined;
             if (!t)
