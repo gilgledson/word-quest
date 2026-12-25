@@ -187,6 +187,11 @@ describe("guia livre no resto do primeiro duelo da fase 1", () => {
     const ok = screen.queryByRole("button", { name: "Entendi" });
     if (ok) fireEvent.click(ok);
     fireEvent.click(screen.getByRole("switch", { name: /Assistente de jogo/ }));
+    // Antes de desligar, o aviso explica o assistente; "Manter ligado" não muda nada.
+    fireEvent.click(screen.getByRole("button", { name: "Manter ligado" }));
+    expect(player().assistAuto).not.toBe(false);
+    fireEvent.click(screen.getByRole("switch", { name: /Assistente de jogo/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Desligar" }));
     expect(player().assistAuto).toBe(false);
     act(() => {
       vi.advanceTimersByTime(FREE_GUIDE_IDLE_MS * 2);

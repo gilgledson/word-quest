@@ -102,6 +102,13 @@ export const MT = texts({
       "Assistente de jogo: ligado. Toque para desligar as sugestões.",
     assistantOff:
       "Assistente de jogo: desligado. Toque para ligar as sugestões.",
+    assistantOffTitle: "Desligar o assistente?",
+    assistantOffText:
+      "O Assistente de jogo ajuda quando você fica parado: lembra a pista, destaca as letras certas e mostra em que casa colocar cada uma.",
+    assistantOffWhen:
+      "Ele só aparece nas 10 primeiras fases. Dá para ligá-lo de novo a qualquer momento neste mesmo botão.",
+    assistantKeep: "Manter ligado",
+    assistantTurnOff: "Desligar",
     tapAClue: "TOQUE EM UMA PISTA",
     rivalPlaying: (name: string) => `${name} está jogando…`,
     rivalThinking: (name: string) => `${name} pensando…`,
@@ -303,6 +310,13 @@ export const MT = texts({
     assistant: "Game assistant",
     assistantOn: "Game assistant: on. Tap to turn suggestions off.",
     assistantOff: "Game assistant: off. Tap to turn suggestions on.",
+    assistantOffTitle: "Turn off the assistant?",
+    assistantOffText:
+      "The game assistant helps when you get stuck: it reminds you of the clue, highlights the right letters and shows which square each one goes in.",
+    assistantOffWhen:
+      "It only appears in the first 10 levels. You can turn it back on anytime with this same switch.",
+    assistantKeep: "Keep it on",
+    assistantTurnOff: "Turn off",
     tapAClue: "TAP A CLUE",
     rivalPlaying: (name: string) => `${name} is playing…`,
     rivalThinking: (name: string) => `${name} is thinking…`,
@@ -499,6 +513,13 @@ export const MT = texts({
       "Asistente de juego: activado. Toca para desactivar las sugerencias.",
     assistantOff:
       "Asistente de juego: desactivado. Toca para activar las sugerencias.",
+    assistantOffTitle: "¿Desactivar el asistente?",
+    assistantOffText:
+      "El asistente de juego te ayuda cuando te quedas quieto: te recuerda la pista, resalta las letras correctas y muestra en qué casilla va cada una.",
+    assistantOffWhen:
+      "Solo aparece en los 10 primeros niveles. Puedes volver a activarlo cuando quieras con este mismo botón.",
+    assistantKeep: "Mantenerlo",
+    assistantTurnOff: "Desactivar",
     tapAClue: "TOCA UNA PISTA",
     rivalPlaying: (name: string) => `${name} está jugando…`,
     rivalThinking: (name: string) => `${name} está pensando…`,

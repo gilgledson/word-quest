@@ -60,6 +60,14 @@ export const FREE_GUIDE_IDLE_MS = 10_000;
 export const ASSIST_MS_EXTRA: AssistTimes = { ...ASSIST_MS, 1: 20_000 };
 /** Com o relógio da vez ligado, uma etapa só aparece se ainda sobrar este tempo. */
 export const ASSIST_TURN_MARGIN_MS = 3_000;
+/**
+ * O Assistente de jogo só existe nas fases 1 a 10 da Aventura (25/12/2026, pedido do dono): depois
+ * disso, e nos outros modos (Casual, Torre), o jogador joga sem sugestões automáticas.
+ */
+export const ASSIST_UNTIL = 10;
+/** Esta partida tem Assistente de jogo (sugestões automáticas e o botão no cartão da pista)? */
+export const assistantPhase = (mode: AssistMode, puzzleNumber: number) =>
+  mode === "campaign" && puzzleNumber <= ASSIST_UNTIL;
 
 /** Faixas da Aventura, da mais forte para a mais leve. */
 const CAMPAIGN_TIERS: { tier: AssistTier; upTo: number; cap: AssistStep }[] = [
@@ -90,8 +98,8 @@ export type Assistance = {
 };
 
 /**
- * Faixa e etapas desta partida, ou `undefined` (assistência desligada: online, Desafio do Dia ou o
- * jogador desligou). O ajuste de desempenho deixa a faixa mais leve, nunca mais forte que a da fase
+ * Faixa e etapas desta partida, ou `undefined` (assistência desligada: fora das fases 1–10 da
+ * Aventura — online, Desafio do Dia, Casual, Torre, fase 11+ — ou o jogador desligou). O ajuste de desempenho deixa a faixa mais leve, nunca mais forte que a da fase
  * nem mais leve que a 21–50. Sem animações de ajuda, a mão (etapa 4) não aparece: a 3 fica parada.
  */
 export function assistanceFor(o: {
@@ -104,17 +112,10 @@ export function assistanceFor(o: {
   /** A Dica desta partida ainda é grátis (boas-vindas ou Plus). */
   freeHint: boolean;
 }): Assistance | undefined {
-  if (!o.prefs.auto || o.mode === "online" || o.mode === "daily")
+  if (!o.prefs.auto || !assistantPhase(o.mode, o.puzzleNumber))
     return undefined;
   const motion = (steps: AssistStep[]) =>
     o.prefs.motion ? steps : steps.filter((s) => s !== 4);
-  if (o.mode !== "campaign")
-    return {
-      tier: "extra",
-      phaseTier: "extra",
-      steps: [1],
-      times: ASSIST_MS_EXTRA,
-    };
   const phase = Math.max(
     0,
     CAMPAIGN_TIERS.findIndex((t) => o.puzzleNumber <= t.upTo),

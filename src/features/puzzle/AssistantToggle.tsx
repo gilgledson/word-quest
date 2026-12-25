@@ -1,4 +1,5 @@
 import { Compass } from "lucide-react";
+import { BottomSheet } from "../../components/BottomSheet";
 import { MT } from "../../i18n/match";
 import { setUserProperty, track } from "../../services/telemetry";
 
@@ -43,5 +44,51 @@ export function AssistantToggle({
         <span className="assistant-toggle-knob" />
       </span>
     </button>
+  );
+}
+
+/**
+ * Antes de desligar o Assistente de jogo pelo botão da partida (25/12/2026, pedido do dono): explica
+ * o que ele faz e que só existe nas 10 primeiras fases. Evento `assistant_off_prompt` com `choice`
+ * (off/keep): quem desiste depois de ler conta como "keep".
+ */
+export function AssistantOffSheet({
+  params,
+  onOff,
+  onKeep,
+}: {
+  params: Record<string, string>;
+  onOff: () => void;
+  onKeep: () => void;
+}) {
+  const keep = () => {
+    track("assistant_off_prompt", { ...params, choice: "keep" });
+    onKeep();
+  };
+  return (
+    <BottomSheet
+      title={MT.assistantOffTitle}
+      onClose={keep}
+      className="assistant-off-sheet"
+    >
+      <Compass aria-hidden="true" className="assistant-off-icon" />
+      <p>{MT.assistantOffText}</p>
+      <p className="assistant-off-when">{MT.assistantOffWhen}</p>
+      <div className="assistant-off-actions">
+        <button type="button" className="button primary" onClick={keep}>
+          {MT.assistantKeep}
+        </button>
+        <button
+          type="button"
+          className="button online-ghost"
+          onClick={() => {
+            track("assistant_off_prompt", { ...params, choice: "off" });
+            onOff();
+          }}
+        >
+          {MT.assistantTurnOff}
+        </button>
+      </div>
+    </BottomSheet>
   );
 }

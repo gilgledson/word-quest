@@ -577,7 +577,8 @@ export const profileT = texts({
     vibration: "Vibração",
     animations: "Animações",
     assistAuto: "Assistente de jogo",
-    assistAutoHint: "Sugere jogadas quando você fica parado.",
+    assistAutoHint:
+      "Sugere jogadas quando você fica parado, nas 10 primeiras fases.",
     assistMotion: "Animações de ajuda",
     assistMotionHint: "Exibir mãos e destaques animados.",
     contrast: "Alto contraste na grade",
@@ -643,7 +644,8 @@ export const profileT = texts({
     vibration: "Vibration",
     animations: "Animations",
     assistAuto: "Game assistant",
-    assistAutoHint: "Suggests moves when you stay idle.",
+    assistAutoHint:
+      "Suggests moves when you stay idle, in the first 10 levels.",
     assistMotion: "Help animations",
     assistMotionHint: "Show animated hands and highlights.",
     contrast: "High-contrast board",
@@ -707,7 +709,8 @@ export const profileT = texts({
     vibration: "Vibración",
     animations: "Animaciones",
     assistAuto: "Asistente de juego",
-    assistAutoHint: "Sugiere jugadas cuando te quedas quieto.",
+    assistAutoHint:
+      "Sugiere jugadas cuando te quedas quieto, en los 10 primeros niveles.",
     assistMotion: "Animaciones de ayuda",
     assistMotionHint: "Mostrar manos y destacados animados.",
     contrast: "Alto contraste en el tablero",

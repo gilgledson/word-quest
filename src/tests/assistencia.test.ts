@@ -13,7 +13,7 @@ import {
 } from "../game/engine/moveSuggestion";
 import { tutorialPick } from "../features/puzzle/tutorialPick";
 import {
-  ASSIST_MS_EXTRA,
+  ASSIST_UNTIL,
   ASSIST_MS_FIRST,
   assistanceFor,
   ASSIST_HAND_UNTIL,
@@ -134,11 +134,12 @@ describe("assistanceFor (faixas)", () => {
       freeHint: false,
       ...extra,
     });
-  it("intensidade cai com a fase", () => {
+  it("intensidade cai com a fase e acaba depois da fase 10", () => {
     expect(at(3)).toMatchObject({ tier: "1-5", steps: [1, 2, 3, 4] });
     expect(at(8)).toMatchObject({ tier: "6-10", steps: [1, 2, 3] });
-    expect(at(15)).toMatchObject({ tier: "11-20", steps: [1, 2] });
-    expect(at(30)).toMatchObject({ tier: "21-50", steps: [1] });
+    expect(at(ASSIST_UNTIL)).toMatchObject({ tier: "6-10" });
+    expect(at(ASSIST_UNTIL + 1)).toBeUndefined();
+    expect(at(30)).toBeUndefined();
   });
   it("a mão só até a fase 3; nas fases 4 e 5 a ajuda para no brilho da peça e da casa", () => {
     expect(at(ASSIST_HAND_UNTIL)!.steps).toContain(4);
@@ -151,22 +152,15 @@ describe("assistanceFor (faixas)", () => {
   it("a etapa da Dica grátis só nas faixas iniciais e só quando ela é grátis", () => {
     expect(at(3, { freeHint: true })!.steps).toContain(5);
     expect(at(8, { freeHint: true })!.steps).toContain(5);
-    expect(at(15, { freeHint: true })!.steps).not.toContain(5);
     expect(at(3)!.steps).not.toContain(5);
   });
   it("fase 1 antes da vitória: tempos curtos", () => {
     expect(at(1, { firstTry: true })!.times).toBe(ASSIST_MS_FIRST);
     expect(at(2, { firstTry: true })!.times).not.toBe(ASSIST_MS_FIRST);
   });
-  it("online e Desafio do Dia desligados; Casual, Torre e Temas só com a pista e mais tarde", () => {
-    for (const mode of ["online", "daily"] as AssistMode[])
+  it("só na Aventura: online, Desafio do Dia, Casual e Torre sem assistente", () => {
+    for (const mode of ["online", "daily", "casual", "tower"] as AssistMode[])
       expect(at(3, { mode })).toBeUndefined();
-    for (const mode of ["casual", "tower"] as AssistMode[])
-      expect(at(3, { mode })).toMatchObject({
-        tier: "extra",
-        steps: [1],
-        times: ASSIST_MS_EXTRA,
-      });
   });
   it("sugestões desligadas → nada; animações de ajuda desligadas → sem a mão", () => {
     expect(at(3, { prefs: { auto: false, motion: true } })).toBeUndefined();
@@ -184,9 +178,9 @@ describe("assistanceFor (faixas)", () => {
     expect(
       at(3, { progress: { shift: -9, quiet: 0, struggle: 0 } })!.tier,
     ).toBe("21-50");
-    expect(
-      at(30, { progress: { shift: 5, quiet: 0, struggle: 0 } })!.tier,
-    ).toBe("21-50");
+    expect(at(8, { progress: { shift: 5, quiet: 0, struggle: 0 } })!.tier).toBe(
+      "6-10",
+    );
   });
 });
 

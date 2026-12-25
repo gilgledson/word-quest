@@ -120,7 +120,11 @@ import {
   pointerKind,
   type InputVia,
 } from "./puzzle/inputMethod";
-import { AssistantToggle, reportAssistant } from "./puzzle/AssistantToggle";
+import {
+  AssistantOffSheet,
+  AssistantToggle,
+  reportAssistant,
+} from "./puzzle/AssistantToggle";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
 import { noteBookWords, resetBookSession } from "./book/bookSession";
@@ -137,6 +141,7 @@ import {
   ASSIST_STEP_NAMES,
   ASSIST_TURN_MARGIN_MS,
   assistanceFor,
+  assistantPhase,
   FREE_GUIDE_IDLE_MS,
   nextAssistProgress,
   resolveAssistance,
@@ -1112,7 +1117,13 @@ export function Duel({
   // substitui o ajuste por desempenho da v3 (`player.assist`), sem dois sistemas ao mesmo tempo.
   // O "Assistente de jogo" aparece no cartão da pista onde há sugestões (fora do duelo ao vivo e do
   // Desafio do Dia, que não têm assistência).
-  const assistOffered = assistMode !== "online" && assistMode !== "daily";
+  // Só nas fases 1 a 10 da Aventura (ASSIST_UNTIL).
+  const assistOffered = !!puzzle && assistantPhase(assistMode, puzzle.number);
+  const [assistAsk, setAssistAsk] = useState(false);
+  const assistParams = {
+    mode: assistMode,
+    level_number: String(puzzle?.number ?? 0),
+  };
   const [control] = useState(masteryControl);
   const mastery = useMasteryTracker({
     collect:
@@ -1130,10 +1141,7 @@ export function Duel({
     selected,
     activeRef: stuckActive,
     finished,
-    assistEligible:
-      player.assistAuto !== false &&
-      assistMode !== "online" &&
-      assistMode !== "daily",
+    assistEligible: player.assistAuto !== false && assistOffered,
   });
   const phaseAssistance =
     session && puzzle && !finished
@@ -1354,9 +1362,9 @@ export function Duel({
     assistMatch.current.live = false;
     if (
       control === "active" ||
-      assistMode !== "campaign" ||
       player.assistAuto === false ||
-      !puzzle
+      !puzzle ||
+      !assistantPhase(assistMode, puzzle.number)
     )
       return;
     const base = assistanceFor({
@@ -2677,11 +2685,13 @@ export function Duel({
               <AssistantToggle
                 on={player.assistAuto !== false}
                 onChange={(on) => {
-                  reportAssistant(on, "partida", {
-                    mode: assistMode,
-                    level_number: String(puzzle.number),
-                  });
-                  update((p) => ({ ...p, assistAuto: on }));
+                  // Desligar passa antes pelo aviso que explica o assistente.
+                  if (!on) {
+                    setAssistAsk(true);
+                    return;
+                  }
+                  reportAssistant(true, "partida", assistParams);
+                  update((p) => ({ ...p, assistAuto: true }));
                 }}
               />
             ) : (
@@ -2892,6 +2902,17 @@ export function Duel({
         run={layer === "joker"}
         onFinish={() => update((p) => ({ ...p, jokerTourDone: true }))}
       />
+      {assistAsk && (
+        <AssistantOffSheet
+          params={assistParams}
+          onKeep={() => setAssistAsk(false)}
+          onOff={() => {
+            setAssistAsk(false);
+            reportAssistant(false, "partida", assistParams);
+            update((p) => ({ ...p, assistAuto: false }));
+          }}
+        />
+      )}
       {noCoins && (
         <NoCoinsSheet
           cost={noCoins.cost}

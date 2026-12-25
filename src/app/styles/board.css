@@ -2945,3 +2945,46 @@ button.duelist-frame.claim {
   pointer-events: none;
   animation: bank-missing 1.6s ease-out forwards;
 }
+
+/* Aviso antes de desligar o Assistente de jogo (25/12/2026). */
+.assistant-off-sheet .bottom-sheet-body {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+.assistant-off-sheet .assistant-off-icon {
+  justify-self: center;
+  width: 40px;
+  height: 40px;
+  color: #1c5fc4;
+}
+.assistant-off-sheet p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.assistant-off-sheet .assistant-off-when {
+  color: #5b6475;
+  font-size: 14px;
+}
+.assistant-off-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.assistant-off-actions .button {
+  width: 100%;
+}
+/* Telas baixas (quadro deitado da Playgama, 846×421): sem o ícone e com os botões lado a lado. */
+@media (max-height: 520px) {
+  .assistant-off-sheet .bottom-sheet-body {
+    gap: 6px;
+  }
+  .assistant-off-sheet .assistant-off-icon {
+    display: none;
+  }
+  .assistant-off-actions {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2px;
+  }
+}

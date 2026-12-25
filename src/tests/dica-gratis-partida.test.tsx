@@ -334,35 +334,32 @@ describe("assistência automática na partida", () => {
     return events("stuck_nudge_shown").map((e) => e.step);
   };
 
-  it("a intensidade cai com a fase", () => {
+  it("a intensidade cai com a fase e o assistente acaba depois da fase 10", () => {
     vi.useFakeTimers();
-    let checked = 0;
-    const cases: [number, string[], string][] = [
-      [8, ["clue", "letters", "letter_cell"], "6-10"],
-      [15, ["clue", "letters"], "11-20"],
-      [30, ["clue"], "21-50"],
-    ];
-    for (const [n, steps, tier] of cases) {
+    track.mockClear();
+    openLevel(8);
+    advance(60_000);
+    // Fase em que o rival começa ou o banco não tem jogada: nada a conferir na 8.
+    if (stepsShown().length) {
+      expect(stepsShown()).toEqual(["letter_cell"]);
+      expect(events("stuck_nudge_shown")[0]).toMatchObject({
+        tier: "6-10",
+        steps: 3,
+      });
+      expect(document.querySelector(".stuck-drag-hand")).toBeNull();
+    }
+    cleanup();
+    for (const n of [15, 30]) {
       track.mockClear();
       openLevel(n);
       advance(60_000);
-      if (!stepsShown().length) {
-        // Fase em que o rival começa ou o banco não tem jogada: nada a conferir aqui.
-        cleanup();
-        continue;
-      }
-      expect(stepsShown()).toEqual([steps[steps.length - 1]]);
-      expect(events("stuck_nudge_shown")[0]).toMatchObject({
-        tier,
-        steps: steps.length,
-      });
-      expect(document.querySelector(".stuck-drag-hand")).toBeNull();
-      expect(animated().length).toBeLessThanOrEqual(1);
-      if (n === 15) expect(document.querySelector(".stuck-cell")).toBeNull();
-      checked++;
+      expect(stepsShown()).toEqual([]);
+      expect(events("stuck_nudge_shown")).toEqual([]);
+      expect(
+        document.querySelector("[role='switch'].assistant-toggle"),
+      ).toBeNull();
       cleanup();
     }
-    expect(checked).toBeGreaterThanOrEqual(2);
   });
 });
 
