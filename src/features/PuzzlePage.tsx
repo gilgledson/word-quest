@@ -114,7 +114,7 @@ import { TutorialTip } from "./puzzle/TutorialTip";
 import { ResultSheet } from "./puzzle/ResultSheet";
 import { TemaIANota } from "./puzzle/TemaIANota";
 import { TutorialCoach } from "./puzzle/TutorialCoach";
-import { AssistantToggle } from "./puzzle/AssistantToggle";
+import { AssistantToggle, reportAssistant } from "./puzzle/AssistantToggle";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
 import { noteBookWords, resetBookSession } from "./book/bookSession";
@@ -2559,9 +2559,7 @@ export function Duel({
               <AssistantToggle
                 on={player.assistAuto !== false}
                 onChange={(on) => {
-                  track("assistant_toggle", {
-                    on: on ? "true" : "false",
-                    from: "partida",
+                  reportAssistant(on, "partida", {
                     mode: assistMode,
                     level_number: String(puzzle.number),
                   });

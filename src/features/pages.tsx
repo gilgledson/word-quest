@@ -108,6 +108,7 @@ import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
 import { changeLang, choosableLangs, htmlLang, lang, type Lang } from "../i18n";
 import { casualT, dailyT, feedbackT, homeT, profileT } from "../i18n/screens";
+import { reportAssistant } from "./puzzle/AssistantToggle";
 export function Home() {
   const wins = usePlayer(
     (s) => levels.filter((l) => s.player.stars[l.id]).length,
@@ -648,6 +649,7 @@ function ProfileSettings() {
             const on = e.target.checked;
             update((s) => ({ ...s, assistAuto: on }));
             track("assist_setting_changed", { setting: "auto", on });
+            reportAssistant(on, "ajustes");
           }}
         />
       </label>

@@ -1,5 +1,20 @@
 import { Compass } from "lucide-react";
 import { MT } from "../../i18n/match";
+import { setUserProperty, track } from "../../services/telemetry";
+
+/**
+ * Mede quem liga e desliga o Assistente de jogo: evento `assistant_toggle` com `assistant` = on/off
+ * e `from` (partida/ajustes), e a propriedade de usuário `assistant` com o estado atual. No GA4:
+ * dimensão de evento "Assistente de jogo" (assistant) e de usuário "Assistente (estado)".
+ */
+export function reportAssistant(
+  on: boolean,
+  from: "partida" | "ajustes",
+  extra: Record<string, string> = {},
+) {
+  track("assistant_toggle", { assistant: on ? "on" : "off", from, ...extra });
+  setUserProperty("assistant", on ? "on" : "off");
+}
 
 /**
  * "Assistente de jogo" no cartão da pista, no lugar do "→ HORIZONTAL · 4 LETRAS": bússola, nome e
