@@ -2889,15 +2889,16 @@ button.duelist-frame.claim {
     transition: none;
   }
 }
-/* Letra digitada que não está no banco: balão vermelho logo abaixo dele e o banco treme. Abaixo
-   porque acima fica o balão do tutorial; cobre os botões só por um instante e não pega clique. */
+/* Letra digitada que não está no banco: etiqueta vermelha logo acima dele e o banco treme. Acima,
+   e não abaixo: no celular em pé ela ficava atrás do Confirmar. No tutorial o aviso vai no balão
+   (`.coach-alert`), então aqui nada disputa esse espaço. Não pega clique. */
 .letter-bank.no-letter {
   position: relative;
 }
 .bank-missing {
   position: absolute;
   left: 50%;
-  top: calc(100% + 6px);
+  bottom: calc(100% + 6px);
   transform: translateX(-50%);
   z-index: 20;
   padding: 5px 12px;

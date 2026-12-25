@@ -139,6 +139,21 @@ export function playgamaEvents(
       return [tutorialStep("first_letter", 1, clean({ via: p.via }))];
     case "tutorial_word_done":
       return [tutorialStep("first_word", 2)];
+    // Forma de jogar da partida (teclado, toque, arrasto ou casa do tabuleiro), uma vez por partida.
+    case "input_method":
+      return [
+        [
+          "input_method",
+          clean({
+            input: p.input,
+            pointer: p.pointer,
+            letters: p.letters,
+            key_letters: p.key_letters,
+            mode: p.mode,
+            finished: p.finished,
+          }),
+        ],
+      ];
     case "tutorial_complete":
       return [["tutorial_completed", {}]];
     case "tutorial_skipped":

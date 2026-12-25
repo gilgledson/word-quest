@@ -114,6 +114,12 @@ import { TutorialTip } from "./puzzle/TutorialTip";
 import { ResultSheet } from "./puzzle/ResultSheet";
 import { TemaIANota } from "./puzzle/TemaIANota";
 import { TutorialCoach } from "./puzzle/TutorialCoach";
+import {
+  inputSummary,
+  NO_INPUT,
+  pointerKind,
+  type InputVia,
+} from "./puzzle/inputMethod";
 import { AssistantToggle, reportAssistant } from "./puzzle/AssistantToggle";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
@@ -719,6 +725,7 @@ export function Duel({
       update((pl) => (pl.firstDuelDay ? pl : { ...pl, firstDuelDay: day }));
       // Derrota vira marco no Clarity: as gravações de quem perdeu (e talvez desistiu depois).
       if (p < ai) clarityEvent("derrota");
+      sendInput(true);
       track("duel_end", {
         ...sourceParam,
         result: p > ai ? "win" : p === ai ? "draw" : "loss",
@@ -890,15 +897,45 @@ export function Duel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clueStep]);
   const letterSent = useRef(false);
-  // Como a primeira letra entrou (banco, casa do tabuleiro ou teclado), para o funil do tutorial.
-  const letterVia = useRef<"rack" | "cell" | "key">("rack");
+  // Como cada letra entra: toque no banco (padrão), arrasto, casa do tabuleiro ou teclado. Quem
+  // chama `insert` por outro caminho marca antes; `noteInput` conta e volta ao padrão.
+  const letterVia = useRef<InputVia>("tap");
+  const lastVia = useRef<InputVia>("tap");
+  const inputCounts = useRef<Record<InputVia, number>>({ ...NO_INPUT });
+  const noteInput = (via: InputVia) => {
+    inputCounts.current[via] += 1;
+    lastVia.current = via;
+    letterVia.current = "tap";
+  };
+  // Uma vez por partida: ao terminar o duelo ou ao sair dele (outra fase, revanche, menu).
+  const inputSent = useRef(false);
+  const inputMode = useRef(mode);
+  inputMode.current = mode;
+  const sendInput = (finished: boolean) => {
+    if (inputSent.current) return;
+    const sum = inputSummary(inputCounts.current, pointerKind());
+    if (!sum) return;
+    inputSent.current = true;
+    track("input_method", {
+      ...sum,
+      mode: inputMode.current,
+      finished: finished ? "true" : "false",
+    });
+  };
+  const sendInputRef = useRef(sendInput);
+  sendInputRef.current = sendInput;
+  useEffect(() => {
+    inputCounts.current = { ...NO_INPUT };
+    inputSent.current = false;
+    return () => sendInputRef.current(false);
+  }, [sessionKey]);
   const guideStarted = inTutorial && (guide?.filled ?? 0) > 0;
   useEffect(() => {
     if (!guideStarted || letterSent.current) return;
     letterSent.current = true;
     track("tutorial_letter", {
       word_length: guide?.cells.length ?? 0,
-      via: letterVia.current,
+      via: lastVia.current,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [guideStarted]);
@@ -1815,7 +1852,7 @@ export function Duel({
       spot && rack.find((t) => !t.joker && normalize(t.letter) === spot.letter);
     if (tile) {
       letterVia.current = "cell";
-      if (!insert(tile.id, spot.key)) letterVia.current = "rack";
+      if (!insert(tile.id, spot.key)) letterVia.current = "tap";
       return w;
     }
     // Tutorial: enquanto a palavra guiada não sai, as outras pistas esperam.
@@ -1873,6 +1910,7 @@ export function Duel({
     );
     if (next === session) return false;
     mastery.notePlace();
+    noteInput(letterVia.current);
     setMessage(MT.confirmWhenDone);
     setTarget(null);
     const from = rectOf(`[data-tile="${tileId}"]`);
@@ -1931,7 +1969,10 @@ export function Duel({
       setMessage(MT.dropOpen);
       return false;
     }
-    if (!from) mastery.notePlace();
+    if (!from) {
+      mastery.notePlace();
+      noteInput("drag");
+    }
     setSelected(w.id);
     setTarget(null);
     setMessage(pending(cell) ? MT.letterSwapped : MT.confirmWhenDone);
@@ -2128,7 +2169,7 @@ export function Duel({
     }
     e.preventDefault();
     letterVia.current = "key";
-    if (!insert(tile.id)) letterVia.current = "rack";
+    if (!insert(tile.id)) letterVia.current = "tap";
   };
   const firstOpen = () =>
     word && !solved.some((s) => s.id === word.id)
