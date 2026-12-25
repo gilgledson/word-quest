@@ -528,9 +528,10 @@
   filter: drop-shadow(0 0 6px #ffe98a);
 }
 .score-float.penalty {
-  color: #ff9d9d;
-  -webkit-text-stroke-color: #7a1212;
-  text-shadow: 0 2px 0 #7a1212;
+  font-size: 30px;
+  color: #ff6b5e;
+  -webkit-text-stroke-color: #5c0d0d;
+  text-shadow: 0 2px 0 #5c0d0d;
 }
 /* Palavra fechada (docs/referencias/pontos-palavra-chatgpt.png): selo no meio da grade com a faixa
    dourada (a do rival é a azul), o total grande, raios girando e confetes. Não bloqueia toques. */
@@ -1433,6 +1434,33 @@
   user-select: none;
   will-change: transform;
 }
+/* Letra errada: vermelha e tremendo na casa antes de voltar ao banco. */
+.tile-flight.wrong {
+  border-color: #ffd0c8;
+  background: linear-gradient(#ff8d7f, #dc4034);
+  box-shadow:
+    0 0 0 3px #e5483b66,
+    0 9px 18px #7a121266;
+  color: #fff;
+  animation: tile-wrong-shake 0.34s linear;
+}
+@keyframes tile-wrong-shake {
+  0%,
+  100% {
+    margin-left: 0;
+  }
+  15%,
+  55% {
+    margin-left: -7px;
+  }
+  35%,
+  75% {
+    margin-left: 7px;
+  }
+  90% {
+    margin-left: -3px;
+  }
+}
 
 /* Na vez do rival os controles parecem desligados (apagados e "afundados"), não só sem clique. */
 .app-playing .puzzle-tools button:disabled {
@@ -1446,6 +1474,45 @@
   .letter-bank
   button:disabled:not(.slot-empty):not(.in-flight):not(.drag-source) {
   filter: grayscale(0.9) brightness(0.9);
+}
+/* A peça recusada fica vermelha no banco por um instante; o `filter: none` mantém a cor mesmo com
+   o banco cinza na vez do rival. */
+.app-playing .letter-bank button.rejected {
+  animation: tile-rejected 1.5s ease-out;
+}
+@keyframes tile-rejected {
+  0%,
+  70% {
+    border-color: #ffd0c8;
+    background: linear-gradient(#ff8d7f, #dc4034);
+    box-shadow:
+      0 3px 0 #8f241b,
+      0 0 0 3px #e5483b88;
+    color: #fff;
+    opacity: 1;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-playing .letter-bank button.rejected {
+    animation:
+      tile-rejected 1.5s ease-out,
+      tile-rejected-shake 0.34s linear;
+  }
+}
+@keyframes tile-rejected-shake {
+  0%,
+  100% {
+    translate: 0;
+  }
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+  40%,
+  80% {
+    translate: 5px 0;
+  }
 }
 /* Compra rápida: botão redondo "Loja" à direita do banco de letras (referência do ChatGPT,
    docs/referencias/compra-rapida). O banco segue centrado; o botão flutua no canto livre. */

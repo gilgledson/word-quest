@@ -4,7 +4,7 @@ export const GAME_ANIMATIONS = {
   tilePlace: 220,
   wordSelect: 180,
   confirm: 250,
-  incorrect: 350,
+  incorrect: 1300,
   wordComplete: 1050,
   hintReveal: 550,
   wordReveal: 650,
@@ -22,5 +22,4 @@ export const ANIMATION_COLORS = {
   player: { main: "#2589FF", glow: "#75C9FF" },
   ai: { main: "#7045C8", glow: "#B59CFF" },
   gold: "#FFD54A",
-  wrong: "#FF7A6B",
 } as const;

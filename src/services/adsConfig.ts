@@ -1,4 +1,4 @@
-import { isPortal } from "./platform";
+import { isGameDistribution, isPortal } from "./platform";
 /**
  * Configuração do vídeo premiado (AdMob). Ligado depois que a conta AdMob foi aprovada e o app
  * verificado (app-ads.txt em wordquest.com.br). Para desligar, troque `enabled` para `false` e
@@ -42,8 +42,10 @@ function devOverride() {
 
 /** O vídeo premiado está ligado nesta versão. */
 export function rewardedEnabled() {
-  // Portal (CrazyGames, GameDistribution): só anúncios do SDK deles (fase 2); até lá, nenhum botão de vídeo.
-  if (isPortal()) return false;
+  // Portal: só o vídeo do SDK do próprio portal. A GameDistribution tem (com o id do jogo); nos outros,
+  // nenhum botão de vídeo.
+  if (isPortal())
+    return isGameDistribution() && !!import.meta.env.VITE_PORTAL_GAME_ID;
   const env = import.meta.env.VITE_REWARDED_ADS;
   if (env === "0") return false;
   return ADS_CONFIG.enabled || env === "1" || devOverride();

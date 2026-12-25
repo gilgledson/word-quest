@@ -1818,6 +1818,7 @@ export function Duel({
         guide.cells.find((c) => c.letter === letter && !session.letters[c.key]);
       if (!spot) {
         setMessage(MT.notInWord(guideName));
+        tileFlights.reject(tileId);
         sfx("error");
         return false;
       }
@@ -1873,6 +1874,7 @@ export function Duel({
       }
       if (session.tiles[tileId]?.letter !== spot.letter) {
         setMessage(MT.squareNeeds(spot.letter));
+        tileFlights.reject(tileId);
         sfx("error");
         return false;
       }
@@ -1950,8 +1952,12 @@ export function Duel({
     commit(next);
     online?.onTurn(next);
     for (const { tile, from } of rejected)
-      tileFlights.launch(tile.id, tile.letter, from, () =>
-        rectOf(`[data-tile="${tile.id}"]`),
+      tileFlights.launch(
+        tile.id,
+        tile.letter,
+        from,
+        () => rectOf(`[data-tile="${tile.id}"]`),
+        true,
       );
     const closed = closedCells(session, r.session);
     const fresh = r.session.locked.filter((k) => !session.locked.includes(k));
@@ -2673,6 +2679,7 @@ export function Duel({
             pulse={pulse}
             hinting={hinting}
             flying={tileFlights.flying}
+            rejected={tileFlights.rejected}
             onInsert={insert}
             swapped={!!session.swapped}
             swapFree={freeSwap}
