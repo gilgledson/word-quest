@@ -14,7 +14,8 @@ export type Platform =
   | "gamemonetize"
   | "playgama"
   | "gamepix"
-  | "y8";
+  | "y8"
+  | "minijuegos";
 
 export function platform(): Platform {
   const p = import.meta.env.VITE_PLATFORM;
@@ -23,7 +24,8 @@ export function platform(): Platform {
     p === "gamemonetize" ||
     p === "playgama" ||
     p === "gamepix" ||
-    p === "y8"
+    p === "y8" ||
+    p === "minijuegos"
     ? p
     : "web";
 }
@@ -52,6 +54,12 @@ export const isGamePix = () => platform() === "gamepix";
  * pausa; o progresso fica no aparelho (IndexedDB), como no site.
  */
 export const isY8 = () => platform() === "y8";
+/**
+ * Versão do Minijuegos/Miniplay (`npm run build:minijuegos`): usa a API "LeChuck" deles
+ * (src/services/minijuegos.ts) para idioma e anúncio entre partidas. Não é portal fechado: eles
+ * aceitam jogo com servidor próprio, então duelo ao vivo, liga e ranking seguem ligados.
+ */
+export const isMinijuegos = () => platform() === "minijuegos";
 /**
  * Portal fechado (Playgama, GamePix, Y8): nada de servidor, SDK ou medição de fora. Duelo ao vivo, liga,
  * ranking, amigos e GA4 ficam desligados; o conteúdo e os dicionários vão dentro do pacote.
