@@ -32,6 +32,7 @@ import { framesT } from "../i18n/screens";
 import { coinSource } from "../services/coinFlow";
 import { onlineBackend, type Gift } from "../services/online";
 import { track } from "../services/telemetry";
+import { dailyClaimedThisOpen } from "./openFlags";
 import { usePlayer } from "../stores/player";
 import { rewardOf } from "../game/loginReward";
 import { today } from "../data/catalog";
@@ -558,6 +559,8 @@ export function SeasonGiftFlow() {
     rewardOf(player.loginReward, today()).claimed &&
     !(remindersSupported() && player.reminders === undefined) &&
     !leagueResult &&
+    // A recompensa diária acabou de abrir nesta abertura: o presente fica para a próxima.
+    !dailyClaimedThisOpen() &&
     seasonGiftDue(player);
   useEffect(() => {
     if (due && !shown) {

@@ -291,73 +291,76 @@
 .book-result.first .book-result-link {
   justify-self: center;
 }
-.result-sheet-body:has(> .book-result.first) {
+/* `:has(.book-result.first)` sem `>`: a seção do livro fica dentro de `.result-sheet-side` desde o
+   cartão em duas colunas; com `>` estas regras (e os botões presos ao fim) tinham parado de valer. */
+.result-sheet-body:has(.book-result.first) {
   gap: 8px;
 }
-.result-sheet-body:has(> .book-result.first) .result-ribbon {
-  /* Sem a faixa do título (o vencedor já tem a moldura dourada); o texto fica para o leitor de tela. */
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+/* Só em pé: deitado o placar tem a coluna da esquerda só para ele e a faixa cabe. */
+@media (orientation: portrait) {
+  .result-sheet-body:has(.book-result.first) .result-ribbon {
+    /* Sem a faixa do título (o vencedor já tem a moldura dourada); o texto fica para o leitor de tela. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .result-sheet-body:has(.book-result.first) .result-duelists {
+    --face: 60px;
+    margin-top: 10px;
+  }
+  .result-sheet-body:has(.book-result.first) .result-face {
+    margin: 2px 0 6px;
+  }
+  .result-sheet-body:has(.book-result.first) .result-duelists > span > b {
+    font-size: 15px;
+  }
+  .result-sheet-body:has(.book-result.first) .result-duelists > span {
+    gap: 2px;
+  }
+  .result-sheet-body:has(.book-result.first) .result-duelists .pts {
+    min-width: 72px;
+    padding-block: 1px;
+    display: block;
+    font-size: 18px;
+    white-space: nowrap;
+  }
 }
-.result-sheet-body:has(> .book-result.first) .result-duelists {
-  margin-top: 10px;
-}
-.result-sheet-body:has(> .book-result.first) .result-duelists {
-  --face: 60px;
-}
-.result-sheet-body:has(> .book-result.first) .result-face {
-  margin: 2px 0 6px;
-}
-.result-sheet-body:has(> .book-result.first) .result-duelists > span > b {
-  font-size: 15px;
-}
-.result-sheet-body:has(> .book-result.first) .result-duelists > span {
-  gap: 2px;
-}
-.result-sheet-body:has(> .book-result.first) .result-duelists .pts {
-  min-width: 72px;
-  padding-block: 1px;
-  display: block;
-  font-size: 18px;
-  white-space: nowrap;
-}
-.result-sheet-body:has(> .book-result.first) .result-sheet-coins {
+.result-sheet-body:has(.book-result.first) .result-sheet-coins {
   font-size: 17px;
   padding: 3px 18px 3px 6px;
 }
-.result-sheet-body:has(> .book-result.first) .button.result-sheet-double {
+.result-sheet-body:has(.book-result.first) .button.result-sheet-double {
   min-height: 44px;
   padding-block: 2px;
 }
-.result-sheet-body:has(> .book-result.first) .result-double-text b {
+.result-sheet-body:has(.book-result.first) .result-double-text b {
   font-size: 17px;
 }
-.result-sheet-body:has(> .book-result.first) .result-double-text small {
+.result-sheet-body:has(.book-result.first) .result-double-text small {
   font-size: 13px;
 }
-.result-sheet-body:has(> .book-result.first) .result-double-badge {
+.result-sheet-body:has(.book-result.first) .result-double-badge {
   width: 34px;
   height: 34px;
   font-size: 15px;
 }
-.result-sheet-body:has(> .book-result.first) .result-sheet-actions {
+.result-sheet-body:has(.book-result.first) .result-sheet-actions {
   gap: 12px;
   margin-top: 6px;
 }
-.result-sheet-body:has(> .book-result.first) .result-sheet-go {
+.result-sheet-body:has(.book-result.first) .result-sheet-go {
   min-height: 48px;
   font-size: 20px;
 }
-.result-sheet-body:has(> .book-result.first) .result-sheet-ghost {
+.result-sheet-body:has(.book-result.first) .result-sheet-ghost {
   min-height: 44px;
   font-size: 16px;
 }
 /* Se ainda faltar altura, os botões ficam presos ao fim do cartão (a seção do livro rola por baixo). */
-.result-sheet-body:has(> .book-result.first) .result-sheet-actions {
+.result-sheet-body:has(.book-result.first) .result-sheet-actions {
   position: sticky;
   bottom: -6px;
   z-index: 1;
@@ -372,7 +375,9 @@
   .book-result.first .book-result-words li:nth-child(n + 3) {
     display: none !important;
   }
-  .result-sheet-body:has(> .book-result.first) .result-duelists {
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .result-sheet-body:has(.book-result.first) .result-duelists {
     --face: 40px;
   }
 }

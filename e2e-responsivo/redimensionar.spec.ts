@@ -61,7 +61,6 @@ for (const alvo of ["playgama", "gamepix", "crazygames"] as const)
 test("playgama: o tutorial acompanha o quadro", async ({ abrir }) => {
   test.setTimeout(60_000);
   const jogo = await abrir("playgama", mouse(800, 450), null);
-  await jogo.$(".coach-go").click();
   for (const { w, h } of [QUADRO_PLAYGAMA, mouse(760, 570), mouse(1280, 720)]) {
     await jogo.redimensionar(w, h);
     await conferirGuia(jogo, "depois de mudar");

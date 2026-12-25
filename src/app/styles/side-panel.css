@@ -70,7 +70,9 @@
     background: var(--painel-creme);
     box-shadow: 0 5px 12px #12243f40;
   }
-  .app-playing .puzzle-page:not(.wb-page) > * {
+  /* Acima do cartão do painel. Sem peso (`:where`): as janelas da partida (compra rápida, Trocar,
+     resultado) mantêm a própria camada e ficam por cima dos botões. */
+  :where(.app-playing .puzzle-page:not(.wb-page)) > * {
     z-index: 1;
   }
   .app-playing .puzzle-page:not(.wb-page) > .puzzle-status,
@@ -732,6 +734,14 @@
   }
   .app-playing .result-sheet-side {
     align-items: stretch;
+  }
+  /* "Próxima fase" sempre à vista: os avisos rolam por baixo dos botões se não couberem. */
+  .app-playing .result-sheet-actions {
+    position: sticky;
+    bottom: -6px;
+    z-index: 1;
+    padding: 6px 0 4px;
+    background: linear-gradient(#fff2d600, #fff2d6 10px);
   }
   .app-playing .result-ribbon {
     width: 92%;

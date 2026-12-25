@@ -5,6 +5,7 @@
  * mesmos cartões da tela do celular (WorldCard, DuelCard, LeagueHomeCard); só a arrumação muda.
  */
 import type { ReactNode } from "react";
+import { ONLINE_PRIMARY_WINS } from "./FirstHome";
 import { Link } from "react-router-dom";
 import { ArrowRight, KeyRound, SquarePlus, Swords } from "lucide-react";
 import { usePlayer } from "../stores/player";
@@ -219,11 +220,11 @@ export function WideHome() {
   return (
     <div className={`wide-home${online ? "" : " offline"}`}>
       <div className="wide-world">
-        <WorldCard primary={!wins} />
+        <WorldCard primary={wins < ONLINE_PRIMARY_WINS} />
       </div>
       {online && (
         <div className="wide-duel">
-          <DuelCard primary={!!wins} />
+          <DuelCard primary={wins >= ONLINE_PRIMARY_WINS} />
           <nav className="wide-duel-links" aria-label={onlineT.playWithFriend}>
             <Link to="/online/nova" onClick={() => track("wide_create_room")}>
               <SquarePlus size={18} aria-hidden="true" /> {w.createRoom}

@@ -102,8 +102,12 @@ export const economy = {
   swapMax: 3,
   /** O curinga chega ao banco depois de tantas jogadas do oponente (uma peça por partida). */
   jokerAfter: 2,
-  /** Rodadas do primeiro duelo (fase 1 com o tutorial): curto, para a primeira vitória vir em poucos minutos. */
-  firstDuelRounds: 6,
+  /**
+   * Rodadas do primeiro duelo (fase 1 com o tutorial): curto, para a primeira vitória vir em poucos
+   * minutos. 4 desde 25/12/2026 (eram 6): quem termina o 1º duelo volta ~24% no dia seguinte, quem
+   * larga no meio ~1%, e 4 em cada 10 novatos não terminavam.
+   */
+  firstDuelRounds: 4,
   /**
    * Curva do começo da Aventura (como nos jogos de fase): as fases 2 e 3 são duelos curtos contra
    * rival fácil, com a mão sempre fechando uma palavra; a 4 é a primeira média (rival médio, sem

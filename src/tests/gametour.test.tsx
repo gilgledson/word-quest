@@ -8,6 +8,7 @@ import {
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PuzzlePage } from "../features/PuzzlePage";
+import { SKIP_DELAY_MS } from "../features/puzzle/TutorialCoach";
 import { initialPlayer, repository } from "../services/repository";
 import { usePlayer } from "../stores/player";
 vi.mock("../services/repository", async (importOriginal) => {
@@ -74,7 +75,13 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
         "confirm"
       )
         break;
-      const tiles = screen.queryAllByRole("button", { name: /^Inserir letra/ });
+      // A letra que o guia pede (o banco pode ter outras além das da palavra).
+      const next = document
+        .querySelector(".coach-progress strong")
+        ?.textContent?.trim();
+      const tiles = screen
+        .queryAllByRole("button", { name: /^Inserir letra/ })
+        .filter((b) => !next || b.textContent?.trim() === next);
       if (!tiles.length) break;
       fireEvent.click(tiles[0]);
     }
@@ -120,57 +127,90 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     );
     expect(anyRunning()).toBe(false);
   });
-  it("a dica do duelo surge na primeira vez do rival, com um só passo em português; depois a da charada, que já explica as letras úteis", () => {
+  /** Troca o banco da partida (vazio: nenhuma pista fecha, então não há segunda palavra guiada). */
+  let savedRack: string[] = [];
+  const setRack = (rack?: string[]) =>
+    act(() =>
+      usePlayer.setState((st) => {
+        const key = Object.keys(st.player.sessions)[0];
+        const sess = st.player.sessions[key];
+        if (!rack) savedRack = sess.rack;
+        return {
+          player: {
+            ...st.player,
+            sessions: {
+              ...st.player.sessions,
+              [key]: { ...sess, rack: rack ?? [] },
+            },
+          },
+        };
+      }),
+    );
+  const emptyRack = () => setRack();
+  /**
+   * Quem pulou a palavra guiada ("palavra" vista, "pista" não), rival jogou, banco vazio: sobra o
+   * balão da charada (reserva). Quem monta a palavra guiada já não o vê.
+   */
+  const toRiddleTip = () => {
+    playGuided();
+    // Mesmo estado de quem pulou a palavra guiada: "palavra" vista, "pista" ainda não.
+    act(() =>
+      usePlayer.setState((st) => ({
+        player: {
+          ...st.player,
+          tipsSeen: st.player.tipsSeen.filter((k) => k !== "pista"),
+        },
+      })),
+    );
+    emptyRack();
+    backToPlayer();
+  };
+  it("depois da primeira palavra não há segunda palavra guiada nem balão da charada", () => {
     open();
     playGuidedAndReturn();
-    const tip = tipAt(".versus-score");
-    expect(tip.run).toBe(true);
-    expect(tip.steps).toHaveLength(1);
-    expect(tip.locale).toMatchObject({ last: "Entendi", skip: "Dispensar" });
-    expect(tip.options.skipBeacon).toBe(true);
-    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
-    expect(seen()).toContain("duelo");
-    // Primeira vez livre: a pista é uma charada, com o exemplo da pista em jogo.
+    // Uma palavra guiada só (24/12/2026): sem a segunda com a charada resolvida e sem balões.
+    expect(anyRunning()).toBe(false);
+    expect(document.querySelector(".coach")).toBeNull();
+    expect(seen()).toContain("pista");
+    expect(seen()).not.toContain("duelo");
+  });
+  it("sem pista que o banco feche, vale o balão da charada, que já explica as letras úteis", () => {
+    open();
+    toRiddleTip();
+    expect(document.querySelector(".coach")).toBeNull();
     const pista = tipAt(".selected-word");
     expect(pista.run).toBe(true);
+    expect(pista.steps).toHaveLength(1);
+    expect(pista.locale).toMatchObject({ last: "Entendi", skip: "Dispensar" });
+    expect(pista.options.skipBeacon).toBe(true);
     expect(pista.steps[0].title).toBe("Descubra a charada");
-    expect(String(pista.steps[0].content)).toMatch(
-      /^Cada pista é uma charada: ".+" é [A-Z]+\. Coloque só as letras do banco que encaixam/,
-    );
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
     expect(seen()).toContain("pista");
-    // Sem um terceiro balão seguido: a das letras úteis entrou na da charada.
     expect(currentTip().run).toBe(false);
   });
   it("Trocar e Dica só aparecem na vez seguinte, depois da dica da charada", () => {
     open();
-    playGuidedAndReturn();
-    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
+    toRiddleTip();
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
-    expect(seen()).toContain("pista");
     expect(currentTip().run).toBe(false);
-    // O jogador confirmou e o rival jogou: a vez volta e entra Trocar e Dica.
-    backToPlayer(4);
+    backToPlayer(3);
     expect(tipAt(".puzzle-tools").run).toBe(true);
   });
   it("‘Entendi’ marca só essa dica como vista; passos intermediários não a encerram", () => {
     open();
-    playGuidedAndReturn();
-    act(() => tipAt(".versus-score").onEvent({ status: "running" }));
-    expect(seen()).not.toContain("duelo");
-    expect(tipAt(".versus-score").run).toBe(true);
-    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
-    expect(seen()).toContain("duelo");
+    toRiddleTip();
+    act(() => tipAt(".selected-word").onEvent({ status: "running" }));
+    expect(seen()).not.toContain("pista");
+    expect(tipAt(".selected-word").run).toBe(true);
+    act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
+    expect(seen()).toContain("pista");
     expect(usePlayer.getState().player.tourDone).toBe(false);
-    // Já é a vez do jogador: a próxima da fila (a charada) entra no lugar.
-    expect(currentTip().steps[0].target).toBe(".selected-word");
   });
-  it("a faixa de passos some enquanto a dica do duelo está aberta", () => {
+  it("a faixa de passos some enquanto a dica da charada está aberta", () => {
     open();
-    playGuidedAndReturn();
-    expect(tipAt(".versus-score").run).toBe(true);
+    toRiddleTip();
+    expect(tipAt(".selected-word").run).toBe(true);
     expect(document.querySelector(".tutorial-tip")?.className).toMatch(/quiet/);
-    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
     expect(document.querySelector(".tutorial-tip")?.className).not.toMatch(
       /quiet/,
@@ -178,10 +218,10 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
   });
   it("com a troca de letras aberta nenhuma dica cobre a janela; abrir a troca vale como vista", () => {
     open();
-    playGuidedAndReturn();
-    act(() => tipAt(".versus-score").onEvent({ status: "finished" }));
+    toRiddleTip();
     act(() => tipAt(".selected-word").onEvent({ status: "finished" }));
-    backToPlayer(4);
+    setRack(savedRack);
+    backToPlayer(3);
     expect(tipAt(".puzzle-tools").run).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /^Trocar/ }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
@@ -190,8 +230,8 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
   });
   it("‘Dispensar’ desliga todas as dicas", () => {
     open();
-    playGuidedAndReturn();
-    act(() => tipAt(".versus-score").onEvent({ status: "skipped" }));
+    toRiddleTip();
+    act(() => tipAt(".selected-word").onEvent({ status: "skipped" }));
     expect(usePlayer.getState().player.tourDone).toBe(true);
     expect(currentTip().run).toBe(false);
   });
@@ -204,7 +244,13 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
     expect(anyRunning()).toBe(false);
   });
   it("dispensar o tutorial no ‘Pular’ também encerra as dicas", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     open();
+    // O Pular do guia aparece depois de alguns segundos.
+    act(() => {
+      vi.advanceTimersByTime(SKIP_DELAY_MS);
+    });
+    vi.useRealTimers();
     fireEvent.click(screen.getByRole("button", { name: "Pular" }));
     expect(anyRunning()).toBe(false);
   });
@@ -264,6 +310,25 @@ describe("Tour do curinga", () => {
     act(() => jokerTour().onEvent({ status: "finished" }));
     expect(usePlayer.getState().player.jokerTourDone).toBe(true);
     expect(jokerTour().run).toBe(false);
+  });
+  it("deitado o balão abre ao lado do banco (acima e abaixo o botão saía do quadro)", () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q.includes("landscape"),
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    })) as unknown as typeof window.matchMedia;
+    try {
+      open({ tutorialDone: true });
+      expect((jokerTour().steps[0] as { placement?: string }).placement).toBe(
+        "left",
+      );
+    } finally {
+      window.matchMedia = original;
+    }
   });
   it("quem já viu a apresentação não a vê de novo", () => {
     open({ tutorialDone: true, jokerTourDone: true });

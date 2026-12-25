@@ -114,11 +114,23 @@ import { TutorialTip } from "./puzzle/TutorialTip";
 import { ResultSheet } from "./puzzle/ResultSheet";
 import { TemaIANota } from "./puzzle/TemaIANota";
 import { TutorialCoach } from "./puzzle/TutorialCoach";
+import {
+  inputSummary,
+  NO_INPUT,
+  pointerKind,
+  type InputVia,
+} from "./puzzle/inputMethod";
+import {
+  AssistantOffSheet,
+  AssistantToggle,
+  reportAssistant,
+} from "./puzzle/AssistantToggle";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
 import { noteBookWords, resetBookSession } from "./book/bookSession";
 import { trackBookPlay } from "./book/bookTrack";
 import { BookResult } from "./book/BookEntry";
+import { ReminderNudge } from "./puzzle/ReminderNudge";
 import { BookMatchButton, flyBookWords } from "./book/BookMatchButton";
 import { bookKey } from "../game/book";
 import { bookCatalog } from "../game/bookCatalog";
@@ -130,6 +142,8 @@ import {
   ASSIST_STEP_NAMES,
   ASSIST_TURN_MARGIN_MS,
   assistanceFor,
+  assistantPhase,
+  FREE_GUIDE_IDLE_MS,
   nextAssistProgress,
   resolveAssistance,
   type AssistMode,
@@ -374,6 +388,13 @@ export function Duel({
   const [target, setTarget] = useState<string | null>(firstPick?.cell ?? null);
   const [message, setMessage] = useState(hintMessage);
   const [feedback, setFeedback] = useState(false);
+  // Letra digitada que não está no banco: aviso sobre o banco por um instante.
+  const [missing, setMissing] = useState<{ letter: string; n: number }>();
+  useEffect(() => {
+    if (!missing) return;
+    const id = window.setTimeout(() => setMissing(undefined), 1600);
+    return () => window.clearTimeout(id);
+  }, [missing]);
   // O jogador escolheu uma pista enquanto o rival joga (planejando a próxima jogada).
   const [chosenWhileWaiting, setChosenWhileWaiting] = useState(false);
   useEffect(() => {
@@ -710,6 +731,7 @@ export function Duel({
       update((pl) => (pl.firstDuelDay ? pl : { ...pl, firstDuelDay: day }));
       // Derrota vira marco no Clarity: as gravações de quem perdeu (e talvez desistiu depois).
       if (p < ai) clarityEvent("derrota");
+      sendInput(true);
       track("duel_end", {
         ...sourceParam,
         result: p > ai ? "win" : p === ai ? "draw" : "loss",
@@ -799,15 +821,54 @@ export function Duel({
   const inTutorial =
     !player.tutorialDone && !daily && !casual && puzzle?.number === 1;
   // Palavra guiada do tutorial: a primeira jogada monta essa palavra (ver `TutorialCoach`).
+  // Depois de confirmada (ou pulada) ela fica marcada em `tipsSeen` ("palavra").
+  const firstDone = player.tipsSeen.includes("palavra");
+  // Segunda palavra guiada: na volta da vez, a pista escolhida que o banco fecha inteira é guiada
+  // como a primeira (mão na letra e "“Some da vista” é SUMIR"). Ela ocupa o lugar dos balões "Por
+  // turnos" e "Resolva a charada", que travavam a tela logo depois da primeira palavra (Playgama,
+  // 23/12/2026: a maioria de quem fazia a 1ª palavra saía neles). Fica marcada em "pista".
+  const [secondId, setSecondId] = useState<string | null>(null);
+  const secondCandidate = (() => {
+    if (
+      secondId ||
+      !inTutorial ||
+      !firstDone ||
+      player.tipsSeen.includes("pista") ||
+      !puzzle ||
+      !session ||
+      session.versus?.turn !== "p" ||
+      // Só depois que o rival jogou: quem pulou a primeira palavra não cai direto noutra.
+      !session.versus.rngCount ||
+      engine?.complete(session) ||
+      session.history.some(
+        (k) => session.letters[k] && !session.locked.includes(k),
+      )
+    )
+      return undefined;
+    const fits = (id: string | undefined) => {
+      const w = id ? puzzle.words.find((x) => x.id === id) : undefined;
+      if (!w || w.id === guidedWord?.id) return undefined;
+      const g = guided(w, session);
+      return g.filled === 0 && guideUsable(g, session) ? g : undefined;
+    };
+    return fits(selected) ?? fits(tutorialPick(puzzle, session)?.wordId);
+  })();
+  useEffect(() => {
+    if (!secondCandidate) return;
+    setSecondId(secondCandidate.wordId);
+    setSelected(secondCandidate.wordId);
+    setTarget(secondCandidate.next?.key ?? null);
+  }, [secondCandidate?.wordId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const secondWord =
+    puzzle?.words.find((w) => w.id === (secondId ?? secondCandidate?.wordId)) ??
+    undefined;
+  const guideWord = firstDone ? secondWord : guidedWord;
   const guide =
-    inTutorial && guidedWord && session
-      ? guided(guidedWord, session)
-      : undefined;
-  // Depois de confirmada (ou pulada) a palavra guiada fica marcada em `tipsSeen` ("palavra").
+    inTutorial && guideWord && session ? guided(guideWord, session) : undefined;
   const guideActive =
     !!guide &&
     !!session &&
-    !player.tipsSeen.includes("palavra") &&
+    !player.tipsSeen.includes(firstDone ? "pista" : "palavra") &&
     guideUsable(guide, session);
   const coachOn =
     guideActive &&
@@ -817,25 +878,11 @@ export function Duel({
   // Funil do tutorial no Clarity: cada fase da palavra guiada vira uma "tela" (as dicas 1/4 a 4/4
   // marcam a delas em `TutorialTip`); a primeira letra colocada vira marco. Ao sair do tutorial a
   // tela volta a ser a da partida.
-  // Primeiro passo do guia: a pista. Só na memória da tela (voltar à fase mostra de novo).
-  const [clueSeen, setClueSeen] = useState(false);
-  // Uma letra posta (até retomando a fase no meio) já passou da pista: devolver a letra não a reabre.
-  const guideFilled = guide?.filled ?? 0;
-  // Saída do balão da pista medida uma vez: pelo botão ou indo direto às letras (o banco fica livre).
-  const clueOkSent = useRef(false);
-  const clueOk = (via: "button" | "letter") => {
-    if (!inTutorial || clueOkSent.current) return;
-    clueOkSent.current = true;
-    track("tutorial_clue_ok", { via });
-  };
-  useEffect(() => {
-    if (guideFilled === 0) return;
-    if (!clueSeen) clueOk("letter");
-    setClueSeen(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [guideFilled]);
+  // A fase 1 começa já nas letras (`startOnLetters`): a pista fica acesa no tabuleiro, sem o balão de
+  // texto que pedia "Entendi" (Playgama 23/12/2026: 57% saíam nele sem tocar em nada).
+  const [clueSeen, setClueSeen] = useState(true);
   const coachPhase =
-    coachOn && guide && !guide.confirmed
+    coachOn && !firstDone && guide && !guide.confirmed
       ? guide.filled === 0
         ? clueSeen
           ? "tutorial_1_palavra"
@@ -856,11 +903,46 @@ export function Duel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clueStep]);
   const letterSent = useRef(false);
+  // Como cada letra entra: toque no banco (padrão), arrasto, casa do tabuleiro ou teclado. Quem
+  // chama `insert` por outro caminho marca antes; `noteInput` conta e volta ao padrão.
+  const letterVia = useRef<InputVia>("tap");
+  const lastVia = useRef<InputVia>("tap");
+  const inputCounts = useRef<Record<InputVia, number>>({ ...NO_INPUT });
+  const noteInput = (via: InputVia) => {
+    inputCounts.current[via] += 1;
+    lastVia.current = via;
+    letterVia.current = "tap";
+  };
+  // Uma vez por partida: ao terminar o duelo ou ao sair dele (outra fase, revanche, menu).
+  const inputSent = useRef(false);
+  const inputMode = useRef(mode);
+  inputMode.current = mode;
+  const sendInput = (finished: boolean) => {
+    if (inputSent.current) return;
+    const sum = inputSummary(inputCounts.current, pointerKind());
+    if (!sum) return;
+    inputSent.current = true;
+    track("input_method", {
+      ...sum,
+      mode: inputMode.current,
+      finished: finished ? "true" : "false",
+    });
+  };
+  const sendInputRef = useRef(sendInput);
+  sendInputRef.current = sendInput;
+  useEffect(() => {
+    inputCounts.current = { ...NO_INPUT };
+    inputSent.current = false;
+    return () => sendInputRef.current(false);
+  }, [sessionKey]);
   const guideStarted = inTutorial && (guide?.filled ?? 0) > 0;
   useEffect(() => {
     if (!guideStarted || letterSent.current) return;
     letterSent.current = true;
-    track("tutorial_letter", { word_length: guide?.cells.length ?? 0 });
+    track("tutorial_letter", {
+      word_length: guide?.cells.length ?? 0,
+      via: lastVia.current,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [guideStarted]);
   // Volta à tela da partida só quando o tutorial termina de fato (concluído ou pulado), não a cada
@@ -871,15 +953,33 @@ export function Duel({
     if (!wasDone.current && tutorialDone) clarityScreen("partida_aventura");
     wasDone.current = tutorialDone;
   }, [tutorialDone]);
-  // A palavra guiada foi confirmada: conta uma vez só (fica marcada em `tipsSeen`).
+  // A palavra guiada foi confirmada: conta uma vez só (fica marcada em `tipsSeen`). Confirmada a
+  // segunda, o tutorial termina ali: o jogador já montou duas palavras e leu uma charada.
   const guideConfirmed = !!guide?.confirmed;
   useEffect(() => {
-    if (!inTutorial || !guideConfirmed || player.tipsSeen.includes("palavra"))
-      return;
-    track("tutorial_word_done", { word_length: guide?.cells.length ?? 0 });
-    update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "palavra"] }));
+    if (!inTutorial || !guideConfirmed) return;
+    if (!firstDone) {
+      // Uma palavra guiada só (24/12/2026): a segunda, com a charada resolvida e a mão, e o balão
+      // "Resolva a charada" pareciam "jogar pelo jogador" (PlaytestCloud e o dono). A "pista" fica
+      // marcada junto; seguem só as notas curtas da vez do rival e da sua vez (3/4 e 4/4). Depois
+      // vale o guia livre, que espera um tempo parado, e o Assistente de jogo.
+      track("tutorial_word_done", { word_length: guide?.cells.length ?? 0 });
+      update((p) => {
+        const add = ["palavra", "pista"].filter((k) => !p.tipsSeen.includes(k));
+        return add.length ? { ...p, tipsSeen: [...p.tipsSeen, ...add] } : p;
+      });
+    } else if (secondWord && !player.tipsSeen.includes("pista")) {
+      track("tutorial_complete");
+      update((p) => ({
+        ...p,
+        tutorialDone: true,
+        tipsSeen: p.tipsSeen.includes("pista")
+          ? p.tipsSeen
+          : [...p.tipsSeen, "pista"],
+      }));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inTutorial, guideConfirmed]);
+  }, [inTutorial, guideConfirmed, firstDone]);
   // Tutorial e primeiro duelo: quando a vez volta ao jogador, a palavra escolhida precisa fechar
   // com o banco (ou ao menos ter uma casa que ele preencha); senão, troca para uma que feche.
   const firstDuel = !daily && !casual && !online && easyDuel(session);
@@ -922,6 +1022,49 @@ export function Duel({
     session?.versus?.rngCount,
     session?.versus?.turn,
   ]);
+  // Guia livre: depois das duas palavras guiadas, o resto do primeiro duelo da fase 1 segue com o
+  // mesmo balão (a charada resolvida, a próxima letra e a mãozinha), sem escurecer a tela nem barrar
+  // jogada nenhuma. Vale para a pista escolhida enquanto o banco a fecha; o jogador pode ocultar.
+  // Playgama, 23–24/12/2026: de 85 que terminavam o tutorial, 71 saíam no meio da fase 1, quase
+  // metade sem pôr uma letra sozinhos (a 3ª palavra em inglês era STEED, "Rider's horse").
+  const freeGuideWord =
+    !inTutorial &&
+    firstDuel &&
+    !!puzzle &&
+    puzzle.number === 1 &&
+    !player.stars[puzzle.id] &&
+    player.tipsSeen.includes("pista") &&
+    !player.tipsSeen.includes("guia") &&
+    player.assistAuto !== false &&
+    !!session &&
+    session.versus?.turn === "p" &&
+    !engine?.complete(session)
+      ? puzzle.words.find((w) => w.id === selected)
+      : undefined;
+  const freeState =
+    freeGuideWord && session ? guided(freeGuideWord, session) : undefined;
+  const freeUsable =
+    freeState && session && guideUsable(freeState, session)
+      ? freeState
+      : undefined;
+  // O guia livre espera o jogador ficar parado (sem pôr letra) por FREE_GUIDE_IDLE_MS na vez: quem
+  // já sabe o que fazer joga sem balão nem mão (24/12/2026; antes ele aparecia na hora). Depois de
+  // aparecer, fica até o fim da vez naquela palavra.
+  const freeTurnKey = freeUsable
+    ? `${freeGuideWord?.id}:${session?.versus?.rngCount}`
+    : "";
+  const [freeShownKey, setFreeShownKey] = useState("");
+  useEffect(() => {
+    if (!freeTurnKey || freeShownKey === freeTurnKey) return;
+    const id = window.setTimeout(
+      () => setFreeShownKey(freeTurnKey),
+      FREE_GUIDE_IDLE_MS,
+    );
+    return () => window.clearTimeout(id);
+    // A cada letra posta o relógio recomeça.
+  }, [freeTurnKey, freeShownKey, session?.history.length]);
+  const freeGuide =
+    freeUsable && freeShownKey === freeTurnKey ? freeUsable : undefined;
   // No duelo ao vivo vale o tempo da sala; nas outras partidas, a opção do jogador.
   const turnSeconds = online ? (online.turnSeconds ?? 0) : TURN_SECONDS;
   // O relógio aparece nas duas vezes (no lugar do VS); só a vez de quem joga aqui passa sozinha.
@@ -973,6 +1116,15 @@ export function Duel({
           : "campaign";
   // Índice de Domínio (game/mastery): em "observe" (padrão) só calcula e grava; em "active" ele
   // substitui o ajuste por desempenho da v3 (`player.assist`), sem dois sistemas ao mesmo tempo.
+  // O "Assistente de jogo" aparece no cartão da pista onde há sugestões (fora do duelo ao vivo e do
+  // Desafio do Dia, que não têm assistência).
+  // Só nas fases 1 a 10 da Aventura (ASSIST_UNTIL).
+  const assistOffered = !!puzzle && assistantPhase(assistMode, puzzle.number);
+  const [assistAsk, setAssistAsk] = useState(false);
+  const assistParams = {
+    mode: assistMode,
+    level_number: String(puzzle?.number ?? 0),
+  };
   const [control] = useState(masteryControl);
   const mastery = useMasteryTracker({
     collect:
@@ -980,8 +1132,9 @@ export function Duel({
       !!puzzle &&
       assistMode !== "online" &&
       assistMode !== "daily" &&
-      // Só a palavra guiada fica de fora: o resto da 1ª partida é jogo livre do iniciante.
-      !coachOn,
+      // As palavras guiadas ficam de fora (o guia dá a resposta): não medem o que ele sabe.
+      !coachOn &&
+      !freeGuide,
     control,
     puzzle,
     session,
@@ -989,10 +1142,7 @@ export function Duel({
     selected,
     activeRef: stuckActive,
     finished,
-    assistEligible:
-      player.assistAuto !== false &&
-      assistMode !== "online" &&
-      assistMode !== "daily",
+    assistEligible: player.assistAuto !== false && assistOffered,
   });
   const phaseAssistance =
     session && puzzle && !finished
@@ -1023,7 +1173,15 @@ export function Duel({
     puzzle,
     session,
     sessionKey,
-    prefer: userWord && userWord === selected ? userWord : undefined,
+    // No primeiro duelo a pista aberta na volta da vez é a que o banco fecha: a ajuda vai nela.
+    prefer: firstDuel
+      ? selected || undefined
+      : userWord && userWord === selected
+        ? userWord
+        : undefined,
+    turnKey: session?.versus
+      ? `${session.versus.turn}:${session.versus.rngCount}`
+      : undefined,
   });
   const suggestion = assist.suggestion;
   // Sem sugestão, nada para destacar (só a Dica grátis); palavra no limite de revelação: só a pista.
@@ -1205,9 +1363,9 @@ export function Duel({
     assistMatch.current.live = false;
     if (
       control === "active" ||
-      assistMode !== "campaign" ||
       player.assistAuto === false ||
-      !puzzle
+      !puzzle ||
+      !assistantPhase(assistMode, puzzle.number)
     )
       return;
     const base = assistanceFor({
@@ -1301,6 +1459,16 @@ export function Duel({
     },
     [sessionKey],
   );
+  // Teclado no computador: digitar a letra joga a peça, Backspace devolve a última e Enter
+  // confirma. Na Playgama 93% jogam no Windows e quase metade saía da fase 1 sem pôr letra (25/12):
+  // digitar era o gesto natural e não fazia nada. O tratador real é montado depois que a partida
+  // carrega (`onKey.current`); aqui fica só a escuta, uma vez.
+  const onKey = useRef<((e: KeyboardEvent) => void) | null>(null);
+  useEffect(() => {
+    const handle = (e: KeyboardEvent) => onKey.current?.(e);
+    window.addEventListener("keydown", handle);
+    return () => window.removeEventListener("keydown", handle);
+  }, []);
   if (towerLoading)
     return (
       <div className="page-heading">
@@ -1358,19 +1526,23 @@ export function Duel({
     inTutorial && !player.tourDone && !complete
       ? !seen.includes("inicio") && !guidedWord
         ? "inicio"
-        : // A dica do rival aparece na vez dele e fica até o "Entendi", mesmo que ele jogue rápido
-          // (se sumisse com a vez dele, o jogador não chegava a fechá-la e ela não era marcada).
-          (botTurn || session.versus.rngCount > 0) && !seen.includes("duelo")
-          ? "duelo"
-          : mine && seen.includes("duelo") && !seen.includes("pista")
-            ? "pista"
-            : // Trocar e Dica esperam a vez seguinte: três balões seguidos era demais.
-              mine &&
-                seen.includes("pista") &&
-                !seen.includes("trocar") &&
-                session.versus.rngCount >= 4
-              ? "trocar"
-              : undefined
+        : // Sem balão "Por turnos": a jogada do rival já mostra o +1 e "Sua vez!". A charada vira a
+          // segunda palavra guiada; o balão "Resolva a charada" só fica para quando o banco não
+          // fecha nenhuma pista (sem segunda palavra guiada).
+          mine &&
+            (seen.includes("palavra") || !guidedWord) &&
+            session.versus.rngCount > 0 &&
+            !secondWord &&
+            !seen.includes("pista")
+          ? "pista"
+          : // Trocar e Dica esperam a vez seguinte: três balões seguidos era demais. Na 3ª jogada do
+            // rival, a última rodada antes do fim do 1º duelo de 4 rodadas (era a 4ª, com 6).
+            mine &&
+              seen.includes("pista") &&
+              !seen.includes("trocar") &&
+              session.versus.rngCount >= 3
+            ? "trocar"
+            : undefined
       : undefined;
   const hasPending = pendingCount > 0;
   // A vez do computador pode ser pulada (não no online: lá o tempo é do amigo ou imita uma pessoa).
@@ -1383,7 +1555,9 @@ export function Duel({
     tip: !!tip,
     // Offline, a dica espera o rival terminar: o jogador vê a jogada antes de ler sobre ela.
     tipHeld: botTurn && !online,
-    joker: hasJoker && mine && !player.jokerTourDone,
+    // Com o guia livre na tela o balão do curinga espera a próxima partida: ele travava a 4ª
+    // jogada da fase 1, logo depois do tutorial.
+    joker: hasJoker && mine && !player.jokerTourDone && !freeGuide,
     strip: inTutorial,
   });
   // A ajuda conta o tempo só na vez do jogador, sem nada na frente (janela, coach, dica do tour,
@@ -1393,6 +1567,7 @@ export function Duel({
     !botTurn &&
     !complete &&
     !coachOn &&
+    !freeGuide &&
     layer !== "modal" &&
     layer !== "tip" &&
     layer !== "joker";
@@ -1670,13 +1845,26 @@ export function Duel({
     sfx("error");
     return false;
   };
-  const guideName = guidedWord
-    ? positions(guidedWord)
+  const guideName = guideWord
+    ? positions(guideWord)
         .map((c) => c.letter)
         .join("")
     : "";
   const choose = (wordId: string, cell?: string) => {
     const w = puzzle.words.find((w) => w.id === wordId)!;
+    // Tutorial: clicar numa casa vazia da palavra guiada joga a letra dela (no computador o gesto
+    // natural é clicar no tabuleiro, e antes nada acontecia).
+    const spot =
+      coachOn && guide && mine && cell
+        ? guide.cells.find((c) => c.key === cell && !session.letters[c.key])
+        : undefined;
+    const tile =
+      spot && rack.find((t) => !t.joker && normalize(t.letter) === spot.letter);
+    if (tile) {
+      letterVia.current = "cell";
+      if (!insert(tile.id, spot.key)) letterVia.current = "tap";
+      return w;
+    }
     // Tutorial: enquanto a palavra guiada não sai, as outras pistas esperam.
     if (coachOn && guide && wordId !== guide.wordId) {
       setMessage(MT.buildFirst(guideName));
@@ -1732,6 +1920,7 @@ export function Duel({
     );
     if (next === session) return false;
     mastery.notePlace();
+    noteInput(letterVia.current);
     setMessage(MT.confirmWhenDone);
     setTarget(null);
     const from = rectOf(`[data-tile="${tileId}"]`);
@@ -1790,7 +1979,10 @@ export function Duel({
       setMessage(MT.dropOpen);
       return false;
     }
-    if (!from) mastery.notePlace();
+    if (!from) {
+      mastery.notePlace();
+      noteInput("drag");
+    }
     setSelected(w.id);
     setTarget(null);
     setMessage(pending(cell) ? MT.letterSwapped : MT.confirmWhenDone);
@@ -1819,6 +2011,9 @@ export function Duel({
       setMessage(MT.finishToConfirm(guideName));
       return;
     }
+    // Palavra inteira confirmada com o guia livre na tela: quantos passam da 3ª palavra.
+    if (freeGuide?.complete)
+      track("guide_word_done", { word_length: freeGuide.cells.length });
     const r = engine.confirm(session, "p");
     setLastBot(null);
     setTarget(null);
@@ -1949,6 +2144,42 @@ export function Duel({
           : result,
       );
     }
+  };
+  onKey.current = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (!mine || complete || swapping !== null || itemsOpen) return;
+    const el = e.target as HTMLElement | null;
+    if (el?.closest?.("input, textarea, select, [contenteditable]")) return;
+    // Balão do tutorial, folha ou diálogo na frente: o teclado não joga por trás dele.
+    if (document.querySelector(".react-joyride__tooltip, [role='dialog']"))
+      return;
+    if (e.key === "Enter") {
+      if (!pendingCount) return;
+      e.preventDefault();
+      confirm();
+      return;
+    }
+    if (e.key === "Backspace") {
+      const last = [...session.history].reverse().find(pending);
+      if (!last) return;
+      e.preventDefault();
+      unplace(last);
+      return;
+    }
+    if (e.key.length !== 1) return;
+    const letter = normalize(e.key);
+    if (!/^[A-ZÑ]$/.test(letter)) return;
+    // Tutorial: a casa da palavra guiada que pede essa letra; fora dele, a casa da vez.
+    const tile = rack.find((t) => !t.joker && t.letter === letter);
+    if (!tile) {
+      e.preventDefault();
+      setMissing((m) => ({ letter, n: (m?.n ?? 0) + 1 }));
+      sfx("error");
+      return;
+    }
+    e.preventDefault();
+    letterVia.current = "key";
+    if (!insert(tile.id)) letterVia.current = "tap";
   };
   const firstOpen = () =>
     word && !solved.some((s) => s.id === word.id)
@@ -2182,12 +2413,30 @@ export function Duel({
       letters_placed: guide?.filled ?? 0,
       word_length: guide?.cells.length ?? 0,
     });
+    // Quem pula o tutorial também não recebe o guia livre do resto da partida ("guia").
+    const mark = (seen: string[], ...ids: string[]) => [
+      ...seen,
+      ...ids.filter((id) => !seen.includes(id)),
+    ];
     update((p) =>
       step === "rival"
-        ? { ...p, tutorialDone: true }
-        : p.tipsSeen.includes("palavra")
-          ? p
-          : { ...p, tipsSeen: [...p.tipsSeen, "palavra"] },
+        ? { ...p, tutorialDone: true, tipsSeen: mark(p.tipsSeen, "guia") }
+        : {
+            ...p,
+            tipsSeen: mark(p.tipsSeen, firstDone ? "pista" : "palavra", "guia"),
+          },
+    );
+  };
+  /** Ocultar o guia livre: ele não volta (a ajuda por inatividade continua). */
+  const hideFreeGuide = () => {
+    track("guide_hidden", {
+      letters_placed: freeGuide?.filled ?? 0,
+      word_length: freeGuide?.cells.length ?? 0,
+    });
+    update((p) =>
+      p.tipsSeen.includes("guia")
+        ? p
+        : { ...p, tipsSeen: [...p.tipsSeen, "guia"] },
     );
   };
   const tutorialStep = botTurn ? 3 : hasPending ? 2 : 1;
@@ -2201,7 +2450,8 @@ export function Duel({
   // O que a assistência mostra agora (sempre uma letra só, e nada fora da vez do jogador):
   // 1 a pista sugerida brilha; 2 a peça pulsa; 3 a peça e a casa brilham; 4 a mão arrasta;
   // 5 a Dica grátis pulsa (a peça e a casa continuam, sem a mão).
-  const assistStep = mine && !coachOn && suggestion ? stuckHelp.step : 0;
+  const assistStep =
+    mine && !coachOn && !freeGuide && suggestion ? stuckHelp.step : 0;
   const assistWordCells =
     assistStep >= 1 && suggestion
       ? positions(
@@ -2433,13 +2683,28 @@ export function Duel({
                 {shortName(rival)}: {lastBotChip(lastBot)}
               </button>
             )}
-            <span className="eyebrow">
-              {botTurn
-                ? MT.turnOf(shortName(rival).toUpperCase())
-                : word
-                  ? `${(word.direction === "horizontal") !== grid.rotated ? MT.across : MT.down} · ${MT.nLetters(normalize(word.answer).length)}`
-                  : MT.tapAClue}
-            </span>
+            {!botTurn && word && assistOffered ? (
+              <AssistantToggle
+                on={player.assistAuto !== false}
+                onChange={(on) => {
+                  // Desligar passa antes pelo aviso que explica o assistente.
+                  if (!on) {
+                    setAssistAsk(true);
+                    return;
+                  }
+                  reportAssistant(true, "partida", assistParams);
+                  update((p) => ({ ...p, assistAuto: true }));
+                }}
+              />
+            ) : (
+              <span className="eyebrow">
+                {botTurn
+                  ? MT.turnOf(shortName(rival).toUpperCase())
+                  : word
+                    ? `${(word.direction === "horizontal") !== grid.rotated ? MT.across : MT.down} · ${MT.nLetters(normalize(word.answer).length)}`
+                    : MT.tapAClue}
+              </span>
+            )}
             <h2>
               {botTurn
                 ? online
@@ -2539,6 +2804,7 @@ export function Duel({
             hinting={hinting}
             flying={tileFlights.flying}
             rejected={tileFlights.rejected}
+            missing={coachOn ? undefined : missing}
             onInsert={insert}
             swapped={!!session.swapped}
             swapFree={freeSwap}
@@ -2582,13 +2848,11 @@ export function Duel({
         <TutorialCoach
           guide={guide}
           word={guideName}
-          clue={guidedWord?.clue ?? ""}
+          clue={guideWord?.clue ?? ""}
           clueSeen={clueSeen}
-          onClueSeen={() => {
-            clueOk("button");
-            setClueSeen(true);
-          }}
-          bankOpenOnClue
+          onClueSeen={() => setClueSeen(true)}
+          startOnLetters
+          riddle={firstDone}
           rack={rack}
           gained={
             guide.complete
@@ -2597,7 +2861,31 @@ export function Duel({
           }
           animated={prefs.enabled}
           pressing={letterDrag.pressing}
+          alert={missing ? MT.noLetter(missing.letter) : undefined}
           onSkip={() => skipTutorial(guide.complete ? "confirm" : "word")}
+        />
+      )}
+      {freeGuide && freeGuideWord && !coachOn && layer === "none" && (
+        <TutorialCoach
+          free
+          guide={freeGuide}
+          word={positions(freeGuideWord)
+            .map((c) => c.letter)
+            .join("")}
+          clue={freeGuideWord.clue}
+          clueSeen
+          onClueSeen={() => {}}
+          startOnLetters
+          riddle
+          rack={rack}
+          gained={
+            freeGuide.complete
+              ? engine.previewConfirm(session, "p").gained
+              : undefined
+          }
+          animated={prefs.enabled}
+          pressing={letterDrag.pressing}
+          onSkip={hideFreeGuide}
         />
       )}
       <TipTour
@@ -2616,6 +2904,17 @@ export function Duel({
         run={layer === "joker"}
         onFinish={() => update((p) => ({ ...p, jokerTourDone: true }))}
       />
+      {assistAsk && (
+        <AssistantOffSheet
+          params={assistParams}
+          onKeep={() => setAssistAsk(false)}
+          onOff={() => {
+            setAssistAsk(false);
+            reportAssistant(false, "partida", assistParams);
+            update((p) => ({ ...p, assistAuto: false }));
+          }}
+        />
+      )}
       {noCoins && (
         <NoCoinsSheet
           cost={noCoins.cost}
@@ -2740,6 +3039,10 @@ export function Duel({
                   />
                 )}
                 <BookResult sessionKey={sessionKey} mode={bookModeName} />
+                {/* Vitória: o lembrete de amanhã, uma vez (só no app). */}
+                {!online && session.scores.p > session.scores.ai && (
+                  <ReminderNudge />
+                )}
               </>
             )
           }
