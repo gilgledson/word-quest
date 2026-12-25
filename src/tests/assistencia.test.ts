@@ -16,6 +16,7 @@ import {
   ASSIST_MS_EXTRA,
   ASSIST_MS_FIRST,
   assistanceFor,
+  ASSIST_HAND_UNTIL,
   nextAssistProgress,
   type AssistMode,
 } from "../features/puzzle/assistanceConfig";
@@ -138,6 +139,14 @@ describe("assistanceFor (faixas)", () => {
     expect(at(8)).toMatchObject({ tier: "6-10", steps: [1, 2, 3] });
     expect(at(15)).toMatchObject({ tier: "11-20", steps: [1, 2] });
     expect(at(30)).toMatchObject({ tier: "21-50", steps: [1] });
+  });
+  it("a mão só até a fase 3; nas fases 4 e 5 a ajuda para no brilho da peça e da casa", () => {
+    expect(at(ASSIST_HAND_UNTIL)!.steps).toContain(4);
+    expect(at(ASSIST_HAND_UNTIL + 1)).toMatchObject({
+      tier: "1-5",
+      steps: [1, 2, 3],
+    });
+    expect(at(5, { freeHint: true })!.steps).toEqual([1, 2, 3, 5]);
   });
   it("a etapa da Dica grátis só nas faixas iniciais e só quando ela é grátis", () => {
     expect(at(3, { freeHint: true })!.steps).toContain(5);

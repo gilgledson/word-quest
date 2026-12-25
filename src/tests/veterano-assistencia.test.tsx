@@ -124,7 +124,7 @@ describe("aviso único das sugestões automáticas", () => {
       </MemoryRouter>,
     );
   }
-  const notice = /Sugestões automáticas ligadas/;
+  const notice = /Assistente de jogo ligado/;
 
   it("veterano: aparece na primeira ajuda, uma vez só", () => {
     vi.useFakeTimers();

@@ -10,6 +10,7 @@ import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PuzzlePage } from "../features/PuzzlePage";
 import { SKIP_DELAY_MS } from "../features/puzzle/TutorialCoach";
+import { FREE_GUIDE_IDLE_MS } from "../features/puzzle/assistanceConfig";
 import { useAssistSuggestion } from "../features/puzzle/useAssistSuggestion";
 import { levels } from "../data/catalog";
 import { PuzzleEngine, type Session } from "../game/crossword-engine";
@@ -101,14 +102,23 @@ const backToPlayer = () =>
     ...s,
     versus: { ...s.versus, turn: "p", rngCount: s.versus.rngCount + 1 },
   }));
-/** As duas palavras guiadas do tutorial e a vez de volta: é a 3ª jogada da partida. */
-const toThirdMove = () => {
+/**
+ * A palavra guiada do tutorial (uma só desde 24/12/2026), a vez de volta e o "Entendi" da nota da sua
+ * vez: o tutorial acaba. O guia livre espera o jogador ficar parado FREE_GUIDE_IDLE_MS.
+ */
+const toThirdMove = (wait = true) => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   open();
   playGuided();
   backToPlayer();
-  playGuided();
+  const ok = screen.queryByRole("button", { name: "Entendi" });
+  if (ok) fireEvent.click(ok);
   expect(player().tutorialDone).toBe(true);
-  backToPlayer();
+  expect(coach()).toBeNull();
+  if (wait)
+    act(() => {
+      vi.advanceTimersByTime(FREE_GUIDE_IDLE_MS);
+    });
 };
 
 describe("guia livre no resto do primeiro duelo da fase 1", () => {
@@ -143,7 +153,45 @@ describe("guia livre no resto do primeiro duelo da fase 1", () => {
     // Vez do rival: nada na tela.
     expect(coach()).toBeNull();
     backToPlayer();
+    // Na vez seguinte ele espera de novo o jogador ficar parado.
+    expect(coach()).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(FREE_GUIDE_IDLE_MS);
+    });
     expect(coach()?.getAttribute("data-free")).toBe("true");
+  });
+
+  it("quem já põe letras não vê o guia livre; parado, ele aparece", () => {
+    toThirdMove(false);
+    act(() => {
+      vi.advanceTimersByTime(FREE_GUIDE_IDLE_MS - 1_000);
+    });
+    fireEvent.click(
+      screen.queryAllByRole("button", { name: /^Inserir letra/ })[0],
+    );
+    act(() => {
+      vi.advanceTimersByTime(2_000);
+    });
+    expect(coach()).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(FREE_GUIDE_IDLE_MS);
+    });
+    expect(coach()?.getAttribute("data-free")).toBe("true");
+  });
+
+  it("com o Assistente de jogo desligado não há guia livre", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    open();
+    playGuided();
+    backToPlayer();
+    const ok = screen.queryByRole("button", { name: "Entendi" });
+    if (ok) fireEvent.click(ok);
+    fireEvent.click(screen.getByRole("switch", { name: /Assistente de jogo/ }));
+    expect(player().assistAuto).toBe(false);
+    act(() => {
+      vi.advanceTimersByTime(FREE_GUIDE_IDLE_MS * 2);
+    });
+    expect(coach()).toBeNull();
   });
 
   it("letra errada não é barrada: o guia livre só mostra, a jogada é do jogador", () => {

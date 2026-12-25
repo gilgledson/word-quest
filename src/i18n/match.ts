@@ -49,7 +49,7 @@ export const MT = texts({
     notInWord: (word: string) => `Essa letra não entra em ${word}.`,
     tapClue: "Toque em uma pista para começar.",
     assistNotice:
-      "Sugestões automáticas ligadas. Você pode desligar em Ajustes.",
+      "Assistente de jogo ligado. Desligue no botão acima da pista.",
     dropOpen: "Solte em uma casa que ainda não foi confirmada.",
     squareNeeds: (letter: string) => `Essa casa pede o ${letter}.`,
     finishToConfirm: (word: string) => `Complete ${word} para confirmar.`,
@@ -96,6 +96,11 @@ export const MT = texts({
     across: "→ HORIZONTAL",
     down: "↓ VERTICAL",
     nLetters: (n: number) => `${n} LETRAS`,
+    assistant: "Assistente de jogo",
+    assistantOn:
+      "Assistente de jogo: ligado. Toque para desligar as sugestões.",
+    assistantOff:
+      "Assistente de jogo: desligado. Toque para ligar as sugestões.",
     tapAClue: "TOQUE EM UMA PISTA",
     rivalPlaying: (name: string) => `${name} está jogando…`,
     rivalThinking: (name: string) => `${name} pensando…`,
@@ -249,7 +254,7 @@ export const MT = texts({
     notInWord: (word: string) => `That letter isn't in ${word}.`,
     tapClue: "Tap a clue to start.",
     assistNotice:
-      "Automatic suggestions are on. You can turn them off in Settings.",
+      "Game assistant is on. Turn it off with the switch above the clue.",
     dropOpen: "Drop it on a square that isn't confirmed yet.",
     squareNeeds: (letter: string) => `That square needs ${letter}.`,
     finishToConfirm: (word: string) => `Finish ${word} to confirm.`,
@@ -293,6 +298,9 @@ export const MT = texts({
     across: "→ ACROSS",
     down: "↓ DOWN",
     nLetters: (n: number) => `${n} LETTERS`,
+    assistant: "Game assistant",
+    assistantOn: "Game assistant: on. Tap to turn suggestions off.",
+    assistantOff: "Game assistant: off. Tap to turn suggestions on.",
     tapAClue: "TAP A CLUE",
     rivalPlaying: (name: string) => `${name} is playing…`,
     rivalThinking: (name: string) => `${name} is thinking…`,
@@ -438,7 +446,7 @@ export const MT = texts({
     notInWord: (word: string) => `Esa letra no va en ${word}.`,
     tapClue: "Toca una pista para empezar.",
     assistNotice:
-      "Sugerencias automáticas activadas. Puedes desactivarlas en Ajustes.",
+      "Asistente de juego activado. Desactívalo con el botón sobre la pista.",
     dropOpen: "Suéltala en una casilla que aún no esté confirmada.",
     squareNeeds: (letter: string) => `Esa casilla necesita la ${letter}.`,
     finishToConfirm: (word: string) => `Completa ${word} para confirmar.`,
@@ -483,6 +491,11 @@ export const MT = texts({
     across: "→ HORIZONTAL",
     down: "↓ VERTICAL",
     nLetters: (n: number) => `${n} LETRAS`,
+    assistant: "Asistente de juego",
+    assistantOn:
+      "Asistente de juego: activado. Toca para desactivar las sugerencias.",
+    assistantOff:
+      "Asistente de juego: desactivado. Toca para activar las sugerencias.",
     tapAClue: "TOCA UNA PISTA",
     rivalPlaying: (name: string) => `${name} está jugando…`,
     rivalThinking: (name: string) => `${name} está pensando…`,

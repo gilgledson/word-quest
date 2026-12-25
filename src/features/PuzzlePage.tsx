@@ -114,6 +114,7 @@ import { TutorialTip } from "./puzzle/TutorialTip";
 import { ResultSheet } from "./puzzle/ResultSheet";
 import { TemaIANota } from "./puzzle/TemaIANota";
 import { TutorialCoach } from "./puzzle/TutorialCoach";
+import { AssistantToggle } from "./puzzle/AssistantToggle";
 import { guided, guideUsable, tutorialPick } from "./puzzle/tutorialPick";
 import { settleSession } from "./puzzle/settleSession";
 import { noteBookWords, resetBookSession } from "./book/bookSession";
@@ -130,6 +131,7 @@ import {
   ASSIST_STEP_NAMES,
   ASSIST_TURN_MARGIN_MS,
   assistanceFor,
+  FREE_GUIDE_IDLE_MS,
   nextAssistProgress,
   resolveAssistance,
   type AssistMode,
@@ -902,12 +904,15 @@ export function Duel({
   useEffect(() => {
     if (!inTutorial || !guideConfirmed) return;
     if (!firstDone) {
+      // Uma palavra guiada só (24/12/2026): a segunda, com a charada resolvida e a mão, e o balão
+      // "Resolva a charada" pareciam "jogar pelo jogador" (PlaytestCloud e o dono). A "pista" fica
+      // marcada junto; seguem só as notas curtas da vez do rival e da sua vez (3/4 e 4/4). Depois
+      // vale o guia livre, que espera um tempo parado, e o Assistente de jogo.
       track("tutorial_word_done", { word_length: guide?.cells.length ?? 0 });
-      update((p) =>
-        p.tipsSeen.includes("palavra")
-          ? p
-          : { ...p, tipsSeen: [...p.tipsSeen, "palavra"] },
-      );
+      update((p) => {
+        const add = ["palavra", "pista"].filter((k) => !p.tipsSeen.includes(k));
+        return add.length ? { ...p, tipsSeen: [...p.tipsSeen, ...add] } : p;
+      });
     } else if (secondWord && !player.tipsSeen.includes("pista")) {
       track("tutorial_complete");
       update((p) => ({
@@ -975,6 +980,7 @@ export function Duel({
     !player.stars[puzzle.id] &&
     player.tipsSeen.includes("pista") &&
     !player.tipsSeen.includes("guia") &&
+    player.assistAuto !== false &&
     !!session &&
     session.versus?.turn === "p" &&
     !engine?.complete(session)
@@ -982,10 +988,28 @@ export function Duel({
       : undefined;
   const freeState =
     freeGuideWord && session ? guided(freeGuideWord, session) : undefined;
-  const freeGuide =
+  const freeUsable =
     freeState && session && guideUsable(freeState, session)
       ? freeState
       : undefined;
+  // O guia livre espera o jogador ficar parado (sem pôr letra) por FREE_GUIDE_IDLE_MS na vez: quem
+  // já sabe o que fazer joga sem balão nem mão (24/12/2026; antes ele aparecia na hora). Depois de
+  // aparecer, fica até o fim da vez naquela palavra.
+  const freeTurnKey = freeUsable
+    ? `${freeGuideWord?.id}:${session?.versus?.rngCount}`
+    : "";
+  const [freeShownKey, setFreeShownKey] = useState("");
+  useEffect(() => {
+    if (!freeTurnKey || freeShownKey === freeTurnKey) return;
+    const id = window.setTimeout(
+      () => setFreeShownKey(freeTurnKey),
+      FREE_GUIDE_IDLE_MS,
+    );
+    return () => window.clearTimeout(id);
+    // A cada letra posta o relógio recomeça.
+  }, [freeTurnKey, freeShownKey, session?.history.length]);
+  const freeGuide =
+    freeUsable && freeShownKey === freeTurnKey ? freeUsable : undefined;
   // No duelo ao vivo vale o tempo da sala; nas outras partidas, a opção do jogador.
   const turnSeconds = online ? (online.turnSeconds ?? 0) : TURN_SECONDS;
   // O relógio aparece nas duas vezes (no lugar do VS); só a vez de quem joga aqui passa sozinha.
@@ -1037,6 +1061,9 @@ export function Duel({
           : "campaign";
   // Índice de Domínio (game/mastery): em "observe" (padrão) só calcula e grava; em "active" ele
   // substitui o ajuste por desempenho da v3 (`player.assist`), sem dois sistemas ao mesmo tempo.
+  // O "Assistente de jogo" aparece no cartão da pista onde há sugestões (fora do duelo ao vivo e do
+  // Desafio do Dia, que não têm assistência).
+  const assistOffered = assistMode !== "online" && assistMode !== "daily";
   const [control] = useState(masteryControl);
   const mastery = useMasteryTracker({
     collect:
@@ -2528,13 +2555,28 @@ export function Duel({
                 {shortName(rival)}: {lastBotChip(lastBot)}
               </button>
             )}
-            <span className="eyebrow">
-              {botTurn
-                ? MT.turnOf(shortName(rival).toUpperCase())
-                : word
-                  ? `${(word.direction === "horizontal") !== grid.rotated ? MT.across : MT.down} · ${MT.nLetters(normalize(word.answer).length)}`
-                  : MT.tapAClue}
-            </span>
+            {!botTurn && word && assistOffered ? (
+              <AssistantToggle
+                on={player.assistAuto !== false}
+                onChange={(on) => {
+                  track("assistant_toggle", {
+                    on: on ? "true" : "false",
+                    from: "partida",
+                    mode: assistMode,
+                    level_number: String(puzzle.number),
+                  });
+                  update((p) => ({ ...p, assistAuto: on }));
+                }}
+              />
+            ) : (
+              <span className="eyebrow">
+                {botTurn
+                  ? MT.turnOf(shortName(rival).toUpperCase())
+                  : word
+                    ? `${(word.direction === "horizontal") !== grid.rotated ? MT.across : MT.down} · ${MT.nLetters(normalize(word.answer).length)}`
+                    : MT.tapAClue}
+              </span>
+            )}
             <h2>
               {botTurn
                 ? online

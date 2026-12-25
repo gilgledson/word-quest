@@ -147,42 +147,32 @@ describe("Dicas curtas da fase 1 (react-joyride)", () => {
       }),
     );
   const emptyRack = () => setRack();
-  /** Primeira palavra, rival jogou, banco vazio: sobra o balão da charada (reserva). */
+  /**
+   * Quem pulou a palavra guiada ("palavra" vista, "pista" não), rival jogou, banco vazio: sobra o
+   * balão da charada (reserva). Quem monta a palavra guiada já não o vê.
+   */
   const toRiddleTip = () => {
     playGuided();
+    // Mesmo estado de quem pulou a palavra guiada: "palavra" vista, "pista" ainda não.
+    act(() =>
+      usePlayer.setState((st) => ({
+        player: {
+          ...st.player,
+          tipsSeen: st.player.tipsSeen.filter((k) => k !== "pista"),
+        },
+      })),
+    );
     emptyRack();
     backToPlayer();
   };
-  it("depois da primeira palavra nenhum balão abre: a segunda é guiada, com a charada resolvida", () => {
+  it("depois da primeira palavra não há segunda palavra guiada nem balão da charada", () => {
     open();
     playGuidedAndReturn();
-    // Sem "Por turnos" nem "Descubra a charada" travando a tela.
+    // Uma palavra guiada só (24/12/2026): sem a segunda com a charada resolvida e sem balões.
     expect(anyRunning()).toBe(false);
-    const coach = document.querySelector(".coach");
-    expect(coach?.getAttribute("data-step")).toBe("word");
-    expect(document.querySelector(".coach-riddle")?.textContent).toMatch(
-      /^".+" é [A-Z]+$/,
-    );
-    expect(screen.getByText(/0 de \d letras/)).toBeInTheDocument();
-    expect(seen()).not.toContain("duelo");
-    // Montada e confirmada a segunda, o tutorial termina ali.
-    playGuided();
-    expect(seen()).toContain("pista");
-    expect(usePlayer.getState().player.tutorialDone).toBe(true);
-    expect(anyRunning()).toBe(false);
-  });
-  it("Pular na segunda palavra guiada a marca como vista, sem abrir balão", () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-    open();
-    playGuidedAndReturn();
-    act(() => {
-      vi.advanceTimersByTime(SKIP_DELAY_MS);
-    });
-    vi.useRealTimers();
-    fireEvent.click(screen.getByRole("button", { name: "Pular" }));
-    expect(seen()).toContain("pista");
     expect(document.querySelector(".coach")).toBeNull();
-    expect(anyRunning()).toBe(false);
+    expect(seen()).toContain("pista");
+    expect(seen()).not.toContain("duelo");
   });
   it("sem pista que o banco feche, vale o balão da charada, que já explica as letras úteis", () => {
     open();
