@@ -55,12 +55,9 @@ for (const [alvo, tamanhos] of CASOS)
       await expect(jogo.$(".board .cell.correct").first()).toBeVisible();
 
       let livre = false;
-      await jogarAteOFim(jogo, async (vez) => {
-        // Na volta da vez, a segunda palavra vem guiada, com a charada resolvida (sem balão).
-        if (vez === 1) {
-          await expect(jogo.$(".coach-riddle")).toBeVisible();
-          await conferirGuia(jogo, "letra");
-        } else if (!livre) {
+      // Uma palavra guiada só (7.19, 24/12/2026): da volta da vez em diante, o jogador joga livre.
+      await jogarAteOFim(jogo, async () => {
+        if (!livre) {
           await conferirPartida(jogo, "depois do tutorial");
           livre = true;
         }
