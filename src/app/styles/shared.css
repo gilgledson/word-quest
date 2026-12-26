@@ -2980,6 +2980,12 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
   text-decoration: underline;
   cursor: pointer;
 }
+/* Cabeçalho compacto, como no "Como jogar": em 360×640 o botão de enviar aparece sem rolar. */
+.safety-sheet .bottom-sheet-head {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
 .safety-sheet .safety-reasons {
   margin: 0;
   padding: 0;
