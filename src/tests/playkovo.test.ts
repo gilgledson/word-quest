@@ -159,3 +159,22 @@ describe("PlayKovo", () => {
     expect(await d.show()).toEqual({ earned: false, reason: "not_ready" });
   });
 });
+
+describe("PlayKovo: rostos com menos humores (limite de 500 arquivos)", () => {
+  it("cai no humor mais parecido que o pacote leva", async () => {
+    const { faceMood } = await import("../game/opponents");
+    const kept = ["neutral", "happy"] as const;
+    expect(faceMood("happy", kept)).toBe("happy");
+    expect(faceMood("surprised", kept)).toBe("happy");
+    expect(faceMood("sad", kept)).toBe("neutral");
+    expect(faceMood("angry", kept)).toBe("neutral");
+    expect(faceMood("thinking", kept)).toBe("neutral");
+    expect(faceMood("sad", ["happy"])).toBe("happy");
+  });
+
+  it("sem lista, os outros pacotes seguem com os seis humores", async () => {
+    const { faceMood, opponentFace } = await import("../game/opponents");
+    expect(faceMood("angry", [])).toBe("angry");
+    expect(opponentFace("alien", "thinking")).toMatch(/alien-thinking\.webp$/);
+  });
+});
