@@ -31,6 +31,10 @@
  * - `playLink`: confirma o jogador do Play Games pelo código de servidor e mantém um uid só por
  *   jogador, ficando a conta de maior progresso quando aparecem duas.
  *
+ * Excluir a conta (accountDelete.js):
+ * - `deleteAccount`: apaga os dados e a conta de quem chama; as partidas contra outras pessoas ficam
+ *   com o nome trocado e, as que estavam em jogo, com vitória delas.
+ *
  * Crie seu tema (temaIA.js):
  * - `temaIA`: pede à IA (OpenAI) a lista de palavras, nomes, pistas e dicas do tema que o jogador
  *   digitou e devolve só as entradas que servem no jogo; a grade é montada no aparelho. Guarda a lista
@@ -74,6 +78,7 @@ import {
   broadcastMessage,
   teamMessageText,
   messageFor,
+  apnsFor,
   imageFor,
   noticesFor,
   roomInfoOf,
@@ -107,6 +112,7 @@ import {
   staleDates,
 } from "./dailyRank.js";
 import { keepAccount, playLinkAction } from "./account.js";
+import { deletePlayer } from "./accountDelete.js";
 import crypto from "node:crypto";
 import {
   BUILDER_LANGS,
@@ -179,6 +185,7 @@ async function send(notice) {
         kind: notice.kind,
         code: notice.code,
       },
+      apns: apnsFor(notice.code),
       android: {
         priority: "high",
         collapseKey: notice.code,
@@ -429,6 +436,7 @@ export const seasonGiftNotice = onValueCreated(
           tokens: chunk.map((t) => t.token),
           notification: { title, body },
           data: { route, kind, code: id },
+          apns: apnsFor(id),
           android: {
             priority: "high",
             collapseKey: id,
@@ -954,6 +962,27 @@ export const playLink = onCall(
   },
 );
 
+/** Exclui a conta de quem chama. `confirm` evita que uma chamada por engano apague alguém. */
+export const deleteAccount = onCall(
+  { timeoutSeconds: 300 },
+  async (request) => {
+    const uid = request.auth?.uid;
+    if (!uid) throw new HttpsError("unauthenticated", "login");
+    if (request.data?.confirm !== true)
+      throw new HttpsError("invalid-argument", "confirm");
+    const { matches } = await deletePlayer(getDatabase(), uid, () =>
+      getAuth()
+        .deleteUser(uid)
+        .catch((e) => {
+          // Já apagada numa tentativa anterior: está como deveria.
+          if (e?.code !== "auth/user-not-found") throw e;
+        }),
+    );
+    logger.info("conta excluída", { matches });
+    return { ok: true };
+  },
+);
+
 // ---------------------------------------------------------------------------------------------
 // Construtor de Palavras online (plano: docs/planos/construtor-palavras.md). Tudo o que muda uma
 // partida passa por aqui, numa transação sobre `builderGames/{code}` inteiro: o cliente não escreve
@@ -1007,6 +1036,17 @@ async function transact(code, fn) {
   return outcome.reply ?? { ok: true };
 }
 
+/** Um dos dois bloqueou o outro (`blocks/{quem}/{bloqueado}`): não jogam juntos. */
+async function blockedPair(a, b) {
+  if (!a || !b) return false;
+  const db = getDatabase();
+  const [ab, ba] = await Promise.all([
+    db.ref(`blocks/${a}/${b}`).get(),
+    db.ref(`blocks/${b}/${a}`).get(),
+  ]);
+  return ab.exists() || ba.exists();
+}
+
 /** Cria uma partida esperando o 2º jogador (busca ou convite de amigo). */
 async function createGame(uid, data) {
   const lang = data?.lang;
@@ -1043,6 +1083,8 @@ export const builderFind = onCall(async (request) => {
   // tenta pegar a vez de outro jogador (no máximo 3 entradas mortas seguidas)
   for (let i = 0; i < 3; i++) {
     let taken = null;
+    const waiting = (await lobby.get()).val();
+    if (waiting && (await blockedPair(uid, waiting.uid))) break;
     await lobby.transaction((entry) => {
       taken = null;
       if (!entry) return entry;
@@ -1072,6 +1114,8 @@ export const builderCreate = onCall(async (request) => {
   const invite = request.data?.invite;
   if (!invite?.uid || invite.uid === uid)
     throw new HttpsError("invalid-argument", "convite");
+  if (await blockedPair(uid, invite.uid))
+    throw new HttpsError("permission-denied", "blocked");
   const caps = (
     await getDatabase().ref(`profiles/${invite.uid}/caps/builder`).get()
   ).val();
@@ -1084,6 +1128,10 @@ export const builderJoin = onCall(async (request) => {
   const uid = needAuth(request);
   const code = request.data?.code;
   if (!validCode(code)) throw new HttpsError("invalid-argument", "código");
+  const meta = (await gameRef(code).child("meta").get()).val();
+  // Quem já está na partida continua nela.
+  if (meta?.guest?.uid !== uid && (await blockedPair(uid, meta?.host?.uid)))
+    throw new HttpsError("permission-denied", "blocked");
   return transact(code, (node) => joinNode(node, seatFrom(uid, request.data)));
 });
 
