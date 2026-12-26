@@ -64,13 +64,16 @@ export function askReviewIfGood(
 
 /** Abre a janela de avaliação do Google Play. No navegador, não faz nada. */
 export async function requestReview(place?: "win" | "chest") {
-  if (!Capacitor.isNativePlatform()) return;
+  if (Capacitor.getPlatform() !== "android") return;
   track("review_requested", place ? { place } : undefined);
   await Review.requestReview().catch(() => {});
 }
 
-/** Botão "Avaliar o jogo" nos Ajustes: só no app instalado (no navegador não há o que avaliar). */
-export const canRateInStore = () => Capacitor.isNativePlatform();
+/**
+ * Botão "Avaliar o jogo" nos Ajustes: só no app do Android (no navegador não há o que avaliar;
+ * no iOS falta o número do app na App Store publicada).
+ */
+export const canRateInStore = () => Capacitor.getPlatform() === "android";
 
 /**
  * Abre a página do jogo na Play Store para a pessoa dar a nota quando quiser. A janela de dentro do

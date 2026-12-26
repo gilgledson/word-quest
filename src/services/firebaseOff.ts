@@ -26,6 +26,7 @@ export const ReCaptchaEnterpriseProvider = Off;
 export const getAuth = off;
 export const initializeAuth = off;
 export const inMemoryPersistence = {};
+export const indexedDBLocalPersistence = {};
 export const signInAnonymously = off;
 export const signInWithCustomToken = off;
 export const signInWithCredential = off;

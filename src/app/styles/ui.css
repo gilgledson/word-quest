@@ -236,6 +236,10 @@ main:has(> .page-scroll) > :not(.page-scroll) {
 .keyboard-open .app {
   padding-bottom: 8px;
 }
+/* O marcador para antes da área segura (iPhone sem botão, Android com gestos). */
+.game-tabbar.game-tabbar > ul > span[aria-hidden] {
+  height: calc(100% - env(safe-area-inset-bottom));
+}
 /* A pílula da aba atual (o marcador que desliza). */
 .game-tabbar > ul > span[aria-hidden] > span {
   max-width: none;

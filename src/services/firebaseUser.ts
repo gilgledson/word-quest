@@ -5,21 +5,18 @@
  * ao jogador do Play Games (Function `playLink`): num celular novo ou depois de reinstalar, ele
  * volta para a mesma conta. Se já havia outra conta dele, fica a de maior progresso.
  */
-import {
-  getAuth,
-  signInAnonymously,
-  signInWithCustomToken,
-} from "firebase/auth";
+import { signInAnonymously, signInWithCustomToken } from "firebase/auth";
 import { getFunctions, httpsCallable } from "firebase/functions";
 import type { Tier } from "../game/league";
 import { firebaseApp } from "./firebaseApp";
+import { firebaseAuth } from "./firebaseAuth";
 
 let me: Promise<string> | undefined;
 
 /** uid do jogador: o da conta já usada neste aparelho; na primeira vez, cria uma anônima. */
 export function firebaseUid(): Promise<string> {
   me ??= (async () => {
-    const auth = getAuth(firebaseApp());
+    const auth = firebaseAuth(firebaseApp());
     await auth.authStateReady();
     // Com uma conta já em uso (anônima ou a ligada ao Play Games), é ela. `signInAnonymously` com a
     // conta ligada criaria um jogador novo.
@@ -84,7 +81,7 @@ export async function linkPlayGames(
   // Conta com Google nunca é trocada pelo Play Games (mesmo que um servidor antigo mande o token):
   // a troca só acontece pelo fluxo com confirmação (Perfil → Conta).
   if (!opts.allowSwitch) return "conflict";
-  const signed = await signInWithCustomToken(getAuth(app), data.token);
+  const signed = await signInWithCustomToken(firebaseAuth(app), data.token);
   me = Promise.resolve(signed.user.uid);
   return {
     from,

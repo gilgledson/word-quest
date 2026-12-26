@@ -5,6 +5,17 @@ const config: CapacitorConfig = {
   appName: "WordQuest",
   webDir: "dist",
   android: { allowMixedContent: false },
+  // iOS (primeira versão): sem anúncios (o SDK do AdMob fecha o app sem um App ID do iOS) e sem os
+  // plugins que só servem ao Android (atualização pela Play, Clarity). Plugin novo entra nesta lista.
+  ios: {
+    includePlugins: [
+      "@capacitor/haptics",
+      "@capacitor/local-notifications",
+      "@capacitor/push-notifications",
+      "@capacitor/share",
+      "@capgo/capacitor-updater",
+    ],
+  },
   backgroundColor: "#fff5de",
   // O index.html usa viewport-fit=cover: avisar de antemão evita um salto de layout na abertura.
   plugins: {

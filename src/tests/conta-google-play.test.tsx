@@ -29,7 +29,11 @@ const plugin = vi.hoisted(() => ({
   submitScore: vi.fn(),
 }));
 vi.mock("@capacitor/core", () => ({
-  Capacitor: { isNativePlatform: () => true, isPluginAvailable: () => false },
+  Capacitor: {
+    getPlatform: () => "android",
+    isNativePlatform: () => true,
+    isPluginAvailable: () => false,
+  },
   registerPlugin: () => plugin,
 }));
 vi.mock("../services/telemetry", async (original) => ({

@@ -14,7 +14,6 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { deleteApp, initializeApp } from "firebase/app";
 import {
-  getAuth,
   getRedirectResult,
   GoogleAuthProvider,
   inMemoryPersistence,
@@ -38,6 +37,7 @@ import {
   set,
 } from "firebase/database";
 import { firebaseApp } from "./firebaseApp";
+import { firebaseAuth } from "./firebaseAuth";
 import { firebaseConfig, googleWebClientId } from "./firebaseConfig";
 import { firebaseUid, resetFirebaseUid } from "./firebaseUser";
 import {
@@ -80,7 +80,7 @@ const NativeGoogle = registerPlugin<GoogleSignInPlugin>("GoogleSignIn");
 export const REDIRECT_MARK = "wordquest.googleRedirect";
 
 const native = () => Capacitor.isNativePlatform();
-const auth = () => getAuth(firebaseApp());
+const auth = () => firebaseAuth(firebaseApp());
 
 function infoOf(user: User | null | undefined): GoogleInfo | undefined {
   const g = user?.providerData.find((p) => p.providerId === "google.com");
