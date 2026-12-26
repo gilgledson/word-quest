@@ -6048,10 +6048,10 @@
         "arrow": "right"
       },
       {
-        "id": "danar",
-        "clue": "Estropear",
-        "dica": "Causar daño o romper algo.",
-        "answer": "DANAR",
+        "id": "donar",
+        "clue": "Regalar",
+        "dica": "Dar algo sin pedir nada a cambio.",
+        "answer": "DONAR",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 3,
@@ -9972,10 +9972,10 @@
         "arrow": "right"
       },
       {
-        "id": "ven",
-        "clue": "Acércate tú",
-        "dica": "Forma del verbo venir para pedir que alguien llegue.",
-        "answer": "VEN",
+        "id": "van",
+        "clue": "Ellos se dirigen",
+        "dica": "Forma del verbo ir en tercera persona del plural.",
+        "answer": "VAN",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 5,
@@ -10140,10 +10140,10 @@
         "arrow": "down"
       },
       {
-        "id": "lena",
-        "clue": "Para la fogata",
-        "dica": "Trozos de madera que se queman para hacer fuego.",
-        "answer": "LENA",
+        "id": "lana",
+        "clue": "De la oveja",
+        "dica": "Pelo de oveja con el que se tejen suéteres.",
+        "answer": "LANA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 6,
