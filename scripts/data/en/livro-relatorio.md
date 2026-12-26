@@ -2,47 +2,47 @@
 
 Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no catálogo 30%, complexidade 20%, comprimento 10%), não medição de frequência.
 
-- Palavras no livro: **1298** (elegíveis: 1284; sem classificação: 0)
-- Adicionadas desde a última geração: 20; removidas: 0; mudanças de coleção/raridade: 0
+- Palavras no livro: **1449** (elegíveis: 1336; sem classificação: 0)
+- Adicionadas desde a última geração: 151; removidas: 0; mudanças de coleção/raridade: 0
 
 ## Por coleção
 
 | Coleção | Palavras | % | Aviso |
 |---|---:|---:|---|
-| animals | 98 | 7.6% |  |
-| nature | 93 | 7.2% |  |
-| food | 95 | 7.3% |  |
-| home | 100 | 7.7% |  |
-| body | 77 | 5.9% |  |
-| school | 79 | 6.1% |  |
-| sports | 86 | 6.6% |  |
-| jobs | 87 | 6.7% |  |
-| objects | 40 | 3.1% |  |
-| places | 56 | 4.3% |  |
-| actions | 172 | 13.3% |  |
-| feelings | 107 | 8.2% |  |
-| science | 50 | 3.9% |  |
-| culture | 158 | 12.2% |  |
+| animals | 114 | 7.9% |  |
+| nature | 108 | 7.5% |  |
+| food | 107 | 7.4% |  |
+| home | 106 | 7.3% |  |
+| body | 82 | 5.7% |  |
+| school | 91 | 6.3% |  |
+| sports | 96 | 6.6% |  |
+| jobs | 98 | 6.8% |  |
+| objects | 46 | 3.2% |  |
+| places | 66 | 4.6% |  |
+| actions | 191 | 13.2% |  |
+| feelings | 122 | 8.4% |  |
+| science | 54 | 3.7% |  |
+| culture | 168 | 11.6% |  |
 
 ## Por raridade (referência 45/30/15/7/3%)
 
 | Raridade | Palavras | % |
 |---|---:|---:|
-| comum | 556 | 42.8% |
-| incomum | 389 | 30.0% |
-| rara | 224 | 17.3% |
-| epica | 89 | 6.9% |
-| lendaria | 40 | 3.1% |
+| comum | 613 | 42.3% |
+| incomum | 440 | 30.4% |
+| rara | 256 | 17.7% |
+| epica | 95 | 6.6% |
+| lendaria | 45 | 3.1% |
 
 ## Primeira aparição por raridade
 
 | Raridade | Mundo 1 | Mundos 1–2 | Mundos 1–3 | Aventura (L/V) | Só Torre |
 |---|---:|---:|---:|---:|---:|
-| comum | 89 | 169 | 226 | 456 | 100 |
-| incomum | 12 | 42 | 88 | 298 | 91 |
-| rara | 0 | 25 | 55 | 179 | 45 |
-| epica | 0 | 5 | 5 | 87 | 2 |
-| lendaria | 0 | 5 | 5 | 38 | 2 |
+| comum | 89 | 165 | 225 | 485 | 128 |
+| incomum | 12 | 56 | 107 | 322 | 118 |
+| rara | 0 | 28 | 67 | 197 | 59 |
+| epica | 0 | 3 | 3 | 84 | 11 |
+| lendaria | 0 | 3 | 3 | 37 | 8 |
 
 ## Primeiras partidas (fases 1–3)
 

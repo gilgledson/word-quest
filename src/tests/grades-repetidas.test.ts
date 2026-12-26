@@ -21,15 +21,18 @@ type Word = { answer: string };
 type Level = { id: string; words: Word[] };
 type Variants = Record<string, (Word[] | { words: Word[] })[]>;
 
-/** Fração máxima de palavras em comum entre duas grades (sobre a grade menor). */
-const MAX_SHARED = 0.5;
+/**
+ * Fração máxima de palavras em comum entre duas grades (sobre a grade menor). Era 50%; desde a revisão
+ * das variantes de 26/12/2026 o par mais parecido divide 39% (pt), então o limite é 40%.
+ */
+const MAX_SHARED = 0.4;
 
 /**
  * Pares já publicados acima do limite, a trocar na próxima revisão de conteúdo. A lista não pode
  * crescer, e o teste falha se um par daqui deixar de ser repetido (para ele sair da lista).
  */
 const KNOWN: Record<string, string[]> = {
-  pt: ["estrelas-46 v1 ~ nuvens-42 v2"],
+  pt: [],
   es: [],
   en: [],
 };

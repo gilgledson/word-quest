@@ -132,33 +132,59 @@ console.log(
 );
 
 const levels = JSON.parse(fs.readFileSync(out, "utf8"));
-const only = args.only
-  ? String(args.only).split(",").map(Number)
-  : levels.map((l) => l.number);
+// --variant N:I refaz só a variante I (1 = a primeira) da fase N em level-variants.json; levels.json não
+// muda. Com ela (ou com --all-grids) a regra de repetição conta TODAS as grades do idioma, fases e
+// variantes (as variantes são a revanche, o reiniciar e o desafio diário), menos a que está sendo refeita.
+const variantArg = args.variant
+  ? String(args.variant).split(":").map(Number)
+  : null;
+const variantsPath = path.join(appData, "level-variants.json");
+const variants =
+  variantArg || args["all-grids"]
+    ? JSON.parse(fs.readFileSync(variantsPath, "utf8"))
+    : null;
+const only = variantArg
+  ? [variantArg[0]]
+  : args.only
+    ? String(args.only).split(",").map(Number)
+    : levels.map((l) => l.number);
 const used = new Set();
 const uses = new Map();
 // Regra de repetição (--gap G --max-uses M): uma palavra pode aparecer em até M fases, e duas fases
 // com a mesma palavra ficam pelo menos G fases distantes (G = 4: a da fase 1 só volta na 5).
 const GAP = args.gap !== undefined ? Number(args.gap) : null;
+// --gap-short G: distância própria para palavras de até 3 letras (padrão: a mesma de --gap). Com 0, as
+// curtas (as de ligação da grade) só respeitam o --max-uses.
+const GAP_SHORT =
+  args["gap-short"] !== undefined ? Number(args["gap-short"]) : GAP;
 const MAX_USES = Number(args["max-uses"] ?? 4);
 // --max-long L: limite próprio para palavras de 4 letras ou mais (padrão: o mesmo de --max-uses).
 const MAX_LONG = Number(args["max-long"] ?? MAX_USES);
-const usage = new Map(); // palavra -> números das fases que a usam
+const usage = new Map(); // palavra -> números das fases que a usam (uma vez por grade)
 const addUsage = (w, n) => usage.set(w, [...(usage.get(w) ?? []), n]);
 const allowed = (w, n) => {
   const at = usage.get(w);
   if (!at) return true;
+  const gap = w.length >= 4 ? GAP : GAP_SHORT;
   return (
-    at.length < (w.length >= 4 ? MAX_LONG : MAX_USES) &&
-    at.every((m) => Math.abs(m - n) >= GAP)
+    new Set(at).size < (w.length >= 4 ? MAX_LONG : MAX_USES) &&
+    at.every((m) => Math.abs(m - n) >= gap)
   );
 };
 for (const l of levels)
-  if (!only.includes(l.number))
+  if (variantArg || !only.includes(l.number))
     for (const w of l.words) {
       used.add(w.answer.toUpperCase());
       addUsage(w.answer.toUpperCase(), l.number);
     }
+for (const [id, list] of Object.entries(variants ?? {})) {
+  const n = levels.find((l) => l.id === id)?.number;
+  list.forEach((words, i) => {
+    if (variantArg && n === variantArg[0] && i === variantArg[1] - 1) return;
+    if (!variantArg && only.includes(n)) return;
+    for (const w of words) addUsage(w.answer.toUpperCase(), n);
+  });
+}
 
 const stats = { molds: 0 };
 // --live: grava o andamento em public/live/progress.json (lido por public/live/index.html).
@@ -346,11 +372,21 @@ for (const n of only) {
       arrow: s.dir === "h" ? "right" : "down",
     })),
   };
-  const at = levels.findIndex((l) => l.number === n);
-  if (at < 0) levels.push(level);
-  else levels[at] = level;
+  if (variantArg) {
+    // --variant-out arquivo: grava só as palavras da grade nova ali (para comparar várias seeds).
+    if (args["variant-out"])
+      fs.writeFileSync(args["variant-out"], JSON.stringify(level.words));
+    else if (!args.dry) {
+      (variants[level.id] ??= [])[variantArg[1] - 1] = level.words;
+      fs.writeFileSync(variantsPath, JSON.stringify(variants, null, 2) + "\n");
+    }
+  } else {
+    const at = levels.findIndex((l) => l.number === n);
+    if (at < 0) levels.push(level);
+    else levels[at] = level;
+  }
   // Grava a cada fase: uma falha adiante não perde o que já saiu (retome com --only das restantes).
-  if (!args.dry) {
+  if (!args.dry && !variantArg) {
     levels.sort((a, b) => a.number - b.number);
     fs.writeFileSync(out, JSON.stringify(levels, null, 2) + "\n");
   }
@@ -395,6 +431,10 @@ for (const n of only) {
   }
 }
 if (args.dry) process.exit(0);
+if (variantArg) {
+  console.log(`gravado em ${args["variant-out"] ?? variantsPath}`);
+  process.exit(0);
+}
 levels.sort((a, b) => a.number - b.number);
 fs.writeFileSync(out, JSON.stringify(levels, null, 2) + "\n");
 console.log(`gravado em ${out}`);
