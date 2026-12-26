@@ -95,7 +95,10 @@ it("o teste pega a grade repetida do conteúdo antigo em espanhol", () => {
         { id: "aldea-3", words: fase3 },
         { id: "aldea-4", words: fase4 },
       ],
-      { "aldea-4": [fase3], "aldea-5": [[...fase4.slice(0, 2), { answer: "MAR" }]] },
+      {
+        "aldea-4": [fase3],
+        "aldea-5": [[...fase4.slice(0, 2), { answer: "MAR" }]],
+      },
     ),
   );
   expect(identical).toEqual(["aldea-3 v0 ~ aldea-4 v1"]);
