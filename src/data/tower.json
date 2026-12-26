@@ -9,7 +9,7 @@
       "words": [
         {
           "id": "coar",
-          "clue": "Passar no coador",
+          "clue": "Filtrar o café",
           "answer": "COAR",
           "direction": "horizontal",
           "startRow": 1,
@@ -42,7 +42,7 @@
         },
         {
           "id": "ideia",
-          "clue": "Sacada nova",
+          "clue": "Surge na cabeça",
           "answer": "IDEIA",
           "direction": "horizontal",
           "startRow": 4,
@@ -140,7 +140,7 @@
       "words": [
         {
           "id": "os",
-          "clue": "Plural de o",
+          "clue": "___ meninos",
           "answer": "OS",
           "direction": "horizontal",
           "startRow": 1,
@@ -293,7 +293,7 @@
         },
         {
           "id": "antes",
-          "clue": "Em tempo anterior",
+          "clue": "Oposto de depois",
           "answer": "ANTES",
           "direction": "horizontal",
           "startRow": 3,
@@ -326,7 +326,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "horizontal",
           "startRow": 5,
@@ -337,7 +337,7 @@
         },
         {
           "id": "sair",
-          "clue": "Deixar o local",
+          "clue": "Oposto de entrar",
           "answer": "SAIR",
           "direction": "vertical",
           "startRow": 2,
@@ -370,7 +370,7 @@
         },
         {
           "id": "moela",
-          "clue": "Parte da galinha",
+          "clue": "Miúdo da galinha",
           "answer": "MOELA",
           "direction": "vertical",
           "startRow": 1,
@@ -424,7 +424,7 @@
         },
         {
           "id": "sal",
-          "clue": "Vem do mar",
+          "clue": "Tempera a comida",
           "answer": "SAL",
           "direction": "horizontal",
           "startRow": 3,
@@ -490,7 +490,7 @@
         },
         {
           "id": "na",
-          "clue": "Em + a",
+          "clue": "Estou ___ praia",
           "answer": "NA",
           "direction": "vertical",
           "startRow": 1,
@@ -577,7 +577,7 @@
         },
         {
           "id": "ator",
-          "clue": "Faz filmes",
+          "clue": "Atua em novelas",
           "answer": "ATOR",
           "direction": "horizontal",
           "startRow": 4,
@@ -599,7 +599,7 @@
         },
         {
           "id": "ima",
-          "clue": "Atrai o ferro",
+          "clue": "Gruda na geladeira",
           "answer": "IMA",
           "direction": "vertical",
           "startRow": 1,
@@ -643,7 +643,7 @@
         },
         {
           "id": "arara",
-          "clue": "Ave colorida",
+          "clue": "Papagaio grande",
           "answer": "ARARA",
           "direction": "vertical",
           "startRow": 1,
@@ -686,7 +686,7 @@
         },
         {
           "id": "remar",
-          "clue": "Mover o remo",
+          "clue": "Mover a canoa",
           "answer": "REMAR",
           "direction": "horizontal",
           "startRow": 2,
@@ -697,7 +697,7 @@
         },
         {
           "id": "usado",
-          "clue": "Já gasto",
+          "clue": "Já teve dono",
           "answer": "USADO",
           "direction": "horizontal",
           "startRow": 3,
@@ -719,7 +719,7 @@
         },
         {
           "id": "asa",
-          "clue": "Alça do bule",
+          "clue": "Serve para voar",
           "answer": "ASA",
           "direction": "horizontal",
           "startRow": 5,
@@ -872,7 +872,7 @@
         },
         {
           "id": "abrir",
-          "clue": "Tirar o fecho",
+          "clue": "Oposto de fechar",
           "answer": "ABRIR",
           "direction": "vertical",
           "startRow": 1,
@@ -948,7 +948,7 @@
         },
         {
           "id": "regar",
-          "clue": "Molhar a planta",
+          "clue": "Dar água à planta",
           "answer": "REGAR",
           "direction": "horizontal",
           "startRow": 4,
@@ -1046,7 +1046,7 @@
       "words": [
         {
           "id": "fim",
-          "clue": "Término",
+          "clue": "Oposto de começo",
           "answer": "FIM",
           "direction": "horizontal",
           "startRow": 1,
@@ -1057,7 +1057,7 @@
         },
         {
           "id": "agudo",
-          "clue": "Pontudo",
+          "clue": "Oposto de grave",
           "answer": "AGUDO",
           "direction": "horizontal",
           "startRow": 2,
@@ -1145,7 +1145,7 @@
         },
         {
           "id": "ideia",
-          "clue": "Sacada nova",
+          "clue": "Surge na cabeça",
           "answer": "IDEIA",
           "direction": "vertical",
           "startRow": 1,
@@ -1177,7 +1177,7 @@
       "words": [
         {
           "id": "pe",
-          "clue": "Base da perna",
+          "clue": "Vai no sapato",
           "answer": "PE",
           "direction": "horizontal",
           "startRow": 1,
@@ -1188,7 +1188,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "horizontal",
           "startRow": 1,
@@ -1265,7 +1265,7 @@
         },
         {
           "id": "anel",
-          "clue": "Joia do dedo",
+          "clue": "Joia de noivado",
           "answer": "ANEL",
           "direction": "vertical",
           "startRow": 2,
@@ -1352,7 +1352,7 @@
         },
         {
           "id": "oi",
-          "clue": "Saudação informal",
+          "clue": "Jeito de dizer olá",
           "answer": "OI",
           "direction": "horizontal",
           "startRow": 5,
@@ -1374,7 +1374,7 @@
         },
         {
           "id": "coco",
-          "clue": "Fruto do coqueiro",
+          "clue": "Água de ___",
           "answer": "COCO",
           "direction": "vertical",
           "startRow": 2,
@@ -1385,7 +1385,7 @@
         },
         {
           "id": "papai",
-          "clue": "Pai, no carinho",
+          "clue": "___ Noel",
           "answer": "PAPAI",
           "direction": "vertical",
           "startRow": 1,
@@ -1418,7 +1418,7 @@
         },
         {
           "id": "arara",
-          "clue": "Ave colorida",
+          "clue": "Papagaio grande",
           "answer": "ARARA",
           "direction": "vertical",
           "startRow": 1,
@@ -1527,7 +1527,7 @@
         },
         {
           "id": "ia",
-          "clue": "Passado de ir",
+          "clue": "Ela ___ sair",
           "answer": "IA",
           "direction": "vertical",
           "startRow": 1,
@@ -1581,7 +1581,7 @@
         },
         {
           "id": "de",
-          "clue": "Indica posse",
+          "clue": "Copo ___ água",
           "answer": "DE",
           "direction": "horizontal",
           "startRow": 2,
@@ -1592,7 +1592,7 @@
         },
         {
           "id": "os",
-          "clue": "Plural de o",
+          "clue": "___ meninos",
           "answer": "OS",
           "direction": "horizontal",
           "startRow": 2,
@@ -1701,7 +1701,7 @@
       "words": [
         {
           "id": "da",
-          "clue": "De + a",
+          "clue": "Casa ___ vovó",
           "answer": "DA",
           "direction": "horizontal",
           "startRow": 1,
@@ -1745,7 +1745,7 @@
         },
         {
           "id": "ontem",
-          "clue": "Dia anterior",
+          "clue": "Antes de hoje",
           "answer": "ONTEM",
           "direction": "horizontal",
           "startRow": 4,
@@ -1854,7 +1854,7 @@
         },
         {
           "id": "ator",
-          "clue": "Faz filmes",
+          "clue": "Atua em novelas",
           "answer": "ATOR",
           "direction": "horizontal",
           "startRow": 3,
@@ -2018,7 +2018,7 @@
         },
         {
           "id": "solar",
-          "clue": "Do sol",
+          "clue": "Tipo de energia",
           "answer": "SOLAR",
           "direction": "horizontal",
           "startRow": 5,
@@ -2051,7 +2051,7 @@
         },
         {
           "id": "anel",
-          "clue": "Joia do dedo",
+          "clue": "Joia de noivado",
           "answer": "ANEL",
           "direction": "vertical",
           "startRow": 2,
@@ -2062,7 +2062,7 @@
         },
         {
           "id": "praga",
-          "clue": "Peste",
+          "clue": "Ataca a lavoura",
           "answer": "PRAGA",
           "direction": "vertical",
           "startRow": 1,
@@ -2073,7 +2073,7 @@
         },
         {
           "id": "lar",
-          "clue": "Doce casa",
+          "clue": "___ doce ___",
           "answer": "LAR",
           "direction": "vertical",
           "startRow": 3,
@@ -2204,7 +2204,7 @@
         },
         {
           "id": "arara",
-          "clue": "Ave colorida",
+          "clue": "Papagaio grande",
           "answer": "ARARA",
           "direction": "vertical",
           "startRow": 1,
@@ -2225,7 +2225,7 @@
       "words": [
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "horizontal",
           "startRow": 1,
@@ -2236,7 +2236,7 @@
         },
         {
           "id": "pi",
-          "clue": "Número 3,14",
+          "clue": "Cerca de 3,14",
           "answer": "PI",
           "direction": "horizontal",
           "startRow": 1,
@@ -2247,7 +2247,7 @@
         },
         {
           "id": "remar",
-          "clue": "Mover o remo",
+          "clue": "Mover a canoa",
           "answer": "REMAR",
           "direction": "horizontal",
           "startRow": 2,
@@ -2269,7 +2269,7 @@
         },
         {
           "id": "nota",
-          "clue": "Registro musical",
+          "clue": "Dó, ré ou mi",
           "answer": "NOTA",
           "direction": "horizontal",
           "startRow": 4,
@@ -2324,7 +2324,7 @@
         },
         {
           "id": "papai",
-          "clue": "Pai, no carinho",
+          "clue": "___ Noel",
           "answer": "PAPAI",
           "direction": "vertical",
           "startRow": 1,
@@ -2378,7 +2378,7 @@
         },
         {
           "id": "abrir",
-          "clue": "Tirar o fecho",
+          "clue": "Oposto de fechar",
           "answer": "ABRIR",
           "direction": "horizontal",
           "startRow": 3,
@@ -2433,7 +2433,7 @@
         },
         {
           "id": "coral",
-          "clue": "Faz o recife",
+          "clue": "Forma o recife",
           "answer": "CORAL",
           "direction": "vertical",
           "startRow": 1,
@@ -2586,7 +2586,7 @@
         },
         {
           "id": "salao",
-          "clue": "Sala grande",
+          "clue": "Casa da manicure",
           "answer": "SALAO",
           "direction": "vertical",
           "startRow": 1,
@@ -2771,7 +2771,7 @@
         },
         {
           "id": "odiar",
-          "clue": "Sentir ódio",
+          "clue": "Detestar",
           "answer": "ODIAR",
           "direction": "horizontal",
           "startRow": 4,
@@ -2793,7 +2793,7 @@
         },
         {
           "id": "alhos",
-          "clue": "Temperos fortes",
+          "clue": "Espantam vampiros",
           "answer": "ALHOS",
           "direction": "vertical",
           "startRow": 1,
@@ -2826,7 +2826,7 @@
         },
         {
           "id": "ideia",
-          "clue": "Sacada nova",
+          "clue": "Surge na cabeça",
           "answer": "IDEIA",
           "direction": "vertical",
           "startRow": 1,
@@ -2891,7 +2891,7 @@
         },
         {
           "id": "rival",
-          "clue": "Oponente forte",
+          "clue": "Quem você enfrenta",
           "answer": "RIVAL",
           "direction": "horizontal",
           "startRow": 3,
@@ -2902,7 +2902,7 @@
         },
         {
           "id": "usado",
-          "clue": "Já gasto",
+          "clue": "Já teve dono",
           "answer": "USADO",
           "direction": "horizontal",
           "startRow": 4,
@@ -2913,7 +2913,7 @@
         },
         {
           "id": "ao",
-          "clue": "A + o",
+          "clue": "Fui ___ mercado",
           "answer": "AO",
           "direction": "horizontal",
           "startRow": 5,
@@ -2924,7 +2924,7 @@
         },
         {
           "id": "os",
-          "clue": "Plural de o",
+          "clue": "___ meninos",
           "answer": "OS",
           "direction": "horizontal",
           "startRow": 5,
@@ -2935,7 +2935,7 @@
         },
         {
           "id": "rua",
-          "clue": "Via da cidade",
+          "clue": "Tem calçada",
           "answer": "RUA",
           "direction": "vertical",
           "startRow": 3,
@@ -3077,7 +3077,7 @@
         },
         {
           "id": "gotas",
-          "clue": "Colírio pinga",
+          "clue": "Caem do colírio",
           "answer": "GOTAS",
           "direction": "vertical",
           "startRow": 1,
@@ -3099,7 +3099,7 @@
         },
         {
           "id": "salas",
-          "clue": "Cômodos de visita",
+          "clue": "Têm sofá e TV",
           "answer": "SALAS",
           "direction": "vertical",
           "startRow": 1,
@@ -3175,7 +3175,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "vertical",
           "startRow": 1,
@@ -3284,7 +3284,7 @@
         },
         {
           "id": "vaia",
-          "clue": "Torcida brava",
+          "clue": "Público reprova",
           "answer": "VAIA",
           "direction": "horizontal",
           "startRow": 4,
@@ -3295,7 +3295,7 @@
         },
         {
           "id": "arara",
-          "clue": "Ave colorida",
+          "clue": "Papagaio grande",
           "answer": "ARARA",
           "direction": "horizontal",
           "startRow": 5,
@@ -3437,7 +3437,7 @@
         },
         {
           "id": "sal",
-          "clue": "Vem do mar",
+          "clue": "Tempera a comida",
           "answer": "SAL",
           "direction": "vertical",
           "startRow": 3,
@@ -3481,7 +3481,7 @@
         },
         {
           "id": "li",
-          "clue": "Fiz leitura",
+          "clue": "Eu ___ um livro",
           "answer": "LI",
           "direction": "vertical",
           "startRow": 1,
@@ -3513,7 +3513,7 @@
       "words": [
         {
           "id": "clube",
-          "clue": "Sede de sócios",
+          "clue": "Tem sócios",
           "answer": "CLUBE",
           "direction": "horizontal",
           "startRow": 1,
@@ -3579,7 +3579,7 @@
         },
         {
           "id": "cocar",
-          "clue": "Unha na pele",
+          "clue": "Passar a unha",
           "answer": "COCAR",
           "direction": "vertical",
           "startRow": 1,
@@ -3601,7 +3601,7 @@
         },
         {
           "id": "boi",
-          "clue": "Gado macho",
+          "clue": "Bumba meu ___",
           "answer": "BOI",
           "direction": "vertical",
           "startRow": 3,
@@ -3644,7 +3644,7 @@
       "words": [
         {
           "id": "nave",
-          "clue": "Parte da igreja",
+          "clue": "Viaja no espaço",
           "answer": "NAVE",
           "direction": "horizontal",
           "startRow": 1,
@@ -3699,7 +3699,7 @@
         },
         {
           "id": "pato",
-          "clue": "Ave que nada",
+          "clue": "Faz quá-quá",
           "answer": "PATO",
           "direction": "vertical",
           "startRow": 2,
@@ -3797,7 +3797,7 @@
         },
         {
           "id": "anel",
-          "clue": "Joia do dedo",
+          "clue": "Joia de noivado",
           "answer": "ANEL",
           "direction": "horizontal",
           "startRow": 3,
@@ -3808,7 +3808,7 @@
         },
         {
           "id": "praga",
-          "clue": "Peste",
+          "clue": "Ataca a lavoura",
           "answer": "PRAGA",
           "direction": "horizontal",
           "startRow": 4,
@@ -3819,7 +3819,7 @@
         },
         {
           "id": "lar",
-          "clue": "Doce casa",
+          "clue": "___ doce ___",
           "answer": "LAR",
           "direction": "horizontal",
           "startRow": 5,
@@ -3841,7 +3841,7 @@
         },
         {
           "id": "pe",
-          "clue": "Base da perna",
+          "clue": "Vai no sapato",
           "answer": "PE",
           "direction": "vertical",
           "startRow": 4,
@@ -3885,7 +3885,7 @@
         },
         {
           "id": "solar",
-          "clue": "Do sol",
+          "clue": "Tipo de energia",
           "answer": "SOLAR",
           "direction": "vertical",
           "startRow": 1,
@@ -3906,7 +3906,7 @@
       "words": [
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "horizontal",
           "startRow": 1,
@@ -4037,7 +4037,7 @@
       "words": [
         {
           "id": "para",
-          "clue": "Rumo a",
+          "clue": "Presente ___ você",
           "answer": "PARA",
           "direction": "horizontal",
           "startRow": 1,
@@ -4092,7 +4092,7 @@
         },
         {
           "id": "arara",
-          "clue": "Ave colorida",
+          "clue": "Papagaio grande",
           "answer": "ARARA",
           "direction": "horizontal",
           "startRow": 5,
@@ -4234,7 +4234,7 @@
         },
         {
           "id": "capas",
-          "clue": "Cobrem o sofá",
+          "clue": "Roupas de herói",
           "answer": "CAPAS",
           "direction": "vertical",
           "startRow": 1,
@@ -4387,7 +4387,7 @@
         },
         {
           "id": "nao",
-          "clue": "Resposta negativa",
+          "clue": "Oposto de sim",
           "answer": "NAO",
           "direction": "vertical",
           "startRow": 3,
@@ -4463,7 +4463,7 @@
         },
         {
           "id": "cauda",
-          "clue": "Rabo",
+          "clue": "Cachorro abana",
           "answer": "CAUDA",
           "direction": "horizontal",
           "startRow": 4,
@@ -4572,7 +4572,7 @@
         },
         {
           "id": "no",
-          "clue": "Em + o",
+          "clue": "Pé ___ chão",
           "answer": "NO",
           "direction": "horizontal",
           "startRow": 2,
@@ -4583,7 +4583,7 @@
         },
         {
           "id": "pi",
-          "clue": "Número 3,14",
+          "clue": "Cerca de 3,14",
           "answer": "PI",
           "direction": "horizontal",
           "startRow": 2,
@@ -4594,7 +4594,7 @@
         },
         {
           "id": "dedal",
-          "clue": "Protege a costura",
+          "clue": "Protege o dedo",
           "answer": "DEDAL",
           "direction": "horizontal",
           "startRow": 3,
@@ -4616,7 +4616,7 @@
         },
         {
           "id": "razao",
-          "clue": "Por que motivo",
+          "clue": "Oposto de emoção",
           "answer": "RAZAO",
           "direction": "horizontal",
           "startRow": 5,
@@ -4769,7 +4769,7 @@
         },
         {
           "id": "volei",
-          "clue": "Esporte com rede",
+          "clue": "Saque e manchete",
           "answer": "VOLEI",
           "direction": "vertical",
           "startRow": 1,
@@ -4802,7 +4802,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "vertical",
           "startRow": 4,
@@ -4867,7 +4867,7 @@
         },
         {
           "id": "arara",
-          "clue": "Ave colorida",
+          "clue": "Papagaio grande",
           "answer": "ARARA",
           "direction": "horizontal",
           "startRow": 5,
@@ -4889,7 +4889,7 @@
         },
         {
           "id": "da",
-          "clue": "De + a",
+          "clue": "Casa ___ vovó",
           "answer": "DA",
           "direction": "vertical",
           "startRow": 4,
@@ -4933,7 +4933,7 @@
         },
         {
           "id": "asa",
-          "clue": "Alça do bule",
+          "clue": "Serve para voar",
           "answer": "ASA",
           "direction": "vertical",
           "startRow": 1,
@@ -5020,7 +5020,7 @@
         },
         {
           "id": "coar",
-          "clue": "Passar no coador",
+          "clue": "Filtrar o café",
           "answer": "COAR",
           "direction": "vertical",
           "startRow": 2,
@@ -5053,7 +5053,7 @@
         },
         {
           "id": "ideia",
-          "clue": "Sacada nova",
+          "clue": "Surge na cabeça",
           "answer": "IDEIA",
           "direction": "vertical",
           "startRow": 1,
@@ -5184,7 +5184,7 @@
         },
         {
           "id": "na",
-          "clue": "Em + a",
+          "clue": "Estou ___ praia",
           "answer": "NA",
           "direction": "vertical",
           "startRow": 4,
@@ -5350,7 +5350,7 @@
         },
         {
           "id": "ola",
-          "clue": "Saudação",
+          "clue": "Dito ao chegar",
           "answer": "OLA",
           "direction": "vertical",
           "startRow": 4,
@@ -5404,7 +5404,7 @@
         },
         {
           "id": "cocada",
-          "clue": "Doce de coco",
+          "clue": "Doce da baiana",
           "answer": "COCADA",
           "direction": "horizontal",
           "startRow": 3,
@@ -5514,7 +5514,7 @@
         },
         {
           "id": "asa",
-          "clue": "Alça do bule",
+          "clue": "Serve para voar",
           "answer": "ASA",
           "direction": "vertical",
           "startRow": 1,
@@ -5525,7 +5525,7 @@
         },
         {
           "id": "os",
-          "clue": "Plural de o",
+          "clue": "___ meninos",
           "answer": "OS",
           "direction": "vertical",
           "startRow": 5,
@@ -5557,7 +5557,7 @@
         },
         {
           "id": "aperto",
-          "clue": "Pressão",
+          "clue": "Falta de espaço",
           "answer": "APERTO",
           "direction": "horizontal",
           "startRow": 2,
@@ -5634,7 +5634,7 @@
         },
         {
           "id": "pasta",
-          "clue": "Massa italiana",
+          "clue": "___ de amendoim",
           "answer": "PASTA",
           "direction": "vertical",
           "startRow": 2,
@@ -5656,7 +5656,7 @@
         },
         {
           "id": "ursa",
-          "clue": "Mãe do ursinho",
+          "clue": "Dorme no inverno",
           "answer": "URSA",
           "direction": "vertical",
           "startRow": 1,
@@ -5721,7 +5721,7 @@
         },
         {
           "id": "da",
-          "clue": "De + a",
+          "clue": "Casa ___ vovó",
           "answer": "DA",
           "direction": "horizontal",
           "startRow": 2,
@@ -5831,7 +5831,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "vertical",
           "startRow": 1,
@@ -5853,7 +5853,7 @@
         },
         {
           "id": "nota",
-          "clue": "Registro musical",
+          "clue": "Dó, ré ou mi",
           "answer": "NOTA",
           "direction": "vertical",
           "startRow": 1,
@@ -5864,7 +5864,7 @@
         },
         {
           "id": "aberto",
-          "clue": "Sem tranca",
+          "clue": "Não fechado",
           "answer": "ABERTO",
           "direction": "vertical",
           "startRow": 1,
@@ -5918,7 +5918,7 @@
         },
         {
           "id": "coar",
-          "clue": "Passar no coador",
+          "clue": "Filtrar o café",
           "answer": "COAR",
           "direction": "horizontal",
           "startRow": 4,
@@ -6268,7 +6268,7 @@
         },
         {
           "id": "pi",
-          "clue": "Número 3,14",
+          "clue": "Cerca de 3,14",
           "answer": "PI",
           "direction": "horizontal",
           "startRow": 5,
@@ -6290,7 +6290,7 @@
         },
         {
           "id": "ao",
-          "clue": "A + o",
+          "clue": "Fui ___ mercado",
           "answer": "AO",
           "direction": "horizontal",
           "startRow": 6,
@@ -6323,7 +6323,7 @@
         },
         {
           "id": "apitar",
-          "clue": "Soprar o apito",
+          "clue": "Juiz faz na falta",
           "answer": "APITAR",
           "direction": "vertical",
           "startRow": 1,
@@ -6334,7 +6334,7 @@
         },
         {
           "id": "lima",
-          "clue": "Lixa de metal",
+          "clue": "Alisa o metal",
           "answer": "LIMA",
           "direction": "vertical",
           "startRow": 1,
@@ -6388,7 +6388,7 @@
         },
         {
           "id": "bilhar",
-          "clue": "Mesa com tacos",
+          "clue": "Jogo com tacos",
           "answer": "BILHAR",
           "direction": "horizontal",
           "startRow": 2,
@@ -6410,7 +6410,7 @@
         },
         {
           "id": "no",
-          "clue": "Em + o",
+          "clue": "Pé ___ chão",
           "answer": "NO",
           "direction": "horizontal",
           "startRow": 3,
@@ -6454,7 +6454,7 @@
         },
         {
           "id": "abutre",
-          "clue": "Pescoço pelado",
+          "clue": "Parecido com urubu",
           "answer": "ABUTRE",
           "direction": "vertical",
           "startRow": 1,
@@ -6585,7 +6585,7 @@
         },
         {
           "id": "anel",
-          "clue": "Joia do dedo",
+          "clue": "Joia de noivado",
           "answer": "ANEL",
           "direction": "horizontal",
           "startRow": 5,
@@ -6607,7 +6607,7 @@
         },
         {
           "id": "capas",
-          "clue": "Cobrem o sofá",
+          "clue": "Roupas de herói",
           "answer": "CAPAS",
           "direction": "vertical",
           "startRow": 2,
@@ -6727,7 +6727,7 @@
         },
         {
           "id": "ia",
-          "clue": "Passado de ir",
+          "clue": "Ela ___ sair",
           "answer": "IA",
           "direction": "horizontal",
           "startRow": 3,
@@ -6880,7 +6880,7 @@
         },
         {
           "id": "ele",
-          "clue": "Aquele rapaz",
+          "clue": "Pronome masculino",
           "answer": "ELE",
           "direction": "horizontal",
           "startRow": 2,
@@ -6990,7 +6990,7 @@
         },
         {
           "id": "ator",
-          "clue": "Faz filmes",
+          "clue": "Atua em novelas",
           "answer": "ATOR",
           "direction": "vertical",
           "startRow": 1,
@@ -7001,7 +7001,7 @@
         },
         {
           "id": "oi",
-          "clue": "Saudação informal",
+          "clue": "Jeito de dizer olá",
           "answer": "OI",
           "direction": "vertical",
           "startRow": 1,
@@ -7066,7 +7066,7 @@
         },
         {
           "id": "larva",
-          "clue": "Bebê de mosca",
+          "clue": "Fase do inseto",
           "answer": "LARVA",
           "direction": "horizontal",
           "startRow": 4,
@@ -7176,7 +7176,7 @@
         },
         {
           "id": "asa",
-          "clue": "Alça do bule",
+          "clue": "Serve para voar",
           "answer": "ASA",
           "direction": "vertical",
           "startRow": 4,
@@ -7197,7 +7197,7 @@
       "words": [
         {
           "id": "parada",
-          "clue": "Pausa",
+          "clue": "Mãos no chão",
           "answer": "PARADA",
           "direction": "horizontal",
           "startRow": 1,
@@ -7318,7 +7318,7 @@
         },
         {
           "id": "da",
-          "clue": "De + a",
+          "clue": "Casa ___ vovó",
           "answer": "DA",
           "direction": "vertical",
           "startRow": 1,
@@ -7372,7 +7372,7 @@
         },
         {
           "id": "ler",
-          "clue": "Ver as letras",
+          "clue": "Curtir um livro",
           "answer": "LER",
           "direction": "horizontal",
           "startRow": 2,
@@ -7416,7 +7416,7 @@
         },
         {
           "id": "ao",
-          "clue": "A + o",
+          "clue": "Fui ___ mercado",
           "answer": "AO",
           "direction": "horizontal",
           "startRow": 6,
@@ -7427,7 +7427,7 @@
         },
         {
           "id": "rua",
-          "clue": "Via da cidade",
+          "clue": "Tem calçada",
           "answer": "RUA",
           "direction": "horizontal",
           "startRow": 6,
@@ -7602,7 +7602,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "horizontal",
           "startRow": 6,
@@ -7678,7 +7678,7 @@
       "words": [
         {
           "id": "fatiar",
-          "clue": "Cortar em fatias",
+          "clue": "Cortar o bolo",
           "answer": "FATIAR",
           "direction": "horizontal",
           "startRow": 1,
@@ -7700,7 +7700,7 @@
         },
         {
           "id": "pe",
-          "clue": "Base da perna",
+          "clue": "Vai no sapato",
           "answer": "PE",
           "direction": "horizontal",
           "startRow": 2,
@@ -7853,7 +7853,7 @@
         },
         {
           "id": "na",
-          "clue": "Em + a",
+          "clue": "Estou ___ praia",
           "answer": "NA",
           "direction": "horizontal",
           "startRow": 1,
@@ -7985,7 +7985,7 @@
         },
         {
           "id": "novato",
-          "clue": "Recém chegado",
+          "clue": "Acabou de chegar",
           "answer": "NOVATO",
           "direction": "vertical",
           "startRow": 1,
@@ -8072,7 +8072,7 @@
         },
         {
           "id": "ia",
-          "clue": "Passado de ir",
+          "clue": "Ela ___ sair",
           "answer": "IA",
           "direction": "horizontal",
           "startRow": 5,
@@ -8094,7 +8094,7 @@
         },
         {
           "id": "chamar",
-          "clue": "Dizer em voz alta",
+          "clue": "Dizer o nome",
           "answer": "CHAMAR",
           "direction": "vertical",
           "startRow": 1,
@@ -8302,7 +8302,7 @@
         },
         {
           "id": "rir",
-          "clue": "Dar risada",
+          "clue": "Achar graça",
           "answer": "RIR",
           "direction": "vertical",
           "startRow": 4,
@@ -8345,7 +8345,7 @@
       "words": [
         {
           "id": "social",
-          "clue": "Da sociedade",
+          "clue": "Rede ___",
           "answer": "SOCIAL",
           "direction": "horizontal",
           "startRow": 1,
@@ -8367,7 +8367,7 @@
         },
         {
           "id": "li",
-          "clue": "Fiz leitura",
+          "clue": "Eu ___ um livro",
           "answer": "LI",
           "direction": "horizontal",
           "startRow": 2,
@@ -8433,7 +8433,7 @@
         },
         {
           "id": "sumula",
-          "clue": "Papel do juiz",
+          "clue": "Relatório do jogo",
           "answer": "SUMULA",
           "direction": "vertical",
           "startRow": 1,
@@ -8455,7 +8455,7 @@
         },
         {
           "id": "carate",
-          "clue": "Arte de chutes",
+          "clue": "Luta japonesa",
           "answer": "CARATE",
           "direction": "vertical",
           "startRow": 1,
@@ -8488,7 +8488,7 @@
         },
         {
           "id": "lirio",
-          "clue": "Flor de Páscoa",
+          "clue": "Flor do campo",
           "answer": "LIRIO",
           "direction": "vertical",
           "startRow": 1,
@@ -8520,7 +8520,7 @@
         },
         {
           "id": "uma",
-          "clue": "Um, no feminino",
+          "clue": "Era ___ vez",
           "answer": "UMA",
           "direction": "horizontal",
           "startRow": 2,
@@ -8564,7 +8564,7 @@
         },
         {
           "id": "das",
-          "clue": "De + as",
+          "clue": "Cor ___ flores",
           "answer": "DAS",
           "direction": "horizontal",
           "startRow": 5,
@@ -8630,7 +8630,7 @@
         },
         {
           "id": "doer",
-          "clue": "Causar dor",
+          "clue": "Machucar",
           "answer": "DOER",
           "direction": "vertical",
           "startRow": 1,
@@ -8652,7 +8652,7 @@
         },
         {
           "id": "asa",
-          "clue": "Alça do bule",
+          "clue": "Serve para voar",
           "answer": "ASA",
           "direction": "vertical",
           "startRow": 4,
@@ -8695,7 +8695,7 @@
         },
         {
           "id": "os",
-          "clue": "Plural de o",
+          "clue": "___ meninos",
           "answer": "OS",
           "direction": "horizontal",
           "startRow": 2,
@@ -8717,7 +8717,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "horizontal",
           "startRow": 3,
@@ -8870,7 +8870,7 @@
         },
         {
           "id": "praga",
-          "clue": "Peste",
+          "clue": "Ataca a lavoura",
           "answer": "PRAGA",
           "direction": "horizontal",
           "startRow": 3,
@@ -9176,7 +9176,7 @@
         },
         {
           "id": "apitar",
-          "clue": "Soprar o apito",
+          "clue": "Juiz faz na falta",
           "answer": "APITAR",
           "direction": "horizontal",
           "startRow": 2,
@@ -9231,7 +9231,7 @@
         },
         {
           "id": "arara",
-          "clue": "Ave colorida",
+          "clue": "Papagaio grande",
           "answer": "ARARA",
           "direction": "horizontal",
           "startRow": 6,
@@ -9264,7 +9264,7 @@
         },
         {
           "id": "sim",
-          "clue": "Resposta positiva",
+          "clue": "Oposto de não",
           "answer": "SIM",
           "direction": "vertical",
           "startRow": 1,
@@ -9275,7 +9275,7 @@
         },
         {
           "id": "na",
-          "clue": "Em + a",
+          "clue": "Estou ___ praia",
           "answer": "NA",
           "direction": "vertical",
           "startRow": 5,
@@ -9297,7 +9297,7 @@
         },
         {
           "id": "lado",
-          "clue": "Flanco",
+          "clue": "O direito é um",
           "answer": "LADO",
           "direction": "vertical",
           "startRow": 1,
@@ -9351,7 +9351,7 @@
         },
         {
           "id": "apesar",
-          "clue": "Mesmo assim",
+          "clue": "___ da chuva",
           "answer": "APESAR",
           "direction": "horizontal",
           "startRow": 3,
@@ -9406,7 +9406,7 @@
         },
         {
           "id": "salao",
-          "clue": "Sala grande",
+          "clue": "Casa da manicure",
           "answer": "SALAO",
           "direction": "vertical",
           "startRow": 2,
@@ -9439,7 +9439,7 @@
         },
         {
           "id": "passar",
-          "clue": "Ir além",
+          "clue": "___ de ano",
           "answer": "PASSAR",
           "direction": "vertical",
           "startRow": 1,
@@ -9493,7 +9493,7 @@
       "words": [
         {
           "id": "palmas",
-          "clue": "Folhas de coqueiro",
+          "clue": "Som do aplauso",
           "answer": "PALMAS",
           "direction": "horizontal",
           "startRow": 1,
@@ -9537,7 +9537,7 @@
         },
         {
           "id": "lar",
-          "clue": "Doce casa",
+          "clue": "___ doce ___",
           "answer": "LAR",
           "direction": "horizontal",
           "startRow": 5,
@@ -9548,7 +9548,7 @@
         },
         {
           "id": "oi",
-          "clue": "Saudação informal",
+          "clue": "Jeito de dizer olá",
           "answer": "OI",
           "direction": "horizontal",
           "startRow": 5,
@@ -9581,7 +9581,7 @@
         },
         {
           "id": "anelar",
-          "clue": "Dedo do anel",
+          "clue": "Dedo da aliança",
           "answer": "ANELAR",
           "direction": "vertical",
           "startRow": 1,
@@ -9800,7 +9800,7 @@
         },
         {
           "id": "mao",
-          "clue": "Termina o braço",
+          "clue": "Tem cinco dedos",
           "answer": "MAO",
           "direction": "vertical",
           "startRow": 4,
@@ -9909,7 +9909,7 @@
         },
         {
           "id": "tacada",
-          "clue": "Batida de taco",
+          "clue": "Jogada da sinuca",
           "answer": "TACADA",
           "direction": "vertical",
           "startRow": 1,
@@ -10062,7 +10062,7 @@
         },
         {
           "id": "ola",
-          "clue": "Saudação",
+          "clue": "Dito ao chegar",
           "answer": "OLA",
           "direction": "horizontal",
           "startRow": 6,
@@ -10160,7 +10160,7 @@
       "words": [
         {
           "id": "pera",
-          "clue": "Fruta",
+          "clue": "Parente da maçã",
           "answer": "PERA",
           "direction": "horizontal",
           "startRow": 1,
@@ -10182,7 +10182,7 @@
         },
         {
           "id": "apitar",
-          "clue": "Soprar o apito",
+          "clue": "Juiz faz na falta",
           "answer": "APITAR",
           "direction": "horizontal",
           "startRow": 3,
@@ -10226,7 +10226,7 @@
         },
         {
           "id": "verao",
-          "clue": "Época de sol",
+          "clue": "Estação quente",
           "answer": "VERAO",
           "direction": "horizontal",
           "startRow": 6,
@@ -10237,7 +10237,7 @@
         },
         {
           "id": "piar",
-          "clue": "Voz do pintinho",
+          "clue": "Fazer piu-piu",
           "answer": "PIAR",
           "direction": "vertical",
           "startRow": 1,
@@ -10259,7 +10259,7 @@
         },
         {
           "id": "rei",
-          "clue": "Soberano",
+          "clue": "Usa coroa",
           "answer": "REI",
           "direction": "vertical",
           "startRow": 1,
@@ -10324,7 +10324,7 @@
       "words": [
         {
           "id": "boa",
-          "clue": "Cobra sem veneno",
+          "clue": "Oposto de má",
           "answer": "BOA",
           "direction": "horizontal",
           "startRow": 1,
@@ -10379,7 +10379,7 @@
         },
         {
           "id": "da",
-          "clue": "De + a",
+          "clue": "Casa ___ vovó",
           "answer": "DA",
           "direction": "horizontal",
           "startRow": 5,
@@ -10576,7 +10576,7 @@
         },
         {
           "id": "apesar",
-          "clue": "Mesmo assim",
+          "clue": "___ da chuva",
           "answer": "APESAR",
           "direction": "vertical",
           "startRow": 1,
@@ -10598,7 +10598,7 @@
         },
         {
           "id": "oi",
-          "clue": "Saudação informal",
+          "clue": "Jeito de dizer olá",
           "answer": "OI",
           "direction": "vertical",
           "startRow": 1,
@@ -10609,7 +10609,7 @@
         },
         {
           "id": "sal",
-          "clue": "Vem do mar",
+          "clue": "Tempera a comida",
           "answer": "SAL",
           "direction": "vertical",
           "startRow": 4,
@@ -10707,7 +10707,7 @@
         },
         {
           "id": "ao",
-          "clue": "A + o",
+          "clue": "Fui ___ mercado",
           "answer": "AO",
           "direction": "horizontal",
           "startRow": 6,
@@ -10773,7 +10773,7 @@
         },
         {
           "id": "agulha",
-          "clue": "Pequena e pontuda",
+          "clue": "Costura com linha",
           "answer": "AGULHA",
           "direction": "vertical",
           "startRow": 1,
@@ -10784,7 +10784,7 @@
         },
         {
           "id": "taco",
-          "clue": "Pau da sinuca",
+          "clue": "Lanche mexicano",
           "answer": "TACO",
           "direction": "vertical",
           "startRow": 1,
@@ -10926,7 +10926,7 @@
         },
         {
           "id": "saco",
-          "clue": "Embalagem de pano",
+          "clue": "De lixo ou pipoca",
           "answer": "SACO",
           "direction": "vertical",
           "startRow": 1,
@@ -11013,7 +11013,7 @@
         },
         {
           "id": "anelar",
-          "clue": "Dedo do anel",
+          "clue": "Dedo da aliança",
           "answer": "ANELAR",
           "direction": "horizontal",
           "startRow": 4,
@@ -11046,7 +11046,7 @@
         },
         {
           "id": "os",
-          "clue": "Plural de o",
+          "clue": "___ meninos",
           "answer": "OS",
           "direction": "horizontal",
           "startRow": 6,
@@ -11079,7 +11079,7 @@
         },
         {
           "id": "venus",
-          "clue": "Deusa do amor",
+          "clue": "Planeta vizinho",
           "answer": "VENUS",
           "direction": "vertical",
           "startRow": 2,
@@ -11155,7 +11155,7 @@
         },
         {
           "id": "ele",
-          "clue": "Aquele rapaz",
+          "clue": "Pronome masculino",
           "answer": "ELE",
           "direction": "horizontal",
           "startRow": 2,
@@ -11188,7 +11188,7 @@
         },
         {
           "id": "camelo",
-          "clue": "Bicho do deserto",
+          "clue": "Tem corcovas",
           "answer": "CAMELO",
           "direction": "horizontal",
           "startRow": 5,
@@ -11265,7 +11265,7 @@
         },
         {
           "id": "gole",
-          "clue": "Porção bebida",
+          "clue": "Um pouco de água",
           "answer": "GOLE",
           "direction": "vertical",
           "startRow": 3,
@@ -11396,7 +11396,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "vertical",
           "startRow": 1,
@@ -11407,7 +11407,7 @@
         },
         {
           "id": "boi",
-          "clue": "Gado macho",
+          "clue": "Bumba meu ___",
           "answer": "BOI",
           "direction": "vertical",
           "startRow": 4,
@@ -11418,7 +11418,7 @@
         },
         {
           "id": "lapis",
-          "clue": "Escreve e apaga",
+          "clue": "Usa apontador",
           "answer": "LAPIS",
           "direction": "vertical",
           "startRow": 1,
@@ -11669,7 +11669,7 @@
         },
         {
           "id": "de",
-          "clue": "Indica posse",
+          "clue": "Copo ___ água",
           "answer": "DE",
           "direction": "horizontal",
           "startRow": 4,
@@ -11691,7 +11691,7 @@
         },
         {
           "id": "oi",
-          "clue": "Saudação informal",
+          "clue": "Jeito de dizer olá",
           "answer": "OI",
           "direction": "horizontal",
           "startRow": 5,
@@ -11702,7 +11702,7 @@
         },
         {
           "id": "lar",
-          "clue": "Doce casa",
+          "clue": "___ doce ___",
           "answer": "LAR",
           "direction": "horizontal",
           "startRow": 5,
@@ -11713,7 +11713,7 @@
         },
         {
           "id": "razao",
-          "clue": "Por que motivo",
+          "clue": "Oposto de emoção",
           "answer": "RAZAO",
           "direction": "horizontal",
           "startRow": 6,
@@ -11813,7 +11813,7 @@
         },
         {
           "id": "ouro",
-          "clue": "Metal nobre",
+          "clue": "Metal do campeão",
           "answer": "OURO",
           "direction": "horizontal",
           "startRow": 2,
@@ -11824,7 +11824,7 @@
         },
         {
           "id": "na",
-          "clue": "Em + a",
+          "clue": "Estou ___ praia",
           "answer": "NA",
           "direction": "horizontal",
           "startRow": 2,
@@ -11835,7 +11835,7 @@
         },
         {
           "id": "lar",
-          "clue": "Doce casa",
+          "clue": "___ doce ___",
           "answer": "LAR",
           "direction": "horizontal",
           "startRow": 3,
@@ -11846,7 +11846,7 @@
         },
         {
           "id": "boi",
-          "clue": "Gado macho",
+          "clue": "Bumba meu ___",
           "answer": "BOI",
           "direction": "horizontal",
           "startRow": 3,
@@ -11901,7 +11901,7 @@
         },
         {
           "id": "os",
-          "clue": "Plural de o",
+          "clue": "___ meninos",
           "answer": "OS",
           "direction": "horizontal",
           "startRow": 7,
@@ -11923,7 +11923,7 @@
         },
         {
           "id": "rua",
-          "clue": "Via da cidade",
+          "clue": "Tem calçada",
           "answer": "RUA",
           "direction": "vertical",
           "startRow": 1,
@@ -11989,7 +11989,7 @@
         },
         {
           "id": "novato",
-          "clue": "Recém chegado",
+          "clue": "Acabou de chegar",
           "answer": "NOVATO",
           "direction": "vertical",
           "startRow": 2,
@@ -12043,7 +12043,7 @@
         },
         {
           "id": "anelar",
-          "clue": "Dedo do anel",
+          "clue": "Dedo da aliança",
           "answer": "ANELAR",
           "direction": "horizontal",
           "startRow": 3,
@@ -12098,7 +12098,7 @@
         },
         {
           "id": "ler",
-          "clue": "Ver as letras",
+          "clue": "Curtir um livro",
           "answer": "LER",
           "direction": "horizontal",
           "startRow": 7,
@@ -12197,7 +12197,7 @@
         },
         {
           "id": "cortada",
-          "clue": "Ataque forte",
+          "clue": "Ataque do vôlei",
           "answer": "CORTADA",
           "direction": "vertical",
           "startRow": 1,
@@ -12317,7 +12317,7 @@
         },
         {
           "id": "li",
-          "clue": "Fiz leitura",
+          "clue": "Eu ___ um livro",
           "answer": "LI",
           "direction": "horizontal",
           "startRow": 7,
@@ -12383,7 +12383,7 @@
         },
         {
           "id": "atum",
-          "clue": "Peixe grande",
+          "clue": "Peixe em lata",
           "answer": "ATUM",
           "direction": "vertical",
           "startRow": 1,
@@ -12405,7 +12405,7 @@
         },
         {
           "id": "ola",
-          "clue": "Saudação",
+          "clue": "Dito ao chegar",
           "answer": "OLA",
           "direction": "vertical",
           "startRow": 1,
@@ -12438,7 +12438,7 @@
         },
         {
           "id": "sou",
-          "clue": "Verbo ser",
+          "clue": "Eu ___ feliz",
           "answer": "SOU",
           "direction": "vertical",
           "startRow": 5,
@@ -12481,7 +12481,7 @@
         },
         {
           "id": "remar",
-          "clue": "Mover o remo",
+          "clue": "Mover a canoa",
           "answer": "REMAR",
           "direction": "horizontal",
           "startRow": 3,
@@ -12525,7 +12525,7 @@
         },
         {
           "id": "anel",
-          "clue": "Joia do dedo",
+          "clue": "Joia de noivado",
           "answer": "ANEL",
           "direction": "horizontal",
           "startRow": 5,
@@ -12536,7 +12536,7 @@
         },
         {
           "id": "asa",
-          "clue": "Alça do bule",
+          "clue": "Serve para voar",
           "answer": "ASA",
           "direction": "horizontal",
           "startRow": 6,
@@ -12547,7 +12547,7 @@
         },
         {
           "id": "das",
-          "clue": "De + as",
+          "clue": "Cor ___ flores",
           "answer": "DAS",
           "direction": "horizontal",
           "startRow": 6,
@@ -12613,7 +12613,7 @@
         },
         {
           "id": "as",
-          "clue": "Plural de a",
+          "clue": "___ meninas",
           "answer": "AS",
           "direction": "vertical",
           "startRow": 6,
@@ -12646,7 +12646,7 @@
         },
         {
           "id": "ao",
-          "clue": "A + o",
+          "clue": "Fui ___ mercado",
           "answer": "AO",
           "direction": "vertical",
           "startRow": 1,

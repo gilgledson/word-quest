@@ -245,40 +245,6 @@ await page.waitForTimeout(2500);
 
 // Cena — "sei a palavra, mas não tenho todas as letras": na 3ª vez o jogador conhece a resposta
 // da pista, joga só as letras que tem (em duas palavras ao mesmo tempo) e confirma.
-// Casas por idioma: [pista, casas da 1ª palavra, casa da 2ª palavra] (conferir com o banco da gravação).
-const INCOMPLETA = {
-  pt: {
-    clue: "Bebê de mosca",
-    // LARVA sem o L (o banco A A I R V não tem L) e o I de VISTA ("Paisagem").
-    first: [
-      ["1,2", "A"],
-      ["1,3", "R"],
-      ["1,4", "V"],
-      ["1,5", "A"],
-    ],
-    second: [["3,2", "I"]],
-  },
-  // AHORA sem o A do começo (banco L H E O R) e o E de ÉPOCA ("Era, período").
-  es: {
-    clue: "En este momento",
-    first: [
-      ["2,5", "H"],
-      ["3,5", "O"],
-      ["4,5", "R"],
-    ],
-    second: [["1,1", "E"]],
-  },
-  // REACH sem o A e o C (banco E X T H R) e o T de STEED ("Rider's horse").
-  en: {
-    clue: "Stretch to",
-    first: [
-      ["1,1", "R"],
-      ["1,2", "E"],
-      ["1,5", "H"],
-    ],
-    second: [["3,2", "T"]],
-  },
-}[lang];
 // Espera a vez voltar (o rival joga depois do confirmar).
 await page
   .locator(".board .cell.last-bot")
@@ -286,6 +252,53 @@ await page
   .waitFor({ timeout: 20_000 })
   .catch(() => {});
 await page.waitForTimeout(2500);
+// A pista e as casas saem do tabuleiro e do banco desta gravação: a palavra com mais letras no banco
+// (faltando pelo menos uma) e uma casa de outra palavra para a letra que sobra.
+const INCOMPLETA = await page.evaluate((words) => {
+  const el = (k) => document.querySelector(`.board [data-cell="${k}"]`);
+  const free = (k) =>
+    el(k) && !/correct|bot-reveal|pending/.test(el(k).className);
+  const bank = [
+    ...document.querySelectorAll(
+      ".letter-bank button:not(:disabled):not(.used)",
+    ),
+  ].flatMap(
+    (b) => / (\S)$/.exec(b.getAttribute("aria-label") ?? "")?.[1] ?? [],
+  );
+  const cellsOf = (w) =>
+    [...w.answer].map((letter, i) => [
+      w.direction === "horizontal"
+        ? `${w.startRow},${w.startCol + i}`
+        : `${w.startRow + i},${w.startCol}`,
+      letter,
+    ]);
+  const plays = (w, letters) => {
+    const left = [...letters];
+    const open = cellsOf(w).filter(([k]) => free(k));
+    const put = open.filter(([, l]) => {
+      const i = left.indexOf(l);
+      if (i >= 0) left.splice(i, 1);
+      return i >= 0;
+    });
+    return { w, put, left, missing: open.length - put.length };
+  };
+  const first = words
+    .map((w) => plays(w, bank))
+    .filter((p) => p.missing && p.put.length)
+    .sort((a, b) => b.put.length - a.put.length)[0];
+  if (!first) return null;
+  const used = new Set(cellsOf(first.w).map(([k]) => k));
+  const second = words
+    .filter((w) => w !== first.w)
+    .flatMap((w) => plays(w, first.left).put)
+    .find(([k]) => !used.has(k));
+  return {
+    clue: first.w.clue,
+    first: first.put,
+    second: second ? [second] : [],
+  };
+}, levels[0].words);
+console.log("palavra incompleta:", JSON.stringify(INCOMPLETA));
 if (INCOMPLETA) {
   const tileFor = (letter) =>
     page

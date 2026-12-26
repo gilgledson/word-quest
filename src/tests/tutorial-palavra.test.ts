@@ -59,34 +59,55 @@ describe("palavra do tutorial", () => {
     const s = withBank([], true);
     expect(tutorialPick(puzzle, s)).toBeUndefined();
   });
-  it("prefere a palavra que o banco preenche em mais casas", () => {
-    const words = [...puzzle.words].sort(
+  /** Casas da palavra que as letras do banco preenchem. */
+  const covered = (s: Session, wId: string) => {
+    const w = puzzle.words.find((x) => x.id === wId)!;
+    const bank = s.rack.map((id) => s.tiles[id].letter);
+    return positions(w).filter((c) => {
+      const i = bank.indexOf(c.letter);
+      if (i < 0) return false;
+      bank.splice(i, 1);
+      return true;
+    }).length;
+  };
+  const closes = (s: Session) =>
+    puzzle.words.filter((w) => covered(s, w.id) === positions(w).length);
+
+  it("com letras para fechar uma palavra, escolhe uma que o banco fecha inteira", () => {
+    const long = [...puzzle.words].sort(
       (a, b) => positions(b).length - positions(a).length,
-    );
-    const long = words[0];
+    )[0];
     const s = withBank(
       positions(long)
         .map((c) => c.letter)
         .slice(0, 5),
     );
     const pick = tutorialPick(puzzle, s)!;
-    const covered = (wId: string) => {
-      const w = puzzle.words.find((x) => x.id === wId)!;
-      const bank = s.rack.map((id) => s.tiles[id].letter);
-      return positions(w).filter((c) => {
-        const i = bank.indexOf(c.letter);
-        if (i < 0) return false;
-        bank.splice(i, 1);
-        return true;
-      }).length;
-    };
-    expect(covered(pick.wordId)).toBeGreaterThanOrEqual(covered(long.id));
+    expect(closes(s).map((w) => w.id)).toContain(pick.wordId);
+  });
+  it("sem palavra que feche, prefere a que o banco preenche em mais casas", () => {
+    // Bancos com as letras de cada palavra, menos a última: só valem os que não fecham nenhuma.
+    const banks = puzzle.words
+      .map((w) =>
+        withBank(
+          positions(w)
+            .map((c) => c.letter)
+            .slice(0, -1),
+        ),
+      )
+      .filter((s) => closes(s).length === 0);
+    expect(banks.length).toBeGreaterThan(0);
+    for (const s of banks) {
+      const pick = tutorialPick(puzzle, s)!;
+      const most = Math.max(...puzzle.words.map((w) => covered(s, w.id)));
+      expect(covered(s, pick.wordId)).toBe(most);
+    }
   });
 });
 
 describe("palavra guiada do tutorial", () => {
-  it("na fase 1 é AGUA; em todas as fases e variantes há uma horizontal de 3 a 5 letras", () => {
-    expect(tutorialWord(puzzle)?.answer).toBe("AGUA");
+  it("na fase 1 é URSO; em todas as fases e variantes há uma horizontal de 3 a 5 letras", () => {
+    expect(tutorialWord(puzzle)?.answer).toBe("URSO");
     for (const level of levels)
       for (let v = 0; v < variantCount(level.id); v++) {
         const grid = levelGrid(level.id, v)!;

@@ -2,35 +2,35 @@
 
 Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no catálogo 30%, complexidade 20%, comprimento 10%), não medição de frequência.
 
-- Palavras no livro: **1154** (elegíveis: 1058; sem classificação: 0)
-- Adicionadas desde a última geração: 62; removidas: 0; mudanças de coleção/raridade: 0
+- Palavras no livro: **1163** (elegíveis: 1064; sem classificação: 0)
+- Adicionadas desde a última geração: 9; removidas: 0; mudanças de coleção/raridade: 0
 
 ## Por coleção
 
 | Coleção | Palavras | % | Aviso |
 |---|---:|---:|---|
-| animals | 99 | 8.6% |  |
-| nature | 75 | 6.5% |  |
+| animals | 101 | 8.7% |  |
+| nature | 76 | 6.5% |  |
 | food | 65 | 5.6% |  |
-| home | 98 | 8.5% |  |
-| body | 62 | 5.4% |  |
-| school | 72 | 6.2% |  |
+| home | 98 | 8.4% |  |
+| body | 62 | 5.3% |  |
+| school | 73 | 6.3% |  |
 | sports | 52 | 4.5% |  |
 | jobs | 46 | 4.0% |  |
-| objects | 61 | 5.3% |  |
-| places | 46 | 4.0% |  |
-| actions | 191 | 16.6% |  |
-| feelings | 97 | 8.4% |  |
-| science | 40 | 3.5% |  |
-| culture | 150 | 13.0% |  |
+| objects | 61 | 5.2% |  |
+| places | 47 | 4.0% |  |
+| actions | 192 | 16.5% |  |
+| feelings | 97 | 8.3% |  |
+| science | 41 | 3.5% |  |
+| culture | 152 | 13.1% |  |
 
 ## Por raridade (referência 45/30/15/7/3%)
 
 | Raridade | Palavras | % |
 |---|---:|---:|
-| comum | 451 | 39.1% |
-| incomum | 383 | 33.2% |
-| rara | 189 | 16.4% |
+| comum | 457 | 39.3% |
+| incomum | 385 | 33.1% |
+| rara | 190 | 16.3% |
 | epica | 82 | 7.1% |
 | lendaria | 49 | 4.2% |
 
@@ -38,17 +38,17 @@ Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no ca
 
 | Raridade | Mundo 1 | Mundos 1–2 | Mundos 1–3 | Aventura (L/V) | Só Torre |
 |---|---:|---:|---:|---:|---:|
-| comum | 45 | 102 | 146 | 360 | 91 |
-| incomum | 15 | 50 | 88 | 265 | 118 |
-| rara | 10 | 25 | 38 | 140 | 49 |
-| epica | 1 | 2 | 2 | 66 | 16 |
+| comum | 68 | 116 | 163 | 365 | 92 |
+| incomum | 8 | 43 | 81 | 263 | 122 |
+| rara | 5 | 20 | 33 | 138 | 52 |
+| epica | 0 | 1 | 1 | 65 | 17 |
 | lendaria | 0 | 1 | 1 | 40 | 9 |
 
 ## Primeiras partidas (fases 1–3)
 
-- Palavras nas fases 1–3: 33 (fase 1: 11)
-- incomum: ATAJO (L3), DURAR (L2), ENOJO (L1), EPOCA (L1), LOCAL (L3), PENAL (L1), RE (L1), REMO (L3)
-- rara: ACERO (L3), DONAR (L2), ETAPA (L2), SISMO (L2)
+- Palavras nas fases 1–3: 30 (fase 1: 10)
+- incomum: ECO (L2), FAROL (L1), GANSO (L3), ROBOT (L1)
+- rara: OLIVO (L3), POLEN (L2)
 - epica: nenhuma
 - lendaria: nenhuma
 

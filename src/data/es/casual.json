@@ -59,7 +59,7 @@
             },
             {
               "id": "zorro",
-              "clue": "Astuto animal",
+              "clue": "Animal astuto",
               "answer": "ZORRO",
               "direction": "horizontal",
               "startRow": 5,
@@ -157,7 +157,7 @@
             },
             {
               "id": "toro",
-              "clue": "Macho bovino",
+              "clue": "Esposo de la vaca",
               "answer": "TORO",
               "direction": "vertical",
               "startRow": 1,
@@ -234,7 +234,7 @@
             },
             {
               "id": "lobo",
-              "clue": "Aúlla",
+              "clue": "Aúlla a la luna",
               "answer": "LOBO",
               "direction": "horizontal",
               "startRow": 7,
@@ -332,7 +332,7 @@
             },
             {
               "id": "lobo",
-              "clue": "Aúlla",
+              "clue": "Aúlla a la luna",
               "answer": "LOBO",
               "direction": "horizontal",
               "startRow": 7,
@@ -343,7 +343,7 @@
             },
             {
               "id": "pelaje",
-              "clue": "Pelo del animal",
+              "clue": "Abrigo del oso",
               "answer": "PELAJE",
               "direction": "horizontal",
               "startRow": 9,
@@ -397,7 +397,7 @@
           "words": [
             {
               "id": "tigresa",
-              "clue": "Tigre hembra",
+              "clue": "Felina rayada",
               "answer": "TIGRESA",
               "direction": "horizontal",
               "startRow": 2,
@@ -463,7 +463,7 @@
             },
             {
               "id": "sapo",
-              "clue": "Anfibio rugoso",
+              "clue": "Rana con verrugas",
               "answer": "SAPO",
               "direction": "horizontal",
               "startRow": 9,
@@ -608,7 +608,7 @@
             },
             {
               "id": "oso",
-              "clue": "Hiberna",
+              "clue": "Le gusta la miel",
               "answer": "OSO",
               "direction": "vertical",
               "startRow": 1,
@@ -673,7 +673,7 @@
             },
             {
               "id": "toro",
-              "clue": "Macho bovino",
+              "clue": "Esposo de la vaca",
               "answer": "TORO",
               "direction": "vertical",
               "startRow": 1,
@@ -750,7 +750,7 @@
             },
             {
               "id": "oso",
-              "clue": "Hiberna",
+              "clue": "Le gusta la miel",
               "answer": "OSO",
               "direction": "vertical",
               "startRow": 1,
@@ -793,7 +793,7 @@
             },
             {
               "id": "cabra",
-              "clue": "Hace bee",
+              "clue": "Barbas y cuernos",
               "answer": "CABRA",
               "direction": "horizontal",
               "startRow": 5,
@@ -826,7 +826,7 @@
             },
             {
               "id": "pata",
-              "clue": "Pie animal",
+              "clue": "Pie de animal",
               "answer": "PATA",
               "direction": "vertical",
               "startRow": 2,
@@ -847,7 +847,7 @@
           "words": [
             {
               "id": "pata",
-              "clue": "Pie animal",
+              "clue": "Pie de animal",
               "answer": "PATA",
               "direction": "horizontal",
               "startRow": 2,
@@ -934,7 +934,7 @@
             },
             {
               "id": "sapo",
-              "clue": "Anfibio rugoso",
+              "clue": "Rana con verrugas",
               "answer": "SAPO",
               "direction": "horizontal",
               "startRow": 5,
@@ -1097,7 +1097,7 @@
             },
             {
               "id": "zorro",
-              "clue": "Astuto animal",
+              "clue": "Animal astuto",
               "answer": "ZORRO",
               "direction": "horizontal",
               "startRow": 5,
@@ -1108,7 +1108,7 @@
             },
             {
               "id": "sapo",
-              "clue": "Anfibio rugoso",
+              "clue": "Rana con verrugas",
               "answer": "SAPO",
               "direction": "vertical",
               "startRow": 1,
@@ -1130,7 +1130,7 @@
             },
             {
               "id": "toro",
-              "clue": "Macho bovino",
+              "clue": "Esposo de la vaca",
               "answer": "TORO",
               "direction": "vertical",
               "startRow": 2,
@@ -1151,7 +1151,7 @@
           "words": [
             {
               "id": "sapo",
-              "clue": "Anfibio rugoso",
+              "clue": "Rana con verrugas",
               "answer": "SAPO",
               "direction": "horizontal",
               "startRow": 2,
@@ -1249,7 +1249,7 @@
             },
             {
               "id": "zorro",
-              "clue": "Astuto animal",
+              "clue": "Animal astuto",
               "answer": "ZORRO",
               "direction": "vertical",
               "startRow": 1,
@@ -1272,7 +1272,7 @@
             },
             {
               "id": "pata",
-              "clue": "Pie animal",
+              "clue": "Pie de animal",
               "answer": "PATA",
               "direction": "horizontal",
               "startRow": 0,
@@ -1283,7 +1283,7 @@
             },
             {
               "id": "ganso",
-              "clue": "Ave de granja",
+              "clue": "Primo del pato",
               "answer": "GANSO",
               "direction": "horizontal",
               "startRow": 5,
@@ -1316,7 +1316,7 @@
             },
             {
               "id": "pata",
-              "clue": "Pie animal",
+              "clue": "Pie de animal",
               "answer": "PATA",
               "direction": "horizontal",
               "startRow": 5,
@@ -1338,7 +1338,7 @@
             },
             {
               "id": "cabra",
-              "clue": "Hace bee",
+              "clue": "Barbas y cuernos",
               "answer": "CABRA",
               "direction": "vertical",
               "startRow": 1,
@@ -1502,7 +1502,7 @@
             },
             {
               "id": "lobo",
-              "clue": "Aúlla",
+              "clue": "Aúlla a la luna",
               "answer": "LOBO",
               "direction": "vertical",
               "startRow": 3,
@@ -1755,7 +1755,7 @@
             },
             {
               "id": "ganso",
-              "clue": "Ave de granja",
+              "clue": "Primo del pato",
               "answer": "GANSO",
               "direction": "vertical",
               "startRow": 1,
@@ -1864,7 +1864,7 @@
             },
             {
               "id": "zorro",
-              "clue": "Astuto animal",
+              "clue": "Animal astuto",
               "answer": "ZORRO",
               "direction": "horizontal",
               "startRow": 6,
@@ -1988,7 +1988,7 @@
             },
             {
               "id": "lobo",
-              "clue": "Aúlla",
+              "clue": "Aúlla a la luna",
               "answer": "LOBO",
               "direction": "horizontal",
               "startRow": 0,
@@ -2140,7 +2140,7 @@
             },
             {
               "id": "pata",
-              "clue": "Pie animal",
+              "clue": "Pie de animal",
               "answer": "PATA",
               "direction": "vertical",
               "startRow": 2,
@@ -2368,7 +2368,7 @@
             },
             {
               "id": "cabra",
-              "clue": "Hace bee",
+              "clue": "Barbas y cuernos",
               "answer": "CABRA",
               "direction": "horizontal",
               "startRow": 2,
@@ -2423,7 +2423,7 @@
             },
             {
               "id": "oso",
-              "clue": "Hiberna",
+              "clue": "Le gusta la miel",
               "answer": "OSO",
               "direction": "horizontal",
               "startRow": 4,
@@ -2466,7 +2466,7 @@
             },
             {
               "id": "toro",
-              "clue": "Macho bovino",
+              "clue": "Esposo de la vaca",
               "answer": "TORO",
               "direction": "horizontal",
               "startRow": 4,
@@ -2477,7 +2477,7 @@
             },
             {
               "id": "perro",
-              "clue": "Mejor amigo",
+              "clue": "Hace guau guau",
               "answer": "PERRO",
               "direction": "vertical",
               "startRow": 2,
@@ -2588,7 +2588,7 @@
             },
             {
               "id": "oso",
-              "clue": "Hiberna",
+              "clue": "Le gusta la miel",
               "answer": "OSO",
               "direction": "horizontal",
               "startRow": 2,
@@ -3057,7 +3057,7 @@
             },
             {
               "id": "pata",
-              "clue": "Pie animal",
+              "clue": "Pie de animal",
               "answer": "PATA",
               "direction": "vertical",
               "startRow": 4,
@@ -3144,7 +3144,7 @@
             },
             {
               "id": "zorro",
-              "clue": "Astuto animal",
+              "clue": "Animal astuto",
               "answer": "ZORRO",
               "direction": "horizontal",
               "startRow": 0,
@@ -3231,7 +3231,7 @@
             },
             {
               "id": "pelaje",
-              "clue": "Pelo del animal",
+              "clue": "Abrigo del oso",
               "answer": "PELAJE",
               "direction": "vertical",
               "startRow": 1,
@@ -3253,7 +3253,7 @@
             },
             {
               "id": "ganso",
-              "clue": "Ave de granja",
+              "clue": "Primo del pato",
               "answer": "GANSO",
               "direction": "vertical",
               "startRow": 3,
@@ -3264,7 +3264,7 @@
             },
             {
               "id": "zorro",
-              "clue": "Astuto animal",
+              "clue": "Animal astuto",
               "answer": "ZORRO",
               "direction": "horizontal",
               "startRow": 0,
@@ -3707,7 +3707,7 @@
             },
             {
               "id": "verdura",
-              "clue": "Hortaliza verde",
+              "clue": "Brócoli o acelga",
               "answer": "VERDURA",
               "direction": "horizontal",
               "startRow": 0,
@@ -3936,7 +3936,7 @@
             },
             {
               "id": "ajo",
-              "clue": "Diente de sabor",
+              "clue": "Ahuyenta vampiros",
               "answer": "AJO",
               "direction": "horizontal",
               "startRow": 0,
@@ -4197,7 +4197,7 @@
           "words": [
             {
               "id": "yema",
-              "clue": "Lo amarillo",
+              "clue": "Centro del huevo",
               "answer": "YEMA",
               "direction": "vertical",
               "startRow": 2,
@@ -4252,7 +4252,7 @@
             },
             {
               "id": "ajo",
-              "clue": "Diente de sabor",
+              "clue": "Ahuyenta vampiros",
               "answer": "AJO",
               "direction": "vertical",
               "startRow": 3,
@@ -4295,7 +4295,7 @@
             },
             {
               "id": "yema",
-              "clue": "Lo amarillo",
+              "clue": "Centro del huevo",
               "answer": "YEMA",
               "direction": "horizontal",
               "startRow": 3,
@@ -4697,7 +4697,7 @@
             },
             {
               "id": "ajo",
-              "clue": "Diente de sabor",
+              "clue": "Ahuyenta vampiros",
               "answer": "AJO",
               "direction": "horizontal",
               "startRow": 5,
@@ -4763,7 +4763,7 @@
             },
             {
               "id": "pan",
-              "clue": "De la panadería",
+              "clue": "Con miga y corteza",
               "answer": "PAN",
               "direction": "horizontal",
               "startRow": 0,
@@ -4938,7 +4938,7 @@
             },
             {
               "id": "ajo",
-              "clue": "Diente de sabor",
+              "clue": "Ahuyenta vampiros",
               "answer": "AJO",
               "direction": "horizontal",
               "startRow": 6,
@@ -5764,7 +5764,7 @@
             },
             {
               "id": "ajo",
-              "clue": "Diente de sabor",
+              "clue": "Ahuyenta vampiros",
               "answer": "AJO",
               "direction": "vertical",
               "startRow": 4,
@@ -5927,7 +5927,7 @@
             },
             {
               "id": "ajo",
-              "clue": "Diente de sabor",
+              "clue": "Ahuyenta vampiros",
               "answer": "AJO",
               "direction": "horizontal",
               "startRow": 6,
@@ -6025,7 +6025,7 @@
             },
             {
               "id": "ajo",
-              "clue": "Diente de sabor",
+              "clue": "Ahuyenta vampiros",
               "answer": "AJO",
               "direction": "vertical",
               "startRow": 3,
@@ -6558,7 +6558,7 @@
             },
             {
               "id": "verdura",
-              "clue": "Hortaliza verde",
+              "clue": "Brócoli o acelga",
               "answer": "VERDURA",
               "direction": "vertical",
               "startRow": 1,
@@ -6591,7 +6591,7 @@
             },
             {
               "id": "ajo",
-              "clue": "Diente de sabor",
+              "clue": "Ahuyenta vampiros",
               "answer": "AJO",
               "direction": "horizontal",
               "startRow": 7,
@@ -7309,7 +7309,7 @@
             },
             {
               "id": "sol",
-              "clue": "Astro rey",
+              "clue": "Sale de día",
               "answer": "SOL",
               "direction": "vertical",
               "startRow": 1,
@@ -7680,7 +7680,7 @@
             },
             {
               "id": "isla",
-              "clue": "Tierra rodeada",
+              "clue": "Rodeada de mar",
               "answer": "ISLA",
               "direction": "vertical",
               "startRow": 6,
@@ -7712,7 +7712,7 @@
           "words": [
             {
               "id": "isla",
-              "clue": "Tierra rodeada",
+              "clue": "Rodeada de mar",
               "answer": "ISLA",
               "direction": "horizontal",
               "startRow": 3,
@@ -8027,7 +8027,7 @@
             },
             {
               "id": "luz",
-              "clue": "Claridad",
+              "clue": "La da la lámpara",
               "answer": "LUZ",
               "direction": "horizontal",
               "startRow": 0,
@@ -8223,7 +8223,7 @@
             },
             {
               "id": "luz",
-              "clue": "Claridad",
+              "clue": "La da la lámpara",
               "answer": "LUZ",
               "direction": "vertical",
               "startRow": 1,
@@ -8473,7 +8473,7 @@
             },
             {
               "id": "sal",
-              "clue": "Hay en el mar",
+              "clue": "Va con la pimienta",
               "answer": "SAL",
               "direction": "horizontal",
               "startRow": 4,
@@ -8820,7 +8820,7 @@
             },
             {
               "id": "isla",
-              "clue": "Tierra rodeada",
+              "clue": "Rodeada de mar",
               "answer": "ISLA",
               "direction": "horizontal",
               "startRow": 2,
@@ -8853,7 +8853,7 @@
             },
             {
               "id": "sol",
-              "clue": "Astro rey",
+              "clue": "Sale de día",
               "answer": "SOL",
               "direction": "vertical",
               "startRow": 1,
@@ -8896,7 +8896,7 @@
             },
             {
               "id": "luz",
-              "clue": "Claridad",
+              "clue": "La da la lámpara",
               "answer": "LUZ",
               "direction": "horizontal",
               "startRow": 0,
@@ -9038,7 +9038,7 @@
             },
             {
               "id": "luz",
-              "clue": "Claridad",
+              "clue": "La da la lámpara",
               "answer": "LUZ",
               "direction": "horizontal",
               "startRow": 0,
@@ -9223,7 +9223,7 @@
             },
             {
               "id": "hierba",
-              "clue": "Planta verde",
+              "clue": "Pasto del prado",
               "answer": "HIERBA",
               "direction": "vertical",
               "startRow": 1,
@@ -9473,7 +9473,7 @@
             },
             {
               "id": "luz",
-              "clue": "Claridad",
+              "clue": "La da la lámpara",
               "answer": "LUZ",
               "direction": "horizontal",
               "startRow": 0,
@@ -9658,7 +9658,7 @@
             },
             {
               "id": "sol",
-              "clue": "Astro rey",
+              "clue": "Sale de día",
               "answer": "SOL",
               "direction": "vertical",
               "startRow": 1,
@@ -10039,7 +10039,7 @@
             },
             {
               "id": "isla",
-              "clue": "Tierra rodeada",
+              "clue": "Rodeada de mar",
               "answer": "ISLA",
               "direction": "vertical",
               "startRow": 1,
@@ -10376,7 +10376,7 @@
           "words": [
             {
               "id": "espacio",
-              "clue": "Fuera del aire",
+              "clue": "Más allá del cielo",
               "answer": "ESPACIO",
               "direction": "vertical",
               "startRow": 1,
@@ -10453,7 +10453,7 @@
             },
             {
               "id": "sol",
-              "clue": "Astro rey",
+              "clue": "Sale de día",
               "answer": "SOL",
               "direction": "horizontal",
               "startRow": 2,
@@ -10503,7 +10503,7 @@
             },
             {
               "id": "gancho",
-              "clue": "Pieza curva",
+              "clue": "Cuelga el abrigo",
               "answer": "GANCHO",
               "direction": "horizontal",
               "startRow": 0,
@@ -10558,7 +10558,7 @@
             },
             {
               "id": "serrucho",
-              "clue": "Sierra de mano",
+              "clue": "Corta tablas",
               "answer": "SERRUCHO",
               "direction": "vertical",
               "startRow": 2,
@@ -10612,7 +10612,7 @@
             },
             {
               "id": "radio",
-              "clue": "Se escucha",
+              "clue": "Suena en el auto",
               "answer": "RADIO",
               "direction": "horizontal",
               "startRow": 8,
@@ -10689,7 +10689,7 @@
             },
             {
               "id": "lata",
-              "clue": "Envase de metal",
+              "clue": "De atún o refresco",
               "answer": "LATA",
               "direction": "vertical",
               "startRow": 6,
@@ -10863,7 +10863,7 @@
             },
             {
               "id": "bolsa",
-              "clue": "Para cargar",
+              "clue": "Lleva compras",
               "answer": "BOLSA",
               "direction": "horizontal",
               "startRow": 0,
@@ -10896,7 +10896,7 @@
             },
             {
               "id": "patio",
-              "clue": "Espacio abierto",
+              "clue": "Allí es el recreo",
               "answer": "PATIO",
               "direction": "horizontal",
               "startRow": 5,
@@ -10939,7 +10939,7 @@
           "words": [
             {
               "id": "salero",
-              "clue": "Guarda la sal",
+              "clue": "Frasco de mesa",
               "answer": "SALERO",
               "direction": "vertical",
               "startRow": 1,
@@ -10950,7 +10950,7 @@
             },
             {
               "id": "lata",
-              "clue": "Envase de metal",
+              "clue": "De atún o refresco",
               "answer": "LATA",
               "direction": "horizontal",
               "startRow": 0,
@@ -10972,7 +10972,7 @@
             },
             {
               "id": "lavabo",
-              "clue": "Lavamanos",
+              "clue": "Pila del baño",
               "answer": "LAVABO",
               "direction": "vertical",
               "startRow": 3,
@@ -11059,7 +11059,7 @@
           "words": [
             {
               "id": "gancho",
-              "clue": "Pieza curva",
+              "clue": "Cuelga el abrigo",
               "answer": "GANCHO",
               "direction": "vertical",
               "startRow": 4,
@@ -11081,7 +11081,7 @@
             },
             {
               "id": "clavo",
-              "clue": "Pieza de metal",
+              "clue": "Va con martillo",
               "answer": "CLAVO",
               "direction": "horizontal",
               "startRow": 3,
@@ -11125,7 +11125,7 @@
             },
             {
               "id": "florero",
-              "clue": "Lleva flores",
+              "clue": "Jarrón con rosas",
               "answer": "FLORERO",
               "direction": "vertical",
               "startRow": 1,
@@ -11420,7 +11420,7 @@
             },
             {
               "id": "salon",
-              "clue": "Sala grande",
+              "clue": "Cuarto de fiestas",
               "answer": "SALON",
               "direction": "vertical",
               "startRow": 1,
@@ -11551,7 +11551,7 @@
           "words": [
             {
               "id": "reja",
-              "clue": "Barrotes",
+              "clue": "Puerta de barras",
               "answer": "REJA",
               "direction": "vertical",
               "startRow": 2,
@@ -11573,7 +11573,7 @@
             },
             {
               "id": "clavo",
-              "clue": "Pieza de metal",
+              "clue": "Va con martillo",
               "answer": "CLAVO",
               "direction": "vertical",
               "startRow": 1,
@@ -11836,7 +11836,7 @@
             },
             {
               "id": "horno",
-              "clue": "Para hornear",
+              "clue": "Aquí se hace pan",
               "answer": "HORNO",
               "direction": "horizontal",
               "startRow": 6,
@@ -11857,7 +11857,7 @@
           "words": [
             {
               "id": "bolsa",
-              "clue": "Para cargar",
+              "clue": "Lleva compras",
               "answer": "BOLSA",
               "direction": "vertical",
               "startRow": 2,
@@ -11879,7 +11879,7 @@
             },
             {
               "id": "clavo",
-              "clue": "Pieza de metal",
+              "clue": "Va con martillo",
               "answer": "CLAVO",
               "direction": "vertical",
               "startRow": 2,
@@ -11901,7 +11901,7 @@
             },
             {
               "id": "radio",
-              "clue": "Se escucha",
+              "clue": "Suena en el auto",
               "answer": "RADIO",
               "direction": "vertical",
               "startRow": 1,
@@ -11933,7 +11933,7 @@
           "words": [
             {
               "id": "horno",
-              "clue": "Para hornear",
+              "clue": "Aquí se hace pan",
               "answer": "HORNO",
               "direction": "vertical",
               "startRow": 2,
@@ -11966,7 +11966,7 @@
             },
             {
               "id": "clavo",
-              "clue": "Pieza de metal",
+              "clue": "Va con martillo",
               "answer": "CLAVO",
               "direction": "horizontal",
               "startRow": 0,
@@ -12119,7 +12119,7 @@
             },
             {
               "id": "bolsa",
-              "clue": "Para cargar",
+              "clue": "Lleva compras",
               "answer": "BOLSA",
               "direction": "vertical",
               "startRow": 1,
@@ -12162,7 +12162,7 @@
           "words": [
             {
               "id": "salon",
-              "clue": "Sala grande",
+              "clue": "Cuarto de fiestas",
               "answer": "SALON",
               "direction": "vertical",
               "startRow": 2,
@@ -12249,7 +12249,7 @@
             },
             {
               "id": "clavo",
-              "clue": "Pieza de metal",
+              "clue": "Va con martillo",
               "answer": "CLAVO",
               "direction": "horizontal",
               "startRow": 6,
@@ -12358,7 +12358,7 @@
             },
             {
               "id": "mesita",
-              "clue": "Mesa de noche",
+              "clue": "Va junto a la cama",
               "answer": "MESITA",
               "direction": "vertical",
               "startRow": 1,
@@ -12369,7 +12369,7 @@
             },
             {
               "id": "piso",
-              "clue": "Se pisa",
+              "clue": "Se barre y friega",
               "answer": "PISO",
               "direction": "horizontal",
               "startRow": 3,
@@ -12488,7 +12488,7 @@
             },
             {
               "id": "salon",
-              "clue": "Sala grande",
+              "clue": "Cuarto de fiestas",
               "answer": "SALON",
               "direction": "vertical",
               "startRow": 2,
@@ -12597,7 +12597,7 @@
             },
             {
               "id": "lavabo",
-              "clue": "Lavamanos",
+              "clue": "Pila del baño",
               "answer": "LAVABO",
               "direction": "vertical",
               "startRow": 1,
@@ -12619,7 +12619,7 @@
             },
             {
               "id": "ropero",
-              "clue": "Armario de ropa",
+              "clue": "Guarda vestidos",
               "answer": "ROPERO",
               "direction": "vertical",
               "startRow": 1,
@@ -12627,7 +12627,7 @@
               "clueRow": 0,
               "clueCol": 0,
               "arrow": "down",
-              "dica": "Mueble alto donde se cuelga la ropa."
+              "dica": "Mueble alto donde se cuelgan camisas, abrigos y vestidos."
             }
           ]
         },
@@ -12958,7 +12958,7 @@
             },
             {
               "id": "bolsa",
-              "clue": "Para cargar",
+              "clue": "Lleva compras",
               "answer": "BOLSA",
               "direction": "horizontal",
               "startRow": 6,
@@ -13088,7 +13088,7 @@
             },
             {
               "id": "lavabo",
-              "clue": "Lavamanos",
+              "clue": "Pila del baño",
               "answer": "LAVABO",
               "direction": "vertical",
               "startRow": 2,
@@ -13110,7 +13110,7 @@
             },
             {
               "id": "clavo",
-              "clue": "Pieza de metal",
+              "clue": "Va con martillo",
               "answer": "CLAVO",
               "direction": "vertical",
               "startRow": 3,
@@ -13121,7 +13121,7 @@
             },
             {
               "id": "ropero",
-              "clue": "Armario de ropa",
+              "clue": "Guarda vestidos",
               "answer": "ROPERO",
               "direction": "horizontal",
               "startRow": 7,
@@ -13132,7 +13132,7 @@
             },
             {
               "id": "lata",
-              "clue": "Envase de metal",
+              "clue": "De atún o refresco",
               "answer": "LATA",
               "direction": "horizontal",
               "startRow": 0,
@@ -13208,7 +13208,7 @@
             },
             {
               "id": "botella",
-              "clue": "Lleva tapa",
+              "clue": "Envase de agua",
               "answer": "BOTELLA",
               "direction": "horizontal",
               "startRow": 0,
@@ -13219,7 +13219,7 @@
             },
             {
               "id": "horno",
-              "clue": "Para hornear",
+              "clue": "Aquí se hace pan",
               "answer": "HORNO",
               "direction": "horizontal",
               "startRow": 6,
@@ -13284,7 +13284,7 @@
             },
             {
               "id": "radio",
-              "clue": "Se escucha",
+              "clue": "Suena en el auto",
               "answer": "RADIO",
               "direction": "vertical",
               "startRow": 2,
@@ -13350,7 +13350,7 @@
             },
             {
               "id": "llavero",
-              "clue": "Junta llaves",
+              "clue": "Aro de bolsillo",
               "answer": "LLAVERO",
               "direction": "vertical",
               "startRow": 1,
@@ -13384,7 +13384,7 @@
             },
             {
               "id": "tetera",
-              "clue": "Para el té",
+              "clue": "Sirve la infusión",
               "answer": "TETERA",
               "direction": "horizontal",
               "startRow": 5,
@@ -13656,7 +13656,7 @@
             },
             {
               "id": "lavabo",
-              "clue": "Lavamanos",
+              "clue": "Pila del baño",
               "answer": "LAVABO",
               "direction": "horizontal",
               "startRow": 0,
@@ -13699,7 +13699,7 @@
             },
             {
               "id": "llavero",
-              "clue": "Junta llaves",
+              "clue": "Aro de bolsillo",
               "answer": "LLAVERO",
               "direction": "vertical",
               "startRow": 1,
@@ -13721,7 +13721,7 @@
             },
             {
               "id": "patio",
-              "clue": "Espacio abierto",
+              "clue": "Allí es el recreo",
               "answer": "PATIO",
               "direction": "horizontal",
               "startRow": 7,
@@ -13827,7 +13827,7 @@
             },
             {
               "id": "atleta",
-              "clue": "Corredor",
+              "clue": "Corre y salta",
               "answer": "ATLETA",
               "direction": "horizontal",
               "startRow": 9,
@@ -14023,7 +14023,7 @@
             },
             {
               "id": "remar",
-              "clue": "Mover los remos",
+              "clue": "Mover la barca",
               "answer": "REMAR",
               "direction": "horizontal",
               "startRow": 6,
@@ -14045,7 +14045,7 @@
             },
             {
               "id": "gimnasta",
-              "clue": "Hace gimnasia",
+              "clue": "Salta en la barra",
               "answer": "GIMNASTA",
               "direction": "vertical",
               "startRow": 2,
@@ -14079,7 +14079,7 @@
             },
             {
               "id": "tablero",
-              "clue": "Tabla a cuadros",
+              "clue": "Base del ajedrez",
               "answer": "TABLERO",
               "direction": "horizontal",
               "startRow": 0,
@@ -14264,7 +14264,7 @@
           "words": [
             {
               "id": "pedalear",
-              "clue": "Mover los pedales",
+              "clue": "Andar en bicicleta",
               "answer": "PEDALEAR",
               "direction": "vertical",
               "startRow": 1,
@@ -14428,7 +14428,7 @@
             },
             {
               "id": "velero",
-              "clue": "Barco de vela",
+              "clue": "Lo mueve el viento",
               "answer": "VELERO",
               "direction": "horizontal",
               "startRow": 7,
@@ -14439,7 +14439,7 @@
             },
             {
               "id": "nadador",
-              "clue": "El que nada",
+              "clue": "Atleta de piscina",
               "answer": "NADADOR",
               "direction": "vertical",
               "startRow": 2,
@@ -15290,7 +15290,7 @@
             },
             {
               "id": "atleta",
-              "clue": "Corredor",
+              "clue": "Corre y salta",
               "answer": "ATLETA",
               "direction": "vertical",
               "startRow": 1,
@@ -15519,7 +15519,7 @@
             },
             {
               "id": "remar",
-              "clue": "Mover los remos",
+              "clue": "Mover la barca",
               "answer": "REMAR",
               "direction": "vertical",
               "startRow": 2,
@@ -15660,7 +15660,7 @@
             },
             {
               "id": "lucha",
-              "clue": "Esfuerzo, empeño",
+              "clue": "Judo o sumo",
               "answer": "LUCHA",
               "direction": "horizontal",
               "startRow": 1,
@@ -15668,7 +15668,7 @@
               "clueRow": 1,
               "clueCol": 0,
               "arrow": "right",
-              "dica": "Esfuerzo grande que se hace para lograr algo difícil."
+              "dica": "Deporte en el que dos rivales intentan derribarse."
             },
             {
               "id": "arco",
@@ -15793,7 +15793,7 @@
             },
             {
               "id": "pesca",
-              "clue": "Sacar peces",
+              "clue": "Se hace con caña",
               "answer": "PESCA",
               "direction": "horizontal",
               "startRow": 0,
@@ -15836,7 +15836,7 @@
             },
             {
               "id": "lucha",
-              "clue": "Esfuerzo, empeño",
+              "clue": "Judo o sumo",
               "answer": "LUCHA",
               "direction": "horizontal",
               "startRow": 3,
@@ -15847,7 +15847,7 @@
             },
             {
               "id": "atleta",
-              "clue": "Corredor",
+              "clue": "Corre y salta",
               "answer": "ATLETA",
               "direction": "vertical",
               "startRow": 1,
@@ -15945,7 +15945,7 @@
             },
             {
               "id": "velero",
-              "clue": "Barco de vela",
+              "clue": "Lo mueve el viento",
               "answer": "VELERO",
               "direction": "vertical",
               "startRow": 1,
@@ -15956,7 +15956,7 @@
             },
             {
               "id": "lucha",
-              "clue": "Esfuerzo, empeño",
+              "clue": "Judo o sumo",
               "answer": "LUCHA",
               "direction": "horizontal",
               "startRow": 0,
@@ -15964,7 +15964,7 @@
               "clueRow": 0,
               "clueCol": 0,
               "arrow": "right",
-              "dica": "Esfuerzo grande que se hace para lograr algo difícil."
+              "dica": "Deporte en el que dos rivales intentan derribarse."
             }
           ]
         },
@@ -16000,7 +16000,7 @@
             },
             {
               "id": "pesca",
-              "clue": "Sacar peces",
+              "clue": "Se hace con caña",
               "answer": "PESCA",
               "direction": "horizontal",
               "startRow": 2,
@@ -16066,7 +16066,7 @@
             },
             {
               "id": "lucha",
-              "clue": "Esfuerzo, empeño",
+              "clue": "Judo o sumo",
               "answer": "LUCHA",
               "direction": "vertical",
               "startRow": 2,
@@ -16074,7 +16074,7 @@
               "clueRow": 1,
               "clueCol": 6,
               "arrow": "down",
-              "dica": "Esfuerzo grande que se hace para lograr algo difícil."
+              "dica": "Deporte en el que dos rivales intentan derribarse."
             },
             {
               "id": "punto",
@@ -16252,7 +16252,7 @@
             },
             {
               "id": "atleta",
-              "clue": "Corredor",
+              "clue": "Corre y salta",
               "answer": "ATLETA",
               "direction": "horizontal",
               "startRow": 4,
@@ -16317,7 +16317,7 @@
             },
             {
               "id": "pesca",
-              "clue": "Sacar peces",
+              "clue": "Se hace con caña",
               "answer": "PESCA",
               "direction": "vertical",
               "startRow": 2,
@@ -16350,7 +16350,7 @@
             },
             {
               "id": "remero",
-              "clue": "El que rema",
+              "clue": "Mueve la canoa",
               "answer": "REMERO",
               "direction": "vertical",
               "startRow": 1,
@@ -16427,7 +16427,7 @@
             },
             {
               "id": "remero",
-              "clue": "El que rema",
+              "clue": "Mueve la canoa",
               "answer": "REMERO",
               "direction": "horizontal",
               "startRow": 4,
@@ -16438,7 +16438,7 @@
             },
             {
               "id": "pesca",
-              "clue": "Sacar peces",
+              "clue": "Se hace con caña",
               "answer": "PESCA",
               "direction": "vertical",
               "startRow": 3,
@@ -16591,7 +16591,7 @@
           "words": [
             {
               "id": "atleta",
-              "clue": "Corredor",
+              "clue": "Corre y salta",
               "answer": "ATLETA",
               "direction": "horizontal",
               "startRow": 2,
@@ -16635,7 +16635,7 @@
             },
             {
               "id": "tiempo",
-              "clue": "Mitad del juego",
+              "clue": "Dura 45 minutos",
               "answer": "TIEMPO",
               "direction": "vertical",
               "startRow": 2,
@@ -16701,7 +16701,7 @@
             },
             {
               "id": "nadador",
-              "clue": "El que nada",
+              "clue": "Atleta de piscina",
               "answer": "NADADOR",
               "direction": "horizontal",
               "startRow": 2,
@@ -16723,7 +16723,7 @@
             },
             {
               "id": "remar",
-              "clue": "Mover los remos",
+              "clue": "Mover la barca",
               "answer": "REMAR",
               "direction": "horizontal",
               "startRow": 4,
@@ -16810,7 +16810,7 @@
             },
             {
               "id": "atleta",
-              "clue": "Corredor",
+              "clue": "Corre y salta",
               "answer": "ATLETA",
               "direction": "vertical",
               "startRow": 2,
@@ -17017,7 +17017,7 @@
             },
             {
               "id": "estadio",
-              "clue": "Gran recinto",
+              "clue": "Campo con gradas",
               "answer": "ESTADIO",
               "direction": "horizontal",
               "startRow": 2,
@@ -17233,7 +17233,7 @@
             },
             {
               "id": "tos",
-              "clue": "Sale al toser",
+              "clue": "Síntoma de gripe",
               "answer": "TOS",
               "direction": "horizontal",
               "startRow": 9,
@@ -17255,7 +17255,7 @@
             },
             {
               "id": "dedo",
-              "clue": "Hay diez en manos",
+              "clue": "Tiene uña",
               "answer": "DEDO",
               "direction": "vertical",
               "startRow": 6,
@@ -17276,7 +17276,7 @@
           "words": [
             {
               "id": "cabeza",
-              "clue": "Parte superior",
+              "clue": "Donde va el gorro",
               "answer": "CABEZA",
               "direction": "horizontal",
               "startRow": 2,
@@ -17287,7 +17287,7 @@
             },
             {
               "id": "sano",
-              "clue": "Con salud",
+              "clue": "No está enfermo",
               "answer": "SANO",
               "direction": "vertical",
               "startRow": 1,
@@ -17320,7 +17320,7 @@
             },
             {
               "id": "olfato",
-              "clue": "Sentido de oler",
+              "clue": "Lo usa el sabueso",
               "answer": "OLFATO",
               "direction": "horizontal",
               "startRow": 4,
@@ -17375,7 +17375,7 @@
             },
             {
               "id": "tos",
-              "clue": "Sale al toser",
+              "clue": "Síntoma de gripe",
               "answer": "TOS",
               "direction": "horizontal",
               "startRow": 9,
@@ -17429,7 +17429,7 @@
             },
             {
               "id": "reir",
-              "clue": "Soltar risas",
+              "clue": "Hacer ja, ja, ja",
               "answer": "REIR",
               "direction": "horizontal",
               "startRow": 6,
@@ -17440,7 +17440,7 @@
             },
             {
               "id": "saborear",
-              "clue": "Disfrutar sabor",
+              "clue": "Comer con gusto",
               "answer": "SABOREAR",
               "direction": "vertical",
               "startRow": 2,
@@ -17495,7 +17495,7 @@
             },
             {
               "id": "oir",
-              "clue": "Percibir sonidos",
+              "clue": "Usar las orejas",
               "answer": "OIR",
               "direction": "vertical",
               "startRow": 4,
@@ -17506,7 +17506,7 @@
             },
             {
               "id": "tos",
-              "clue": "Sale al toser",
+              "clue": "Síntoma de gripe",
               "answer": "TOS",
               "direction": "vertical",
               "startRow": 6,
@@ -17691,7 +17691,7 @@
             },
             {
               "id": "oido",
-              "clue": "Sentido para oír",
+              "clue": "Percibe la música",
               "answer": "OIDO",
               "direction": "vertical",
               "startRow": 5,
@@ -17856,7 +17856,7 @@
             },
             {
               "id": "sano",
-              "clue": "Con salud",
+              "clue": "No está enfermo",
               "answer": "SANO",
               "direction": "vertical",
               "startRow": 1,
@@ -17921,7 +17921,7 @@
             },
             {
               "id": "oreja",
-              "clue": "Parte de la cabeza",
+              "clue": "Larga en el conejo",
               "answer": "OREJA",
               "direction": "vertical",
               "startRow": 1,
@@ -17932,7 +17932,7 @@
             },
             {
               "id": "sano",
-              "clue": "Con salud",
+              "clue": "No está enfermo",
               "answer": "SANO",
               "direction": "horizontal",
               "startRow": 4,
@@ -17986,7 +17986,7 @@
             },
             {
               "id": "pecho",
-              "clue": "Parte del tronco",
+              "clue": "Cubre el corazón",
               "answer": "PECHO",
               "direction": "horizontal",
               "startRow": 0,
@@ -18008,7 +18008,7 @@
             },
             {
               "id": "sano",
-              "clue": "Con salud",
+              "clue": "No está enfermo",
               "answer": "SANO",
               "direction": "vertical",
               "startRow": 2,
@@ -18029,7 +18029,7 @@
           "words": [
             {
               "id": "reir",
-              "clue": "Soltar risas",
+              "clue": "Hacer ja, ja, ja",
               "answer": "REIR",
               "direction": "horizontal",
               "startRow": 3,
@@ -18192,7 +18192,7 @@
             },
             {
               "id": "oido",
-              "clue": "Sentido para oír",
+              "clue": "Percibe la música",
               "answer": "OIDO",
               "direction": "horizontal",
               "startRow": 2,
@@ -18236,7 +18236,7 @@
             },
             {
               "id": "reir",
-              "clue": "Soltar risas",
+              "clue": "Hacer ja, ja, ja",
               "answer": "REIR",
               "direction": "horizontal",
               "startRow": 5,
@@ -18333,7 +18333,7 @@
           "words": [
             {
               "id": "vista",
-              "clue": "Sentido de ver",
+              "clue": "Sentido del ojo",
               "answer": "VISTA",
               "direction": "horizontal",
               "startRow": 2,
@@ -18344,7 +18344,7 @@
             },
             {
               "id": "sano",
-              "clue": "Con salud",
+              "clue": "No está enfermo",
               "answer": "SANO",
               "direction": "vertical",
               "startRow": 2,
@@ -18442,7 +18442,7 @@
             },
             {
               "id": "olfato",
-              "clue": "Sentido de oler",
+              "clue": "Lo usa el sabueso",
               "answer": "OLFATO",
               "direction": "vertical",
               "startRow": 1,
@@ -18485,7 +18485,7 @@
           "words": [
             {
               "id": "cabeza",
-              "clue": "Parte superior",
+              "clue": "Donde va el gorro",
               "answer": "CABEZA",
               "direction": "vertical",
               "startRow": 1,
@@ -18496,7 +18496,7 @@
             },
             {
               "id": "pecho",
-              "clue": "Parte del tronco",
+              "clue": "Cubre el corazón",
               "answer": "PECHO",
               "direction": "horizontal",
               "startRow": 1,
@@ -18529,7 +18529,7 @@
             },
             {
               "id": "olfato",
-              "clue": "Sentido de oler",
+              "clue": "Lo usa el sabueso",
               "answer": "OLFATO",
               "direction": "vertical",
               "startRow": 1,
@@ -18605,7 +18605,7 @@
             },
             {
               "id": "tos",
-              "clue": "Sale al toser",
+              "clue": "Síntoma de gripe",
               "answer": "TOS",
               "direction": "horizontal",
               "startRow": 6,
@@ -18659,7 +18659,7 @@
             },
             {
               "id": "ojera",
-              "clue": "Bajo el ojo",
+              "clue": "Marca de cansancio",
               "answer": "OJERA",
               "direction": "vertical",
               "startRow": 2,
@@ -18758,7 +18758,7 @@
             },
             {
               "id": "tos",
-              "clue": "Sale al toser",
+              "clue": "Síntoma de gripe",
               "answer": "TOS",
               "direction": "horizontal",
               "startRow": 0,
@@ -18769,7 +18769,7 @@
             },
             {
               "id": "oido",
-              "clue": "Sentido para oír",
+              "clue": "Percibe la música",
               "answer": "OIDO",
               "direction": "horizontal",
               "startRow": 4,
@@ -18780,7 +18780,7 @@
             },
             {
               "id": "ojo",
-              "clue": "Órgano de la vista",
+              "clue": "Sirve para ver",
               "answer": "OJO",
               "direction": "vertical",
               "startRow": 4,
@@ -18791,7 +18791,7 @@
             },
             {
               "id": "sano",
-              "clue": "Con salud",
+              "clue": "No está enfermo",
               "answer": "SANO",
               "direction": "horizontal",
               "startRow": 6,
@@ -18867,7 +18867,7 @@
             },
             {
               "id": "reir",
-              "clue": "Soltar risas",
+              "clue": "Hacer ja, ja, ja",
               "answer": "REIR",
               "direction": "vertical",
               "startRow": 1,
@@ -18933,7 +18933,7 @@
             },
             {
               "id": "oreja",
-              "clue": "Parte de la cabeza",
+              "clue": "Larga en el conejo",
               "answer": "OREJA",
               "direction": "vertical",
               "startRow": 2,
@@ -18944,7 +18944,7 @@
             },
             {
               "id": "reir",
-              "clue": "Soltar risas",
+              "clue": "Hacer ja, ja, ja",
               "answer": "REIR",
               "direction": "horizontal",
               "startRow": 3,
@@ -18976,7 +18976,7 @@
             },
             {
               "id": "oreja",
-              "clue": "Parte de la cabeza",
+              "clue": "Larga en el conejo",
               "answer": "OREJA",
               "direction": "horizontal",
               "startRow": 6,
@@ -19052,7 +19052,7 @@
             },
             {
               "id": "oido",
-              "clue": "Sentido para oír",
+              "clue": "Percibe la música",
               "answer": "OIDO",
               "direction": "vertical",
               "startRow": 1,
@@ -19085,7 +19085,7 @@
             },
             {
               "id": "oreja",
-              "clue": "Parte de la cabeza",
+              "clue": "Larga en el conejo",
               "answer": "OREJA",
               "direction": "horizontal",
               "startRow": 4,
@@ -19107,7 +19107,7 @@
             },
             {
               "id": "sano",
-              "clue": "Con salud",
+              "clue": "No está enfermo",
               "answer": "SANO",
               "direction": "vertical",
               "startRow": 3,
@@ -19128,7 +19128,7 @@
           "words": [
             {
               "id": "olfato",
-              "clue": "Sentido de oler",
+              "clue": "Lo usa el sabueso",
               "answer": "OLFATO",
               "direction": "vertical",
               "startRow": 1,
@@ -19161,7 +19161,7 @@
             },
             {
               "id": "oido",
-              "clue": "Sentido para oír",
+              "clue": "Percibe la música",
               "answer": "OIDO",
               "direction": "vertical",
               "startRow": 3,
@@ -19183,7 +19183,7 @@
             },
             {
               "id": "ojera",
-              "clue": "Bajo el ojo",
+              "clue": "Marca de cansancio",
               "answer": "OJERA",
               "direction": "horizontal",
               "startRow": 6,
@@ -19259,7 +19259,7 @@
             },
             {
               "id": "planta",
-              "clue": "Abajo del pie",
+              "clue": "Suela del pie",
               "answer": "PLANTA",
               "direction": "vertical",
               "startRow": 1,
@@ -19411,7 +19411,7 @@
             },
             {
               "id": "dedo",
-              "clue": "Hay diez en manos",
+              "clue": "Tiene uña",
               "answer": "DEDO",
               "direction": "vertical",
               "startRow": 3,
@@ -19433,7 +19433,7 @@
             },
             {
               "id": "salud",
-              "clue": "Estar sano",
+              "clue": "Tras un estornudo",
               "answer": "SALUD",
               "direction": "vertical",
               "startRow": 2,
@@ -19498,7 +19498,7 @@
             },
             {
               "id": "oido",
-              "clue": "Sentido para oír",
+              "clue": "Percibe la música",
               "answer": "OIDO",
               "direction": "horizontal",
               "startRow": 4,
@@ -19531,7 +19531,7 @@
             },
             {
               "id": "ojo",
-              "clue": "Órgano de la vista",
+              "clue": "Sirve para ver",
               "answer": "OJO",
               "direction": "vertical",
               "startRow": 4,
@@ -19607,7 +19607,7 @@
             },
             {
               "id": "oreja",
-              "clue": "Parte de la cabeza",
+              "clue": "Larga en el conejo",
               "answer": "OREJA",
               "direction": "horizontal",
               "startRow": 0,
@@ -19650,7 +19650,7 @@
             },
             {
               "id": "toser",
-              "clue": "Echar tos",
+              "clue": "Hacer cof, cof",
               "answer": "TOSER",
               "direction": "horizontal",
               "startRow": 0,
@@ -19759,7 +19759,7 @@
             },
             {
               "id": "oido",
-              "clue": "Sentido para oír",
+              "clue": "Percibe la música",
               "answer": "OIDO",
               "direction": "horizontal",
               "startRow": 5,
@@ -19781,7 +19781,7 @@
             },
             {
               "id": "ojera",
-              "clue": "Bajo el ojo",
+              "clue": "Marca de cansancio",
               "answer": "OJERA",
               "direction": "horizontal",
               "startRow": 7,
@@ -19835,7 +19835,7 @@
           "words": [
             {
               "id": "espalda",
-              "clue": "Parte trasera",
+              "clue": "Detrás del pecho",
               "answer": "ESPALDA",
               "direction": "vertical",
               "startRow": 1,
@@ -19891,7 +19891,7 @@
             },
             {
               "id": "ojera",
-              "clue": "Bajo el ojo",
+              "clue": "Marca de cansancio",
               "answer": "OJERA",
               "direction": "horizontal",
               "startRow": 7,
@@ -19914,7 +19914,7 @@
             },
             {
               "id": "oir",
-              "clue": "Percibir sonidos",
+              "clue": "Usar las orejas",
               "answer": "OIR",
               "direction": "vertical",
               "startRow": 1,
@@ -20088,7 +20088,7 @@
             },
             {
               "id": "oreja",
-              "clue": "Parte de la cabeza",
+              "clue": "Larga en el conejo",
               "answer": "OREJA",
               "direction": "horizontal",
               "startRow": 4,
@@ -20110,7 +20110,7 @@
             },
             {
               "id": "reir",
-              "clue": "Soltar risas",
+              "clue": "Hacer ja, ja, ja",
               "answer": "REIR",
               "direction": "vertical",
               "startRow": 4,
@@ -20164,7 +20164,7 @@
             },
             {
               "id": "oido",
-              "clue": "Sentido para oír",
+              "clue": "Percibe la música",
               "answer": "OIDO",
               "direction": "vertical",
               "startRow": 2,
@@ -20208,7 +20208,7 @@
             },
             {
               "id": "olfato",
-              "clue": "Sentido de oler",
+              "clue": "Lo usa el sabueso",
               "answer": "OLFATO",
               "direction": "horizontal",
               "startRow": 5,
@@ -20504,7 +20504,7 @@
             },
             {
               "id": "olfato",
-              "clue": "Sentido de oler",
+              "clue": "Lo usa el sabueso",
               "answer": "OLFATO",
               "direction": "horizontal",
               "startRow": 7,
@@ -20526,7 +20526,7 @@
             },
             {
               "id": "tos",
-              "clue": "Sale al toser",
+              "clue": "Síntoma de gripe",
               "answer": "TOS",
               "direction": "horizontal",
               "startRow": 0,
@@ -20707,7 +20707,7 @@
             },
             {
               "id": "lectura",
-              "clue": "Acción de leer",
+              "clue": "Rato con un libro",
               "answer": "LECTURA",
               "direction": "horizontal",
               "startRow": 5,
@@ -20827,7 +20827,7 @@
             },
             {
               "id": "ingles",
-              "clue": "Idioma foráneo",
+              "clue": "Idioma de Londres",
               "answer": "INGLES",
               "direction": "horizontal",
               "startRow": 3,
@@ -20860,7 +20860,7 @@
             },
             {
               "id": "escribir",
-              "clue": "Usar el lápiz",
+              "clue": "Poner en palabras",
               "answer": "ESCRIBIR",
               "direction": "vertical",
               "startRow": 2,
@@ -20936,7 +20936,7 @@
             },
             {
               "id": "letra",
-              "clue": "Signo del alfabeto",
+              "clue": "La A es una",
               "answer": "LETRA",
               "direction": "horizontal",
               "startRow": 2,
@@ -20958,7 +20958,7 @@
             },
             {
               "id": "juguete",
-              "clue": "Para jugar",
+              "clue": "Muñeca o pelota",
               "answer": "JUGUETE",
               "direction": "horizontal",
               "startRow": 7,
@@ -21176,7 +21176,7 @@
             },
             {
               "id": "ingles",
-              "clue": "Idioma foráneo",
+              "clue": "Idioma de Londres",
               "answer": "INGLES",
               "direction": "vertical",
               "startRow": 4,
@@ -21220,7 +21220,7 @@
             },
             {
               "id": "letra",
-              "clue": "Signo del alfabeto",
+              "clue": "La A es una",
               "answer": "LETRA",
               "direction": "vertical",
               "startRow": 5,
@@ -21448,7 +21448,7 @@
             },
             {
               "id": "jugar",
-              "clue": "Hacer juegos",
+              "clue": "Mover las fichas",
               "answer": "JUGAR",
               "direction": "horizontal",
               "startRow": 6,
@@ -21785,7 +21785,7 @@
             },
             {
               "id": "letra",
-              "clue": "Signo del alfabeto",
+              "clue": "La A es una",
               "answer": "LETRA",
               "direction": "vertical",
               "startRow": 1,
@@ -21850,7 +21850,7 @@
             },
             {
               "id": "ingles",
-              "clue": "Idioma foráneo",
+              "clue": "Idioma de Londres",
               "answer": "INGLES",
               "direction": "vertical",
               "startRow": 1,
@@ -22437,7 +22437,7 @@
             },
             {
               "id": "ingles",
-              "clue": "Idioma foráneo",
+              "clue": "Idioma de Londres",
               "answer": "INGLES",
               "direction": "horizontal",
               "startRow": 2,
@@ -22567,7 +22567,7 @@
             },
             {
               "id": "cantar",
-              "clue": "Usar la voz",
+              "clue": "Entonar melodías",
               "answer": "CANTAR",
               "direction": "horizontal",
               "startRow": 2,
@@ -22643,7 +22643,7 @@
           "words": [
             {
               "id": "dibujar",
-              "clue": "Hacer un dibujo",
+              "clue": "Hacer un retrato",
               "answer": "DIBUJAR",
               "direction": "vertical",
               "startRow": 1,
@@ -22698,7 +22698,7 @@
             },
             {
               "id": "cantar",
-              "clue": "Usar la voz",
+              "clue": "Entonar melodías",
               "answer": "CANTAR",
               "direction": "vertical",
               "startRow": 2,
@@ -22970,7 +22970,7 @@
             },
             {
               "id": "ingles",
-              "clue": "Idioma foráneo",
+              "clue": "Idioma de Londres",
               "answer": "INGLES",
               "direction": "horizontal",
               "startRow": 0,
@@ -23166,7 +23166,7 @@
             },
             {
               "id": "teclado",
-              "clue": "Tiene teclas",
+              "clue": "Va con el ratón",
               "answer": "TECLADO",
               "direction": "horizontal",
               "startRow": 7,
@@ -23836,7 +23836,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "horizontal",
               "startRow": 9,
@@ -23924,7 +23924,7 @@
             },
             {
               "id": "zapatero",
-              "clue": "Arregla zapatos",
+              "clue": "Arregla suelas",
               "answer": "ZAPATERO",
               "direction": "vertical",
               "startRow": 2,
@@ -24022,7 +24022,7 @@
             },
             {
               "id": "minero",
-              "clue": "Saca minerales",
+              "clue": "Saca carbón",
               "answer": "MINERO",
               "direction": "horizontal",
               "startRow": 0,
@@ -24044,7 +24044,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 6,
@@ -24076,7 +24076,7 @@
           "words": [
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 6,
@@ -24109,7 +24109,7 @@
             },
             {
               "id": "barbero",
-              "clue": "Corta la barba",
+              "clue": "Afeita clientes",
               "answer": "BARBERO",
               "direction": "vertical",
               "startRow": 3,
@@ -24131,7 +24131,7 @@
             },
             {
               "id": "dentista",
-              "clue": "Cuida los dientes",
+              "clue": "Cura las muelas",
               "answer": "DENTISTA",
               "direction": "vertical",
               "startRow": 2,
@@ -24142,7 +24142,7 @@
             },
             {
               "id": "niñera",
-              "clue": "Cuida niños",
+              "clue": "Cuida al bebé",
               "answer": "NIÑERA",
               "direction": "horizontal",
               "startRow": 0,
@@ -24185,7 +24185,7 @@
           "words": [
             {
               "id": "camionero",
-              "clue": "Lleva el camión",
+              "clue": "Chofer de carga",
               "answer": "CAMIONERO",
               "direction": "vertical",
               "startRow": 1,
@@ -24193,7 +24193,7 @@
               "clueRow": 0,
               "clueCol": 2,
               "arrow": "down",
-              "dica": "Persona que conduce un camión de carga."
+              "dica": "Persona que lleva mercancías por carretera en un vehículo grande."
             },
             {
               "id": "pagar",
@@ -24241,7 +24241,7 @@
             },
             {
               "id": "cajero",
-              "clue": "Cobra en caja",
+              "clue": "Cobra en la tienda",
               "answer": "CAJERO",
               "direction": "vertical",
               "startRow": 2,
@@ -24263,7 +24263,7 @@
             },
             {
               "id": "horario",
-              "clue": "Horas de trabajo",
+              "clue": "Turno de trabajo",
               "answer": "HORARIO",
               "direction": "horizontal",
               "startRow": 9,
@@ -24274,7 +24274,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "horizontal",
               "startRow": 5,
@@ -24329,7 +24329,7 @@
             },
             {
               "id": "horario",
-              "clue": "Horas de trabajo",
+              "clue": "Turno de trabajo",
               "answer": "HORARIO",
               "direction": "horizontal",
               "startRow": 5,
@@ -24340,7 +24340,7 @@
             },
             {
               "id": "escritor",
-              "clue": "Escribe libros",
+              "clue": "Autor de novelas",
               "answer": "ESCRITOR",
               "direction": "vertical",
               "startRow": 2,
@@ -24373,7 +24373,7 @@
             },
             {
               "id": "cartero",
-              "clue": "Trae las cartas",
+              "clue": "Reparte correo",
               "answer": "CARTERO",
               "direction": "horizontal",
               "startRow": 0,
@@ -24449,7 +24449,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 2,
@@ -24764,7 +24764,7 @@
             },
             {
               "id": "obrero",
-              "clue": "Peón de obra",
+              "clue": "Albañil o peón",
               "answer": "OBRERO",
               "direction": "horizontal",
               "startRow": 2,
@@ -24785,7 +24785,7 @@
           "words": [
             {
               "id": "cajero",
-              "clue": "Cobra en caja",
+              "clue": "Cobra en la tienda",
               "answer": "CAJERO",
               "direction": "vertical",
               "startRow": 1,
@@ -24905,7 +24905,7 @@
             },
             {
               "id": "obrero",
-              "clue": "Peón de obra",
+              "clue": "Albañil o peón",
               "answer": "OBRERO",
               "direction": "vertical",
               "startRow": 1,
@@ -24992,7 +24992,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 3,
@@ -25013,7 +25013,7 @@
           "words": [
             {
               "id": "barbero",
-              "clue": "Corta la barba",
+              "clue": "Afeita clientes",
               "answer": "BARBERO",
               "direction": "horizontal",
               "startRow": 2,
@@ -25035,7 +25035,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 2,
@@ -25046,7 +25046,7 @@
             },
             {
               "id": "niñera",
-              "clue": "Cuida niños",
+              "clue": "Cuida al bebé",
               "answer": "NIÑERA",
               "direction": "horizontal",
               "startRow": 5,
@@ -25242,7 +25242,7 @@
             },
             {
               "id": "barbero",
-              "clue": "Corta la barba",
+              "clue": "Afeita clientes",
               "answer": "BARBERO",
               "direction": "vertical",
               "startRow": 1,
@@ -25253,7 +25253,7 @@
             },
             {
               "id": "niñera",
-              "clue": "Cuida niños",
+              "clue": "Cuida al bebé",
               "answer": "NIÑERA",
               "direction": "horizontal",
               "startRow": 0,
@@ -25438,7 +25438,7 @@
             },
             {
               "id": "niñera",
-              "clue": "Cuida niños",
+              "clue": "Cuida al bebé",
               "answer": "NIÑERA",
               "direction": "horizontal",
               "startRow": 5,
@@ -25546,7 +25546,7 @@
           "words": [
             {
               "id": "barbero",
-              "clue": "Corta la barba",
+              "clue": "Afeita clientes",
               "answer": "BARBERO",
               "direction": "horizontal",
               "startRow": 1,
@@ -25612,7 +25612,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 3,
@@ -25644,7 +25644,7 @@
             },
             {
               "id": "taxista",
-              "clue": "Conduce un taxi",
+              "clue": "Chofer de ciudad",
               "answer": "TAXISTA",
               "direction": "horizontal",
               "startRow": 2,
@@ -25688,7 +25688,7 @@
             },
             {
               "id": "minero",
-              "clue": "Saca minerales",
+              "clue": "Saca carbón",
               "answer": "MINERO",
               "direction": "horizontal",
               "startRow": 0,
@@ -26079,7 +26079,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "horizontal",
               "startRow": 6,
@@ -26209,7 +26209,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 1,
@@ -26241,7 +26241,7 @@
           "words": [
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 2,
@@ -26339,7 +26339,7 @@
             },
             {
               "id": "obra",
-              "clue": "Lugar de obreros",
+              "clue": "Edificio a medias",
               "answer": "OBRA",
               "direction": "vertical",
               "startRow": 1,

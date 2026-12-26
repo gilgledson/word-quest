@@ -151,7 +151,7 @@
         },
         {
           "id": "heart",
-          "clue": "Blood pump",
+          "clue": "Symbol of love",
           "answer": "HEART",
           "direction": "horizontal",
           "startRow": 2,
@@ -315,7 +315,7 @@
         },
         {
           "id": "water",
-          "clue": "Clear liquid",
+          "clue": "Fish live in it",
           "answer": "WATER",
           "direction": "horizontal",
           "startRow": 5,
@@ -402,7 +402,7 @@
       "words": [
         {
           "id": "smash",
-          "clue": "Overhead hit",
+          "clue": "Break to pieces",
           "answer": "SMASH",
           "direction": "horizontal",
           "startRow": 1,
@@ -446,7 +446,7 @@
         },
         {
           "id": "kneel",
-          "clue": "Down on knees",
+          "clue": "Pose to propose",
           "answer": "KNEEL",
           "direction": "horizontal",
           "startRow": 5,
@@ -937,7 +937,7 @@
         },
         {
           "id": "heart",
-          "clue": "Blood pump",
+          "clue": "Symbol of love",
           "answer": "HEART",
           "direction": "horizontal",
           "startRow": 2,
@@ -1101,7 +1101,7 @@
         },
         {
           "id": "car",
-          "clue": "Auto",
+          "clue": "It has 4 wheels",
           "answer": "CAR",
           "direction": "horizontal",
           "startRow": 4,
@@ -1112,7 +1112,7 @@
         },
         {
           "id": "event",
-          "clue": "Sports contest",
+          "clue": "Concert or fair",
           "answer": "EVENT",
           "direction": "horizontal",
           "startRow": 5,
@@ -1134,7 +1134,7 @@
         },
         {
           "id": "owl",
-          "clue": "Night hooter",
+          "clue": "Night bird",
           "answer": "OWL",
           "direction": "vertical",
           "startRow": 1,
@@ -1188,7 +1188,7 @@
       "words": [
         {
           "id": "smash",
-          "clue": "Overhead hit",
+          "clue": "Break to pieces",
           "answer": "SMASH",
           "direction": "horizontal",
           "startRow": 1,
@@ -1232,7 +1232,7 @@
         },
         {
           "id": "kneel",
-          "clue": "Down on knees",
+          "clue": "Pose to propose",
           "answer": "KNEEL",
           "direction": "horizontal",
           "startRow": 5,
@@ -1341,7 +1341,7 @@
         },
         {
           "id": "rat",
-          "clue": "Big rodent",
+          "clue": "Like a big mouse",
           "answer": "RAT",
           "direction": "horizontal",
           "startRow": 3,
@@ -1396,7 +1396,7 @@
         },
         {
           "id": "otter",
-          "clue": "Playful swimmer",
+          "clue": "Floats on its back",
           "answer": "OTTER",
           "direction": "vertical",
           "startRow": 1,
@@ -1581,7 +1581,7 @@
       "words": [
         {
           "id": "toe",
-          "clue": "Foot digit",
+          "clue": "Finger of the foot",
           "answer": "TOE",
           "direction": "horizontal",
           "startRow": 1,
@@ -1822,7 +1822,7 @@
         },
         {
           "id": "eye",
-          "clue": "You see with it",
+          "clue": "It blinks",
           "answer": "EYE",
           "direction": "vertical",
           "startRow": 1,
@@ -1985,7 +1985,7 @@
         },
         {
           "id": "heart",
-          "clue": "Blood pump",
+          "clue": "Symbol of love",
           "answer": "HEART",
           "direction": "horizontal",
           "startRow": 2,
@@ -2105,7 +2105,7 @@
       "words": [
         {
           "id": "space",
-          "clue": "Room",
+          "clue": "Where stars are",
           "answer": "SPACE",
           "direction": "horizontal",
           "startRow": 1,
@@ -2138,7 +2138,7 @@
         },
         {
           "id": "owner",
-          "clue": "Runs own shop",
+          "clue": "Shop boss",
           "answer": "OWNER",
           "direction": "horizontal",
           "startRow": 3,
@@ -2149,7 +2149,7 @@
         },
         {
           "id": "kneel",
-          "clue": "Down on knees",
+          "clue": "Pose to propose",
           "answer": "KNEEL",
           "direction": "horizontal",
           "startRow": 4,
@@ -2367,7 +2367,7 @@
       "words": [
         {
           "id": "guess",
-          "clue": "Take a stab",
+          "clue": "Try to answer",
           "answer": "GUESS",
           "direction": "horizontal",
           "startRow": 1,
@@ -2815,7 +2815,7 @@
         },
         {
           "id": "eye",
-          "clue": "You see with it",
+          "clue": "It blinks",
           "answer": "EYE",
           "direction": "horizontal",
           "startRow": 5,
@@ -2968,7 +2968,7 @@
         },
         {
           "id": "heart",
-          "clue": "Blood pump",
+          "clue": "Symbol of love",
           "answer": "HEART",
           "direction": "vertical",
           "startRow": 1,
@@ -3055,7 +3055,7 @@
         },
         {
           "id": "owner",
-          "clue": "Runs own shop",
+          "clue": "Shop boss",
           "answer": "OWNER",
           "direction": "horizontal",
           "startRow": 3,
@@ -3066,7 +3066,7 @@
         },
         {
           "id": "kneel",
-          "clue": "Down on knees",
+          "clue": "Pose to propose",
           "answer": "KNEEL",
           "direction": "horizontal",
           "startRow": 4,
@@ -3219,7 +3219,7 @@
         },
         {
           "id": "board",
-          "clue": "Game base",
+          "clue": "Chalk surface",
           "answer": "BOARD",
           "direction": "vertical",
           "startRow": 1,
@@ -3328,7 +3328,7 @@
         },
         {
           "id": "swim",
-          "clue": "Move in water",
+          "clue": "What fish do",
           "answer": "SWIM",
           "direction": "horizontal",
           "startRow": 4,
@@ -3339,7 +3339,7 @@
         },
         {
           "id": "jelly",
-          "clue": "Toast spread",
+          "clue": "Grape spread",
           "answer": "JELLY",
           "direction": "horizontal",
           "startRow": 5,
@@ -3372,7 +3372,7 @@
         },
         {
           "id": "owl",
-          "clue": "Night hooter",
+          "clue": "Night bird",
           "answer": "OWL",
           "direction": "vertical",
           "startRow": 3,
@@ -3481,7 +3481,7 @@
         },
         {
           "id": "top",
-          "clue": "Spinning toy",
+          "clue": "Highest part",
           "answer": "TOP",
           "direction": "vertical",
           "startRow": 1,
@@ -3579,7 +3579,7 @@
         },
         {
           "id": "noise",
-          "clue": "Racket",
+          "clue": "Loud sound",
           "answer": "NOISE",
           "direction": "horizontal",
           "startRow": 4,
@@ -3645,7 +3645,7 @@
         },
         {
           "id": "use",
-          "clue": "Employ",
+          "clue": "___ your head",
           "answer": "USE",
           "direction": "vertical",
           "startRow": 3,
@@ -4049,7 +4049,7 @@
         },
         {
           "id": "title",
-          "clue": "Crown won",
+          "clue": "Winner's honor",
           "answer": "TITLE",
           "direction": "vertical",
           "startRow": 1,
@@ -4114,7 +4114,7 @@
         },
         {
           "id": "swim",
-          "clue": "Move in water",
+          "clue": "What fish do",
           "answer": "SWIM",
           "direction": "horizontal",
           "startRow": 4,
@@ -4125,7 +4125,7 @@
         },
         {
           "id": "jelly",
-          "clue": "Toast spread",
+          "clue": "Grape spread",
           "answer": "JELLY",
           "direction": "horizontal",
           "startRow": 5,
@@ -4158,7 +4158,7 @@
         },
         {
           "id": "owl",
-          "clue": "Night hooter",
+          "clue": "Night bird",
           "answer": "OWL",
           "direction": "vertical",
           "startRow": 3,
@@ -4278,7 +4278,7 @@
         },
         {
           "id": "offer",
-          "clue": "Hold out",
+          "clue": "Propose to give",
           "answer": "OFFER",
           "direction": "vertical",
           "startRow": 1,
@@ -4300,7 +4300,7 @@
         },
         {
           "id": "eye",
-          "clue": "You see with it",
+          "clue": "It blinks",
           "answer": "EYE",
           "direction": "vertical",
           "startRow": 1,
@@ -4529,7 +4529,7 @@
         },
         {
           "id": "pasta",
-          "clue": "Italian noodles",
+          "clue": "Spaghetti",
           "answer": "PASTA",
           "direction": "vertical",
           "startRow": 1,
@@ -4551,7 +4551,7 @@
         },
         {
           "id": "ant",
-          "clue": "Picnic pest",
+          "clue": "Picnic bug",
           "answer": "ANT",
           "direction": "vertical",
           "startRow": 3,
@@ -4725,7 +4725,7 @@
       "words": [
         {
           "id": "tap",
-          "clue": "Water spout",
+          "clue": "Water comes out",
           "answer": "TAP",
           "direction": "horizontal",
           "startRow": 1,
@@ -4900,7 +4900,7 @@
         },
         {
           "id": "swim",
-          "clue": "Move in water",
+          "clue": "What fish do",
           "answer": "SWIM",
           "direction": "horizontal",
           "startRow": 4,
@@ -4911,7 +4911,7 @@
         },
         {
           "id": "jelly",
-          "clue": "Toast spread",
+          "clue": "Grape spread",
           "answer": "JELLY",
           "direction": "horizontal",
           "startRow": 5,
@@ -4944,7 +4944,7 @@
         },
         {
           "id": "owl",
-          "clue": "Night hooter",
+          "clue": "Night bird",
           "answer": "OWL",
           "direction": "vertical",
           "startRow": 3,
@@ -5020,7 +5020,7 @@
         },
         {
           "id": "water",
-          "clue": "Clear liquid",
+          "clue": "Fish live in it",
           "answer": "WATER",
           "direction": "horizontal",
           "startRow": 3,
@@ -5481,7 +5481,7 @@
         },
         {
           "id": "open",
-          "clue": "Not shut",
+          "clue": "Not closed",
           "answer": "OPEN",
           "direction": "horizontal",
           "startRow": 5,
@@ -5558,7 +5558,7 @@
         },
         {
           "id": "oven",
-          "clue": "Baker's heater",
+          "clue": "Bakes cakes",
           "answer": "OVEN",
           "direction": "vertical",
           "startRow": 3,
@@ -5689,7 +5689,7 @@
         },
         {
           "id": "note",
-          "clue": "Quick memo",
+          "clue": "Short message",
           "answer": "NOTE",
           "direction": "vertical",
           "startRow": 3,
@@ -5711,7 +5711,7 @@
         },
         {
           "id": "eye",
-          "clue": "You see with it",
+          "clue": "It blinks",
           "answer": "EYE",
           "direction": "vertical",
           "startRow": 1,
@@ -5787,7 +5787,7 @@
         },
         {
           "id": "map",
-          "clue": "Geography sheet",
+          "clue": "Shows the way",
           "answer": "MAP",
           "direction": "horizontal",
           "startRow": 3,
@@ -6039,7 +6039,7 @@
         },
         {
           "id": "rat",
-          "clue": "Big rodent",
+          "clue": "Like a big mouse",
           "answer": "RAT",
           "direction": "vertical",
           "startRow": 4,
@@ -6257,7 +6257,7 @@
       "words": [
         {
           "id": "update",
-          "clue": "Bring current",
+          "clue": "Newer app version",
           "answer": "UPDATE",
           "direction": "horizontal",
           "startRow": 1,
@@ -6651,7 +6651,7 @@
         },
         {
           "id": "case",
-          "clue": "Container",
+          "clue": "Phone cover",
           "answer": "CASE",
           "direction": "horizontal",
           "startRow": 4,
@@ -6673,7 +6673,7 @@
         },
         {
           "id": "talent",
-          "clue": "Gift",
+          "clue": "Natural skill",
           "answer": "TALENT",
           "direction": "horizontal",
           "startRow": 6,
@@ -7023,7 +7023,7 @@
         },
         {
           "id": "fossil",
-          "clue": "Ancient print",
+          "clue": "Dinosaur bone",
           "answer": "FOSSIL",
           "direction": "vertical",
           "startRow": 1,
@@ -7110,7 +7110,7 @@
         },
         {
           "id": "orca",
-          "clue": "Black and white",
+          "clue": "Two-tone whale",
           "answer": "ORCA",
           "direction": "horizontal",
           "startRow": 2,
@@ -7242,7 +7242,7 @@
         },
         {
           "id": "eye",
-          "clue": "You see with it",
+          "clue": "It blinks",
           "answer": "EYE",
           "direction": "vertical",
           "startRow": 4,
@@ -7657,7 +7657,7 @@
         },
         {
           "id": "oven",
-          "clue": "Baker's heater",
+          "clue": "Bakes cakes",
           "answer": "OVEN",
           "direction": "horizontal",
           "startRow": 5,
@@ -7985,7 +7985,7 @@
         },
         {
           "id": "late",
-          "clue": "Tardy",
+          "clue": "Not on time",
           "answer": "LATE",
           "direction": "horizontal",
           "startRow": 4,
@@ -8073,7 +8073,7 @@
         },
         {
           "id": "crater",
-          "clue": "Bowl hole",
+          "clue": "Moon hole",
           "answer": "CRATER",
           "direction": "vertical",
           "startRow": 1,
@@ -8182,7 +8182,7 @@
         },
         {
           "id": "army",
-          "clue": "Ant swarm",
+          "clue": "Group of soldiers",
           "answer": "ARMY",
           "direction": "vertical",
           "startRow": 1,
@@ -8401,7 +8401,7 @@
         },
         {
           "id": "eye",
-          "clue": "You see with it",
+          "clue": "It blinks",
           "answer": "EYE",
           "direction": "vertical",
           "startRow": 1,
@@ -8543,7 +8543,7 @@
         },
         {
           "id": "water",
-          "clue": "Clear liquid",
+          "clue": "Fish live in it",
           "answer": "WATER",
           "direction": "vertical",
           "startRow": 1,
@@ -8619,7 +8619,7 @@
         },
         {
           "id": "toe",
-          "clue": "Foot digit",
+          "clue": "Finger of the foot",
           "answer": "TOE",
           "direction": "horizontal",
           "startRow": 1,
@@ -9046,7 +9046,7 @@
         },
         {
           "id": "rat",
-          "clue": "Big rodent",
+          "clue": "Like a big mouse",
           "answer": "RAT",
           "direction": "vertical",
           "startRow": 1,
@@ -9505,7 +9505,7 @@
         },
         {
           "id": "eye",
-          "clue": "You see with it",
+          "clue": "It blinks",
           "answer": "EYE",
           "direction": "horizontal",
           "startRow": 5,
@@ -9778,7 +9778,7 @@
       "words": [
         {
           "id": "payday",
-          "clue": "Wage day",
+          "clue": "Salary arrives",
           "answer": "PAYDAY",
           "direction": "horizontal",
           "startRow": 1,
@@ -9975,7 +9975,7 @@
         },
         {
           "id": "artist",
-          "clue": "Makes art",
+          "clue": "Paints or draws",
           "answer": "ARTIST",
           "direction": "horizontal",
           "startRow": 3,
@@ -10030,7 +10030,7 @@
         },
         {
           "id": "crater",
-          "clue": "Bowl hole",
+          "clue": "Moon hole",
           "answer": "CRATER",
           "direction": "vertical",
           "startRow": 1,
@@ -10085,7 +10085,7 @@
         },
         {
           "id": "otter",
-          "clue": "Playful swimmer",
+          "clue": "Floats on its back",
           "answer": "OTTER",
           "direction": "vertical",
           "startRow": 2,
@@ -10227,7 +10227,7 @@
         },
         {
           "id": "rat",
-          "clue": "Big rodent",
+          "clue": "Like a big mouse",
           "answer": "RAT",
           "direction": "vertical",
           "startRow": 4,
@@ -10577,7 +10577,7 @@
         },
         {
           "id": "go",
-          "clue": "Leave, move",
+          "clue": "Ready, set, ___",
           "answer": "GO",
           "direction": "vertical",
           "startRow": 5,
@@ -11298,7 +11298,7 @@
       "words": [
         {
           "id": "bar",
-          "clue": "Rod, pole",
+          "clue": "Chocolate ___",
           "answer": "BAR",
           "direction": "horizontal",
           "startRow": 1,
@@ -11616,7 +11616,7 @@
         },
         {
           "id": "note",
-          "clue": "Quick memo",
+          "clue": "Short message",
           "answer": "NOTE",
           "direction": "vertical",
           "startRow": 1,
@@ -11933,7 +11933,7 @@
         },
         {
           "id": "swim",
-          "clue": "Move in water",
+          "clue": "What fish do",
           "answer": "SWIM",
           "direction": "vertical",
           "startRow": 3,

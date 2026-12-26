@@ -9,9 +9,9 @@ const guide = (page: Page) => page.getByRole("region", { name: "Tutorial" });
 const open = async (page: Page) => {
   await page.goto("/play/vila-1");
   await expect(page.locator(".board .cell")).toHaveCount(36);
-  await expect(guide(page)).toContainText(/(Toque|Clique) na letra A/);
+  await expect(guide(page)).toContainText(/(Toque|Clique) na letra U/);
   await expect(page.locator(".board .selected-clue")).toContainText(
-    "Cai da chuva",
+    "Come mel e peixe",
   );
 };
 const center = async (l: Locator) => {
@@ -40,7 +40,7 @@ test("jogada guiada: arrasta as letras pela tela escura e confirma; não há seg
   const height = () =>
     page.evaluate(() => document.querySelector(".board-area")!.clientHeight);
   const h0 = await height();
-  // Antes da 1ª letra o guia diz o gesto ("Toque na letra A"); a contagem vem depois.
+  // Antes da 1ª letra o guia diz o gesto ("Toque na letra U"); a contagem vem depois.
   await expect(
     page.getByRole("button", { name: /Passar a vez/ }),
   ).toBeDisabled();
@@ -54,7 +54,7 @@ test("jogada guiada: arrasta as letras pela tela escura e confirma; não há seg
   expect(await height()).toBe(h0);
   await page.getByRole("button", { name: /^Confirmar/ }).click();
   // Uma palavra guiada só (7.19, 24/12/2026): na volta da vez, nenhum guia nem balão.
-  await waitSaved(page, "tipsSeen", ["mult", "palavra", "pista"]);
+  await waitSaved(page, "tipsSeen", ["palavra", "pista"]);
   await page.waitForTimeout(1500);
   await expect(page.locator(".coach-riddle")).toHaveCount(0);
   await expect(dialog(page)).toHaveCount(0);
