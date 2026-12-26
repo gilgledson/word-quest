@@ -20,6 +20,7 @@ import type { Mood, OpponentProfile } from "../../game/opponents";
 import { track } from "../../services/telemetry";
 import { resultText as t } from "../../i18n/result";
 import { rewardedT } from "../../i18n/screens";
+import { hasVideos } from "../../services/ios";
 import {
   RewardedButton,
   rewardedMessage,
@@ -337,7 +338,11 @@ export function ResultSheet(props: Props) {
                   waitMs={DUEL_END_VIDEO_WAIT_MS}
                   label={
                     <span className="result-double-text">
-                      <b>{rewardedT.doubleTitle}</b>
+                      <b>
+                        {hasVideos()
+                          ? rewardedT.doubleTitle
+                          : rewardedT.giftDouble}
+                      </b>
                       <small>
                         {rewardedT.doubleTotal(
                           Math.max(coins, 0) + doubleCoins,
@@ -348,10 +353,16 @@ export function ResultSheet(props: Props) {
                   }
                   icon={
                     <span className="result-double-icon" aria-hidden="true">
-                      <Clapperboard size={26} strokeWidth={2.5} />
+                      {hasVideos() ? (
+                        <Clapperboard size={26} strokeWidth={2.5} />
+                      ) : (
+                        <CoinIcon size={26} />
+                      )}
                     </span>
                   }
-                  ariaLabel={rewardedT.doubleLabel(doubleCoins)}
+                  ariaLabel={(hasVideos()
+                    ? rewardedT.doubleLabel
+                    : rewardedT.giftDoubleLabel)(doubleCoins)}
                   className="button rewarded-button result-sheet-double"
                   onResult={(o, c) => setVideoNote(rewardedMessage(o, c))}
                 >

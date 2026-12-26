@@ -9,6 +9,8 @@ import { today } from "../../data/catalog";
 import { canOffer, useRewarded } from "../../services/rewardedAds";
 import { usePlayer } from "../../stores/player";
 import { MT } from "../../i18n/match";
+import { rewardedT } from "../../i18n/screens";
+import { hasVideos } from "../../services/ios";
 import { track } from "../../services/telemetry";
 
 interface Props {
@@ -112,11 +114,17 @@ export function NoCoinsSheet({
             place="hint"
             coins={0}
             hints={VIDEO_HINTS}
-            label={MT.noCoinsHintVideo(VIDEO_HINTS)}
+            label={(hasVideos() ? MT.noCoinsHintVideo : rewardedT.giftHints)(
+              VIDEO_HINTS,
+            )}
             className="button primary rewarded-button no-coins-video"
             icon={
               <img
-                src="/art/loja/video-moedas.webp"
+                src={
+                  hasVideos()
+                    ? "/art/loja/video-moedas.webp"
+                    : "/art/plus/lampada.webp"
+                }
                 alt=""
                 aria-hidden="true"
                 className="no-coins-video-icon"
@@ -128,7 +136,9 @@ export function NoCoinsSheet({
               else setNote(rewardedMessage(o, n));
             }}
           />
-          <small className="no-coins-after">{MT.noCoinsHintAfter}</small>
+          <small className="no-coins-after">
+            {hasVideos() ? MT.noCoinsHintAfter : rewardedT.giftHintsAfter}
+          </small>
         </>
       )}
       {free && (
@@ -149,7 +159,9 @@ export function NoCoinsSheet({
             />
             {MT.noCoinsHintFree}
           </button>
-          <small className="no-coins-after">{MT.noCoinsHintFreeAfter}</small>
+          <small className="no-coins-after">
+            {hasVideos() ? MT.noCoinsHintFreeAfter : MT.noCoinsHintFreeAfterIos}
+          </small>
         </>
       )}
       {note && (

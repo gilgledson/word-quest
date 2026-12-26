@@ -6,7 +6,7 @@ import { useSearchParams } from "react-router-dom";
 import { ShopAvatars, ShopBoards, ShopFrames } from "./ShopFrames";
 import { CoinPacksButton } from "./CoinPacks";
 import { LuckyChest } from "./LuckyChest";
-import { chanceAllowed } from "../services/ios";
+import { chanceAllowed, hasVideos } from "../services/ios";
 import {
   Crown,
   LayoutGrid,
@@ -128,14 +128,18 @@ export function Shop() {
             {/* Arte gerada no ChatGPT (claquete com moedas; public/art/loja). */}
             <img
               className="shop-video-art"
-              src="/art/loja/video-moedas.webp"
+              src={`/art/loja/${hasVideos() ? "video-moedas" : "moedas"}.webp`}
               alt=""
               aria-hidden="true"
               draggable={false}
             />
             <div className="shop-video-text">
               <h2>{short ? rewardedT.cardShort : rewardedT.cardTitle}</h2>
-              <p>{rewardedT.cardLeft(left)}</p>
+              <p>
+                {hasVideos()
+                  ? rewardedT.cardLeft(left)
+                  : rewardedT.giftLeft(left)}
+              </p>
             </div>
             <RewardedButton
               key={short ? "shop_short" : "shop"}

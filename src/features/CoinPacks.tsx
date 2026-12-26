@@ -27,10 +27,13 @@ import { today } from "../data/catalog";
 import { coinPacksT as t } from "../i18n/screens";
 import {
   buyPack,
+  listenPurchases,
   loadPacks,
   resumePurchases,
   useBilling,
 } from "../services/billing";
+import { isIos } from "../services/ios";
+import { restorePremium } from "../services/premium";
 import { playSfx } from "../services/sound";
 import { track } from "../services/telemetry";
 import { usePlayer } from "../stores/player";
@@ -277,7 +280,9 @@ export function CoinPacksHost() {
                   </li>
                 ))}
               </ul>
-              <p className="coin-packs-note">{t.paidBy}</p>
+              <p className="coin-packs-note">
+                {isIos() ? t.paidByIos : t.paidBy}
+              </p>
               {/* Aberto pelo topo ou pela tela inicial: atalho para a loja (o "+" levava para lá). */}
               {!inShop && (
                 <Link
@@ -428,6 +433,7 @@ export function PurchaseResume() {
     const { player, update } = usePlayer.getState();
     if (!player.firstDay) update((p) => ({ ...p, firstDay: today() }));
     void resumePurchases();
+    listenPurchases(() => void restorePremium(true, false));
   }, [ready]);
   return null;
 }

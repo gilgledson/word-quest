@@ -137,6 +137,14 @@ import {
   purchaseValid,
 } from "./iap.js";
 import {
+  APPLE_TOKEN_MAX,
+  appleKey,
+  applePackCoins,
+  applePlus,
+  appleTest,
+  readApplePurchase,
+} from "./appleIap.js";
+import {
   CACHE_MS,
   MIN_ENTRADAS,
   TEMAS_POR_DIA,
@@ -1233,6 +1241,87 @@ async function playApiToken() {
   return (await res.json()).access_token;
 }
 
+/** Compra assinada pela Apple, vinda do iPhone (`store: "apple"`), já conferida (functions/appleIap.js). */
+function applePurchase(token) {
+  if (typeof token !== "string" || !token || token.length > APPLE_TOKEN_MAX)
+    throw new HttpsError("invalid-argument", "token");
+  const p = readApplePurchase(token);
+  if (!p) {
+    logger.warn("apple: assinatura não confere");
+    throw new HttpsError("not-found", "compra");
+  }
+  return p;
+}
+
+/**
+ * Pacote de moedas comprado na App Store. A mesma compra assinada continua válida depois de entregue,
+ * então o registro no banco a prende ao primeiro jogador: ele pode pedir de novo (o app fechou antes
+ * de somar as moedas; o jogo não soma o mesmo pedido duas vezes), outro jogador não.
+ */
+async function appleCoins(uid, productId, token) {
+  const p = applePurchase(token);
+  const coins = applePackCoins(p, productId);
+  if (!coins) {
+    logger.warn("apple: pacote não vale", {
+      productId,
+      got: p.productId ?? null,
+      environment: p.environment ?? null,
+      revoked: !!p.revocationDate,
+    });
+    throw new HttpsError("failed-precondition", "compra");
+  }
+  const test = appleTest(p);
+  const { committed } = await getDatabase()
+    .ref(`coinPurchases/${appleKey(p)}`)
+    .transaction((current) => {
+      if (current) return current.uid === uid ? current : undefined;
+      return {
+        uid,
+        productId,
+        coins,
+        at: Date.now(),
+        store: "apple",
+        test,
+        country: p.storefront ?? null,
+      };
+    });
+  if (!committed) {
+    logger.warn("apple: compra de outro jogador", { productId });
+    throw new HttpsError("failed-precondition", "compra");
+  }
+  logger.info("apple: moedas entregues", { productId, coins, test });
+  return { coins };
+}
+
+/** Assinatura Plus da App Store. */
+async function applePremium(uid, productId, token) {
+  if (productId !== PLUS_ID)
+    throw new HttpsError("invalid-argument", "produto");
+  const p = applePurchase(token);
+  const plus = applePlus(p, Date.now());
+  if (!plus) {
+    logger.info("apple: plus sem direito", {
+      got: p.productId ?? null,
+      environment: p.environment ?? null,
+      revoked: !!p.revocationDate,
+    });
+    throw new HttpsError("failed-precondition", "expirada");
+  }
+  await getDatabase()
+    .ref(`premiumPurchases/${appleKey(p)}`)
+    .set({
+      uid,
+      productId,
+      plan: plus.plan,
+      until: plus.until,
+      at: Date.now(),
+      store: "apple",
+      test: appleTest(p),
+      country: p.storefront ?? null,
+    });
+  return { plusUntil: plus.until, plan: plus.plan };
+}
+
 /**
  * Pacote de moedas comprado: confere a compra na Google Play e devolve as moedas do pacote. Só
  * vale compra paga e ainda não consumida (o app consome depois de somar as moedas).
@@ -1244,6 +1333,7 @@ export const coinPurchase = onCall(async (request) => {
   const token = request.data?.token;
   const coins = PACK_COINS[productId];
   if (!coins) throw new HttpsError("invalid-argument", "produto");
+  if (request.data?.store === "apple") return appleCoins(uid, productId, token);
   if (typeof token !== "string" || !token || token.length > 4096)
     throw new HttpsError("invalid-argument", "token");
   const url = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
@@ -1493,6 +1583,8 @@ export const premiumPurchase = onCall(async (request) => {
   const token = request.data?.token;
   if (productId !== NO_ADS_ID && productId !== PLUS_ID)
     throw new HttpsError("invalid-argument", "produto");
+  if (request.data?.store === "apple")
+    return applePremium(uid, productId, token);
   if (typeof token !== "string" || !token || token.length > 4096)
     throw new HttpsError("invalid-argument", "token");
   const base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases`;

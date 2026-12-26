@@ -1,6 +1,7 @@
 /**
  * "Sem anúncios" e a assinatura WordQuest Plus pela Google Play (só no app Android com o código
- * nativo novo, 6.8 em diante: os apps antigos não têm `capabilities` e nada disso aparece).
+ * nativo novo, 6.8 em diante: os apps antigos não têm `capabilities` e nada disso aparece). No
+ * iPhone, a assinatura é da App Store e não há "Sem anúncios" (lá o jogo não mostra anúncios).
  *
  * Caminho de uma compra: a Play abre a tela de pagamento (plugin nativo `Billing`), a Function
  * `premiumPurchase` confere o pedido com a Google e devolve o direito, o jogo guarda o direito no
@@ -24,6 +25,7 @@ import { coinSource } from "./coinFlow";
 import { billingPlugin } from "./billingPlugin";
 import { firebaseApp } from "./firebaseApp";
 import { firebaseUid } from "./firebaseUser";
+import { isIos } from "./ios";
 import { track } from "./telemetry";
 
 /** Plano da assinatura como a Play mostra (preço na moeda do jogador). */
@@ -65,6 +67,8 @@ export interface PremiumDriver {
   acknowledge(token: string): Promise<void>;
   verify(productId: string, token: string): Promise<Verified | undefined>;
   manage(): Promise<void>;
+  /** iPhone: busca de novo as compras na conta Apple (só quando o jogador pede para restaurar). */
+  sync?(): Promise<void>;
 }
 
 interface BillingPlugin {
@@ -80,6 +84,7 @@ interface BillingPlugin {
   pending(): Promise<{ purchases: OwnedPurchase[] }>;
   acknowledge(o: { token: string }): Promise<void>;
   manage(o: { id: string }): Promise<void>;
+  sync(): Promise<void>;
 }
 const Billing = billingPlugin as BillingPlugin;
 
@@ -95,7 +100,10 @@ const nativeDriver: PremiumDriver = {
     }
   },
   products: async () => {
-    const r = await Billing.products({ ids: [NO_ADS_ID], subs: [PLUS_ID] });
+    const r = await Billing.products({
+      ids: isIos() ? [] : [NO_ADS_ID],
+      subs: [PLUS_ID],
+    });
     return {
       noAds: r.products?.find((p) => p.id === NO_ADS_ID)?.price,
       plans: (r.plans ?? []).filter((p) => p.id === PLUS_ID),
@@ -113,11 +121,15 @@ const nativeDriver: PremiumDriver = {
   verify: async (productId, token) => {
     await firebaseUid();
     const call = httpsCallable<
-      { productId: string; token: string },
+      { productId: string; token: string; store?: "apple" },
       { noAds?: boolean; plusUntil?: number; plan?: string | null }
     >(getFunctions(firebaseApp(), "us-central1"), "premiumPurchase");
     try {
-      const { data } = await call({ productId, token });
+      const { data } = await call({
+        productId,
+        token,
+        ...(isIos() && { store: "apple" as const }),
+      });
       if (data.noAds) return { noAds: true };
       if (data.plusUntil)
         return { plusUntil: data.plusUntil, plan: data.plan ?? undefined };
@@ -133,6 +145,9 @@ const nativeDriver: PremiumDriver = {
     }
   },
   manage: () => Billing.manage({ id: PLUS_ID }),
+  sync: async () => {
+    if (isIos()) await Billing.sync();
+  },
 };
 
 /**
@@ -351,12 +366,18 @@ let restored = false;
  * tinha o Plus e a Play não lista mais a assinatura perde a folga de renovação (o Plus acaba no fim
  * do período pago). "Sem anúncios" comprado em outro aparelho volta aqui.
  */
-export async function restorePremium(manual = false): Promise<boolean> {
+export async function restorePremium(
+  manual = false,
+  /** Buscar de novo na conta Apple (pode pedir a senha): só quando o jogador tocou em Restaurar. */
+  sync = manual,
+): Promise<boolean> {
   const d = current();
   if (!d || (restored && !manual)) return false;
   restored = true;
   try {
     if (!(await d.supported())) return false;
+    // Sem a senha da conta Apple (ou sem rede), confere com o que o aparelho já sabe.
+    if (sync) await d.sync?.().catch(() => {});
     const owned = await d.owned();
     let any = false;
     for (const p of owned) if (await deliver(d, p)) any = true;
@@ -380,5 +401,7 @@ export async function restorePremium(manual = false): Promise<boolean> {
 /** Abre a página da assinatura na Play. */
 export function managePlus() {
   track("plus_manage");
-  void current()?.manage();
+  void current()
+    ?.manage()
+    .catch(() => {});
 }

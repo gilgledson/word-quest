@@ -11,6 +11,7 @@ import { AnimatePresence } from "motion/react";
 import { BottomSheet } from "../components/BottomSheet";
 import { today } from "../data/catalog";
 import { rewardOf } from "../game/loginReward";
+import { REWARDED } from "../game/rewarded";
 import {
   isPlus,
   parsePeriod,
@@ -32,7 +33,9 @@ import {
   usePremium,
   type PlanOffer,
 } from "../services/premium";
+import { SITE_URL } from "../game/dailyShare";
 import { interstitialEnabled } from "../services/adsConfig";
+import { APPLE_TERMS_URL, hasVideos, isIos } from "../services/ios";
 import { playDays } from "../services/review";
 import { playSfx } from "../services/sound";
 import { usePlayer } from "../stores/player";
@@ -88,7 +91,7 @@ export function PremiumShopCard() {
     <button
       type="button"
       className={`plus-card${plus ? " active" : ""}`}
-      aria-label={`${t.shopTitle}: ${t.shopSub}`}
+      aria-label={`${t.shopTitle}: ${isIos() ? t.shopSubIos : t.shopSub}`}
       onClick={() => openPremium("loja")}
     >
       <span className="plus-tag">
@@ -96,7 +99,11 @@ export function PremiumShopCard() {
         {t.newTag}
       </span>
       {/* Banner inteiro desenhado no ChatGPT, com o texto já na arte (um por idioma). */}
-      <Art name={`banner-${artLang()}`} className="plus-card-banner" />
+      {/* iPhone: a do topo da tela, porque a do banner fala em "sem anúncios". */}
+      <Art
+        name={`${isIos() ? "topo" : "banner"}-${artLang()}`}
+        className="plus-card-banner"
+      />
       <span className="plus-card-cta">
         {plus
           ? t.shopActive
@@ -178,10 +185,14 @@ export function PremiumHost() {
                   i === 0 && !interstitialEnabled() ? null : (
                     <li key={b}>
                       <Art
-                        name={BENEFIT_ICONS[i]}
+                        name={
+                          i === 1 && !hasVideos() ? "moedas" : BENEFIT_ICONS[i]
+                        }
                         className="plus-benefit-art"
                       />
-                      {b}
+                      {i === 1 && !hasVideos()
+                        ? t.benefitGift(REWARDED.coins * REWARDED.maxPerDay)
+                        : b}
                     </li>
                   ),
                 )}
@@ -212,7 +223,8 @@ export function PremiumHost() {
                 </div>
               ) : (
                 <>
-                  {trialAny && (
+                  {/* iPhone: a Apple exige o preço com mais destaque que o teste grátis (regra 3.1.2). */}
+                  {trialAny && !isIos() && (
                     <div className="plus-trial-hero" role="note">
                       <Art name="presente" className="plus-trial-art" />
                       <span>
@@ -253,7 +265,18 @@ export function PremiumHost() {
                             {id === "anual" ? t.yearly : t.monthly}
                           </strong>
                           {/* Com teste grátis, o grátis vem primeiro e o preço depois, menor. */}
-                          {o.trial && periodText(o.trialPeriod) ? (
+                          {isIos() ? (
+                            <>
+                              <span className="plus-plan-price plus-plan-main">
+                                {t.perPeriod(o.price, unitOf(o))}
+                              </span>
+                              {o.trial && periodText(o.trialPeriod) && (
+                                <small>
+                                  {t.trialPlan(periodText(o.trialPeriod)!)}
+                                </small>
+                              )}
+                            </>
+                          ) : o.trial && periodText(o.trialPeriod) ? (
                             <>
                               <span className="plus-plan-price plus-plan-free">
                                 {t.trialPlan(periodText(o.trialPeriod)!)}
@@ -286,8 +309,12 @@ export function PremiumHost() {
                             ? t.start(trial)
                             : t.subscribe}
                       </button>
-                      <p className="plus-terms">
-                        {t.terms(trial, offer.price, unitOf(offer))}
+                      <p className={`plus-terms${isIos() ? " clear" : ""}`}>
+                        {(isIos() ? t.termsIos : t.terms)(
+                          trial,
+                          offer.price,
+                          unitOf(offer),
+                        )}
                       </p>
                     </>
                   )}
@@ -322,13 +349,33 @@ export function PremiumHost() {
                   disabled={!!busy}
                   onClick={async () => {
                     const any = await restorePremium(true);
-                    setNote(any ? t.restored : t.nothingToRestore);
+                    setNote(
+                      any
+                        ? t.restored
+                        : isIos()
+                          ? t.nothingToRestoreIos
+                          : t.nothingToRestore,
+                    );
                   }}
                 >
                   {t.restore}
                 </button>
-                <span>{t.paidBy}</span>
+                <span>{isIos() ? t.paidByIos : t.paidBy}</span>
               </p>
+              {isIos() && (
+                <p className="plus-links">
+                  <a
+                    href={`${SITE_URL}/privacidade/`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {t.privacy}
+                  </a>
+                  <a href={APPLE_TERMS_URL} target="_blank" rel="noreferrer">
+                    {t.termsOfUse}
+                  </a>
+                </p>
+              )}
               {note && (
                 <p className="plus-note" role="status">
                   {note}

@@ -1220,6 +1220,7 @@ export const coinPacksT = texts({
     buyLabel: (coins: number, price: string) =>
       `Comprar ${coins.toLocaleString("pt-BR")} moedas por ${price}`,
     paidBy: "Pagamento seguro pela Google Play.",
+    paidByIos: "Pagamento seguro pela App Store.",
     toShop: "Ver a loja",
     offerHide: "Dispensar a oferta por hoje",
     endsIn: (time: string) => `Termina em ${time}`,
@@ -1246,6 +1247,7 @@ export const coinPacksT = texts({
     buyLabel: (coins: number, price: string) =>
       `Buy ${coins.toLocaleString("en-US")} coins for ${price}`,
     paidBy: "Secure payment through Google Play.",
+    paidByIos: "Secure payment through the App Store.",
     toShop: "Go to the shop",
     offerHide: "Hide the offer for today",
     endsIn: (time: string) => `Ends in ${time}`,
@@ -1272,6 +1274,7 @@ export const coinPacksT = texts({
     buyLabel: (coins: number, price: string) =>
       `Comprar ${coins.toLocaleString("es")} monedas por ${price}`,
     paidBy: "Pago seguro con Google Play.",
+    paidByIos: "Pago seguro con App Store.",
     toShop: "Ver la tienda",
     offerHide: "Ocultar la oferta por hoy",
     endsIn: (time: string) => `Termina en ${time}`,
@@ -1298,6 +1301,7 @@ export const coinPacksT = texts({
     buyLabel: (coins: number, price: string) =>
       `Acheter ${coins.toLocaleString("fr-FR")} pièces pour ${price}`,
     paidBy: "Paiement sécurisé par Google Play.",
+    paidByIos: "Paiement sécurisé par l'App Store.",
     toShop: "Voir la boutique",
     offerHide: "Masquer l'offre pour aujourd'hui",
     endsIn: (time: string) => `Se termine dans ${time}`,
@@ -1767,6 +1771,15 @@ export const rewardedT = texts({
     simWait: (s: number) => `A recompensa chega em ${s} s…`,
     simDone: "Recompensa garantida! Pode fechar.",
     simClose: "Fechar vídeo",
+    // Plus no iPhone: as mesmas moedas, sem vídeo nenhum (lá o jogo não tem vídeos).
+    giftLeft: (left: number) =>
+      `Presente do Plus · ${left === 1 ? "resta 1 hoje" : `restam ${left} hoje`}`,
+    giftTake: "Pegar",
+    giftDouble: "Dobrar moedas",
+    giftDoubleLabel: (coins: number) => `Dobrar as moedas: mais ${coins}`,
+    giftEarned: (coins: number) => `+${coins} moedas!`,
+    giftHints: (n: number) => `Pegar ${n} dicas (Plus)`,
+    giftHintsAfter: "A primeira entra na hora.",
   },
   en: {
     cardTitle: "Free coins",
@@ -1786,6 +1799,13 @@ export const rewardedT = texts({
     simWait: (s: number) => `Reward in ${s} s…`,
     simDone: "Reward earned! You can close it.",
     simClose: "Close video",
+    giftLeft: (left: number) => `Plus gift · ${left} left today`,
+    giftTake: "Take",
+    giftDouble: "Double your coins",
+    giftDoubleLabel: (coins: number) => `Double your coins: ${coins} more`,
+    giftEarned: (coins: number) => `+${coins} coins!`,
+    giftHints: (n: number) => `Take ${n} hints (Plus)`,
+    giftHintsAfter: "The first one is used right away.",
   },
   es: {
     cardTitle: "Monedas gratis",
@@ -1806,6 +1826,14 @@ export const rewardedT = texts({
     simWait: (s: number) => `La recompensa llega en ${s} s…`,
     simDone: "¡Recompensa asegurada! Ya puedes cerrarlo.",
     simClose: "Cerrar video",
+    giftLeft: (left: number) =>
+      `Regalo de Plus · ${left === 1 ? "queda 1 hoy" : `quedan ${left} hoy`}`,
+    giftTake: "Tomar",
+    giftDouble: "Duplicar monedas",
+    giftDoubleLabel: (coins: number) => `Duplicar tus monedas: ${coins} más`,
+    giftEarned: (coins: number) => `¡+${coins} monedas!`,
+    giftHints: (n: number) => `Tomar ${n} pistas (Plus)`,
+    giftHintsAfter: "La primera se usa al instante.",
   },
   fr: {
     cardTitle: "Pièces gratuites",
@@ -1826,6 +1854,15 @@ export const rewardedT = texts({
     simWait: (s: number) => `La récompense arrive dans ${s} s…`,
     simDone: "Récompense acquise\u00a0! Tu peux fermer.",
     simClose: "Fermer la vidéo",
+    giftLeft: (left: number) =>
+      `Cadeau du Plus · ${left < 2 ? `reste ${left} aujourd'hui` : `restent ${left} aujourd'hui`}`,
+    giftTake: "Prendre",
+    giftDouble: "Doubler les pièces",
+    giftDoubleLabel: (coins: number) =>
+      `Doubler tes pièces\u00a0: ${coins} de plus`,
+    giftEarned: (coins: number) => `+${coins} pièces\u00a0!`,
+    giftHints: (n: number) => `Prendre ${n} indices (Plus)`,
+    giftHintsAfter: "Le premier est utilisé tout de suite.",
   },
 });
 
@@ -2338,6 +2375,15 @@ export const premiumT = texts({
     dailyDouble: "Plus: recompensa em dobro",
     take: (n: number) => `Pegar ${n} moedas (Plus)`,
     paidBy: "Pagamento seguro pela Google Play.",
+    // iPhone: sem vídeos, sem anúncios e com a App Store no lugar da Play.
+    shopSubIos: "Mais moedas todo dia e dica grátis",
+    benefitGift: (n: number) => `Até ${n} moedas de presente por dia`,
+    termsIos: (trial: string | undefined, price: string, unit: string) =>
+      `${trial ? `Grátis por ${trial}, depois ` : ""}${price} por ${unit}, na sua conta Apple. Renova sozinho; cancele até 24 horas antes da renovação, nos Ajustes do iPhone.`,
+    nothingToRestoreIos: "Nenhuma compra encontrada nesta conta Apple.",
+    paidByIos: "Pagamento seguro pela App Store.",
+    privacy: "Privacidade",
+    termsOfUse: "Termos de uso",
   },
   en: {
     title: "WordQuest Plus",
@@ -2395,6 +2441,14 @@ export const premiumT = texts({
     dailyDouble: "Plus: double reward",
     take: (n: number) => `Take ${n} coins (Plus)`,
     paidBy: "Secure payment through Google Play.",
+    shopSubIos: "More coins every day and a free hint",
+    benefitGift: (n: number) => `Up to ${n} gift coins a day`,
+    termsIos: (trial: string | undefined, price: string, unit: string) =>
+      `${trial ? `Free for ${trial}, then ` : ""}${price} per ${unit}, charged to your Apple Account. Renews automatically; cancel at least 24 hours before it renews, in iPhone Settings.`,
+    nothingToRestoreIos: "No purchases found on this Apple Account.",
+    paidByIos: "Secure payment through the App Store.",
+    privacy: "Privacy",
+    termsOfUse: "Terms of use",
   },
   es: {
     title: "WordQuest Plus",
@@ -2452,6 +2506,14 @@ export const premiumT = texts({
     dailyDouble: "Plus: recompensa doble",
     take: (n: number) => `Tomar ${n} monedas (Plus)`,
     paidBy: "Pago seguro con Google Play.",
+    shopSubIos: "Más monedas cada día y ayuda gratis",
+    benefitGift: (n: number) => `Hasta ${n} monedas de regalo al día`,
+    termsIos: (trial: string | undefined, price: string, unit: string) =>
+      `${trial ? `Gratis por ${trial}, luego ` : ""}${price} por ${unit}, en tu cuenta de Apple. Se renueva solo; cancela al menos 24 horas antes de la renovación, en Configuración del iPhone.`,
+    nothingToRestoreIos: "No hay compras en esta cuenta de Apple.",
+    paidByIos: "Pago seguro con App Store.",
+    privacy: "Privacidad",
+    termsOfUse: "Términos de uso",
   },
   fr: {
     title: "WordQuest Plus",
@@ -2510,6 +2572,14 @@ export const premiumT = texts({
     dailyDouble: "Plus\u00a0: récompense doublée",
     take: (n: number) => `Prendre ${n} pièces (Plus)`,
     paidBy: "Paiement sécurisé par Google Play.",
+    shopSubIos: "Plus de pièces chaque jour et un indice gratuit",
+    benefitGift: (n: number) => `Jusqu'à ${n} pièces offertes par jour`,
+    termsIos: (trial: string | undefined, price: string, unit: string) =>
+      `${trial ? `Gratuit pendant ${trial}, puis ` : ""}${price} par ${unit}, sur ton compte Apple. Renouvellement automatique\u00a0; annule au moins 24 heures avant, dans les Réglages de l'iPhone.`,
+    nothingToRestoreIos: "Aucun achat trouvé sur ce compte Apple.",
+    paidByIos: "Paiement sécurisé par l'App Store.",
+    privacy: "Confidentialité",
+    termsOfUse: "Conditions d'utilisation",
   },
 });
 

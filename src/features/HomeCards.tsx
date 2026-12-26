@@ -24,6 +24,7 @@ import {
   useRewarded,
   type AdOutcome,
 } from "../services/rewardedAds";
+import { hasVideos } from "../services/ios";
 import { playSfx } from "../services/sound";
 import { usePlayer } from "../stores/player";
 import { homeT as t, rewardedT } from "../i18n/screens";
@@ -395,7 +396,7 @@ export function HomeVideo() {
             <>
               <img
                 className="home-video-fab-art"
-                src="/art/loja/video-moedas.webp"
+                src={`/art/loja/${hasVideos() ? "video-moedas" : "moedas"}.webp`}
                 alt=""
                 aria-hidden="true"
                 draggable={false}
@@ -430,7 +431,7 @@ export function HomeVideo() {
         {/* Arte gerada no ChatGPT (claquete com moedas; public/art/loja). */}
         <img
           className="home-video-art"
-          src="/art/loja/video-moedas.webp"
+          src={`/art/loja/${hasVideos() ? "video-moedas" : "moedas"}.webp`}
           alt=""
           aria-hidden="true"
           draggable={false}
@@ -438,14 +439,15 @@ export function HomeVideo() {
         <span className="home-card-text">
           <strong>{t.videoTitle}</strong>
           <small role={fits ? "status" : undefined}>
-            {(fits && note) || t.videoSub}
+            {(fits && note) ||
+              (hasVideos() ? t.videoSub : rewardedT.giftLeft(left))}
           </small>
         </span>
         {fits && offered ? (
           <RewardedButton
             place="home"
             coins={REWARDED.coins}
-            label={t.videoWatch}
+            label={hasVideos() ? t.videoWatch : rewardedT.giftTake}
             busyLabel="…"
             ariaLabel={rewardedT.watch(REWARDED.coins)}
             className="home-video-watch"
@@ -456,7 +458,7 @@ export function HomeVideo() {
           // Só para medir o banner com o tamanho de verdade (o botão aparece quando ele cabe).
           <span className="home-video-watch" aria-hidden="true">
             <Play size={20} fill="currentColor" aria-hidden="true" />
-            {t.videoWatch}
+            {hasVideos() ? t.videoWatch : rewardedT.giftTake}
           </span>
         )}
       </section>
