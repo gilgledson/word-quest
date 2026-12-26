@@ -141,7 +141,7 @@ import { TEMA_IA_SIZES, type TemaIASize } from "../game/temaIA";
 import { temaIAT } from "../i18n/temaIA";
 import { Choices } from "./Choices";
 import { onlineText as T } from "../i18n/online";
-import { lang } from "../i18n";
+import { serverLang } from "../i18n";
 import {
   MATCH_BOARD,
   MATCH_RULES,
@@ -254,7 +254,7 @@ export function OnlineLobby() {
       if (
         room &&
         !member &&
-        (rules.bet || rules.turnSeconds || roomLang(room) !== lang())
+        (rules.bet || rules.turnSeconds || roomLang(room) !== serverLang())
       ) {
         setPreview(room);
         return;
@@ -597,7 +597,7 @@ function RulesSummary({
           </b>
         </li>
       )}
-      {clues !== lang() && (
+      {clues !== serverLang() && (
         <li>
           {T.langLabel} <b>{T.langName[clues]}</b>
         </li>
@@ -641,7 +641,7 @@ function RulesPreview({
     <div className="online-preview">
       <h2 {...CLARITY_MASK}>{T.matchOf(room.host.name)}</h2>
       <RulesSummary room={room} />
-      {roomLang(room) !== lang() && (
+      {roomLang(room) !== serverLang() && (
         <p className="online-hint">{T.otherLang(T.langName[roomLang(room)])}</p>
       )}
       {bet > 0 && (
@@ -723,7 +723,7 @@ export function OnlineSetup() {
     let alive = true;
     void loadProfile(inviteUid)
       .then((p) => {
-        if (alive && p?.lang && p.lang !== lang()) setOtherLang(p.lang);
+        if (alive && p?.lang && p.lang !== serverLang()) setOtherLang(p.lang);
       })
       .catch(() => {});
     return () => {
@@ -762,7 +762,7 @@ export function OnlineSetup() {
           puzzleId: puzzle.id,
           grid: puzzle,
           ...(temaIA ? { themeName: temaIA.nome } : {}),
-          lang: lang(),
+          lang: serverLang(),
           host: seatOf(uid, player),
           status: "waiting",
           rev: 0,
@@ -1367,7 +1367,7 @@ function LiveMatch({ code }: { code: string }) {
 
   return (
     <>
-      {roomLang(room) !== lang() && (
+      {roomLang(room) !== serverLang() && (
         <div className="online-banner" role="note">
           <span>{T.otherLang(T.langName[roomLang(room)])}</span>
         </div>
@@ -1498,7 +1498,7 @@ export function OnlineSearch() {
     /** Sala aberta por esta procura e ainda sem ninguém (é apagada se a procura parar). */
     let mine: string | undefined;
     let backend: OnlineBackend | undefined;
-    const clang = lang();
+    const clang = serverLang();
     const started = Date.now();
     const waited = () => Math.round((Date.now() - started) / 1000);
     const stop = () => {
@@ -1976,7 +1976,7 @@ function BotMatch({ code, room }: { code: string; room: BotRoom }) {
     );
   return (
     <>
-      {room.lang !== lang() && (
+      {room.lang !== serverLang() && (
         <div className="online-banner" role="note">
           <span>{T.otherLang(T.langName[room.lang])}</span>
         </div>

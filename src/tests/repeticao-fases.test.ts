@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import pt from "../data/levels.json";
 import es from "../data/es/levels.json";
 import en from "../data/en/levels.json";
+import fr from "../data/fr/levels.json";
 
 /**
  * Repetição de palavras na Aventura (as 50 fases de cada idioma). Mesma regra do gerador
@@ -26,6 +27,7 @@ describe.each([
   ["pt", pt],
   ["es", es],
   ["en", en],
+  ["fr", fr],
 ] as [string, Level[]][])(
   "repetição de palavras na Aventura (%s)",
   (_, levels) => {

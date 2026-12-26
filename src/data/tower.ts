@@ -19,9 +19,11 @@ export function loadTowerStock(l: Lang) {
   loading = (
     l === "es"
       ? import("./es/tower.json")
-      : l === "en"
-        ? import("./en/tower.json")
-        : import("./tower.json")
+      : l === "fr"
+        ? import("./fr/tower.json")
+        : l === "en"
+          ? import("./en/tower.json")
+          : import("./tower.json")
   )
     .then((m) => {
       const stock = m.default as TowerStock;

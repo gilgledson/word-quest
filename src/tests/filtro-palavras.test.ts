@@ -14,7 +14,7 @@ type Filter = {
   badTerms: (t: string) => string[];
   problems: (e: Word) => string[];
 };
-const LANGS = ["pt", "en", "es"] as const;
+const LANGS = ["pt", "en", "es", "fr"] as const;
 const dir = (lang: string) => (lang === "pt" ? "src/data" : `src/data/${lang}`);
 const read = (file: string) =>
   fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : undefined;

@@ -21,7 +21,7 @@ import { track } from "../../services/telemetry";
 import { bookCatalog, loadBookCatalog } from "../../game/bookCatalog";
 import { usePlayer } from "../../stores/player";
 import { bookEnabled } from "../../services/featureFlags";
-import { lang, type Lang } from "../../i18n";
+import { type Lang, contentLang } from "../../i18n";
 import { bookT as t } from "../../i18n/book";
 import "../../app/styles/book-entry.css";
 
@@ -29,7 +29,7 @@ import "../../app/styles/book-entry.css";
 const BOOK_ICON = "/art/livro/icone.webp";
 
 /** Catálogo do idioma atual: o que já está em memória ou carregado sob demanda. */
-export function useBookCatalog(l: Lang = lang()) {
+export function useBookCatalog(l: Lang = contentLang()) {
   const [cat, setCat] = useState<BookCatalog | undefined>(() => bookCatalog(l));
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -50,7 +50,7 @@ export function useBookCatalog(l: Lang = lang()) {
 /** Recompensas a resgatar no idioma atual (e o presente de boas-vindas). */
 export function usePending() {
   const book = usePlayer((s) => s.player.book);
-  const l = lang();
+  const l = contentLang();
   return useMemo(
     () =>
       claimableRewards(book).filter(

@@ -246,7 +246,7 @@ export default defineConfig(({ mode }) => ({
         server.middlewares.use("/dict/", async (req, res, next) => {
           const { readFile } = await import("node:fs/promises");
           const name = (req.url ?? "").split("?")[0].replace(/^\/+/, "");
-          if (!/^(pt|es|en)\/[\w.-]+$/.test(name)) return next();
+          if (!/^(pt|es|en|fr)\/[\w.-]+$/.test(name)) return next();
           try {
             const body = await readFile(`content/hosting/dict/${name}`);
             res.setHeader(

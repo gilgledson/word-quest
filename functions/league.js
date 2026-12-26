@@ -148,7 +148,7 @@ export function closeGroup(tier, rows) {
 }
 
 /** Idiomas do jogo: cada um tem os seus grupos (as pistas e o duelo são no idioma do jogador). */
-export const LEAGUE_LANGS = ["pt", "en", "es"];
+export const LEAGUE_LANGS = ["pt", "en", "es", "fr"];
 /** Idioma válido (um desconhecido vira português). */
 export const leagueLangOf = (lang) =>
   LEAGUE_LANGS.includes(lang) ? lang : "pt";

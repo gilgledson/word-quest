@@ -53,3 +53,5 @@ dist-y8/
 wordquest-y8.zip
 dist-minijuegos/
 wordquest-minijuegos.zip
+# Lista derivada do Grammalecte (MPL 2.0): scripts/build-dictionary.mjs --lang fr
+scripts/data/fr/dictionary.txt

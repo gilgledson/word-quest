@@ -4,6 +4,10 @@ import { texts } from ".";
 const pl = (n: number, one: string, many: string) =>
   `${n} ${n === 1 ? one : many}`;
 
+/** Francês: 0 e 1 são singular. */
+const plFr = (n: number, one: string, many: string) =>
+  `${n} ${n < 2 ? one : many}`;
+
 export const BT = texts({
   pt: {
     mode: "Construtor de Palavras",
@@ -565,5 +569,201 @@ export const BT = texts({
     challengeSend: (n: string) => `Desafiar a ${n}`,
     rivalOutdated:
       "Tu amigo aún no tiene el Constructor de Palabras. Pídele que actualice la app.",
+  },
+  fr: {
+    mode: "Bâtisseur de Mots",
+    modeShort: "Bâtisseur",
+    newTag: "NOUVEAU",
+    promoHome: "Forme et croise des mots",
+    promoCasual: "Nouveau mode pour former des mots",
+    promoTry: "Essayer",
+    promoOpen: "Ouvrir",
+    classic: "Mots croisés",
+    classicShort: "Mots croisés",
+    modeBadge: "BÂTISSEUR",
+    classicBadge: "MOTS CROISÉS",
+    bagLabel: (left: number, total: number) =>
+      `Sac de lettres\u00a0: ${left} sur ${total}`,
+    bagLeft: (n: number) =>
+      n < 2
+        ? `Il reste ${n} lettre dans le sac`
+        : `Il reste ${n} lettres dans le sac`,
+    bagLast: (n: number) =>
+      n < 2 ? `Dernière lettre\u00a0!` : `${n} dernières lettres\u00a0!`,
+    bagEmpty: "Sac vide",
+    finalPhaseLine: "Phase finale — utilise tes dernières lettres",
+    finalTitle: "PHASE FINALE\u00a0!",
+    finalText:
+      "Le sac de lettres est vide. Utilise tes dernières lettres\u00a0!",
+    yourTurn: "À toi de jouer",
+    rivalTurn: (name: string) => `Au tour de ${name}`,
+    rivalThinking: (name: string) => `${name} réfléchit…`,
+    soloTurn: "Marque le plus de points avant la fin des lettres",
+    placeHint: "Fais glisser les lettres ou touche une lettre puis une case.",
+    validWord: "Mot valide",
+    validWords: "Mots valides",
+    points: (n: number) => `+${n} ${n < 2 ? "point" : "points"}`,
+    fullRack: (n: number) => `Main complète\u00a0! +${n}`,
+    combo: (words: number, n: number) => `Combo de ${words} mots\u00a0! +${n}`,
+    comboShort: (n: number) => `combo +${n}`,
+    invalid: "Mot non valide",
+    invalidMany: (w: string) => `N'existe pas\u00a0: ${w}`,
+    checkLetters: "Vérifie les lettres posées.",
+    errors: {
+      not_aligned:
+        "Les nouvelles lettres doivent être sur la même ligne ou colonne.",
+      gap: "Ne laisse pas de cases vides entre les lettres du coup.",
+      disconnected:
+        "Relie le mot à une lettre du plateau (au-dessus, en dessous ou à côté).",
+      no_word: "Forme un mot d'au moins 2 lettres.",
+      invalid_word: "Vérifie les lettres posées.",
+      occupied: "Cette case a déjà une lettre.",
+      not_your_turn: "Attends ton tour.",
+      finished: "La partie est terminée.",
+      empty: "Pose au moins une lettre.",
+      not_in_rack: "Cette lettre n'est pas à toi.",
+      duplicate_tile: "Cette lettre est déjà sur le plateau.",
+      out_of_board: "Hors du plateau.",
+      bag_too_small: "Pas assez de lettres dans le sac pour échanger.",
+      bad_exchange: "Choisis les lettres à échanger.",
+    } as Record<string, string>,
+    confirm: "Valider",
+    exchange: "Échanger",
+    pass: "Passer",
+    hint: "Indice",
+    hintFree: "gratuit",
+    hintLabel: (cost: number) =>
+      cost
+        ? `Indice\u00a0: ${cost} ${cost < 2 ? "pièce" : "pièces"}`
+        : "Indice gratuit",
+    hintSearching: "Recherche d'un mot…",
+    hintFound: (words: string, score: number) =>
+      `Et si tu jouais ${words}\u00a0? +${score} ${score < 2 ? "point" : "points"}. Touche Valider.`,
+    hintNoCoins: (cost: number) =>
+      `L'indice coûte ${cost} ${cost < 2 ? "pièce" : "pièces"}.`,
+    hintUnknown: "Pas eu le temps de trouver un mot. Réessaie.",
+    hintLimit: "Plus d'indices pour cette partie.",
+    noMovesExchange:
+      "Aucun mot ne rentre avec tes lettres pour l'instant. Échange des lettres ou passe ton tour.",
+    noMovesPass: "Aucun mot ne rentre avec tes lettres. Passe ton tour.",
+    resign: "Abandonner",
+    resignAsk: "Abandonner la partie\u00a0? Ton adversaire gagne.",
+    passAsk: "Passer ton tour sans jouer\u00a0?",
+    exchangeTitle: "Échanger des lettres",
+    exchangeText:
+      "Choisis les lettres qui retournent dans le sac. Échanger te coûte ton tour.",
+    exchangeN: (n: number) =>
+      n ? `Échanger ${plFr(n, "lettre", "lettres")}` : "Choisis les lettres",
+    exchangeNoBag: (n: number) =>
+      n
+        ? `Il ne reste que ${plFr(n, "lettre", "lettres")} dans le sac\u00a0: échanges-en ${n} au maximum.`
+        : "Le sac est vide\u00a0: impossible d'échanger.",
+    cancel: "Annuler",
+    rack: "Tes lettres",
+    cell: (r: number, c: number, what: string) =>
+      `Ligne ${r}, colonne ${c}\u00a0: ${what}`,
+    empty: "vide",
+    pieceMine: "à toi",
+    pieceRival: "du rival",
+    premium: {
+      "2L": "lettre compte 2×",
+      "3L": "lettre compte 3×",
+      "2P": "mot compte 2×",
+      "3P": "mot compte 3×",
+    } as Record<string, string>,
+    zoomIn: "Zoomer sur le plateau",
+    zoomOut: "Voir tout le plateau",
+    lastMove: (name: string, words: string, n: number) =>
+      `${name}\u00a0: ${words} +${n}`,
+    lastPass: (name: string) => `${name} a passé son tour`,
+    lastExchange: (name: string, n: number) =>
+      `${name} a échangé ${plFr(n, "lettre", "lettres")}`,
+    endBag: "Il n'y a plus de lettres\u00a0!",
+    endScoreless: "Aucun nouveau coup n'a été joué.",
+    endFull: "Plateau complet\u00a0!",
+    endBlocked: "Il n'y a plus de place pour de nouveaux mots\u00a0!",
+    endNoMoves: "Plus aucun mot possible avec les lettres qui restent\u00a0!",
+    endResign: "Abandon",
+    endTimeout: "Temps écoulé",
+    wordsMade: "Mots",
+    longest: "Mot le plus long",
+    bestWord: "Mot le plus payant",
+    soloDone: (n: number) =>
+      `Tu as marqué ${plFr(n, "point", "points")}\u00a0!`,
+    soloRecord: "Nouveau record\u00a0!",
+    soloBest: (n: number) => `Record\u00a0: ${n}`,
+    dictLoading: "Préparation du dictionnaire…",
+    dictProgress: (p: number) =>
+      `Téléchargement du dictionnaire\u00a0: ${p}\u00a0%`,
+    dictError: "Impossible de télécharger le dictionnaire.",
+    dictOffline:
+      "Pas d'internet. Connecte-toi une fois pour télécharger le dictionnaire.",
+    dictCorrupt: "Le fichier du dictionnaire est arrivé abîmé.",
+    retry: "Réessayer",
+    casualTitle: "Bâtisseur de Mots",
+    casualText: "Crée des mots, relie des lettres et marque plus de points.",
+    casualPlay: "Jouer au Bâtisseur",
+    setupTitle: "Partie du Bâtisseur",
+    vsBot: "Contre un rival",
+    solo: "S'entraîner en solo",
+    boardSize: "Plateau",
+    tiles: "Lettres",
+    difficulty: "Difficulté",
+    timer: "Chrono de 60 s",
+    start: "Commencer",
+    tutorialAgain: "Revoir le tutoriel",
+    levels: {
+      iniciante: "Débutant",
+      facil: "Facile",
+      intermediario: "Intermédiaire",
+      dificil: "Difficile",
+      especialista: "Expert",
+    } as Record<string, string>,
+    presets: {
+      rapida: "Rapide",
+      normal: "Normale",
+      avancada: "Avancée",
+      facil: "Facile",
+      tutorial: "Tutoriel",
+    } as Record<string, string>,
+    presetTiles: (n: number) => plFr(n, "lettre", "lettres"),
+    tut1: "Utilise tes lettres pour créer un mot.",
+    tut1b: (w: string) => `Forme ${w} avec le A du centre.`,
+    tut2: "Relie tes mots aux lettres du plateau.",
+    tut3: "Utilise les cases spéciales pour gagner plus de points.",
+    tut4: "Les lettres sont limitées. Profite de chaque coup\u00a0!",
+    tut5: "Quand il n'y a plus de lettres, celui qui a le plus de points gagne\u00a0!",
+    tutNext: "Continuer",
+    tutSkip: "Passer le tutoriel",
+    coachIntroTitle: (l: string) => `Voici le ${l} du centre`,
+    coachIntroBefore:
+      "Chaque mot doit toucher une lettre du plateau. Utilise ce A pour former ",
+    coachRivalTitle: "Utilise les lettres du rival",
+    coachRivalBefore: (l: string) =>
+      `Tes mots peuvent aussi utiliser ses lettres. Pars de ce ${l} et forme `,
+    coachTapBefore: "Touche une lettre puis la case indiquée pour former ",
+    coachEnd: ".",
+    coachSpecialTitle: "Utilise les cases spéciales\u00a0!",
+    coachSpecialAfter: ". Le 2L double la lettre et le 2P double le mot.",
+    tipRival: "Tour du rival\u00a0: les lettres violettes sont à lui",
+    tipLimited: "Les lettres sont limitées. Profite de chaque coup\u00a0!",
+    tipGotIt: "Compris",
+    tipSkip: "Passer",
+    stage: (n: number, of: number) => `Niveau ${n} sur ${of}`,
+    stageTitle: (world: string, n: number) => `${world} · Bâtisseur ${n}`,
+    chooseMode: "Choisis le mode de jeu",
+    classicText: "Résous les définitions et complète le plateau.",
+    classicPlay: "Jouer en classique",
+    builderText:
+      "Crée des mots, relie des lettres et marque plus de points que ton rival.",
+    builderPlay: "Jouer au Bâtisseur",
+    cardIntro:
+      "Une nouvelle façon de jouer\u00a0: forme des mots avec tes lettres et croise-les avec ceux du plateau.",
+    cardTry: "Essayer",
+    cardPill: (n: string) => `BÂTISSEUR · MONDE ${n}`,
+    matchType: "Type de partie",
+    challengeSend: (n: string) => `Défier ${n}`,
+    rivalOutdated:
+      "Ton ami n'a pas encore le Bâtisseur de Mots. Demande-lui de mettre l'appli à jour.",
   },
 });

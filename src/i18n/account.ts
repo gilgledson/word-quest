@@ -197,4 +197,70 @@ export const accountT = texts<typeof pt>({
     inAppBrowser:
       "Para entrar con Google, abre el juego en tu navegador (Chrome o Safari).",
   },
+  fr: {
+    title: "Compte associé",
+    intro:
+      "Sauvegarde ta progression et poursuis ton aventure sur n'importe quel appareil.",
+    link: "Associer un compte Google",
+    continueGoogle: "Continuer avec Google",
+    continueGuest: "Continuer en tant qu'invité",
+    welcomeTitle: "Bienvenue dans WordQuest\u00a0!",
+    guest: "Tu joues en tant qu'invité.",
+    googleAs: (who: string) => `Compte Google\u00a0: ${who}`,
+    googleLinked: "Compte Google associé.",
+    playGames: (on: boolean): string =>
+      on ? "Google Play Games connecté." : "Google Play Games non connecté.",
+    playConflict:
+      "Le Google Play Games de ce téléphone est sur un autre profil. Ta progression Play Games n'est pas mélangée avec ce compte.",
+    limits:
+      "Ton compte garde les niveaux, le Grand Livre, les succès, la ligue, les amis et les duels. Les pièces et les objets restent encore sur chaque appareil — bientôt, ils suivront aussi.",
+    sync: {
+      off: "",
+      idle: "",
+      syncing: "Sauvegarde dans le cloud…",
+      ok: "Progression sauvegardée dans le cloud.",
+      offline:
+        "Pas de connexion. Ta progression est conservée et sera envoyée au retour du réseau.",
+      error: "Sauvegarde impossible pour l'instant. Nous réessaierons.",
+    },
+    notice: {
+      linked: "C'est fait\u00a0! Ton compte Google est associé.",
+      switched: "Compte changé.",
+      cancelled: "Connexion annulée.",
+      offline: "Pas de connexion. Réessaie quand tu seras en ligne.",
+      error: "Un problème est survenu. Réessaie.",
+      pending:
+        "Ta progression n'est pas encore sauvegardée dans le cloud. Connecte-toi à Internet et réessaie — rien n'a été changé.",
+      signedOut: "Tu es déconnecté du compte.",
+      sessionLost: "",
+    },
+    sessionLost:
+      "Ta session Google a pris fin sur cet appareil. Reconnecte-toi pour continuer à sauvegarder.",
+    sessionOther:
+      "Cet appareil est sur un autre compte Google. Touche pour terminer le changement (une copie de sauvegarde est faite avant).",
+    signInAgain: "Se reconnecter avec Google",
+    finishSwitch: "Terminer le changement de compte",
+    signOut: "Se déconnecter",
+    busy: "Patiente…",
+    conflictTitle: "Ce compte Google a déjà un autre profil",
+    conflictText:
+      "Rien ne sera mélangé. Choisis le profil à utiliser sur cet appareil.",
+    thisDevice: "Sur cet appareil",
+    googleProfile: "Sur le compte Google",
+    summary: (levels: number, words: number) =>
+      `${levels} ${levels < 2 ? "niveau" : "niveaux"} · ${words} ${words < 2 ? "mot" : "mots"}`,
+    noSummary: "Impossible de charger le résumé.",
+    stay: "Continuer avec ce profil",
+    switchTo: "Utiliser le profil du compte Google",
+    switchWarn:
+      "Le profil de cet appareil est conservé dans une copie de sauvegarde. Les pièces et les objets de cet appareil restent avec lui et ne passent pas à l'autre profil.",
+    confirmSwitch: "Oui, utiliser le profil du compte Google",
+    moveHere: "Associer Google à ce profil",
+    moveWarn: (name: string) =>
+      `Le profil «\u00a0${name}\u00a0» ne s'ouvrira plus avec ce compte Google (il reste uniquement sur l'appareil où il a été créé). La progression de cet appareil ne change pas.`,
+    confirmMove: "Oui, associer à ce profil",
+    cancel: "Retour",
+    inAppBrowser:
+      "Pour te connecter avec Google, ouvre le jeu dans ton navigateur (Chrome ou Safari).",
+  },
 });

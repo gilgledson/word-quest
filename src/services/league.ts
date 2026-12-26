@@ -14,7 +14,7 @@ import {
 } from "../../functions/league.js";
 import { leagueNow, markLeagueSent } from "../game/league";
 import { isPlus } from "../game/premium";
-import { lang } from "../i18n";
+import { serverLang } from "../i18n";
 import type { Player } from "./repository";
 import { onlineConfigured } from "./firebaseConfig";
 import { track } from "./telemetry";
@@ -78,7 +78,7 @@ export interface PublicProfile {
   /** País do aparelho (duas letras), se houver. */
   country?: string;
   /** Idioma em que o jogador joga (o desafio só vale entre jogadores do mesmo idioma). */
-  lang?: "pt" | "en" | "es";
+  lang?: "pt" | "en" | "es" | "fr";
   duelWins: number;
   words: number;
   /** Fases da Aventura vencidas. */
@@ -230,10 +230,10 @@ export function memoryLeague(clock: () => number = Date.now) {
       const had = seats.get(`${week}/${uid}`);
       if (had) return copy(had);
       const tier = states.get(uid)?.tier ?? "bronze";
-      const key = `${week}/${openKey(tier, lang())}`;
+      const key = `${week}/${openKey(tier, serverLang())}`;
       const taken = nextSeat(open.get(key));
       open.set(key, taken);
-      const seat = { week, tier, group: groupName(lang(), taken.group) };
+      const seat = { week, tier, group: groupName(serverLang(), taken.group) };
       seats.set(`${week}/${uid}`, seat);
       return copy(seat);
     },

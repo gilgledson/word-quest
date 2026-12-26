@@ -53,7 +53,7 @@ describe("Presente de Natal do jogo (regras)", () => {
     expect(seasonGiftDue(base(), CHRISTMAS_UNTIL)).toBe(false);
   });
   it("aviso nos três idiomas leva à tela inicial", () => {
-    for (const lang of ["pt", "en", "es"]) {
+    for (const lang of ["pt", "en", "es", "fr"]) {
       const m = messageFor(
         { uid: "u", kind: "seasonGift", code: "natal-2026", rival: "" },
         lang,

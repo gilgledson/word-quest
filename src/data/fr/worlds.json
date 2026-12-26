@@ -1,0 +1,62 @@
+[
+  {
+    "id": "bourg",
+    "nome": "Bourg des Lettres",
+    "art": "/art/map-straight-v1.jpg",
+    "start": "Ton voyage commence ici"
+  },
+  {
+    "id": "foret",
+    "nome": "Forêt des Énigmes",
+    "art": "/art/map-forest-v1.jpg",
+    "start": "En route vers la forêt"
+  },
+  {
+    "id": "dunes",
+    "nome": "Dunes du Mystère",
+    "art": "/art/map-desert-v1.jpg",
+    "start": "Cap sur les dunes"
+  },
+  {
+    "id": "royaume",
+    "nome": "Royaume des Sages",
+    "art": "/art/map-kingdom-v1.jpg",
+    "start": "En route vers le royaume"
+  },
+  {
+    "id": "iles",
+    "nome": "Îles des Merveilles",
+    "art": "/art/map-islands-v1.jpg",
+    "start": "Larguez les amarres !"
+  },
+  {
+    "id": "sommets",
+    "nome": "Sommets Givrés",
+    "art": "/art/map-mountains-v1.jpg",
+    "start": "À l'assaut des sommets"
+  },
+  {
+    "id": "cratere",
+    "nome": "Volcan Ardent",
+    "art": "/art/map-volcano-v1.jpg",
+    "start": "Cap sur le volcan"
+  },
+  {
+    "id": "abysses",
+    "nome": "Cité Engloutie",
+    "art": "/art/map-ocean-v1.jpg",
+    "start": "On plonge !"
+  },
+  {
+    "id": "nuages",
+    "nome": "Royaume des Nuages",
+    "art": "/art/map-clouds-v1.jpg",
+    "start": "Jusqu'aux nuages"
+  },
+  {
+    "id": "etoiles",
+    "nome": "Station des Étoiles",
+    "art": "/art/map-stars-v1.jpg",
+    "start": "Vers les étoiles"
+  }
+]

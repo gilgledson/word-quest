@@ -1,5 +1,5 @@
 /** Tipos das regras do ranking diário (functions/dailyRank.js), para o app e os testes. */
-export type DailyLang = "pt" | "en" | "es";
+export type DailyLang = "pt" | "en" | "es" | "fr";
 export interface DailyRow {
   uid: string;
   score: number;

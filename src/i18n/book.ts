@@ -319,4 +319,116 @@ export const bookT = texts<typeof pt>({
     matchTitle: "Descubiertas en esta partida",
     matchEmpty: "Completa palabras nuevas para escribirlas en el libro.",
   },
+  fr: {
+    title: "Grand Livre des Mots",
+    readerTitles: [
+      "Apprenti",
+      "Explorateur de Mots",
+      "Collectionneur",
+      "Scribe",
+      "Sage des Mots",
+      "Gardien du Savoir",
+      "Maître des Mots",
+      "Légende du Grand Livre",
+    ],
+    level: (n) => `Niveau ${n}`,
+    rarities: ["Commun", "Peu commun", "Rare", "Épique", "Légendaire"],
+    collections: {
+      animals: "Animaux",
+      nature: "Nature",
+      food: "Aliments",
+      home: "Maison et famille",
+      body: "Corps et santé",
+      school: "École",
+      sports: "Sports et jeux",
+      jobs: "Métiers",
+      objects: "Objets",
+      places: "Lieux",
+      actions: "Actions",
+      feelings: "Sentiments",
+      science: "Science",
+      culture: "Culture",
+    },
+    rewardCount: (n) => (n < 2 ? `${n} mot découvert` : `${n} mots découverts`),
+    rewardCollection: (name) => `Collection complète\u00a0: ${name}`,
+    rewardEpic: "Premier mot Épique",
+    rewardLegendary: "Premier mot Légendaire",
+    rewardWelcome: "Cadeau de bienvenue du Livre",
+    coins: (n) => `+${n} ${n < 2 ? "pièce" : "pièces"}`,
+    claim: "Récupérer",
+    open: "Ouvrir le Grand Livre",
+    discovered: "Mots découverts",
+    ofTotal: (n, total) => `${n} / ${total}`,
+    toNextLevel: (n) =>
+      n < 2
+        ? `Encore ${n} mot avant le prochain niveau`
+        : `Encore ${n} mots avant le prochain niveau`,
+    nextReward: (n, coins) =>
+      n < 2
+        ? `Encore ${n} mot pour +${coins} pièces`
+        : `Encore ${n} mots pour +${coins} pièces`,
+    toClaim: "Récompenses à récupérer",
+    collectionsTitle: "Collections",
+    completed: "Complète",
+    others: "Autres découvertes",
+    othersHint:
+      "Ces mots rejoindront les collections à la prochaine mise à jour du livre.",
+    empty:
+      "Complète des mots dans l'Aventure, le Défi du jour ou la Tour pour remplir le livre.",
+    loading: "Ouverture du livre…",
+    failed: "Impossible d'ouvrir le livre pour l'instant. Réessaie plus tard.",
+    back: "Retour",
+    all: "Tous",
+    search: "Chercher dans tes découvertes",
+    hidden: (letters) =>
+      `Mot non découvert, ${letters} ${letters < 2 ? "lettre" : "lettres"}`,
+    noMatch: "Aucune découverte avec ce filtre.",
+    rarity: "Rareté",
+    collection: "Collection",
+    clue: "Définition",
+    foundIn: "Où tu l'as trouvé",
+    foundPrefix: (kind) =>
+      kind === "t"
+        ? "Trouvé dans la"
+        : kind === "d"
+          ? "Trouvé dans le"
+          : "Trouvé dans",
+    foundAt: (where, date) => (date ? `${where} · ${date}` : where),
+    beforeUpdate: "Découvert avant cette mise à jour",
+    srcLevel: (world, n) => `${world} ${n}`,
+    srcDaily: "Défi du jour",
+    srcTower: (n) => `Tour · étage ${n}`,
+    pending: (n) =>
+      n < 2 ? `${n} récompense à récupérer` : `${n} récompenses à récupérer`,
+    cardText: (n, total, title) => `${n} / ${total} · ${title}`,
+    showMore: "Afficher plus",
+    firstTitle: "Tes premières découvertes\u00a0!",
+    firstText: "Le Grand Livre commence à s'éveiller.",
+    newWords: (n) => (n < 2 ? `${n} nouveau mot` : `${n} nouveaux mots`),
+    compact: (n) =>
+      n < 2 ? `📖 ${n} nouveau\u00a0:` : `📖 ${n} nouveaux\u00a0:`,
+    reached: (coins) => `Récompense atteinte\u00a0: +${coins}`,
+    seeBook: "Voir mon Grand Livre",
+    goalCount: (n, coins) =>
+      n < 2
+        ? `Encore ${n} mot avant ta prochaine récompense (+${coins}).`
+        : `Encore ${n} mots avant ta prochaine récompense (+${coins}).`,
+    goalCollection: (name, n) =>
+      n < 2
+        ? `Encore ${n} mot pour compléter ${name}.`
+        : `Tu es près de compléter ${name}\u00a0: encore ${n}.`,
+    goalLevel: (n, level) =>
+      n < 2
+        ? `Encore ${n} mot avant le niveau ${level}.`
+        : `Encore ${n} mots avant le niveau ${level}.`,
+    claimed: (coins) =>
+      `+${coins} ${coins < 2 ? "pièce" : "pièces"} sur ton solde\u00a0!`,
+    matchShort: "Livre",
+    matchLabel: (n) =>
+      n < 2
+        ? `Grand Livre\u00a0: ${n} nouveau mot dans cette partie`
+        : `Grand Livre\u00a0: ${n} nouveaux mots dans cette partie`,
+    matchTitle: "Découvertes de cette partie",
+    matchEmpty: "Complète des mots inédits pour les écrire dans le livre.",
+  },
 });

@@ -21,11 +21,16 @@ export const SHORT_WORDS: Record<BuilderLang, string> = {
   en: `AN AS AT BE BY DO GO HE HI IF IN IS IT ME MY NO OF ON OR OX SO TO UP US WE AM AH OH YES THE
     AND ARE BUT CAN CAT DOG SUN SEA SKY RED BIG FUN RUN SIT EAT TEA EGG ICE OWL BEE COW PIG HAT CAR
     BUS BED BOX TOY KEY MAP PEN CUP ART BOY MAN DAY WAY ALL ONE TWO TEN HOT OLD NEW OUR YOU HER HIS`,
+  fr: `LE LA LES UN UNE DES DE DU AU AUX EN ET OU SI NE NI ON IL ILS JE TU ME TE SE CE CES MA TA SA
+    MON TON SON MES TES SES NOS VOS OUI NON PAR SUR EST ONT ICI QUI QUE MOI TOI LUI EUX AMI AIR EAU
+    FEU MER SOL RUE ROI VIE NEZ DOS LIT SAC BUS CLE THE RIZ SEL JUS BOL POT JEU ART AGE AN ANS MOT
+    NOM BON BAS DUR SEC PUR VIF MUR NID OIE ANE RAT COQ PIE LAC ILE PRE BLE ETE MAI SUD FIN BUT`,
 };
 
-/** Plurais simples que o dicionário aceita (S / ES; no português também L → IS e M → NS). */
+/** Plurais simples que o dicionário aceita (S / ES; no português também L → IS e M → NS; no francês também X). */
 function plurals(lang: BuilderLang, w: string): string[] {
   const out = [`${w}S`, `${w}ES`];
+  if (lang === "fr") out.push(`${w}X`);
   if (lang === "pt") {
     if (w.endsWith("L")) out.push(`${w.slice(0, -1)}IS`);
     if (w.endsWith("M")) out.push(`${w.slice(0, -1)}NS`);

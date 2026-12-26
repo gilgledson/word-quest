@@ -20,7 +20,7 @@ import {
   type PlusPlan,
 } from "../game/premium";
 import { premiumT as t } from "../i18n/screens";
-import { lang, locale } from "../i18n";
+import { artLang, locale } from "../i18n";
 import {
   buyPremium,
   closePremium,
@@ -96,7 +96,7 @@ export function PremiumShopCard() {
         {t.newTag}
       </span>
       {/* Banner inteiro desenhado no ChatGPT, com o texto já na arte (um por idioma). */}
-      <Art name={`banner-${lang()}`} className="plus-card-banner" />
+      <Art name={`banner-${artLang()}`} className="plus-card-banner" />
       <span className="plus-card-cta">
         {plus
           ? t.shopActive
@@ -170,7 +170,7 @@ export function PremiumHost() {
             <>
               <div className="plus-hero">
                 {/* Topo inteiro desenhado no ChatGPT, com o texto já na arte (um por idioma). */}
-                <Art name={`topo-${lang()}`} className="plus-hero-art" />
+                <Art name={`topo-${artLang()}`} className="plus-hero-art" />
               </div>
               <ul className="plus-benefits">
                 {t.benefits.map((b, i) =>

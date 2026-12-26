@@ -18,9 +18,9 @@ const lang = at >= 0 ? argv[at + 1] : "pt";
 const input = argv.filter(
   (a, i) => a !== "--lang" && argv[i - 1] !== "--lang",
 )[0];
-if (!["pt", "es", "en"].includes(lang) || !input) {
+if (!["pt", "es", "en", "fr"].includes(lang) || !input) {
   console.error(
-    "Uso: node scripts/build-builder-dict.mjs --lang pt|es|en <lista.txt>",
+    "Uso: node scripts/build-builder-dict.mjs --lang pt|es|en|fr <lista.txt>",
   );
   process.exit(1);
 }
@@ -48,7 +48,10 @@ const words = fs
   .map((w) => w.trim())
   .filter((w) => /^[A-ZÑ]{2,15}$/.test(w))
   // sem vogal não é palavra de jogo (siglas e unidades como "KM", "CM")
-  .filter((w) => /[AEIOU]/.test(w) || (lang === "en" && /Y/.test(w)))
+  .filter(
+    (w) =>
+      /[AEIOU]/.test(w) || ((lang === "en" || lang === "fr") && /Y/.test(w)),
+  )
   // palavras curtas: só as da lista curada (scripts/data/builder-curtas.json)
   .filter((w) => !SHORT[w.length] || SHORT[w.length].has(w));
 const sorted = [...new Set(words)].sort();

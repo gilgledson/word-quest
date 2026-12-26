@@ -13,19 +13,14 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import { ONLINE_PRESETS } from "../../game/builder/config";
-import type {
-  BuilderLang,
-  BuilderState,
-  PresetId,
-  Tile,
-} from "../../game/builder/types";
+import type { BuilderState, PresetId, Tile } from "../../game/builder/types";
 import type { LocalBuilderGame } from "../../game/builder/progress";
 import { addToStats } from "../../game/builder/progress";
 import { fakeSeat, searchWait } from "../../game/matchmaking";
 import { rivalProfile, withMatch } from "../../game/online";
 import { addLeagueXp } from "../../game/league";
 import type { FrameId } from "../../game/frames";
-import { lang as currentLang } from "../../i18n";
+import { serverLang } from "../../i18n";
 import { BT } from "../../i18n/builder";
 import { useAnimationPrefs } from "../../animations/hooks/useAnimationPrefs";
 import { usePlayer } from "../../stores/player";
@@ -67,7 +62,7 @@ export function BuilderSearch() {
       ? params.get("tipo")
       : "normal"
   ) as PresetId;
-  const lang = currentLang() as BuilderLang;
+  const lang = serverLang();
   const navigate = useNavigate();
   const player = usePlayer((s) => s.player);
   const update = usePlayer((s) => s.update);
@@ -162,7 +157,7 @@ export function BuilderSearch() {
 /** Partida online (ou sala de convite) do Construtor: `/construtor/online/<código>`. */
 export function BuilderOnlineGame() {
   const { code = "" } = useParams();
-  const lang = currentLang() as BuilderLang;
+  const lang = serverLang();
   const player = usePlayer((s) => s.player);
   const update = usePlayer((s) => s.update);
   const prefs = useAnimationPrefs();

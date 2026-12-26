@@ -46,7 +46,7 @@ import { rivalProfile } from "../../game/online";
 import { avatarOf } from "../../game/avatars";
 import { currentFrame } from "../../game/frames";
 import { boardArt, currentBoard } from "../../game/boards";
-import { lang as currentLang } from "../../i18n";
+import { serverLang } from "../../i18n";
 import { BT } from "../../i18n/builder";
 import { MT } from "../../i18n/match";
 import { useLetterDrag } from "../../hooks/useLetterDrag";
@@ -102,7 +102,7 @@ const BOT_THINK_MS = 900;
 export function BuilderRoute() {
   const { key: raw = "" } = useParams();
   const key = decodeURIComponent(raw);
-  const lang = currentLang() as BuilderLang;
+  const lang = serverLang();
   // Partida local: sempre o dicionário mais novo (correções valem na hora, inclusive para
   // perceber o fim da partida). Só o duelo online fica preso à versão com que começou.
   const { status, retry } = useBuilderDictionary(lang);

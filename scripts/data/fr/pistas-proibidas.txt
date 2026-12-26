@@ -1,0 +1,24 @@
+# Termes interdits dans la définition et dans l'indice (voir scripts/lib/filtro.mjs). "*" à la fin = début du mot.
+SEXE
+SEXUEL*
+SEXY
+SENSUEL*
+NUDITE
+VIOLEN*
+MEURTR*
+ASSASSIN*
+TUER
+CADAVRE*
+BIERE*
+ALCOOL*
+IVRE*
+DROGUE*
+CANNABIS
+COCAINE
+CIGARE*
+TABAC
+# Saletés
+CRACHAT*
+MORVE*
+VOMI*
+DIARRHEE*

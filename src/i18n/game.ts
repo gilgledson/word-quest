@@ -399,6 +399,134 @@ export const gameText = texts({
       pack: (pack: string) => `Paquete ${pack}`,
     },
   },
+  fr: {
+    achievements: {
+      "primeiro-passo": {
+        title: "Le premier pas",
+        text: "Gagne ton premier niveau.",
+      },
+      "palavras-25": { title: "Apprenti des mots", text: "Découvre 25 mots." },
+      "palavras-100": { title: "Collectionneur", text: "Découvre 100 mots." },
+      "palavras-300": {
+        title: "Dictionnaire ambulant",
+        text: "Découvre 300 mots.",
+      },
+      "duelos-5": { title: "Duelliste", text: "Gagne 5 duels." },
+      "duelos-20": { title: "Champion des duels", text: "Gagne 20 duels." },
+      "mao-certeira": {
+        title: "Main sûre",
+        text: "Gagne un duel sans aucune lettre fausse.",
+      },
+      chefe: { title: "Chasseur de boss", text: "Bats le boss d'un monde." },
+      "mundo-completo": {
+        title: "Monde complet",
+        text: "Gagne tous les niveaux d'un monde.",
+      },
+      "rivais-6": {
+        title: "Peur de personne",
+        text: "Bats 6 rivaux différents dans l'Aventure.",
+      },
+      "estrelas-30": { title: "Ciel étoilé", text: "Réunis 30 étoiles." },
+      "diario-1": { title: "Rituel du jour", text: "Gagne un Défi du jour." },
+      "diario-7": {
+        title: "Semaine parfaite",
+        text: "Gagne le Défi du jour 7 jours de suite.",
+      },
+      "torre-10": {
+        title: "Premières marches",
+        text: "Atteins l'étage 10 de la Tour.",
+      },
+      "torre-25": {
+        title: "Alpiniste",
+        text: "Atteins l'étage 25 de la Tour.",
+      },
+      "torre-50": {
+        title: "Au-dessus des nuages",
+        text: "Atteins l'étage 50 de la Tour.",
+      },
+      "torre-100": {
+        title: "Toit du monde",
+        text: "Atteins l'étage 100 de la Tour.",
+      },
+    },
+    allBossesTitle: "Légende des cinq mondes",
+    allBossesText: (n: number) => `Bats les ${n} boss.`,
+    shop: {
+      curinga: {
+        nome: "Joker",
+        texto:
+          "Arrive sur ton chevalet et devient la lettre de n'importe quelle case\u00a0: il tombe toujours juste.",
+        resumo: "Devient la lettre de n'importe quelle case, toujours juste.",
+      },
+      vogal: {
+        nome: "Kit de voyelles",
+        texto:
+          "5 utilisations. À chaque fois, tu choisis une voyelle dont la grille a encore besoin et elle arrive sur ton chevalet.",
+        resumo: "Choisis une voyelle dont la grille a encore besoin.",
+      },
+      maonova: {
+        nome: "Nouvelle main",
+        texto:
+          "3 utilisations. Échange d'un coup toutes les lettres de ton chevalet contre des lettres dont la grille a encore besoin.",
+        resumo: "Échange toutes les lettres du chevalet d'un coup.",
+      },
+    },
+    avatars: {
+      jogador: "Explorateur",
+      menina: "Aventurière",
+      garoto: "Chasseur",
+      gatinho: "Chaton",
+      panda: "Panda",
+      cientista: "Scientifique",
+      skatista: "Skateur",
+      pirata: "Pirate",
+      detetive: "Détective",
+      astronauta: "Astronaute",
+      cavaleiro: "Chevalier",
+      coelhinha: "Lapine",
+      latino: "Latino",
+      latina: "Latina",
+      viking: "Viking",
+      guerreira: "Guerrière",
+      ninja: "Ninja",
+      samurai: "Samouraï",
+      mago: "Mage",
+      feiticeira: "Sorcière",
+      rei: "Roi",
+      rainha: "Reine",
+      criquete: "Joueur de cricket",
+      holi: "Holi",
+      diwali: "Diwali",
+      dancarina: "Danseuse",
+      maraja: "Maharaja",
+      marani: "Maharani",
+      bollywood: "Star de Bollywood",
+      diva: "Diva de Bollywood",
+      espacial: "Scientifique de l'espace",
+      chai: "Maître du chaï",
+      citara: "Sitariste",
+      kabaddi: "Joueur de kabaddi",
+      papainoel: "Père Noël",
+      mamaenoel: "Mère Noël",
+      duende: "Lutin",
+      duenda: "Lutine de Noël",
+      boneco: "Bonhomme de neige",
+      rena: "Renne",
+    },
+    levels: { facil: "Facile", medio: "Moyen", dificil: "Difficile" },
+    styles: { cuidadoso: "Prudent", agressivo: "Agressif" },
+    loadError:
+      "Lecture de la progression impossible. Vérifie le stockage du navigateur.",
+    saveError:
+      "Sauvegarde impossible. Garde cette page ouverte et vérifie le stockage.",
+    version: {
+      builtin: "de l'app",
+      web: (pack: string) => `Version web · paquet ${pack}`,
+      native: (native: string, pack: string) =>
+        `Version ${native} · paquet ${pack}`,
+      pack: (pack: string) => `Paquet ${pack}`,
+    },
+  },
 });
 
 /** Notificações locais do lembrete diário. */
@@ -429,5 +557,14 @@ export const reminderText = texts({
       `No pierdas tu racha de ${streak} días. Recompensa de hoy: +${coins} monedas.`,
     plain: (coins: number) =>
       `Te espera un crucigrama nuevo. Recompensa de hoy: +${coins} monedas.`,
+  },
+  fr: {
+    title: "Ton défi du jour est arrivé\u00a0!",
+    day7: (coins: number) =>
+      `C'est le Jour 7\u00a0: un coffre de ${coins} pièces t'attend\u00a0!`,
+    streak: (streak: number, coins: number) =>
+      `Ne perds pas ta série de ${streak} jours. Récompense du jour\u00a0: +${coins} pièces.`,
+    plain: (coins: number) =>
+      `Une nouvelle grille de mots croisés t'attend. Récompense du jour\u00a0: +${coins} pièces.`,
   },
 });

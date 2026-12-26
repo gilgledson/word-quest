@@ -159,7 +159,7 @@ if (!args.includes("--deploy")) {
   process.exit(0);
 }
 // 6. As partes do conteúdo em vigor também vão no deploy (ver scripts/lib/live-parts.mjs).
-const CONTENT_LANGS = ["pt", "es", "en"];
+const CONTENT_LANGS = ["pt", "es", "en", "fr"];
 try {
   const kept = await keepLiveParts({
     host: HOST,

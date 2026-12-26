@@ -78,6 +78,7 @@ export const VOWELS                              = {
   pt: "AEIOU",
   es: "AEIOU",
   en: "AEIOU",
+  fr: "AEIOUY",
 };
 
 const spec = (
@@ -207,6 +208,44 @@ export const LETTERS                                                  = {
       W: 2,
       X: 1,
       Y: 2,
+      Z: 1,
+    },
+  ),
+  // Francês: pontos e proporção do Scrabble francês (sem os curingas). K e W valem 10 mas não entram
+  // no saco (quase não há palavras com elas), como no português.
+  fr: spec(
+    byGroup([
+      [1, "EAINORSTUL"],
+      [2, "DMG"],
+      [3, "BCP"],
+      [4, "FHV"],
+      [8, "JQ"],
+      [10, "KWXYZ"],
+    ]),
+    {
+      E: 15,
+      A: 9,
+      I: 8,
+      N: 6,
+      O: 6,
+      R: 6,
+      S: 6,
+      T: 6,
+      U: 6,
+      L: 5,
+      D: 3,
+      M: 3,
+      G: 2,
+      B: 2,
+      C: 2,
+      P: 2,
+      F: 2,
+      H: 2,
+      V: 2,
+      J: 1,
+      Q: 1,
+      X: 1,
+      Y: 1,
       Z: 1,
     },
   ),

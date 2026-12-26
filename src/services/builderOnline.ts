@@ -16,7 +16,7 @@ import { firebaseUid } from "./firebaseUser";
 
 export interface BuilderMeta {
   code: string;
-  lang: "pt" | "es" | "en";
+  lang: "pt" | "es" | "en" | "fr";
   preset: PresetId;
   status: "waiting" | "playing" | "finished" | "abandoned";
   host: { uid: string; name: string; avatar: string; frame?: string };

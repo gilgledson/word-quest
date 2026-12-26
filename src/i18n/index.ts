@@ -6,15 +6,59 @@
  * Os textos ficam perto de quem usa, em `src/i18n/<área>.ts`, com `texts({ pt, en, es })`: o
  * TypeScript exige que o inglês e o espanhol tenham as mesmas chaves (e parâmetros) do português.
  */
-export const LANGS = ["pt", "en", "es"] as const;
+export const LANGS = ["pt", "en", "es", "fr"] as const;
 /**
  * O espanhol é opção (detecção pelo aparelho e Configurações) desde que o conteúdo dele existe
  * (src/data/es; docs/planos/versao-espanhol.md). Com `false`, só quem grava "es" à mão o vê.
  */
 export const SPANISH_READY = true;
+/**
+ * O francês tem a interface e o conteúdo da Aventura, do Détente, da Torre e do Grande Livro
+ * (src/data/fr, src/data/livro/fr.json), mas o servidor (salas, liga, ranking, Construtor, tema da
+ * IA, avisos) ainda não: com
+ * `false`, só quem grava "fr" à mão o vê.
+ */
+export const FRENCH_READY = false;
+const READY: Record<Lang, boolean> = {
+  pt: true,
+  en: true,
+  es: SPANISH_READY,
+  fr: FRENCH_READY,
+};
+/** Idioma do conteúdo que vem no app (fases, Détente, Torre, Livro): o próprio idioma em uso. */
+export const contentLang = (): Lang => lang();
+/**
+ * O servidor em francês (salas, liga, ranking diário, Construtor, tema da IA, perfil público):
+ * código pronto, mas Functions, regras e dicionário do Construtor ainda não foram publicados. Com
+ * `false`, quem joga em francês usa os do inglês. Num aparelho de teste,
+ * `localStorage["wordquest.frServer"]` = "1" liga (depois da publicação, antes de liberar o idioma).
+ */
+export const FRENCH_SERVER_READY: boolean = false;
+let frenchServerForced: boolean | undefined;
+/** Só para testes: liga ou desliga o servidor em francês (`undefined` volta ao padrão). */
+export const setFrenchServer = (on: boolean | undefined) => {
+  frenchServerForced = on;
+};
+export function frenchServerReady(): boolean {
+  if (frenchServerForced !== undefined) return frenchServerForced;
+  if (FRENCH_SERVER_READY) return true;
+  try {
+    return localStorage.getItem("wordquest.frServer") === "1";
+  } catch {
+    return false;
+  }
+}
+/** Idioma usado com o servidor: o do jogo, menos o francês enquanto o servidor dele não está no ar. */
+export type ServerLang = Lang;
+export const serverLangOf = (l: Lang): ServerLang =>
+  l === "fr" && !frenchServerReady() ? "en" : l;
+export const serverLang = (): ServerLang => serverLangOf(lang());
+/** Artes com texto (fitas, banners): o francês ainda não tem as suas e usa as do inglês. */
+export const artLang = (): Exclude<Lang, "fr"> =>
+  lang() === "fr" ? "en" : (lang() as Exclude<Lang, "fr">);
 /** Idiomas que o jogador pode escolher nas Configurações. */
 export const choosableLangs = (): Lang[] =>
-  LANGS.filter((l) => l !== "es" || SPANISH_READY || lang() === "es");
+  LANGS.filter((l) => READY[l] || lang() === l);
 export type Lang = (typeof LANGS)[number];
 /** Chave no localStorage (síncrono: o idioma precisa estar certo já na primeira tela). */
 export const LANG_KEY = "wordquest.lang";
@@ -33,6 +77,7 @@ export function deviceLang(): Lang {
   const tag = first.toLowerCase();
   if (tag.startsWith("pt")) return "pt";
   if (tag.startsWith("es") && SPANISH_READY) return "es";
+  if (tag.startsWith("fr") && FRENCH_READY) return "fr";
   return "en";
 }
 
@@ -73,6 +118,7 @@ const LOCALES: Record<Lang, string> = {
   pt: "pt-BR",
   en: "en-US",
   es: "es-419",
+  fr: "fr-FR",
 };
 
 /**
@@ -96,6 +142,7 @@ const HTML_LANGS: Record<Lang, string> = {
   pt: "pt-BR",
   en: "en",
   es: "es-419",
+  fr: "fr",
 };
 /** Logo com o subtítulo do idioma ("A Jornada das Palavras", "The Word Journey", "La Jornada de las Palabras"). */
 export const logoSrc = () => LOGOS[lang()];
@@ -103,12 +150,15 @@ const LOGOS: Record<Lang, string> = {
   pt: "/art/wordquest-logo-v1.webp",
   en: "/art/wordquest-logo-en-v1.webp",
   es: "/art/wordquest-logo-es-v1.webp",
+  // Ainda sem logo com o subtítulo em francês: usa o do inglês.
+  fr: "/art/wordquest-logo-en-v1.webp",
 };
 /** Título da aba (o do index.html é o do português). */
 const TITLES: Record<Lang, string> = {
   pt: "WordQuest — A Jornada das Palavras",
   en: "WordQuest — The Word Journey",
   es: "WordQuest — La Jornada de las Palabras",
+  fr: "WordQuest — Le Voyage des Mots",
 };
 
 /** Troca o idioma pelo app: grava e reabre na tela inicial, já com o conteúdo do idioma novo. */
@@ -138,7 +188,7 @@ export function consumeLangChange(): Lang | undefined {
 }
 
 /**
- * Textos de uma área nos três idiomas. Devolve um objeto que lê o idioma em uso a cada acesso
+ * Textos de uma área em cada idioma. Devolve um objeto que lê o idioma em uso a cada acesso
  * (os testes trocam de idioma sem recarregar os módulos). Valores podem ser texto ou funções
  * (`(n: number) => string`) para plurais e parâmetros.
  */
@@ -146,6 +196,7 @@ export function texts<T extends object>(d: {
   pt: T;
   en: NoInfer<T>;
   es: NoInfer<T>;
+  fr: NoInfer<T>;
 }): T {
   return new Proxy(d.pt, {
     get: (_, key) => d[lang()][key as keyof T],
@@ -153,8 +204,8 @@ export function texts<T extends object>(d: {
 }
 
 /** Escolhe entre textos soltos (para casos de uma linha só). */
-export const tr = <T>(pt: T, en: T, es: T): T =>
-  lang() === "en" ? en : lang() === "es" ? es : pt;
+export const tr = <T>(pt: T, en: T, es: T, fr: T): T =>
+  ({ pt, en, es, fr })[lang()];
 
 /** Plural simples: `plural(n, "moeda", "moedas")`. */
 export const plural = (n: number, one: string, many: string) =>

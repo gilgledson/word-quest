@@ -243,3 +243,36 @@ node scripts/check-clues.mjs --lang es
 node scripts/catalogo.mjs --lang es --add novas.txt     # linhas PALABRA|pista|nivel|tipo|dica
 node scripts/catalogo.mjs --lang es --resumo
 ```
+
+## Conteúdo em francês (`--lang fr`)
+
+Mesmo caminho do inglês e do espanhol: entradas em `scripts/data/fr/` e conteúdo do app em `src/data/fr/`.
+
+- **Dicionário:** Grammalecte (Olivier R. e colaboradores), arquivos `fr.dic` e `fr.aff` da pasta
+  `fr_FR/dictionaries` de <https://github.com/LibreOffice/dictionaries>. Licença **MPL 2.0**. Não é
+  versionado: baixe os dois arquivos (fora do projeto) e rode
+  `node scripts/build-dictionary.mjs --lang fr <fr.dic> <fr.aff>`. O `.aff` usa marcas de dois caracteres
+  (`FLAG long`) e radicais que só valem flexionados (`NEEDAFFIX`); o script trata os dois.
+- **Letras:** só A–Z. Acentos e cedilha saem (ÉTÉ vira ETE, GARÇON vira GARCON) e as ligaduras abrem
+  (CŒUR vira COEUR). Por isso todo sentido da grafia sem acento conta na revisão (PECHE, COTE, MAIS).
+- **Temas:** `animaux`, `nourriture`, `paysages`, `maison`, `loisirs`, `metiers`, `corps`, `ecole`; mundos
+  `bourg`, `foret`, `dunes`, `royaume`, `iles`, `sommets`, `cratere`, `abysses`, `nuages`, `etoiles`
+  (ids próprios: não repetem os dos outros idiomas).
+- **Revisão de 26/12/2026:** o catálogo inteiro foi relido (palavra, pista e dica) atrás de termos
+  obscenos, duplo sentido, temas pesados e pistas erradas; as retiradas estão em `bloqueadas.txt`.
+- **Servidor:** o código já aceita `fr` (avisos em `functions/lib.js`, liga, ranking diário, salas,
+  Construtor, tema da IA, `content-fr` e idiomas nas regras), mas nada foi publicado. No app,
+  `FRENCH_SERVER_READY = false` (`src/i18n/index.ts`) mantém quem joga em francês nas salas, liga e
+  Construtor do inglês; `localStorage["wordquest.frServer"] = "1"` liga num aparelho de teste.
+- **Construtor:** letras em `src/game/builder/config.ts` (pontos e proporção do Scrabble francês),
+  palavras de 2 e 3 letras curadas em `scripts/data/builder-curtas.json`, dicionário com
+  `build-dictionary.mjs --lang fr --max 15` + `build-builder-dict.mjs --lang fr`.
+- **Para lançar, nesta ordem:** publicar regras e Functions, o dicionário do Construtor (Hosting) e o
+  conteúdo (`publish-content.mjs --lang fr`); ligar `FRENCH_SERVER_READY`; só com a versão nova em
+  todos os canais ligar `FRENCH_READY` (app antigo descarta as palavras francesas do Livro).
+
+```sh
+node scripts/check-clues.mjs --lang fr
+node scripts/catalogo.mjs --lang fr --add novas.txt     # linhas MOT|définition|nivel|tipo|indice
+node scripts/generate-levels.mjs --lang fr --only 1,2,3,4,5 --rows 6 --cols 6 --gap 3 --max-uses 5 --max-long 3
+```
