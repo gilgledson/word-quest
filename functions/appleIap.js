@@ -22,7 +22,8 @@ const LEAF_OID = Buffer.from("060a2a864886f76364060b01", "hex");
 const CA_OID = Buffer.from("060a2a864886f76364060201", "hex");
 
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
-const json = (part) => JSON.parse(Buffer.from(part, "base64url").toString("utf8"));
+const json = (part) =>
+  JSON.parse(Buffer.from(part, "base64url").toString("utf8"));
 
 /**
  * Confere a assinatura e devolve o conteúdo da compra; se algo não bate, `undefined`.

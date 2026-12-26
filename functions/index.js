@@ -1295,7 +1295,8 @@ async function appleCoins(uid, productId, token) {
 
 /** Assinatura Plus da App Store. */
 async function applePremium(uid, productId, token) {
-  if (productId !== PLUS_ID) throw new HttpsError("invalid-argument", "produto");
+  if (productId !== PLUS_ID)
+    throw new HttpsError("invalid-argument", "produto");
   const p = applePurchase(token);
   const plus = applePlus(p, Date.now());
   if (!plus) {
