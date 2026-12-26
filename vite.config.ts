@@ -46,6 +46,7 @@ const PORTAL_MODES = [
   "playgama",
   "gamepix",
   "y8",
+  "playkovo",
   "minijuegos",
 ];
 /**
@@ -95,6 +96,29 @@ const y8Sdk = {
           attrs: {
             src: "https://cdn.y8.com/minimal-sdk/2-0/y8.min.js",
             async: true,
+          },
+          injectTo: "head-prepend" as const,
+        },
+      ],
+    }),
+  },
+};
+/**
+ * PlayKovo: o SDK deles no <head>, antes dos scripts do jogo (regra da doc), sem async; o jogo o
+ * inicia na abertura (src/services/playkovo.ts).
+ */
+const playkovoSdk = {
+  name: "playkovo-sdk",
+  transformIndexHtml: {
+    order: "pre" as const,
+    handler: (html: string) => ({
+      html,
+      tags: [
+        {
+          tag: "script",
+          attrs: {
+            src: "https://playkovo.com/sdk/playkovo-sdk.js",
+            "data-playkovo-sdk": "v1",
           },
           injectTo: "head-prepend" as const,
         },
@@ -210,6 +234,7 @@ export default defineConfig(({ mode }) => ({
     mode === "playgama" && playgamaConfig,
     mode === "gamepix" && gamepixSdk,
     mode === "y8" && y8Sdk,
+    mode === "playkovo" && playkovoSdk,
     mode === "minijuegos" && minijuegosSdk,
     mode === "playgama" && lazyPortuguese,
     mode === "capacitor" && {

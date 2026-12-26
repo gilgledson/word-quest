@@ -7,11 +7,13 @@ interface ImportMetaEnv {
   /** Token de depuração do App Check (só no `.env.local`; ver `src/services/appCheck.ts`). */
   readonly VITE_APPCHECK_DEBUG_TOKEN?: string;
   readonly VITE_ONLY_BUNDLED_CONTENT?: string;
+  /** Humores dos rostos que o pacote leva, ex. "neutral,happy" (PlayKovo: limite de arquivos). */
+  readonly VITE_FACE_MOODS?: string;
   /** "1": as fases em português ficam fora do pacote principal (src/data/pt), como es/en. */
   readonly VITE_LAZY_PT?: string;
   /** "1" liga o vídeo premiado no build, "0" desliga (ver `src/services/adsConfig.ts`). */
   readonly VITE_REWARDED_ADS?: string;
-  /** Destino do build da web: `crazygames`, `gamedistribution`, `gamemonetize`, `playgama`, `gamepix`, `y8` ou `minijuegos` (`platform.ts`). */
+  /** Destino do build da web: `crazygames`, `gamedistribution`, `gamemonetize`, `playgama`, `gamepix`, `y8`, `playkovo` ou `minijuegos` (`platform.ts`). */
   readonly VITE_PLATFORM?: string;
   /** Y8: App ID e Game ID do jogo (Developer Portal → SDK Initialization; `.env.y8`). */
   readonly VITE_Y8_APP_ID?: string;

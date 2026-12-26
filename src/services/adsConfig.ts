@@ -1,4 +1,4 @@
-import { isGameDistribution, isPortal } from "./platform";
+import { isGameDistribution, isPlayKovo, isPortal } from "./platform";
 /**
  * Configuração do vídeo premiado (AdMob). Ligado depois que a conta AdMob foi aprovada e o app
  * verificado (app-ads.txt em wordquest.com.br). Para desligar, troque `enabled` para `false` e
@@ -42,10 +42,13 @@ function devOverride() {
 
 /** O vídeo premiado está ligado nesta versão. */
 export function rewardedEnabled() {
-  // Portal: só o vídeo do SDK do próprio portal. A GameDistribution tem (com o id do jogo); nos outros,
+  // Portal: só o vídeo do SDK do próprio portal. A GameDistribution (com o id do jogo) e o PlayKovo têm; nos outros,
   // nenhum botão de vídeo.
   if (isPortal())
-    return isGameDistribution() && !!import.meta.env.VITE_PORTAL_GAME_ID;
+    return (
+      (isGameDistribution() && !!import.meta.env.VITE_PORTAL_GAME_ID) ||
+      isPlayKovo()
+    );
   const env = import.meta.env.VITE_REWARDED_ADS;
   if (env === "0") return false;
   return ADS_CONFIG.enabled || env === "1" || devOverride();
@@ -61,6 +64,8 @@ export function rewardedUnit() {
 
 /** O teste do vídeo de tela cheia está ligado (precisa do SDK, que o vídeo premiado inicia). */
 export function interstitialEnabled() {
+  // No PlayKovo o anúncio entre partidas é o do SDK deles (src/services/playkovo.ts).
+  if (isPortal()) return false;
   return ADS_CONFIG.interstitialEnabled && rewardedEnabled();
 }
 

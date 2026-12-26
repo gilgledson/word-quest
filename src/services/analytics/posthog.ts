@@ -91,7 +91,8 @@ let lastHost = NO_HOST;
 const SEALED_BUILD =
   import.meta.env.VITE_PLATFORM === "playgama" ||
   import.meta.env.VITE_PLATFORM === "gamepix" ||
-  import.meta.env.VITE_PLATFORM === "y8";
+  import.meta.env.VITE_PLATFORM === "y8" ||
+  import.meta.env.VITE_PLATFORM === "playkovo";
 const defaultLoader: PosthogLoader = (config, host) =>
   SEALED_BUILD
     ? Promise.resolve(undefined)
