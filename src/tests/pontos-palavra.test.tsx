@@ -74,5 +74,7 @@ describe("Fita 'Palavra completa!' no idioma do jogo", () => {
     expect(ribbon("es", "ai")).toBe("/art/resultado/fita-rival-es.webp");
     expect(ribbon("en", "p")).toBe("/art/resultado/fita-jogador-en.webp");
     expect(ribbon("en", "ai")).toBe("/art/resultado/fita-rival-en.webp");
+    expect(ribbon("fr", "p")).toBe("/art/resultado/fita-jogador-fr.webp");
+    expect(ribbon("fr", "ai")).toBe("/art/resultado/fita-rival-fr.webp");
   });
 });

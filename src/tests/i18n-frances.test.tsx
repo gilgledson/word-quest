@@ -80,7 +80,7 @@ describe("Francês", () => {
     expect(tr("a", "b", "c", "d")).toBe("d");
     expect(contentLang()).toBe("fr");
     expect(serverLang()).toBe("en");
-    expect(artLang()).toBe("en");
+    expect(artLang()).toBe("fr"); // logo, fitas e banners do Plus têm versão francesa
     setLang("es");
     expect(serverLang()).toBe("es");
   });
@@ -94,7 +94,6 @@ describe("Francês", () => {
     localStorage.removeItem("wordquest.frServer");
     setFrenchServer(true);
     expect(serverLang()).toBe("fr");
-    expect(artLang()).toBe("en"); // as artes com texto continuam as do inglês
     setFrenchServer(undefined);
     expect(serverLang()).toBe("en");
   });
