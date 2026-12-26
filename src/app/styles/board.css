@@ -3148,3 +3148,23 @@ button.duelist-frame.claim {
     margin-top: 2px;
   }
 }
+/* Ajustes por cima da partida (engrenagem do topo): rola por dentro em celular baixo. */
+.match-settings {
+  max-height: calc(100dvh - 32px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.match-settings h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.match-settings-list {
+  display: grid;
+  gap: 6px;
+  overflow-y: auto;
+  text-align: left;
+}
+.match-settings .swap-actions {
+  grid-template-columns: 1fr;
+}

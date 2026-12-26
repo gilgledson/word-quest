@@ -15,19 +15,11 @@ import {
   ArrowRight,
   Sparkles,
   Volume2,
-  Activity,
-  Lightbulb,
-  Hand,
-  Timer,
-  BellRing,
-  Contrast,
   PawPrint,
   Utensils,
   Trees,
   Armchair,
   Shapes,
-  Music,
-  Vibrate,
   Trophy,
   Award,
   Pencil,
@@ -82,15 +74,10 @@ import { DailyWeek } from "./DailyWeek";
 import { SeasonGiftFlow } from "./Gifts";
 import { FeedbackDialog, FeedbackFlow } from "./Feedback";
 import { feedbackAvailable } from "../services/feedback";
-import {
-  askReminderPermission,
-  remindersSupported,
-} from "../services/reminders";
 import { OpponentAvatar } from "../components/OpponentAvatar";
 import { AssetImage } from "../components/AssetImage";
 import { Deck } from "../components/Deck";
 import { playSfx } from "../services/sound";
-import { buzz } from "../services/haptics";
 import { PlayGamesCard } from "./PlayGamesCard";
 import { AccountCard, AccountWelcome } from "./AccountCard";
 import { DuelCard } from "./DuelCard";
@@ -111,7 +98,7 @@ import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
 import { changeLang, choosableLangs, htmlLang, lang, type Lang } from "../i18n";
 import { casualT, dailyT, feedbackT, homeT, profileT } from "../i18n/screens";
-import { reportAssistant } from "./puzzle/AssistantToggle";
+import { SettingsToggles } from "./SettingsToggles";
 export function Home() {
   const wins = usePlayer(
     (s) => levels.filter((l) => s.player.stars[l.id]).length,
@@ -585,142 +572,7 @@ function ProfileSettings() {
   return (
     <section className="profile-card" aria-label={profileT.settings}>
       <LanguageSetting />
-      <label className="toggle">
-        <span>
-          <Volume2 />
-          {profileT.sound}
-        </span>
-        <input
-          type="checkbox"
-          checked={p.sound}
-          onChange={(e) =>
-            update((s) => ({
-              ...s,
-              sound: e.target.checked,
-              soundChosen: true,
-            }))
-          }
-        />
-      </label>
-      <label className="toggle">
-        <span>
-          <Music />
-          {profileT.music}
-        </span>
-        <input
-          type="checkbox"
-          checked={p.music}
-          onChange={(e) => update((s) => ({ ...s, music: e.target.checked }))}
-        />
-      </label>
-      <label className="toggle">
-        <span>
-          <Vibrate />
-          {profileT.vibration}
-        </span>
-        <input
-          type="checkbox"
-          checked={p.vibration}
-          onChange={(e) => {
-            update((s) => ({ ...s, vibration: e.target.checked }));
-            if (e.target.checked) buzz(true, "correct");
-          }}
-        />
-      </label>
-      <label className="toggle">
-        <span>
-          <Activity />
-          {profileT.animations}
-        </span>
-        <input
-          type="checkbox"
-          checked={p.animations}
-          onChange={(e) =>
-            update((s) => ({ ...s, animations: e.target.checked }))
-          }
-        />
-      </label>
-      <label className="toggle">
-        <span>
-          <Lightbulb />
-          <span className="toggle-text">
-            {profileT.assistAuto}
-            <small>{profileT.assistAutoHint}</small>
-          </span>
-        </span>
-        <input
-          type="checkbox"
-          checked={p.assistAuto !== false}
-          onChange={(e) => {
-            const on = e.target.checked;
-            update((s) => ({ ...s, assistAuto: on }));
-            track("assist_setting_changed", { setting: "auto", on });
-            reportAssistant(on, "ajustes");
-          }}
-        />
-      </label>
-      <label className="toggle">
-        <span>
-          <Hand />
-          <span className="toggle-text">
-            {profileT.assistMotion}
-            <small>{profileT.assistMotionHint}</small>
-          </span>
-        </span>
-        <input
-          type="checkbox"
-          checked={p.assistMotion !== false}
-          onChange={(e) => {
-            const on = e.target.checked;
-            update((s) => ({ ...s, assistMotion: on }));
-            track("assist_setting_changed", { setting: "motion", on });
-          }}
-        />
-      </label>
-      <label className="toggle">
-        <span>
-          <Contrast />
-          {profileT.contrast}
-        </span>
-        <input
-          type="checkbox"
-          checked={p.highContrast}
-          onChange={(e) =>
-            update((s) => ({ ...s, highContrast: e.target.checked }))
-          }
-        />
-      </label>
-      {remindersSupported() && (
-        <label className="toggle">
-          <span>
-            <BellRing />
-            {profileT.reminder}
-          </span>
-          <input
-            type="checkbox"
-            checked={p.reminders === true}
-            onChange={async (e) => {
-              const on = e.target.checked;
-              // Ligar pede a permissão do Android; sem ela, a opção volta a desligada.
-              const granted = on ? await askReminderPermission() : false;
-              update((s) => ({ ...s, reminders: on && granted }));
-            }}
-          />
-        </label>
-      )}
-      <label className="toggle">
-        <span>
-          <Timer />
-          {profileT.timer}
-        </span>
-        <input
-          type="checkbox"
-          checked={p.turnTimer}
-          onChange={(e) =>
-            update((s) => ({ ...s, turnTimer: e.target.checked }))
-          }
-        />
-      </label>
+      <SettingsToggles />
       <div className="settings-actions">
         <button
           className="test-sound rate-game"
