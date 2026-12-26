@@ -1,11 +1,12 @@
 /**
- * Pedido de avaliação na Play Store (só no app Android), sempre num momento feliz: depois de uma
+ * Pedido de avaliação na loja (só no app), sempre num momento feliz: depois de uma
  * vitória (Aventura, casual, diário ou duelo online) ou ao fechar a janela do baú aberto. Vai para
  * quem já voltou ao jogo em outro dia (gostou) ou já venceu 3 fases da Aventura; no máximo 3 vezes
  * e com 45 dias entre uma e outra. Nunca depois de derrota e sem recompensa nem pergunta antes
  * (regras do Google Play); o Google ainda decide se mostra a janela.
  */
 import { Capacitor, registerPlugin } from "@capacitor/core";
+import { APP_STORE_ID, isIos } from "./ios";
 import type { Player } from "./repository";
 import { track } from "./telemetry";
 
@@ -62,23 +63,31 @@ export function askReviewIfGood(
   return true;
 }
 
-/** Abre a janela de avaliação do Google Play. No navegador, não faz nada. */
+/** Abre a janela de avaliação da loja (Google Play ou App Store). No navegador, não faz nada. */
 export async function requestReview(place?: "win" | "chest") {
   if (!Capacitor.isNativePlatform()) return;
   track("review_requested", place ? { place } : undefined);
   await Review.requestReview().catch(() => {});
 }
 
-/** Botão "Avaliar o jogo" nos Ajustes: só no app instalado (no navegador não há o que avaliar). */
-export const canRateInStore = () => Capacitor.isNativePlatform();
+/**
+ * Botão "Avaliar o jogo" nos Ajustes: só no app (no navegador não há o que avaliar; no iPhone,
+ * depois de publicado na App Store).
+ */
+export const canRateInStore = () =>
+  Capacitor.isNativePlatform() && (!isIos() || APP_STORE_ID !== "");
 
 /**
- * Abre a página do jogo na Play Store para a pessoa dar a nota quando quiser. A janela de dentro do
+ * Abre a página do jogo na loja para a pessoa dar a nota quando quiser. A janela de dentro do
  * app não serve aqui: o Google pede que ela não venha de um botão (tem cota e pode não aparecer).
  */
 export function openStoreRating(
   open = (url: string) => window.open(url, "_blank"),
 ) {
   track("review_store_opened");
-  open(`market://details?id=${STORE_ID}`);
+  open(
+    isIos()
+      ? `https://apps.apple.com/app/id${APP_STORE_ID}?action=write-review`
+      : `market://details?id=${STORE_ID}`,
+  );
 }

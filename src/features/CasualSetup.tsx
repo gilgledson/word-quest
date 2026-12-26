@@ -13,6 +13,7 @@ import { BOARD_SIZES, DEFAULT_BOARD, type BoardSize } from "../game/online";
 import { OPPONENTS, randomOpponent } from "../game/opponents";
 import { OPPONENT_LEVELS } from "../game/opponent";
 import { OpponentAvatar } from "../components/OpponentAvatar";
+import { chanceAllowed } from "../services/ios";
 import { usePlayer } from "../stores/player";
 import { track } from "../services/telemetry";
 import { BoardSizePicker } from "./BoardSizePicker";
@@ -138,7 +139,13 @@ export function CasualSetup() {
           ))}
         </div>
         <p className="online-hint">
-          {rival ? t.against(rival.name) : t.randomHint}
+          {chanceAllowed()
+            ? rival
+              ? t.against(rival.name)
+              : t.randomHint
+            : rival
+              ? t.againstPlain(rival.name)
+              : t.randomHintPlain}
         </p>
         <button type="button" className="button primary" onClick={start}>
           <Swords size={20} aria-hidden="true" /> {t.start}

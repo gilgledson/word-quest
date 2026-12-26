@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router-dom";
 import { ShopAvatars, ShopBoards, ShopFrames } from "./ShopFrames";
 import { CoinPacksButton } from "./CoinPacks";
 import { LuckyChest } from "./LuckyChest";
+import { chanceAllowed } from "../services/ios";
 import {
   Crown,
   LayoutGrid,
@@ -161,7 +162,7 @@ export function Shop() {
             <ShopBoards onNote={setNote} />
           ) : (
             <ul className="shop-list" aria-label={t.forSale}>
-              <LuckyChest onNote={setNote} />
+              {chanceAllowed() && <LuckyChest onNote={setNote} />}
               {SHOP_ITEMS.map((item) => {
                 const owned = itemCount(player, item.id);
                 return (

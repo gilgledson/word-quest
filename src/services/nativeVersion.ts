@@ -14,6 +14,8 @@ export function nativeVersion(): Promise<string | undefined> {
       : undefined;
     return Promise.resolve(fake);
   }
+  // No iOS a numeração é outra (1.0): o convite para atualizar é só da Play Store.
+  if (Capacitor.getPlatform() === "ios") return Promise.resolve(undefined);
   cached ??= CapacitorUpdater.current().then(
     (r) => r.native || undefined,
     () => undefined,

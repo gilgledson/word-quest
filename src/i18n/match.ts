@@ -762,6 +762,7 @@ export const MT = texts({
       m === 3 ? " · 3× triple la lettre" : " · 2× double la lettre",
     points: (n: number) => `${n} ${n < 2 ? "point" : "points"}`,
     noRightLetter: "Aucune bonne lettre",
+    wrongRule: "Chaque lettre fausse enlève 1 point",
     onlyFitting:
       "Toutes les lettres ne conviennent pas\u00a0: utilise seulement celles qui vont",
     returned: (n: number) =>

@@ -2965,6 +2965,81 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
   }
 }
 
+/* Denunciar e bloquear jogador (features/playerSafety): link do perfil e das mensagens, e a folha. */
+.safety-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 4px auto 0;
+  border: 0;
+  background: none;
+  color: #8a5a1a;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Cabeçalho compacto, como no "Como jogar": em 360×640 o botão de enviar aparece sem rolar. */
+.safety-sheet .bottom-sheet-head {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+.safety-sheet .safety-reasons {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.safety-sheet legend {
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+.safety-sheet label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.safety-sheet input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: #2a7de1;
+}
+.safety-sheet .safety-also {
+  margin-top: 6px;
+  border-top: 1px solid #ead9b4;
+  font-weight: 800;
+}
+.safety-note {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.safety-done {
+  margin: 8px 0 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.safety-error {
+  color: #b3261e;
+  font-weight: 700;
+}
+.safety-send {
+  width: 100%;
+}
+.safety-blocked {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.daily-rank-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
 /* Sino de notificações no topo (ao lado do som) e o painel que ele abre. */
 .bell-button {
   position: relative;
@@ -4046,6 +4121,8 @@ body:has(.swap-backdrop, .notif-backdrop, [aria-modal="true"])
   align-items: center;
   justify-content: space-between;
   margin-bottom: 10px;
+  /* A folha não encosta no topo da tela: sem a margem da barra de status do `header` geral. */
+  padding-block: 14px;
 }
 .bottom-sheet-head h2 {
   margin: 0;

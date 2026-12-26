@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router-dom";
+import { isIos } from "../services/ios";
 import {
   Check,
   Flag,
@@ -43,7 +44,7 @@ import { usePlayer } from "../stores/player";
 
 const ERROS: Record<TemaErro, () => string> = {
   limite: () => t.errLimit,
-  verificacao: () => t.errCheck,
+  verificacao: () => (isIos() ? t.errCheckIos : t.errCheck),
   offline: () => t.errOffline,
   falha: () => t.errFail,
   grade: () => t.errGrid,

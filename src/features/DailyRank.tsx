@@ -34,11 +34,15 @@ import {
   type RankDeps,
 } from "../services/dailyRank";
 import { buzz } from "../services/haptics";
+import { isIos } from "../services/ios";
+import { onlineAvailable } from "../services/online";
 import type { Player } from "../services/repository";
 import { playSfx } from "../services/sound";
 import { track } from "../services/telemetry";
 import { usePlayer } from "../stores/player";
 import { useLeague } from "./League";
+import { shownName } from "./playerSafety";
+import { playerT } from "../i18n/player";
 import { dailyRankT as t } from "../i18n/screens";
 
 /**
@@ -399,7 +403,7 @@ export function DailyRankCard({ date }: { date: string }) {
               <span className="daily-podium-name">
                 <span className="sr-only">{t.rank(i + 1)} </span>
                 <span {...(r.uid === me ? {} : CLARITY_MASK)}>
-                  {r.uid === me ? t.you2 : r.name}
+                  {r.uid === me ? t.you2 : shownName(player, r.uid, r.name)}
                 </span>
               </span>
               <small>{t.pointsLabel(r.score)}</small>
@@ -488,6 +492,7 @@ function DailyRankList({
   mine?: { rank: number; row: DailyRankEntry };
   onClose: () => void;
 }) {
+  const player = usePlayer((s) => s.player);
   const shown = rows.slice(0, LIST_ROWS);
   const at = rows.findIndex((r) => r.uid === me);
   const pinned =
@@ -507,9 +512,20 @@ function DailyRankList({
       </span>
       <Face row={r} size={30} />
       <span className="daily-rank-name">
-        <span {...(r.uid === me ? {} : CLARITY_MASK)}>
-          {r.uid === me ? t.you2 : r.name}
-        </span>
+        {r.uid === me || !onlineAvailable() ? (
+          <span {...(r.uid === me ? {} : CLARITY_MASK)}>
+            {r.uid === me ? t.you2 : shownName(player, r.uid, r.name)}
+          </span>
+        ) : (
+          <Link
+            to={`/jogador/${r.uid}`}
+            state={{ row: { ...r, xp: 0 } }}
+            aria-label={playerT.open(shownName(player, r.uid, r.name))}
+            {...CLARITY_MASK}
+          >
+            {shownName(player, r.uid, r.name)}
+          </Link>
+        )}
       </span>
       <span className="daily-rank-score">{r.score}</span>
     </li>
@@ -641,7 +657,9 @@ export function DailyRankResultFlow({ home = false }: { home?: boolean }) {
             {t.coins(result.coins)}
           </p>
         ) : result.noPlay ? (
-          <p className="daily-rank-noplay">{t.noPlay}</p>
+          <p className="daily-rank-noplay">
+            {isIos() ? t.noPlayIos : t.noPlay}
+          </p>
         ) : (
           <p className="daily-rank-keep">{t.keepGoing}</p>
         )}

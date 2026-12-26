@@ -26,6 +26,7 @@ export const ReCaptchaEnterpriseProvider = Off;
 export const getAuth = off;
 export const initializeAuth = off;
 export const inMemoryPersistence = {};
+export const indexedDBLocalPersistence = {};
 export const signInAnonymously = off;
 export const signInWithCustomToken = off;
 export const signInWithCredential = off;
@@ -35,7 +36,9 @@ export const linkWithCredential = off;
 export const linkWithPopup = off;
 export const linkWithRedirect = off;
 export const unlink = off;
+export const updateCurrentUser = off;
 export const GoogleAuthProvider = Off;
+export const OAuthProvider = Off;
 // firebase/functions
 export const getFunctions = off;
 export const httpsCallable = off;

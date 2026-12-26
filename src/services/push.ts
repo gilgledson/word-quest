@@ -1,6 +1,7 @@
 /**
- * Notificações do duelo por turnos ("Fulano jogou! É sua vez"). Só no app Android a partir da
- * versão 6.0 (com o plugin de push); nas versões antigas e na web nada acontece. As mensagens saem
+ * Notificações do duelo por turnos ("Fulano jogou! É sua vez"). Só no app: Android a
+ * partir da versão 6.0 (com o plugin de push) e iPhone (o AppDelegate troca o token da Apple pelo
+ * do Firebase); nas versões antigas e na web nada acontece. As mensagens saem
  * das Cloud Functions (functions/index.js) para o token que este aparelho grava em `push/<uid>`.
  *
  * A permissão é pedida na hora em que faz sentido (o jogador entrou num duelo por turnos, desafiou

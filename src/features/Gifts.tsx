@@ -30,6 +30,7 @@ import {
 import { giftT as t } from "../i18n/player";
 import { framesT } from "../i18n/screens";
 import { coinSource } from "../services/coinFlow";
+import { isIos } from "../services/ios";
 import { onlineBackend, type Gift } from "../services/online";
 import { track } from "../services/telemetry";
 import { dailyClaimedThisOpen } from "./openFlags";
@@ -242,7 +243,9 @@ export function GiftSheet({
         </div>
       ) : !allowed ? (
         <div className="gift-gate">
-          <p>{pg.configured ? t.needPlayGames : t.appOnly}</p>
+          <p>
+            {pg.configured ? t.needPlayGames : isIos() ? t.notOnIos : t.appOnly}
+          </p>
           {pg.configured && (
             <button
               type="button"

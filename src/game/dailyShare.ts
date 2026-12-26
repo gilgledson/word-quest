@@ -1,3 +1,4 @@
+import { isIos } from "../services/ios";
 import { isPortal } from "../services/platform";
 import { key, positions, type Puzzle, type Session } from "./crossword-engine";
 import { sharedText as t } from "../i18n/result";
@@ -5,8 +6,10 @@ import { sharedText as t } from "../i18n/result";
 /** Página do jogo na Play Store: vai em todo texto compartilhado. */
 export const STORE_URL =
   "https://play.google.com/store/apps/details?id=br.com.wordquest.game";
+/** No iPhone vai o site (serve a qualquer aparelho): a App Store não aceita link da Play. */
+export const SITE_URL = "https://wordquest.com.br";
 /** Link no fim do texto: no portal CrazyGames, nenhum (links para fora são proibidos lá). */
-const storeLine = () => (isPortal() ? [] : [STORE_URL]);
+const storeLine = () => (isPortal() ? [] : [isIos() ? SITE_URL : STORE_URL]);
 
 /** Linha do resultado, do ponto de vista de quem compartilha. */
 const headline = (p: number, ai: number, rival: string) =>

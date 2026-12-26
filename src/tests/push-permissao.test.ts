@@ -9,6 +9,7 @@ const m = vi.hoisted(() => {
       return { ...perm };
     }),
     register: vi.fn(async () => {}),
+    createChannel: vi.fn(async () => {}),
   };
 });
 const { perm, requestPermissions, register } = m;
@@ -20,7 +21,7 @@ vi.mock("@capacitor/push-notifications", () => ({
   PushNotifications: {
     checkPermissions: vi.fn(async () => ({ ...m.perm })),
     requestPermissions: m.requestPermissions,
-    createChannel: vi.fn(async () => {}),
+    createChannel: m.createChannel,
     addListener: vi.fn(async () => ({ remove: () => {} })),
     register: m.register,
   },
@@ -45,6 +46,14 @@ describe("permissão de avisos no celular", () => {
     expect(await pushState()).toBe("denied");
     perm.receive = "granted";
     expect(await pushState()).toBe("granted");
+  });
+
+  it("no iPhone não existe canal de avisos: o aparelho é registrado mesmo assim", async () => {
+    perm.receive = "granted";
+    m.createChannel.mockRejectedValueOnce(new Error("Not available on iOS"));
+    const { enableDuelPush } = await import("../services/push");
+    await enableDuelPush({ ask: false });
+    expect(register).toHaveBeenCalledTimes(1);
   });
 
   it("renovar sem pedir não mostra a janela; pedir depois mostra", async () => {

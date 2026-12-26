@@ -24,9 +24,9 @@ import { agoOf, recentRivals, type Rival } from "../game/rivals";
 import { rivalsText as R } from "../i18n/rivals";
 import { CLARITY_MASK } from "../services/clarity";
 import { track } from "../services/telemetry";
-import { usePlayer } from "../stores/player";
 import { befriend, useBond } from "./friendActions";
 import { challengeLink } from "./Friends";
+import { useRivalBook } from "./playerSafety";
 
 function FriendButton({ rival }: { rival: Rival }) {
   const bond = useBond(rival.uid);
@@ -110,7 +110,7 @@ function RivalRow({ rival }: { rival: Rival }) {
 
 /** A busca e a lista (o conteúdo do bottom sheet). */
 export function RivalsList() {
-  const book = usePlayer((s) => s.player.rivals);
+  const book = useRivalBook();
   const [query, setQuery] = useState("");
   const all = recentRivals(book);
   const shown = recentRivals(book, query);
@@ -148,7 +148,7 @@ export function RivalsList() {
  * Tocar abre o bottom sheet.
  */
 export function RivalsStrip() {
-  const book = usePlayer((s) => s.player.rivals);
+  const book = useRivalBook();
   const [open, setOpen] = useState(false);
   const rivals = recentRivals(book);
   if (!rivals.length && !open) return null;

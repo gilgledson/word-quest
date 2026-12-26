@@ -11,6 +11,7 @@ import { ArrowRight, KeyRound, SquarePlus, Swords } from "lucide-react";
 import { usePlayer } from "../stores/player";
 import { levels, today } from "../data/catalog";
 import { dailyFinished } from "../game/dailyShare";
+import { useRivalBook } from "./playerSafety";
 import { recentRivals } from "../game/rivals";
 import { rivalProfile, roomSource } from "../game/online";
 import { avatarOf } from "../game/avatars";
@@ -131,7 +132,7 @@ function MatchesPanel() {
 function FriendsPanel() {
   const enabled = useInboxEnabled();
   const friends = useInbox((s) => s.friends);
-  const book = usePlayer((s) => s.player.rivals);
+  const book = useRivalBook();
   const rivals = recentRivals(book);
   const people = enabled && friends.length ? friends : rivals;
   const title = enabled && friends.length ? w.friendsTitle : w.rivalsTitle;

@@ -76,6 +76,8 @@ export const onlineText = texts({
     unavailable:
       "Não foi possível falar com o servidor. Confira a internet e tente de novo.",
     updateApp: "Atualize o WordQuest na Play Store para jogar o duelo ao vivo.",
+    updateAppIos:
+      "Atualize o WordQuest na App Store para jogar o duelo ao vivo.",
     unverifiedBrowser:
       "Não conseguimos verificar este navegador. Tente de novo ou jogue pelo app.",
     missing: "Não achei nenhuma partida com esse código.",
@@ -153,6 +155,8 @@ export const onlineText = texts({
       `Quem vencer leva ${prize} moedas. Você tem ${coins}.`,
     joinAndBet: (bet: number) => `Entrar e apostar ${bet}`,
     joinMatch: "Entrar na partida",
+    betNotHere:
+      "Esta partida vale moedas, e isso não existe no iPhone. Peça ao seu amigo para criar outra sem valer moedas.",
     // Configuração
     you: "Você",
     yourFriend: "Seu amigo",
@@ -332,6 +336,7 @@ export const onlineText = texts({
     unavailable:
       "Couldn't reach the server. Check your connection and try again.",
     updateApp: "Update WordQuest on the Play Store to play live duels.",
+    updateAppIos: "Update WordQuest on the App Store to play live duels.",
     unverifiedBrowser:
       "We couldn't verify this browser. Try again or play in the app.",
     missing: "No match found with that code.",
@@ -405,6 +410,8 @@ export const onlineText = texts({
     winnerTakes: (prize, coins) =>
       `The winner takes ${prize} coins. You have ${coins}.`,
     joinAndBet: (bet) => `Join and bet ${bet}`,
+    betNotHere:
+      "This match is played for coins, which isn't available on iPhone. Ask your friend to create one without coins at stake.",
     joinMatch: "Join match",
     you: "You",
     yourFriend: "Your friend",
@@ -578,6 +585,7 @@ export const onlineText = texts({
     unavailable:
       "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
     updateApp: "Actualiza WordQuest en Play Store para jugar duelos en vivo.",
+    updateAppIos: "Actualiza WordQuest en App Store para jugar duelos en vivo.",
     unverifiedBrowser:
       "No pudimos verificar este navegador. Inténtalo de nuevo o juega en la app.",
     missing: "No encontré ninguna partida con ese código.",
@@ -652,6 +660,8 @@ export const onlineText = texts({
     winnerTakes: (prize, coins) =>
       `Quien gane se lleva ${prize} monedas. Tienes ${coins}.`,
     joinAndBet: (bet) => `Entrar y apostar ${bet}`,
+    betNotHere:
+      "Esta partida se juega por monedas, y eso no existe en el iPhone. Pídele a tu amigo que cree otra sin monedas en juego.",
     joinMatch: "Entrar a la partida",
     you: "Tú",
     yourFriend: "Tu amigo",
@@ -829,6 +839,8 @@ export const onlineText = texts({
       "Impossible de joindre le serveur. Vérifie ta connexion et réessaie.",
     updateApp:
       "Mets à jour WordQuest sur le Play Store pour jouer au duel en direct.",
+    updateAppIos:
+      "Mets à jour WordQuest sur l'App Store pour jouer au duel en direct.",
     unverifiedBrowser:
       "Nous n'avons pas pu vérifier ce navigateur. Réessaie ou joue dans l'appli.",
     missing: "Aucune partie trouvée avec ce code.",
@@ -903,6 +915,8 @@ export const onlineText = texts({
     winnerTakes: (prize: number, coins: number) =>
       `Le gagnant remporte ${prize} ${pieces(prize)}. Tu en as ${coins}.`,
     joinAndBet: (bet: number) => `Rejoindre et miser ${bet}`,
+    betNotHere:
+      "Cette partie se joue avec une mise en pièces, ce qui n'existe pas sur iPhone. Demande à ton ami d'en créer une sans mise.",
     joinMatch: "Rejoindre la partie",
     you: "Toi",
     yourFriend: "Ton ami",

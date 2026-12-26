@@ -90,6 +90,7 @@ export const useInboxEnabled = () =>
       onlineAvailable() &&
       (!!(s.player.league || s.player.leagueTier) ||
         !!s.player.onlineMatches?.length ||
+        !!Object.keys(s.player.blocked ?? {}).length ||
         !!s.player.feedbackSent),
   );
 
@@ -110,12 +111,37 @@ export function InboxWatcher() {
         useInbox.setState({ uid });
         const put = (patch: Partial<Inbox>) =>
           alive && useInbox.setState(patch);
+        // Quem foi bloqueado não aparece (o servidor já recusa; isto cobre o que veio antes).
+        const allowed = (from: string) =>
+          !usePlayer.getState().player.blocked?.[from];
+        if (backend.blocks)
+          stops.push(
+            backend.blocks(uid, (l) => {
+              if (!alive) return;
+              const blocked = Object.fromEntries(
+                l.map((e) => [e.uid, { name: e.name, at: e.at }]),
+              );
+              usePlayer
+                .getState()
+                .update((p) => (l.length || p.blocked ? { ...p, blocked } : p));
+              useInbox.setState((s) => ({
+                challenges: s.challenges.filter((c) => !blocked[c.from]),
+                requests: s.requests.filter((r) => !blocked[r.uid]),
+              }));
+            }),
+          );
         if (backend.challenges)
-          stops.push(backend.challenges(uid, (l) => put({ challenges: l })));
+          stops.push(
+            backend.challenges(uid, (l) =>
+              put({ challenges: l.filter((c) => allowed(c.from)) }),
+            ),
+          );
         if (backend.friendRequests)
           stops.push(
             backend.friendRequests(uid, (l) =>
-              put({ requests: newestFirst(l) }),
+              put({
+                requests: newestFirst(l.filter((r) => allowed(r.uid))),
+              }),
             ),
           );
         if (backend.friends)

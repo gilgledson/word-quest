@@ -30,11 +30,13 @@ import {
   type OnlineRoom,
   type OnlineSeat,
 } from "../game/online";
+import { lang as gameLang } from "../i18n";
 import type { LobbyEntry } from "../game/matchmaking";
 import {
   UnverifiedError,
   type Challenge,
   type FriendEntry,
+  type BlockedEntry,
   type Gift,
   type TeamMessage,
   teamMessageOf,
@@ -446,6 +448,47 @@ export function firebaseBackend(): OnlineBackend {
     async dismissTeamMessage(id) {
       const me = await uid();
       await remove(ref(db, `teamMessages/${me}/${id}`));
+    },
+    async block(other, name) {
+      const me = await uid();
+      // Tudo junto: ou bloqueia e desfaz a amizade, ou nada muda (a Function apaga o outro lado).
+      await update(ref(db), {
+        [`blocks/${me}/${other}`]: {
+          name: name.slice(0, 30),
+          at: serverTimestamp(),
+        },
+        [`friends/${me}/${other}`]: null,
+        [`friendRequests/${me}/${other}`]: null,
+        [`friendRequests/${other}/${me}`]: null,
+      });
+    },
+    async unblock(other) {
+      const me = await uid();
+      await remove(ref(db, `blocks/${me}/${other}`));
+    },
+    blocks(who, onList) {
+      return onValue(
+        ref(db, `blocks/${who}`),
+        (snap) => {
+          const all = (snap.val() ?? {}) as Record<
+            string,
+            Omit<BlockedEntry, "uid">
+          >;
+          onList(Object.entries(all).map(([id, e]) => ({ ...e, uid: id })));
+        },
+        // Sem leitura (sem rede, regra antiga): vale a lista do aparelho.
+        () => {},
+      );
+    },
+    async report(other, row) {
+      const me = await uid();
+      await set(ref(db, `reports/${other}/${me}`), {
+        ...row,
+        name: row.name.slice(0, 30),
+        lang: gameLang(),
+        platform: Capacitor.getPlatform(),
+        at: serverTimestamp(),
+      });
     },
     async withdraw(code) {
       // Na mesma transação: se o convidado entrou neste instante, a sala fica e a partida começa.

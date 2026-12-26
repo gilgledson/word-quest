@@ -573,6 +573,9 @@ export const casualT = texts({
     any: "Qualquer",
     against: (name: string) => `Partida contra ${name}, sem aposta.`,
     randomHint: "O adversário é sorteado ao começar. Sem aposta.",
+    // iPhone: lá não existe aposta (services/ios, chanceAllowed).
+    againstPlain: (name: string) => `Partida contra ${name}.`,
+    randomHintPlain: "O adversário é sorteado ao começar.",
     start: "Começar partida",
   },
   en: {
@@ -596,6 +599,8 @@ export const casualT = texts({
     any: "Any",
     against: (name: string) => `Match against ${name}, no bet.`,
     randomHint: "Your rival is picked at random when you start. No bet.",
+    againstPlain: (name: string) => `Match against ${name}.`,
+    randomHintPlain: "Your rival is picked at random when you start.",
     start: "Start match",
   },
   es: {
@@ -620,6 +625,8 @@ export const casualT = texts({
     any: "Cualquiera",
     against: (name: string) => `Partida contra ${name}, sin apuesta.`,
     randomHint: "Tu rival se elige al azar al empezar. Sin apuesta.",
+    againstPlain: (name: string) => `Partida contra ${name}.`,
+    randomHintPlain: "Tu rival se elige al azar al empezar.",
     start: "Empezar partida",
   },
   fr: {
@@ -644,6 +651,8 @@ export const casualT = texts({
     any: "Peu importe",
     against: (name: string) => `Partie contre ${name}, sans mise.`,
     randomHint: "L'adversaire est tiré au sort au début. Sans mise.",
+    againstPlain: (name: string) => `Partie contre ${name}.`,
+    randomHintPlain: "L'adversaire est tiré au sort au début.",
     start: "Lancer la partie",
   },
 });
@@ -2594,6 +2603,7 @@ export const dailyRankT = texts({
     coins: (n: number) => `+${n} moedas`,
     noPlay:
       "O prêmio do pódio é para quem conecta o Play Games. Conecte no Perfil para ganhar da próxima vez!",
+    noPlayIos: "O prêmio do pódio ainda não está disponível no iPhone.",
     keepGoing: "Jogue hoje para subir no ranking.",
     playToday: "Jogar o desafio de hoje",
     ok: "Continuar",
@@ -2648,6 +2658,7 @@ export const dailyRankT = texts({
     coins: (n: number) => `+${n} coins`,
     noPlay:
       "Podium prizes go to players connected to Play Games. Connect in your Profile to win next time!",
+    noPlayIos: "Podium prizes aren't available on iPhone yet.",
     keepGoing: "Play today to climb the ranking.",
     playToday: "Play today's challenge",
     ok: "Continue",
@@ -2703,6 +2714,7 @@ export const dailyRankT = texts({
     coins: (n: number) => `+${n} monedas`,
     noPlay:
       "El premio del podio es para quien conecta Play Games. ¡Conéctalo en tu Perfil para ganar la próxima vez!",
+    noPlayIos: "El premio del podio todavía no está disponible en el iPhone.",
     keepGoing: "Juega hoy para subir en el ranking.",
     playToday: "Jugar el desafío de hoy",
     ok: "Continuar",
@@ -2764,6 +2776,7 @@ export const dailyRankT = texts({
     coins: (n: number) => `+${n} pièces`,
     noPlay:
       "Le prix du podium est réservé à ceux qui connectent Play Games. Connecte-le dans ton Profil pour gagner la prochaine fois\u00a0!",
+    noPlayIos: "Le prix du podium n'est pas encore disponible sur iPhone.",
     keepGoing: "Joue aujourd'hui pour grimper au classement.",
     playToday: "Jouer le défi du jour",
     ok: "Continuer",

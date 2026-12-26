@@ -1,9 +1,9 @@
 /**
- * Fluxos da conta Google (Perfil → Conta e boas-vindas da web). Plano: docs/planos/login-google.md.
+ * Fluxos da conta Google ou Apple (Perfil → Conta e boas-vindas da web). Plano: docs/planos/login-google.md.
  *
  * Regras que este módulo garante:
- * - ligar o Google mantém o uid (nenhum dado muda de dono);
- * - conta Google de outro jogador → conflito com escolha explícita; nada é juntado;
+ * - ligar o Google ou a Apple mantém o uid (nenhum dado muda de dono);
+ * - conta de outro jogador → conflito com escolha explícita; nada é juntado;
  * - antes de trocar de conta ou sair: progresso enviado (fila vazia) + cópia no aparelho + cópia no
  *   servidor; sem isso, a troca/saída NÃO acontece;
  * - moedas e itens ficam como hoje (por aparelho), só o progresso não econômico acompanha a conta.
@@ -19,8 +19,21 @@ import {
 import { usePlayer } from "../stores/player";
 import { backupLocal, latestLocalBackup } from "./backups";
 import { accountFlag } from "./featureFlags";
-import type { AccountSummary, GoogleInfo, LinkOutcome } from "./googleAccount";
-import { initialPlayer, repository, type Player } from "./repository";
+import type {
+  AccountInfo,
+  AccountSummary,
+  LinkOutcome,
+  Provider,
+} from "./googleAccount";
+import { linkAccountOnce, playSaveAllowed } from "./accountLink";
+import { playGamesStatus, writeCloudSave } from "./playGames";
+import {
+  cloudAccount,
+  initialPlayer,
+  repository,
+  wipePlayer,
+  type Player,
+} from "./repository";
 import { track } from "./telemetry";
 
 type GoogleModule = typeof import("./googleAccount");
@@ -31,8 +44,9 @@ export function setGoogleModuleForTests(fake: () => Promise<GoogleModule>) {
 }
 
 export interface Conflict {
+  provider: Provider;
   credential: OAuthCredential;
-  other: { uid: string; google: GoogleInfo; summary?: AccountSummary };
+  other: { uid: string; summary?: AccountSummary } & AccountInfo;
 }
 
 export type SyncState = "off" | "idle" | "syncing" | "ok" | "offline" | "error";
@@ -42,9 +56,11 @@ export type Notice =
   | "cancelled"
   | "offline"
   | "error"
+  | "emailInUse"
   | "pending"
   | "signedOut"
-  | "sessionLost";
+  | "sessionLost"
+  | "deleteCancelled";
 
 interface AccountStore {
   busy: boolean;
@@ -53,6 +69,8 @@ interface AccountStore {
   conflict?: Conflict;
   /** A sessão do Firebase não é mais a conta registrada no aparelho (ver checkSession). */
   mismatch?: "lost" | "other";
+  /** Janela de excluir a conta: perguntando ou já excluída (falta recomeçar o jogo). */
+  deleting?: "ask" | "done";
 }
 export const useAccount = create<AccountStore>(() => ({
   busy: false,
@@ -65,7 +83,7 @@ let syncedText: string | undefined;
 
 /** O aparelho tem progresso que ainda não foi confirmado no servidor. */
 export const hasPendingProgress = () =>
-  !!player().account?.google && syncedText !== progressText(player());
+  cloudAccount(player().account) && syncedText !== progressText(player());
 
 /** Recarrega o app depois de trocar de conta (liga, amigos e duelos recomeçam com a conta nova). */
 let reload = () => window.location.reload();
@@ -73,20 +91,25 @@ export function setReloadForTests(fn: () => void) {
   reload = fn;
 }
 
-function setAccount(uid: string, google: GoogleInfo) {
+function setAccount({ uid, google, apple }: { uid: string } & AccountInfo) {
   usePlayer.getState().update((p) => ({
     ...p,
-    account: { uid, google, at: Date.now() },
+    account: {
+      uid,
+      ...(google ? { google } : {}),
+      ...(apple ? { apple } : {}),
+      at: Date.now(),
+    },
   }));
 }
 
 /**
  * Envia e recebe o progresso não econômico (transação; nunca perde nada de nenhum lado). Só com conta
- * Google, flag ligada e a mesma conta na sessão. Devolve se ficou tudo confirmado no servidor.
+ * Google ou Apple, flag ligada e a mesma conta na sessão. Devolve se ficou tudo confirmado no servidor.
  */
 export async function syncNow(): Promise<boolean> {
   const acc = player().account;
-  if (!acc?.google || !accountFlag("cloudSyncProgress")) {
+  if (!cloudAccount(acc) || !accountFlag("cloudSyncProgress")) {
     useAccount.setState({ sync: "off" });
     return false;
   }
@@ -132,7 +155,7 @@ const codeOf = (e: unknown) =>
  */
 export async function checkSession(): Promise<void> {
   const acc = player().account;
-  if (!acc?.google) return;
+  if (!cloudAccount(acc)) return;
   try {
     const g = await loader();
     const session = await g.sessionNow();
@@ -148,32 +171,36 @@ export async function checkSession(): Promise<void> {
 }
 
 /** Trata o resultado da ligação (popup, nativo ou volta do redirecionamento). */
-async function handleOutcome(g: GoogleModule, out: LinkOutcome) {
+async function handleOutcome(
+  g: GoogleModule,
+  out: LinkOutcome,
+  provider: Provider = "google",
+) {
   switch (out.kind) {
     case "linked":
-      setAccount(out.uid, out.google);
-      track("google_link_ok");
+      setAccount(out);
+      track(`${provider}_link_ok`);
       await backupLocal(out.uid, player(), "link").catch(() => {});
       useAccount.setState({ notice: "linked", mismatch: undefined });
       void syncNow();
       return;
     case "conflict": {
-      track("google_conflict_shown");
+      track(`${provider}_conflict_shown`);
       let other: Conflict["other"];
       try {
         other = await g.peekAccount(out.credential);
       } catch (e) {
-        track("google_link_error", { code: codeOf(e).slice(0, 40) });
+        track(`${provider}_link_error`, { code: codeOf(e).slice(0, 40) });
         useAccount.setState({ notice: "error" });
         return;
       }
-      const conflict = { credential: out.credential, other };
+      const conflict = { provider, credential: out.credential, other };
       // É a própria conta registrada no aparelho (sessão perdida: dados do navegador apagados ou
       // sessão expirada): só entra de novo nela, sem trocar nada do jogador.
       if (other.uid === player().account?.uid) {
         const entered = await g.enterAccount(out.credential);
-        setAccount(entered.uid, entered.google);
-        track("google_session_restored");
+        setAccount(entered);
+        track(`${provider}_session_restored`);
         useAccount.setState({ notice: "linked", mismatch: undefined });
         void syncNow();
         return;
@@ -189,32 +216,41 @@ async function handleOutcome(g: GoogleModule, out: LinkOutcome) {
       return;
     }
     case "cancelled":
-      track("google_link_cancel");
+      track(`${provider}_link_cancel`);
       useAccount.setState({ notice: "cancelled" });
       return;
     case "offline":
-      track("google_link_error", { code: "offline" });
+      track(`${provider}_link_error`, { code: "offline" });
       useAccount.setState({ notice: "offline" });
+      return;
+    case "emailInUse":
+      track(`${provider}_link_error`, { code: "email-in-use" });
+      useAccount.setState({ notice: "emailInUse" });
       return;
     case "redirecting":
       return;
     case "error":
-      track("google_link_error", { code: out.code.slice(0, 40) });
+      track(`${provider}_link_error`, { code: out.code.slice(0, 40) });
       useAccount.setState({ notice: "error" });
       return;
   }
 }
 
 /** "Vincular conta Google" / "Continuar com Google". */
-export async function linkGoogleFlow(): Promise<void> {
+export const linkGoogleFlow = () => linkFlow("google");
+/** "Continuar com a Apple" (iPhone). */
+export const linkAppleFlow = () => linkFlow("apple");
+
+async function linkFlow(provider: Provider): Promise<void> {
   if (useAccount.getState().busy) return;
   useAccount.setState({ busy: true, notice: undefined });
-  track("google_link_start");
+  track(`${provider}_link_start`);
   try {
     const g = await loader();
-    await handleOutcome(g, await g.linkGoogle());
+    const out = await (provider === "apple" ? g.linkApple() : g.linkGoogle());
+    await handleOutcome(g, out, provider);
   } catch (e) {
-    track("google_link_error", { code: codeOf(e).slice(0, 40) });
+    track(`${provider}_link_error`, { code: codeOf(e).slice(0, 40) });
     useAccount.setState({ notice: "error" });
   } finally {
     useAccount.setState({ busy: false });
@@ -234,12 +270,12 @@ export async function finishRedirectFlow(): Promise<void> {
 }
 
 /**
- * Antes de sair da conta atual: progresso confirmado no servidor (se a conta tem Google) e cópia no
+ * Antes de sair da conta atual: progresso confirmado no servidor (se a conta tem Google ou Apple) e cópia no
  * aparelho e no servidor. Devolve `false` (e avisa) se algo não deu certo — quem chama NÃO segue.
  */
 async function secureCurrent(g: GoogleModule, reason: string) {
   const p = player();
-  if (p.account?.google && accountFlag("cloudSyncProgress")) {
+  if (cloudAccount(p.account) && accountFlag("cloudSyncProgress")) {
     if (!(await syncNow())) {
       useAccount.setState({ notice: "pending" });
       return false;
@@ -270,19 +306,19 @@ function freshPlayer(current: Player): Player {
 async function switchTo(conflict: Conflict, why: "confirmed" | "blank") {
   const g = await loader();
   if (!(await secureCurrent(g, "switch"))) return;
-  let entered: { uid: string; google: GoogleInfo };
+  let entered: { uid: string } & AccountInfo;
   try {
     entered = await g.enterAccount(conflict.credential);
   } catch (e) {
     const code = codeOf(e);
-    track("google_switch_error", { code: code.slice(0, 40) });
+    track(`${conflict.provider}_switch_error`, { code: code.slice(0, 40) });
     useAccount.setState({
       notice: code.includes("network") ? "offline" : "error",
     });
     return;
   }
   await completeSwitch(g, entered);
-  track("google_conflict_choice", { choice: "switch", why });
+  track(`${conflict.provider}_conflict_choice`, { choice: "switch", why });
 }
 
 /**
@@ -292,7 +328,7 @@ async function switchTo(conflict: Conflict, why: "confirmed" | "blank") {
  */
 async function completeSwitch(
   g: GoogleModule,
-  entered: { uid: string; google: GoogleInfo },
+  entered: { uid: string } & AccountInfo,
 ) {
   const current = player();
   const [backup, progress] = await Promise.all([
@@ -322,6 +358,8 @@ export function canMoveGoogleHere(me: Player, other?: AccountSummary) {
 
 /** Liga a conta Google a ESTE perfil, soltando-a do outro (que continua existindo, sem conta). */
 async function moveHere(conflict: Conflict) {
+  // Só o Google: o token da Apple não serve para os dois passos (soltar de lá e ligar aqui).
+  if (conflict.provider !== "google") return;
   if (!canMoveGoogleHere(player(), conflict.other.summary)) return;
   const g = await loader();
   const uid = player().account?.uid ?? (await g.sessionNow())?.uid ?? "";
@@ -332,7 +370,7 @@ async function moveHere(conflict: Conflict) {
     useAccount.setState({ notice: "error" });
     return;
   }
-  let linked: { uid: string; google: GoogleInfo };
+  let linked: { uid: string } & AccountInfo;
   try {
     linked = await g.moveGoogleHere(conflict.credential);
   } catch (e) {
@@ -343,7 +381,7 @@ async function moveHere(conflict: Conflict) {
     });
     return;
   }
-  setAccount(linked.uid, linked.google);
+  setAccount(linked);
   track("google_conflict_choice", { choice: "move" });
   useAccount.setState({
     conflict: undefined,
@@ -358,7 +396,7 @@ export async function resolveConflict(choice: "stay" | "switch" | "move") {
   const conflict = useAccount.getState().conflict;
   if (!conflict) return;
   if (choice === "stay") {
-    track("google_conflict_choice", { choice: "stay" });
+    track(`${conflict.provider}_conflict_choice`, { choice: "stay" });
     useAccount.setState({ conflict: undefined });
     return;
   }
@@ -372,15 +410,15 @@ export async function resolveConflict(choice: "stay" | "switch" | "move") {
 }
 
 /**
- * A sessão do aparelho está noutra conta Google (troca interrompida no meio): conclui a troca para
+ * A sessão do aparelho está noutra conta (troca interrompida no meio): conclui a troca para
  * a conta da sessão. O jogador atual é copiado antes.
  */
 export async function repairMismatch(): Promise<void> {
   const g = await loader();
   const session = await g.sessionNow();
-  if (!session?.google) return;
+  if (!session?.google && !session?.apple) return;
   await backupLocal(player().account?.uid ?? "", player(), "repair");
-  await completeSwitch(g, { uid: session.uid, google: session.google });
+  await completeSwitch(g, session);
 }
 
 /**
@@ -408,4 +446,74 @@ export async function signOutFlow(): Promise<void> {
   } finally {
     useAccount.setState({ busy: false });
   }
+}
+
+/** Dados do jogador que ficam fora do banco local: temas criados, código da medição e a saída pendente. */
+const PLAYER_KEYS = ["wordquest.temasIA", "wq-anon", "wq-abandon"];
+
+export const askDelete = () => {
+  track("account_delete_open");
+  useAccount.setState({ deleting: "ask", notice: undefined });
+};
+export const cancelDelete = () =>
+  useAccount.setState({ deleting: undefined, notice: undefined });
+
+/**
+ * Android: o progresso também fica nos Jogos salvos do Play Games e voltaria sozinho na próxima
+ * abertura. Diz se o do celular é deste jogador (o de outro perfil não é tocado).
+ */
+async function ownsPlaySave(): Promise<boolean> {
+  if (!(await playGamesStatus()).signedIn) return false;
+  const google = !!player().account?.google;
+  return playSaveAllowed(google, google ? await linkAccountOnce() : "skipped");
+}
+
+/**
+ * Excluir a conta, já confirmado: servidor, Jogos salvos do Play Games e aparelho, nesta ordem. Se o
+ * servidor falhar, nada muda no aparelho e dá para tentar de novo.
+ */
+export async function deleteAccountFlow(): Promise<void> {
+  if (useAccount.getState().busy) return;
+  useAccount.setState({ busy: true, notice: undefined });
+  try {
+    const g = await loader();
+    const acc = player().account;
+    const session = await g.sessionNow();
+    // A sessão é de outra conta (ou se perdeu): excluir agora apagaria a conta errada.
+    if (cloudAccount(acc) && session?.uid !== acc.uid) {
+      useAccount.setState({
+        deleting: undefined,
+        mismatch: session ? "other" : "lost",
+      });
+      return;
+    }
+    const playSave = await ownsPlaySave();
+    await g.deleteAccount();
+    if (playSave) await writeCloudSave("{}", "WordQuest");
+    usePlayer.setState({ player: initialPlayer });
+    syncedText = undefined;
+    await wipePlayer(session?.uid);
+    for (const key of PLAYER_KEYS) localStorage.removeItem(key);
+    track("account_deleted");
+    useAccount.setState({ deleting: "done", sync: "off" });
+  } catch (e) {
+    const code = codeOf(e);
+    if (code === "cancelled") {
+      useAccount.setState({ notice: "deleteCancelled" });
+      return;
+    }
+    track("account_delete_error", { code: code.slice(0, 40) });
+    useAccount.setState({
+      notice:
+        code.includes("network") || !navigator.onLine ? "offline" : "error",
+    });
+  } finally {
+    useAccount.setState({ busy: false });
+  }
+}
+
+/** Depois de excluir: o jogo recomeça do início, como recém-instalado. */
+export function restartAfterDelete() {
+  window.history.replaceState(null, "", "/");
+  reload();
 }

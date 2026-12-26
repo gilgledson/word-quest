@@ -202,6 +202,7 @@ export const giftT = texts({
       "Para enviar presentes, entre com sua conta do Google Play Games.",
     signIn: "Entrar no Play Games",
     appOnly: "Presentes só podem ser enviados pelo app no Android.",
+    notOnIos: "O envio de presentes ainda não está disponível no iPhone.",
     sent: (n: string) => `Presente enviado! ${n} vai receber um aviso.`,
     error: "Não deu para enviar agora. Suas moedas não foram gastas.",
     close: "Fechar",
@@ -250,6 +251,7 @@ export const giftT = texts({
       "To send gifts, sign in with your Google Play Games account.",
     signIn: "Sign in to Play Games",
     appOnly: "Gifts can only be sent from the Android app.",
+    notOnIos: "Sending gifts isn't available on iPhone yet.",
     sent: (n: string) => `Gift sent! ${n} will get a notification.`,
     error: "Couldn't send it right now. Your coins weren't spent.",
     close: "Close",
@@ -299,6 +301,7 @@ export const giftT = texts({
       "Para enviar regalos, entra con tu cuenta de Google Play Games.",
     signIn: "Entrar a Play Games",
     appOnly: "Los regalos solo se pueden enviar desde la app de Android.",
+    notOnIos: "Enviar regalos todavía no está disponible en el iPhone.",
     sent: (n: string) => `¡Regalo enviado! ${n} recibirá un aviso.`,
     error: "No se pudo enviar ahora. Tus monedas no se gastaron.",
     close: "Cerrar",
@@ -348,6 +351,7 @@ export const giftT = texts({
       "Pour envoyer des cadeaux, connecte-toi avec ton compte Google Play Games.",
     signIn: "Se connecter à Play Games",
     appOnly: "Les cadeaux ne s'envoient que depuis l'appli Android.",
+    notOnIos: "L'envoi de cadeaux n'est pas encore disponible sur iPhone.",
     sent: (n: string) =>
       `Cadeau envoyé\u00a0! ${n} va recevoir une notification.`,
     error:
