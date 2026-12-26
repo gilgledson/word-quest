@@ -125,6 +125,8 @@ export const MT = texts({
     // Resumo da confirmação (messages.ts)
     points: (n: number) => `${n} ${n === 1 ? "ponto" : "pontos"}`,
     noRightLetter: "Nenhuma letra certa",
+    /** Lembrete do primeiro erro da vida do jogador. */
+    wrongRule: "Cada letra errada tira 1 ponto",
     onlyFitting: "Nem toda letra serve: use só as que encaixam",
     returned: (n: number) =>
       n === 1 ? "1 letra voltou ao banco" : `${n} letras voltaram ao banco`,
@@ -336,6 +338,8 @@ export const MT = texts({
       m === 3 ? " · 3× triples the letter" : " · 2× doubles the letter",
     points: (n: number) => `${n} ${n === 1 ? "point" : "points"}`,
     noRightLetter: "No right letters",
+    /** Lembrete do primeiro erro da vida do jogador. */
+    wrongRule: "Each wrong letter costs 1 point",
     onlyFitting: "Not every letter fits: use only the ones that do",
     returned: (n: number) =>
       n === 1
@@ -542,6 +546,8 @@ export const MT = texts({
       m === 3 ? " · 3× triplica la letra" : " · 2× duplica la letra",
     points: (n: number) => `${n} ${n === 1 ? "punto" : "puntos"}`,
     noRightLetter: "Ninguna letra correcta",
+    /** Lembrete do primeiro erro da vida do jogador. */
+    wrongRule: "Cada letra incorrecta resta 1 punto",
     onlyFitting: "No todas las letras sirven: usa solo las que encajan",
     returned: (n: number) =>
       n === 1

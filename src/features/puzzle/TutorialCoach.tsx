@@ -57,6 +57,11 @@ interface Props {
    */
   startOnLetters?: boolean;
   /**
+   * Nome do rival no primeiro duelo: uma linha de boas-vindas em cima do primeiro gesto. Fica no
+   * mesmo balão (sem outro toque antes de jogar) e some na primeira letra.
+   */
+  welcome?: string;
+  /**
    * Segunda palavra guiada (`startOnLetters`): o balão mostra a charada resolvida ("Some da vista"
    * é SUMIR) no lugar do balão "Resolva a charada", que travava a tela logo depois da primeira
    * palavra (Playgama, 23/12/2026: a maioria dos que faziam a 1ª palavra saía ali).
@@ -136,6 +141,7 @@ export function TutorialCoach({
   handOnCell = false,
   bankOpenOnClue = false,
   startOnLetters = false,
+  welcome,
   riddle = false,
   free = false,
   copy,
@@ -466,6 +472,9 @@ export function TutorialCoach({
           </>
         ) : startOnLetters ? (
           <>
+            {welcome && guide.filled === 0 && (
+              <p className="coach-welcome">{t.welcome(welcome)}</p>
+            )}
             {riddle && (
               <p className="coach-riddle">
                 {t.riddle(clue)}

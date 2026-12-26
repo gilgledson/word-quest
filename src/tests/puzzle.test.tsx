@@ -241,17 +241,18 @@ it("letra errada confirmada custa 1 ponto, avisa na mensagem e não pinta nada d
   fireEvent.click(confirmButton());
   expect(document.querySelector(".incorrect, .word-error")).toBeNull();
   expect(session().scores.p).toBe(2);
-  // Antes do fim do primeiro duelo, a mensagem lembra que nem toda letra do banco serve.
+  // No primeiro erro da vida do jogador, a mensagem conta a regra dos pontos.
   expect(
     screen.getByText(
-      "Nenhuma letra certa · −1 ponto · 1 letra voltou ao banco · Nem toda letra serve: use só as que encaixam",
+      "Nenhuma letra certa · −1 ponto · 1 letra voltou ao banco · Cada letra errada tira 1 ponto",
     ),
   ).toBeInTheDocument();
   // Letras erradas e desconto juntos na etiqueta vermelha; o lembrete fica na linha de baixo.
   expect(chips()).toEqual([["bad", "1 letra errada · −1"]]);
   expect(document.querySelector(".msg-note")).toHaveTextContent(
-    "Nem toda letra serve: use só as que encaixam",
+    "Cada letra errada tira 1 ponto",
   );
+  expect(usePlayer.getState().player.tipsSeen).toContain("erro");
 });
 it("depois do primeiro duelo, letra errada não repete o lembrete das letras úteis", () => {
   const key = "vs:vila-1:medio";
@@ -261,6 +262,8 @@ it("depois do primeiro duelo, letra errada não repete o lembrete das letras út
       {
         ...structuredClone(initialPlayer),
         tutorialDone: true,
+        // Já leu a regra do primeiro erro.
+        tipsSeen: ["erro"],
         sessions: { [key]: { ...started, scores: { p: 3, ai: 0 } } },
       },
       "first_duel_end",

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { cssUrl } from "../../services/platform";
 import type { useFitGrid } from "../../hooks/useFitGrid";
 import type { useLetterDrag } from "../../hooks/useLetterDrag";
@@ -78,6 +78,29 @@ export function Board({
 }: Props) {
   const { ref: gridRef, cell: cellSize, rotated } = grid;
   const cellH = grid.cellH ?? cellSize;
+  /** Casa vazia tocada por último, com a pista que ficou escolhida e a jogada em que foi. */
+  const lastTap = useRef<{ cell: string; word: string; turn: number }>(null);
+  /**
+   * Pista que o toque numa casa escolhe. Casa vazia da pista já escolhida: o primeiro toque só marca
+   * onde entra a próxima letra, e tocar de novo na mesma casa troca para a palavra que a cruza (antes
+   * o primeiro toque já trocava, e a letra seguinte ia para a palavra errada). Casa com letra não
+   * recebe peça: ali o toque só serve para trocar de pista.
+   */
+  const wordAt = (cell: string, belongs: PuzzleWord[]) => {
+    const turn = session.versus.rngCount;
+    const last = lastTap.current;
+    const again =
+      last?.cell === cell && last.word === selected && last.turn === turn;
+    const keep =
+      !session.letters[cell] &&
+      !again &&
+      belongs.some((w) => w.id === selected);
+    const word = keep
+      ? selected
+      : (belongs.find((w) => w.id !== selected) ?? belongs[0]).id;
+    lastTap.current = { cell, word, turn };
+    return word;
+  };
   const pending = (cell: string) =>
     !!session.letters[cell] && !session.locked.includes(cell);
   /** Curinga ainda pendente: mostra a estrela, não a letra (que só aparece ao confirmar). */
@@ -218,12 +241,10 @@ export function Board({
                 )}
                 onClick={(event) => {
                   if (!letterDrag.clickAllowed(event.detail === 0)) return;
-                  if (mine && pending(ck)) onUnplace(ck);
-                  else
-                    onChoose(
-                      (belongs.find((w) => w.id !== selected) ?? belongs[0]).id,
-                      ck,
-                    );
+                  if (mine && pending(ck)) {
+                    lastTap.current = null;
+                    onUnplace(ck);
+                  } else onChoose(wordAt(ck, belongs), ck);
                 }}
               >
                 {hiddenJoker(ck) ? "★" : (session.letters[ck] ?? botLetter)}
