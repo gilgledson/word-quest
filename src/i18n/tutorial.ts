@@ -20,6 +20,8 @@ export const coachText = texts({
     dragAfter: ".",
     nextLetter: "Próxima letra: ",
     tapLetter: "Toque na letra ",
+    welcome: (rival: string) =>
+      `Este é seu primeiro duelo contra o ${rival}. Vamos jogar a primeira rodada juntos!`,
     clickLetter: "Clique na letra ",
     orType: " ou digite no teclado",
     progress: (filled: number, total: number) => `${filled} de ${total} letras`,
@@ -41,6 +43,8 @@ export const coachText = texts({
     dragAfter: ".",
     nextLetter: "Next letter: ",
     tapLetter: "Tap the letter ",
+    welcome: (rival: string) =>
+      `This is your first duel against ${rival}. Let's play the first round together!`,
     clickLetter: "Click the letter ",
     orType: " or type it",
     progress: (filled: number, total: number) =>
@@ -63,6 +67,8 @@ export const coachText = texts({
     dragAfter: ".",
     nextLetter: "Siguiente letra: ",
     tapLetter: "Toca la letra ",
+    welcome: (rival: string) =>
+      `Este es tu primer duelo contra ${rival}. ¡Juguemos juntos la primera ronda!`,
     clickLetter: "Haz clic en la letra ",
     orType: " o escríbela",
     progress: (filled: number, total: number) => `${filled} de ${total} letras`,

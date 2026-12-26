@@ -43,7 +43,10 @@ import {
   WandSparkles,
   ChevronLeft,
   ChevronRight,
+  CircleQuestionMark,
 } from "lucide-react";
+import { howtoText } from "../i18n/howto";
+import { HowToPlay } from "./HowToPlay";
 import { temaIAT } from "../i18n/temaIA";
 import { temaIAAvailable } from "../services/temaIA";
 import {
@@ -578,6 +581,7 @@ function ProfileRivals() {
 function ProfileSettings() {
   const { player: p, update } = usePlayer();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [howtoOpen, setHowtoOpen] = useState(false);
   return (
     <section className="profile-card" aria-label={profileT.settings}>
       <LanguageSetting />
@@ -719,6 +723,15 @@ function ProfileSettings() {
       </label>
       <div className="settings-actions">
         <button
+          className="test-sound rate-game"
+          onClick={() => {
+            track("howto_open");
+            setHowtoOpen(true);
+          }}
+        >
+          <CircleQuestionMark size={18} /> {howtoText.button}
+        </button>
+        <button
           className="test-sound"
           disabled={!p.sound}
           onClick={() => playSfx(true, "correct", 3)}
@@ -757,6 +770,7 @@ function ProfileSettings() {
           </button>
         )}
       </div>
+      {howtoOpen && <HowToPlay onClose={() => setHowtoOpen(false)} />}
       {feedbackOpen && (
         <FeedbackDialog
           source="settings"

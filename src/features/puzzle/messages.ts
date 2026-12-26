@@ -55,9 +55,15 @@ export interface MoveSummary {
   move: MoveResult;
   note?: string;
   timeUp?: boolean;
+  /**
+   * Jogada do rival logo depois de um erro do jogador: as duas ficam juntas no painel (o erro sumia
+   * em pouco mais de 1 s, coberto pelo aviso do rival, e o placar parecia ter caído sozinho).
+   */
+  rival?: string;
 }
 /** O resumo inteiro numa frase: é o aviso da partida e o que o leitor de tela lê. */
-export function summaryText({ move, note, timeUp }: MoveSummary) {
+export function summaryText({ move, note, timeUp, rival }: MoveSummary) {
   const text = [confirmMessage(move), note].filter(Boolean).join(" · ");
-  return timeUp ? MT.timeUp(text) : text;
+  const own = timeUp ? MT.timeUp(text) : text;
+  return rival ? `${MT.you}: ${own}. ${rival}` : own;
 }

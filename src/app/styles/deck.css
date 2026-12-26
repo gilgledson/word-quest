@@ -297,6 +297,431 @@
 .settings-actions .rate-game {
   grid-column: 1 / -1;
 }
+/* Como jogar: cartões com as peças do jogo (docs/referencias/como-jogar-chatgpt.png). */
+.howto-sheet .bottom-sheet-head {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+.bottom-sheet.howto-sheet {
+  max-height: 90dvh;
+  --line: #6b4a2c;
+}
+.howto-sheet .bottom-sheet-body {
+  display: grid;
+  /* A sombra dos cartões não é cortada nas beiradas da parte que rola. */
+  padding: 0 1px 4px;
+}
+/* As páginas ficam empilhadas na mesma casa: a folha não muda de altura ao passar. */
+.howto-page {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: center;
+  gap: 10px;
+  min-width: 0;
+}
+.howto-page[data-active="false"] {
+  visibility: hidden;
+}
+.howto-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 8px;
+}
+.howto-dots {
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+.howto-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d9c79a;
+}
+.howto-dots i[data-on="true"] {
+  width: 24px;
+  border-radius: 999px;
+  background: #1678ee;
+}
+.howto-back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  min-height: 50px;
+  border: 2px solid #f0d27a;
+  border-radius: 14px;
+  background: #f3ead2;
+  color: #12264a;
+}
+.howto-ok {
+  flex: 1 1 0;
+  min-height: 50px;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 900;
+}
+.howto-card {
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border: 2px solid #f0d27a;
+  border-radius: 16px;
+  background: #fffdf6;
+  box-shadow: 0 2px 0 #ecd9a4;
+}
+.howto-card h3 {
+  margin: 0 0 8px;
+  color: #12264a;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.howto-card h3 svg {
+  display: inline-block;
+  vertical-align: -3px;
+}
+/* Telas largas (e baixas): os dois cartões da página lado a lado, e as listas em colunas. */
+@media (min-width: 560px) {
+  .bottom-sheet.howto-sheet {
+    width: min(720px, 100%);
+  }
+  .howto-page {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+  .howto-page .howto-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+}
+.howto-word {
+  display: grid;
+  grid-template-columns: minmax(84px, 1.7fr) repeat(4, minmax(0, 1fr));
+  max-width: 380px;
+  height: 54px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+.howto-clue {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 2px 6px;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(#c8e7b2, #a3d38a);
+  color: #0e2208;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+}
+/* Seta da pista, na borda da casa e apontando para a resposta, como no tabuleiro. */
+.howto-clue::after {
+  position: absolute;
+  z-index: 1;
+  border: 6px solid transparent;
+  content: "";
+}
+.howto-clue.to-right::after {
+  top: 50%;
+  left: 100%;
+  margin-top: -6px;
+  border-right-width: 0;
+  border-left: 8px solid var(--line);
+}
+.howto-clue.to-down::after {
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border-top: 8px solid var(--line);
+  border-bottom-width: 0;
+}
+.howto-cell {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #12264a;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 1;
+}
+.howto-cell.mine {
+  background: #d3e6ff;
+  color: #0a4fbf;
+}
+.howto-word .howto-cell {
+  border-left: 2px solid var(--line);
+}
+.howto-word .howto-cell:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.howto-bank {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 380px;
+}
+.howto-tile {
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  height: 48px;
+  border: 2px solid #ffedc0;
+  border-radius: 12px;
+  background: linear-gradient(#fff8dd, #ffdfa2);
+  box-shadow: 0 3px 0 #b68b42;
+  color: #122544;
+  font-size: 26px;
+  font-weight: 900;
+}
+.howto-tile.joker {
+  flex: none;
+  width: 42px;
+  height: 40px;
+  border-color: #fff8d6;
+  background: linear-gradient(#fff3b8, #ffd24a);
+  box-shadow:
+    0 0 0 1px #e0a840,
+    0 3px 0 #b8801a;
+  color: #6a2fb0;
+}
+.howto-confirm {
+  display: grid;
+  flex: 1.3 1 0;
+  place-items: center;
+  height: 50px;
+  margin-left: 6px;
+  border: 2px solid #b8e4ff;
+  border-radius: 12px;
+  background: linear-gradient(#35b3ff, #1678ee);
+  box-shadow: 0 3px 0 #0b52b0;
+  color: #fff;
+}
+.howto-confirm svg {
+  width: 30px;
+  height: 30px;
+}
+.howto-points,
+.howto-help {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.howto-points li,
+.howto-help li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.howto-example {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.howto-example .howto-cell {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 20px;
+}
+.howto-example .wrong {
+  background: #fbd3d0;
+  color: #b3261e;
+}
+.howto-example .mult-2 {
+  background: linear-gradient(#e8f2ff, #c6dcfb);
+  color: #1c3f9c;
+  font-size: 17px;
+}
+.howto-example .mult-3 {
+  background: linear-gradient(#fff0f5, #fbcfe0);
+  color: #8e1a4f;
+  font-size: 17px;
+}
+.howto-example.closed {
+  gap: 0;
+  border: 2px solid #2f9e44;
+  border-radius: 9px;
+  box-shadow: 0 0 0 3px #bfeec5;
+}
+.howto-example.closed .howto-cell {
+  width: 28px;
+  border-radius: 0;
+}
+.howto-example.closed .howto-cell:first-child {
+  border-radius: 7px 0 0 7px;
+}
+.howto-example.closed .howto-cell:last-child {
+  border-radius: 0 7px 7px 0;
+}
+.howto-example.closed .howto-cell + .howto-cell {
+  border-left: 1px solid #2f9e44;
+}
+.howto-points b {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.howto-points .good {
+  background: #dcf3dc;
+  color: #1f7a2e;
+}
+.howto-points .bad {
+  background: #fde0df;
+  color: #b3261e;
+}
+.howto-cross {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.howto-cross h3 {
+  margin: 0;
+}
+.howto-grid {
+  display: grid;
+  flex: none;
+  grid-template: repeat(3, 36px) / repeat(3, 36px);
+}
+.howto-grid > * {
+  padding: 0;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.howto-grid .to-down {
+  grid-area: 1 / 2;
+}
+.howto-grid .to-right {
+  grid-area: 2 / 1;
+}
+.howto-grid .crossing {
+  position: relative;
+  grid-area: 2 / 2;
+  background: #d3e6ff;
+}
+.howto-grid .across {
+  grid-area: 2 / 3;
+  background: #d3e6ff;
+}
+.howto-grid .down {
+  grid-area: 3 / 2;
+}
+.howto-grid .crossing svg {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 8px;
+  fill: #fff;
+  color: #12264a;
+}
+/* A cada toque do dedo, a faixa azul troca entre a palavra deitada e a em pé. */
+@media (prefers-reduced-motion: no-preference) {
+  .howto-grid .across {
+    animation: howto-across 3.2s step-end infinite;
+  }
+  .howto-grid .down {
+    animation: howto-down 3.2s step-end infinite;
+  }
+  .howto-grid .crossing svg {
+    animation: howto-tap 1.6s ease-in-out infinite;
+  }
+}
+@keyframes howto-across {
+  50% {
+    background: #fff;
+  }
+}
+@keyframes howto-down {
+  50% {
+    background: #d3e6ff;
+  }
+}
+@keyframes howto-tap {
+  0%,
+  100% {
+    transform: scale(0.82);
+  }
+  25%,
+  75% {
+    transform: scale(1);
+  }
+}
+.howto-tool {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 40px;
+  border-radius: 10px;
+  background: #e3efff;
+  color: #124fb5;
+}
+.howto-help b {
+  display: block;
+  font-weight: 900;
+}
+.howto-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.howto-side {
+  display: flex;
+  align-items: center;
+}
+.howto-side img {
+  z-index: 1;
+  flex: none;
+  border: 3px solid #1678ee;
+  border-radius: 50%;
+  background: #fff6dc;
+}
+.howto-side b {
+  min-width: 58px;
+  margin-left: -10px;
+  padding: 4px 12px 4px 18px;
+  border-radius: 0 12px 12px 0;
+  background: #1678ee;
+  color: #fff;
+  font-size: 22px;
+  text-align: center;
+}
+.howto-side.theirs img {
+  border-color: #7a3f9d;
+}
+.howto-side.theirs b {
+  margin: 0 -10px 0 0;
+  padding: 4px 18px 4px 12px;
+  border-radius: 12px 0 0 12px;
+  background: #7a3f9d;
+}
+.howto-vs {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #b87d0b;
+  border-radius: 50%;
+  background: linear-gradient(#ffe27a, #e2a516);
+  color: #5b3a00;
+  font-size: 13px;
+  font-weight: 900;
+}
 .profile-panel .credits-link {
   display: flex;
   min-height: 40px;

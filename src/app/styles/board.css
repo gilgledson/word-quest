@@ -1924,6 +1924,13 @@
 .coach-bubble.compact .coach-progress strong {
   font-size: 22px;
 }
+/* Primeiro duelo: as boas-vindas em cima do primeiro gesto; a instrução segue maior que elas. */
+.coach-bubble .coach-welcome {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #45525c;
+}
 /* Segunda palavra guiada: a charada resolvida em uma linha acima do contador. */
 .coach-riddle {
   margin: 0 0 4px;
@@ -2872,6 +2879,11 @@ button.duelist-frame.claim {
   justify-content: center;
   gap: 3px 6px;
   max-width: 100%;
+}
+/* O erro do jogador junto com a jogada do rival: diz de quem são as etiquetas. */
+.msg-who {
+  align-self: center;
+  color: #124fb5;
 }
 .msg-chip {
   display: inline-flex;

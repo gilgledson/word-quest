@@ -202,6 +202,8 @@ const isRoutineHint = (m: string) =>
   m.startsWith(MT.letterSwappedPrefix);
 /** Quanto tempo um aviso de resultado (pontos, erro, rival) fica visível antes de voltar ao progresso. */
 const FEEDBACK_MS = 4500;
+/** Com o erro do jogador e a jogada do rival juntos há mais para ler. */
+const FEEDBACK_BOTH_MS = 6500;
 /** Sobra (px) que liga o modo de letras e botões maiores, e a que o desliga. */
 const ROOMY_ON = 90;
 const ROOMY_OFF = 12;
@@ -407,9 +409,13 @@ export function Duel({
       return;
     }
     setFeedback(true);
-    const t = window.setTimeout(() => setFeedback(false), FEEDBACK_MS);
+    const both = !!moveSummary?.rival && summaryText(moveSummary) === message;
+    const t = window.setTimeout(
+      () => setFeedback(false),
+      both ? FEEDBACK_BOTH_MS : FEEDBACK_MS,
+    );
     return () => window.clearTimeout(t);
-  }, [message]);
+  }, [message, moveSummary]);
   const [swapping, setSwapping] = useState<string[] | null>(null);
   // Com moldura, a grade encolhe para ela caber em volta (BOARD_FRAME_INSET de cada lado, menos o
   // pedaço que pode passar do cartão por cima da margem da tela).
@@ -1778,13 +1784,23 @@ export function Duel({
         if (fresh.length) setBotPing(true);
         else setRivalMiss((k) => k + 1);
       }
-      setMessage(
+      const news =
         (turn.passed
           ? MT.botPassed(rival.name)
           : turn.gained
             ? MT.botGained(rival.name, turn.gained, total)
-            : MT.botMissed(rival.name)) + (last ? MT.lastRound : ""),
-      );
+            : MT.botMissed(rival.name)) + (last ? MT.lastRound : "");
+      // O jogador acabou de errar: o erro continua na tela junto com a jogada do rival. Do lembrete
+      // só fica a regra dos pontos (a do primeiro erro); os outros dão lugar ao que o rival fez.
+      if (!online && summary?.move.returned) {
+        const both: MoveSummary = {
+          ...summary,
+          note: summary.note === MT.wrongRule ? summary.note : undefined,
+          rival: news,
+        };
+        setMoveSummary(both);
+        setMessage(summaryText(both));
+      } else setMessage(news);
     };
     const at = (ms: number, fn: () => void) =>
       botTimers.current.push(window.setTimeout(fn, ms));
@@ -2137,6 +2153,10 @@ export function Duel({
     else sfx("wrong");
     if (r.passed) setMessage(MT.youPassed);
     else {
+      // Primeiro erro que tira ponto: a regra, uma vez só (o tutorial não a conta mais).
+      const firstPenalty = r.penalty > 0 && !player.tipsSeen.includes("erro");
+      if (firstPenalty)
+        update((p) => ({ ...p, tipsSeen: [...p.tipsSeen, "erro"] }));
       const played: MoveSummary = {
         move: {
           won: r.gained + r.bonus,
@@ -2144,9 +2164,10 @@ export function Duel({
           returned: r.returned,
         },
         // Até o fim do primeiro duelo, letra errada lembra a regra: o banco não forma a resposta inteira.
-        note:
-          r.wrongCells.length &&
-          (inTutorial || !reached(player, "first_duel_end"))
+        note: firstPenalty
+          ? MT.wrongRule
+          : r.wrongCells.length &&
+              (inTutorial || !reached(player, "first_duel_end"))
             ? MT.onlyFitting
             : undefined,
       };
@@ -2869,6 +2890,12 @@ export function Duel({
           onClueSeen={() => setClueSeen(true)}
           startOnLetters
           riddle={firstDone}
+          // Só no primeiro duelo de verdade: quem revê o tutorial não lê "seu primeiro duelo".
+          welcome={
+            !firstDone && !reached(player, "first_duel_end")
+              ? rival.name
+              : undefined
+          }
           rack={rack}
           gained={
             guide.complete
