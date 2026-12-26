@@ -26,6 +26,11 @@ import {
   initGamePix,
 } from "./services/gamepix";
 import { initY8, y8MatchStart } from "./services/y8";
+import {
+  initPlayKovo,
+  playkovoGameplay,
+  playkovoGameReady,
+} from "./services/playkovo";
 import { initMinijuegos, minijuegosMatchStart } from "./services/minijuegos";
 import { PauseShield } from "./components/PauseShield";
 import {
@@ -207,6 +212,8 @@ function ScreenTracker() {
     if (screenOf(pathname).startsWith("partida_")) gamepixMatchStart();
     // Y8: da segunda partida em diante, anúncio (pausa natural; a Y8 controla o intervalo).
     if (screenOf(pathname).startsWith("partida_")) y8MatchStart();
+    // PlayKovo: partida começou ou parou e, da segunda em diante, anúncio (pausa natural).
+    playkovoGameplay(screenOf(pathname).startsWith("partida_"));
     // Minijuegos: da segunda partida em diante, anúncio entre partidas (se eles deram o adTagURL).
     if (screenOf(pathname).startsWith("partida_")) minijuegosMatchStart();
   }, [pathname]);
@@ -309,6 +316,8 @@ function App() {
     playgamaGameReady();
     // GamePix: o portal tira a barra de carregamento dele.
     gamepixGameReady();
+    // PlayKovo: fim do carregamento (o jogo está interativo).
+    playkovoGameReady();
     // O app abriu e carregou o progresso: esta versão do pacote está boa (senão o plugin a desfaz).
     void confirmBundle();
     trackAppReady(bundleVersion());
@@ -460,6 +469,8 @@ const stageReady = initWebStage();
 initGamePix();
 // Y8: pausa por foco/aba, idioma do site e o SDK (quando ele carregar).
 initY8();
+// PlayKovo: pausa/som e o SDK (o script vem antes do jogo, no <head>).
+initPlayKovo();
 // Minijuegos: idioma do site (mp_locale) e a API deles (quando ficar pronta).
 initMinijuegos();
 // Playgama: o SDK inicializa antes do primeiro desenho (idioma, som e o progresso salvo nele).

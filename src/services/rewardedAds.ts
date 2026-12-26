@@ -23,8 +23,9 @@ import { track } from "./telemetry";
 import { rewardedEnabled, rewardedUnit } from "./adsConfig";
 import { rewardedT as t } from "../i18n/screens";
 import { mediationAvailable, mediationRewardedDriver } from "./mediation";
-import { isGameDistribution } from "./platform";
+import { isGameDistribution, isPlayKovo } from "./platform";
 import { gdRewardedDriver } from "./portalAds";
+import { playkovoRewardedDriver } from "./playkovo";
 
 export type AdOutcome = { earned: true } | { earned: false; reason: string };
 
@@ -405,13 +406,15 @@ export function startRewarded() {
   return (started = (async () => {
     driver ??= isGameDistribution()
       ? gdRewardedDriver()
-      : native()
-        ? mediationAvailable()
-          ? mediationRewardedDriver()
-          : admobDriver()
-        : canSimulate()
-          ? simDriver()
-          : undefined;
+      : isPlayKovo()
+        ? playkovoRewardedDriver()
+        : native()
+          ? mediationAvailable()
+            ? mediationRewardedDriver()
+            : admobDriver()
+          : canSimulate()
+            ? simDriver()
+            : undefined;
     if (!driver) return;
     useRewarded.setState({ loading: true });
     const ok = await driver.setup().catch((e) => {
