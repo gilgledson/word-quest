@@ -13,12 +13,10 @@ export const LANGS = ["pt", "en", "es", "fr"] as const;
  */
 export const SPANISH_READY = true;
 /**
- * O francês tem a interface e o conteúdo da Aventura, do Détente, da Torre e do Grande Livro
- * (src/data/fr, src/data/livro/fr.json), mas o servidor (salas, liga, ranking, Construtor, tema da
- * IA, avisos) ainda não: com
- * `false`, só quem grava "fr" à mão o vê.
+ * O francês está completo: interface, conteúdo (src/data/fr, src/data/livro/fr.json), artes e
+ * servidor. Liberado na versão 7.23.
  */
-export const FRENCH_READY = false;
+export const FRENCH_READY = true;
 const READY: Record<Lang, boolean> = {
   pt: true,
   en: true,
@@ -28,12 +26,10 @@ const READY: Record<Lang, boolean> = {
 /** Idioma do conteúdo que vem no app (fases, Détente, Torre, Livro): o próprio idioma em uso. */
 export const contentLang = (): Lang => lang();
 /**
- * O servidor em francês (salas, liga, ranking diário, Construtor, tema da IA, perfil público):
- * código pronto, mas Functions, regras e dicionário do Construtor ainda não foram publicados. Com
- * `false`, quem joga em francês usa os do inglês. Num aparelho de teste,
- * `localStorage["wordquest.frServer"]` = "1" liga (depois da publicação, antes de liberar o idioma).
+ * O servidor em francês (salas, liga, ranking diário, Construtor, tema da IA, perfil público) está
+ * publicado desde 26/12/2026. Com `false`, quem joga em francês voltaria a usar os do inglês.
  */
-export const FRENCH_SERVER_READY: boolean = false;
+export const FRENCH_SERVER_READY: boolean = true;
 let frenchServerForced: boolean | undefined;
 /** Só para testes: liga ou desliga o servidor em francês (`undefined` volta ao padrão). */
 export const setFrenchServer = (on: boolean | undefined) => {

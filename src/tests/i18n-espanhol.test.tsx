@@ -46,14 +46,14 @@ describe("Espanhol", () => {
     expect(deviceLang()).toBe("es");
     vi.stubGlobal("navigator", { languages: ["es-419"], language: "es-419" });
     expect(deviceLang()).toBe("es");
-    vi.stubGlobal("navigator", { languages: ["fr-FR"], language: "fr-FR" });
+    vi.stubGlobal("navigator", { languages: ["de-DE"], language: "de-DE" });
     expect(deviceLang()).toBe("en");
-    expect(choosableLangs()).toEqual(["pt", "en", "es"]);
+    expect(choosableLangs()).toEqual(["pt", "en", "es", "fr"]);
   });
 
   it("quem já está em espanhol vê a opção Español marcada", () => {
     setLang("es");
-    expect(choosableLangs()).toEqual(["pt", "en", "es"]);
+    expect(choosableLangs()).toEqual(["pt", "en", "es", "fr"]);
     fresh();
     render(
       <MemoryRouter>

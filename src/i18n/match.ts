@@ -809,7 +809,7 @@ export const MT = texts({
     vowelLegend: "Bleu\u00a0: disponible · Gris\u00a0: indisponible",
     goShop: "Aller à la Boutique",
     quickShop: "Achat rapide",
-    shopShort: "Boutique",
+    shopShort: "Objets",
     shopN: (n: number) =>
       `Boutique rapide (${n} ${n < 2 ? "objet" : "objets"})`,
     youHave: "Tu as\u00a0:",
