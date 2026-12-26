@@ -223,7 +223,8 @@ export function PremiumHost() {
                 </div>
               ) : (
                 <>
-                  {trialAny && (
+                  {/* iPhone: a Apple exige o preço com mais destaque que o teste grátis (regra 3.1.2). */}
+                  {trialAny && !isIos() && (
                     <div className="plus-trial-hero" role="note">
                       <Art name="presente" className="plus-trial-art" />
                       <span>
@@ -264,7 +265,18 @@ export function PremiumHost() {
                             {id === "anual" ? t.yearly : t.monthly}
                           </strong>
                           {/* Com teste grátis, o grátis vem primeiro e o preço depois, menor. */}
-                          {o.trial && periodText(o.trialPeriod) ? (
+                          {isIos() ? (
+                            <>
+                              <span className="plus-plan-price plus-plan-main">
+                                {t.perPeriod(o.price, unitOf(o))}
+                              </span>
+                              {o.trial && periodText(o.trialPeriod) && (
+                                <small>
+                                  {t.trialPlan(periodText(o.trialPeriod)!)}
+                                </small>
+                              )}
+                            </>
+                          ) : o.trial && periodText(o.trialPeriod) ? (
                             <>
                               <span className="plus-plan-price plus-plan-free">
                                 {t.trialPlan(periodText(o.trialPeriod)!)}
@@ -297,7 +309,7 @@ export function PremiumHost() {
                             ? t.start(trial)
                             : t.subscribe}
                       </button>
-                      <p className="plus-terms">
+                      <p className={`plus-terms${isIos() ? " clear" : ""}`}>
                         {(isIos() ? t.termsIos : t.terms)(
                           trial,
                           offer.price,

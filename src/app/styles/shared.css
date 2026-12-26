@@ -4569,6 +4569,14 @@ small.offer-timer svg {
   font-size: 12px;
   font-weight: 900;
 }
+.plus-plan-price.plus-plan-main {
+  font-size: 19px;
+  font-weight: 900;
+}
+.plus-terms.clear {
+  color: #12264a;
+  font-size: 13px;
+}
 /* Teste grátis em destaque: o grátis vem antes do preço. */
 .plus-trial-hero {
   display: flex;

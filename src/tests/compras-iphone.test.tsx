@@ -118,6 +118,13 @@ describe("compras no iPhone", () => {
     expect(
       screen.getByRole("link", { name: "Termos de uso" }).getAttribute("href"),
     ).toContain("apple.com");
+    // Regra 3.1.2 da Apple: o valor cobrado aparece com mais destaque que o teste grátis.
+    const plan = screen.getByRole("radio", { name: /Anual/ });
+    expect(plan.querySelector(".plus-plan-main")).toHaveTextContent(
+      "R$ 39,90/ano",
+    );
+    expect(plan.querySelector("small")).toHaveTextContent("3 dias grátis");
+    expect(document.querySelector(".plus-trial-hero")).toBeNull();
     // Sem anúncios no iPhone: não há o que vender.
     expect(screen.queryByText("Só tirar os anúncios")).toBeNull();
   });
