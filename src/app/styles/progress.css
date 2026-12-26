@@ -697,3 +697,42 @@
   gap: 8px;
   width: 100%;
 }
+
+/* "Volte amanhã!" no resultado da vitória (25/12/2026). */
+.reminder-nudge {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 2px solid #f2c14e;
+  border-radius: 14px;
+  background: #fff8e1;
+  text-align: left;
+}
+.reminder-nudge-bell {
+  width: 28px;
+  height: 28px;
+  color: #c98a00;
+}
+.reminder-nudge-copy {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #3b3220;
+}
+.reminder-nudge-copy strong {
+  font-size: 15px;
+}
+.reminder-nudge-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.reminder-nudge-actions .button {
+  min-height: 40px;
+  width: 100%;
+}

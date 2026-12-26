@@ -8,7 +8,10 @@ import { waitSaved } from "./storage";
  * então a reabertura começa a partida normal.
  */
 export async function dismissTour(page: Page) {
-  await page.getByRole("button", { name: "Pular", exact: true }).click();
+  // O Pular do guia só aparece depois de alguns segundos (sem letra posta).
+  await page
+    .getByRole("button", { name: "Pular", exact: true })
+    .click({ timeout: 15_000 });
   await expect(page.getByRole("region", { name: "Tutorial" })).toHaveCount(0);
   await page
     .locator(".tutorial-tip")

@@ -204,6 +204,9 @@ export const onlineText = texts({
     // Duelo por turnos
     waitingAsync:
       "Pode fechar o jogo: a partida fica em Minhas partidas e você joga quando for sua vez.",
+    botWhileWait: (name: string) =>
+      `${name} saiu do jogo. Enquanto ele não volta, jogue uma partida contra o computador.`,
+    botWhileWaitButton: "Jogar contra o computador",
     theirTurn: (name: string, hours: number) =>
       `Vez de ${name}. Pode sair do jogo: ${name} tem até ${hours} h para jogar.`,
     rivalTimedOut: (name: string, coins: number) =>
@@ -447,6 +450,9 @@ export const onlineText = texts({
       `${name} has been offline for over ${min} minutes. End the match and take the win?`,
     waitingAsync:
       "You can close the game: the match stays in My matches and you play when it's your turn.",
+    botWhileWait: (name) =>
+      `${name} left the game. While you wait, play a match against the computer.`,
+    botWhileWaitButton: "Play the computer",
     theirTurn: (name, hours) =>
       `${name}'s turn. You can leave the game: ${name} has up to ${hours} h to play.`,
     rivalTimedOut: (name, coins) =>
@@ -692,6 +698,9 @@ export const onlineText = texts({
       `${name} lleva más de ${min} minutos sin conexión. ¿Terminar la partida y quedarte con la victoria?`,
     waitingAsync:
       "Puedes cerrar el juego: la partida queda en Mis partidas y juegas cuando sea tu turno.",
+    botWhileWait: (name) =>
+      `${name} salió del juego. Mientras vuelve, juega una partida contra la computadora.`,
+    botWhileWaitButton: "Jugar contra la computadora",
     theirTurn: (name, hours) =>
       `Turno de ${name}. Puedes salir del juego: ${name} tiene hasta ${hours} h para jugar.`,
     rivalTimedOut: (name, coins) =>

@@ -5,14 +5,14 @@ import { waitSaved } from "./storage";
 const dialog = (page: Page) =>
   page.locator("#react-joyride-portal [role=alertdialog]");
 const guide = (page: Page) => page.getByRole("region", { name: "Tutorial" });
-/** Abre a fase 1 e passa o primeiro passo do guia (a pista), que segura o banco até o "Entendi". */
+/** Abre a fase 1: o guia já começa nas letras (a pista fica acesa no tabuleiro). */
 const open = async (page: Page) => {
   await page.goto("/play/vila-1");
   await expect(page.locator(".board .cell")).toHaveCount(36);
-  await expect(guide(page)).toContainText("Esta é a pista");
-  await expect(guide(page)).toContainText('"Cai da chuva" é AGUA');
-  await guide(page).getByRole("button", { name: "Entendi" }).click();
-  await expect(guide(page)).toContainText("Monte sua primeira palavra!");
+  await expect(guide(page)).toContainText(/(Toque|Clique) na letra O/);
+  await expect(page.locator(".board .selected-clue")).toContainText(
+    "Surfista pega",
+  );
 };
 const center = async (l: Locator) => {
   const b = (await l.boundingBox())!;
@@ -33,14 +33,14 @@ async function dragSuggested(page: Page) {
 const progress = (page: Page) =>
   guide(page).locator(".coach-progress").innerText();
 
-test("jogada guiada: arrasta as letras pela tela escura, confirma e segue para a dica do duelo", async ({
+test("jogada guiada: arrasta as letras pela tela escura e confirma; não há segunda palavra guiada", async ({
   page,
 }) => {
   await open(page);
   const height = () =>
     page.evaluate(() => document.querySelector(".board-area")!.clientHeight);
   const h0 = await height();
-  await expect(guide(page)).toContainText("Monte sua primeira palavra!");
+  // Antes da 1ª letra o guia diz o gesto ("Toque na letra O"); a contagem vem depois.
   await expect(
     page.getByRole("button", { name: /Passar a vez/ }),
   ).toBeDisabled();
@@ -53,14 +53,11 @@ test("jogada guiada: arrasta as letras pela tela escura, confirma e segue para a
   // O guia não mexe no tamanho da grade.
   expect(await height()).toBe(h0);
   await page.getByRole("button", { name: /^Confirmar/ }).click();
-  await expect(guide(page)).toHaveCount(0);
-  await expect(dialog(page)).toContainText("Um de cada vez");
-  // O "Entendi" da dica (o painel do tutorial também tem um, quando a vez volta ao jogador).
-  await dialog(page).getByRole("button", { name: "Entendi" }).click();
-  // Se o rival já jogou, a próxima dica (trocar) pode abrir logo em seguida.
-  await expect(dialog(page)).not.toContainText("Um de cada vez");
-  // ÁGUA passa por uma casa 2×: pontuar nela também marca a legenda dos multiplicadores como vista.
-  await waitSaved(page, "tipsSeen", ["mult", "palavra", "duelo"]);
+  // Uma palavra guiada só (7.19, 24/12/2026): na volta da vez, nenhum guia nem balão.
+  await waitSaved(page, "tipsSeen", ["mult", "palavra", "pista"]);
+  await page.waitForTimeout(1500);
+  await expect(page.locator(".coach-riddle")).toHaveCount(0);
+  await expect(dialog(page)).toHaveCount(0);
 });
 
 test("toques fora das letras e da palavra não chegam ao jogo", async ({
@@ -87,9 +84,10 @@ test.describe("em 360×640", () => {
     page,
   }) => {
     await open(page);
+    // O Pular aparece com a primeira letra (ou depois de alguns segundos).
+    await dragSuggested(page);
     const skip = page.getByRole("button", { name: "Pular", exact: true });
     await expect(skip).toBeInViewport();
-    await dragSuggested(page);
     await page.setViewportSize({ width: 640, height: 360 });
     await expect
       .poll(async () => {
@@ -123,25 +121,26 @@ test.describe("em 360×640", () => {
     await skip.click();
     await expect(guide(page)).toHaveCount(0);
     // Pula só a palavra guiada: as dicas de 4 passos continuam.
-    await waitSaved(page, "tipsSeen", ["palavra"]);
+    await waitSaved(page, "tipsSeen", ["palavra", "guia"]);
     await expect(page.locator(".tutorial-tip")).toBeInViewport();
   });
 });
 
-test("‘Dispensar’ desliga as dicas seguintes e a escolha é lembrada", async ({
+test("‘Pular’ na palavra guiada é lembrado e nenhum balão abre ao recarregar", async ({
   page,
 }) => {
   await open(page);
-  for (let i = 0; i < 4; i++) await dragSuggested(page);
-  await page.getByRole("button", { name: /^Confirmar/ }).click();
-  await expect(dialog(page)).toContainText("Um de cada vez");
-  await page.getByRole("button", { name: "Dispensar" }).click();
-  await expect(dialog(page)).toHaveCount(0);
-  await waitSaved(page, "tourDone", true);
+  await dragSuggested(page);
+  await guide(page)
+    .getByRole("button", { name: "Pular", exact: true })
+    .click({ timeout: 15_000 });
+  await expect(guide(page)).toHaveCount(0);
+  await waitSaved(page, "tipsSeen", ["palavra", "guia"]);
   await page.reload();
   await expect(page.locator(".board .cell")).toHaveCount(36);
   await page.waitForTimeout(1500);
   await expect(dialog(page)).toHaveCount(0);
+  await expect(guide(page)).toHaveCount(0);
 });
 
 test("a apresentação do curinga aparece uma vez e depois não volta", async ({

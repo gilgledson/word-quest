@@ -4624,7 +4624,8 @@ body:has(.app-wide.app-playing) {
 .app-compact-play .puzzle-page:after {
   grid-column: 3;
 }
-.app-compact-play .puzzle-page > * {
+/* Sem peso (`:where`): as janelas da partida (compra rápida, Trocar, resultado) ficam por cima. */
+:where(.app-compact-play .puzzle-page) > * {
   z-index: 1;
 }
 .app-compact-play .puzzle-page > .board-card {
@@ -5490,7 +5491,8 @@ body:has(.app-wide.app-playing) {
 .app-wide:has(.wb-page) .puzzle-page:after {
   grid-column: 3;
 }
-.app-wide:has(.wb-page) .puzzle-page > * {
+/* Sem peso (`:where`): as janelas da partida (compra rápida, Trocar, resultado) ficam por cima. */
+:where(.app-wide:has(.wb-page) .puzzle-page) > * {
   z-index: 1;
 }
 .app-wide:has(.wb-page) .puzzle-page > .board-card {

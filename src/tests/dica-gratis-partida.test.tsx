@@ -186,9 +186,8 @@ describe("assistência automática na partida", () => {
     expect(hintBtn()).not.toHaveClass("stuck-pulse");
     advance(T[5] - T[4]);
     expect(hintBtn()).toHaveClass("stuck-pulse");
-    expect(
-      screen.getByText("Travou? Sua primeira dica é grátis!"),
-    ).toBeInTheDocument();
+    // Sem balão de texto: no layout largo ele cobria as letras do banco (24/12/2026).
+    expect(document.querySelector(".stuck-tip")).toBeNull();
     expect(document.querySelector(".stuck-drag-hand")).toBeNull();
     // Nada colocado, nada gasto.
     expect(session()?.letters[key]).toBeUndefined();
@@ -263,14 +262,12 @@ describe("assistência automática na partida", () => {
     expect(events("assist_followed")).toHaveLength(1);
   });
 
-  it("sem dica grátis: a Dica paga não pulsa nem aparece a frase", () => {
+  it("sem dica grátis: a Dica paga não pulsa", () => {
     vi.useFakeTimers();
     open({ starterHintsUsed: 5 });
     advance(60_000);
     expect(hintBtn()).not.toHaveClass("stuck-pulse");
-    expect(
-      screen.queryByText("Travou? Sua primeira dica é grátis!"),
-    ).toBeNull();
+    expect(document.querySelector(".stuck-tip")).toBeNull();
     expect(document.querySelector(".stuck-drag-hand")).not.toBeNull();
     expect(player().coins).toBe(100);
     flushNudges();
@@ -337,35 +334,32 @@ describe("assistência automática na partida", () => {
     return events("stuck_nudge_shown").map((e) => e.step);
   };
 
-  it("a intensidade cai com a fase", () => {
+  it("a intensidade cai com a fase e o assistente acaba depois da fase 10", () => {
     vi.useFakeTimers();
-    let checked = 0;
-    const cases: [number, string[], string][] = [
-      [8, ["clue", "letters", "letter_cell"], "6-10"],
-      [15, ["clue", "letters"], "11-20"],
-      [30, ["clue"], "21-50"],
-    ];
-    for (const [n, steps, tier] of cases) {
+    track.mockClear();
+    openLevel(8);
+    advance(60_000);
+    // Fase em que o rival começa ou o banco não tem jogada: nada a conferir na 8.
+    if (stepsShown().length) {
+      expect(stepsShown()).toEqual(["letter_cell"]);
+      expect(events("stuck_nudge_shown")[0]).toMatchObject({
+        tier: "6-10",
+        steps: 3,
+      });
+      expect(document.querySelector(".stuck-drag-hand")).toBeNull();
+    }
+    cleanup();
+    for (const n of [15, 30]) {
       track.mockClear();
       openLevel(n);
       advance(60_000);
-      if (!stepsShown().length) {
-        // Fase em que o rival começa ou o banco não tem jogada: nada a conferir aqui.
-        cleanup();
-        continue;
-      }
-      expect(stepsShown()).toEqual([steps[steps.length - 1]]);
-      expect(events("stuck_nudge_shown")[0]).toMatchObject({
-        tier,
-        steps: steps.length,
-      });
-      expect(document.querySelector(".stuck-drag-hand")).toBeNull();
-      expect(animated().length).toBeLessThanOrEqual(1);
-      if (n === 15) expect(document.querySelector(".stuck-cell")).toBeNull();
-      checked++;
+      expect(stepsShown()).toEqual([]);
+      expect(events("stuck_nudge_shown")).toEqual([]);
+      expect(
+        document.querySelector("[role='switch'].assistant-toggle"),
+      ).toBeNull();
       cleanup();
     }
-    expect(checked).toBeGreaterThanOrEqual(2);
   });
 });
 

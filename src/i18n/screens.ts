@@ -300,6 +300,9 @@ export const dailyRewardT = texts({
     reminderTitle: "Quer um lembrete?",
     reminderText:
       "Avisamos uma vez por dia, no fim da tarde, quando o desafio do dia chegar e sua recompensa estiver pronta.",
+    nudgeTitle: "Volte amanhã!",
+    nudgeText: (coins: number) =>
+      `Amanhã tem +${coins} moedas e um novo Desafio do Dia. Quer que a gente te avise às 18h30?`,
     reminderYes: "Sim, me avise",
     reminderNo: "Agora não",
   },
@@ -317,6 +320,9 @@ export const dailyRewardT = texts({
     reminderTitle: "Want a reminder?",
     reminderText:
       "We'll let you know once a day, late in the afternoon, when the daily challenge is in and your reward is ready.",
+    nudgeTitle: "Come back tomorrow!",
+    nudgeText: (coins: number) =>
+      `Tomorrow there's +${coins} coins and a new Daily Challenge. Want us to remind you at 6:30 PM?`,
     reminderYes: "Yes, remind me",
     reminderNo: "Not now",
   },
@@ -331,6 +337,9 @@ export const dailyRewardT = texts({
     claim: (coins: number) => `Reclamar +${coins} monedas`,
     tomorrow: (coins: number) => `Mañana: +${coins} monedas`,
     reminderLabel: "Recordatorio diario",
+    nudgeTitle: "¡Vuelve mañana!",
+    nudgeText: (coins: number) =>
+      `Mañana hay +${coins} monedas y un nuevo Desafío del Día. ¿Te avisamos a las 18:30?`,
     reminderTitle: "¿Quieres un recordatorio?",
     reminderText:
       "Te avisamos una vez al día, al final de la tarde, cuando llegue el desafío del día y tu recompensa esté lista.",
@@ -576,8 +585,9 @@ export const profileT = texts({
     music: "Música",
     vibration: "Vibração",
     animations: "Animações",
-    assistAuto: "Sugestões automáticas",
-    assistAutoHint: "Receba sugestões de jogadas quando ficar parado.",
+    assistAuto: "Assistente de jogo",
+    assistAutoHint:
+      "Sugere jogadas quando você fica parado, nas 10 primeiras fases.",
     assistMotion: "Animações de ajuda",
     assistMotionHint: "Exibir mãos e destaques animados.",
     contrast: "Alto contraste na grade",
@@ -642,8 +652,9 @@ export const profileT = texts({
     music: "Music",
     vibration: "Vibration",
     animations: "Animations",
-    assistAuto: "Automatic suggestions",
-    assistAutoHint: "Get move suggestions when you stay idle.",
+    assistAuto: "Game assistant",
+    assistAutoHint:
+      "Suggests moves when you stay idle, in the first 10 levels.",
     assistMotion: "Help animations",
     assistMotionHint: "Show animated hands and highlights.",
     contrast: "High-contrast board",
@@ -706,8 +717,9 @@ export const profileT = texts({
     music: "Música",
     vibration: "Vibración",
     animations: "Animaciones",
-    assistAuto: "Sugerencias automáticas",
-    assistAutoHint: "Recibe sugerencias de jugadas cuando te quedes quieto.",
+    assistAuto: "Asistente de juego",
+    assistAutoHint:
+      "Sugiere jugadas cuando te quedas quieto, en los 10 primeros niveles.",
     assistMotion: "Animaciones de ayuda",
     assistMotionHint: "Mostrar manos y destacados animados.",
     contrast: "Alto contraste en el tablero",

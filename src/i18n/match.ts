@@ -47,9 +47,10 @@ export const MT = texts({
     buildFirst: (word: string) => `Monte ${word} primeiro.`,
     wordFound: "Palavra descoberta! Escolha outra pista.",
     notInWord: (word: string) => `Essa letra não entra em ${word}.`,
+    noLetter: (l: string) => `Você não tem a letra ${l}`,
     tapClue: "Toque em uma pista para começar.",
     assistNotice:
-      "Sugestões automáticas ligadas. Você pode desligar em Ajustes.",
+      "Assistente de jogo ligado. Desligue no botão acima da pista.",
     dropOpen: "Solte em uma casa que ainda não foi confirmada.",
     squareNeeds: (letter: string) => `Essa casa pede o ${letter}.`,
     finishToConfirm: (word: string) => `Complete ${word} para confirmar.`,
@@ -96,6 +97,18 @@ export const MT = texts({
     across: "→ HORIZONTAL",
     down: "↓ VERTICAL",
     nLetters: (n: number) => `${n} LETRAS`,
+    assistant: "Assistente de jogo",
+    assistantOn:
+      "Assistente de jogo: ligado. Toque para desligar as sugestões.",
+    assistantOff:
+      "Assistente de jogo: desligado. Toque para ligar as sugestões.",
+    assistantOffTitle: "Desligar o assistente?",
+    assistantOffText:
+      "O Assistente de jogo ajuda quando você fica parado: lembra a pista, destaca as letras certas e mostra em que casa colocar cada uma.",
+    assistantOffWhen:
+      "Ele só aparece nas 10 primeiras fases. Dá para ligá-lo de novo a qualquer momento neste mesmo botão.",
+    assistantKeep: "Manter ligado",
+    assistantTurnOff: "Desligar",
     tapAClue: "TOQUE EM UMA PISTA",
     rivalPlaying: (name: string) => `${name} está jogando…`,
     rivalThinking: (name: string) => `${name} pensando…`,
@@ -132,7 +145,6 @@ export const MT = texts({
     hintLabel: (n: number) =>
       n === 0 ? "Dica grátis" : `Dica por ${n} moedas`,
     hintFree: "grátis",
-    stuckFree: "Travou? Sua primeira dica é grátis!",
     hintLimit: "As 3 dicas desta partida já foram usadas.",
     // Troca (SwapDialog)
     swapTitle: "Trocar letras",
@@ -252,9 +264,10 @@ export const MT = texts({
     buildFirst: (word: string) => `Build ${word} first.`,
     wordFound: "Word found! Pick another clue.",
     notInWord: (word: string) => `That letter isn't in ${word}.`,
+    noLetter: (l: string) => `You don't have the letter ${l}`,
     tapClue: "Tap a clue to start.",
     assistNotice:
-      "Automatic suggestions are on. You can turn them off in Settings.",
+      "Game assistant is on. Turn it off with the switch above the clue.",
     dropOpen: "Drop it on a square that isn't confirmed yet.",
     squareNeeds: (letter: string) => `That square needs ${letter}.`,
     finishToConfirm: (word: string) => `Finish ${word} to confirm.`,
@@ -298,6 +311,16 @@ export const MT = texts({
     across: "→ ACROSS",
     down: "↓ DOWN",
     nLetters: (n: number) => `${n} LETTERS`,
+    assistant: "Game assistant",
+    assistantOn: "Game assistant: on. Tap to turn suggestions off.",
+    assistantOff: "Game assistant: off. Tap to turn suggestions on.",
+    assistantOffTitle: "Turn off the assistant?",
+    assistantOffText:
+      "The game assistant helps when you get stuck: it reminds you of the clue, highlights the right letters and shows which square each one goes in.",
+    assistantOffWhen:
+      "It only appears in the first 10 levels. You can turn it back on anytime with this same switch.",
+    assistantKeep: "Keep it on",
+    assistantTurnOff: "Turn off",
     tapAClue: "TAP A CLUE",
     rivalPlaying: (name: string) => `${name} is playing…`,
     rivalThinking: (name: string) => `${name} is thinking…`,
@@ -332,7 +355,6 @@ export const MT = texts({
     hintButton: "Hint",
     hintLabel: (n: number) => (n === 0 ? "Free hint" : `Hint for ${n} coins`),
     hintFree: "free",
-    stuckFree: "Stuck? Your first hint is free!",
     hintLimit: "You've used all 3 hints in this match.",
     swapTitle: "Swap letters",
     swapRules: (max: number, prices: string) =>
@@ -445,9 +467,10 @@ export const MT = texts({
     buildFirst: (word: string) => `Arma ${word} primero.`,
     wordFound: "¡Palabra descubierta! Elige otra pista.",
     notInWord: (word: string) => `Esa letra no va en ${word}.`,
+    noLetter: (l: string) => `No tienes la letra ${l}`,
     tapClue: "Toca una pista para empezar.",
     assistNotice:
-      "Sugerencias automáticas activadas. Puedes desactivarlas en Ajustes.",
+      "Asistente de juego activado. Desactívalo con el botón sobre la pista.",
     dropOpen: "Suéltala en una casilla que aún no esté confirmada.",
     squareNeeds: (letter: string) => `Esa casilla necesita la ${letter}.`,
     finishToConfirm: (word: string) => `Completa ${word} para confirmar.`,
@@ -492,6 +515,18 @@ export const MT = texts({
     across: "→ HORIZONTAL",
     down: "↓ VERTICAL",
     nLetters: (n: number) => `${n} LETRAS`,
+    assistant: "Asistente de juego",
+    assistantOn:
+      "Asistente de juego: activado. Toca para desactivar las sugerencias.",
+    assistantOff:
+      "Asistente de juego: desactivado. Toca para activar las sugerencias.",
+    assistantOffTitle: "¿Desactivar el asistente?",
+    assistantOffText:
+      "El asistente de juego te ayuda cuando te quedas quieto: te recuerda la pista, resalta las letras correctas y muestra en qué casilla va cada una.",
+    assistantOffWhen:
+      "Solo aparece en los 10 primeros niveles. Puedes volver a activarlo cuando quieras con este mismo botón.",
+    assistantKeep: "Mantenerlo",
+    assistantTurnOff: "Desactivar",
     tapAClue: "TOCA UNA PISTA",
     rivalPlaying: (name: string) => `${name} está jugando…`,
     rivalThinking: (name: string) => `${name} está pensando…`,
@@ -527,7 +562,6 @@ export const MT = texts({
     hintLabel: (n: number) =>
       n === 0 ? "Ayuda gratis" : `Ayuda por ${n} monedas`,
     hintFree: "gratis",
-    stuckFree: "¿Te trabaste? ¡Tu primera ayuda es gratis!",
     hintLimit: "Ya usaste las 3 ayudas de esta partida.",
     swapTitle: "Cambiar letras",
     swapRules: (max: number, prices: string) =>

@@ -4,8 +4,9 @@
  * O jogo já mede tudo por `track()` (GA4 no app e no site); na Playgama o GA4 é proibido e nada
  * saía. Aqui os poucos eventos que explicam onde o jogador para viram os nomes do guia da Playgama:
  *
- * - `tutorial_step` (started, clue_ok, first_letter, first_word) → `tutorial_completed` | `tutorial_skipped`
+ * - `tutorial_step` (started, clue_ok, first_letter, first_word, free_word) → `tutorial_completed` | `tutorial_skipped`
  * - `level_started` → `level_completed` | `level_failed` | `level_abandoned`
+ * - `page_opened`: como a página abriu (F5 ou nova) e quantas aberturas houve no último minuto.
  * - `player_left`: a aba foi escondida ou fechada; diz a tela e, no meio de uma partida, qual e onde.
  *   Trocar de aba também conta e o jogador pode voltar: é o último evento da sessão que interessa.
  *
@@ -133,10 +134,26 @@ export function playgamaEvents(
     // (0): fica entre `started` e `first_letter` sem renumerar o funil que já está no ar.
     case "tutorial_clue_ok":
       return [tutorialStep("clue_ok", 0, clean({ via: p.via }))];
+    // `via`: como a 1ª letra entrou (rack = banco, cell = casa do tabuleiro, key = teclado).
     case "tutorial_letter":
-      return [tutorialStep("first_letter", 1)];
+      return [tutorialStep("first_letter", 1, clean({ via: p.via }))];
     case "tutorial_word_done":
       return [tutorialStep("first_word", 2)];
+    // Forma de jogar da partida (teclado, toque, arrasto ou casa do tabuleiro), uma vez por partida.
+    case "input_method":
+      return [
+        [
+          "input_method",
+          clean({
+            input: p.input,
+            pointer: p.pointer,
+            letters: p.letters,
+            key_letters: p.key_letters,
+            mode: p.mode,
+            finished: p.finished,
+          }),
+        ],
+      ];
     case "tutorial_complete":
       return [["tutorial_completed", {}]];
     case "tutorial_skipped":
@@ -144,6 +161,34 @@ export function playgamaEvents(
         [
           "tutorial_skipped",
           clean({ step_id: p.step, letters_placed: p.letters_placed }),
+        ],
+      ];
+    // Guia livre do resto do primeiro duelo: cada palavra inteira confirmada com ele na tela (a
+    // primeira é a 3ª palavra da partida) e quem o ocultou. Índice 3: depois de `first_word` (2).
+    case "guide_word_done":
+      return [tutorialStep("free_word", 3)];
+    case "guide_hidden":
+      return [
+        [
+          "tutorial_skipped",
+          clean({ step_id: "free_guide", letters_placed: p.letters_placed }),
+        ],
+      ];
+    // Abertura da página: F5 (`reload`) ou página nova (`navigate`) e aberturas no último minuto.
+    case "app_ready":
+      return [
+        [
+          "page_opened",
+          clean({
+            nav: p.nav,
+            quick_loads: p.quick,
+            gap_sec: p.gap_s,
+            framed: p.framed,
+            frame_w: p.vw,
+            frame_h: p.vh,
+            game_lang: p.game_lang,
+            platform_lang: p.platform_lang,
+          }),
         ],
       ];
     case "app_hidden":

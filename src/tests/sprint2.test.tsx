@@ -4,11 +4,11 @@ import {
   fireEvent,
   cleanup,
   act,
-  within,
 } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import { PuzzlePage } from "../features/PuzzlePage";
+import { SKIP_DELAY_MS } from "../features/puzzle/TutorialCoach";
 import { levels } from "../data/catalog";
 import { positions } from "../game/crossword-engine";
 import { initialPlayer, repository } from "../services/repository";
@@ -100,10 +100,11 @@ describe("tutorial da fase 1", () => {
     vi.useFakeTimers();
     open(false);
     const guide = screen.getByRole("region", { name: "Tutorial" });
-    expect(guide).toHaveTextContent("Esta é a pista");
-    fireEvent.click(within(guide).getByRole("button", { name: "Entendi" }));
-    expect(guide).toHaveTextContent("Monte sua primeira palavra!");
-    expect(guide).toHaveTextContent(/0 de \d letras/);
+    // Começa já nas letras: só a próxima letra e o contador.
+    expect(guide).not.toHaveTextContent("Esta é a pista");
+    // Antes da 1ª letra: o gesto dito com todas as letras, sem o "0 de N".
+    expect(guide).toHaveTextContent(/Toque na letra \w/);
+    expect(guide).not.toHaveTextContent(/0 de \d letras/);
     // O passo de rival ainda não aparece; o ✓ espera a palavra inteira.
     expect(screen.queryByRole("note")).toBeNull();
     expect(screen.getByRole("button", { name: /Passar a vez/ })).toBeDisabled();
@@ -143,7 +144,13 @@ describe("tutorial da fase 1", () => {
     expect(usePlayer.getState().player.tutorialDone).toBe(true);
   });
   it("Pular a palavra guiada deixa as dicas; Pular de novo encerra e grava a preferência", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     open(false);
+    // O Pular do guia aparece depois de alguns segundos.
+    act(() => {
+      vi.advanceTimersByTime(SKIP_DELAY_MS);
+    });
+    vi.useRealTimers();
     fireEvent.click(screen.getByRole("button", { name: "Pular" }));
     expect(usePlayer.getState().player.tutorialDone).toBe(false);
     expect(screen.getByRole("note")).toHaveTextContent("1/4");

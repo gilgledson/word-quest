@@ -26,6 +26,7 @@ import {
   initGamePix,
 } from "./services/gamepix";
 import { initY8, y8MatchStart } from "./services/y8";
+import { initMinijuegos, minijuegosMatchStart } from "./services/minijuegos";
 import { PauseShield } from "./components/PauseShield";
 import {
   crazyGameplay,
@@ -206,6 +207,8 @@ function ScreenTracker() {
     if (screenOf(pathname).startsWith("partida_")) gamepixMatchStart();
     // Y8: da segunda partida em diante, anúncio (pausa natural; a Y8 controla o intervalo).
     if (screenOf(pathname).startsWith("partida_")) y8MatchStart();
+    // Minijuegos: da segunda partida em diante, anúncio entre partidas (se eles deram o adTagURL).
+    if (screenOf(pathname).startsWith("partida_")) minijuegosMatchStart();
   }, [pathname]);
   return null;
 }
@@ -457,6 +460,8 @@ const stageReady = initWebStage();
 initGamePix();
 // Y8: pausa por foco/aba, idioma do site e o SDK (quando ele carregar).
 initY8();
+// Minijuegos: idioma do site (mp_locale) e a API deles (quando ficar pronta).
+initMinijuegos();
 // Playgama: o SDK inicializa antes do primeiro desenho (idioma, som e o progresso salvo nele).
 void Promise.all([initPlaygama(), stageReady]).finally(() =>
   ReactDOM.createRoot(document.getElementById("root")!).render(

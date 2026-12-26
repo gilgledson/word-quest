@@ -17,32 +17,35 @@ const ALL: StuckStep[] = [1, 2, 3, 4, 5];
 describe("máquina da assistência (stuckReducer)", () => {
   const at = (ms: number, steps = ALL, s = stuckInitial, times = ASSIST_MS) =>
     stuckReducer(s, { type: "at", elapsed: ms, steps, times });
-  it("etapas em 5, 10, 15, 20 e 30 s", () => {
-    expect(at(4_999).step).toBe(0);
-    expect(at(5_000).step).toBe(1);
-    expect(at(10_000).step).toBe(2);
-    expect(at(15_000).step).toBe(3);
-    expect(at(20_000).step).toBe(4);
-    expect(at(30_000).step).toBe(5);
+  it("etapas em 10, 18, 26, 35 e 45 s", () => {
+    expect(at(9_999).step).toBe(0);
+    expect(at(10_000).step).toBe(1);
+    expect(at(18_000).step).toBe(2);
+    expect(at(26_000).step).toBe(3);
+    expect(at(35_000).step).toBe(4);
+    expect(at(45_000).step).toBe(5);
   });
   it("fase 1: as mesmas etapas, bem mais cedo", () => {
     expect(
       at(ASSIST_MS_FIRST[4], ALL, stuckInitial, ASSIST_MS_FIRST).step,
     ).toBe(4);
-    expect(ASSIST_MS_FIRST[4]).toBeLessThan(ASSIST_MS[2]);
+    for (const k of [1, 2, 3, 4, 5] as const)
+      expect(ASSIST_MS_FIRST[k]).toBeLessThan(ASSIST_MS[k]);
+    // Nem na fase 1 a ajuda aparece antes de alguns segundos de pensar.
+    expect(ASSIST_MS_FIRST[1]).toBeGreaterThanOrEqual(8_000);
   });
   it("só as etapas da faixa (pula as que faltam)", () => {
     expect(at(60_000, [1]).step).toBe(1);
     expect(at(60_000, [1, 2, 3, 5]).step).toBe(5);
-    expect(at(21_000, [1, 2, 3, 5]).step).toBe(3);
+    expect(at(ASSIST_MS[4] + 1_000, [1, 2, 3, 5]).step).toBe(3);
   });
   it("2 letras erradas pulam para a letra e a casa, nunca acima do teto, e nunca regridem", () => {
-    let s = at(6_000);
+    let s = at(ASSIST_MS[1] + 1_000);
     s = stuckReducer(s, { type: "wrongLetter", steps: ALL });
     expect(s.step).toBe(1);
     s = stuckReducer(s, { type: "wrongLetter", steps: ALL });
     expect(s).toMatchObject({ step: 3, reason: "wrong_letters" });
-    s = at(6_500, ALL, s);
+    s = at(ASSIST_MS[1] + 1_500, ALL, s);
     expect(s.step).toBe(3);
     let low = stuckReducer(stuckInitial, { type: "wrongLetter", steps: [1] });
     low = stuckReducer(low, { type: "wrongLetter", steps: [1] });
@@ -130,7 +133,7 @@ describe("assistência quando trava (useStuckHelp)", () => {
 
   it("o relógio para fora da vez do jogador (rival, janela, vídeo)", () => {
     const { result, advance, rerender, props } = setup();
-    advance(4_000);
+    advance(ASSIST_MS[1] - 1_000);
     rerender({ ...props, active: false });
     advance(60_000);
     expect(result.current.step).toBe(0);
@@ -169,7 +172,7 @@ describe("assistência quando trava (useStuckHelp)", () => {
 
   it("letra certa zera a ajuda; trocar de palavra também", () => {
     const { result, advance, rerender, props } = setup();
-    advance(11_000);
+    advance(ASSIST_MS[2] + 1_000);
     expect(result.current.step).toBe(2);
     rerender({ ...props, letters: { "0-0": "S" } });
     expect(result.current.step).toBe(0);
@@ -181,7 +184,7 @@ describe("assistência quando trava (useStuckHelp)", () => {
   it("tocar numa peça apaga a ajuda e recomeça, mas guarda o erro", () => {
     const { result, advance, rerender, props } = setup();
     rerender({ ...props, letters: { "0-0": "X" } });
-    advance(16_000);
+    advance(ASSIST_MS[3] + 1_000);
     expect(result.current.step).toBe(3);
     act(() => result.current.interact());
     expect(result.current).toMatchObject({ step: 0, wrong: 1 });

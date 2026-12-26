@@ -37,20 +37,32 @@ for (const [alvo, tamanhos] of CASOS)
       const jogo = await abrir(alvo, t, null);
       // Quem é novo cai direto na fase 1, com o guia.
       await expect(guia(jogo)).toBeVisible();
-      await conferirGuia(jogo, "pista");
-      await jogo.$(".coach-go").click();
+      // Começa já nas letras: sem balão de texto da pista.
       while (await jogo.$('.coach[data-step="word"]').count()) {
         await conferirGuia(jogo, "letra");
         await tocarLetraGuiada(jogo);
       }
       await conferirGuia(jogo, "confirmar");
-      await jogo.$(".confirm-button").click();
-      await expect(guia(jogo)).toHaveCount(0);
+      // O guia da primeira palavra sai. Com o rival rápido, o da segunda já pode estar na tela e
+      // trocar o ✓ (travado de novo) no meio do toque: vale o efeito, a palavra confirmada.
+      await expect(async () => {
+        if (await jogo.$('.coach[data-step="confirm"]').count())
+          await jogo.$(".confirm-button").dispatchEvent("click");
+        await expect(jogo.$('.coach[data-step="confirm"]')).toHaveCount(0, {
+          timeout: 1000,
+        });
+      }).toPass({ timeout: 15_000 });
       await expect(jogo.$(".board .cell.correct").first()).toBeVisible();
 
-      await jogarAteOFim(jogo, async (vez) => {
-        if (vez === 1) await conferirPartida(jogo, "depois do tutorial");
+      let livre = false;
+      // Uma palavra guiada só (7.19, 24/12/2026): da volta da vez em diante, o jogador joga livre.
+      await jogarAteOFim(jogo, async () => {
+        if (!livre) {
+          await conferirPartida(jogo, "depois do tutorial");
+          livre = true;
+        }
       });
+      expect(livre).toBe(true);
       await expect(resultado(jogo)).toBeVisible();
       await conferirResultado(jogo);
     });

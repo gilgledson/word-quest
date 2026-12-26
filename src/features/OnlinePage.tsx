@@ -1041,6 +1041,13 @@ function LiveMatch({ code }: { code: string }) {
   const stored = player.sessions[sessionKey];
   const rival = room && role ? rivalSeat(room, role) : undefined;
   const rivalOnline = !!rival && online.includes(rival.uid);
+  const botWhileWait =
+    !!room &&
+    !!rival &&
+    room.status === "playing" &&
+    roomSource(room) === "busca" &&
+    turnUid(room) !== uid &&
+    !rivalOnline;
 
   // Quem estava na vez passou do prazo: a partida acaba e o outro vence (qualquer um dos dois grava).
   const timedOut = room ? timedOutUid(room) : undefined;
@@ -1363,6 +1370,22 @@ function LiveMatch({ code }: { code: string }) {
       {roomLang(room) !== lang() && (
         <div className="online-banner" role="note">
           <span>{T.otherLang(T.langName[roomLang(room)])}</span>
+        </div>
+      )}
+      {/* Duelo achado na busca e o rival saiu do jogo na vez dele: em vez de só "ele tem até 48 h",
+      a saída para jogar agora (a partida fica em Minhas partidas). Teste da PlaytestCloud, 24/12. */}
+      {botWhileWait && (
+        <div className="online-banner" role="note">
+          <span>{T.botWhileWait(rivalProfile(rival).name)}</span>
+          <button
+            type="button"
+            onClick={() => {
+              track("online_bot_while_wait", {});
+              navigate(BOT_ROUTE);
+            }}
+          >
+            {T.botWhileWaitButton}
+          </button>
         </div>
       )}
       {/* Recompensa do convite e resultado da aposta flutuam no topo e somem sozinhos. */}

@@ -10,6 +10,7 @@ import {
   rewardOf,
   tomorrowCoins,
 } from "../game/loginReward";
+import { markDailyClaimed } from "./openFlags";
 import { usePlayer } from "../stores/player";
 import { playSfx } from "../services/sound";
 import { buzz } from "../services/haptics";
@@ -41,6 +42,7 @@ export function DailyRewardFlow() {
   const boost = isPlus(player) ? PREMIUM.dailyBoost : 1;
   const claim = () => {
     coinSource("diario_login");
+    markDailyClaimed();
     update((p) => claimReward(p, date, boost));
     playSfx(player.sound, "win");
     buzz(player.vibration, "win");

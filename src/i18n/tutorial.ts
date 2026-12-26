@@ -19,8 +19,13 @@ export const coachText = texts({
     dragBefore: "Toque nas letras para formar ",
     dragAfter: ".",
     nextLetter: "Próxima letra: ",
+    tapLetter: "Toque na letra ",
+    clickLetter: "Clique na letra ",
+    orType: " ou digite no teclado",
     progress: (filled: number, total: number) => `${filled} de ${total} letras`,
+    riddle: (clue: string) => `"${clue}" é `,
     skip: "Pular",
+    hide: "Ocultar",
   },
   en: {
     region: "Tutorial",
@@ -35,9 +40,14 @@ export const coachText = texts({
     dragBefore: "Tap the letters to spell ",
     dragAfter: ".",
     nextLetter: "Next letter: ",
+    tapLetter: "Tap the letter ",
+    clickLetter: "Click the letter ",
+    orType: " or type it",
     progress: (filled: number, total: number) =>
       `${filled} of ${total} letters`,
+    riddle: (clue: string) => `"${clue}" means `,
     skip: "Skip",
+    hide: "Hide",
   },
   es: {
     region: "Tutorial",
@@ -52,8 +62,13 @@ export const coachText = texts({
     dragBefore: "Toca las letras para formar ",
     dragAfter: ".",
     nextLetter: "Siguiente letra: ",
+    tapLetter: "Toca la letra ",
+    clickLetter: "Haz clic en la letra ",
+    orType: " o escríbela",
     progress: (filled: number, total: number) => `${filled} de ${total} letras`,
+    riddle: (clue: string) => `"${clue}" es `,
     skip: "Saltar",
+    hide: "Ocultar",
   },
 });
 

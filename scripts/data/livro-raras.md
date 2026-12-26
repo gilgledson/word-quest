@@ -10,7 +10,7 @@
 | OCASO | Pôr do sol | nature | V26 |
 | ARAUTO | Anuncia o rei | culture | L27 |
 | ACARA | Peixe de rio | animals | V27 |
-| CAMPINA | Pasto pequeno | nature | V28 |
+| CAMPINA | Pasto plano | nature | V28 |
 | SERAFIM | Anjo de seis asas | culture | L30 |
 | LAMURIA | Queixume | feelings | V31 |
 | ICAR | Erguer bandeira | actions | L32 |
@@ -25,8 +25,8 @@
 | EFEMERO | Que dura pouco | feelings | V37 |
 | ODE | Poema de louvor | culture | L38 |
 | VIL | Digno de desprezo | feelings | L38 |
-| GALHADA | Chifres do veado | animals | V39 |
-| BELDADE | Mulher bela | feelings | L42 |
+| GALHADA | Coroa da rena | animals | V39 |
+| BELDADE | Moça linda | feelings | L42 |
 | DRAGA | Limpa o rio | objects | L42 |
 | ELMO | Capacete antigo | objects | L43 |
 | AVAL | Garantia | jobs | L45 |
@@ -45,7 +45,7 @@
 | EROSAO | Desgaste do solo | nature | L6 |
 | OCULAR | Dos olhos | body | L9 |
 | VOLEIO | Chute no ar | sports | L9 |
-| ORA | Agora; bem | culture | V9 |
+| ORA | Reza | culture | V9 |
 | ADEPTO | Seguidor fiel | feelings | V11 |
 | EMENDA | Correção | school | V11 |
 | NOMADE | Sem lar fixo | feelings | L12 |
@@ -62,20 +62,20 @@
 | CAUTELA | Cuidado extremo | feelings | V26 |
 | MARMORE | Pedra polida | objects | V26 |
 | IDEAL | Perfeito | feelings | V27 |
-| LAMACAL | Terreno de lama | nature | V27 |
+| LAMACAL | Muito barro | nature | V27 |
 | TEMOR | Medo | feelings | L28 |
-| OPACO | Sem brilho | science | V28 |
+| OPACO | Não passa luz | science | V28 |
 | OBRIGAR | Impor | actions | L29 |
 | ANIS | Semente doce | food | V29 |
-| PELAGEM | Pelo do bicho | animals | L30 |
+| PELAGEM | Cobre o cachorro | animals | L30 |
 | CETRO | Bastão do rei | culture | V30 |
-| GRAVURA | Imagem gravada | culture | V30 |
+| GRAVURA | Desenho impresso | culture | V30 |
 | LAMINA | Parte cortante | objects | V32 |
 | GENE | Vem dos pais | science | L33 |
-| VENUS | Deusa do amor | culture | L33 |
+| VENUS | Planeta vizinho | culture | L33 |
 | AROEIRA | Árvore dura | nature | V33 |
 | AUGE | Ponto máximo | science | V33 |
-| IMPERIO | Terra de imperador | places | V33 |
+| IMPERIO | Reino enorme | places | V33 |
 | TEMPORA | Lado da testa | body | V33 |
 | ALAMEDA | Rua com árvores | places | L34 |
 | ELOS | Partes da corrente | objects | L34 |
@@ -91,7 +91,7 @@
 | SOA | Emite som | actions | L36 |
 | LAS | Pelos de ovelha | animals | L37 |
 | LEGENDA | Texto da foto | culture | L37 |
-| ILHOTAS | Ilhas pequenas | nature | V37 |
+| ILHOTAS | Terrinhas no mar | nature | V37 |
 | MOER | Triturar | actions | V37 |
 | PETICAO | Pedido formal | culture | V37 |
 | AIS | Gritos de dor | culture | L38 |
@@ -112,11 +112,11 @@
 | CARROCA | Veículo puxado | objects | V42 |
 | ARMADOR | Organiza o jogo | sports | V43 |
 | ELIXIR | Poção mágica | culture | V43 |
-| ROCEIRO | Vive na roça | jobs | V45 |
+| ROCEIRO | Homem do campo | jobs | V45 |
 | AVENCA | Samambaia delicada | nature | V48 |
 | TRENO | Desliza na neve | sports | V48 |
 | DIGNO | Honrado | feelings | V50 |
-| ICONE | Imagem de culto | culture | V50 |
+| ICONE | Figura do app | culture | V50 |
 | LIDAR | Trabalhar com | actions | V50 |
 | UMERO | Osso do braço | body | T6x6 |
 | XOGUM | Chefe militar | culture | T6x6 |
@@ -129,7 +129,7 @@
 | PATELA | Osso do joelho | body | T7x7 |
 | REITOR | Chefe da faculdade | jobs | T7x7 |
 | SELIM | Banco da bike | sports | T7x7 |
-| SUMULA | Papel do juiz | sports | T7x7 |
+| SUMULA | Relatório do jogo | sports | T7x7 |
 | URBANO | Da cidade | places | T7x7 |
 | RUNA | Letra mágica | culture | T8x8 |
 

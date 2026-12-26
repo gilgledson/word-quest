@@ -13,6 +13,7 @@
     "build:y8": "tsc -b && V=$(node scripts/portal-version.mjs) && BUNDLE_VERSION=y8-$V vite build --mode y8 --outDir dist-y8 && node scripts/playgama-dicts.mjs dist-y8 && echo \"y8-$V\" > dist-y8/version.txt && rm -f wordquest-y8.zip && cd dist-y8 && zip -qr ../wordquest-y8.zip .",
     "build:gamemonetize": "tsc -b && V=$(node scripts/portal-version.mjs) && BUNDLE_VERSION=gamemonetize-$V vite build --mode gamemonetize --outDir dist-gamemonetize && echo \"gamemonetize-$V\" > dist-gamemonetize/version.txt && rm -f wordquest-gamemonetize.zip && cd dist-gamemonetize && zip -qr ../wordquest-gamemonetize.zip .",
     "build:crazygames": "tsc -b && V=$(node scripts/portal-version.mjs) && BUNDLE_VERSION=crazygames-$V vite build --mode crazygames --outDir dist-crazygames && echo \"crazygames-$V\" > dist-crazygames/version.txt && rm -f wordquest-crazygames.zip && cd dist-crazygames && zip -qr ../wordquest-crazygames.zip .",
+    "build:minijuegos": "tsc -b && V=$(node scripts/portal-version.mjs) && BUNDLE_VERSION=minijuegos-$V vite build --mode minijuegos --outDir dist-minijuegos && echo \"minijuegos-$V\" > dist-minijuegos/version.txt && rm -f wordquest-minijuegos.zip && cd dist-minijuegos && zip -qr ../wordquest-minijuegos.zip .",
     "test": "vitest run",
     "build:grade-servidor": "rolldown src/game/temaIA.ts --format esm --platform node --file functions/gradeTema.js --banner \"// Gerado de src/game/temaIA.ts (npm run build:grade-servidor). Não edite.\"",
     "preview": "vite preview --host 0.0.0.0",

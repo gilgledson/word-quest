@@ -1,9 +1,9 @@
 import {
+  act,
   render,
   screen,
   fireEvent,
   cleanup,
-  within,
 } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -11,6 +11,7 @@ import { PuzzlePage } from "../features/PuzzlePage";
 import { levels } from "../data/catalog";
 import { positions } from "../game/crossword-engine";
 import { tutorialWord } from "../features/puzzle/tutorialPick";
+import { SKIP_DELAY_MS } from "../features/puzzle/TutorialCoach";
 import { initialPlayer, type Player } from "../services/repository";
 import { usePlayer } from "../stores/player";
 
@@ -41,6 +42,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 const word = tutorialWord(levels[0])!;
@@ -79,9 +81,13 @@ function dragTo(letter: string, target: Element | null) {
   fireEvent.pointerUp(tile, { pointerId: 1, clientX: 100, clientY: 250 });
 }
 const letterAt = (k: string) => session()?.letters[k];
-/** Primeiro passo do guia: a pista. "Entendi" fecha o balão (o banco já fica livre). */
-const passClue = () =>
-  fireEvent.click(within(guide()!).getByRole("button", { name: "Entendi" }));
+const skipButton = () => screen.queryByRole("button", { name: "Pular" });
+/** Abre com relógio falso (o "Pular" do guia só aparece depois de um tempo). */
+function openTimed(patch: Partial<Player> = {}) {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  open(patch);
+}
+const waitSkip = () => act(() => vi.advanceTimersByTime(SKIP_DELAY_MS));
 
 describe("primeira jogada guiada do tutorial", () => {
   it("o banco tem as letras da palavra e o balão diz qual é e quantas faltam", () => {
@@ -97,45 +103,43 @@ describe("primeira jogada guiada do tutorial", () => {
         .sort()
         .join(""),
     );
-    // Começa pela pista: o que ela pede e onde vai a resposta.
-    expect(document.querySelector(".coach")).toHaveAttribute(
-      "data-step",
-      "clue",
-    );
-    expect(guide()).toHaveTextContent("Esta é a pista");
-    expect(guide()).toHaveTextContent(`"${word.clue}" é ${word.answer}`);
-    expect(screens).toContain("tutorial_0_pista");
-    passClue();
+    // Começa já nas letras: sem balão de texto, só a próxima letra e o contador; a pista fica
+    // acesa no tabuleiro.
     expect(document.querySelector(".coach")).toHaveAttribute(
       "data-step",
       "word",
     );
-    expect(guide()).toHaveTextContent(`formar ${word.answer}`);
-    expect(guide()).toHaveTextContent(`Próxima letra: ${cells[0].letter}`);
-    expect(guide()).toHaveTextContent(`0 de ${cells.length} letras`);
+    expect(guide()).not.toHaveTextContent("Esta é a pista");
+    expect(guide()).not.toHaveTextContent("Entendi");
+    // Antes da 1ª letra: o gesto dito com todas as letras, sem o "0 de N".
+    expect(guide()).toHaveTextContent(`Toque na letra ${cells[0].letter}`);
+    expect(guide()).not.toHaveTextContent(`0 de ${cells.length} letras`);
+    expect(document.querySelector(".board .selected-clue")).toHaveTextContent(
+      word.clue,
+    );
+    expect(screens).not.toContain("tutorial_0_pista");
+    expect(screens).toContain("tutorial_1_palavra");
     // Trocar e Dica ficam desligados durante a jogada guiada.
     expect(screen.getByRole("button", { name: "Trocar" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Dica" })).toBeDisabled();
   });
-  it("sair da pista é medido uma vez: pelo Entendi", () => {
-    open();
-    passClue();
+  it("o Pular do guia só aparece depois de um tempo ou da primeira letra", () => {
+    openTimed();
+    expect(skipButton()).toBeNull();
+    waitSkip();
+    expect(skipButton()).not.toBeNull();
+    cleanup();
+    openTimed();
+    expect(skipButton()).toBeNull();
     fireEvent.click(tileOf(cells[0].letter));
-    expect(tracked.filter((t) => t.name === "tutorial_clue_ok")).toEqual([
-      { name: "tutorial_clue_ok", params: { via: "button" } },
-    ]);
+    expect(skipButton()).not.toBeNull();
   });
-  it("tocar a letra direto na pista põe a letra, passa do balão e mede via letra", () => {
+  it("tocar a primeira letra já põe a letra, sem passo de pista nem tutorial_clue_ok", () => {
     open();
     fireEvent.click(tileOf(cells[0].letter));
     expect(cells.some((c) => letterAt(c.key))).toBe(true);
-    expect(document.querySelector(".coach")).toHaveAttribute(
-      "data-step",
-      "word",
-    );
-    expect(tracked.filter((t) => t.name === "tutorial_clue_ok")).toEqual([
-      { name: "tutorial_clue_ok", params: { via: "letter" } },
-    ]);
+    expect(guide()).toHaveTextContent(`1 de ${cells.length} letras`);
+    expect(tracked.some((t) => t.name === "tutorial_clue_ok")).toBe(false);
   });
   it("letra errada numa casa e casa fora da palavra são recusadas", () => {
     open();
@@ -147,6 +151,10 @@ describe("primeira jogada guiada do tutorial", () => {
     expect(
       screen.getByText(`Essa casa pede o ${first.letter}.`),
     ).toBeInTheDocument();
+    // A peça recusada fica marcada em vermelho no banco.
+    expect(
+      screen.getByRole("button", { name: `Inserir letra ${other.letter}` }),
+    ).toHaveClass("rejected");
     // Casa de outra palavra (fora da guiada).
     const outside = levels[0].words
       .flatMap((w) => positions(w))
@@ -181,7 +189,8 @@ describe("primeira jogada guiada do tutorial", () => {
     expect(placed?.letter).toBe(last.letter);
     fireEvent.click(cellEl(placed!.key));
     expect(letterAt(placed!.key)).toBeUndefined();
-    expect(guide()).toHaveTextContent(`0 de ${cells.length} letras`);
+    // De volta a zero letras: a instrução do primeiro gesto reaparece.
+    expect(guide()).toHaveTextContent(`Toque na letra ${cells[0].letter}`);
   });
   it("✓ só com a palavra inteira; o balão promete o ganho real; confirmar soma e o guia some", () => {
     open();
@@ -200,12 +209,10 @@ describe("primeira jogada guiada do tutorial", () => {
   });
   it("funil no Clarity: cada fase da palavra guiada uma vez, sem voltar depois de confirmar", () => {
     open();
-    passClue();
     for (const c of cells) fireEvent.click(tileOf(c.letter));
     fireEvent.click(screen.getByRole("button", { name: /^Confirmar/ }));
     const guided = screens.filter((n) => /^tutorial_[0123]_/.test(n));
     expect(guided).toEqual([
-      "tutorial_0_pista",
       "tutorial_1_palavra",
       "tutorial_2_letras",
       "tutorial_3_confirmar",
@@ -251,7 +258,8 @@ describe("primeira jogada guiada do tutorial", () => {
     });
   });
   it("Pular antes da primeira letra mantém o tutorial: mesmas letras, partida curta e dicas", () => {
-    open();
+    openTimed();
+    waitSkip();
     const before = session();
     fireEvent.click(screen.getByRole("button", { name: "Pular" }));
     const p = usePlayer.getState().player;
@@ -272,7 +280,8 @@ describe("primeira jogada guiada do tutorial", () => {
     expect(document.querySelector(".tutorial-tip")).toBeNull();
   });
   it("um arraste em andamento é encerrado ao pular, sem soltar a peça", () => {
-    open();
+    openTimed();
+    waitSkip();
     const tile = tileOf(cells[0].letter);
     fireEvent.pointerDown(tile, {
       pointerId: 1,

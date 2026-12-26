@@ -98,7 +98,7 @@ import { DailyRankCard, DailyRankResultFlow } from "./DailyRank";
 import { WorldCard } from "./WorldCard";
 import { BuilderPromo } from "./builder/BuilderPromo";
 import { HomeVideo } from "./HomeCards";
-import { FirstHome, newcomer } from "./FirstHome";
+import { FirstHome, newcomer, ONLINE_PRIMARY_WINS } from "./FirstHome";
 import { WideHome } from "./WideHome";
 import { useCompactWeb, useSideNavWeb } from "../hooks/useWideWeb";
 import { UpdateCard, UpdateRewardFlow } from "./UpdateNudge";
@@ -108,12 +108,14 @@ import { appVersion } from "../services/liveUpdate";
 import { canRateInStore, openStoreRating } from "../services/review";
 import { changeLang, choosableLangs, htmlLang, lang, type Lang } from "../i18n";
 import { casualT, dailyT, feedbackT, homeT, profileT } from "../i18n/screens";
+import { reportAssistant } from "./puzzle/AssistantToggle";
 export function Home() {
   const wins = usePlayer(
     (s) => levels.filter((l) => s.player.stars[l.id]).length,
   );
   // Quem ainda não venceu nada vê só o convite para a primeira fase.
   const first = usePlayer((s) => newcomer(s.player));
+  const onlineFirst = wins >= ONLINE_PRIMARY_WINS;
   // Web em tela larga: os mesmos cartões arrumados em painéis (features/WideHome).
   const wide = useSideNavWeb();
   if (first) return <FirstHome />;
@@ -129,12 +131,13 @@ export function Home() {
         <WideHome />
       ) : (
         <>
-          {/* Um botão principal por vez: quem ainda não venceu fase começa pela Aventura (o tutorial
-          está na fase 1); depois, o duelo online, que é o que o jogo quer popularizar. */}
-          {!wins && <WorldCard primary />}
-          {onlineAvailable() && <DuelCard primary={!!wins} />}
+          {/* Um botão principal por vez: até a 3ª fase vencida, a Aventura (o tutorial está na fase 1
+          e o teste da PlaytestCloud de 24/12/2026 mostrou o novato caindo no duelo online cedo
+          demais); depois, o duelo online, que é o que o jogo quer popularizar. */}
+          {!onlineFirst && <WorldCard primary />}
+          {onlineAvailable() && <DuelCard primary={onlineFirst} />}
           {onlineAvailable() && <LeagueHomeCard />}
-          {!!wins && <WorldCard />}
+          {onlineFirst && <WorldCard />}
         </>
       )}
       {/* Vídeo premiado: banner abaixo do mundo quando cabe; senão, botão flutuante. */}
@@ -648,6 +651,7 @@ function ProfileSettings() {
             const on = e.target.checked;
             update((s) => ({ ...s, assistAuto: on }));
             track("assist_setting_changed", { setting: "auto", on });
+            reportAssistant(on, "ajustes");
           }}
         />
       </label>

@@ -92,6 +92,8 @@ describe("Resultado do desafio para compartilhar", () => {
   };
   const mine = cells.filter((_, i) => i % 3).length;
   const theirs = cells.length - mine;
+  // A barra tem 10 quadrados; quantos são azuis depende de quantas casas a fase tem.
+  const blue = Math.round((mine / cells.length) * 10);
   const text = dailyShareText({
     date: "2026-11-16",
     session,
@@ -103,7 +105,7 @@ describe("Resultado do desafio para compartilhar", () => {
       "🏆 WordQuest · Desafio de 16/11",
       "⚔️ Vitória sobre Raposo!",
       "",
-      "🟦🟦🟦🟦🟦🟦🟦🟥🟥🟥",
+      "🟦".repeat(blue) + "🟥".repeat(10 - blue),
       `🟦 minhas letras: ${mine} · 🟥 Raposo: ${theirs}`,
       "",
       "🎯 Pontuação: 34 × 21",

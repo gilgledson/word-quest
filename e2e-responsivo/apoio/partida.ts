@@ -124,8 +124,10 @@ export async function jogarAteOFim(
           const pular = j.$(".skip-rival");
           if (await pular.isVisible())
             await pular.click({ timeout: 1000 }).catch(() => {});
+          // Palavra guiada (a segunda do tutorial também): o ✓ só libera com ela inteira.
+          const guiada = (await j.$('.coach[data-step="word"]').count()) > 0;
           const pronta =
-            (await j.$(".confirm-button:enabled").count()) > 0 &&
+            ((await j.$(".confirm-button:enabled").count()) > 0 || guiada) &&
             !(await j.$("#react-joyride-portal [role=alertdialog]").count());
           return pronta ? "vez" : "espera";
         },
@@ -134,6 +136,23 @@ export async function jogarAteOFim(
       .not.toBe("espera");
     if (await resultado(j).count()) return;
     await aCadaVez?.(vez);
+    // Com o guia aberto só valem as letras dele, na ordem que ele pede.
+    if (await j.$(".coach").count()) {
+      for (let k = 0; k < 8; k++) {
+        if (!(await j.$(".coach-progress strong").count())) break;
+        const proxima = (
+          await j.$(".coach-progress strong").innerText()
+        ).trim();
+        await j
+          .$(".letter-bank [data-tile]")
+          .filter({ hasText: new RegExp(`^${proxima}$`) })
+          .first()
+          .click();
+      }
+      await confirmar(j).click();
+      await expect(j.$(".board .cell.pending")).toHaveCount(0);
+      continue;
+    }
     const { letras, vazias } = await j.frame.evaluate(() => ({
       letras: [...document.querySelectorAll<HTMLElement>("[data-tile]")].map(
         (t) => ({ id: t.dataset.tile!, letra: t.innerText.trim()[0] }),

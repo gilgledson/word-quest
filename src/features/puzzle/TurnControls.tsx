@@ -28,6 +28,10 @@ interface Props {
   hinting: boolean;
   /** Peças em voo (da grade para o banco ou o contrário): ficam invisíveis até a letra chegar. */
   flying?: ReadonlySet<string>;
+  /** Peças recusadas agora há pouco (letra errada): piscam em vermelho no banco. */
+  rejected?: ReadonlySet<string>;
+  /** Letra digitada que não está no banco: aviso curto sobre ele (`n` reinicia a animação). */
+  missing?: { letter: string; n: number };
   onInsert: (tileId: string) => void;
   onSwap: () => void;
   onConfirm: () => void;
@@ -83,6 +87,8 @@ export function TurnControls({
   swapped,
   swapFree = false,
   flying,
+  rejected,
+  missing,
   onInsert,
   onSwap,
   onConfirm,
@@ -196,7 +202,17 @@ export function TurnControls({
       >
         {!split && chat}
         {!split && !chat && book}
-        <div className="letter-bank" role="group" aria-label={MT.rackLetters}>
+        <div
+          className={`letter-bank ${missing ? "no-letter" : ""}`}
+          key={missing ? `falta-${missing.n}` : "banco"}
+          role="group"
+          aria-label={MT.rackLetters}
+        >
+          {missing && (
+            <span className="bank-missing" role="status">
+              {MT.noLetter(missing.letter)}
+            </span>
+          )}
           {slots.map((id, slot) => {
             const t = id ? byId.get(id) : undefined;
             if (!t)
@@ -214,7 +230,7 @@ export function TurnControls({
             return (
               <motion.button
                 {...letterDrag.bind(t.id, t.joker ? "★" : t.letter)}
-                className={`${t.joker ? "joker" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""} ${flying?.has(t.id) ? "in-flight" : ""} ${spotlight === t.id ? "tutorial-pick" : ""} ${assistTile === t.id ? (assistTileLevel === "glow" ? "stuck-tile" : "assist-tile") : ""}`}
+                className={`${t.joker ? "joker" : ""} ${letterDrag.drag?.tileId === t.id ? "drag-source" : ""} ${flying?.has(t.id) ? "in-flight" : ""} ${rejected?.has(t.id) ? "rejected" : ""} ${spotlight === t.id ? "tutorial-pick" : ""} ${assistTile === t.id ? (assistTileLevel === "glow" ? "stuck-tile" : "assist-tile") : ""}`}
                 draggable={false}
                 disabled={!mine}
                 initial={animated ? { scale: 0.6, opacity: 0 } : false}
@@ -257,12 +273,6 @@ export function TurnControls({
             <span key={pulse} className="confirm-pulse" aria-hidden="true" />
           )}
         </motion.button>
-        {nudging && (
-          // Camada sobreposta: a frase não empurra nada na tela.
-          <span className="stuck-tip" role="status">
-            {MT.stuckFree}
-          </span>
-        )}
         {!split && hintButton}
       </div>
     </>

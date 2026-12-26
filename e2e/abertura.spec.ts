@@ -10,7 +10,7 @@ test("a abertura mostra o estúdio e o jogo e depois abre a fase 1 para quem é 
   await expect(abertura).toBeHidden({ timeout: 8000 });
   // Primeira abertura sem partida começada: direto na fase 1, com o tutorial (FirstHome).
   await expect(page).toHaveURL(/\/play\/vila-1/);
-  await expect(page.getByText("Esta é a pista")).toBeVisible();
+  await expect(page.getByText(/(Toque|Clique) na letra/)).toBeVisible();
 });
 
 test("sem ?splash=1 a abertura é pulada em automação", async ({ page }) => {

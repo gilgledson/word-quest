@@ -4,8 +4,6 @@
 
 | Palavra | Pista | Coleção | Primeira aparição |
 |---|---|---|---|
-| STEED | Rider's horse | animals | L1 |
-| ARISE | Come up | actions | V4 |
 | ANVIL | Smith's block | jobs | V6 |
 | MAUVE | Pale purple | school | V7 |
 | OM | Yoga chant | culture | V7 |
@@ -29,7 +27,7 @@
 | ROE | Fish eggs | food | L39 |
 | TOR | Rocky hilltop | nature | L41 |
 | TORSO | Upper body | body | L41 |
-| YEN | Strong desire | feelings | L41 |
+| YEN | Japanese money | feelings | L41 |
 | FOLIAGE | Leaves | nature | V41 |
 | OY | "Oh dear!" | culture | L45 |
 | TEMPO | Pace of music | culture | V45 |
@@ -44,14 +42,15 @@
 | MAGENTA | Purplish red | school | L50 |
 | GENE | DNA unit | science | V50 |
 | OWLET | Baby owl | animals | V50 |
+| ARISE | Come up | actions | fora das grades |
+| STEED | Rider's horse | animals | fora das grades |
 
 ## epica (89)
 
 | Palavra | Pista | Coleção | Primeira aparição |
 |---|---|---|---|
-| AMBER | Fossil resin | nature | L2 |
-| RE | Second note | culture | L2 |
 | LENTIL | Tiny legume | food | V6 |
+| RE | Second note | culture | V6 |
 | EVE | Night before | science | V7 |
 | NUTMEG | Eggnog spice | food | V7 |
 | APT | Fitting | feelings | V10 |
@@ -67,7 +66,7 @@
 | PAR | Golf hole score | sports | V26 |
 | SURFACE | Outer layer | science | V26 |
 | CHATTER | Prattle | actions | L27 |
-| HARDHAT | Builder's hat | jobs | L27 |
+| HARDHAT | Builder's helmet | jobs | L27 |
 | LA | Note after so | culture | L27 |
 | LECTURE | Long talk | school | L27 |
 | URBAN | Of the city | places | L28 |
@@ -121,7 +120,7 @@
 | SHAME | Disgrace | feelings | V41 |
 | REEL | Fishing spool | sports | L42 |
 | TAD | A little bit | culture | V42 |
-| CATCHER | Plate crouch | sports | L43 |
+| CATCHER | Pitcher's partner | sports | L43 |
 | MAMBA | Fast snake | animals | L44 |
 | PUN | Wordplay joke | culture | L44 |
 | URN | Vase | home | V44 |
@@ -138,4 +137,5 @@
 | DECIMAL | Point number | school | V50 |
 | LAD | Young man | home | V50 |
 | GNAT | Tiny fly | animals | T7x7 |
+| AMBER | Fossil resin | nature | fora das grades |
 

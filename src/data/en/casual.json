@@ -125,7 +125,7 @@
             },
             {
               "id": "rat",
-              "clue": "Big rodent",
+              "clue": "Like a big mouse",
               "answer": "RAT",
               "direction": "horizontal",
               "startRow": 0,
@@ -201,7 +201,7 @@
             },
             {
               "id": "orca",
-              "clue": "Black and white",
+              "clue": "Two-tone whale",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 2,
@@ -606,7 +606,7 @@
             },
             {
               "id": "bass",
-              "clue": "Lake fish",
+              "clue": "Low note or fish",
               "answer": "BASS",
               "direction": "vertical",
               "startRow": 2,
@@ -628,7 +628,7 @@
             },
             {
               "id": "starfish",
-              "clue": "Sea star",
+              "clue": "Five arms at sea",
               "answer": "STARFISH",
               "direction": "vertical",
               "startRow": 2,
@@ -1129,7 +1129,7 @@
             },
             {
               "id": "crane",
-              "clue": "Tall wader",
+              "clue": "Origami bird",
               "answer": "CRANE",
               "direction": "horizontal",
               "startRow": 0,
@@ -1183,7 +1183,7 @@
             },
             {
               "id": "ant",
-              "clue": "Picnic pest",
+              "clue": "Picnic bug",
               "answer": "ANT",
               "direction": "horizontal",
               "startRow": 0,
@@ -1248,7 +1248,7 @@
           "words": [
             {
               "id": "crane",
-              "clue": "Tall wader",
+              "clue": "Origami bird",
               "answer": "CRANE",
               "direction": "vertical",
               "startRow": 1,
@@ -1324,7 +1324,7 @@
           "words": [
             {
               "id": "otter",
-              "clue": "Playful swimmer",
+              "clue": "Floats on its back",
               "answer": "OTTER",
               "direction": "vertical",
               "startRow": 1,
@@ -1574,7 +1574,7 @@
             },
             {
               "id": "orca",
-              "clue": "Black and white",
+              "clue": "Two-tone whale",
               "answer": "ORCA",
               "direction": "vertical",
               "startRow": 2,
@@ -1847,7 +1847,7 @@
             },
             {
               "id": "rat",
-              "clue": "Big rodent",
+              "clue": "Like a big mouse",
               "answer": "RAT",
               "direction": "vertical",
               "startRow": 2,
@@ -1999,7 +1999,7 @@
             },
             {
               "id": "otter",
-              "clue": "Playful swimmer",
+              "clue": "Floats on its back",
               "answer": "OTTER",
               "direction": "horizontal",
               "startRow": 5,
@@ -2031,7 +2031,7 @@
           "words": [
             {
               "id": "otter",
-              "clue": "Playful swimmer",
+              "clue": "Floats on its back",
               "answer": "OTTER",
               "direction": "vertical",
               "startRow": 1,
@@ -2390,7 +2390,7 @@
           "words": [
             {
               "id": "bass",
-              "clue": "Lake fish",
+              "clue": "Low note or fish",
               "answer": "BASS",
               "direction": "horizontal",
               "startRow": 2,
@@ -2434,7 +2434,7 @@
             },
             {
               "id": "orca",
-              "clue": "Black and white",
+              "clue": "Two-tone whale",
               "answer": "ORCA",
               "direction": "horizontal",
               "startRow": 0,
@@ -2544,7 +2544,7 @@
             },
             {
               "id": "owl",
-              "clue": "Night hooter",
+              "clue": "Night bird",
               "answer": "OWL",
               "direction": "horizontal",
               "startRow": 0,
@@ -2587,7 +2587,7 @@
             },
             {
               "id": "goat",
-              "clue": "Bearded grazer",
+              "clue": "It has a beard",
               "answer": "GOAT",
               "direction": "horizontal",
               "startRow": 2,
@@ -2783,7 +2783,7 @@
             },
             {
               "id": "goat",
-              "clue": "Bearded grazer",
+              "clue": "It has a beard",
               "answer": "GOAT",
               "direction": "vertical",
               "startRow": 3,
@@ -2958,7 +2958,7 @@
             },
             {
               "id": "owl",
-              "clue": "Night hooter",
+              "clue": "Night bird",
               "answer": "OWL",
               "direction": "vertical",
               "startRow": 5,
@@ -2969,7 +2969,7 @@
             },
             {
               "id": "ant",
-              "clue": "Picnic pest",
+              "clue": "Picnic bug",
               "answer": "ANT",
               "direction": "vertical",
               "startRow": 1,
@@ -3067,7 +3067,7 @@
             },
             {
               "id": "tick",
-              "clue": "Clock sound",
+              "clue": "Dog's tiny pest",
               "answer": "TICK",
               "direction": "vertical",
               "startRow": 2,
@@ -3075,11 +3075,11 @@
               "clueRow": 1,
               "clueCol": 7,
               "arrow": "down",
-              "dica": "The small sound a clock makes every second"
+              "dica": "A very small bug that clings to dogs and other animals"
             },
             {
               "id": "ant",
-              "clue": "Picnic pest",
+              "clue": "Picnic bug",
               "answer": "ANT",
               "direction": "horizontal",
               "startRow": 2,
@@ -3308,7 +3308,7 @@
             },
             {
               "id": "rat",
-              "clue": "Big rodent",
+              "clue": "Like a big mouse",
               "answer": "RAT",
               "direction": "vertical",
               "startRow": 1,
@@ -3428,7 +3428,7 @@
             },
             {
               "id": "rat",
-              "clue": "Big rodent",
+              "clue": "Like a big mouse",
               "answer": "RAT",
               "direction": "vertical",
               "startRow": 4,
@@ -3504,7 +3504,7 @@
             },
             {
               "id": "orca",
-              "clue": "Black and white",
+              "clue": "Two-tone whale",
               "answer": "ORCA",
               "direction": "vertical",
               "startRow": 4,
@@ -3592,7 +3592,7 @@
             },
             {
               "id": "bass",
-              "clue": "Lake fish",
+              "clue": "Low note or fish",
               "answer": "BASS",
               "direction": "horizontal",
               "startRow": 6,
@@ -3784,7 +3784,7 @@
             },
             {
               "id": "pasta",
-              "clue": "Italian noodles",
+              "clue": "Spaghetti",
               "answer": "PASTA",
               "direction": "horizontal",
               "startRow": 0,
@@ -3981,7 +3981,7 @@
             },
             {
               "id": "lemon",
-              "clue": "Tart citrus",
+              "clue": "Yellow and sour",
               "answer": "LEMON",
               "direction": "horizontal",
               "startRow": 9,
@@ -3992,7 +3992,7 @@
             },
             {
               "id": "pie",
-              "clue": "Crust dessert",
+              "clue": "Apple dessert",
               "answer": "PIE",
               "direction": "horizontal",
               "startRow": 0,
@@ -4035,7 +4035,7 @@
           "words": [
             {
               "id": "juicy",
-              "clue": "Full of juice",
+              "clue": "Like ripe peaches",
               "answer": "JUICY",
               "direction": "vertical",
               "startRow": 3,
@@ -4101,7 +4101,7 @@
             },
             {
               "id": "pasta",
-              "clue": "Italian noodles",
+              "clue": "Spaghetti",
               "answer": "PASTA",
               "direction": "horizontal",
               "startRow": 0,
@@ -4123,7 +4123,7 @@
             },
             {
               "id": "pie",
-              "clue": "Crust dessert",
+              "clue": "Apple dessert",
               "answer": "PIE",
               "direction": "horizontal",
               "startRow": 9,
@@ -4549,7 +4549,7 @@
             },
             {
               "id": "pie",
-              "clue": "Crust dessert",
+              "clue": "Apple dessert",
               "answer": "PIE",
               "direction": "vertical",
               "startRow": 7,
@@ -4625,7 +4625,7 @@
             },
             {
               "id": "salt",
-              "clue": "Shaker staple",
+              "clue": "Pepper's partner",
               "answer": "SALT",
               "direction": "horizontal",
               "startRow": 2,
@@ -5113,7 +5113,7 @@
           "words": [
             {
               "id": "peach",
-              "clue": "Georgia fruit",
+              "clue": "Fuzzy fruit",
               "answer": "PEACH",
               "direction": "horizontal",
               "startRow": 4,
@@ -5146,7 +5146,7 @@
             },
             {
               "id": "jelly",
-              "clue": "Toast spread",
+              "clue": "Grape spread",
               "answer": "JELLY",
               "direction": "horizontal",
               "startRow": 0,
@@ -5309,7 +5309,7 @@
             },
             {
               "id": "peach",
-              "clue": "Georgia fruit",
+              "clue": "Fuzzy fruit",
               "answer": "PEACH",
               "direction": "horizontal",
               "startRow": 2,
@@ -5808,7 +5808,7 @@
           "words": [
             {
               "id": "walnut",
-              "clue": "Brainy nut",
+              "clue": "Wrinkly snack",
               "answer": "WALNUT",
               "direction": "vertical",
               "startRow": 1,
@@ -5928,7 +5928,7 @@
             },
             {
               "id": "roast",
-              "clue": "Sunday dinner",
+              "clue": "Cook in the oven",
               "answer": "ROAST",
               "direction": "vertical",
               "startRow": 2,
@@ -6015,7 +6015,7 @@
             },
             {
               "id": "pasta",
-              "clue": "Italian noodles",
+              "clue": "Spaghetti",
               "answer": "PASTA",
               "direction": "horizontal",
               "startRow": 3,
@@ -6026,7 +6026,7 @@
             },
             {
               "id": "peanut",
-              "clue": "Butter nut",
+              "clue": "Circus snack",
               "answer": "PEANUT",
               "direction": "vertical",
               "startRow": 1,
@@ -6091,7 +6091,7 @@
             },
             {
               "id": "jelly",
-              "clue": "Toast spread",
+              "clue": "Grape spread",
               "answer": "JELLY",
               "direction": "horizontal",
               "startRow": 0,
@@ -6211,7 +6211,7 @@
             },
             {
               "id": "pie",
-              "clue": "Crust dessert",
+              "clue": "Apple dessert",
               "answer": "PIE",
               "direction": "horizontal",
               "startRow": 0,
@@ -6418,7 +6418,7 @@
             },
             {
               "id": "pie",
-              "clue": "Crust dessert",
+              "clue": "Apple dessert",
               "answer": "PIE",
               "direction": "vertical",
               "startRow": 4,
@@ -6570,7 +6570,7 @@
             },
             {
               "id": "flour",
-              "clue": "Baking powder",
+              "clue": "Ground wheat",
               "answer": "FLOUR",
               "direction": "vertical",
               "startRow": 3,
@@ -6744,7 +6744,7 @@
           "words": [
             {
               "id": "cupcake",
-              "clue": "Mini cake",
+              "clue": "Frosted treat",
               "answer": "CUPCAKE",
               "direction": "horizontal",
               "startRow": 2,
@@ -6755,7 +6755,7 @@
             },
             {
               "id": "juicy",
-              "clue": "Full of juice",
+              "clue": "Like ripe peaches",
               "answer": "JUICY",
               "direction": "vertical",
               "startRow": 3,
@@ -6810,7 +6810,7 @@
             },
             {
               "id": "salt",
-              "clue": "Shaker staple",
+              "clue": "Pepper's partner",
               "answer": "SALT",
               "direction": "vertical",
               "startRow": 4,
@@ -7082,7 +7082,7 @@
             },
             {
               "id": "broil",
-              "clue": "Top-heat cook",
+              "clue": "Cook from above",
               "answer": "BROIL",
               "direction": "vertical",
               "startRow": 3,
@@ -7213,7 +7213,7 @@
             },
             {
               "id": "peanut",
-              "clue": "Butter nut",
+              "clue": "Circus snack",
               "answer": "PEANUT",
               "direction": "vertical",
               "startRow": 2,
@@ -7235,7 +7235,7 @@
             },
             {
               "id": "flour",
-              "clue": "Baking powder",
+              "clue": "Ground wheat",
               "answer": "FLOUR",
               "direction": "vertical",
               "startRow": 3,
@@ -7289,7 +7289,7 @@
             },
             {
               "id": "jelly",
-              "clue": "Toast spread",
+              "clue": "Grape spread",
               "answer": "JELLY",
               "direction": "vertical",
               "startRow": 3,
@@ -7634,7 +7634,7 @@
           "words": [
             {
               "id": "island",
-              "clue": "Land at sea",
+              "clue": "Water all around",
               "answer": "ISLAND",
               "direction": "horizontal",
               "startRow": 1,
@@ -8093,7 +8093,7 @@
             },
             {
               "id": "island",
-              "clue": "Land at sea",
+              "clue": "Water all around",
               "answer": "ISLAND",
               "direction": "vertical",
               "startRow": 4,
@@ -10158,7 +10158,7 @@
             },
             {
               "id": "fossil",
-              "clue": "Ancient print",
+              "clue": "Dinosaur bone",
               "answer": "FOSSIL",
               "direction": "horizontal",
               "startRow": 6,
@@ -11059,7 +11059,7 @@
             },
             {
               "id": "phone",
-              "clue": "Rings for calls",
+              "clue": "You call with it",
               "answer": "PHONE",
               "direction": "horizontal",
               "startRow": 2,
@@ -11430,7 +11430,7 @@
             },
             {
               "id": "radio",
-              "clue": "Music box",
+              "clue": "Plays the news",
               "answer": "RADIO",
               "direction": "vertical",
               "startRow": 5,
@@ -11692,7 +11692,7 @@
             },
             {
               "id": "tap",
-              "clue": "Water spout",
+              "clue": "Water comes out",
               "answer": "TAP",
               "direction": "horizontal",
               "startRow": 5,
@@ -11866,7 +11866,7 @@
             },
             {
               "id": "tap",
-              "clue": "Water spout",
+              "clue": "Water comes out",
               "answer": "TAP",
               "direction": "vertical",
               "startRow": 1,
@@ -12380,7 +12380,7 @@
             },
             {
               "id": "teapot",
-              "clue": "Brewing pot",
+              "clue": "Hot drink pourer",
               "answer": "TEAPOT",
               "direction": "vertical",
               "startRow": 1,
@@ -12388,7 +12388,7 @@
               "clueRow": 0,
               "clueCol": 5,
               "arrow": "down",
-              "dica": "A pot with a spout for steeping and pouring tea."
+              "dica": "A vessel with a spout and a lid, used at breakfast"
             },
             {
               "id": "comb",
@@ -12403,7 +12403,7 @@
             },
             {
               "id": "radio",
-              "clue": "Music box",
+              "clue": "Plays the news",
               "answer": "RADIO",
               "direction": "vertical",
               "startRow": 1,
@@ -12468,7 +12468,7 @@
             },
             {
               "id": "phone",
-              "clue": "Rings for calls",
+              "clue": "You call with it",
               "answer": "PHONE",
               "direction": "horizontal",
               "startRow": 6,
@@ -12511,7 +12511,7 @@
           "words": [
             {
               "id": "blind",
-              "clue": "Window slats",
+              "clue": "Window shade",
               "answer": "BLIND",
               "direction": "horizontal",
               "startRow": 2,
@@ -12902,7 +12902,7 @@
           "words": [
             {
               "id": "radio",
-              "clue": "Music box",
+              "clue": "Plays the news",
               "answer": "RADIO",
               "direction": "horizontal",
               "startRow": 1,
@@ -13033,7 +13033,7 @@
             },
             {
               "id": "phone",
-              "clue": "Rings for calls",
+              "clue": "You call with it",
               "answer": "PHONE",
               "direction": "vertical",
               "startRow": 2,
@@ -13109,7 +13109,7 @@
             },
             {
               "id": "blind",
-              "clue": "Window slats",
+              "clue": "Window shade",
               "answer": "BLIND",
               "direction": "horizontal",
               "startRow": 0,
@@ -13326,7 +13326,7 @@
             },
             {
               "id": "phone",
-              "clue": "Rings for calls",
+              "clue": "You call with it",
               "answer": "PHONE",
               "direction": "horizontal",
               "startRow": 0,
@@ -13489,7 +13489,7 @@
           "words": [
             {
               "id": "radio",
-              "clue": "Music box",
+              "clue": "Plays the news",
               "answer": "RADIO",
               "direction": "vertical",
               "startRow": 2,
@@ -13761,7 +13761,7 @@
           "words": [
             {
               "id": "mailbox",
-              "clue": "Letter box",
+              "clue": "Letters land here",
               "answer": "MAILBOX",
               "direction": "vertical",
               "startRow": 1,
@@ -13914,7 +13914,7 @@
             },
             {
               "id": "blind",
-              "clue": "Window slats",
+              "clue": "Window shade",
               "answer": "BLIND",
               "direction": "horizontal",
               "startRow": 7,
@@ -14088,7 +14088,7 @@
             },
             {
               "id": "teacup",
-              "clue": "Small china cup",
+              "clue": "Saucer's partner",
               "answer": "TEACUP",
               "direction": "horizontal",
               "startRow": 3,
@@ -14251,7 +14251,7 @@
           "words": [
             {
               "id": "bedroom",
-              "clue": "Sleeping room",
+              "clue": "Place to sleep",
               "answer": "BEDROOM",
               "direction": "horizontal",
               "startRow": 6,
@@ -14371,7 +14371,7 @@
             },
             {
               "id": "phone",
-              "clue": "Rings for calls",
+              "clue": "You call with it",
               "answer": "PHONE",
               "direction": "horizontal",
               "startRow": 0,
@@ -14553,7 +14553,7 @@
             },
             {
               "id": "smash",
-              "clue": "Overhead hit",
+              "clue": "Break to pieces",
               "answer": "SMASH",
               "direction": "vertical",
               "startRow": 5,
@@ -14749,7 +14749,7 @@
             },
             {
               "id": "cup",
-              "clue": "Trophy shape",
+              "clue": "You drink from it",
               "answer": "CUP",
               "direction": "horizontal",
               "startRow": 4,
@@ -15055,7 +15055,7 @@
             },
             {
               "id": "base",
-              "clue": "Diamond bag",
+              "clue": "Runner's stop",
               "answer": "BASE",
               "direction": "horizontal",
               "startRow": 2,
@@ -15088,7 +15088,7 @@
             },
             {
               "id": "event",
-              "clue": "Meet contest",
+              "clue": "Race at the Games",
               "answer": "EVENT",
               "direction": "vertical",
               "startRow": 2,
@@ -15099,7 +15099,7 @@
             },
             {
               "id": "swim",
-              "clue": "Move in water",
+              "clue": "What fish do",
               "answer": "SWIM",
               "direction": "vertical",
               "startRow": 6,
@@ -15164,7 +15164,7 @@
             },
             {
               "id": "block",
-              "clue": "Stop the spike",
+              "clue": "Stop a shot",
               "answer": "BLOCK",
               "direction": "vertical",
               "startRow": 5,
@@ -15296,7 +15296,7 @@
             },
             {
               "id": "base",
-              "clue": "Diamond bag",
+              "clue": "Runner's stop",
               "answer": "BASE",
               "direction": "vertical",
               "startRow": 2,
@@ -15319,7 +15319,7 @@
             },
             {
               "id": "event",
-              "clue": "Meet contest",
+              "clue": "Race at the Games",
               "answer": "EVENT",
               "direction": "horizontal",
               "startRow": 5,
@@ -15503,7 +15503,7 @@
             },
             {
               "id": "flip",
-              "clue": "Heels over",
+              "clue": "Gymnast's turn",
               "answer": "FLIP",
               "direction": "vertical",
               "startRow": 2,
@@ -15655,7 +15655,7 @@
             },
             {
               "id": "title",
-              "clue": "Crown won",
+              "clue": "Winner's honor",
               "answer": "TITLE",
               "direction": "vertical",
               "startRow": 1,
@@ -15721,7 +15721,7 @@
           "words": [
             {
               "id": "ring",
-              "clue": "Finger band",
+              "clue": "Boxing area",
               "answer": "RING",
               "direction": "vertical",
               "startRow": 2,
@@ -15729,7 +15729,7 @@
               "clueRow": 1,
               "clueCol": 2,
               "arrow": "down",
-              "dica": "A small circle of gold or silver worn on a finger"
+              "dica": "The roped square where boxers compete"
             },
             {
               "id": "race",
@@ -16146,7 +16146,7 @@
             },
             {
               "id": "boxer",
-              "clue": "Dog breed",
+              "clue": "Gloved athlete",
               "answer": "BOXER",
               "direction": "vertical",
               "startRow": 2,
@@ -16154,7 +16154,7 @@
               "clueRow": 1,
               "clueCol": 4,
               "arrow": "down",
-              "dica": "A strong, playful dog with a short snout"
+              "dica": "An athlete with padded gloves who competes in a ring"
             },
             {
               "id": "track",
@@ -16356,7 +16356,7 @@
           "words": [
             {
               "id": "batter",
-              "clue": "At the plate",
+              "clue": "Hits the ball",
               "answer": "BATTER",
               "direction": "vertical",
               "startRow": 1,
@@ -16564,7 +16564,7 @@
             },
             {
               "id": "event",
-              "clue": "Meet contest",
+              "clue": "Race at the Games",
               "answer": "EVENT",
               "direction": "horizontal",
               "startRow": 6,
@@ -16652,7 +16652,7 @@
             },
             {
               "id": "base",
-              "clue": "Diamond bag",
+              "clue": "Runner's stop",
               "answer": "BASE",
               "direction": "vertical",
               "startRow": 3,
@@ -16674,7 +16674,7 @@
             },
             {
               "id": "glove",
-              "clue": "Baseball mitt",
+              "clue": "It warms a hand",
               "answer": "GLOVE",
               "direction": "horizontal",
               "startRow": 4,
@@ -16849,7 +16849,7 @@
             },
             {
               "id": "block",
-              "clue": "Stop the spike",
+              "clue": "Stop a shot",
               "answer": "BLOCK",
               "direction": "horizontal",
               "startRow": 6,
@@ -16936,7 +16936,7 @@
             },
             {
               "id": "block",
-              "clue": "Stop the spike",
+              "clue": "Stop a shot",
               "answer": "BLOCK",
               "direction": "horizontal",
               "startRow": 0,
@@ -17078,7 +17078,7 @@
             },
             {
               "id": "ring",
-              "clue": "Finger band",
+              "clue": "Boxing area",
               "answer": "RING",
               "direction": "horizontal",
               "startRow": 0,
@@ -17086,7 +17086,7 @@
               "clueRow": 0,
               "clueCol": 2,
               "arrow": "right",
-              "dica": "A small circle of gold or silver worn on a finger"
+              "dica": "The roped square where boxers compete"
             },
             {
               "id": "shot",
@@ -17167,7 +17167,7 @@
             },
             {
               "id": "swim",
-              "clue": "Move in water",
+              "clue": "What fish do",
               "answer": "SWIM",
               "direction": "horizontal",
               "startRow": 0,
@@ -17254,7 +17254,7 @@
             },
             {
               "id": "base",
-              "clue": "Diamond bag",
+              "clue": "Runner's stop",
               "answer": "BASE",
               "direction": "vertical",
               "startRow": 2,
@@ -17331,7 +17331,7 @@
             },
             {
               "id": "cup",
-              "clue": "Trophy shape",
+              "clue": "You drink from it",
               "answer": "CUP",
               "direction": "horizontal",
               "startRow": 0,
@@ -17494,7 +17494,7 @@
             },
             {
               "id": "block",
-              "clue": "Stop the spike",
+              "clue": "Stop a shot",
               "answer": "BLOCK",
               "direction": "horizontal",
               "startRow": 4,
@@ -17614,7 +17614,7 @@
             },
             {
               "id": "ring",
-              "clue": "Finger band",
+              "clue": "Boxing area",
               "answer": "RING",
               "direction": "horizontal",
               "startRow": 0,
@@ -17622,7 +17622,7 @@
               "clueRow": 0,
               "clueCol": 2,
               "arrow": "right",
-              "dica": "A small circle of gold or silver worn on a finger"
+              "dica": "The roped square where boxers compete"
             },
             {
               "id": "coach",
@@ -17660,7 +17660,7 @@
             },
             {
               "id": "flip",
-              "clue": "Heels over",
+              "clue": "Gymnast's turn",
               "answer": "FLIP",
               "direction": "horizontal",
               "startRow": 7,
@@ -17758,7 +17758,7 @@
             },
             {
               "id": "title",
-              "clue": "Crown won",
+              "clue": "Winner's honor",
               "answer": "TITLE",
               "direction": "vertical",
               "startRow": 2,
@@ -17867,7 +17867,7 @@
             },
             {
               "id": "base",
-              "clue": "Diamond bag",
+              "clue": "Runner's stop",
               "answer": "BASE",
               "direction": "vertical",
               "startRow": 2,
@@ -17921,7 +17921,7 @@
             },
             {
               "id": "event",
-              "clue": "Meet contest",
+              "clue": "Race at the Games",
               "answer": "EVENT",
               "direction": "vertical",
               "startRow": 1,
@@ -17976,7 +17976,7 @@
             },
             {
               "id": "bow",
-              "clue": "Ribbon knot",
+              "clue": "Archer's tool",
               "answer": "BOW",
               "direction": "vertical",
               "startRow": 5,
@@ -17984,7 +17984,7 @@
               "clueRow": 4,
               "clueCol": 2,
               "arrow": "down",
-              "dica": "A knot with two loops tied on top of a gift"
+              "dica": "A curved tool with a string that shoots arrows"
             },
             {
               "id": "dash",
@@ -18136,7 +18136,7 @@
             },
             {
               "id": "oven",
-              "clue": "Baker's heater",
+              "clue": "Bakes cakes",
               "answer": "OVEN",
               "direction": "vertical",
               "startRow": 3,
@@ -18169,7 +18169,7 @@
             },
             {
               "id": "drummer",
-              "clue": "Beats the drums",
+              "clue": "Sets band rhythm",
               "answer": "DRUMMER",
               "direction": "vertical",
               "startRow": 3,
@@ -18180,7 +18180,7 @@
             },
             {
               "id": "saw",
-              "clue": "Cutting tool",
+              "clue": "It cuts wood",
               "answer": "SAW",
               "direction": "horizontal",
               "startRow": 1,
@@ -18213,7 +18213,7 @@
             },
             {
               "id": "fire",
-              "clue": "Let go",
+              "clue": "End a job",
               "answer": "FIRE",
               "direction": "vertical",
               "startRow": 1,
@@ -18278,7 +18278,7 @@
             },
             {
               "id": "farm",
-              "clue": "Crop land",
+              "clue": "Where cows live",
               "answer": "FARM",
               "direction": "vertical",
               "startRow": 1,
@@ -18289,7 +18289,7 @@
             },
             {
               "id": "chief",
-              "clue": "Fire boss",
+              "clue": "Fire crew boss",
               "answer": "CHIEF",
               "direction": "horizontal",
               "startRow": 0,
@@ -18410,7 +18410,7 @@
             },
             {
               "id": "owner",
-              "clue": "Runs own shop",
+              "clue": "Shop boss",
               "answer": "OWNER",
               "direction": "vertical",
               "startRow": 5,
@@ -18421,7 +18421,7 @@
             },
             {
               "id": "navy",
-              "clue": "Dark blue",
+              "clue": "Sailors' force",
               "answer": "NAVY",
               "direction": "vertical",
               "startRow": 1,
@@ -18429,7 +18429,7 @@
               "clueRow": 0,
               "clueCol": 5,
               "arrow": "down",
-              "dica": "A very dark shade of blue, like a sailor suit"
+              "dica": "The branch of the armed forces that works at sea"
             },
             {
               "id": "shears",
@@ -18597,7 +18597,7 @@
             },
             {
               "id": "oven",
-              "clue": "Baker's heater",
+              "clue": "Bakes cakes",
               "answer": "OVEN",
               "direction": "vertical",
               "startRow": 6,
@@ -18684,7 +18684,7 @@
             },
             {
               "id": "navy",
-              "clue": "Dark blue",
+              "clue": "Sailors' force",
               "answer": "NAVY",
               "direction": "vertical",
               "startRow": 4,
@@ -18692,7 +18692,7 @@
               "clueRow": 3,
               "clueCol": 5,
               "arrow": "down",
-              "dica": "A very dark shade of blue, like a sailor suit"
+              "dica": "The branch of the armed forces that works at sea"
             },
             {
               "id": "rescue",
@@ -18707,7 +18707,7 @@
             },
             {
               "id": "fire",
-              "clue": "Let go",
+              "clue": "End a job",
               "answer": "FIRE",
               "direction": "horizontal",
               "startRow": 0,
@@ -18740,7 +18740,7 @@
             },
             {
               "id": "farm",
-              "clue": "Crop land",
+              "clue": "Where cows live",
               "answer": "FARM",
               "direction": "vertical",
               "startRow": 5,
@@ -19110,7 +19110,7 @@
             },
             {
               "id": "owner",
-              "clue": "Runs own shop",
+              "clue": "Shop boss",
               "answer": "OWNER",
               "direction": "vertical",
               "startRow": 1,
@@ -19175,7 +19175,7 @@
             },
             {
               "id": "fire",
-              "clue": "Let go",
+              "clue": "End a job",
               "answer": "FIRE",
               "direction": "vertical",
               "startRow": 1,
@@ -19186,7 +19186,7 @@
             },
             {
               "id": "oven",
-              "clue": "Baker's heater",
+              "clue": "Bakes cakes",
               "answer": "OVEN",
               "direction": "horizontal",
               "startRow": 0,
@@ -19381,7 +19381,7 @@
             },
             {
               "id": "chief",
-              "clue": "Fire boss",
+              "clue": "Fire crew boss",
               "answer": "CHIEF",
               "direction": "horizontal",
               "startRow": 5,
@@ -19544,7 +19544,7 @@
             },
             {
               "id": "saw",
-              "clue": "Cutting tool",
+              "clue": "It cuts wood",
               "answer": "SAW",
               "direction": "horizontal",
               "startRow": 0,
@@ -19598,7 +19598,7 @@
             },
             {
               "id": "owner",
-              "clue": "Runs own shop",
+              "clue": "Shop boss",
               "answer": "OWNER",
               "direction": "horizontal",
               "startRow": 2,
@@ -19674,7 +19674,7 @@
             },
             {
               "id": "saw",
-              "clue": "Cutting tool",
+              "clue": "It cuts wood",
               "answer": "SAW",
               "direction": "horizontal",
               "startRow": 0,
@@ -19718,7 +19718,7 @@
             },
             {
               "id": "fire",
-              "clue": "Let go",
+              "clue": "End a job",
               "answer": "FIRE",
               "direction": "vertical",
               "startRow": 3,
@@ -19837,7 +19837,7 @@
             },
             {
               "id": "army",
-              "clue": "Ant swarm",
+              "clue": "Group of soldiers",
               "answer": "ARMY",
               "direction": "horizontal",
               "startRow": 4,
@@ -19845,11 +19845,11 @@
               "clueRow": 4,
               "clueCol": 1,
               "arrow": "right",
-              "dica": "A huge group of ants marching together"
+              "dica": "A country's large group of trained soldiers"
             },
             {
               "id": "owner",
-              "clue": "Runs own shop",
+              "clue": "Shop boss",
               "answer": "OWNER",
               "direction": "horizontal",
               "startRow": 6,
@@ -20110,7 +20110,7 @@
             },
             {
               "id": "apron",
-              "clue": "Cook's cover",
+              "clue": "Cook wears it",
               "answer": "APRON",
               "direction": "horizontal",
               "startRow": 5,
@@ -20142,7 +20142,7 @@
             },
             {
               "id": "apron",
-              "clue": "Cook's cover",
+              "clue": "Cook wears it",
               "answer": "APRON",
               "direction": "horizontal",
               "startRow": 2,
@@ -20479,7 +20479,7 @@
           "words": [
             {
               "id": "fisher",
-              "clue": "Catches fish",
+              "clue": "Net and boat job",
               "answer": "FISHER",
               "direction": "vertical",
               "startRow": 1,
@@ -20523,7 +20523,7 @@
             },
             {
               "id": "fire",
-              "clue": "Let go",
+              "clue": "End a job",
               "answer": "FIRE",
               "direction": "vertical",
               "startRow": 1,
@@ -20577,7 +20577,7 @@
             },
             {
               "id": "oven",
-              "clue": "Baker's heater",
+              "clue": "Bakes cakes",
               "answer": "OVEN",
               "direction": "horizontal",
               "startRow": 0,
@@ -21165,7 +21165,7 @@
             },
             {
               "id": "owner",
-              "clue": "Runs own shop",
+              "clue": "Shop boss",
               "answer": "OWNER",
               "direction": "horizontal",
               "startRow": 5,
@@ -21176,7 +21176,7 @@
             },
             {
               "id": "farm",
-              "clue": "Crop land",
+              "clue": "Where cows live",
               "answer": "FARM",
               "direction": "vertical",
               "startRow": 3,
@@ -21252,7 +21252,7 @@
             },
             {
               "id": "doorman",
-              "clue": "Opens the door",
+              "clue": "Hotel greeter",
               "answer": "DOORMAN",
               "direction": "vertical",
               "startRow": 1,
@@ -21274,7 +21274,7 @@
             },
             {
               "id": "navy",
-              "clue": "Dark blue",
+              "clue": "Sailors' force",
               "answer": "NAVY",
               "direction": "horizontal",
               "startRow": 7,
@@ -21282,11 +21282,11 @@
               "clueRow": 7,
               "clueCol": 3,
               "arrow": "right",
-              "dica": "A very dark shade of blue, like a sailor suit"
+              "dica": "The branch of the armed forces that works at sea"
             },
             {
               "id": "army",
-              "clue": "Ant swarm",
+              "clue": "Group of soldiers",
               "answer": "ARMY",
               "direction": "horizontal",
               "startRow": 5,
@@ -21294,7 +21294,7 @@
               "clueRow": 5,
               "clueCol": 1,
               "arrow": "right",
-              "dica": "A huge group of ants marching together"
+              "dica": "A country's large group of trained soldiers"
             },
             {
               "id": "spy",
@@ -21537,7 +21537,7 @@
           "words": [
             {
               "id": "toolbox",
-              "clue": "Tool case",
+              "clue": "Hammer's home",
               "answer": "TOOLBOX",
               "direction": "horizontal",
               "startRow": 1,
@@ -21548,7 +21548,7 @@
             },
             {
               "id": "owner",
-              "clue": "Runs own shop",
+              "clue": "Shop boss",
               "answer": "OWNER",
               "direction": "vertical",
               "startRow": 1,
@@ -21603,7 +21603,7 @@
             },
             {
               "id": "factory",
-              "clue": "Plant",
+              "clue": "Goods made here",
               "answer": "FACTORY",
               "direction": "horizontal",
               "startRow": 7,
@@ -21993,7 +21993,7 @@
             },
             {
               "id": "eye",
-              "clue": "You see with it",
+              "clue": "It blinks",
               "answer": "EYE",
               "direction": "horizontal",
               "startRow": 8,
@@ -22257,7 +22257,7 @@
             },
             {
               "id": "sunburn",
-              "clue": "Too much sun",
+              "clue": "Red beach skin",
               "answer": "SUNBURN",
               "direction": "vertical",
               "startRow": 1,
@@ -22344,7 +22344,7 @@
           "words": [
             {
               "id": "kneecap",
-              "clue": "Knee bone",
+              "clue": "Leg joint shield",
               "answer": "KNEECAP",
               "direction": "vertical",
               "startRow": 3,
@@ -22377,7 +22377,7 @@
             },
             {
               "id": "sunburn",
-              "clue": "Too much sun",
+              "clue": "Red beach skin",
               "answer": "SUNBURN",
               "direction": "vertical",
               "startRow": 1,
@@ -22399,7 +22399,7 @@
             },
             {
               "id": "tiptoe",
-              "clue": "Walk on toes",
+              "clue": "Sneak quietly",
               "answer": "TIPTOE",
               "direction": "horizontal",
               "startRow": 9,
@@ -22596,7 +22596,7 @@
             },
             {
               "id": "toe",
-              "clue": "Foot digit",
+              "clue": "Finger of the foot",
               "answer": "TOE",
               "direction": "horizontal",
               "startRow": 0,
@@ -23280,7 +23280,7 @@
             },
             {
               "id": "kneel",
-              "clue": "Down on knees",
+              "clue": "Pose to propose",
               "answer": "KNEEL",
               "direction": "vertical",
               "startRow": 1,
@@ -23334,7 +23334,7 @@
             },
             {
               "id": "heart",
-              "clue": "Blood pump",
+              "clue": "Symbol of love",
               "answer": "HEART",
               "direction": "horizontal",
               "startRow": 2,
@@ -23443,7 +23443,7 @@
             },
             {
               "id": "tiptoe",
-              "clue": "Walk on toes",
+              "clue": "Sneak quietly",
               "answer": "TIPTOE",
               "direction": "vertical",
               "startRow": 1,
@@ -23530,7 +23530,7 @@
             },
             {
               "id": "eye",
-              "clue": "You see with it",
+              "clue": "It blinks",
               "answer": "EYE",
               "direction": "vertical",
               "startRow": 4,
@@ -23573,7 +23573,7 @@
             },
             {
               "id": "laugh",
-              "clue": "Ha-ha",
+              "clue": "React to a joke",
               "answer": "LAUGH",
               "direction": "horizontal",
               "startRow": 3,
@@ -23606,7 +23606,7 @@
             },
             {
               "id": "kneel",
-              "clue": "Down on knees",
+              "clue": "Pose to propose",
               "answer": "KNEEL",
               "direction": "horizontal",
               "startRow": 6,
@@ -23703,7 +23703,7 @@
           "words": [
             {
               "id": "tiptoe",
-              "clue": "Walk on toes",
+              "clue": "Sneak quietly",
               "answer": "TIPTOE",
               "direction": "horizontal",
               "startRow": 2,
@@ -23845,7 +23845,7 @@
             },
             {
               "id": "toe",
-              "clue": "Foot digit",
+              "clue": "Finger of the foot",
               "answer": "TOE",
               "direction": "vertical",
               "startRow": 1,
@@ -23921,7 +23921,7 @@
             },
             {
               "id": "kneel",
-              "clue": "Down on knees",
+              "clue": "Pose to propose",
               "answer": "KNEEL",
               "direction": "horizontal",
               "startRow": 4,
@@ -23954,7 +23954,7 @@
             },
             {
               "id": "eye",
-              "clue": "You see with it",
+              "clue": "It blinks",
               "answer": "EYE",
               "direction": "vertical",
               "startRow": 4,
@@ -24030,7 +24030,7 @@
             },
             {
               "id": "youth",
-              "clue": "Young years",
+              "clue": "Teenage time",
               "answer": "YOUTH",
               "direction": "horizontal",
               "startRow": 3,
@@ -24106,7 +24106,7 @@
             },
             {
               "id": "foot",
-              "clue": "Shoe filler",
+              "clue": "Goes in a shoe",
               "answer": "FOOT",
               "direction": "horizontal",
               "startRow": 0,
@@ -24422,7 +24422,7 @@
           "words": [
             {
               "id": "hiccup",
-              "clue": "Little hic",
+              "clue": "Cured by a scare",
               "answer": "HICCUP",
               "direction": "vertical",
               "startRow": 2,
@@ -24466,7 +24466,7 @@
             },
             {
               "id": "tiptoe",
-              "clue": "Walk on toes",
+              "clue": "Sneak quietly",
               "answer": "TIPTOE",
               "direction": "horizontal",
               "startRow": 7,
@@ -24575,7 +24575,7 @@
             },
             {
               "id": "eyeball",
-              "clue": "Round eye",
+              "clue": "Seeing sphere",
               "answer": "EYEBALL",
               "direction": "horizontal",
               "startRow": 2,
@@ -24651,7 +24651,7 @@
           "words": [
             {
               "id": "forearm",
-              "clue": "Lower arm",
+              "clue": "Elbow to wrist",
               "answer": "FOREARM",
               "direction": "vertical",
               "startRow": 1,
@@ -24706,7 +24706,7 @@
             },
             {
               "id": "bruise",
-              "clue": "Fruit spot",
+              "clue": "Purple skin mark",
               "answer": "BRUISE",
               "direction": "vertical",
               "startRow": 2,
@@ -24714,7 +24714,7 @@
               "clueRow": 1,
               "clueCol": 6,
               "arrow": "down",
-              "dica": "A soft dark spot on an apple that was dropped"
+              "dica": "A purple mark on your skin after a bump"
             },
             {
               "id": "leg",
@@ -24991,7 +24991,7 @@
             },
             {
               "id": "toe",
-              "clue": "Foot digit",
+              "clue": "Finger of the foot",
               "answer": "TOE",
               "direction": "horizontal",
               "startRow": 4,
@@ -25045,7 +25045,7 @@
             },
             {
               "id": "kneel",
-              "clue": "Down on knees",
+              "clue": "Pose to propose",
               "answer": "KNEEL",
               "direction": "vertical",
               "startRow": 3,
@@ -25089,7 +25089,7 @@
             },
             {
               "id": "toe",
-              "clue": "Foot digit",
+              "clue": "Finger of the foot",
               "answer": "TOE",
               "direction": "horizontal",
               "startRow": 0,
@@ -25274,7 +25274,7 @@
             },
             {
               "id": "foot",
-              "clue": "Shoe filler",
+              "clue": "Goes in a shoe",
               "answer": "FOOT",
               "direction": "horizontal",
               "startRow": 3,
@@ -25379,7 +25379,7 @@
             },
             {
               "id": "present",
-              "clue": "Here!",
+              "clue": "In class today",
               "answer": "PRESENT",
               "direction": "horizontal",
               "startRow": 7,
@@ -25434,7 +25434,7 @@
             },
             {
               "id": "card",
-              "clue": "Deck piece",
+              "clue": "Ace or king",
               "answer": "CARD",
               "direction": "horizontal",
               "startRow": 2,
@@ -25554,7 +25554,7 @@
             },
             {
               "id": "bus",
-              "clue": "Yellow ride",
+              "clue": "School ride",
               "answer": "BUS",
               "direction": "horizontal",
               "startRow": 2,
@@ -25641,7 +25641,7 @@
             },
             {
               "id": "robot",
-              "clue": "Wind-up toy",
+              "clue": "Beep-boop machine",
               "answer": "ROBOT",
               "direction": "horizontal",
               "startRow": 4,
@@ -25729,7 +25729,7 @@
             },
             {
               "id": "map",
-              "clue": "Geography sheet",
+              "clue": "Shows the way",
               "answer": "MAP",
               "direction": "vertical",
               "startRow": 1,
@@ -26067,7 +26067,7 @@
             },
             {
               "id": "card",
-              "clue": "Deck piece",
+              "clue": "Ace or king",
               "answer": "CARD",
               "direction": "horizontal",
               "startRow": 0,
@@ -26122,7 +26122,7 @@
             },
             {
               "id": "ten",
-              "clue": "Fingers count",
+              "clue": "Fingers you have",
               "answer": "TEN",
               "direction": "vertical",
               "startRow": 7,
@@ -26154,7 +26154,7 @@
             },
             {
               "id": "bus",
-              "clue": "Yellow ride",
+              "clue": "School ride",
               "answer": "BUS",
               "direction": "vertical",
               "startRow": 2,
@@ -26263,7 +26263,7 @@
             },
             {
               "id": "bus",
-              "clue": "Yellow ride",
+              "clue": "School ride",
               "answer": "BUS",
               "direction": "vertical",
               "startRow": 3,
@@ -26317,7 +26317,7 @@
           "words": [
             {
               "id": "robot",
-              "clue": "Wind-up toy",
+              "clue": "Beep-boop machine",
               "answer": "ROBOT",
               "direction": "horizontal",
               "startRow": 1,
@@ -26350,7 +26350,7 @@
             },
             {
               "id": "card",
-              "clue": "Deck piece",
+              "clue": "Ace or king",
               "answer": "CARD",
               "direction": "horizontal",
               "startRow": 3,
@@ -26372,7 +26372,7 @@
             },
             {
               "id": "board",
-              "clue": "Game base",
+              "clue": "Chalk surface",
               "answer": "BOARD",
               "direction": "vertical",
               "startRow": 1,
@@ -26632,7 +26632,7 @@
             },
             {
               "id": "list",
-              "clue": "Spelling words",
+              "clue": "Names in order",
               "answer": "LIST",
               "direction": "vertical",
               "startRow": 2,
@@ -26752,7 +26752,7 @@
             },
             {
               "id": "robot",
-              "clue": "Wind-up toy",
+              "clue": "Beep-boop machine",
               "answer": "ROBOT",
               "direction": "vertical",
               "startRow": 1,
@@ -27056,7 +27056,7 @@
             },
             {
               "id": "list",
-              "clue": "Spelling words",
+              "clue": "Names in order",
               "answer": "LIST",
               "direction": "horizontal",
               "startRow": 3,
@@ -27338,7 +27338,7 @@
             },
             {
               "id": "test",
-              "clue": "Graded exam",
+              "clue": "School exam",
               "answer": "TEST",
               "direction": "horizontal",
               "startRow": 5,
@@ -27360,7 +27360,7 @@
             },
             {
               "id": "list",
-              "clue": "Spelling words",
+              "clue": "Names in order",
               "answer": "LIST",
               "direction": "vertical",
               "startRow": 2,
@@ -27436,7 +27436,7 @@
             },
             {
               "id": "senior",
-              "clue": "Last-year pupil",
+              "clue": "Oldest student",
               "answer": "SENIOR",
               "direction": "vertical",
               "startRow": 1,
@@ -27664,7 +27664,7 @@
             },
             {
               "id": "list",
-              "clue": "Spelling words",
+              "clue": "Names in order",
               "answer": "LIST",
               "direction": "vertical",
               "startRow": 1,
@@ -27784,7 +27784,7 @@
             },
             {
               "id": "seesaw",
-              "clue": "Teeter board",
+              "clue": "Up-down board",
               "answer": "SEESAW",
               "direction": "vertical",
               "startRow": 1,
@@ -27990,7 +27990,7 @@
             },
             {
               "id": "board",
-              "clue": "Game base",
+              "clue": "Chalk surface",
               "answer": "BOARD",
               "direction": "vertical",
               "startRow": 2,
@@ -28034,7 +28034,7 @@
             },
             {
               "id": "test",
-              "clue": "Graded exam",
+              "clue": "School exam",
               "answer": "TEST",
               "direction": "vertical",
               "startRow": 2,
@@ -28241,7 +28241,7 @@
             },
             {
               "id": "ask",
-              "clue": "Raise a hand",
+              "clue": "Raise a question",
               "answer": "ASK",
               "direction": "horizontal",
               "startRow": 0,
@@ -28306,7 +28306,7 @@
             },
             {
               "id": "board",
-              "clue": "Game base",
+              "clue": "Chalk surface",
               "answer": "BOARD",
               "direction": "vertical",
               "startRow": 3,
@@ -28459,7 +28459,7 @@
             },
             {
               "id": "ten",
-              "clue": "Fingers count",
+              "clue": "Fingers you have",
               "answer": "TEN",
               "direction": "horizontal",
               "startRow": 3,
@@ -28677,7 +28677,7 @@
             },
             {
               "id": "card",
-              "clue": "Deck piece",
+              "clue": "Ace or king",
               "answer": "CARD",
               "direction": "horizontal",
               "startRow": 2,
@@ -28709,7 +28709,7 @@
             },
             {
               "id": "seesaw",
-              "clue": "Teeter board",
+              "clue": "Up-down board",
               "answer": "SEESAW",
               "direction": "vertical",
               "startRow": 2,
@@ -28731,7 +28731,7 @@
             },
             {
               "id": "test",
-              "clue": "Graded exam",
+              "clue": "School exam",
               "answer": "TEST",
               "direction": "vertical",
               "startRow": 4,
@@ -28753,7 +28753,7 @@
             },
             {
               "id": "train",
-              "clue": "Toy on tracks",
+              "clue": "Choo-choo ride",
               "answer": "TRAIN",
               "direction": "vertical",
               "startRow": 1,

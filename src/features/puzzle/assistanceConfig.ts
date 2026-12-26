@@ -32,25 +32,42 @@ export const ASSIST_STEP_NAMES = [
   "free_hint",
 ] as const;
 
+/**
+ * Tempos parado até cada etapa. Mais longos desde 24/12/2026: no teste com jogadores
+ * (PlaytestCloud) a ajuda que aparecia em 3–5 s parecia "empurrar" e tirar a vez de pensar; o dono
+ * achou o mesmo. Antes: 5/10/15/20/30 s (fase 1: 3/5/7/8/12 s).
+ */
 export const ASSIST_MS: AssistTimes = {
-  1: 5_000,
-  2: 10_000,
-  3: 15_000,
-  4: 20_000,
-  5: 30_000,
+  1: 10_000,
+  2: 18_000,
+  3: 26_000,
+  4: 35_000,
+  5: 45_000,
 };
-/** Fase 1 até vencê-la: as mesmas etapas bem mais cedo, até ele pegar o jeito de arrastar. */
+/** Fase 1 até vencê-la: as mesmas etapas mais cedo, até ele pegar o jeito de arrastar. */
 export const ASSIST_MS_FIRST: AssistTimes = {
-  1: 3_000,
-  2: 5_000,
-  3: 7_000,
-  4: 8_000,
-  5: 12_000,
+  1: 8_000,
+  2: 14_000,
+  3: 20_000,
+  4: 25_000,
+  5: 35_000,
 };
+/** A mão (etapa 4) só até esta fase da Aventura; depois a ajuda para no brilho da peça e da casa. */
+export const ASSIST_HAND_UNTIL = 3;
+/** Tempo parado na vez até o guia livre do 1º duelo (balão e mão) aparecer. */
+export const FREE_GUIDE_IDLE_MS = 10_000;
 /** Depois da Aventura (Casual, Torre, Temas): só o destaque, e bem mais tarde. */
 export const ASSIST_MS_EXTRA: AssistTimes = { ...ASSIST_MS, 1: 20_000 };
 /** Com o relógio da vez ligado, uma etapa só aparece se ainda sobrar este tempo. */
 export const ASSIST_TURN_MARGIN_MS = 3_000;
+/**
+ * O Assistente de jogo só existe nas fases 1 a 10 da Aventura (25/12/2026, pedido do dono): depois
+ * disso, e nos outros modos (Casual, Torre), o jogador joga sem sugestões automáticas.
+ */
+export const ASSIST_UNTIL = 10;
+/** Esta partida tem Assistente de jogo (sugestões automáticas e o botão no cartão da pista)? */
+export const assistantPhase = (mode: AssistMode, puzzleNumber: number) =>
+  mode === "campaign" && puzzleNumber <= ASSIST_UNTIL;
 
 /** Faixas da Aventura, da mais forte para a mais leve. */
 const CAMPAIGN_TIERS: { tier: AssistTier; upTo: number; cap: AssistStep }[] = [
@@ -81,8 +98,8 @@ export type Assistance = {
 };
 
 /**
- * Faixa e etapas desta partida, ou `undefined` (assistência desligada: online, Desafio do Dia ou o
- * jogador desligou). O ajuste de desempenho deixa a faixa mais leve, nunca mais forte que a da fase
+ * Faixa e etapas desta partida, ou `undefined` (assistência desligada: fora das fases 1–10 da
+ * Aventura — online, Desafio do Dia, Casual, Torre, fase 11+ — ou o jogador desligou). O ajuste de desempenho deixa a faixa mais leve, nunca mais forte que a da fase
  * nem mais leve que a 21–50. Sem animações de ajuda, a mão (etapa 4) não aparece: a 3 fica parada.
  */
 export function assistanceFor(o: {
@@ -95,17 +112,10 @@ export function assistanceFor(o: {
   /** A Dica desta partida ainda é grátis (boas-vindas ou Plus). */
   freeHint: boolean;
 }): Assistance | undefined {
-  if (!o.prefs.auto || o.mode === "online" || o.mode === "daily")
+  if (!o.prefs.auto || !assistantPhase(o.mode, o.puzzleNumber))
     return undefined;
   const motion = (steps: AssistStep[]) =>
     o.prefs.motion ? steps : steps.filter((s) => s !== 4);
-  if (o.mode !== "campaign")
-    return {
-      tier: "extra",
-      phaseTier: "extra",
-      steps: [1],
-      times: ASSIST_MS_EXTRA,
-    };
   const phase = Math.max(
     0,
     CAMPAIGN_TIERS.findIndex((t) => o.puzzleNumber <= t.upTo),
@@ -114,7 +124,9 @@ export function assistanceFor(o: {
   const index = Math.min(CAMPAIGN_TIERS.length - 1, phase - shift);
   const { tier, cap } = CAMPAIGN_TIERS[index];
   const steps: AssistStep[] = [];
-  for (let s = 1; s <= cap; s++) steps.push(s as AssistStep);
+  for (let s = 1; s <= cap; s++)
+    if (s !== 4 || o.puzzleNumber <= ASSIST_HAND_UNTIL)
+      steps.push(s as AssistStep);
   if (o.freeHint && FREE_OFFER.includes(tier)) steps.push(5);
   return {
     tier,

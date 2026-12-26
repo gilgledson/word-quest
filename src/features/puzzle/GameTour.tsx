@@ -85,7 +85,10 @@ const jokerSteps = (): Step[] => [
     target: ".letter-bank button.joker",
     title: t.jokerTitle,
     content: t.joker,
-    placement: "top",
+    // Deitado o banco fica no alto da coluna da direita: acima o título saía da tela e abaixo o
+    // "Entendi" (o único botão, com o resto da tela bloqueado) ficava fora do quadro de 846×421 da
+    // Playgama. Ao lado, sobre o tabuleiro, cabe inteiro.
+    placement: landscape() ? "left" : "top",
     buttons: ["primary"],
   },
 ];

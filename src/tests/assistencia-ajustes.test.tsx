@@ -32,7 +32,7 @@ describe("Ajustes da assistência automática", () => {
     );
     fireEvent.click(screen.getByRole("tab", { name: "Ajustes" }));
     const auto = screen.getByRole("checkbox", {
-      name: /Sugestões automáticas/,
+      name: /Assistente de jogo/,
     });
     const motion = screen.getByRole("checkbox", {
       name: /Animações de ajuda/,

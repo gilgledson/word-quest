@@ -16,6 +16,9 @@ import { worldArt } from "./WorldCard";
  * Jogador que ainda não venceu nada: nenhuma fase com estrela (em qualquer idioma) e nenhuma vitória
  * no histórico (duelo online ou Casual). Perder a primeira fase não tira a tela simplificada.
  */
+/** Fases vencidas até o duelo online virar o botão principal da tela inicial (antes, a Aventura). */
+export const ONLINE_PRIMARY_WINS = 3;
+
 export const newcomer = (p: Pick<Player, "stars" | "history">) =>
   !Object.values(p.stars ?? {}).some((n) => n > 0) &&
   !(p.history ?? []).some((g) => g.result === "win");
