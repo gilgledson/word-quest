@@ -90,6 +90,8 @@ export const coachText = texts({
     dragAfter: ".",
     nextLetter: "Lettre suivante\u00a0: ",
     tapLetter: "Touche la lettre ",
+    welcome: (rival: string) =>
+      `Voici ton premier duel contre ${rival}. Jouons ensemble la première manche\u00a0!`,
     clickLetter: "Clique sur la lettre ",
     orType: " ou tape-la au clavier",
     progress: (filled: number, total: number) =>
