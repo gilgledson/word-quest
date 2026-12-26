@@ -2966,7 +2966,7 @@
 {"palavra":"VOITURE","pista":"Auto","nivel":"facil","tipo":"geral","dica":"Véhicule à quatre roues que l'on conduit sur la route."},
 {"palavra":"VOIX","pista":"Sert à parler","nivel":"facil","tipo":"corps","dica":"Elle sort de la gorge quand on parle ou qu'on chante."},
 {"palavra":"VOL","pista":"Trajet d'oiseau","nivel":"facil","tipo":"animaux","dica":"Déplacement dans les airs, à grands coups d'ailes."},
-{"palavra":"VOLANT","pista":"Balle à plumes","nivel":"facil","tipo":"loisirs","dica":"Projectile léger que l'on frappe au badminton."},
+{"palavra":"VOLANT","pista":"Vole au badminton","nivel":"facil","tipo":"loisirs","dica":"Projectile léger que l'on frappe au badminton."},
 {"palavra":"VOLCAN","pista":"Mont de feu","nivel":"facil","tipo":"paysages","dica":"Montagne qui peut cracher de la lave et des cendres."},
 {"palavra":"VOLER","pista":"Planer","nivel":"facil","tipo":"geral","dica":"Se déplacer dans les airs comme un oiseau."},
 {"palavra":"VOLET","pista":"Ferme la fenêtre","nivel":"facil","tipo":"maison","dica":"Panneau de bois que l'on ferme le soir devant la vitre."},

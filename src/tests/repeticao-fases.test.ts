@@ -6,6 +6,7 @@ import fr from "../data/fr/levels.json";
 import ptVariants from "../data/level-variants.json";
 import esVariants from "../data/es/level-variants.json";
 import enVariants from "../data/en/level-variants.json";
+import frVariants from "../data/fr/level-variants.json";
 
 /**
  * Repetição de palavras na Aventura (as 50 fases de cada idioma). Mesma regra do gerador
@@ -101,6 +102,7 @@ describe.each([
   ["pt", pt, ptVariants],
   ["es", es, esVariants],
   ["en", en, enVariants],
+  ["fr", fr, frVariants],
 ] as [string, Level[], Variants][])(
   "repetição de palavras com as variantes (%s)",
   (_, levels, variants) => {

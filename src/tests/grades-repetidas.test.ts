@@ -4,7 +4,9 @@ import ptVariants from "../data/level-variants.json";
 import esLevels from "../data/es/levels.json";
 import esVariants from "../data/es/level-variants.json";
 import enLevels from "../data/en/levels.json";
+import frLevels from "../data/fr/levels.json";
 import enVariants from "../data/en/level-variants.json";
+import frVariants from "../data/fr/level-variants.json";
 
 /**
  * Grades repetidas na Aventura. A revanche e o reiniciar trocam para outra grade da mesma fase
@@ -35,6 +37,7 @@ const KNOWN: Record<string, string[]> = {
   pt: [],
   es: [],
   en: [],
+  fr: [],
 };
 
 type Grid = { name: string; words: Set<string> };
@@ -74,6 +77,7 @@ describe.each([
   ["pt", ptLevels, ptVariants],
   ["es", esLevels, esVariants],
   ["en", enLevels, enVariants],
+  ["fr", frLevels, frVariants],
 ] as [string, Level[], Variants][])(
   "grades repetidas na Aventura (%s)",
   (lang, levels, variants) => {
