@@ -61,6 +61,7 @@ import { getMessaging } from "firebase-admin/messaging";
 import {
   CHALLENGES_PER_DAY,
   FRIEND_REQUESTS_PER_DAY,
+  pushLangOf,
   FRIENDS_ROUTE,
   GIFT_NOTICES_PER_DAY,
   GIFTS_ROUTE,
@@ -108,6 +109,7 @@ import {
 import { keepAccount, playLinkAction } from "./account.js";
 import crypto from "node:crypto";
 import {
+  BUILDER_LANGS,
   LOBBY_FRESH_MS,
   actNode,
   cancelNode,
@@ -162,7 +164,7 @@ async function send(notice) {
   // Um envio por idioma (cada aparelho guarda o seu).
   const byLang = new Map();
   for (const [key, v] of entries) {
-    const lang = v.lang === "en" || v.lang === "es" ? v.lang : "pt";
+    const lang = pushLangOf(v.lang);
     byLang.set(lang, [...(byLang.get(lang) ?? []), { key, token: v.token }]);
   }
   for (const [lang, list] of byLang) {
@@ -409,7 +411,7 @@ export const seasonGiftNotice = onValueCreated(
     for (const [uid, keys] of Object.entries(all))
       for (const [key, v] of Object.entries(keys ?? {})) {
         if (!v?.token) continue;
-        const lang = v.lang === "en" || v.lang === "es" ? v.lang : "pt";
+        const lang = pushLangOf(v.lang);
         byLang.set(lang, [
           ...(byLang.get(lang) ?? []),
           { uid, key, token: v.token },
@@ -1009,7 +1011,7 @@ async function transact(code, fn) {
 async function createGame(uid, data) {
   const lang = data?.lang;
   const preset = data?.preset;
-  if (!["pt", "es", "en"].includes(lang) || !isPreset(preset))
+  if (!BUILDER_LANGS.includes(lang) || !isPreset(preset))
     throw new HttpsError("invalid-argument", "lang/preset");
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = newCode();
@@ -1035,7 +1037,7 @@ async function createGame(uid, data) {
 export const builderFind = onCall(async (request) => {
   const uid = needAuth(request);
   const { lang, preset } = request.data ?? {};
-  if (!["pt", "es", "en"].includes(lang) || !isPreset(preset))
+  if (!BUILDER_LANGS.includes(lang) || !isPreset(preset))
     throw new HttpsError("invalid-argument", "lang/preset");
   const lobby = getDatabase().ref(`builderLobby/${lang}/${preset}`);
   // tenta pegar a vez de outro jogador (no máximo 3 entradas mortas seguidas)
@@ -1094,7 +1096,7 @@ export const builderCancel = onCall(async (request) => {
     `builderLobby/${request.data?.lang}/${request.data?.preset}`,
   );
   if (
-    ["pt", "es", "en"].includes(request.data?.lang) &&
+    BUILDER_LANGS.includes(request.data?.lang) &&
     isPreset(request.data?.preset)
   )
     await lobby.transaction((entry) => (entry?.code === code ? null : entry));

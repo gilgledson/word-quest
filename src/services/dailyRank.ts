@@ -25,7 +25,7 @@ import {
   type PracticeReason,
 } from "../game/dailyRank";
 import { isPlus } from "../game/premium";
-import { lang } from "../i18n";
+import { serverLang } from "../i18n";
 import { coinSource } from "./coinFlow";
 import { dailyRankFlag } from "./featureFlags";
 import { onlineConfigured } from "./firebaseConfig";
@@ -98,7 +98,7 @@ export const setDailyRankBackend = (fake: DailyRankBackend | undefined) => {
 };
 
 /** Idioma do ranking deste aparelho. */
-export const rankLang = (): DailyLang => dailyLangOf(lang());
+export const rankLang = (): DailyLang => dailyLangOf(serverLang());
 
 export interface RankDeps {
   get: () => Player;

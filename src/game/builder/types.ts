@@ -4,7 +4,7 @@
  * Plano: docs/planos/construtor-palavras.md.
  */
 
-export type BuilderLang = "pt" | "es" | "en";
+export type BuilderLang = "pt" | "es" | "en" | "fr";
 /** Casa especial: 2L/3L multiplicam a letra; 2P/3P multiplicam a palavra inteira. */
 export type Premium = "2L" | "3L" | "2P" | "3P";
 export type PremiumDensity = "none" | "light" | "classic";

@@ -75,7 +75,7 @@ describe("Espanhol", () => {
     expect(document.documentElement.lang).toBe("es-419");
     expect(document.title).toBe("WordQuest — La Jornada de las Palabras");
     expect(num(1234)).toBe((1234).toLocaleString("es-419"));
-    expect(tr("a", "b", "c")).toBe("c");
+    expect(tr("a", "b", "c", "d")).toBe("c");
     expect(logoSrc()).toBe("/art/wordquest-logo-es-v1.webp");
   });
 
@@ -126,7 +126,7 @@ describe("Espanhol", () => {
     ).toBe("¡Ganaste!");
     // Idioma desconhecido continua no português.
     expect(
-      messageFor({ uid: "a", code: "C", kind: "turn", rival: "X" }, "fr").title,
+      messageFor({ uid: "a", code: "C", kind: "turn", rival: "X" }, "de").title,
     ).toBe("Sua vez no WordQuest!");
   });
 });

@@ -18,9 +18,11 @@ export function loadBookCatalog(l: Lang): Promise<BookCatalog | undefined> {
   return (loading[l] ??= (
     l === "es"
       ? import("../data/livro/es.json")
-      : l === "en"
-        ? import("../data/livro/en.json")
-        : import("../data/livro/pt.json")
+      : l === "fr"
+        ? import("../data/livro/fr.json")
+        : l === "en"
+          ? import("../data/livro/en.json")
+          : import("../data/livro/pt.json")
   )
     .then((m) => (cache[l] = m.default as unknown as BookCatalog))
     .catch(() => {
@@ -36,22 +38,24 @@ export function setBookCatalog(l: Lang, c: BookCatalog | undefined) {
 }
 
 /**
- * Estoques da Torre dos três idiomas, só para a migração (o estoque em uso fica em
+ * Estoques da Torre de todos os idiomas, só para a migração (o estoque em uso fica em
  * data/tower.ts, preso ao idioma atual). `undefined` se algum falhar: a migração tenta de novo.
  */
 export async function loadAllTowerStocks(): Promise<
   Partial<Record<Lang, TowerStock>> | undefined
 > {
   try {
-    const [pt, es, en] = await Promise.all([
+    const [pt, es, en, fr] = await Promise.all([
       import("../data/tower.json"),
       import("../data/es/tower.json"),
       import("../data/en/tower.json"),
+      import("../data/fr/tower.json"),
     ]);
     return {
       pt: pt.default as TowerStock,
       es: es.default as TowerStock,
       en: en.default as TowerStock,
+      fr: fr.default as TowerStock,
     };
   } catch {
     return undefined;

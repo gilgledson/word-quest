@@ -130,6 +130,10 @@ const FIRST_NAMES: Record<Lang, Record<Gender, readonly string[]>> = {
     ],
     m: ["Diego", "Mateo", "Santi", "Andrés", "Javi", "Nico", "Emilio", "Toño"],
   },
+  fr: {
+    f: ["Léa", "Chloé", "Manon", "Camille", "Inès", "Jade", "Zoé", "Clara"],
+    m: ["Lucas", "Hugo", "Théo", "Louis", "Jules", "Nathan", "Maël", "Enzo"],
+  },
 };
 /**
  * Gênero de cada avatar de pessoa (docs/referencias/avatares). Os bichos (gatinho, panda) servem

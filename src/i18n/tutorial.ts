@@ -70,6 +70,28 @@ export const coachText = texts({
     skip: "Saltar",
     hide: "Ocultar",
   },
+  fr: {
+    region: "Tutoriel",
+    complete: "Mot complet\u00a0!",
+    tapConfirm: "Touche ✓ pour confirmer",
+    points: (n: number) => `+${n} ${n < 2 ? "point" : "points"}`,
+    clueTitle: "Voici la définition",
+    clueBefore: (clue: string) => `«\u00a0${clue}\u00a0», c'est `,
+    clueAfter: ". Touche les lettres pour remplir les cases en surbrillance.",
+    clueGo: "Compris",
+    firstWord: "Forme ton premier mot\u00a0!",
+    dragBefore: "Touche les lettres pour former ",
+    dragAfter: ".",
+    nextLetter: "Lettre suivante\u00a0: ",
+    tapLetter: "Touche la lettre ",
+    clickLetter: "Clique sur la lettre ",
+    orType: " ou tape-la au clavier",
+    progress: (filled: number, total: number) =>
+      `${filled} sur ${total} lettres`,
+    riddle: (clue: string) => `«\u00a0${clue}\u00a0», c'est `,
+    skip: "Passer",
+    hide: "Masquer",
+  },
 });
 
 /** Dica de 4 passos da primeira rodada. */
@@ -106,6 +128,17 @@ export const tipText = texts({
     tapLetter: (letter: string) => `Toca la ${letter} que brilla para jugar`,
     gotIt: "Entendido",
     skip: "Saltar",
+  },
+  fr: {
+    steps: {
+      1: "Touche une lettre du chevalet pour jouer",
+      2: "Touche Confirmer\u00a0: juste +1, fausse −1",
+      3: "Tour du rival\u00a0: les lettres violettes sont les siennes",
+      4: "À toi de jouer\u00a0: utilise seulement les lettres qui vont",
+    } as Record<number, string>,
+    tapLetter: (letter: string) => `Touche le ${letter} qui brille pour jouer`,
+    gotIt: "Compris",
+    skip: "Passer",
   },
 });
 
@@ -194,5 +227,33 @@ export const tourText = texts({
     jokerTitle: "Llegó el comodín ★",
     joker:
       "Ponlo en cualquier casilla del tablero. Puedes arrastrarlo a otro lugar; la letra correcta solo aparece al confirmar. Recibes uno por partida.",
+  },
+  fr: {
+    locale: {
+      back: "Retour",
+      close: "Fermer",
+      last: "Compris",
+      next: "Suivant",
+      nextWithProgress: "Suivant ({current} sur {total})",
+      skip: "Ignorer",
+      open: "Ouvrir",
+    },
+    inicioTitle: "Commence par la définition",
+    inicio:
+      "La réponse va dans les cases bleues, dans le sens de la flèche. Touche une autre définition quand tu veux changer.",
+    dueloTitle: "Chacun son tour",
+    duelo:
+      "Vous jouez chacun votre tour. Compléter un mot rapporte le mot entier. Celui qui a le plus de points à la fin gagne\u00a0!",
+    pistaTitle: "Résous l'énigme",
+    pista: (clue: string, answer: string) =>
+      `Chaque définition est une énigme\u00a0: «\u00a0${clue}\u00a0», c'est ${answer}. Pose seulement les lettres du chevalet qui vont, même une seule, et confirme. Une lettre fausse enlève 1 point.`,
+    pistaGeral:
+      "Chaque définition est une énigme. Pose seulement les lettres du chevalet qui vont, même une seule, et confirme. Une lettre fausse enlève 1 point.",
+    trocarTitle: "Échanger et Indice",
+    trocar:
+      "Pas de lettre utile\u00a0? Échanger renouvelle les lettres du chevalet contre des pièces. L'Indice pose une de tes lettres sur la bonne case\u00a0; confirme pour marquer le point.",
+    jokerTitle: "Le joker ★ est arrivé",
+    joker:
+      "Pose-le sur n'importe quelle case du plateau. Tu peux le faire glisser ailleurs\u00a0; la bonne lettre n'apparaît qu'à la confirmation. Tu en reçois un par partie.",
   },
 });

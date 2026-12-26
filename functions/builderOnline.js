@@ -27,6 +27,9 @@ import {
 } from "./builder/game.js";
 import { nobodyCanPlay } from "./builder/endgame.js";
 
+/** Idiomas com Construtor online (cada um precisa do seu dicionário em functions/dict). */
+export const BUILDER_LANGS = ["pt", "es", "en", "fr"];
+
 /** Tempo máximo da busca "ninguém tem jogada" no servidor (busca incompleta nunca encerra). */
 export const NO_MOVES_BUDGET_MS = 1500;
 
@@ -67,7 +70,7 @@ export function createNode({
   seed,
   at = now(),
 }) {
-  if (!["pt", "es", "en"].includes(lang)) return fail("bad_lang");
+  if (!BUILDER_LANGS.includes(lang)) return fail("bad_lang");
   if (!isPreset(preset)) return fail("bad_preset");
   const state = createGame(onlineConfig(lang, preset), seed, dictVersion);
   const meta = {

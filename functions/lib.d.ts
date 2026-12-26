@@ -64,6 +64,8 @@ export function turnUid(room: Room): string | undefined;
 /** Resumo da sala (`roomInfo/<código>`): sem grade, estado inteiro, chat e presença. */
 export function roomInfoOf(room: Room): Record<string, unknown> | null;
 export function noticesFor(before: Room, after: Room): Notice[];
+export const PUSH_LANGS: string[];
+export function pushLangOf(lang: unknown): "pt" | "en" | "es" | "fr";
 export function messageFor(
   notice: Notice,
   lang: string | undefined,

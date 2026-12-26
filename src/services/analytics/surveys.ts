@@ -43,13 +43,14 @@ export function markSurveyShown(now = Date.now()) {
   }
 }
 
-/** Pesquisa 2 da especificação: motivo de sair da partida (respostas fixas, nos 3 idiomas). */
+/** Pesquisa 2 da especificação: motivo de sair da partida (respostas fixas, em cada idioma). */
 export const EXIT_SURVEY = {
   key: "match-exit-reason",
   question: {
     pt: "O que fez você querer sair da partida?",
     es: "¿Qué te hizo querer salir de la partida?",
     en: "What made you want to leave the match?",
+    fr: "Qu'est-ce qui t'a donné envie de quitter la partie\u00a0?",
   },
   choices: [
     {
@@ -57,36 +58,42 @@ export const EXIT_SURVEY = {
       pt: "Não entendi como jogar.",
       es: "No entendí cómo jugar.",
       en: "I didn't understand how to play.",
+      fr: "Je n'ai pas compris comment jouer.",
     },
     {
       id: "too_hard",
       pt: "O jogo estava muito difícil.",
       es: "El juego era muy difícil.",
       en: "The game was too hard.",
+      fr: "Le jeu était trop difficile.",
     },
     {
       id: "board_small",
       pt: "O tabuleiro estava pequeno.",
       es: "El tablero era pequeño.",
       en: "The board was too small.",
+      fr: "Le plateau était trop petit.",
     },
     {
       id: "technical",
       pt: "Encontrei um problema técnico.",
       es: "Encontré un problema técnico.",
       en: "I ran into a technical problem.",
+      fr: "J'ai eu un problème technique.",
     },
     {
       id: "style",
       pt: "Não gostei do estilo do jogo.",
       es: "No me gustó el estilo del juego.",
       en: "I didn't like the game's style.",
+      fr: "Je n'ai pas aimé le style du jeu.",
     },
     {
       id: "other",
       pt: "Outro motivo.",
       es: "Otro motivo.",
       en: "Something else.",
+      fr: "Autre raison.",
     },
   ],
 } as const;

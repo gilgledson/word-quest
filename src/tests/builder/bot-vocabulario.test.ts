@@ -9,11 +9,12 @@ import type { BuilderLang } from "../../game/builder/types";
 import pt from "../../data/builder/bot-words-pt.json";
 import es from "../../data/builder/bot-words-es.json";
 import en from "../../data/builder/bot-words-en.json";
+import fr from "../../data/builder/bot-words-fr.json";
 import { realDict } from "./helpers";
 
-const BASE: Record<BuilderLang, string[]> = { pt, es, en };
+const BASE: Record<BuilderLang, string[]> = { pt, es, en, fr };
 
-describe.each(["pt", "es", "en"] as const)(
+describe.each(["pt", "es", "en", "fr"] as const)(
   "vocabulário do bot (%s)",
   (lang) => {
     const full = realDict(lang);

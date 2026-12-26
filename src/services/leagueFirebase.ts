@@ -4,7 +4,7 @@
  */
 import { get, getDatabase, ref, serverTimestamp, set } from "firebase/database";
 import { getFunctions, httpsCallable } from "firebase/functions";
-import { lang } from "../i18n";
+import { serverLang } from "../i18n";
 import { firebaseApp } from "./firebaseApp";
 import { firebaseUid } from "./firebaseUser";
 import type {
@@ -28,7 +28,7 @@ export function firebaseLeague(): LeagueBackend {
     uid,
     async join() {
       await uid();
-      const { data } = await joinCall({ lang: lang() });
+      const { data } = await joinCall({ lang: serverLang() });
       return "pending" in data ? null : data;
     },
     async send(seat, row) {

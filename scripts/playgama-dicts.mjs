@@ -7,8 +7,9 @@ const kept = await keepLiveDicts({
   host: "https://wordquest-online.web.app",
   // Pasta do build: dist-playgama (padrão) ou a passada no comando (dist-gamepix).
   hostingDir: process.argv[2] ?? "dist-playgama",
-  langs: ["pt", "es", "en"],
+  langs: ["pt", "es", "en", "fr"],
 });
-if (Object.keys(kept).length !== 3)
+// O francês só entra quando o dicionário dele estiver no ar; os outros três são obrigatórios.
+if (["pt", "es", "en"].some((l) => !(l in kept)))
   throw new Error(`faltam dicionários: ${JSON.stringify(kept)}`);
 console.log("dicionários no pacote:", kept);

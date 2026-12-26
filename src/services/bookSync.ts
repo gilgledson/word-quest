@@ -14,7 +14,7 @@ import type { Lang } from "../i18n";
 import { usePlayer } from "../stores/player";
 import { reportError, track } from "./telemetry";
 import { bookUserProps } from "../features/book/bookTrack";
-import { lang } from "../i18n";
+import { contentLang } from "../i18n";
 
 function refreshAll(
   book: BookState | undefined,
@@ -82,7 +82,7 @@ export async function syncBook() {
       book = refreshAll(book, cats);
       return book === p.book ? p : { ...p, book };
     });
-    const cat = cats[lang()];
+    const cat = cats[contentLang()];
     const b = usePlayer.getState().player.book;
     bookUserProps(
       cat

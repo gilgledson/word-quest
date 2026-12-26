@@ -69,6 +69,29 @@ const SCRIPTS: Record<BuilderLang, Script> = {
     premiums: { [cellKey(5, 5)]: "2L", [cellKey(5, 6)]: "2P" },
     words: ["CATS", "ARM", "MOAT"],
   },
+  // LAIT com o A do centro, o rival desce AVEC no A, e CIEL sai do C passando pelo 2L e pelo 2P.
+  fr: {
+    me: "LITEORS",
+    bot: "VECMUNO",
+    bag: "ILAESNTUE",
+    first: [
+      ["L", 3, 2],
+      ["I", 3, 4],
+      ["T", 3, 5],
+    ],
+    botMove: [
+      ["V", 4, 3],
+      ["E", 5, 3],
+      ["C", 6, 3],
+    ],
+    second: [
+      ["I", 6, 4],
+      ["E", 6, 5],
+      ["L", 6, 6],
+    ],
+    premiums: { [cellKey(6, 4)]: "2L", [cellKey(6, 5)]: "2P" },
+    words: ["LAIT", "AVEC", "CIEL"],
+  },
 };
 
 export const tutorialWords = (lang: BuilderLang) => SCRIPTS[lang].words;

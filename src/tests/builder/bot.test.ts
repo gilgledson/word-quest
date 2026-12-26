@@ -17,7 +17,7 @@ import { dawgDict, realDict } from "./helpers";
 
 function match(
   dict: DawgValidator,
-  lang: "pt" | "es" | "en",
+  lang: "pt" | "es" | "en" | "fr",
   seed: string,
   preset: PresetId,
   levels: [BotLevel, BotLevel],
@@ -74,7 +74,7 @@ describe("bot com a lista de teste", () => {
   });
 });
 
-describe.each(["pt", "es", "en"] as const)(
+describe.each(["pt", "es", "en", "fr"] as const)(
   "partidas completas com o dicionário real (%s)",
   (lang) => {
     const dict = realDict(lang);

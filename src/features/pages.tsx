@@ -775,6 +775,7 @@ const LANG_NAMES: Record<Lang, string> = {
   pt: "Português",
   en: "English",
   es: "Español",
+  fr: "Français",
 };
 /** Idioma do jogo: trocar grava a escolha e reabre o app na tela inicial. */
 function LanguageSetting() {

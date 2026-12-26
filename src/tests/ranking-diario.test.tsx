@@ -106,7 +106,7 @@ describe("regras do ranking diário", () => {
     expect(datesToClose("en", at0305)).not.toContain(DAY);
     expect(datesToClose("en", Date.UTC(2026, 11, 16, 12, 5))).toContain(DAY);
     // Quando o dia fecha, o servidor não aceita mais pontos dele.
-    for (const lang of ["pt", "en", "es"])
+    for (const lang of ["pt", "en", "es", "fr"])
       expect(dateOpen(lang, DAY, closeAt(lang, DAY))).toBe(false);
   });
 

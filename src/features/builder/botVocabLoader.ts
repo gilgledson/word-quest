@@ -8,6 +8,7 @@ const bases: Record<BuilderLang, () => Promise<{ default: string[] }>> = {
   pt: () => import("../../data/builder/bot-words-pt.json"),
   es: () => import("../../data/builder/bot-words-es.json"),
   en: () => import("../../data/builder/bot-words-en.json"),
+  fr: () => import("../../data/builder/bot-words-fr.json"),
 };
 
 export async function botWords(

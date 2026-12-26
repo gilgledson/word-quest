@@ -173,7 +173,7 @@ import { noteStreakPlay } from "../services/streak";
 import { achievedIds, achievementStatus } from "../game/achievements";
 import { useScoreFloats } from "./puzzle/useScoreFloats";
 import { MT } from "../i18n/match";
-import { lang } from "../i18n";
+import { contentLang } from "../i18n";
 import { activeLayer } from "./puzzle/overlayGate";
 import { towerT } from "../i18n/tower";
 import { onlineAvailable } from "../services/online";
@@ -1649,7 +1649,7 @@ export function Duel({
     coinSource(source);
     let added: string[] = [];
     let prevSession: Session | undefined;
-    const l = lang();
+    const l = contentLang();
     const bookBefore = usePlayer.getState().player.book;
     const result = update((p) => {
       // Primeira jogada do jogador nesta partida: começa a contar as descobertas de novo.

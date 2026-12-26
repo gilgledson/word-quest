@@ -7,7 +7,7 @@
  * alguém, pediu ou aceitou uma amizade, ou tocou em "Ativar avisos" no sino), não ao abrir o jogo. Com ela já dada, o token é regravado a cada abertura (ele muda de vez em quando).
  */
 import { Capacitor } from "@capacitor/core";
-import { lang } from "../i18n";
+import { serverLang } from "../i18n";
 import { onlineText as T } from "../i18n/online";
 import { onlineBackend } from "./online";
 import { track } from "./telemetry";
@@ -74,7 +74,7 @@ export function enableDuelPush({
     }).catch(() => {});
     await PushNotifications.addListener("registration", ({ value }) => {
       void onlineBackend()
-        .then((b) => b.savePushToken(value, lang()))
+        .then((b) => b.savePushToken(value, serverLang()))
         .catch(() => {});
     });
     await PushNotifications.register();
