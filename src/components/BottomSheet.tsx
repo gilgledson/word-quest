@@ -13,12 +13,15 @@ export function BottomSheet({
   onClose,
   children,
   className,
+  footer,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   /** Classe a mais no painel (para o estilo de cada uso). */
   className?: string;
+  /** Fica preso no pé da folha, fora da parte que rola (ex.: o botão principal). */
+  footer?: ReactNode;
 }) {
   const still = useReducedMotion();
   useEffect(() => {
@@ -64,6 +67,7 @@ export function BottomSheet({
           </button>
         </header>
         <div className="bottom-sheet-body">{children}</div>
+        {footer}
       </motion.section>
     </motion.div>,
     document.body,

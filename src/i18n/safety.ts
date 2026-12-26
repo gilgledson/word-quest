@@ -100,4 +100,37 @@ export const safetyT = texts({
     roomOfBlocked:
       "Esta partida es de un jugador que bloqueaste. Para jugar, desbloquéalo en Perfil, en la pestaña Amigos.",
   },
+  fr: {
+    open: "Signaler ou bloquer",
+    openOf: (n: string) => `Signaler ou bloquer ${n}`,
+    title: "Signaler ou bloquer",
+    ask: (n: string) => `Que s'est-il passé avec ${n}\u00a0?`,
+    reasons: {
+      name: "Nom offensant",
+      harass: "Dérange ou harcèle",
+      cheat: "Triche",
+      other: "Autre raison",
+    },
+    alsoBlock: "Bloquer aussi",
+    blockNote:
+      "Vous ne vous affronterez plus et n'échangerez plus d'invitations, de demandes d'ami, de cadeaux ni de messages. La personne n'est pas prévenue.",
+    send: "Envoyer le signalement",
+    onlyBlock: "Bloquer seulement",
+    sent: "Signalement envoyé. Notre équipe va l'examiner.",
+    sentAndBlocked:
+      "Signalement envoyé et joueur bloqué. Notre équipe va l'examiner.",
+    sentNotBlocked:
+      "Signalement envoyé, mais le blocage a échoué. Touche «\u00a0Bloquer seulement\u00a0».",
+    blocked: "Joueur bloqué.",
+    error: "Envoi impossible pour l'instant. Réessaie.",
+    close: "Fermer",
+    youBlocked: "Tu as bloqué ce joueur.",
+    unblock: "Débloquer",
+    unblockOf: (n: string) => `Débloquer ${n}`,
+    unblockError: "Déblocage impossible pour l'instant. Réessaie.",
+    listTitle: "Joueurs bloqués",
+    blockedName: "Joueur bloqué",
+    roomOfBlocked:
+      "Cette partie appartient à un joueur que tu as bloqué. Pour jouer, débloque-le dans Profil, onglet Amis.",
+  },
 });

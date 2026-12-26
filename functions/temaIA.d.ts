@@ -13,7 +13,7 @@ export const MIN_ENTRADAS: number;
 export const CACHE_MS: number;
 export const SYSTEM: string;
 export const SCHEMA: Record<string, unknown>;
-export function langOf(l: unknown): "pt" | "es" | "en";
+export function langOf(l: unknown): "pt" | "es" | "en" | "fr";
 export function limparTema(texto: unknown): string;
 export function slugTema(texto: unknown): string;
 export function chaveTema(texto: unknown, lang?: string): string;

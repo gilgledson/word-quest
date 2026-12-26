@@ -25,6 +25,13 @@ na primeira partida. A Cloud Function usa o mesmo arquivo (`functions/dict/`). N
   Ñ), (3) descarta nomes próprios/siglas (entradas com maiúscula) e uma lista curta de palavrões, e (4)
   grava num DAWG. Essas mudanças ficam documentadas nos próprios scripts.
 - **ENABLE:** domínio público, sem obrigações.
+- **Grammalecte (francês):** dicionário ortográfico francês de Olivier R. e colaboradores
+  (grammalecte.net), arquivos `fr.dic`/`fr.aff` de `fr_FR/dictionaries` em
+  github.com/LibreOffice/dictionaries. Licença **MPL 2.0**: o arquivo derivado (lista e DAWG) segue a
+  mesma licença e é distribuído como arquivo de dados à parte; o crédito está na tela de créditos do
+  jogo. No francês também se abrem as ligaduras (Œ→OE, Æ→AE), e as palavras de 2 e 3 letras são só as
+  da lista curada (`scripts/data/builder-curtas.json`), porque o dicionário traz muitas unidades e
+  abreviações curtas.
 - **Versionamento:** as listas derivadas e os `.dawg` não entram no git (`.gitignore`), como já era o
   caso das listas usadas para gerar as fases.
 
@@ -48,6 +55,7 @@ na primeira partida. A Cloud Function usa o mesmo arquivo (`functions/dict/`). N
 node scripts/build-dictionary.mjs --max 15 <pt_BR.dic> <pt_BR.aff> /tmp/pt-15.txt
 node scripts/build-dictionary.mjs --lang es --max 15 <es_MX.dic> <es_MX.aff> /tmp/es-15.txt
 node scripts/build-dictionary-en.mjs --max 15 <enable1.txt> /tmp/en-15.txt
-node scripts/build-builder-dict.mjs --lang pt /tmp/pt-15.txt   # idem es, en
+node scripts/build-dictionary.mjs --lang fr --max 15 <fr.dic> <fr.aff> /tmp/fr-15.txt
+node scripts/build-builder-dict.mjs --lang pt /tmp/pt-15.txt   # idem es, en, fr
 firebase deploy --only hosting,functions                       # publica /dict e a Function
 ```

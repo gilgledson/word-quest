@@ -9,7 +9,7 @@ const text = (v: unknown) => typeof v === "string" && v.trim() !== "";
 /** Formato do catálogo do livro (o mesmo `BookCatalog` de game/book.ts, sem importá-lo). */
 export interface BookCatalogData {
   v: 1;
-  lang: "pt" | "en" | "es";
+  lang: "pt" | "en" | "es" | "fr";
   collections: string[];
   worlds: string[];
   words: Record<string, [number, number, string]>;
@@ -19,7 +19,8 @@ export function bookCatalogErrors(raw: unknown): string[] {
   if (!isRecord(raw)) return ["livro malformado"];
   const c = raw as unknown as BookCatalogData;
   if (c.v !== 1) return ["livro: formato desconhecido"];
-  if (!["pt", "en", "es"].includes(c.lang)) return ["livro: idioma inválido"];
+  if (!["pt", "en", "es", "fr"].includes(c.lang))
+    return ["livro: idioma inválido"];
   if (!Array.isArray(c.collections) || !c.collections.every(text))
     return ["livro: coleções inválidas"];
   if (!Array.isArray(c.worlds) || !isRecord(c.words))

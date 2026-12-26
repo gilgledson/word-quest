@@ -1,5 +1,8 @@
 import { texts } from ".";
 
+/** Plural francês de "pièce": 0 e 1 são singular. */
+const pieces = (n: number) => (n < 2 ? "pièce" : "pièces");
+
 /** Textos do duelo ao vivo (lobby, configuração, sala, aviso de partida em andamento). */
 export const onlineText = texts({
   pt: {
@@ -50,10 +53,12 @@ export const onlineText = texts({
     surprise: "Surpresa",
     // Idioma da sala (as pistas da grade são no idioma de quem criou)
     langLabel: "Pistas em",
-    langName: { pt: "português", en: "inglês", es: "espanhol" } as Record<
-      string,
-      string
-    >,
+    langName: {
+      pt: "português",
+      en: "inglês",
+      es: "espanhol",
+      fr: "francês",
+    } as Record<string, string>,
     otherLang: (name: string) =>
       `Este duelo é em ${name}: as pistas aparecem em ${name} para os dois.`,
     noLimit: "Sem limite",
@@ -315,7 +320,7 @@ export const onlineText = texts({
       `${label}, ${nome}, ${tempo.replace("~", "about ")}`,
     surprise: "Surprise",
     langLabel: "Clues in",
-    langName: { pt: "Portuguese", en: "English", es: "Spanish" },
+    langName: { pt: "Portuguese", en: "English", es: "Spanish", fr: "French" },
     otherLang: (name) =>
       `This duel is in ${name}: both players see the clues in ${name}.`,
     noLimit: "No limit",
@@ -564,7 +569,7 @@ export const onlineText = texts({
       `${label}, ${nome}, ${tempo.replace("~", "unos ")}`,
     surprise: "Sorpresa",
     langLabel: "Pistas en",
-    langName: { pt: "portugués", en: "inglés", es: "español" },
+    langName: { pt: "portugués", en: "inglés", es: "español", fr: "francés" },
     otherLang: (name) =>
       `Este duelo es en ${name}: los dos ven las pistas en ${name}.`,
     noLimit: "Sin límite",
@@ -765,5 +770,268 @@ export const onlineText = texts({
     endConfirm: (code) =>
       `¿Terminar la partida ${code}? Si ya empezó, cuenta como derrota para ti.`,
     end: "Terminar",
+  },
+  fr: {
+    challengeOtherLang: (n: string, language: string) =>
+      `${n} joue en ${language}\u00a0: le défi ne vaut qu'entre joueurs de la même langue.`,
+    pushOffer:
+      "Reçois une notification quand on te défie ou te demande en ami.",
+    pushEnable: "Activer les notifications",
+    pushBlocked:
+      "Les notifications sont désactivées. Active-les dans Paramètres › Applications › WordQuest › Notifications.",
+    friendVerb: "veut être ton ami",
+    friendFrom: (n: string) => `${n} veut être ton ami`,
+    friendAccepted: (n: string) => `${n} a accepté ta demande d'ami`,
+    friendAcceptedVerb: "a accepté ta demande d'ami",
+    notifications: "Notifications",
+    notificationsCount: (n: number) =>
+      `Notifications\u00a0: ${n} ${n < 2 ? "nouveauté" : "nouveautés"}`,
+    closeNotifications: "Fermer les notifications",
+    noNotifications:
+      "Rien de neuf pour l'instant. Les défis et les demandes d'ami s'affichent ici.",
+    seeFriends: "Voir les amis",
+    teamFrom: "Message de l'équipe WordQuest",
+    teamOk: "Compris",
+    inviteOnly: "Ce défi est pour un autre joueur.",
+    waitingFor: (n: string) => `${n} n'a pas encore accepté`,
+    challengeSent: (n: string) =>
+      `${n} reçoit une notification maintenant. Le défi est valable 48 h.`,
+    declined: (n: string) => `${n} a refusé le défi cette fois.`,
+    challengesTitle: "Défis pour toi",
+    challengeFrom: (n: string) => `${n} te défie en duel`,
+    challengeVerb: "te défie en duel",
+    accept: "Accepter",
+    decline: "Refuser",
+    declineOf: (n: string) => `Refuser le défi de ${n}`,
+    acceptOf: (n: string) => `Accepter le défi de ${n}`,
+    acceptFriendOf: (n: string) => `Accepter la demande d'ami de ${n}`,
+    declineFriendOf: (n: string) => `Refuser la demande d'ami de ${n}`,
+    sizes: {
+      "6x6": { nome: "Rapide", tempo: "~1 min" },
+      "6x7": { nome: "Léger", tempo: "~1,5 min" },
+      "7x7": { nome: "Moyen", tempo: "~2 min" },
+      "8x8": { nome: "Long", tempo: "~3 min" },
+    },
+    boardSizeTitle: "Taille du plateau",
+    sizeAria: (label: string, nome: string, tempo: string) =>
+      `${label}, ${nome}, ${tempo.replace("~", "environ ")}`,
+    surprise: "Surprise",
+    langLabel: "Définitions en",
+    langName: {
+      pt: "portugais",
+      en: "anglais",
+      es: "espagnol",
+      fr: "français",
+    },
+    otherLang: (name: string) =>
+      `Ce duel est en ${name}\u00a0: les définitions s'affichent en ${name} pour vous deux.`,
+    noLimit: "Sans limite",
+    friendName: "Ami",
+    rivalTagline: "Bonne partie\u00a0!",
+    rivalWin: "Celle-là est pour moi\u00a0!",
+    rivalLose: "Bravo\u00a0! Tu l'as mérité.",
+    inviteText: (code: string, link: string) =>
+      `Je te défie sur WordQuest\u00a0! Touche pour rejoindre le duel\u00a0: ${link}\n` +
+      `Ou ouvre le jeu, touche «\u00a0Jouer avec un ami\u00a0» et saisis le code ${code}.`,
+    inviteCodeText: (code: string) =>
+      `Je te défie sur WordQuest\u00a0! Ouvre le jeu, touche «\u00a0Jouer avec un ami\u00a0» et saisis le code ${code}.`,
+    unavailable:
+      "Impossible de joindre le serveur. Vérifie ta connexion et réessaie.",
+    updateApp:
+      "Mets à jour WordQuest sur le Play Store pour jouer au duel en direct.",
+    updateAppIos:
+      "Mets à jour WordQuest sur l'App Store pour jouer au duel en direct.",
+    unverifiedBrowser:
+      "Nous n'avons pas pu vérifier ce navigateur. Réessaie ou joue dans l'appli.",
+    missing: "Aucune partie trouvée avec ce code.",
+    full: "Cette partie a déjà deux joueurs.",
+    over: "Cette partie est déjà terminée.",
+    eyebrow: "DUEL EN DIRECT",
+    playWithFriend: "Jouer avec un ami",
+    findOpponent: "Chercher un adversaire",
+    findOpponentHint:
+      "Pas d'ami dispo\u00a0? Joue avec quelqu'un en ligne, sans code.",
+    searching: "Recherche d'un adversaire…",
+    searchingText: "Partie rapide 6×6, au tour par tour.",
+    found: "Adversaire trouvé\u00a0!",
+    waitTime: "Temps d'attente\u00a0:",
+    getReady: "Prépare-toi pour le duel\u00a0!",
+    nobodyOnline: "Personne en ligne",
+    nobodyOnlineText:
+      "Laisse la partie ouverte\u00a0: on te prévient dès que quelqu'un arrive. Ou joue tout de suite contre l'ordinateur.",
+    notifyWhenJoins: "Me prévenir quand quelqu'un arrive",
+    playComputer: "Jouer contre l'ordinateur",
+    peopleSearchingText: "Duel au tour par tour contre une vraie personne.",
+    peopleOpenTitle: "Ta partie est ouverte",
+    peopleOpenText:
+      "Personne ne cherche pour l'instant. On te prévient dès que quelqu'un arrive, et tu n'auras plus qu'à jouer ton tour.",
+    peopleOpenOk: "OK, préviens-moi",
+    peopleMeanwhileBot: "En attendant, jouer contre l'ordinateur",
+    peopleOffline:
+      "Pas de connexion au serveur pour l'instant. Réessaie dans un moment ou joue contre l'ordinateur.",
+    computerName: "Ordinateur",
+    duelTitle: "Duel en ligne",
+    findOpponentSub: "Joue avec quelqu'un en ligne",
+    theirTurnChip: "Tour du rival",
+    queuedChip: "En file",
+    waitingChip: "En attente",
+    endedChip: "Terminée",
+    modeTitle: "Mode",
+    themeTitle: "Thème",
+    boardTitle: "Plateau",
+    createAndCall: "Créer et inviter un ami",
+    sendChallenge: "Envoyer le défi",
+    createOwnTheme: "Crée ton thème",
+    closeJoin: "Fermer",
+    prevThemes: "Thèmes précédents",
+    nextThemes: "Plus de thèmes",
+    themeNoSize:
+      "Ce thème n'existe pas pour ce plateau\u00a0: la partie se jouera avec le thème Surprise.",
+    duelHomeTag: "Tour par tour",
+    duelHomeTitle: "Duel contre des joueurs",
+    duelHomeSub: "Joue et reviens plus tard\u00a0: on te prévient à ton tour.",
+    duelHomeCta: "Défier",
+    notAvailable:
+      "Le duel en direct n'est pas encore disponible dans cette version.",
+    back: "Retour",
+    createMatch: "Créer une partie",
+    joinWithCode: "Rejoindre avec un code",
+    chooseTheme: "Choisis le thème",
+    setupMatch: "Configurer la partie",
+    matchCode: "Code de la partie",
+    codeHint: "Saisis le code envoyé par ton ami.",
+    join: "Rejoindre",
+    defaultPlayer: "Joueur",
+    rulesAria: "Règles de la partie",
+    themeLabel: "Thème\u00a0:",
+    boardLabel: "Plateau\u00a0:",
+    turnLabel: "Coup\u00a0:",
+    betLabel: "Mise\u00a0:",
+    betCoins: (n: number) => `${n} ${pieces(n)}`,
+    noBet: "sans mise",
+    matchOf: (name: string) => `Partie de ${name}`,
+    cantBet: (coins: number, bet: number) =>
+      `Tu as ${coins} ${pieces(coins)}\u00a0: impossible de miser ${bet}.`,
+    winnerTakes: (prize: number, coins: number) =>
+      `Le gagnant remporte ${prize} ${pieces(prize)}. Tu en as ${coins}.`,
+    joinAndBet: (bet: number) => `Rejoindre et miser ${bet}`,
+    betNotHere:
+      "Cette partie se joue avec une mise en pièces, ce qui n'existe pas sur iPhone. Demande à ton ami d'en créer une sans mise.",
+    joinMatch: "Rejoindre la partie",
+    you: "Toi",
+    yourFriend: "Ton ami",
+    change: "changer",
+    turnTime: "Temps par coup",
+    free: "Libre",
+    bet: "Mise",
+    none: "Sans",
+    eachBets: (bet: number, prize: number, coins: number) =>
+      `Chacun mise ${bet}\u00a0: le gagnant remporte ${prize} ${pieces(prize)}. Tu en as ${coins}.`,
+    noBetMatch: (coins: number) =>
+      `Partie sans mise. Tu as ${coins} ${pieces(coins)}.`,
+    cantJoin: "Impossible de rejoindre",
+    joining: "Connexion à la partie…",
+    oneMoment: "Un instant.",
+    notFound: "Partie introuvable",
+    notFoundText:
+      "Cette partie n'existe plus. Crées-en une autre et envoie le nouveau code.",
+    copyFailed: "Copie impossible. Note le code ci-dessus.",
+    callFriend: "Invite ton ami",
+    sendCode:
+      "Envoie ce code. La partie commence quand ton ami la rejoint, même plus tard.",
+    codeAria: (code: string) => `Code ${code}`,
+    inviteCopied: "Invitation copiée\u00a0!",
+    shareInvite: "Partager l'invitation",
+    codeCopied: "Code copié\u00a0!",
+    copyCode: "Copier le code",
+    inviteBonus: (coins: number, left: number) =>
+      `Gagne ${coins} ${pieces(coins)} quand un nouvel ami joue avec toi (encore ${left}).`,
+    cancel: "Annuler",
+    victory: "Victoire\u00a0!",
+    rivalLeft: (name: string, coins: number) =>
+      `${name} a quitté la partie. Tu as gagné ${coins} ${pieces(coins)}.`,
+    matchEnded: "Partie terminée",
+    expired:
+      "Personne n'a rejoint la partie en 2 jours, elle a donc été fermée. Personne n'a gagné ni perdu.",
+    rivalEnded: (name: string, min: number) =>
+      `${name} a mis fin à la partie, car ton absence a duré plus de ${min} minutes.`,
+    youLeft: "Tu as quitté cette partie.",
+    inviteRewarded: (coins: number) =>
+      `+${coins} ${pieces(coins)} · Invitation récompensée`,
+    betWon: (n: number) => `Mise gagnée · +${n}`,
+    betDraw: "Égalité · ta mise t'est rendue",
+    betLost: (n: number) => `Mise perdue · −${n}`,
+    leaveWarning: (code: string, min: number, name: string) =>
+      `Quitter la partie\u00a0? Pour revenir, utilise «\u00a0Revenir à la partie\u00a0» dans Jouer avec un ami (code ${code}). Si tu t'absentes plus de ${min} minutes, ${name} peut y mettre fin et remporter la victoire.`,
+    rivalOfflineTap: (name: string) =>
+      `${name} est hors ligne. Touche son visage pour terminer et gagner.`,
+    rivalOffline: (name: string) => `${name} est hors ligne…`,
+    claimWin: (name: string, min: number) =>
+      `${name} est hors ligne depuis plus de ${min} minutes. Terminer la partie et remporter la victoire\u00a0?`,
+    waitingAsync:
+      "Tu peux fermer le jeu\u00a0: la partie reste dans Mes parties et tu joues quand c'est ton tour.",
+    botWhileWait: (name: string) =>
+      `${name} a quitté le jeu. En attendant son retour, joue une partie contre l'ordinateur.`,
+    botWhileWaitButton: "Jouer contre l'ordinateur",
+    theirTurn: (name: string, hours: number) =>
+      `Au tour de ${name}. Tu peux quitter le jeu\u00a0: ${name} a jusqu'à ${hours} h pour jouer.`,
+    rivalTimedOut: (name: string, coins: number) =>
+      `${name} n'a pas joué en 48 h. La victoire est à toi\u00a0: +${coins} ${pieces(coins)}.`,
+    youTimedOut: (name: string) =>
+      `Tu n'as pas joué en 48 h et la victoire revient à ${name}.`,
+    deadlineLabel: "Délai par coup\u00a0:",
+    deadline: "48 h",
+    myMatches: "Mes parties",
+    yourTurn: "À toi de jouer\u00a0!",
+    yourTurnVs: (name: string) => `${name} a joué. À toi de jouer\u00a0!`,
+    yourTurnCount: (n: number) =>
+      n < 2
+        ? "À toi de jouer dans 1 partie\u00a0!"
+        : `À toi de jouer dans ${n} parties\u00a0!`,
+    theirTurnShort: (name: string, hours: number) =>
+      `Tour de ${name} · ${hours} h`,
+    waitingShort: (code: string) => `En attente d'un joueur · ${code}`,
+    queued: "En file\u00a0: en attente d'un adversaire",
+    sentTitle: "Défis envoyés",
+    sentStrip: (n: number) => `Défis envoyés (${n})`,
+    sentStripSub: "en attente de réponse",
+    sentStripLabel: (n: number) =>
+      `Voir ${n < 2 ? "le défi envoyé" : `les ${n} défis envoyés`}, en attente de réponse`,
+    sentStatus: "En attente de réponse",
+    sentAgo: (h: number) => (h < 1 ? "à l'instant" : `il y a ${h} h`),
+    sentExpiresIn: "expire dans",
+    sentExpiresLabel: (h: number) => `Le défi expire dans ${h} h`,
+    sentEmpty: "Aucun défi en attente de réponse.",
+    sentCancel: "Annuler",
+    sentCancelLabel: (n: string) => `Annuler le défi envoyé à ${n}`,
+    cancelAsk: (n: string) => `Annuler le défi envoyé à ${n}\u00a0?`,
+    cancelYes: "Annuler le défi",
+    cancelKeep: "Garder",
+    cancelDone: (n: string) => `Défi envoyé à ${n} annulé.`,
+    cancelLate: (n: string) =>
+      `${n} vient d'accepter\u00a0! La partie a commencé.`,
+    closeSheet: "Fermer",
+    opponent: "Adversaire",
+    pushChannel: "Duels",
+    pushChannelText:
+      "Te prévient quand c'est ton tour dans un duel au tour par tour.",
+    endedShort: "Terminée · voir le résultat",
+    play: "Jouer",
+    whoPlays: "Qui joue\u00a0?",
+    profileAria: "Ton nom et ton avatar",
+    profileHint: "Ton ami verra ce nom et cet avatar pendant la partie.",
+    chooseAvatar: "Choisis ton avatar",
+    avatars: "Avatars",
+    yourName: "Ton nom",
+    namePlaceholder: "Comment ton ami t'appelle",
+    joinDuel: "Rejoindre le duel",
+    continue: "Continuer",
+    inProgress: "Partie en cours",
+    code: "Code",
+    backToMatch: (code: string) => `Revenir à la partie ${code}`,
+    endMatchAria: (code: string) => `Terminer la partie ${code}`,
+    endConfirm: (code: string) =>
+      `Terminer la partie ${code}\u00a0? Si elle a déjà commencé, elle compte comme une défaite pour toi.`,
+    end: "Terminer",
   },
 });

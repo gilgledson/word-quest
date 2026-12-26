@@ -12,11 +12,11 @@ import {
   PRESETS,
 } from "../../game/builder/config";
 import { validateConfig } from "../../game/builder/config";
-import type { BotLevel, BuilderLang, PresetId } from "../../game/builder/types";
+import type { BotLevel, PresetId } from "../../game/builder/types";
 import { OPPONENTS } from "../../game/opponents";
 import { avatarOf } from "../../game/avatars";
 import { OpponentAvatar } from "../../components/OpponentAvatar";
-import { lang as currentLang } from "../../i18n";
+import { serverLang } from "../../i18n";
 import { BT } from "../../i18n/builder";
 import { usePlayer } from "../../stores/player";
 import { builderEnabled } from "../../services/featureFlags";
@@ -41,7 +41,7 @@ const RIVAL_LEVEL: Record<BotLevel, string> = {
 };
 
 export function BuilderSetup() {
-  const lang = currentLang() as BuilderLang;
+  const lang = serverLang();
   const player = usePlayer((s) => s.player);
   const update = usePlayer((s) => s.update);
   const navigate = useNavigate();

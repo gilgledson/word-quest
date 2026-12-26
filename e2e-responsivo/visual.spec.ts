@@ -73,6 +73,8 @@ for (const t of de(
   test(`tutorial ${nome(t)}`, async ({ abrir }) => {
     const jogo = await abrir("playgama", t, null);
     await conferirGuia(jogo, "início");
+    // O Pular só aparece depois de um tempo: a foto é sempre com ele.
+    await expect(jogo.$(".coach-skip")).toBeVisible({ timeout: 15_000 });
     await comparar(jogo, "tutorial-inicio");
     await tocarLetraGuiada(jogo);
     await conferirGuia(jogo, "letra");

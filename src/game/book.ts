@@ -44,7 +44,7 @@ export interface BookCatalog {
   words: Record<string, [number, number, string]>;
 }
 
-export const BOOK_LANGS: Lang[] = ["pt", "es", "en"];
+export const BOOK_LANGS: Lang[] = ["pt", "es", "en", "fr"];
 export const RARITY = {
   common: 0,
   uncommon: 1,

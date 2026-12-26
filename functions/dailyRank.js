@@ -16,7 +16,7 @@
 /** Moedas do 1º, 2º e 3º lugar do dia (com pontos acima de 0 e o Play Games conectado). */
 export const DAILY_PRIZES = [60, 40, 20];
 /** Idiomas do jogo: cada um tem o seu ranking (as grades e o fuso são do idioma). */
-export const DAILY_LANGS = ["pt", "en", "es"];
+export const DAILY_LANGS = ["pt", "en", "es", "fr"];
 /** Idioma válido (um desconhecido vira português). */
 export const dailyLangOf = (lang) => (DAILY_LANGS.includes(lang) ? lang : "pt");
 /** Partida mais curta aceita (do início registrado no servidor ao fim). */

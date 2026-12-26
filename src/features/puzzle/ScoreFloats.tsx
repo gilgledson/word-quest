@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
-import { lang } from "../../i18n";
+import { artLang } from "../../i18n";
 import {
   BURST_MS,
   TRAIL_MS,
@@ -16,7 +16,7 @@ import {
  */
 function ribbonSrc(owner: WordBurst["owner"]): string {
   const who = owner === "p" ? "jogador" : "rival";
-  const l = lang();
+  const l = artLang();
   return `/art/resultado/fita-${who}${l === "pt" ? "" : `-${l}`}.webp`;
 }
 

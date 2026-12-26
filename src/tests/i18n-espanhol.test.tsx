@@ -46,14 +46,14 @@ describe("Espanhol", () => {
     expect(deviceLang()).toBe("es");
     vi.stubGlobal("navigator", { languages: ["es-419"], language: "es-419" });
     expect(deviceLang()).toBe("es");
-    vi.stubGlobal("navigator", { languages: ["fr-FR"], language: "fr-FR" });
+    vi.stubGlobal("navigator", { languages: ["de-DE"], language: "de-DE" });
     expect(deviceLang()).toBe("en");
-    expect(choosableLangs()).toEqual(["pt", "en", "es"]);
+    expect(choosableLangs()).toEqual(["pt", "en", "es", "fr"]);
   });
 
   it("quem já está em espanhol vê a opção Español marcada", () => {
     setLang("es");
-    expect(choosableLangs()).toEqual(["pt", "en", "es"]);
+    expect(choosableLangs()).toEqual(["pt", "en", "es", "fr"]);
     fresh();
     render(
       <MemoryRouter>
@@ -75,7 +75,7 @@ describe("Espanhol", () => {
     expect(document.documentElement.lang).toBe("es-419");
     expect(document.title).toBe("WordQuest — La Jornada de las Palabras");
     expect(num(1234)).toBe((1234).toLocaleString("es-419"));
-    expect(tr("a", "b", "c")).toBe("c");
+    expect(tr("a", "b", "c", "d")).toBe("c");
     expect(logoSrc()).toBe("/art/wordquest-logo-es-v1.webp");
   });
 
@@ -126,7 +126,7 @@ describe("Espanhol", () => {
     ).toBe("¡Ganaste!");
     // Idioma desconhecido continua no português.
     expect(
-      messageFor({ uid: "a", code: "C", kind: "turn", rival: "X" }, "fr").title,
+      messageFor({ uid: "a", code: "C", kind: "turn", rival: "X" }, "de").title,
     ).toBe("Sua vez no WordQuest!");
   });
 });

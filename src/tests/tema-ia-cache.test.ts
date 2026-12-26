@@ -114,7 +114,7 @@ describe("Crie seu tema: banco do jogo escolhido pelo Jev", () => {
       };
     };
   it("o banco do servidor é o mesmo do app", () => {
-    for (const l of ["pt", "es", "en"] as const)
+    for (const l of ["pt", "es", "en", "fr"] as const)
       expect(bancoServidor(l).map((e) => [e.palavra, e.pista])).toEqual(
         JSON.parse(readFileSync(`src/game/bancoTema/${l}.json`, "utf8")),
       );

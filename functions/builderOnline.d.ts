@@ -26,6 +26,7 @@ export const NO_MOVES_BUDGET_MS: number;
 export const LOBBY_FRESH_MS: number;
 export const BUILDER_TURN_MS: number;
 export function isPreset(p: string): boolean;
+export const BUILDER_LANGS: string[];
 export function onlineConfig(lang: string, preset: string): unknown;
 export function createNode(o: {
   code: string;

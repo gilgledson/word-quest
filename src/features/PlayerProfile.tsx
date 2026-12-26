@@ -13,7 +13,7 @@ import {
 import { FramedAvatar } from "../components/FrameArt";
 import { avatarOf } from "../game/avatars";
 import { isFrameId } from "../game/frames";
-import { lang, locale } from "../i18n";
+import { locale, serverLang } from "../i18n";
 import { onlineText as onlineT } from "../i18n/online";
 import { leagueT } from "../i18n/screens";
 import { playerT as t } from "../i18n/player";
@@ -141,7 +141,7 @@ export function PlayerProfilePage() {
   const name = profile?.name ?? row?.name ?? "";
   // Duelo só entre jogadores do mesmo idioma (as pistas são no idioma de quem cria a sala).
   const otherLang =
-    profile?.lang && profile.lang !== lang() ? profile.lang : undefined;
+    profile?.lang && profile.lang !== serverLang() ? profile.lang : undefined;
   const avatar = profile?.avatar ?? row?.avatar;
   const frameId = profile?.frame ?? row?.frame;
   const frame = isFrameId(frameId) ? frameId : undefined;

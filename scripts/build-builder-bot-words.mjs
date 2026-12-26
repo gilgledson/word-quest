@@ -12,7 +12,7 @@ const root = path.resolve(
   path.dirname(new URL(import.meta.url).pathname),
   "..",
 );
-for (const lang of ["pt", "es", "en"]) {
+for (const lang of ["pt", "es", "en", "fr"]) {
   // Fora também as impróprias de bloqueadas.txt (o catálogo ainda guarda algumas, só sem uso nas grades).
   const { blocked } = loadFilter(lang);
   const file = path.join(

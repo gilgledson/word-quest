@@ -253,4 +253,94 @@ export const temaIAT = texts({
     close: "Cerrar",
     friendThemeOption: "Mis temas (IA)",
   },
+  fr: {
+    entry: "Crée ton thème",
+    entrySub:
+      "Tape n'importe quel thème et l'IA crée un plateau rien que pour toi",
+    eyebrow: "MODE DÉTENTE",
+    title: "Crée ton thème",
+    ask: "Quel est ton thème\u00a0?",
+    placeholder: "Ex.\u00a0: Dinosaures",
+    inputLabel: "Thème du plateau",
+    ideas: "Idées\u00a0:",
+    ideaList: [
+      "Dinosaures",
+      "Espace",
+      "Plage",
+      "Coupe du monde",
+      "Super-héros",
+      "Ferme",
+    ],
+    size: "Taille du plateau",
+    size6: "6×6 · rapide",
+    size7: "7×7 · plus de mots",
+    create: "Créer le plateau",
+    createFree: "Créer le plateau gratuit",
+    freeReady:
+      "Tu as 1 thème gratuit par jour\u00a0: celui d'aujourd'hui est encore dispo\u00a0!",
+    short: (missing: number) =>
+      `Il manque ${missing} ${missing < 2 ? "pièce" : "pièces"}`,
+    creatingTitle: "Création de ton plateau…",
+    creatingSub:
+      "L'IA choisit les mots et les définitions du thème. Ça prend moins d'une minute.",
+    creatingAway:
+      "Tu peux jouer à autre chose\u00a0: on te prévient quand c'est prêt.",
+    building: "Montage du plateau…",
+    readyTitle: "Ton plateau est prêt\u00a0!",
+    readyBanner: (tema: string) => `Ton thème ${tema} est prêt\u00a0!`,
+    adapted: "adapté",
+    play: "Jouer",
+    playFriend: "Jouer avec un ami",
+    playTheme: (tema: string) => `Jouer le thème ${tema}`,
+    friendTheme: (tema: string) => `Jouer ${tema} avec un ami`,
+    mine: "Mes thèmes",
+    mineSub: "Rejoue gratuitement\u00a0: chaque partie a un plateau différent.",
+    matches: (n: number) =>
+      n === 0 ? "nouveau" : n === 1 ? "1 partie" : `${n} parties`,
+    freeTag: "Gratuit",
+    newTheme: "Créer un nouveau thème",
+    report: "Signaler",
+    rateAsk: "Quelle note donnes-tu à ce plateau de l'IA\u00a0?",
+    rateStar: (n: number) => (n < 2 ? `${n} étoile` : `${n} étoiles`),
+    rateThanks:
+      "Merci pour ta note\u00a0! Elle aide à améliorer les prochains plateaux.",
+    reportTheme: (tema: string) => `Signaler le thème ${tema}`,
+    reportTitle: "Signaler un contenu",
+    reportAsk: "Qu'est-ce qui ne va pas avec ce plateau\u00a0?",
+    reportWrong: "Définition ou réponse fausse",
+    reportImproper: "Contenu inapproprié",
+    reportOther: "Autre raison",
+    reportDetails: "Dis-nous en plus (facultatif)",
+    reportSend: "Envoyer le signalement",
+    reportThanks: "Merci\u00a0! Nous allons vérifier ce contenu.",
+    reportFail: "Impossible d'envoyer pour l'instant. Réessaie.",
+    remove: "Supprimer",
+    removeTheme: (tema: string) => `Supprimer le thème ${tema}`,
+    homeTag: "Nouveau",
+    homeSub: "L'IA crée un plateau sur le thème que tu veux.",
+    homeCta: "Créer",
+    homeClose: "Fermer l'annonce de Crée ton thème",
+    aiNote:
+      "Mots et définitions créés par IA\u00a0: il peut y avoir des erreurs. Utilise Signaler si quelque chose ne va pas.",
+    errLimit:
+      "Tu as déjà créé tes 5 thèmes d'aujourd'hui. Reviens demain\u00a0!",
+    errCheck:
+      "Nous n'avons pas pu confirmer que le jeu est l'original. Mets WordQuest à jour sur le Play Store et réessaie.",
+    errCheckIos:
+      "Nous n'avons pas pu confirmer que le jeu est l'original. Mets WordQuest à jour sur l'App Store et réessaie.",
+    left: (n: number) =>
+      n < 2
+        ? `Tu peux encore créer ${n} thème aujourd'hui.`
+        : `Tu peux encore créer ${n} thèmes aujourd'hui.`,
+    errOffline: "Pas de connexion. Réessaie quand tu seras en ligne.",
+    errFail:
+      "Impossible de créer le plateau pour l'instant. Tes pièces t'ont été rendues.",
+    errFailFree:
+      "Impossible de créer le plateau pour l'instant. Ton thème gratuit reste valable.",
+    errGrid: "Ce thème a donné trop peu de mots. Essaie un thème plus large.",
+    errShort: "Tape un thème d'au moins 2 lettres.",
+    tryAgain: "Réessayer",
+    close: "Fermer",
+    friendThemeOption: "Mes thèmes (IA)",
+  },
 });

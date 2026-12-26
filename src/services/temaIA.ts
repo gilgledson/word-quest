@@ -9,7 +9,7 @@
 import { create } from "zustand";
 import { isPortal } from "./platform";
 import { today } from "../data/catalog";
-import { lang } from "../i18n";
+import { serverLang } from "../i18n";
 import {
   TEMA_IA_PRICE,
   bancoDe,
@@ -46,7 +46,7 @@ const carregando: Partial<Record<Lang, Promise<TemaEntrada[]>>> = {};
 const arquivosBanco = import.meta.glob<{ default: [string, string][] }>(
   "../game/bancoTema/*.json",
 );
-export function carregarBanco(l: Lang = lang()): Promise<TemaEntrada[]> {
+export function carregarBanco(l: Lang = serverLang()): Promise<TemaEntrada[]> {
   return (carregando[l] ??= (
     arquivosBanco[`../game/bancoTema/${l}.json`]?.() ??
     Promise.resolve({ default: [] })
@@ -152,7 +152,7 @@ export const temaIAAvailable = () =>
 
 /** Temas do idioma em uso (as pistas são do idioma em que o tema foi criado). */
 export const temasDoIdioma = (temas: TemaIA[]) =>
-  temas.filter((t) => t.lang === lang());
+  temas.filter((t) => t.lang === serverLang());
 
 /** A grade de um tema da IA pelo id ("casual-ia-…"), para a partida e para a sala. */
 export const gradeTemaIA = (puzzleId: string | undefined) =>
@@ -276,7 +276,7 @@ export async function criarTema(
   };
   let resposta: TemaResposta;
   try {
-    resposta = await callServer(pedido, lang());
+    resposta = await callServer(pedido, serverLang());
   } catch (e) {
     const erro = erroDe(e);
     if (erro === "limite")
@@ -293,7 +293,7 @@ export async function criarTema(
     nome: resposta.tema || pedido,
     pedido,
     aviso: resposta.aviso,
-    lang: lang(),
+    lang: serverLang(),
     palavras: resposta.palavras,
     ...(Array.isArray(resposta.banco) && {
       banco: resposta.banco.filter((w) => typeof w === "string").slice(0, 400),

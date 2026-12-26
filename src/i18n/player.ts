@@ -1,5 +1,8 @@
 import { num, texts } from ".";
 
+/** Plural francês de "pièce": 0 e 1 são singular. */
+const pieces = (n: number) => (n < 2 ? "pièce" : "pièces");
+
 /** Perfil de outro jogador (tela /jogador/:uid, aberta pelo ranking da liga). */
 export const playerT = texts({
   pt: {
@@ -123,6 +126,48 @@ export const playerT = texts({
     avatar: (name: string) => `Avatar de ${name}`,
     open: (name: string) => `Ver el perfil de ${name}`,
     challenge: "Retar a un duelo",
+    value: (n: number) => num(n),
+  },
+  fr: {
+    addFriendOf: (n: string) => `Ajouter ${n} en ami`,
+    acceptFriendOf: (n: string) => `Accepter la demande d'ami de ${n}`,
+    sentTo: (n: string) => `Demande d'ami envoyée à ${n}`,
+    friendsWith: (n: string) => `${n} et toi êtes amis`,
+    rivalsTitle: "Rivaux de ta ligue",
+    rivalPassed: (n: string) =>
+      `${n} t'a dépassé dans la ligue\u00a0! Un défi\u00a0?`,
+    rivalAhead: (n: string, xp: number) =>
+      `${n} a ${num(xp)} XP d'avance sur toi. Un défi\u00a0?`,
+    rivalLeading: "Tu es en tête du groupe\u00a0! Défends la 1re place.",
+    rivalXp: (xp: number) => `${num(xp)} XP`,
+    otherLang: (name: string, language: string) =>
+      `${name} joue en ${language}. Tu ne peux défier que des joueurs de ta langue.`,
+    addFriend: "Ajouter en ami",
+    requestSent: "Demande envoyée",
+    requestSentNote: (n: string) => `${n} va recevoir une notification.`,
+    acceptFriend: "Accepter l'ami",
+    areFriends: "Vous êtes amis",
+    unfriend: "Retirer des amis",
+    friendError: "Envoi impossible pour l'instant. Réessaie.",
+    friendsTitle: "Tes amis",
+    requestsTitle: "Demandes d'ami",
+    noFriends:
+      "Tu n'as pas encore d'amis dans le jeu. Touche un joueur dans la ligue pour l'ajouter.",
+    challengeShort: "Défier",
+    challengeOf: (n: string) => `Défier ${n} en duel`,
+    title: "Profil du joueur",
+    back: "Retour",
+    weekXp: "XP de la semaine",
+    duelWins: "Duels gagnés",
+    words: "Mots trouvés",
+    levels: "Niveaux de l'Aventure",
+    stats: "Statistiques",
+    loading: "Chargement du profil…",
+    offline: "Pas de connexion. Réessaie dans un moment.",
+    missing: "Ce joueur n'a pas encore mis son profil à jour.",
+    avatar: (name: string) => `Avatar de ${name}`,
+    open: (name: string) => `Voir le profil de ${name}`,
+    challenge: "Défier en duel",
     value: (n: number) => num(n),
   },
 });
@@ -276,5 +321,57 @@ export const giftT = texts({
     ok: "¡Genial!",
     seasonTitle: "Regalo de Navidad de WordQuest",
     seasonNote: "¡Feliz Navidad! Gracias por jugar con nosotros.",
+  },
+  fr: {
+    send: "Envoyer un cadeau",
+    sendOf: (n: string) => `Envoyer un cadeau à ${n}`,
+    title: (n: string) => `Cadeau pour ${n}`,
+    tabsLabel: "Type de cadeau",
+    tabs: {
+      coins: "Pièces",
+      avatar: "Avatars",
+      frame: "Cadres",
+      board: "Plateaux",
+    },
+    coinsName: (n: number) => `${num(n)} ${pieces(n)}`,
+    itemLabel: (name: string, price: number) =>
+      `${name}, ${num(price)} ${pieces(price)}`,
+    theyUse: "Déjà utilisé",
+    messageTitle: "Petit mot",
+    messages: [
+      "Un cadeau pour toi\u00a0!",
+      "Bonne chance dans la ligue\u00a0!",
+      "Merci pour le duel\u00a0!",
+      "Tu es un as des mots\u00a0!",
+    ],
+    sendFor: (price: number) => `Envoyer pour ${num(price)} ${pieces(price)}`,
+    missing: (n: number) => `Il manque ${num(n)} ${pieces(n)}`,
+    pick: "Choisis un cadeau",
+    needPlayGames:
+      "Pour envoyer des cadeaux, connecte-toi avec ton compte Google Play Games.",
+    signIn: "Se connecter à Play Games",
+    appOnly: "Les cadeaux ne s'envoient que depuis l'appli Android.",
+    notOnIos: "L'envoi de cadeaux n'est pas encore disponible sur iPhone.",
+    sent: (n: string) =>
+      `Cadeau envoyé\u00a0! ${n} va recevoir une notification.`,
+    error:
+      "Envoi impossible pour l'instant. Tes pièces n'ont pas été dépensées.",
+    close: "Fermer",
+    receivedTitle: "Cadeaux reçus",
+    verb: "t'a envoyé un cadeau",
+    from: (n: string) => `Cadeau de ${n}`,
+    open: "Ouvrir",
+    openOf: (n: string) => `Ouvrir le cadeau de ${n}`,
+    prizeAvatar: (name: string) => `Avatar ${name}`,
+    prizeFrame: (name: string) => `Cadre ${name}`,
+    prizeBoard: (name: string) => `Plateau ${name}`,
+    converted: (n: number) =>
+      `Tu avais déjà cet objet, il s'est donc transformé en ${num(n)} ${pieces(n)}.`,
+    useNow: "Utiliser",
+    inUse: "Utilisé\u00a0!",
+    giveBack: "Offrir en retour",
+    ok: "Super\u00a0!",
+    seasonTitle: "Cadeau de Noël de WordQuest",
+    seasonNote: "Joyeux Noël\u00a0! Merci de jouer avec nous.",
   },
 });

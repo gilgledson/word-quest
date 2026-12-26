@@ -44,7 +44,7 @@ const option = (name) => {
 const PROJECT = "wordquest-online";
 const DATABASE = "https://wordquest-online-default-rtdb.firebaseio.com";
 const HOST = "https://wordquest-online.web.app/";
-const DICT_LANGS = ["pt", "es", "en"];
+const DICT_LANGS = ["pt", "es", "en", "fr"];
 const read = (file) =>
   JSON.parse(fs.readFileSync(path.join(appData, file), "utf8"));
 /** Nó do banco de cada idioma: o português no `content` de sempre, os outros em `content-<idioma>`. */
@@ -167,7 +167,7 @@ const keepOtherLangs = () =>
   keepLiveParts({
     host: HOST,
     hostingDir: partsRoot,
-    langs: ["pt", "es", "en"].filter((l) => l !== LANG),
+    langs: ["pt", "es", "en", "fr"].filter((l) => l !== LANG),
   });
 const partCount = await writeParts();
 console.log(`✓ ${partCount} partes em content/hosting/${partsDir(LANG)}.`);

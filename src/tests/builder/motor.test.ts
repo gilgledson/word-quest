@@ -32,7 +32,7 @@ describe("configuração e saco", () => {
     (p) => {
       const c = makeConfig(p);
       expect(validateConfig(c)).toEqual([]);
-      for (const lang of ["pt", "es", "en"] as const) {
+      for (const lang of ["pt", "es", "en", "fr"] as const) {
         const comp = composition(lang, c.totalTiles);
         expect(Object.values(comp).reduce((a, b) => a + b, 0)).toBe(
           c.totalTiles,

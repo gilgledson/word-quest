@@ -24,7 +24,7 @@ import {
   towerOpponent,
 } from "../../game/tower";
 import { loadTowerStock, useTowerStock } from "../../data/tower";
-import { lang } from "../../i18n";
+import { contentLang } from "../../i18n";
 import { usePlayer } from "../../stores/player";
 import { gradeTemaIA, temaDaGradeIA } from "../../services/temaIA";
 import { TEMA_IA_PREFIX } from "../../game/temaIA";
@@ -45,7 +45,7 @@ export function useDuelSetup() {
       : undefined;
   const towerSeed = player.tower?.seed ?? 0;
   useEffect(() => {
-    if (towerAt) void loadTowerStock(lang());
+    if (towerAt) void loadTowerStock(contentLang());
   }, [!!towerAt]); // eslint-disable-line react-hooks/exhaustive-deps
   // A torre não tem estrelas nem progresso de fase: no resto da partida conta como o casual.
   const casual = !daily && (!!id?.startsWith("casual-") || !!towerAt);

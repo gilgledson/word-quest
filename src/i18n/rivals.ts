@@ -134,4 +134,50 @@ export const rivalsText = texts({
       aperto: "Apretón de manos",
     },
   },
+  fr: {
+    title: "Rivaux récents",
+    sub: "Tes adversaires en duel\u00a0: défie-les à nouveau ou ajoute-les en amis.",
+    strip: (n: number) => `Rivaux récents (${n})`,
+    stripSub: "Défie à nouveau ceux qui ont joué avec toi",
+    stripLabel: (n: number) =>
+      `Rivaux récents\u00a0: ${n} ${n < 2 ? "joueur" : "joueurs"}`,
+    search: "Chercher par nom",
+    none: "Personne avec ce nom parmi tes rivaux récents.",
+    empty: "Après ton premier duel contre une personne, elle apparaîtra ici.",
+    ago: (n: number, unit: "h" | "d") =>
+      n === 0 && unit === "h"
+        ? "à l'instant"
+        : `il y a ${n} ${unit === "d" ? "j" : "h"}`,
+    score: (w: number, l: number) => `Toi ${w} × ${l}`,
+    scoreLabel: (w: number, l: number, d: number) =>
+      `Tu as gagné ${w} fois, perdu ${l} fois${d ? ` et fait ${d} fois égalité` : ""}`,
+    challenge: "Défier",
+    challengeOf: (n: string) => `Défier ${n}`,
+    addFriend: (n: string) => `Ajouter ${n} aux amis`,
+    friend: "Ami",
+    sent: "Demande envoyée",
+    open: (n: string) => `Ouvrir le profil de ${n}`,
+    friendFail: "Impossible d'envoyer la demande pour l'instant. Réessaie.",
+    chatOpen: "Messages rapides",
+    chatShort: "Chat",
+    chatTitle: "Messages rapides",
+    chatSent: (text: string) => `Toi\u00a0: ${text}`,
+    chatFrom: (n: string, text: string) => `${n}\u00a0: ${text}`,
+    chatWait: "Attends un petit peu avant d'en envoyer un autre.",
+    phrases: {
+      boa: "Joli coup\u00a0!",
+      uau: "Waouh\u00a0! 😮",
+      quase: "Presque\u00a0!",
+      suavez: "À toi ⏳",
+      revanche: "Revanche\u00a0?",
+      valeu: "Merci\u00a0! 🙂",
+    },
+    emojiLabel: {
+      palmas: "Applaudissements",
+      riso: "Rire",
+      surpresa: "Surprise",
+      fogo: "Feu",
+      aperto: "Poignée de main",
+    },
+  },
 });

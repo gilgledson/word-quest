@@ -9,7 +9,7 @@ import { Blocks, Grid3x3 } from "lucide-react";
 import { ONLINE_PRESETS, PRESETS } from "../../game/builder/config";
 import type { PresetId } from "../../game/builder/types";
 import { withMatch } from "../../game/online";
-import { lang } from "../../i18n";
+import { serverLang } from "../../i18n";
 import { BT } from "../../i18n/builder";
 import { inviteBuilderGame } from "../../services/builderOnline";
 import { track } from "../../services/telemetry";
@@ -126,7 +126,7 @@ export function BuilderChallenge({
     setError("");
     try {
       const code = await inviteBuilderGame(
-        lang(),
+        serverLang(),
         preset,
         { name: player.name, avatar: player.avatar, frame: player.frame },
         invite,

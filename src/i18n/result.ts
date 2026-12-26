@@ -111,6 +111,43 @@ export const resultText = texts({
     nextLevelVs: (rival: string) => `Siguiente nivel · vs ${rival}`,
     share: "Compartir",
   },
+  fr: {
+    win: "Tu as gagné\u00a0!",
+    draw: "Égalité\u00a0!",
+    loss: (rival: string) => `${rival} a gagné`,
+    back: "Retour",
+    otherTheme: "Autre thème",
+    rematch: "Revanche",
+    rematchRetry: "Revanche\u00a0: réessayer",
+    rematchReplay: "Revanche\u00a0: rejouer",
+    sheet: "Résultat de la partie",
+    viewBoard: "Voir le plateau",
+    viewResult: (title: string) => `Voir le résultat\u00a0: ${title}`,
+    finalScore: "Score final",
+    pts: "pts",
+    lossCost: (n: number) =>
+      `La défaite a coûté ${n} ${n < 2 ? "pièce" : "pièces"}`,
+    dailyReward: (n: number) =>
+      `Récompense du jour\u00a0: ${n} ${n < 2 ? "pièce" : "pièces"}`,
+    duelReward: (n: number) =>
+      `Récompense du duel\u00a0: ${n} ${n < 2 ? "pièce" : "pièces"}`,
+    coins: (n: number) => (Math.abs(n) < 2 ? "pièce" : "pièces"),
+    achievements: (_n: number): string => "Succès",
+    claimInProfile: ". À récupérer dans le Profil.",
+    newWorld: "Nouveau monde ouvert\u00a0: ",
+    newWorldEnd: "\u00a0!",
+    dailyHint:
+      "Une chance par jour\u00a0: reviens demain pour un nouveau défi.",
+    dailyTomorrow: "Nouveau défi demain\u00a0!",
+    inviteLabel: "Défier un ami en ligne",
+    invite: "Défie un ami\u00a0: ",
+    duelPushTitle: "Maintenant, contre de vrais joueurs\u00a0!",
+    duelPushSub: "Duel en ligne avec des joueurs du monde entier.",
+    duelPushCta: "Duel en ligne",
+    nextLevel: "Niveau suivant",
+    nextLevelVs: (rival: string) => `Niveau suivant · vs ${rival}`,
+    share: "Partager",
+  },
 });
 
 /** Botão de compartilhar e a folha do sistema (`ShareResultButton`, `shareText`). */
@@ -129,6 +166,12 @@ export const shareUiText = texts({
     shareResult: "Compartir resultado",
     copied: "¡Resultado copiado! Solo pégalo en el chat.",
     sendInvite: "Enviar invitación",
+  },
+  fr: {
+    shareResult: "Partager le résultat",
+    copied:
+      "Résultat copié\u00a0! Il suffit de le coller dans la conversation.",
+    sendInvite: "Envoyer l'invitation",
   },
 });
 
@@ -192,6 +235,25 @@ export const sharedText = texts({
     boardLegend: (rival: string) => `Rellenas: mis letras · Vacías: ${rival}`,
     best: (word: string) => `🔥 Mejor palabra: ${word}`,
   },
+  fr: {
+    win: (rival: string) => `⚔️ Victoire contre ${rival}\u00a0!`,
+    draw: (rival: string) => `🤝 Égalité avec ${rival}\u00a0!`,
+    loss: (rival: string) => `😤 Défaite contre ${rival}`,
+    dailyTitle: (day: string, month: string) =>
+      `🏆 WordQuest · Défi du ${day}/${month}`,
+    myLetters: (mine: number, rival: string, theirs: number) =>
+      `🟦 mes lettres\u00a0: ${mine} · 🟥 ${rival}\u00a0: ${theirs}`,
+    score: (p: number, ai: number) => `🎯 Score\u00a0: ${p} × ${ai}`,
+    misses: (n: number) => `❌ ${n} ${n < 2 ? "erreur" : "erreurs"}`,
+    noMisses: "✅ sans erreur",
+    hints: (n: number) => `💡 ${n} ${n < 2 ? "indice" : "indices"}`,
+    noHints: "💡 sans indice",
+    streak: (n: number) => `🔥 ${n} jours de suite`,
+    beatMe: "Tu peux me battre\u00a0?",
+    boardLegend: (rival: string) =>
+      `Pleines\u00a0: mes lettres · Vides\u00a0: ${rival}`,
+    best: (word: string) => `🔥 Meilleur mot\u00a0: ${word}`,
+  },
 });
 
 /** Baú aberto na tela inicial (`ChestReward`). */
@@ -207,5 +269,9 @@ export const chestText = texts({
   es: {
     opened: "¡Cofre abierto!",
     coins: (n: number) => (n === 1 ? "moneda" : "monedas"),
+  },
+  fr: {
+    opened: "Coffre ouvert\u00a0!",
+    coins: (n: number) => (n < 2 ? "pièce" : "pièces"),
   },
 });

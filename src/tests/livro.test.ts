@@ -40,15 +40,19 @@ import { mergeCloud, parseCloud, cloudText } from "../game/cloudSave";
 import ptCatalog from "../data/livro/pt.json";
 import esCatalog from "../data/livro/es.json";
 import enCatalog from "../data/livro/en.json";
+import frCatalog from "../data/livro/fr.json";
 import pt from "../data/levels.json";
 import es from "../data/es/levels.json";
 import en from "../data/en/levels.json";
+import fr from "../data/fr/levels.json";
 import ptVariants from "../data/level-variants.json";
 import esVariants from "../data/es/level-variants.json";
 import enVariants from "../data/en/level-variants.json";
+import frVariants from "../data/fr/level-variants.json";
 import ptTower from "../data/tower.json";
 import esTower from "../data/es/tower.json";
 import enTower from "../data/en/tower.json";
+import frTower from "../data/fr/tower.json";
 
 /** Catálogo pequeno de teste: 2 coleções (a 3ª vazia), raridades variadas. */
 const cat = (lang: "pt" | "es" | "en", words: BookCatalog["words"]) =>
@@ -454,6 +458,7 @@ describe("catálogo gerado", () => {
     ["pt", ptCatalog, pt, ptVariants, ptTower],
     ["es", esCatalog, es, esVariants, esTower],
     ["en", enCatalog, en, enVariants, enTower],
+    ["fr", frCatalog, fr, frVariants, frTower],
   ] as const;
   for (const [lang, c, lv, vars, tw] of cases)
     it(`${lang}: toda resposta elegível está classificada, sem coleção inválida`, () => {
@@ -551,13 +556,13 @@ describe("economia", () => {
     expect(readerLevel(999).title).toBe(6);
     expect(readerLevel(1000).title).toBe(7);
     // Todos os títulos alcançáveis em todos os idiomas.
-    for (const c of [ptCatalog, esCatalog, enCatalog])
+    for (const c of [ptCatalog, esCatalog, enCatalog, frCatalog])
       expect(
         Object.keys((c as unknown as BookCatalog).words).length,
       ).toBeGreaterThanOrEqual(READER_TITLES[7]);
   });
   it("textos dos títulos e coleções existem nos três idiomas", () => {
-    for (const l of ["pt", "en", "es"] as const) {
+    for (const l of ["pt", "en", "es", "fr"] as const) {
       setLang(l);
       expect(bookT.readerTitles).toHaveLength(READER_TITLES.length);
       expect(bookT.rarities).toHaveLength(5);

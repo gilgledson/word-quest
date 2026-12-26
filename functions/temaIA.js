@@ -9,6 +9,7 @@
  */
 import bancoEn from "./bancoTema/en.json" with { type: "json" };
 import bancoEs from "./bancoTema/es.json" with { type: "json" };
+import bancoFr from "./bancoTema/fr.json" with { type: "json" };
 import bancoPt from "./bancoTema/pt.json" with { type: "json" };
 import { novaGrade } from "./gradeTema.js";
 
@@ -26,13 +27,19 @@ export const CACHE_MS = 30 * 24 * 60 * 60 * 1000;
 export const MAX_CLUE = 18;
 export const MAX_TOKEN = 9;
 export const MAX_DICA = 70;
-const LANGS = ["pt", "es", "en"];
-const LANG_NAME = { pt: "português do Brasil", es: "espanhol", en: "inglês" };
+const LANGS = ["pt", "es", "en", "fr"];
+const LANG_NAME = {
+  pt: "português do Brasil",
+  es: "espanhol",
+  en: "inglês",
+  fr: "francês",
+};
 /** Quem joga em cada idioma: os nomes e palavras da lista são os que esse público conhece. */
 const LANG_PUBLICO = {
   pt: "jogadores do Brasil",
   es: "jogadores da América Latina e da Espanha",
   en: "jogadores de língua inglesa",
+  fr: "jogadores da França e de outros países de língua francesa",
 };
 
 /** Palavras que o jogo não usa (evitar.txt e bloqueadas.txt de scripts/data, por idioma). */
@@ -40,6 +47,7 @@ const BLOQUEADAS = {
   pt: "AIA ALIAS ARA ARACARI ARDOSIA ARROIO ATALAIA BALIR BASTIAO CAMAFEU CHICARA DEFERIR ECLAIR EIA GAIO GEO HOMILIA ICE JACU LAMPA LASSO LURA MISSIVA MUTUM OBOLO ODA ORBE PARANA PERGOLA PERU RIBEIRA TEZ TORREAO UFO VENAL VESTAL ADAGA ARMA ARMAS ASSALTO BATALHA BRIGA BRIGAR CANHAO CILADA COMBATE CRUZADA DINAMITE ESPADA EXERCITO EXPLOSAO FACAO FRAGATA GENERAL GRILHAO GUERRA HOSTIL INIMIGO LANCA MARCIAL NOCAUTE PUNHAL QUARTEL SOCO SOLDADO SOLDADOS TENENTE TIRO TIROS TREGUA TROPAS CADEIA CRIME CRIMES LADRAO PRISAO REFEM ROUBAR ROUBO SALTEADOR SEQUESTRO CAIXAO ENTERRO FUNERAL MARTIR MATAR MORRER MORTE PESTE SANGUE CALCINHA NU NUDEZ ALCOOL CERVEJA CHOPE CIGARRO DROGA FUMAR ISQUEIRO LICOR RUM TABACO TRAGO UISQUE VINHO VINHOS DEMONIO DIABO INFERNO OBESO VEADO VEADOS VENIAL PAU OSSADA",
   es: "AZAFATA BICHO BOTANA CAN DONAIRE EA LAR LID SETA UVE XI ARMA BALA BOMBA CUARTEL ESPADA GUERRA PELEAR SOLDADO CARCEL CELDA HURTO LADRON REO ROBAR MATAR MORIR MUERTE SANGRE VAMPIRO VENENO SEXO BODEGA CERVEZA DROGA GIN RON TABACO VINO DIABLO INFIERNO AGUIJON LOCO PECHUGA",
   en: "ADO AR ASP AY BI EF EL EM EN ES HO IRE LEA LO LOON MESA OP SOD TA TERN VIE YEW ATTACK BATTLE BOMB BOUT CHARIOT FIGHT FOE GUN KILL MURDER SOLDIER SWORD VIOLENT WAR WOUND CRIME PRISON ROB STEAL THIEF WARDEN BLOOD CORPSE DEAD DEATH GRAVE HEMLOCK POISON SKULL NUDE SCREW SEX SEXY ALE BEER CIGAR DRUG DRUNK GIN LIQUOR RUM VODKA WINE DEVIL HELL DIE HATE",
+  fr: "DUT PUT SUT LUT EUT EUE BUE LUE LUS DUS TUS NUI HAI LIA NIA OSA OTA RIA FIE NES IFS MU KHI PHI PSI RHO TAU RA EON ERG REG TUF LAI OBI FOC SOC SIS SIC IRE FAT COI DAM FOR NEC QUO LEU OIL OHM WON LUX ARE BYE OFF OUT LET TEE RAB ERE GUE OUED NUEE FOL ARME ARMES ARMEE BOMBE CANON COMBAT DAGUE EPEE FLECHE FUSIL GIFLE GUERRE LANCE OBUS SABRE SOLDAT TUER TUEUR BAGNE BANDIT CRIME ESCROC GEOLE MAFIA OTAGE PRISON RAPT VOLEUR DECES DEFUNT DEUIL MORT MORTE MORTS MOURIR SANG TOMBE TUE AMANT BAISER FESSE FESSES NU NUE NUS NUES NUDITE ORGIE SEIN SEINS SEXE SEXY STRING VIERGE VIOL ALCOOL BIERE BAR CIDRE CIGARE COGNAC DROGUE GIN IVRE OPIUM PIPE RHUM SAOUL TABAC VIN VINS VODKA WHISKY CON CONNE CRETIN DEBILE DIABLE DEMON ENFER IDIOT IDIOTE NAZI RACE SATAN SECTE BAVE CACA CROTTE MORVE PET PIPI PISSE POU POUX PUS ROT URINE VOMI VOMIR ABUS BANDE BATTRE BUTE CAFARD COUP CRANE DARD DRAME FOI LOTO MOULE MUET NAIN NOYER PAF PILULE POUF PROIE QUEUE RAGE RAPE SOURD TIR VIT",
 };
 const bloqueadas = Object.fromEntries(
   Object.entries(BLOQUEADAS).map(([l, s]) => [l, new Set(s.split(" "))]),
@@ -66,6 +74,13 @@ export const slugTema = (texto) =>
 
 /** Plural para singular, palavra por palavra do slug, pela regra do idioma. */
 const singular = (w, lang) => {
+  if (lang === "fr") {
+    if (w.length <= 3) return w;
+    if (w.endsWith("eaux")) return w.slice(0, -1); // oiseaux → oiseau
+    if (w.endsWith("aux")) return w.slice(0, -3) + "al"; // animaux → animal
+    if (w.endsWith("eux") || w.endsWith("oux")) return w; // jeux, heureux, doux
+    return w.endsWith("s") ? w.slice(0, -1) : w; // fruits → fruit
+  }
   if (w.length <= 3 || !w.endsWith("s")) return w;
   if (lang === "en") {
     if (w.endsWith("ies")) return w.slice(0, -3) + "y"; // berries → berry
@@ -104,6 +119,8 @@ export const chavesTema = (texto, lang = "pt") => [
 /** Resposta como vai na grade: sem acento, maiúsculas (o Ñ fica). */
 export const strip = (s) =>
   s
+    .replace(/[œŒ]/g, (c) => (c === "œ" ? "oe" : "OE"))
+    .replace(/[æÆ]/g, (c) => (c === "æ" ? "ae" : "AE"))
     .normalize("NFD")
     .replace(/(?<![nN])\u0303|[\u0300-\u0302\u0304-\u036f]/g, "")
     .normalize("NFC");
@@ -866,7 +883,7 @@ export async function revisarComJev(
  * O banco do idioma (functions/bancoTema, gerado por scripts/gerar-banco-tema.mjs, igual ao do
  * app): palavras de 2 a 4 letras do catálogo do jogo, com pista revisada.
  */
-const BANCO_JSON = { pt: bancoPt, es: bancoEs, en: bancoEn };
+const BANCO_JSON = { pt: bancoPt, es: bancoEs, en: bancoEn, fr: bancoFr };
 const bancos = {};
 export const bancoServidor = (lang) =>
   (bancos[langOf(lang)] ??= BANCO_JSON[langOf(lang)].map(

@@ -50,6 +50,17 @@ const TEXT = {
       "To play turn by turn with people, turn on WordQuest notifications: phone Settings › Apps › WordQuest › Notifications.",
     retry: "I turned them on, try again",
   },
+  fr: {
+    title: "Active les notifications pour jouer au tour par tour",
+    body: "Dans un duel au tour par tour, chacun joue quand il peut. On te prévient quand c'est à toi, pour que la partie ne reste pas bloquée.",
+    allow: "Activer les notifications",
+    bot: "Jouer contre l'ordinateur",
+    back: "Pas maintenant",
+    deniedTitle: "Les notifications sont désactivées",
+    denied:
+      "Pour jouer au tour par tour avec d'autres joueurs, active les notifications de WordQuest\u00a0: Réglages du téléphone › Applis › WordQuest › Notifications.",
+    retry: "C'est activé, réessayer",
+  },
 } as const;
 
 /** Só no servidor de desenvolvimento: `localStorage["wordquest.pushGatePreview"]="1"` mostra a tela no navegador. */

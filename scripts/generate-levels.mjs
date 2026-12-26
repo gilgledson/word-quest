@@ -106,6 +106,18 @@ const WORLD_IDS = {
     "nubes",
     "estrellas",
   ],
+  fr: [
+    "bourg",
+    "foret",
+    "dunes",
+    "royaume",
+    "iles",
+    "sommets",
+    "cratere",
+    "abysses",
+    "nuages",
+    "etoiles",
+  ],
 }[LANG];
 const worldOf = (n) =>
   WORLD_IDS[Math.min(WORLD_IDS.length - 1, Math.floor((n - 1) / 5))];

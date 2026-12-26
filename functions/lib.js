@@ -442,6 +442,78 @@ const TEXTS = {
         : "El desafío de hoy ya empezó. ¿Subimos en el ranking?",
     }),
   },
+  fr: {
+    leaguePassed: (n) => ({
+      title: `${n} t'a dépassé dans la ligue\u00a0!`,
+      body: "Joue une partie pour reprendre ta place.",
+    }),
+    turn: (n) => ({
+      title: "À toi de jouer dans WordQuest\u00a0!",
+      body: `${n} a joué. Joue ton coup (tu as 48\u00a0h).`,
+    }),
+    remind: (n) => ({
+      title: "Ne perds pas la partie\u00a0!",
+      body: `Il te reste moins de 12\u00a0h pour jouer contre ${n}.`,
+    }),
+    finished: (n, r) => ({
+      title:
+        r === "win"
+          ? "Tu as gagné\u00a0!"
+          : r === "draw"
+            ? "Égalité\u00a0!"
+            : "Partie terminée",
+      body:
+        r === "win"
+          ? `Ta partie contre ${n} est terminée\u00a0: tu as gagné\u00a0!`
+          : r === "draw"
+            ? `Ta partie contre ${n} s'est terminée sur une égalité.`
+            : `${n} a gagné la partie. On prend la revanche\u00a0?`,
+    }),
+    timeoutWin: (n) => ({
+      title: "Victoire\u00a0!",
+      body: `${n} n'a pas joué en 48\u00a0h. La victoire est à toi.`,
+    }),
+    timeoutLoss: (n) => ({
+      title: "Partie terminée",
+      body: `Tu n'as pas joué en 48\u00a0h et la victoire revient à ${n}.`,
+    }),
+    joined: (n) => ({
+      title: `${n} a rejoint ton duel\u00a0!`,
+      body: "La partie a commencé. On te prévient quand ce sera ton tour.",
+    }),
+    challenge: (n) => ({
+      title: `${n} te défie en duel\u00a0!`,
+      body: "Touche pour accepter. Le défi dure 48\u00a0h.",
+    }),
+    declined: (n) => ({
+      title: "Défi refusé",
+      body: `${n} n'a pas accepté le duel cette fois.`,
+    }),
+    friendRequest: (n) => ({
+      title: `${n} veut être ton ami sur WordQuest`,
+      body: "Touche pour répondre.",
+    }),
+    friendAccepted: (n) => ({
+      title: `${n} a accepté ta demande d'ami\u00a0!`,
+      body: "Vous pouvez maintenant vous défier depuis le profil.",
+    }),
+    gift: (n) => ({
+      title: `${n} t'a envoyé un cadeau\u00a0! 🎁`,
+      body: "Touche pour l'ouvrir.",
+    }),
+    seasonGift: () => ({
+      title: "Un cadeau de Noël pour toi\u00a0! 🎄",
+      body: "Reçois le cadre Couronne de Noël. Touche pour l'ouvrir.",
+    }),
+    dailyRank: (_, r) => ({
+      title: r.coins
+        ? `Tu as fini ${r.rank === 1 ? "1er" : `${r.rank}e`} au défi d'hier\u00a0! 🏆`
+        : `Tu as fini ${r.rank === 1 ? "1er" : `${r.rank}e`} sur ${r.size} au défi d'hier`,
+      body: r.coins
+        ? `+${r.coins} pièces t'attendent. Le défi du jour a commencé\u00a0!`
+        : "Le défi du jour a commencé. On grimpe au classement\u00a0?",
+    }),
+  },
 };
 /** Título e texto do aviso no idioma do aparelho (o gravado com o token). */
 /**
@@ -452,6 +524,10 @@ const NOTICE_IMAGES = {
   joined: "https://wordquest-online.web.app/art/push/duelo-entrou-v1.jpg",
 };
 export const imageFor = (kind) => NOTICE_IMAGES[kind];
+
+/** Idioma do aviso (o gravado com o token do aparelho); um desconhecido vira português. */
+export const PUSH_LANGS = ["pt", "en", "es", "fr"];
+export const pushLangOf = (lang) => (PUSH_LANGS.includes(lang) ? lang : "pt");
 
 /**
  * Parte do iPhone de um aviso: com som, e um aviso novo da mesma partida (ou do mesmo aviso geral)
@@ -466,7 +542,7 @@ export const apnsFor = (code) => ({
 });
 
 export function messageFor(notice, lang) {
-  const t = TEXTS[lang === "en" || lang === "es" ? lang : "pt"];
+  const t = TEXTS[pushLangOf(lang)];
   return t[notice.kind](notice.rival, notice.result);
 }
 
@@ -476,13 +552,13 @@ const shortText = (v, max) =>
   typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined;
 
 /**
- * O aviso para todos gravado em `broadcasts/<id>`. Com `title` e `body` por idioma ({ pt, es, en })
+ * O aviso para todos gravado em `broadcasts/<id>`. Com `title` e `body` por idioma ({ pt, es, en, fr })
  * é um aviso livre (ex.: "último dia da liga"); sem eles, é o presente do jogo (texto fixo). No aviso
  * livre, idioma sem texto não recebe nada (`null`: ex.: madrugada na Índia); rota fora da lista volta
  * para a tela inicial.
  */
 export function broadcastMessage(value, lang) {
-  const l = lang === "en" || lang === "es" ? lang : "pt";
+  const l = pushLangOf(lang);
   const v = value && typeof value === "object" ? value : {};
   const pick = (field, max) =>
     v[field] && typeof v[field] === "object"

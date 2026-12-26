@@ -17,7 +17,7 @@ import { shortName } from "../game/opponents";
 import { OPPONENT_LEVELS } from "../game/opponent";
 import { usePlayer } from "../stores/player";
 import { track } from "../services/telemetry";
-import { lang } from "../i18n";
+import { contentLang } from "../i18n";
 import { towerT as t } from "../i18n/tower";
 import "../app/styles/tower.css";
 
@@ -71,7 +71,7 @@ export function Tower() {
   const { player, update } = usePlayer();
   const navigate = useNavigate();
   const stock = useTowerStock((s) => s.stock);
-  useEffect(() => void loadTowerStock(lang()), []);
+  useEffect(() => void loadTowerStock(contentLang()), []);
   const currentRef = useRef<HTMLLIElement>(null);
   const unlocked = towerUnlocked(player, levels.at(-1)?.id);
   const tower = player.tower;

@@ -1,0 +1,10 @@
+{
+  "animaux": { "nome": "Animaux", "art": "/art/temas/animais.webp" },
+  "nourriture": { "nome": "Cuisine", "art": "/art/temas/comida.webp" },
+  "paysages": { "nome": "Nature", "art": "/art/temas/natureza.webp" },
+  "maison": { "nome": "Maison et objets", "art": "/art/temas/casa.webp" },
+  "loisirs": { "nome": "Sports", "art": "/art/temas/esportes.webp" },
+  "metiers": { "nome": "Métiers", "art": "/art/temas/profissoes.webp" },
+  "corps": { "nome": "Corps humain", "art": "/art/temas/corpo.webp" },
+  "ecole": { "nome": "École et jeux", "art": "/art/temas/escola.webp" }
+}

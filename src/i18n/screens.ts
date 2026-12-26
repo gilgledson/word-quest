@@ -93,6 +93,36 @@ export const shellT = texts({
     errorRetry: "Intentar de nuevo",
     errorHome: "Volver al inicio",
   },
+  fr: {
+    logoAlt: "WordQuest — Le Voyage des Mots",
+    walletShop: (coins: number) =>
+      `${coins} ${coins < 2 ? "pièce" : "pièces"}\u00a0: ouvrir la boutique`,
+    walletPacks: (coins: number) =>
+      `${coins} ${coins < 2 ? "pièce" : "pièces"}\u00a0: en acheter`,
+    musicOff: "Couper la musique",
+    musicOn: "Activer la musique",
+    backToMenu: "Retour au menu principal",
+    settings: "Réglages",
+    footer1: "Un mot. Un nouveau chemin.",
+    footer2: "Fait pour explorer, à ton rythme.",
+    mainNav: "Navigation principale",
+    navAdventure: "Aventure",
+    navCasual: "Détente",
+    navDaily: "Défi",
+    navShop: "Boutique",
+    navProfile: "Profil",
+    toClaim: (n: number) => `${n} succès à récupérer`,
+    openingLevel: "Ouverture du niveau…",
+    openingDuel: "Ouverture du duel…",
+    preparing: "Préparation de ton aventure…",
+    splash: "Ouverture de WordQuest, un jeu de Lunara Games",
+    scenery:
+      "Village de fantasy aux maisons à toit orangé, avec un pont de pierre, un ruisseau et des montagnes",
+    errorTitle: "Oups, un problème est survenu",
+    errorText: "Ta progression est enregistrée sur cet appareil. Réessaie.",
+    errorRetry: "Réessayer",
+    errorHome: "Retour à l'accueil",
+  },
 });
 
 /** Aviso de privacidade do portal CrazyGames (components/PrivacyNotice). */
@@ -111,6 +141,11 @@ export const privacyNoticeT = texts({
     label: "Privacidad",
     text: "Guardamos tu progreso y medimos el uso del juego. Más información en la",
     link: "Política de Privacidad",
+  },
+  fr: {
+    label: "Confidentialité",
+    text: "Nous enregistrons ta progression et mesurons l'utilisation du jeu. Plus d'infos dans la",
+    link: "Politique de confidentialité",
   },
 });
 
@@ -144,6 +179,16 @@ export const webBarT = texts({
     iosText:
       "Toca Compartir y luego “Agregar a inicio” para no perder tu progreso.",
     close: "Cerrar aviso",
+  },
+  fr: {
+    label: "WordQuest sur ton téléphone",
+    androidTitle: "Télécharge l'appli gratuite",
+    androidText:
+      "Ta progression enregistrée et des invitations qui s'ouvrent directement dans le jeu.",
+    iosTitle: "Garde le jeu sur ton écran d'accueil",
+    iosText:
+      "Touche Partager, puis «\u00a0Sur l'écran d'accueil\u00a0» pour ne pas perdre ta progression.",
+    close: "Fermer",
   },
 });
 
@@ -282,6 +327,52 @@ export const homeT = texts({
     shopOpen: "Abrir tienda",
     shopLabel: "Tienda: novedades y objetos. Abrir tienda",
   },
+  fr: {
+    titleStart: "Ton aventure commence\u00a0!",
+    titleGoing: "Ton aventure continue\u00a0!",
+    reviewMap: "Rejouer",
+    resumeMatch: "Reprendre la partie",
+    playFirst: "Jouer le premier niveau",
+    firstHomeText: "Lis les définitions et forme des mots.",
+    continueAdventure: "Continuer l'aventure",
+    seeMap: (world: string) => `Jouer\u00a0: ${world}`,
+    worldPill: (n: string) => `MONDE ${n}`,
+    stepOf: (i: number, n: number) => `Niveau ${i} sur ${n}`,
+    adventureDone: "Aventure terminée\u00a0!",
+    worldDone: "Monde terminé\u00a0!",
+    trail: "Niveaux du monde",
+    stepDone: "terminé",
+    stepCurrent: "le prochain",
+    stepPending: "pas encore",
+    step: (i: number, state: string) => `Niveau ${i}\u00a0: ${state}`,
+    adventureTotal: (wins: number, total: number) =>
+      `Aventure\u00a0: ${wins}/${total} niveaux`,
+    chestsReady: (n: number) => `${n} coffres prêts\u00a0!`,
+    chestReady: "Coffre prêt\u00a0! Touche-le",
+    chestIn: (n: number) => `Coffre dans ${n} ${n < 2 ? "mot" : "mots"}`,
+    openChest: (coins: number) =>
+      `Ouvrir le coffre\u00a0: ${coins} ${coins < 2 ? "pièce" : "pièces"}`,
+    chestClosed: "Coffre fermé\u00a0: trouve d'autres mots pour l'ouvrir",
+    chestOpened: "Coffre ouvert",
+    continue: "Continuer",
+    duelTitle: "Duel en ligne",
+    duelBadge: "En ligne",
+    duelSub: "Trouve un adversaire et joue tout de suite",
+    duelPlay: "Jouer maintenant",
+    duelPlayLabel:
+      "Duel en ligne\u00a0: jouer maintenant (chercher un adversaire)",
+    duelInvite: "Inviter un ami",
+    videoTitle: "Gagne des pièces gratuites",
+    videoSub: "Regarde une vidéo",
+    videoWatch: "Regarder",
+    videoEarned: (coins: number) =>
+      `+${coins} ${coins < 2 ? "pièce" : "pièces"}\u00a0!`,
+    videoFab: (coins: number) => `+${coins}`,
+    shopTitle: "Boutique",
+    shopSub: "Objets, avatars et cadres",
+    shopOpen: "Ouvrir la boutique",
+    shopLabel: "Boutique\u00a0: nouveautés et objets. Ouvrir la boutique",
+  },
 });
 
 /** Janela da recompensa diária e convite para o lembrete. */
@@ -346,6 +437,32 @@ export const dailyRewardT = texts({
     reminderYes: "Sí, avísame",
     reminderNo: "Ahora no",
   },
+  fr: {
+    title: "Récompense du jour",
+    sub: "Reviens chaque jour et gagne plus de pièces",
+    dayLabel: (day: number, coins: number, state: "got" | "today" | "locked") =>
+      `Jour ${day}\u00a0: ${coins} ${coins < 2 ? "pièce" : "pièces"}${
+        state === "got"
+          ? ", déjà récupérée"
+          : state === "today"
+            ? ", aujourd'hui"
+            : ""
+      }`,
+    day: (day: number) => `Jour ${day}`,
+    claim: (coins: number) =>
+      `Récupérer +${coins} ${coins < 2 ? "pièce" : "pièces"}`,
+    tomorrow: (coins: number) =>
+      `Demain\u00a0: +${coins} ${coins < 2 ? "pièce" : "pièces"}`,
+    reminderLabel: "Rappel quotidien",
+    reminderTitle: "Tu veux un rappel\u00a0?",
+    reminderText:
+      "On te prévient une fois par jour, en fin d'après-midi, quand le défi du jour arrive et que ta récompense est prête.",
+    nudgeTitle: "Reviens demain\u00a0!",
+    nudgeText: (coins: number) =>
+      `Demain, il y a +${coins} pièces et un nouveau Défi du jour. On te prévient à 18\u00a0h\u00a030\u00a0?`,
+    reminderYes: "Oui, préviens-moi",
+    reminderNo: "Pas maintenant",
+  },
 });
 
 /** Mapa de um mundo (campanha). */
@@ -409,6 +526,26 @@ export const campaignT = texts({
     locked: "Bloqueado",
     playLevel: (n: number) => `Jugar nivel ${n}`,
     close: "Cerrar",
+  },
+  fr: {
+    enter: "Entrer",
+    newWorlds: "Nouveaux mondes",
+    remaining: (n: number, stars: number, max: number) =>
+      `Encore ${n} ${n < 2 ? "niveau" : "niveaux"} · ★ ${stars}/${max}`,
+    soon: "Bientôt",
+    level: (
+      n: number,
+      boss: string | undefined,
+      stars: number,
+      unlocked: boolean,
+    ) =>
+      `Niveau ${n}${boss !== undefined ? `, boss ${boss}` : ""}${stars ? `, ${stars} ${stars < 2 ? "étoile" : "étoiles"}` : unlocked ? ", disponible" : ", verrouillé"}`,
+    bossTag: (name: string | undefined) => `Boss\u00a0: ${name}`,
+    here: "Tu es ici",
+    boss: "Boss",
+    locked: "Verrouillé",
+    playLevel: (n: number) => `Jouer le niveau ${n}`,
+    close: "Fermer",
   },
 });
 
@@ -492,6 +629,32 @@ export const casualT = texts({
     randomHintPlain: "Tu rival se elige al azar al empezar.",
     start: "Empezar partida",
   },
+  fr: {
+    eyebrow: "MODE DÉTENTE",
+    title: "Choisis un thème",
+    sub: "Un duel rapide sur une grille de mots croisés pleine de mots du thème.",
+    themes: "Thèmes",
+    won: (done: number, total: number) =>
+      `${done} sur ${total} grilles gagnées`,
+    progress: (theme: string) => `Progression\u00a0: ${theme}`,
+    playTheme: (theme: string) => `Jouer le thème ${theme}`,
+    play: "Jouer",
+    playFriend: "Jouer avec un ami",
+    setupTitle: "Préparer la partie",
+    you: "Toi",
+    random: "Au hasard",
+    theme: "Thème\u00a0:",
+    surprise: "Surprise",
+    change: "changer",
+    rival: "Adversaire",
+    randomLabel: "Au hasard\u00a0: n'importe quel adversaire",
+    any: "Peu importe",
+    against: (name: string) => `Partie contre ${name}, sans mise.`,
+    randomHint: "L'adversaire est tiré au sort au début. Sans mise.",
+    againstPlain: (name: string) => `Partie contre ${name}.`,
+    randomHintPlain: "L'adversaire est tiré au sort au début.",
+    start: "Lancer la partie",
+  },
 });
 
 /** Desafio do dia: calendário e sequência. */
@@ -555,6 +718,26 @@ export const dailyT = texts({
     dayMissed: "no ganado",
     revisit: "Volver a ver el desafío",
     playToday: "Jugar el desafío de hoy",
+  },
+  fr: {
+    eyebrow: "UN PETIT RITUEL DE DÉCOUVERTES",
+    title: "Défi du jour",
+    sub: "Reviens chaque jour pour un nouveau chemin.",
+    streak: (n: number) => `${n} ${n < 2 ? "jour" : "jours"} de suite`,
+    completed: (n: number) =>
+      `${n} ${n < 2 ? "défi terminé" : "défis terminés"}`,
+    wonToday: "Gagné aujourd'hui ✓",
+    prize: (coins: number) => `+${coins} si tu gagnes`,
+    weekdays: ["DIM", "LUN", "MAR", "MER", "JEU", "VEN", "SAM"],
+    prevWeek: "Semaine précédente",
+    nextWeek: "Semaine suivante",
+    day: (n: number, state: string) => `Jour ${n}\u00a0: ${state}`,
+    dayDone: "terminé",
+    dayToday: "disponible aujourd'hui",
+    dayFuture: "pas encore disponible",
+    dayMissed: "non gagné",
+    revisit: "Revoir le défi",
+    playToday: "Jouer le défi du jour",
   },
 });
 
@@ -760,6 +943,72 @@ export const profileT = texts({
     prizeLabel: (coins: number) => `Premio: ${coins} monedas`,
     coins: (coins: number) => `${coins} ${plural(coins, "moneda", "monedas")}`,
   },
+  fr: {
+    you: "Toi",
+    editAvatar: "Modifier l'avatar et le nom",
+    eyebrow: "TON PROFIL",
+    defaultName: "Explorateur",
+    summary: (done: number, total: number, stars: number, coins: number) =>
+      `${done} sur ${total} niveaux · ${stars} ${stars < 2 ? "étoile" : "étoiles"} · ${coins} ${coins < 2 ? "pièce" : "pièces"}`,
+    tabs: {
+      resumo: "Résumé",
+      conquistas: "Succès",
+      rivais: "Rivaux",
+      ajustes: "Réglages",
+      amigos: "Amis",
+    },
+    tabList: "Sections du profil",
+    ready: (n: number) => `${n} ${n < 2 ? "prêt" : "prêts"}`,
+    tabPanel: (label: string) => `Onglet ${label}`,
+    editTitle: "Modifier le profil",
+    yourAvatar: "Ton avatar",
+    avatars: "Avatars",
+    nameLabel: "Nom de l'explorateur",
+    done: "Terminer",
+    rivals: "Rivaux",
+    bossPrefix: "Boss · ",
+    settings: "Réglages",
+    sound: "Effets sonores",
+    music: "Musique",
+    vibration: "Vibration",
+    animations: "Animations",
+    assistAuto: "Assistant de jeu",
+    assistAutoHint:
+      "Suggère des coups quand tu restes sans jouer, dans les 10 premiers niveaux.",
+    assistMotion: "Animations d'aide",
+    assistMotionHint: "Afficher les mains et les repères animés.",
+    contrast: "Contraste élevé sur la grille",
+    reminder: "Rappel quotidien (18\u00a0h\u00a030)",
+    timer: "Chrono du tour (25\u00a0s)",
+    testSound: "Tester le son",
+    replayTutorial: "Revoir le tutoriel",
+    tutorialOn: "Tutoriel activé",
+    rate: "Noter le jeu",
+    credits: "Crédits et licences",
+    language: "Langue / Language",
+    progress: "Ta progression",
+    adventure: "Aventure",
+    levels: "Niveaux",
+    stars: "Étoiles",
+    dailies: "Défis du jour",
+    duels: "Duels",
+    wins: "Victoires",
+    draws: "Égalités",
+    losses: "Défaites",
+    claimed: (n: number, total: number) =>
+      `${n}/${total} ${n < 2 ? "récupéré" : "récupérés"}`,
+    claimAllLabel: (coins: number, n: number) =>
+      `Tout récupérer\u00a0: ${coins} pièces pour ${n} succès`,
+    claimAll: "Tout récupérer",
+    achievements: "Succès",
+    achievementProgress: (title: string) => `Progression de ${title}`,
+    claimedOne: "Récupéré ✓",
+    claimLabel: (coins: number, title: string) =>
+      `Récupérer ${coins} pièces pour ${title}`,
+    claim: "Récupérer",
+    prizeLabel: (coins: number) => `Récompense\u00a0: ${coins} pièces`,
+    coins: (coins: number) => `${coins} ${coins < 2 ? "pièce" : "pièces"}`,
+  },
 });
 
 /** Cartão e aviso do Google Play Games. */
@@ -810,6 +1059,22 @@ export const playGamesT = texts({
     signInText:
       "Inicia sesión con Google Play Games para guardar tu progreso en tu cuenta y aparecer en la clasificación.",
     signIn: "Iniciar sesión",
+  },
+  fr: {
+    saveDescription: (won: number, total: number) =>
+      `${won} sur ${total} niveaux`,
+    toast: "Connecté à Google Play Games",
+    toastAs: (name: string) => ` en tant que ${name}`,
+    connected: "Connecté",
+    as: " en tant que ",
+    savedInAccount: "Ta progression est enregistrée sur ton compte Google.",
+    achievements: "Succès",
+    leaderboard: "Classement",
+    signedOut: (name: string) =>
+      `Tu t'es déconnecté du compte ${name}. Reconnecte-toi pour enregistrer ta progression sur ton compte.`,
+    signInText:
+      "Connecte-toi avec Google Play Games pour enregistrer ta progression sur ton compte et apparaître au classement.",
+    signIn: "Connexion",
   },
 });
 
@@ -862,6 +1127,24 @@ export const shopT = texts({
     tipItems: "Objetos",
     tipAfter: " para usarlos.",
   },
+  fr: {
+    bought: (item: string) =>
+      `${item} acheté\u00a0! En partie, touche Objets pour l'utiliser.`,
+    title: "Boutique",
+    balance: "Ton solde",
+    coins: "pièces",
+    forSale: "Objets en vente",
+    usesPerBuy: (n: number) =>
+      `+${n} ${n < 2 ? "utilisation" : "utilisations"} par achat`,
+    youHave: (n: number) =>
+      `Tu as\u00a0: ${n} ${n < 2 ? "utilisation" : "utilisations"}`,
+    buyLabel: (item: string, price: number) =>
+      `Acheter ${item} pour ${price} pièces`,
+    buy: "Acheter",
+    tipBefore: "En partie, touche ",
+    tipItems: "Objets",
+    tipAfter: " pour les utiliser\u00a0!",
+  },
 });
 
 /** Baú da sorte (aba Itens da loja; game/luckyChest). */
@@ -907,6 +1190,20 @@ export const luckyT = texts({
     use: "Usar ahora",
     keep: "Continuar",
     using: (name: string) => `Ahora usas ${name}.`,
+  },
+  fr: {
+    name: "Coffre de la chance",
+    text: "Un avatar, un cadre ou un plateau que tu n'as pas encore.",
+    left: (n: number) => `${n} ${n < 2 ? "lot possible" : "lots possibles"}`,
+    allOwned: "Tu as déjà tous les cosmétiques\u00a0!",
+    open: "Ouvrir",
+    openLabel: (price: number) =>
+      `Ouvrir le Coffre de la chance pour ${price} pièces`,
+    title: "Tu as gagné\u00a0!",
+    kind: { avatar: "Avatar", frame: "Cadre", board: "Plateau" },
+    use: "Utiliser",
+    keep: "Continuer",
+    using: (name: string) => `Tu utilises maintenant ${name}.`,
   },
 });
 
@@ -989,6 +1286,32 @@ export const coinPacksT = texts({
       "Pago recibido, pero aún sin confirmar. Las monedas llegan la próxima vez que abras el juego.",
     resumed: (n: number) =>
       `¡Llegaron +${n.toLocaleString("es")} monedas de una compra anterior!`,
+  },
+  fr: {
+    open: "Acheter des pièces",
+    title: "Packs de pièces",
+    coins: (n: number) => `${n.toLocaleString("fr-FR")} pièces`,
+    tagOffer: "Offre de départ",
+    tagOfferNote: "Une seule fois",
+    tagPopular: "Le plus vendu",
+    tagValue: "Meilleure offre",
+    buyLabel: (coins: number, price: string) =>
+      `Acheter ${coins.toLocaleString("fr-FR")} pièces pour ${price}`,
+    paidBy: "Paiement sécurisé par Google Play.",
+    toShop: "Voir la boutique",
+    offerHide: "Masquer l'offre pour aujourd'hui",
+    endsIn: (time: string) => `Se termine dans ${time}`,
+    regular: (price: string) => `Prix normal\u00a0: ${price}`,
+    off: (n: number) => `-${n}%`,
+    ok: "Continuer",
+    done: (n: number) =>
+      `+${n.toLocaleString("fr-FR")} pièces\u00a0! Merci de soutenir WordQuest.`,
+    already: "Cet achat avait déjà été livré.",
+    failed: "L'achat n'a pas pu aboutir. Rien n'a été débité.",
+    unverified:
+      "Paiement reçu, mais pas encore vérifié. Les pièces arriveront la prochaine fois que tu ouvriras le jeu.",
+    resumed: (n: number) =>
+      `+${n.toLocaleString("fr-FR")} pièces d'un achat précédent sont arrivées\u00a0!`,
   },
 });
 
@@ -1240,6 +1563,89 @@ export const framesT = texts({
     boardDefault: "Usar el tablero predeterminado",
     boardDefaultSet: "Volvió el tablero predeterminado.",
   },
+  fr: {
+    tabItems: "Objets",
+    tabAvatars: "Avatars",
+    tabFrames: "Cadres",
+    filterLabel: "Filtrer",
+    allFrames: "Tous",
+    tabsLabel: "Sections de la boutique",
+    previewTitle: "Aperçu en duel",
+    previewHint:
+      "Regarde ton avatar et ton cadre tels qu'ils apparaissent en partie\u00a0!",
+    listTitle: "Cadres de profil",
+    names: {
+      bronze: "Bronze simple",
+      prata: "Argent étoilé",
+      floresta: "Feuilles de la Forêt",
+      deserto: "Sable du Désert",
+      ilhas: "Mer des Îles",
+      ouro: "Or et lauriers",
+      coroa: "Couronne du Royaume",
+      lendaria: "Légendaire",
+      ferro: "Fer forgé",
+      cacador: "Chasseur",
+      runica: "Pierre runique",
+      tempestade: "Tempête",
+      lava: "Lave du volcan",
+      fogo: "Anneau de feu",
+      dragao: "Écailles de dragon",
+      cavaleiro: "Acier du chevalier",
+      "natal-guirlanda": "Couronne de Noël",
+      "natal-bengala": "Sucre d'orge",
+      "natal-flocos": "Flocons de neige",
+      "natal-luzinhas": "Guirlande lumineuse",
+      "natal-presente": "Cadeau",
+      "natal-pinheiro": "Sapin étoilé",
+    } as Record<string, string>,
+    christmas: "Noël",
+    christmasNote: "Édition de Noël\u00a0: en vente jusqu'au 6 janvier.",
+    classic: "Classiques",
+    rustic: "Rustiques",
+    buy: "Acheter",
+    use: "Utiliser",
+    inUse: "Utilisé",
+    remove: "Retirer le cadre",
+    missing: (n: number) => `Il manque ${n}`,
+    buyLabel: (name: string, price: number) =>
+      `Acheter le cadre ${name} pour ${price} pièces`,
+    useLabel: (name: string) => `Utiliser le cadre ${name}`,
+    bought: (name: string) => `Cadre ${name} acheté et utilisé\u00a0!`,
+    using: (name: string) => `Tu utilises maintenant le cadre ${name}.`,
+    removed: "Cadre retiré.",
+    you: "Toi",
+    avatarsTitle: "Avatars premium",
+    avatarBuyLabel: (name: string, price: number) =>
+      `Acheter l'avatar ${name} pour ${price} pièces`,
+    avatarUseLabel: (name: string) => `Utiliser l'avatar ${name}`,
+    avatarBought: (name: string) => `Avatar ${name} acheté et utilisé\u00a0!`,
+    avatarUsing: (name: string) => `Tu es maintenant ${name}.`,
+    tabBoards: "Plateaux",
+    boardsTitle: "Plateaux",
+    boardPreviewTitle: "Aperçu du plateau",
+    boardsHint: "Nouveau cadre, nouvelles couleurs et nouveau décor en partie.",
+    boardNames: {
+      vila: "Village",
+      floresta: "Forêt",
+      deserto: "Désert",
+      reino: "Royaume",
+      ilhas: "Îles",
+      montanhas: "Montagnes",
+      vulcao: "Volcan",
+      oceano: "Océan",
+      nuvens: "Nuages",
+      estrelas: "Étoiles",
+    },
+    boardPreview: (name: string) => `Aperçu du plateau ${name}`,
+    boardDefaultPreview: "Aperçu du plateau par défaut",
+    boardBuyLabel: (name: string, price: number) =>
+      `Acheter le plateau ${name} pour ${price} pièces`,
+    boardUseLabel: (name: string) => `Utiliser le plateau ${name}`,
+    boardBought: (name: string) => `Plateau ${name} acheté et utilisé\u00a0!`,
+    boardUsing: (name: string) => `Tu joues maintenant sur le plateau ${name}.`,
+    boardDefault: "Utiliser le plateau par défaut",
+    boardDefaultSet: "Plateau par défaut rétabli.",
+  },
 });
 
 /** Créditos e licenças. */
@@ -1315,6 +1721,29 @@ export const creditsT = texts({
       "Nunito, de Vernon Adams y colaboradores, bajo la SIL Open Font License 1.1 (distribuida por Fontsource).",
     software: "Software libre",
   },
+  fr: {
+    eyebrow: "QUI A AIDÉ À CRÉER CE JEU",
+    title: "Crédits et licences",
+    deck: "Crédits",
+    back: "Retour au profil",
+    studio: "Studio",
+    studioText: "WordQuest est un jeu de Lunara Games.",
+    vocabulary: "Vocabulaire",
+    vocabBefore: "Les mots sont vérifiés avec le ",
+    vocabName: "dictionnaire orthographique français de Grammalecte",
+    vocabAfter:
+      " (Olivier R. et contributeurs, grammalecte.net\u00a0; Mozilla Public License 2.0\u00a0; source\u00a0: github.com/LibreOffice/dictionaries). Les définitions ont été écrites pour le jeu. Le Bâtisseur de Mots utilise aussi VERO (portugais\u00a0; LGPLv3/MPL\u00a0; © 2006–2013 Raimundo Santos Moura), le RLA-ES de Santiago Bosio et ses contributeurs (espagnol\u00a0; GPLv3, LGPLv3 ou MPL 1.1) et ENABLE (anglais\u00a0; domaine public), distribués sous forme de fichiers de données séparés.",
+    music: "Musique",
+    musicText:
+      "«\u00a0Where the River Bends\u00a0»\u00a0: morceau généré par intelligence artificielle (le fichier contient des identifiants de contenu C2PA de Google).",
+    art: "Illustrations",
+    artText:
+      "Les décors, cartes, personnages, icônes et le logo ont été créés avec des outils d'intelligence artificielle (Leonardo.ai, ChatGPT et un générateur d'images intégré), puis ajustés pour le jeu.",
+    font: "Police",
+    fontText:
+      "Nunito, de Vernon Adams et ses contributeurs, sous licence SIL Open Font License 1.1 (distribuée par Fontsource).",
+    software: "Logiciels libres",
+  },
 });
 
 /** Vídeo premiado (opcional): loja, atalho de quem não tem moedas e fim do duelo. */
@@ -1378,6 +1807,26 @@ export const rewardedT = texts({
     simDone: "¡Recompensa asegurada! Ya puedes cerrarlo.",
     simClose: "Cerrar video",
   },
+  fr: {
+    cardTitle: "Pièces gratuites",
+    cardShort: "Plus de pièces\u00a0?",
+    cardLeft: (left: number) =>
+      `Vidéo courte · ${left < 2 ? `reste ${left} aujourd'hui` : `restent ${left} aujourd'hui`}`,
+    watch: (coins: number) => `Voir la vidéo\u00a0: +${coins} pièces`,
+    doubleTitle: "Doubler avec une vidéo",
+    doubleTotal: (total: number) => `Gagne ${total} pièces`,
+    doubleLabel: (coins: number) =>
+      `Regarder une vidéo pour doubler tes pièces\u00a0: ${coins} de plus`,
+    loading: "Ouverture de la vidéo…",
+    coming: "Chargement de la vidéo…",
+    earned: (coins: number) => `+${coins} pièces\u00a0! Merci d'avoir regardé.`,
+    closedEarly: "Regarde jusqu'au bout pour gagner les pièces.",
+    failed: "La vidéo ne s'est pas ouverte. Réessaie plus tard.",
+    simTitle: "Vidéo de test (simulée)",
+    simWait: (s: number) => `La récompense arrive dans ${s} s…`,
+    simDone: "Récompense acquise\u00a0! Tu peux fermer.",
+    simClose: "Fermer la vidéo",
+  },
 });
 
 const enOrdinal = (n: number) => {
@@ -1387,6 +1836,7 @@ const enOrdinal = (n: number) => {
       : (["th", "st", "nd", "rd"][n % 10] ?? "th");
   return `${n}${s}`;
 };
+const frOrdinal = (n: number) => `${n}${n === 1 ? "er" : "e"}`;
 /** Tempo que falta: "3d 14h", "5h 20min" ou "12min". */
 const left = (ms: number, d: string) => {
   const min = Math.max(1, Math.floor(ms / 60_000));
@@ -1565,6 +2015,64 @@ export const leagueT = texts({
     coins: (n: number) => `+${n} monedas`,
     continue: "Continuar",
   },
+  fr: {
+    title: "Ligues hebdomadaires",
+    tiers: {
+      bronze: "Bronze",
+      prata: "Argent",
+      ouro: "Or",
+      cristal: "Cristal",
+      diamante: "Diamant",
+    },
+    tiersLabel: "Ligues, de la plus basse à la plus haute",
+    current: "Ta ligue",
+    league: (tier: string) => `Ligue ${tier}`,
+    topRise: (n: number, next: string) =>
+      n === 1
+        ? `Le 1er monte en Ligue ${next}`
+        : `Les ${n} premiers montent en Ligue ${next}`,
+    topLeague: "Tu es dans la plus haute ligue. Vise le podium\u00a0!",
+    endsIn: (ms: number) => `Fin dans ${left(ms, "j")}`,
+    endsShort: (ms: number) => `Fin dans ${left(ms, "j").split(" ")[0]}`,
+    leftShort: (ms: number) => left(ms, "j").split(" ")[0],
+    rank: "Rang",
+    player: "Joueur",
+    xp: "XP de la semaine",
+    xpValue: (n: number) => `${n.toLocaleString("fr-FR")} XP`,
+    weekXp: (n: number) =>
+      `Ton XP cette semaine\u00a0: ${n.toLocaleString("fr-FR")} XP`,
+    you: "Toi",
+    groupLabel: "Classement de ton groupe",
+    promo: "Zone de promotion",
+    demo: "Zone de relégation",
+    joinHint: "Joue une partie pour entrer dans la ligue de cette semaine.",
+    howXp: "Mots, étoiles et duels rapportent de l'XP",
+    offline:
+      "Pas de connexion à la ligue pour l'instant. Ton XP est gardé et comptera au retour d'internet.",
+    loading: "Chargement de la ligue…",
+    place: (n: number) => `Tu es ${frOrdinal(n)}`,
+    seeLeague: "Voir la ligue",
+    boostBuyLabel: (price: number) =>
+      `Acheter le double d'XP pendant 1 heure\u00a0: ${price} pièces`,
+    boostShort: (min: number) => `2× ${min}min`,
+    boostNeed: (n: number) =>
+      n < 2 ? `Il manque ${n} pièce` : `Il manque ${n} pièces`,
+    boostChip: "2× XP",
+    boostMore: "+1h",
+    boostExtendLabel: (min: number, price: number) =>
+      `1 heure de plus de double XP (reste ${min} min)\u00a0: ${price} pièces`,
+    boostActiveTag: (min: number) => `2× actif · ${min} min`,
+    cardJoin: "Joue pour entrer dans la ligue",
+    weekOver: "Fin de la semaine",
+    resultUp: "Tu montes en",
+    resultStay: "Tu restes en",
+    resultDown: "Cette semaine, tu passes en",
+    resultDownNote:
+      "Pas de souci\u00a0: il suffit de jouer pour remonter\u00a0!",
+    finished: (n: number) => `Tu as fini ${frOrdinal(n)}`,
+    coins: (n: number) => `+${n} pièces`,
+    continue: "Continuer",
+  },
 });
 
 /** Caixa de sugestões (services/feedback): pedido na tela inicial e botão nos Ajustes. */
@@ -1634,6 +2142,29 @@ export const feedbackT = texts({
     sentToday:
       "Ya enviaste una sugerencia hoy. ¡Gracias! Mañana puedes enviar otra.",
     settingsButton: "Enviar sugerencia",
+  },
+  fr: {
+    label: "Suggestions pour WordQuest",
+    title: "On veut ton avis",
+    text: "Nous tenons à créer une vraie belle communauté pour celles et ceux qui aiment les mots croisés. Tu joues déjà avec nous, alors ton avis compte beaucoup\u00a0: qu'est-ce qui te manque\u00a0? Que pouvons-nous améliorer\u00a0?",
+    textSettings:
+      "Nous tenons à créer une vraie belle communauté pour celles et ceux qui aiment les mots croisés. Qu'est-ce qui te manque\u00a0? Que pouvons-nous améliorer\u00a0?",
+    field: "Ta suggestion ou ton avis",
+    placeholder:
+      "Sois bien sincère\u00a0: une idée, un truc qui te gêne, un truc que tu adores…",
+    privacy:
+      "N'écris pas de données personnelles, comme ton téléphone ou ton e-mail.",
+    send: "Envoyer la suggestion",
+    sending: "Envoi…",
+    later: "Pas maintenant",
+    error: "Envoi impossible. Vérifie ta connexion et réessaie.",
+    thanksTitle: "Merci beaucoup\u00a0!",
+    thanksText:
+      "Nous lisons chaque message avec attention. Les meilleures idées deviennent des nouveautés dans le jeu.",
+    close: "Fermer",
+    sentToday:
+      "Tu as déjà envoyé une suggestion aujourd'hui. Merci\u00a0! Tu pourras en envoyer une autre demain.",
+    settingsButton: "Envoyer une suggestion",
   },
 });
 
@@ -1719,6 +2250,33 @@ export const streakT = texts({
     best: (n: number) => `Récord: ${n} ${n === 1 ? "día" : "días"}`,
     ok: "Continuar",
     play: "Jugar ahora",
+  },
+  fr: {
+    pill: (n: number, done: boolean) =>
+      `Série\u00a0: ${n} ${n < 2 ? "jour" : "jours"}${done ? "" : ", joue aujourd'hui pour la garder"}`,
+    title: "Série de jours",
+    celebrate: (n: number) =>
+      n === 1 ? "Série lancée\u00a0!" : `${n} jours d'affilée\u00a0!`,
+    count: (n: number) => (n < 2 ? "jour d'affilée" : "jours d'affilée"),
+    sub: "Termine une partie par jour pour garder ta flamme allumée.",
+    keep: "Reviens demain et joue une partie pour ne pas perdre ta série.",
+    todo: "Termine une partie aujourd'hui pour garder ta série\u00a0!",
+    start: "Termine une partie pour lancer une série.",
+    week: ["D", "L", "M", "M", "J", "V", "S"],
+    dayDone: (d: string) => `${d}\u00a0: joué`,
+    dayMissed: (d: string) => `${d}\u00a0: pas joué`,
+    milestone: (days: number, coins: number) =>
+      `Cap des ${days} jours\u00a0: +${coins} pièces\u00a0!`,
+    milestoneFreeze: "Tu as aussi gagné un bouclier\u00a0!",
+    next: (left: number, coins: number) =>
+      `Encore ${left} ${left < 2 ? "jour" : "jours"} pour gagner +${coins} pièces`,
+    freezes: (n: number) =>
+      n < 2 ? `${n} bouclier en réserve` : `${n} boucliers en réserve`,
+    freezeInfo: "Le bouclier sauve ta série si tu passes un jour sans jouer.",
+    freezeUsed: "Ton bouclier a sauvé ta série d'hier\u00a0!",
+    best: (n: number) => `Record\u00a0: ${n} ${n < 2 ? "jour" : "jours"}`,
+    ok: "Continuer",
+    play: "Jouer maintenant",
   },
 });
 
@@ -1895,6 +2453,64 @@ export const premiumT = texts({
     take: (n: number) => `Tomar ${n} monedas (Plus)`,
     paidBy: "Pago seguro con Google Play.",
   },
+  fr: {
+    title: "WordQuest Plus",
+    shopTitle: "WordQuest Plus",
+    shopSub: "Sans pubs, plus de pièces et un indice gratuit",
+    shopTrial: (days: number) =>
+      `${days} ${days < 2 ? "jour gratuit" : "jours gratuits"}`,
+    shopOpen: "Voir le Plus",
+    shopActive: "Tu es Plus",
+    newTag: "Nouveau",
+    tagline: "L'expérience premium de WordQuest",
+    popular: "Le plus choisi",
+    benefits: [
+      "Pas de vidéos entre les parties",
+      "Pièces de la vidéo tout de suite, sans regarder",
+      "+50\u00a0% de pièces à chaque victoire",
+      "Récompense quotidienne doublée",
+      "1er indice de chaque partie gratuit",
+    ],
+    yearly: "Annuel",
+    monthly: "Mensuel",
+    perPeriod: (price: string, unit: string) => `${price}/${unit}`,
+    unit: { D: "jour", W: "semaine", M: "mois", Y: "an" } as Record<
+      string,
+      string
+    >,
+    days: (n: number) => (n < 2 ? `${n} jour` : `${n} jours`),
+    save: (n: number) => `-${n}\u00a0%`,
+    trialBadge: (days: string) => `${days} d'essai`,
+    trialHero: (days: string) => `Essaie ${days} gratuitement`,
+    trialHeroSub: "Rien n'est débité maintenant. Annule quand tu veux.",
+    trialPlan: (days: string) => `${days} d'essai gratuit`,
+    thenPrice: (price: string) => `puis ${price}`,
+    start: (days: string) => `Essai gratuit de ${days}`,
+    subscribe: "S'abonner",
+    terms: (trial: string | undefined, price: string, unit: string) =>
+      `${trial ? `Gratuit pendant ${trial}, puis ` : ""}${price} par ${unit}. Renouvellement automatique\u00a0; annule quand tu veux sur Google Play.`,
+    noAdsTitle: "Juste enlever les pubs",
+    noAdsSub: (coins: number) =>
+      `Achat unique, pour toujours, et +${coins} pièces en cadeau.`,
+    noAdsOwned: "Tu es déjà sans pubs. Merci\u00a0!",
+    restore: "Restaurer les achats",
+    restored: "Achats restaurés.",
+    nothingToRestore: "Aucun achat trouvé sur ce compte Google.",
+    manage: "Gérer l'abonnement",
+    activeBadge: "Abonnement actif",
+    activeUntil: (date: string) => `Valable jusqu'au ${date}`,
+    renews: (date: string) => `Renouvellement le ${date}`,
+    donePlus: "Bienvenue dans le Plus\u00a0! Tes avantages sont actifs.",
+    doneNoAds: (coins: number) =>
+      `C'est fait\u00a0: plus de pubs plein écran et +${coins} pièces\u00a0!`,
+    failed: "L'achat n'a pas abouti. Rien n'a été débité.",
+    unverified:
+      "Paiement reçu, mais pas encore vérifié. Tes avantages arriveront à la prochaine ouverture du jeu.",
+    ok: "Continuer",
+    dailyDouble: "Plus\u00a0: récompense doublée",
+    take: (n: number) => `Prendre ${n} pièces (Plus)`,
+    paidBy: "Paiement sécurisé par Google Play.",
+  },
 });
 
 /** Convite para atualizar o app da loja (versões antigas) e o prêmio por atualizar. */
@@ -1922,6 +2538,15 @@ export const updateT = texts({
     rewardTitle: "¡Gracias por actualizar!",
     rewardText: "Tu juego está en la versión más nueva.",
     claim: (coins: number) => `Reclamar +${coins} monedas`,
+  },
+  fr: {
+    title: "Nouvelle version de WordQuest",
+    text: (coins: number) =>
+      `Mets à jour sur le Play Store et gagne ${coins} pièces`,
+    cta: "Mettre à jour",
+    rewardTitle: "Merci pour la mise à jour\u00a0!",
+    rewardText: "Ton jeu est à la dernière version.",
+    claim: (coins: number) => `Prendre +${coins} pièces`,
   },
 });
 
@@ -2093,5 +2718,67 @@ export const dailyRankT = texts({
     keepGoing: "Juega hoy para subir en el ranking.",
     playToday: "Jugar el desafío de hoy",
     ok: "Continuar",
+  },
+  fr: {
+    title: "Classement du jour",
+    closesIn: (ms: number) => `Ferme dans ${left(ms, "j")}`,
+    prizesLabel: "Prix du podium",
+    prize: (place: number, coins: number) =>
+      `${frOrdinal(place)}\u00a0: ${coins} pièces`,
+    empty: "Personne n'est encore entré. Sois le premier du jour\u00a0!",
+    playToEnter: "Joue le défi pour entrer dans le classement.",
+    you: (rank: number, size: number, score: number) =>
+      `Toi\u00a0: ${frOrdinal(rank)} sur ${size} · ${score} ${score < 2 ? "point" : "points"}`,
+    youPending: (score: number) =>
+      `Tes ${score} points entreront dans le classement au retour d'internet.`,
+    practice: {
+      before:
+        "Ta partie du jour a commencé avant le classement. Demain, tu y seras\u00a0!",
+      already:
+        "Ta partie du jour a déjà compté. Les autres sont de l'entraînement.",
+      closed: "Le classement de ce jour est déjà fermé.",
+      other: "Ta partie du jour n'est pas entrée dans le classement.",
+      declined: "Aujourd'hui, tu as préféré ne pas entrer dans le classement.",
+    },
+    ask: (score: number) =>
+      score < 2
+        ? `Tu veux mettre ton ${score} point dans le classement du jour\u00a0?`
+        : `Tu veux mettre tes ${score} points dans le classement du jour\u00a0?`,
+    askLabel: "Classement du jour",
+    askSend: "Envoyer au classement",
+    askSkip: "Pas maintenant",
+    seeAll: "Voir le classement",
+    listTitle: "Classement du défi du jour",
+    playersCount: (n: number) => `${n} ${n < 2 ? "joueur" : "joueurs"}`,
+    points: (n: number) => `${n} pts`,
+    pointsLabel: (n: number) => `${n} ${n < 2 ? "point" : "points"}`,
+    you2: "Toi",
+    rank: (n: number) => frOrdinal(n),
+    rankLabel: "Rang",
+    player: "Joueur",
+    pointsHead: "Points",
+    loading: "Chargement du classement…",
+    offline:
+      "Pas d'internet\u00a0: le classement s'affichera au retour de la connexion.",
+    close: "Fermer",
+    resultNow: (score: number, rank: number, size: number) =>
+      `Tes ${score} points\u00a0: ${frOrdinal(rank)} pour l'instant, sur ${size}.`,
+    resultSending: "Envoi de tes points au classement…",
+    resultPractice:
+      "Entraînement\u00a0: seule la première partie du jour compte pour le classement.",
+    resultPending:
+      "Pas d'internet\u00a0: tes points iront au classement dès son retour.",
+    resultClosed: "Le classement de ce jour est déjà fermé.",
+    dialogTitle: "Classement d'hier",
+    placed: (rank: number, size: number) =>
+      `Tu as fini ${frOrdinal(rank)} sur ${size}\u00a0!`,
+    podium: "Tu es monté sur le podium\u00a0!",
+    coins: (n: number) => `+${n} pièces`,
+    noPlay:
+      "Le prix du podium est réservé à ceux qui connectent Play Games. Connecte-le dans ton Profil pour gagner la prochaine fois\u00a0!",
+    noPlayIos: "Le prix du podium n'est pas encore disponible sur iPhone.",
+    keepGoing: "Joue aujourd'hui pour grimper au classement.",
+    playToday: "Jouer le défi du jour",
+    ok: "Continuer",
   },
 });

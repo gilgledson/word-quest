@@ -1,4 +1,4 @@
-// Idioma do conteúdo nos scripts: `--lang en|es` (ou WQ_LANG=en) usa scripts/data/<idioma>/ como
+// Idioma do conteúdo nos scripts: `--lang en|es|fr` (ou WQ_LANG=en) usa scripts/data/<idioma>/ como
 // entrada e grava em src/data/<idioma>/; sem nada, o português de sempre (scripts/data/ e src/data/).
 import path from "node:path";
 
@@ -8,8 +8,8 @@ const here = path.dirname(
 const argv = process.argv;
 const at = argv.indexOf("--lang");
 export const LANG = (at >= 0 ? argv[at + 1] : process.env.WQ_LANG) || "pt";
-if (!["pt", "en", "es"].includes(LANG)) {
-  console.error(`Idioma desconhecido: ${LANG} (use pt, en ou es)`);
+if (!["pt", "en", "es", "fr"].includes(LANG)) {
+  console.error(`Idioma desconhecido: ${LANG} (use pt, en, es ou fr)`);
   process.exit(1);
 }
 const sub = LANG === "pt" ? [] : [LANG];

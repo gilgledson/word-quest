@@ -44,7 +44,7 @@ export function closeGroup(
   rows: LeagueRow[],
 ): LeagueResult[];
 export const LEAGUE_LANGS: string[];
-export function leagueLangOf(lang: unknown): "pt" | "en" | "es";
+export function leagueLangOf(lang: unknown): "pt" | "en" | "es" | "fr";
 export function openKey(tier: string, lang: unknown): string;
 export function groupName(lang: unknown, n: number): string;
 export function nextSeat(

@@ -11,6 +11,9 @@
     "content-es": {
       ".read": true
     },
+    "content-fr": {
+      ".read": true
+    },
     "lobby": {
       "$lang": {
         ".read": "auth != null",
@@ -250,7 +253,7 @@
           ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
         },
         "lang": {
-          ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es|fr)$/)"
         },
         "duelWins": {
           ".validate": "newData.isNumber() && newData.val() >= 0"
@@ -470,7 +473,7 @@
             ".validate": "newData.isString() && newData.val().matches(/^(home|settings)$/)"
           },
           "lang": {
-            ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+            ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es|fr)$/)"
           },
           "version": {
             ".validate": "newData.isString() && newData.val().length <= 40"
@@ -521,7 +524,7 @@
               ".validate": "newData.isString() && newData.val().length <= 400"
             },
             "lang": {
-              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es|fr)$/)"
             },
             "at": {
               ".validate": "newData.isNumber()"
@@ -556,7 +559,7 @@
               ".validate": "newData.isString() && newData.val().length <= 400"
             },
             "lang": {
-              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es)$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^(pt|en|es|fr)$/)"
             },
             "at": {
               ".validate": "newData.isNumber()"

@@ -3,6 +3,7 @@ import { texts } from ".";
 
 const letras = (n: number) => `${n} letra${n > 1 ? "s" : ""}`;
 const letters = (n: number) => `${n} letter${n > 1 ? "s" : ""}`;
+const lettres = (n: number) => `${n} lettre${n > 1 ? "s" : ""}`;
 
 export const MT = texts({
   pt: {
@@ -125,6 +126,8 @@ export const MT = texts({
     // Resumo da confirmação (messages.ts)
     points: (n: number) => `${n} ${n === 1 ? "ponto" : "pontos"}`,
     noRightLetter: "Nenhuma letra certa",
+    /** Lembrete do primeiro erro da vida do jogador. */
+    wrongRule: "Cada letra errada tira 1 ponto",
     onlyFitting: "Nem toda letra serve: use só as que encaixam",
     returned: (n: number) =>
       n === 1 ? "1 letra voltou ao banco" : `${n} letras voltaram ao banco`,
@@ -336,6 +339,8 @@ export const MT = texts({
       m === 3 ? " · 3× triples the letter" : " · 2× doubles the letter",
     points: (n: number) => `${n} ${n === 1 ? "point" : "points"}`,
     noRightLetter: "No right letters",
+    /** Lembrete do primeiro erro da vida do jogador. */
+    wrongRule: "Each wrong letter costs 1 point",
     onlyFitting: "Not every letter fits: use only the ones that do",
     returned: (n: number) =>
       n === 1
@@ -542,6 +547,8 @@ export const MT = texts({
       m === 3 ? " · 3× triplica la letra" : " · 2× duplica la letra",
     points: (n: number) => `${n} ${n === 1 ? "punto" : "puntos"}`,
     noRightLetter: "Ninguna letra correcta",
+    /** Lembrete do primeiro erro da vida do jogador. */
+    wrongRule: "Cada letra incorrecta resta 1 punto",
     onlyFitting: "No todas las letras sirven: usa solo las que encajan",
     returned: (n: number) =>
       n === 1
@@ -636,5 +643,222 @@ export const MT = texts({
     medalCloseHint: "Ganaste por pocos puntos",
     medalOwner: "Dueño del tablero",
     medalOwnerHint: "Confirmaste la mayoría de las letras",
+  },
+  fr: {
+    hint: "Fais glisser les lettres sur les cases ou touche pour remplir.",
+    confirmPrefix: "Confirme avec ✓",
+    confirmWhenDone: "Confirme avec ✓ quand ton coup est prêt.",
+    letterBack: "Lettre remise sur le chevalet.",
+    letterSwappedPrefix: "Lettre échangée.",
+    letterSwapped: "Lettre échangée. Confirme avec ✓ quand ton coup est prêt.",
+    lastBotPassed: (name: string) => `${name} a passé son tour sans jouer.`,
+    lastBotGained: (name: string, n: number, total: number) =>
+      `${name} a confirmé ${lettres(n)} et marqué +${total}. Les cases violettes sont les siennes.`,
+    lastBotMissed: (name: string) =>
+      `${name} a tenté un mot, l'a raté et n'a rien marqué.`,
+    chipPassed: "a passé",
+    chipGained: (n: number, total: number) => `${lettres(n)} · +${total}`,
+    chipMissed: "raté",
+    jokerArrived:
+      "Le joker ★ est arrivé\u00a0! Pose-le sur n'importe quelle case\u00a0: la bonne lettre n'apparaît qu'à la confirmation.",
+    levelNotFound: "Niveau introuvable",
+    backToMap: "Retour à l'accueil",
+    lockedTitle: "Une étape à la fois",
+    lockedText: "Termine le niveau précédent pour débloquer ce chemin.",
+    newGrid: "Nouvelle grille\u00a0: touche une définition pour commencer.",
+    startOver: "Touche une définition pour recommencer.",
+    botPassed: (name: string) => `${name} a passé son tour.`,
+    botGained: (name: string, n: number, total: number) =>
+      `${name} a confirmé ${lettres(n)} (+${total}). À toi de jouer\u00a0!`,
+    botMissed: (name: string) =>
+      `${name} a raté et passé son tour. À toi de jouer\u00a0!`,
+    lastRound: " Dernière manche\u00a0!",
+    noCoins: "Pas assez de pièces pour cette action.",
+    noCoinsHintTitle: "Il manque des pièces pour l'indice",
+    noCoinsHintText: (cost: number, coins: number) =>
+      `L'indice coûte ${cost} pièces et tu en as ${coins}.`,
+    noCoinsHintVideo: (n: number) => `Voir une vidéo\u00a0: gagne ${n} indices`,
+    noCoinsHintAfter: "Le premier est utilisé juste après la vidéo.",
+    noCoinsHintFree: "Utiliser 1 indice gratuit",
+    noCoinsHintFreeAfter:
+      "Pas de vidéo pour l'instant\u00a0? Celui-ci est offert (1 par partie).",
+    noCoinsHintOther: "Tu gagnes aussi des pièces en remportant des parties.",
+    buildFirst: (word: string) => `Forme d'abord ${word}.`,
+    wordFound: "Mot trouvé\u00a0! Choisis une autre définition.",
+    notInWord: (word: string) => `Cette lettre ne va pas dans ${word}.`,
+    noLetter: (l: string) => `Tu n'as pas la lettre ${l}`,
+    tapClue: "Touche une définition pour commencer.",
+    assistNotice:
+      "Assistant de jeu activé. Désactive-le avec le bouton au-dessus de la définition.",
+    dropOpen: "Dépose-la sur une case pas encore confirmée.",
+    squareNeeds: (letter: string) => `Cette case demande le ${letter}.`,
+    finishToConfirm: (word: string) => `Complète ${word} pour confirmer.`,
+    youPassed: "Tu as passé ton tour.",
+    noJokerRoom: "Pas de place sur le chevalet pour le joker pour l'instant.",
+    jokerAdded:
+      "Joker ★ sur ton chevalet\u00a0: pose-le sur n'importe quelle case, il tombe toujours juste.",
+    vowelNotNeeded: (letter: string) =>
+      `La grille n'a plus besoin de ${letter} pour l'instant.`,
+    vowelAdded: (letter: string) =>
+      `La voyelle ${letter} est arrivée sur ton chevalet.`,
+    noHint: "Aucune de tes lettres ne convient pour un indice pour l'instant.",
+    hintPlaced:
+      "L'indice a posé une de tes lettres (elle ne rapporte pas de point). Confirme avec ✓ quand ton coup est prêt.",
+    noSwap: "Pas de lettres différentes et utiles à échanger.",
+    swapped: "Lettres échangées. Bonne chance\u00a0!",
+    timeUp: (m: string) => `Temps écoulé. ${m}`,
+    shareCasual: (name: string | undefined, cols: number, rows: number) =>
+      `Détente\u00a0: ${name ?? `plateau ${cols}×${rows}`}`,
+    shareLevel: (n: number, world: string) => `Niveau ${n} · ${world}`,
+    levelProgress: "Progression du niveau",
+    back: "Retour",
+    liveDuel: "DUEL EN DIRECT",
+    dailyChallenge: "DÉFI DU JOUR",
+    duel: "DUEL",
+    against: (name: string) => `Contre ${name}`,
+    dailyTitle: "Une découverte par jour",
+    gridN: (n: number) => `Grille ${n}`,
+    freePlay: "Partie libre",
+    levelN: (n: number) => `Niveau ${n}`,
+    roundOf: (a: number, b: number) => `Manche ${a} sur ${b}`,
+    round: "manche",
+    wordsClosed: (a: number, b: number) => `${a} sur ${b} mots complétés`,
+    words: "mots",
+    restartMatch: "Recommencer la partie",
+    restartConfirm: "Tu veux vraiment recommencer la partie\u00a0?",
+    restartLoss: "Les points de cette partie seront perdus.",
+    restartYes: "Recommencer",
+    you: "Toi",
+    lastMove: (text: string) => `Dernier coup\u00a0: ${text}`,
+    turnOf: (name: string) => `TOUR DE ${name}`,
+    rivalTurn: "TOUR DE L'ADVERSAIRE",
+    across: "→ HORIZONTAL",
+    down: "↓ VERTICAL",
+    nLetters: (n: number) => `${n} LETTRES`,
+    assistant: "Assistant de jeu",
+    assistantOn:
+      "Assistant de jeu\u00a0: activé. Touche pour désactiver les suggestions.",
+    assistantOff:
+      "Assistant de jeu\u00a0: désactivé. Touche pour activer les suggestions.",
+    assistantOffTitle: "Désactiver l'assistant\u00a0?",
+    assistantOffText:
+      "L'Assistant de jeu t'aide quand tu bloques\u00a0: il rappelle la définition, met en valeur les bonnes lettres et montre sur quelle case poser chacune.",
+    assistantOffWhen:
+      "Il n'apparaît que dans les 10 premiers niveaux. Tu peux le réactiver à tout moment avec ce même bouton.",
+    assistantKeep: "Le garder",
+    assistantTurnOff: "Désactiver",
+    tapAClue: "TOUCHE UNE DÉFINITION",
+    rivalPlaying: (name: string) => `${name} joue…`,
+    rivalThinking: (name: string) => `${name} réfléchit…`,
+    skipRival: "Passer",
+    skipRivalLabel: (name: string) => `Passer le coup de ${name}`,
+    pickStart: "Choisis par où commencer",
+    wordComplete: "Mot complet ✓",
+    yourClue: "Ta définition\u00a0: ",
+    confirmWithCheck: " · confirme avec ✓",
+    left: (n: number) => `reste ${n}`,
+    onComplete: (n: number) => ` · +${n} une fois complet`,
+    multHint: (m: number): string =>
+      m === 3 ? " · 3× triple la lettre" : " · 2× double la lettre",
+    points: (n: number) => `${n} ${n < 2 ? "point" : "points"}`,
+    noRightLetter: "Aucune bonne lettre",
+    wrongRule: "Chaque lettre fausse enlève 1 point",
+    onlyFitting:
+      "Toutes les lettres ne conviennent pas\u00a0: utilise seulement celles qui vont",
+    returned: (n: number) =>
+      n < 2
+        ? `${n} lettre est revenue sur le chevalet`
+        : `${n} lettres sont revenues sur le chevalet`,
+    wrongLetters: (n: number) =>
+      n < 2 ? `${n} lettre fausse` : `${n} lettres fausses`,
+    timeUpChip: "Temps écoulé",
+    confirmN: (n: number) => `Confirmer ${n} ${n < 2 ? "lettre" : "lettres"}`,
+    rackLetters: "Lettres du chevalet",
+    insertJoker: "Placer le joker",
+    insertLetter: (l: string) => `Placer la lettre ${l}`,
+    swap: "Échanger",
+    onePerTurn: "1 par tour",
+    free: "gratuit",
+    pass: "Passer mon tour",
+    hintButton: "Indice",
+    hintLabel: (n: number) =>
+      n === 0 ? "Indice gratuit" : `Indice pour ${n} pièces`,
+    hintFree: "gratuit",
+    hintLimit: "Les 3 indices de cette partie ont déjà été utilisés.",
+    swapTitle: "Échanger des lettres",
+    swapRules: (max: number, prices: string) =>
+      `Jusqu'à ${max} lettres\u00a0: ${prices} pièces. Tu reçois de nouvelles lettres et tu gardes ton tour.`,
+    swapPrice: (n: number, price: number) => `${n} pour ${price}`,
+    swapLetter: (l: string) => `Échanger la lettre ${l}`,
+    selected: (n: number, max: number) => `${n}/${max} sélectionnées`,
+    cost: (n: number) => `Coût\u00a0: ${n} pièces`,
+    short: (coins: number) => `Solde insuffisant (tu as ${coins})`,
+    after: (n: number) => `Solde après\u00a0: ${n}`,
+    cancel: "Annuler",
+    swapFor: (n: number) => `Échanger pour ${n} pièces`,
+    swapFree: "Échange gratuit",
+    swapFreeRules: (max: number) =>
+      `Dans les premiers niveaux, l'échange de lettres est gratuit. Choisis jusqu'à ${max} lettres et reçois-en de nouvelles sans perdre ton tour.`,
+    pickLetters: "Choisis les lettres",
+    swapNone: "Pas de lettres différentes et utiles pour cet échange.",
+    uses: (n: number) => `${n} ${n < 2 ? "utilisation" : "utilisations"}`,
+    close: "Fermer",
+    useJoker: "Utiliser le joker",
+    useNewHand: "Changer le chevalet",
+    newHandDone: (n: number) =>
+      n < 2
+        ? `Nouvelle main\u00a0: ${n} lettre échangée.`
+        : `Nouvelle main\u00a0: ${n} lettres échangées.`,
+    noNewHand:
+      "Pas de nouvelles lettres pour changer le chevalet pour l'instant.",
+    takeVowel: (v: string) => `Prendre la voyelle ${v}`,
+    noVowelsNeeded: "La grille n'a plus besoin de voyelles.",
+    vowelLegend: "Bleu\u00a0: disponible · Gris\u00a0: indisponible",
+    goShop: "Aller à la Boutique",
+    quickShop: "Achat rapide",
+    shopShort: "Objets",
+    shopN: (n: number) =>
+      `Boutique rapide (${n} ${n < 2 ? "objet" : "objets"})`,
+    youHave: "Tu as\u00a0:",
+    coinsN: (n: number) => `${n} ${n < 2 ? "pièce" : "pièces"}`,
+    balance: "Solde\u00a0:",
+    buyFor: (name: string, price: number) =>
+      `Acheter ${name} pour ${price} pièces`,
+    buy: "Acheter",
+    bought: (name: string) =>
+      `${name}\u00a0: achat réussi\u00a0! Tu peux déjà l'utiliser.`,
+    noCoinsBuy: (price: number) =>
+      `Il manque des pièces\u00a0: cet objet coûte ${price}.`,
+    clueLabel: (clue: string, across: boolean) =>
+      `Définition\u00a0: ${clue}, ${across ? "horizontal" : "vertical"}`,
+    cellLabel: (r: number, c: number, content: string) =>
+      `Ligne ${r}, colonne ${c}\u00a0: ${content}`,
+    jokerCell: "joker",
+    empty: "vide",
+    offlineClaim: (name: string) =>
+      `${name} est hors connexion\u00a0: terminer la partie et prendre la victoire`,
+    offline: (name: string) => `${name} est hors connexion`,
+    online: (name: string) => `${name} est en ligne`,
+    away: (name: string) => `${name} est hors ligne`,
+    scorePoints: (n: number) => `${n} ${n < 2 ? "point" : "points"}`,
+    pts: "pts",
+    scoreboard: "Score",
+    end: "FIN",
+    yourTurn: "à toi",
+    rivalTurnArrow: (name: string) => `tour de ${name}`,
+    turnClock: (s: number) => `Chrono du tour\u00a0: ${s} secondes`,
+    previousIn: (label: string) => `Précédent dans ${label}`,
+    nextIn: (label: string) => `Suivant dans ${label}`,
+    nOfM: (a: number, b: number) => `${a} sur ${b}`,
+    levelComplete: "Niveau terminé\u00a0!",
+    stars: (n: number) => `${n} ${n < 2 ? "étoile" : "étoiles"}`,
+    medalNoHelp: "Sans aide",
+    medalNoHelpHint: "Victoire sans utiliser l'Indice",
+    medalBig: "Victoire large",
+    medalBigHint: (n: number) => `${n} points d'avance`,
+    medalClose: "De justesse",
+    medalCloseHint: "Victoire à quelques points près",
+    medalOwner: "Maître de la grille",
+    medalOwnerHint: "A confirmé la plupart des lettres",
   },
 });

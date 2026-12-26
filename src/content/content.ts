@@ -5,7 +5,7 @@ import { currentMode } from "../services/appCheckMode";
 import { firebaseConfig } from "../services/firebaseConfig";
 import { contentStore, type Player } from "../services/repository";
 import { reportError, track } from "../services/telemetry";
-import { lang, type Lang } from "../i18n";
+import { type Lang, contentLang } from "../i18n";
 import { prefetchAssets } from "./assets";
 import { setBookCatalog } from "../game/bookCatalog";
 import type { BookCatalog } from "../game/book";
@@ -57,7 +57,11 @@ async function bundledFor(l: Lang): Promise<GameContent> {
       ? { ...BUNDLED_CONTENT, catalog: (await import("../data/pt")).catalog }
       : BUNDLED_CONTENT;
   const own =
-    l === "es" ? await import("../data/es") : await import("../data/en");
+    l === "es"
+      ? await import("../data/es")
+      : l === "fr"
+        ? await import("../data/fr")
+        : await import("../data/en");
   return { ...BUNDLED_CONTENT, catalog: own.catalog, cast: own.cast };
 }
 /** O conteúdo do app no idioma em uso (o português até `startContent` rodar). */
@@ -75,7 +79,8 @@ export const contentFlags = (): NonNullable<GameContent["flags"]> =>
  */
 export const contentPath = (l: Lang) =>
   l === "pt" ? "content" : `content-${l}`;
-const contentUrl = () => `${firebaseConfig.databaseURL}/${contentPath(lang())}`;
+const contentUrl = () =>
+  `${firebaseConfig.databaseURL}/${contentPath(contentLang())}`;
 
 /**
  * Portal CrazyGames: o jogo roda numa subpasta do site deles, e os caminhos "/art/..." do conteúdo
@@ -93,7 +98,7 @@ function apply(input: GameContent) {
   setCatalog(content.catalog);
   setCast(content.cast);
   // Catálogo do livro publicado junto com as fases: palavra nova e fase nova chegam juntas.
-  if (content.book?.lang === lang())
+  if (content.book?.lang === contentLang())
     setBookCatalog(content.book.lang, content.book as BookCatalog);
   active = content;
 }
@@ -106,7 +111,7 @@ const ONLY_BUNDLED = import.meta.env.VITE_ONLY_BUNDLED_CONTENT === "1";
 
 /** Abertura do app: usa o conteúdo guardado, se houver um válido e mais novo que o do app. */
 export async function startContent() {
-  const l = lang();
+  const l = contentLang();
   bundled = await bundledFor(l);
   apply(bundled);
   if (ONLY_BUNDLED) return;
@@ -268,7 +273,7 @@ export type RefreshResult = "current" | "stored" | "invalid" | "offline";
  */
 export async function refreshContent(player: Player): Promise<RefreshResult> {
   if (ONLY_BUNDLED) return "current";
-  const l = lang();
+  const l = contentLang();
   let manifest: ContentManifest | undefined;
   let legacy: Awaited<ReturnType<typeof fromDatabase>> | undefined;
   try {
