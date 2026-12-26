@@ -41,6 +41,12 @@ async function fill(page: Page, letters: string[]) {
 const box = async (l: Locator) => (await l.boundingBox())!;
 
 test.beforeEach(async ({ page }) => {
+  // Só o conteúdo que vem no app: o publicado no servidor entraria ao recarregar a página e pode
+  // ter outra grade na fase 1.
+  await page.route(
+    /\/c\/\w+\/manifest\.json|\/content(-\w+)?\/(version|data)/,
+    (route) => route.abort(),
+  );
   await page.goto("/play/vila-1");
   await expect(page.locator(".board .cell")).toHaveCount(36);
   await dismissTour(page);
@@ -118,7 +124,8 @@ test("arrasta uma peça do banco até uma casa da grade", async ({ page }) => {
   });
   await page.mouse.up();
   await expect(cell).toHaveClass(/pending/);
-  await expect(cell).toHaveText(letters[0]);
+  // A casa pode ter o selo 2×/3× junto da letra.
+  await expect(cell).toHaveText(new RegExp(`^${letters[0]}([23]×)?$`));
   await expect(bank(page).getByRole("button")).toHaveCount(4);
 });
 
@@ -128,7 +135,7 @@ test("tocar numa casa define onde a próxima peça entra", async ({ page }) => {
   const third = page.locator(`.cell.letter[data-words~="${word.id}"]`).nth(2);
   await third.click();
   await tile(page, letters[0]).first().click();
-  await expect(third).toHaveText(letters[0]);
+  await expect(third).toHaveText(new RegExp(`^${letters[0]}([23]×)?$`));
   await expect(third).toHaveClass(/pending/);
 });
 

@@ -31,7 +31,7 @@ cuts = {
     5: (rival_from, rival_from + 8.0),
     # Sua vez de novo: o banco não forma a palavra, só as letras que encaixam vão para as casas.
     6: (ev["sua-vez"] + 0.2, ev["sua-vez"] + 8.2),
-    # Sei a palavra (LARVA), mas não tenho o L: a pista acesa e depois o banco.
+    # Sei a palavra, mas não tenho todas as letras: a pista acesa e depois o banco.
     7: (ev["sei-a-palavra"] - 0.3, ev["sei-a-palavra"] + 7.7),
     # Jogo só as letras que tenho, em duas palavras, e confirmo.
     8: (ev["joga-as-que-tem"] - 0.2, ev["confirma-incompleta"] + 0.75),

@@ -9,9 +9,9 @@ const guide = (page: Page) => page.getByRole("region", { name: "Tutorial" });
 const open = async (page: Page) => {
   await page.goto("/play/vila-1");
   await expect(page.locator(".board .cell")).toHaveCount(36);
-  await expect(guide(page)).toContainText(/(Toque|Clique) na letra A/);
+  await expect(guide(page)).toContainText(/(Toque|Clique) na letra O/);
   await expect(page.locator(".board .selected-clue")).toContainText(
-    "Cai da chuva",
+    "Surfista pega",
   );
 };
 const center = async (l: Locator) => {
@@ -40,7 +40,7 @@ test("jogada guiada: arrasta as letras pela tela escura e confirma; não há seg
   const height = () =>
     page.evaluate(() => document.querySelector(".board-area")!.clientHeight);
   const h0 = await height();
-  // Antes da 1ª letra o guia diz o gesto ("Toque na letra A"); a contagem vem depois.
+  // Antes da 1ª letra o guia diz o gesto ("Toque na letra O"); a contagem vem depois.
   await expect(
     page.getByRole("button", { name: /Passar a vez/ }),
   ).toBeDisabled();

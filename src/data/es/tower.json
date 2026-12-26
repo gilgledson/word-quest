@@ -304,7 +304,7 @@
         },
         {
           "id": "unico",
-          "clue": "Solo uno",
+          "clue": "Sin otro igual",
           "answer": "UNICO",
           "direction": "horizontal",
           "startRow": 4,
@@ -413,7 +413,7 @@
         },
         {
           "id": "ala",
-          "clue": "Para volar",
+          "clue": "El ave tiene dos",
           "answer": "ALA",
           "direction": "horizontal",
           "startRow": 2,
@@ -468,7 +468,7 @@
         },
         {
           "id": "oir",
-          "clue": "Percibir sonidos",
+          "clue": "Usar las orejas",
           "answer": "OIR",
           "direction": "vertical",
           "startRow": 3,
@@ -589,7 +589,7 @@
         },
         {
           "id": "ojera",
-          "clue": "Bajo el ojo",
+          "clue": "Marca de cansancio",
           "answer": "OJERA",
           "direction": "horizontal",
           "startRow": 5,
@@ -611,7 +611,7 @@
         },
         {
           "id": "una",
-          "clue": "Artículo femenino",
+          "clue": "Había ___ vez",
           "answer": "UNA",
           "direction": "vertical",
           "startRow": 1,
@@ -633,7 +633,7 @@
         },
         {
           "id": "valor",
-          "clue": "Valentía",
+          "clue": "Falta de miedo",
           "answer": "VALOR",
           "direction": "vertical",
           "startRow": 1,
@@ -687,7 +687,7 @@
         },
         {
           "id": "yo",
-          "clue": "Primera persona",
+          "clue": "El que habla",
           "answer": "YO",
           "direction": "horizontal",
           "startRow": 2,
@@ -698,7 +698,7 @@
         },
         {
           "id": "salud",
-          "clue": "Estar sano",
+          "clue": "Tras un estornudo",
           "answer": "SALUD",
           "direction": "horizontal",
           "startRow": 3,
@@ -753,7 +753,7 @@
         },
         {
           "id": "luz",
-          "clue": "Claridad",
+          "clue": "La da la lámpara",
           "answer": "LUZ",
           "direction": "vertical",
           "startRow": 3,
@@ -840,7 +840,7 @@
         },
         {
           "id": "toser",
-          "clue": "Echar tos",
+          "clue": "Hacer cof, cof",
           "answer": "TOSER",
           "direction": "horizontal",
           "startRow": 4,
@@ -873,7 +873,7 @@
         },
         {
           "id": "robot",
-          "clue": "Máquina autómata",
+          "clue": "Hombre de metal",
           "answer": "ROBOT",
           "direction": "vertical",
           "startRow": 1,
@@ -1200,7 +1200,7 @@
         },
         {
           "id": "sacar",
-          "clue": "Extraer",
+          "clue": "Opuesto a meter",
           "answer": "SACAR",
           "direction": "horizontal",
           "startRow": 2,
@@ -1375,7 +1375,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "vertical",
           "startRow": 1,
@@ -1408,7 +1408,7 @@
         },
         {
           "id": "besar",
-          "clue": "Dar un beso",
+          "clue": "Tocar con labios",
           "answer": "BESAR",
           "direction": "vertical",
           "startRow": 1,
@@ -1419,7 +1419,7 @@
         },
         {
           "id": "una",
-          "clue": "Artículo femenino",
+          "clue": "Había ___ vez",
           "answer": "UNA",
           "direction": "vertical",
           "startRow": 1,
@@ -1528,7 +1528,7 @@
         },
         {
           "id": "error",
-          "clue": "Fallo",
+          "clue": "Algo mal hecho",
           "answer": "ERROR",
           "direction": "vertical",
           "startRow": 1,
@@ -1605,7 +1605,7 @@
         },
         {
           "id": "sal",
-          "clue": "Hay en el mar",
+          "clue": "Va con la pimienta",
           "answer": "SAL",
           "direction": "horizontal",
           "startRow": 3,
@@ -1714,7 +1714,7 @@
       "words": [
         {
           "id": "atras",
-          "clue": "Detrás",
+          "clue": "No adelante",
           "answer": "ATRAS",
           "direction": "horizontal",
           "startRow": 1,
@@ -1890,7 +1890,7 @@
         },
         {
           "id": "oreja",
-          "clue": "Parte de la cabeza",
+          "clue": "Larga en el conejo",
           "answer": "OREJA",
           "direction": "horizontal",
           "startRow": 4,
@@ -2130,7 +2130,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "horizontal",
           "startRow": 2,
@@ -2218,7 +2218,7 @@
         },
         {
           "id": "ala",
-          "clue": "Para volar",
+          "clue": "El ave tiene dos",
           "answer": "ALA",
           "direction": "vertical",
           "startRow": 1,
@@ -2316,7 +2316,7 @@
         },
         {
           "id": "error",
-          "clue": "Fallo",
+          "clue": "Algo mal hecho",
           "answer": "ERROR",
           "direction": "vertical",
           "startRow": 1,
@@ -2338,7 +2338,7 @@
         },
         {
           "id": "reja",
-          "clue": "Barrotes",
+          "clue": "Puerta de barras",
           "answer": "REJA",
           "direction": "vertical",
           "startRow": 1,
@@ -2436,7 +2436,7 @@
         },
         {
           "id": "impar",
-          "clue": "No es par",
+          "clue": "Como el 3 o el 7",
           "answer": "IMPAR",
           "direction": "vertical",
           "startRow": 1,
@@ -2458,7 +2458,7 @@
         },
         {
           "id": "son",
-          "clue": "Ellos existen",
+          "clue": "Ellos ___ amigos",
           "answer": "SON",
           "direction": "vertical",
           "startRow": 3,
@@ -2590,7 +2590,7 @@
         },
         {
           "id": "sal",
-          "clue": "Hay en el mar",
+          "clue": "Va con la pimienta",
           "answer": "SAL",
           "direction": "vertical",
           "startRow": 3,
@@ -2655,7 +2655,7 @@
         },
         {
           "id": "salud",
-          "clue": "Estar sano",
+          "clue": "Tras un estornudo",
           "answer": "SALUD",
           "direction": "horizontal",
           "startRow": 3,
@@ -2764,7 +2764,7 @@
       "words": [
         {
           "id": "pesca",
-          "clue": "Sacar peces",
+          "clue": "Se hace con caña",
           "answer": "PESCA",
           "direction": "horizontal",
           "startRow": 1,
@@ -2906,7 +2906,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "horizontal",
           "startRow": 2,
@@ -3234,7 +3234,7 @@
         },
         {
           "id": "error",
-          "clue": "Fallo",
+          "clue": "Algo mal hecho",
           "answer": "ERROR",
           "direction": "vertical",
           "startRow": 1,
@@ -3256,7 +3256,7 @@
         },
         {
           "id": "reja",
-          "clue": "Barrotes",
+          "clue": "Puerta de barras",
           "answer": "REJA",
           "direction": "vertical",
           "startRow": 1,
@@ -3398,7 +3398,7 @@
         },
         {
           "id": "ala",
-          "clue": "Para volar",
+          "clue": "El ave tiene dos",
           "answer": "ALA",
           "direction": "vertical",
           "startRow": 1,
@@ -3474,7 +3474,7 @@
         },
         {
           "id": "oreja",
-          "clue": "Parte de la cabeza",
+          "clue": "Larga en el conejo",
           "answer": "OREJA",
           "direction": "horizontal",
           "startRow": 5,
@@ -3496,7 +3496,7 @@
         },
         {
           "id": "sacar",
-          "clue": "Extraer",
+          "clue": "Opuesto a meter",
           "answer": "SACAR",
           "direction": "vertical",
           "startRow": 1,
@@ -3550,7 +3550,7 @@
       "words": [
         {
           "id": "pesca",
-          "clue": "Sacar peces",
+          "clue": "Se hace con caña",
           "answer": "PESCA",
           "direction": "horizontal",
           "startRow": 1,
@@ -3943,7 +3943,7 @@
       "words": [
         {
           "id": "casar",
-          "clue": "Contraer boda",
+          "clue": "Unir en boda",
           "answer": "CASAR",
           "direction": "horizontal",
           "startRow": 1,
@@ -4020,7 +4020,7 @@
         },
         {
           "id": "salud",
-          "clue": "Estar sano",
+          "clue": "Tras un estornudo",
           "answer": "SALUD",
           "direction": "vertical",
           "startRow": 1,
@@ -4031,7 +4031,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "vertical",
           "startRow": 1,
@@ -4097,7 +4097,7 @@
         },
         {
           "id": "sal",
-          "clue": "Hay en el mar",
+          "clue": "Va con la pimienta",
           "answer": "SAL",
           "direction": "horizontal",
           "startRow": 3,
@@ -4272,7 +4272,7 @@
         },
         {
           "id": "ropa",
-          "clue": "Prendas",
+          "clue": "Va en el armario",
           "answer": "ROPA",
           "direction": "vertical",
           "startRow": 2,
@@ -4447,7 +4447,7 @@
         },
         {
           "id": "ala",
-          "clue": "Para volar",
+          "clue": "El ave tiene dos",
           "answer": "ALA",
           "direction": "vertical",
           "startRow": 3,
@@ -4534,7 +4534,7 @@
         },
         {
           "id": "atras",
-          "clue": "Detrás",
+          "clue": "No adelante",
           "answer": "ATRAS",
           "direction": "vertical",
           "startRow": 1,
@@ -4807,7 +4807,7 @@
         },
         {
           "id": "error",
-          "clue": "Fallo",
+          "clue": "Algo mal hecho",
           "answer": "ERROR",
           "direction": "vertical",
           "startRow": 1,
@@ -4829,7 +4829,7 @@
         },
         {
           "id": "reja",
-          "clue": "Barrotes",
+          "clue": "Puerta de barras",
           "answer": "REJA",
           "direction": "vertical",
           "startRow": 1,
@@ -5048,7 +5048,7 @@
         },
         {
           "id": "sacar",
-          "clue": "Extraer",
+          "clue": "Opuesto a meter",
           "answer": "SACAR",
           "direction": "vertical",
           "startRow": 1,
@@ -5059,7 +5059,7 @@
         },
         {
           "id": "ropa",
-          "clue": "Prendas",
+          "clue": "Va en el armario",
           "answer": "ROPA",
           "direction": "vertical",
           "startRow": 2,
@@ -5146,7 +5146,7 @@
         },
         {
           "id": "no",
-          "clue": "Negación",
+          "clue": "Opuesto a sí",
           "answer": "NO",
           "direction": "horizontal",
           "startRow": 2,
@@ -5168,7 +5168,7 @@
         },
         {
           "id": "oreja",
-          "clue": "Parte de la cabeza",
+          "clue": "Larga en el conejo",
           "answer": "OREJA",
           "direction": "horizontal",
           "startRow": 4,
@@ -5542,7 +5542,7 @@
         },
         {
           "id": "tetera",
-          "clue": "Para el té",
+          "clue": "Sirve la infusión",
           "answer": "TETERA",
           "direction": "vertical",
           "startRow": 1,
@@ -5564,7 +5564,7 @@
         },
         {
           "id": "rosado",
-          "clue": "Color rosa",
+          "clue": "Como el flamenco",
           "answer": "ROSADO",
           "direction": "vertical",
           "startRow": 1,
@@ -5629,7 +5629,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "horizontal",
           "startRow": 4,
@@ -5651,7 +5651,7 @@
         },
         {
           "id": "remero",
-          "clue": "El que rema",
+          "clue": "Mueve la canoa",
           "answer": "REMERO",
           "direction": "horizontal",
           "startRow": 5,
@@ -5673,7 +5673,7 @@
         },
         {
           "id": "besar",
-          "clue": "Dar un beso",
+          "clue": "Tocar con labios",
           "answer": "BESAR",
           "direction": "vertical",
           "startRow": 1,
@@ -5695,7 +5695,7 @@
         },
         {
           "id": "sal",
-          "clue": "Hay en el mar",
+          "clue": "Va con la pimienta",
           "answer": "SAL",
           "direction": "vertical",
           "startRow": 1,
@@ -5804,7 +5804,7 @@
         },
         {
           "id": "tetera",
-          "clue": "Para el té",
+          "clue": "Sirve la infusión",
           "answer": "TETERA",
           "direction": "horizontal",
           "startRow": 4,
@@ -5903,7 +5903,7 @@
         },
         {
           "id": "rosado",
-          "clue": "Color rosa",
+          "clue": "Como el flamenco",
           "answer": "ROSADO",
           "direction": "vertical",
           "startRow": 1,
@@ -6012,7 +6012,7 @@
         },
         {
           "id": "yema",
-          "clue": "Lo amarillo",
+          "clue": "Centro del huevo",
           "answer": "YEMA",
           "direction": "vertical",
           "startRow": 1,
@@ -6067,7 +6067,7 @@
         },
         {
           "id": "zorro",
-          "clue": "Astuto animal",
+          "clue": "Animal astuto",
           "answer": "ZORRO",
           "direction": "vertical",
           "startRow": 1,
@@ -6274,7 +6274,7 @@
         },
         {
           "id": "no",
-          "clue": "Negación",
+          "clue": "Opuesto a sí",
           "answer": "NO",
           "direction": "horizontal",
           "startRow": 2,
@@ -6602,7 +6602,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "horizontal",
           "startRow": 2,
@@ -6646,7 +6646,7 @@
         },
         {
           "id": "pesado",
-          "clue": "De mucho peso",
+          "clue": "Difícil de cargar",
           "answer": "PESADO",
           "direction": "horizontal",
           "startRow": 6,
@@ -6712,7 +6712,7 @@
         },
         {
           "id": "ala",
-          "clue": "Para volar",
+          "clue": "El ave tiene dos",
           "answer": "ALA",
           "direction": "vertical",
           "startRow": 1,
@@ -6723,7 +6723,7 @@
         },
         {
           "id": "yo",
-          "clue": "Primera persona",
+          "clue": "El que habla",
           "answer": "YO",
           "direction": "vertical",
           "startRow": 5,
@@ -6744,7 +6744,7 @@
       "words": [
         {
           "id": "clavel",
-          "clue": "Flor de ojal",
+          "clue": "Flor roja española",
           "answer": "CLAVEL",
           "direction": "horizontal",
           "startRow": 1,
@@ -6832,7 +6832,7 @@
         },
         {
           "id": "mayo",
-          "clue": "Quinto mes",
+          "clue": "Después de abril",
           "answer": "MAYO",
           "direction": "vertical",
           "startRow": 3,
@@ -6963,7 +6963,7 @@
         },
         {
           "id": "rosado",
-          "clue": "Color rosa",
+          "clue": "Como el flamenco",
           "answer": "ROSADO",
           "direction": "horizontal",
           "startRow": 6,
@@ -6985,7 +6985,7 @@
         },
         {
           "id": "una",
-          "clue": "Artículo femenino",
+          "clue": "Había ___ vez",
           "answer": "UNA",
           "direction": "vertical",
           "startRow": 1,
@@ -7160,7 +7160,7 @@
         },
         {
           "id": "radio",
-          "clue": "Se escucha",
+          "clue": "Suena en el auto",
           "answer": "RADIO",
           "direction": "vertical",
           "startRow": 1,
@@ -7313,7 +7313,7 @@
         },
         {
           "id": "no",
-          "clue": "Negación",
+          "clue": "Opuesto a sí",
           "answer": "NO",
           "direction": "horizontal",
           "startRow": 6,
@@ -7346,7 +7346,7 @@
         },
         {
           "id": "tetera",
-          "clue": "Para el té",
+          "clue": "Sirve la infusión",
           "answer": "TETERA",
           "direction": "vertical",
           "startRow": 1,
@@ -7357,7 +7357,7 @@
         },
         {
           "id": "oir",
-          "clue": "Percibir sonidos",
+          "clue": "Usar las orejas",
           "answer": "OIR",
           "direction": "vertical",
           "startRow": 3,
@@ -7390,7 +7390,7 @@
         },
         {
           "id": "salero",
-          "clue": "Guarda la sal",
+          "clue": "Frasco de mesa",
           "answer": "SALERO",
           "direction": "vertical",
           "startRow": 1,
@@ -7641,7 +7641,7 @@
         },
         {
           "id": "ala",
-          "clue": "Para volar",
+          "clue": "El ave tiene dos",
           "answer": "ALA",
           "direction": "horizontal",
           "startRow": 5,
@@ -7707,7 +7707,7 @@
         },
         {
           "id": "lata",
-          "clue": "Envase de metal",
+          "clue": "De atún o refresco",
           "answer": "LATA",
           "direction": "vertical",
           "startRow": 1,
@@ -7805,7 +7805,7 @@
         },
         {
           "id": "velero",
-          "clue": "Barco de vela",
+          "clue": "Lo mueve el viento",
           "answer": "VELERO",
           "direction": "horizontal",
           "startRow": 6,
@@ -7903,7 +7903,7 @@
       "words": [
         {
           "id": "bajada",
-          "clue": "Pendiente abajo",
+          "clue": "No es subida",
           "answer": "BAJADA",
           "direction": "horizontal",
           "startRow": 1,
@@ -7980,7 +7980,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "vertical",
           "startRow": 1,
@@ -8265,7 +8265,7 @@
         },
         {
           "id": "roedor",
-          "clue": "Dientes que roen",
+          "clue": "Ratón o ardilla",
           "answer": "ROEDOR",
           "direction": "horizontal",
           "startRow": 3,
@@ -8342,7 +8342,7 @@
         },
         {
           "id": "rie",
-          "clue": "Suelta risas",
+          "clue": "Hace ja, ja, ja",
           "answer": "RIE",
           "direction": "vertical",
           "startRow": 1,
@@ -8440,7 +8440,7 @@
         },
         {
           "id": "sal",
-          "clue": "Hay en el mar",
+          "clue": "Va con la pimienta",
           "answer": "SAL",
           "direction": "horizontal",
           "startRow": 3,
@@ -8802,7 +8802,7 @@
         },
         {
           "id": "no",
-          "clue": "Negación",
+          "clue": "Opuesto a sí",
           "answer": "NO",
           "direction": "vertical",
           "startRow": 1,
@@ -9197,7 +9197,7 @@
         },
         {
           "id": "oso",
-          "clue": "Hiberna",
+          "clue": "Le gusta la miel",
           "answer": "OSO",
           "direction": "vertical",
           "startRow": 1,
@@ -9328,7 +9328,7 @@
         },
         {
           "id": "pesado",
-          "clue": "De mucho peso",
+          "clue": "Difícil de cargar",
           "answer": "PESADO",
           "direction": "vertical",
           "startRow": 1,
@@ -9426,7 +9426,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "horizontal",
           "startRow": 4,
@@ -9624,7 +9624,7 @@
         },
         {
           "id": "pareja",
-          "clue": "Par de personas",
+          "clue": "Dos que bailan",
           "answer": "PAREJA",
           "direction": "vertical",
           "startRow": 1,
@@ -9668,7 +9668,7 @@
         },
         {
           "id": "yo",
-          "clue": "Primera persona",
+          "clue": "El que habla",
           "answer": "YO",
           "direction": "vertical",
           "startRow": 5,
@@ -9701,7 +9701,7 @@
         },
         {
           "id": "moreno",
-          "clue": "De piel oscura",
+          "clue": "De pelo oscuro",
           "answer": "MORENO",
           "direction": "vertical",
           "startRow": 1,
@@ -9744,7 +9744,7 @@
         },
         {
           "id": "sabado",
-          "clue": "Día de descanso",
+          "clue": "Antes del domingo",
           "answer": "SABADO",
           "direction": "horizontal",
           "startRow": 3,
@@ -9986,7 +9986,7 @@
         },
         {
           "id": "clavel",
-          "clue": "Flor de ojal",
+          "clue": "Flor roja española",
           "answer": "CLAVEL",
           "direction": "vertical",
           "startRow": 1,
@@ -10008,7 +10008,7 @@
         },
         {
           "id": "ala",
-          "clue": "Para volar",
+          "clue": "El ave tiene dos",
           "answer": "ALA",
           "direction": "vertical",
           "startRow": 1,
@@ -10194,7 +10194,7 @@
         },
         {
           "id": "roedor",
-          "clue": "Dientes que roen",
+          "clue": "Ratón o ardilla",
           "answer": "ROEDOR",
           "direction": "vertical",
           "startRow": 1,
@@ -10249,7 +10249,7 @@
         },
         {
           "id": "una",
-          "clue": "Artículo femenino",
+          "clue": "Había ___ vez",
           "answer": "UNA",
           "direction": "horizontal",
           "startRow": 4,
@@ -10326,7 +10326,7 @@
         },
         {
           "id": "oso",
-          "clue": "Hiberna",
+          "clue": "Le gusta la miel",
           "answer": "OSO",
           "direction": "vertical",
           "startRow": 1,
@@ -10490,7 +10490,7 @@
         },
         {
           "id": "al",
-          "clue": "A más el",
+          "clue": "Voy ___ parque",
           "answer": "AL",
           "direction": "vertical",
           "startRow": 5,
@@ -10676,7 +10676,7 @@
         },
         {
           "id": "no",
-          "clue": "Negación",
+          "clue": "Opuesto a sí",
           "answer": "NO",
           "direction": "vertical",
           "startRow": 5,
@@ -10796,7 +10796,7 @@
         },
         {
           "id": "yema",
-          "clue": "Lo amarillo",
+          "clue": "Centro del huevo",
           "answer": "YEMA",
           "direction": "vertical",
           "startRow": 1,
@@ -10851,7 +10851,7 @@
         },
         {
           "id": "zorro",
-          "clue": "Astuto animal",
+          "clue": "Animal astuto",
           "answer": "ZORRO",
           "direction": "vertical",
           "startRow": 1,
@@ -11420,7 +11420,7 @@
         },
         {
           "id": "alto",
-          "clue": "Elevado",
+          "clue": "Como la jirafa",
           "answer": "ALTO",
           "direction": "horizontal",
           "startRow": 4,
@@ -11551,7 +11551,7 @@
       "words": [
         {
           "id": "alegre",
-          "clue": "Lleno de alegría",
+          "clue": "Contento, feliz",
           "answer": "ALEGRE",
           "direction": "horizontal",
           "startRow": 1,
@@ -11694,7 +11694,7 @@
         },
         {
           "id": "rey",
-          "clue": "Monarca",
+          "clue": "Lleva corona",
           "answer": "REY",
           "direction": "vertical",
           "startRow": 4,
@@ -11737,7 +11737,7 @@
         },
         {
           "id": "mia",
-          "clue": "Propia de mí",
+          "clue": "No es tuya",
           "answer": "MIA",
           "direction": "horizontal",
           "startRow": 2,

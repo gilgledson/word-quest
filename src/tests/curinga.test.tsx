@@ -161,9 +161,13 @@ describe("Curinga: regras do motor", () => {
   });
   it("fechar uma palavra com o curinga paga o bônus da palavra inteira", () => {
     const s = structuredClone(withJoker());
-    const word = level.words.find((w) => positions(w).length === 2)!;
-    const [first, open] = positions(word);
-    engine.rack.lockCell(s, first.key, "p");
+    // A palavra mais curta da fase, com todas as casas já do jogador menos a última.
+    const word = [...level.words].sort(
+      (a, b) => positions(a).length - positions(b).length,
+    )[0];
+    const cells = positions(word);
+    const open = cells[cells.length - 1];
+    for (const c of cells.slice(0, -1)) engine.rack.lockCell(s, c.key, "p");
     const placed = engine.insert(s, word.id, JOKER, open.key);
     const r = engine.confirm(placed, "p");
     expect(engine.solved(r.session).map((w) => w.id)).toContain(word.id);

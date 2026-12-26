@@ -12,7 +12,7 @@
 | SO | ¡Alto, caballo! | culture | V26 |
 | TIMO | Engaño | feelings | L27 |
 | TOCADOR | Mueble de espejo | home | L27 |
-| GUANACO | Pariente llama | animals | V27 |
+| GUANACO | Primo de la llama | animals | V27 |
 | OSAR | Atreverse | actions | L28 |
 | OSADO | Atrevido, audaz | feelings | V28 |
 | ALONDRA | Canta al volar | animals | L29 |
@@ -26,7 +26,7 @@
 | AZUCENA | Flor blanca | nature | L35 |
 | FARSA | Mentira, engaño | feelings | L35 |
 | ABDOMEN | Zona del vientre | body | V35 |
-| TENDERO | Dueño de tienda | jobs | L36 |
+| TENDERO | Vende en el barrio | jobs | L36 |
 | PANACEA | Remedio de todo | culture | L37 |
 | RIA | Brazo de mar | nature | L38 |
 | ANILLAS | Dos aros colgantes | sports | L39 |
@@ -50,7 +50,7 @@
 | MARIMBA | Xilófono de madera | culture | fora das grades |
 | OPERA | Obra cantada | culture | fora das grades |
 | PIRUETA | Giro en un pie | sports | fora das grades |
-| SUMO | Grado máximo | feelings | fora das grades |
+| SUMO | Lucha japonesa | feelings | fora das grades |
 | TEA | Antorcha | objects | fora das grades |
 | TORTOLA | Paloma chica | animals | fora das grades |
 
@@ -58,7 +58,6 @@
 
 | Palavra | Pista | Coleção | Primeira aparição |
 |---|---|---|---|
-| ROGAR | Suplicar | actions | L5 |
 | CAL | Polvo blanco | objects | V9 |
 | ALEJAR | Poner más lejos | actions | L26 |
 | ENSAYAR | Practicar antes | actions | L26 |
@@ -82,10 +81,10 @@
 | AMULETO | Objeto de suerte | culture | V31 |
 | LEALTAD | Fidelidad | feelings | V31 |
 | TUL | Tela fina | home | V31 |
-| DEDAL | Protege el dedo | home | L32 |
+| DEDAL | Capuchón de coser | home | L32 |
 | DENSO | Espeso | science | L32 |
 | ERE | Letra R suave | school | L32 |
-| SENDA | Sendero | places | L32 |
+| SENDA | Camino estrecho | places | L32 |
 | CARRIL | Calle de la pista | places | V32 |
 | COZ | Patada de mula | animals | V32 |
 | IRIS | Color del ojo | body | V32 |
@@ -109,9 +108,9 @@
 | RIFAR | Sortear | actions | L38 |
 | ENVASE | Frasco o lata | objects | V38 |
 | ESFERA | Bola perfecta | school | V38 |
-| HAZ | Rayo de luz | science | V38 |
+| HAZ | Realiza tú | science | V38 |
 | TERNURA | Dulzura, afecto | feelings | L40 |
-| ESPONJA | Animal poroso | animals | V40 |
+| ESPONJA | Absorbe agua | animals | V40 |
 | TEJA | Pieza del techo | home | V40 |
 | ÑANDU | Avestruz sureño | animals | L42 |
 | ORIGEN | Comienzo, raíz | science | V42 |
@@ -120,7 +119,7 @@
 | ATLAS | Libro de mapas | school | V44 |
 | DUETO | Canto a dos | culture | L46 |
 | ARCA | Baúl grande | objects | V47 |
-| SOCIAL | De la sociedad | culture | V47 |
+| SOCIAL | Como una fiesta | culture | V47 |
 | HOZ | Hierro curvo | jobs | L48 |
 | SOLER | Tener hábito | actions | V48 |
 | HIGADO | Víscera de res | body | L50 |
@@ -139,5 +138,6 @@
 | PEON | Pieza menor | sports | fora das grades |
 | RACION | Lo que toca | food | fora das grades |
 | ROER | Morder de a poco | actions | fora das grades |
+| ROGAR | Suplicar | actions | fora das grades |
 | VIL | Malvado, ruin | feelings | fora das grades |
 

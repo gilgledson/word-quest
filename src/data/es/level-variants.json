@@ -2,22 +2,22 @@
   "aldea-2": [
     [
       {
-        "id": "era",
-        "clue": "Época larga",
-        "dica": "Período largo de la historia.",
-        "answer": "ERA",
+        "id": "ocho",
+        "clue": "Siete más uno",
+        "dica": "Número que sigue al siete.",
+        "answer": "OCHO",
         "direction": "horizontal",
         "startRow": 1,
-        "startCol": 1,
+        "startCol": 2,
         "clueRow": 1,
-        "clueCol": 0,
+        "clueCol": 1,
         "arrow": "right"
       },
       {
-        "id": "sello",
-        "clue": "Marca de tinta",
-        "dica": "Pieza que deja una marca de tinta en un papel.",
-        "answer": "SELLO",
+        "id": "pala",
+        "clue": "Para cavar",
+        "dica": "Herramienta con mango para cavar o mover tierra.",
+        "answer": "PALA",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -26,22 +26,22 @@
         "arrow": "right"
       },
       {
-        "id": "leer",
-        "clue": "Mirar un texto",
-        "dica": "Pasar la vista por lo escrito y entenderlo.",
-        "answer": "LEER",
+        "id": "asado",
+        "clue": "A la parrilla",
+        "dica": "Carne cocinada sobre brasas en la parrilla.",
+        "answer": "ASADO",
         "direction": "horizontal",
         "startRow": 3,
-        "startCol": 2,
+        "startCol": 1,
         "clueRow": 3,
-        "clueCol": 1,
+        "clueCol": 0,
         "arrow": "right"
       },
       {
-        "id": "notar",
-        "clue": "Percibir",
-        "dica": "Darse cuenta de algo.",
-        "answer": "NOTAR",
+        "id": "tirar",
+        "clue": "Lanzar",
+        "dica": "Arrojar algo con la mano.",
+        "answer": "TIRAR",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -50,10 +50,10 @@
         "arrow": "right"
       },
       {
-        "id": "ojala",
-        "clue": "Así sea",
-        "dica": "Expresión de deseo de que algo ocurra.",
-        "answer": "OJALA",
+        "id": "oso",
+        "clue": "Le gusta la miel",
+        "dica": "Mamífero grande y peludo que duerme en invierno.",
+        "answer": "OSO",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -62,34 +62,22 @@
         "arrow": "right"
       },
       {
-        "id": "es",
-        "clue": "Existe, está",
-        "dica": "Forma del verbo ser en tercera persona del presente.",
-        "answer": "ES",
+        "id": "pato",
+        "clue": "Hace cuac",
+        "dica": "Ave que nada en lagunas y hace cuac.",
+        "answer": "PATO",
         "direction": "vertical",
-        "startRow": 1,
+        "startRow": 2,
         "startCol": 1,
-        "clueRow": 0,
+        "clueRow": 1,
         "clueCol": 1,
         "arrow": "down"
       },
       {
-        "id": "no",
-        "clue": "Negación",
-        "dica": "Palabra que se usa para negar o rechazar algo.",
-        "answer": "NO",
-        "direction": "vertical",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 3,
-        "clueCol": 1,
-        "arrow": "down"
-      },
-      {
-        "id": "reloj",
-        "clue": "Marca la hora",
-        "dica": "Aparato que mide y muestra la hora.",
-        "answer": "RELOJ",
+        "id": "oasis",
+        "clue": "Agua en desierto",
+        "dica": "Lugar con agua y plantas en medio del desierto.",
+        "answer": "OASIS",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -98,10 +86,10 @@
         "arrow": "down"
       },
       {
-        "id": "aleta",
-        "clue": "Remo del pez",
-        "dica": "Parte del pez que le sirve para nadar.",
-        "answer": "ALETA",
+        "id": "claro",
+        "clue": "Con mucha luz",
+        "dica": "Que tiene luz o se entiende con facilidad.",
+        "answer": "CLARO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -110,10 +98,134 @@
         "arrow": "down"
       },
       {
-        "id": "leal",
-        "clue": "Fiel",
-        "dica": "Que no traiciona a sus amigos ni a sus ideas.",
-        "answer": "LEAL",
+        "id": "hada",
+        "clue": "Tiene varita",
+        "dica": "Personaje de cuentos con alas y varita mágica.",
+        "answer": "HADA",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 4,
+        "clueRow": 0,
+        "clueCol": 4,
+        "arrow": "down"
+      },
+      {
+        "id": "oro",
+        "clue": "Metal amarillo",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
+        "answer": "ORO",
+        "direction": "vertical",
+        "startRow": 3,
+        "startCol": 5,
+        "clueRow": 2,
+        "clueCol": 5,
+        "arrow": "down"
+      }
+    ]
+  ],
+  "aldea-3": [
+    [
+      {
+        "id": "mar",
+        "clue": "Agua salada",
+        "dica": "Gran extensión de agua salada.",
+        "answer": "MAR",
+        "direction": "horizontal",
+        "startRow": 1,
+        "startCol": 1,
+        "clueRow": 1,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "loro",
+        "clue": "Ave que habla",
+        "dica": "Ave colorida que puede imitar palabras.",
+        "answer": "LORO",
+        "direction": "horizontal",
+        "startRow": 2,
+        "startCol": 2,
+        "clueRow": 2,
+        "clueCol": 1,
+        "arrow": "right"
+      },
+      {
+        "id": "saber",
+        "clue": "Conocer",
+        "dica": "Tener conocimiento de algo.",
+        "answer": "SABER",
+        "direction": "horizontal",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 3,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "oir",
+        "clue": "Usar las orejas",
+        "dica": "Percibir los sonidos con los oídos.",
+        "answer": "OIR",
+        "direction": "horizontal",
+        "startRow": 4,
+        "startCol": 3,
+        "clueRow": 4,
+        "clueCol": 2,
+        "arrow": "right"
+      },
+      {
+        "id": "letra",
+        "clue": "La A es una",
+        "dica": "Cada signo con que se escriben palabras.",
+        "answer": "LETRA",
+        "direction": "horizontal",
+        "startRow": 5,
+        "startCol": 1,
+        "clueRow": 5,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "sol",
+        "clue": "Sale de día",
+        "dica": "La estrella que da luz y calor a la Tierra.",
+        "answer": "SOL",
+        "direction": "vertical",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 2,
+        "clueCol": 1,
+        "arrow": "down"
+      },
+      {
+        "id": "ala",
+        "clue": "El ave tiene dos",
+        "dica": "Parte del cuerpo de aves e insectos que les permite volar.",
+        "answer": "ALA",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 2,
+        "clueRow": 0,
+        "clueCol": 2,
+        "arrow": "down"
+      },
+      {
+        "id": "robot",
+        "clue": "Hombre de metal",
+        "dica": "Máquina que hace tareas de forma automática.",
+        "answer": "ROBOT",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 3,
+        "clueRow": 0,
+        "clueCol": 3,
+        "arrow": "down"
+      },
+      {
+        "id": "reir",
+        "clue": "Hacer ja, ja, ja",
+        "dica": "Mostrar alegría con la boca y la voz.",
+        "answer": "REIR",
         "direction": "vertical",
         "startRow": 2,
         "startCol": 4,
@@ -135,149 +247,13 @@
       }
     ]
   ],
-  "aldea-3": [
-    [
-      {
-        "id": "sabor",
-        "clue": "Lo nota la lengua",
-        "dica": "Lo que se siente en la boca al probar algo.",
-        "answer": "SABOR",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 1,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "ahora",
-        "clue": "En este momento",
-        "dica": "En el tiempo presente, ya mismo.",
-        "answer": "AHORA",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 1,
-        "clueRow": 2,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "ley",
-        "clue": "Norma legal",
-        "dica": "Regla que dicta una autoridad y todos deben cumplir.",
-        "answer": "LEY",
-        "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 3,
-        "clueRow": 3,
-        "clueCol": 2,
-        "arrow": "right"
-      },
-      {
-        "id": "enojo",
-        "clue": "Enfado",
-        "dica": "Molestia o irritación contra algo o alguien.",
-        "answer": "ENOJO",
-        "direction": "horizontal",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 4,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "risa",
-        "clue": "Carcajada",
-        "dica": "Sonido y gesto que muestran alegría.",
-        "answer": "RISA",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 1,
-        "clueRow": 5,
-        "clueCol": 0,
-        "arrow": "right"
-      },
-      {
-        "id": "saber",
-        "clue": "Conocer",
-        "dica": "Tener conocimiento de algo.",
-        "answer": "SABER",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 0,
-        "clueCol": 1,
-        "arrow": "down"
-      },
-      {
-        "id": "ah",
-        "clue": "Expresa sorpresa",
-        "dica": "Interjección que muestra asombro o que algo se entendió.",
-        "answer": "AH",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 2,
-        "clueRow": 0,
-        "clueCol": 2,
-        "arrow": "down"
-      },
-      {
-        "id": "ni",
-        "clue": "Tampoco",
-        "dica": "Conjunción que une negaciones: ... sí ... no.",
-        "answer": "NI",
-        "direction": "vertical",
-        "startRow": 4,
-        "startCol": 2,
-        "clueRow": 3,
-        "clueCol": 2,
-        "arrow": "down"
-      },
-      {
-        "id": "bolos",
-        "clue": "Juego de pinos",
-        "dica": "Juego en que se derriban pinos con una bola.",
-        "answer": "BOLOS",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 3,
-        "clueRow": 0,
-        "clueCol": 3,
-        "arrow": "down"
-      },
-      {
-        "id": "oreja",
-        "clue": "Parte de la cabeza",
-        "dica": "Parte externa del oído, a cada lado de la cabeza.",
-        "answer": "OREJA",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 0,
-        "clueCol": 4,
-        "arrow": "down"
-      },
-      {
-        "id": "rayo",
-        "clue": "Chispa del cielo",
-        "dica": "Descarga eléctrica que cae en una tormenta.",
-        "answer": "RAYO",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 5,
-        "clueRow": 0,
-        "clueCol": 5,
-        "arrow": "down"
-      }
-    ]
-  ],
   "aldea-4": [
     [
       {
-        "id": "atajo",
-        "clue": "Camino corto",
-        "dica": "Senda que acorta la distancia a un lugar.",
-        "answer": "ATAJO",
+        "id": "lobo",
+        "clue": "Aúlla a la luna",
+        "dica": "Animal salvaje parecido al perro que aúlla a la luna.",
+        "answer": "LOBO",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
@@ -286,34 +262,34 @@
         "arrow": "right"
       },
       {
-        "id": "local",
-        "clue": "Del lugar",
-        "dica": "Propio de un sitio; también tienda o recinto.",
-        "answer": "LOCAL",
+        "id": "asi",
+        "clue": "De este modo",
+        "dica": "Adverbio que significa de esta manera.",
+        "answer": "ASI",
         "direction": "horizontal",
         "startRow": 2,
-        "startCol": 1,
+        "startCol": 3,
         "clueRow": 2,
+        "clueCol": 2,
+        "arrow": "right"
+      },
+      {
+        "id": "adios",
+        "clue": "Despedida",
+        "dica": "Palabra que se dice al separarse de alguien.",
+        "answer": "ADIOS",
+        "direction": "horizontal",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 3,
         "clueCol": 0,
         "arrow": "right"
       },
       {
-        "id": "remo",
-        "clue": "Pala de barco",
-        "dica": "Pala larga para mover una barca en el agua.",
-        "answer": "REMO",
-        "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 2,
-        "clueRow": 3,
-        "clueCol": 1,
-        "arrow": "right"
-      },
-      {
-        "id": "error",
-        "clue": "Fallo",
-        "dica": "Acción o idea que no es correcta.",
-        "answer": "ERROR",
+        "id": "mal",
+        "clue": "Opuesto a bien",
+        "dica": "De manera incorrecta o desagradable.",
+        "answer": "MAL",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -322,10 +298,10 @@
         "arrow": "right"
       },
       {
-        "id": "leon",
-        "clue": "Rey de la selva",
-        "dica": "Felino grande con melena que ruge.",
-        "answer": "LEON",
+        "id": "arena",
+        "clue": "Hay en la playa",
+        "dica": "Granitos de piedra que forman playas y dunas.",
+        "answer": "ARENA",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
@@ -334,10 +310,10 @@
         "arrow": "right"
       },
       {
-        "id": "al",
-        "clue": "A más el",
-        "dica": "Unión de la preposición a con el artículo el.",
-        "answer": "AL",
+        "id": "llama",
+        "clue": "Animal andino",
+        "dica": "Animal de los Andes que da lana y escupe.",
+        "answer": "LLAMA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
@@ -346,34 +322,22 @@
         "arrow": "down"
       },
       {
-        "id": "el",
-        "clue": "Artículo masculino",
-        "dica": "Palabra que va antes de un sustantivo masculino singular.",
-        "answer": "EL",
+        "id": "dar",
+        "clue": "Entregar",
+        "dica": "Entregar algo a otra persona.",
+        "answer": "DAR",
         "direction": "vertical",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 3,
-        "clueCol": 1,
-        "arrow": "down"
-      },
-      {
-        "id": "torre",
-        "clue": "Edificio alto",
-        "dica": "Construcción mucho más alta que ancha.",
-        "answer": "TORRE",
-        "direction": "vertical",
-        "startRow": 1,
+        "startRow": 3,
         "startCol": 2,
-        "clueRow": 0,
+        "clueRow": 2,
         "clueCol": 2,
         "arrow": "down"
       },
       {
-        "id": "acero",
-        "clue": "Metal duro",
-        "dica": "Aleación muy resistente de hierro y carbono.",
-        "answer": "ACERO",
+        "id": "baile",
+        "clue": "Danza",
+        "dica": "Movimiento del cuerpo al ritmo de la música.",
+        "answer": "BAILE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 3,
@@ -382,10 +346,10 @@
         "arrow": "down"
       },
       {
-        "id": "jamon",
-        "clue": "Fiambre de cerdo",
-        "dica": "Pierna de cerdo curada o cocida, en rebanadas.",
-        "answer": "JAMON",
+        "id": "oso",
+        "clue": "Le gusta la miel",
+        "dica": "Mamífero grande y peludo que duerme en invierno.",
+        "answer": "OSO",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -394,14 +358,14 @@
         "arrow": "down"
       },
       {
-        "id": "olor",
-        "clue": "Lo capta la nariz",
-        "dica": "Lo que se percibe con el olfato.",
-        "answer": "OLOR",
+        "id": "isla",
+        "clue": "Rodeada de mar",
+        "dica": "Tierra rodeada de agua por todos lados.",
+        "answer": "ISLA",
         "direction": "vertical",
-        "startRow": 1,
+        "startRow": 2,
         "startCol": 5,
-        "clueRow": 0,
+        "clueRow": 1,
         "clueCol": 5,
         "arrow": "down"
       }
@@ -410,22 +374,22 @@
   "aldea-5": [
     [
       {
-        "id": "reloj",
-        "clue": "Marca la hora",
-        "dica": "Aparato que mide y muestra la hora.",
-        "answer": "RELOJ",
+        "id": "vaca",
+        "clue": "Da leche",
+        "dica": "Animal de granja que muge y nos da leche.",
+        "answer": "VACA",
         "direction": "horizontal",
         "startRow": 1,
-        "startCol": 1,
+        "startCol": 2,
         "clueRow": 1,
-        "clueCol": 0,
+        "clueCol": 1,
         "arrow": "right"
       },
       {
-        "id": "un",
-        "clue": "Uno, sin la o",
-        "dica": "Artículo indefinido masculino singular.",
-        "answer": "UN",
+        "id": "mora",
+        "clue": "Fruta negra",
+        "dica": "Fruta pequeña, negra o morada, en granitos.",
+        "answer": "MORA",
         "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
@@ -434,22 +398,10 @@
         "arrow": "right"
       },
       {
-        "id": "tu",
-        "clue": "Posesivo de ti",
-        "dica": "Indica que algo es tuyo, como en ... libro o ... casa.",
-        "answer": "TU",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 4,
-        "clueRow": 2,
-        "clueCol": 3,
-        "arrow": "right"
-      },
-      {
-        "id": "temor",
-        "clue": "Miedo",
-        "dica": "Sentimiento de inquietud ante un peligro.",
-        "answer": "TEMOR",
+        "id": "acero",
+        "clue": "Metal duro",
+        "dica": "Aleación muy resistente de hierro y carbono.",
+        "answer": "ACERO",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
@@ -458,10 +410,10 @@
         "arrow": "right"
       },
       {
-        "id": "araña",
-        "clue": "Teje su red",
-        "dica": "Animal de ocho patas que teje telarañas.",
-        "answer": "ARAÑA",
+        "id": "ganar",
+        "clue": "Vencer",
+        "dica": "Obtener la victoria en un juego o competencia.",
+        "answer": "GANAR",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
@@ -470,34 +422,34 @@
         "arrow": "right"
       },
       {
-        "id": "olor",
-        "clue": "Lo capta la nariz",
-        "dica": "Lo que se percibe con el olfato.",
-        "answer": "OLOR",
+        "id": "ola",
+        "clue": "Onda del mar",
+        "dica": "Agua del mar que sube y rompe en la orilla.",
+        "answer": "OLA",
         "direction": "horizontal",
         "startRow": 5,
-        "startCol": 2,
+        "startCol": 1,
         "clueRow": 5,
-        "clueCol": 1,
+        "clueCol": 0,
         "arrow": "right"
       },
       {
-        "id": "ruta",
-        "clue": "Camino a seguir",
-        "dica": "Camino que se sigue para ir de un lugar a otro.",
-        "answer": "RUTA",
+        "id": "mago",
+        "clue": "Hace trucos",
+        "dica": "Artista que hace trucos de magia.",
+        "answer": "MAGO",
         "direction": "vertical",
-        "startRow": 1,
+        "startRow": 2,
         "startCol": 1,
-        "clueRow": 0,
+        "clueRow": 1,
         "clueCol": 1,
         "arrow": "down"
       },
       {
-        "id": "enero",
-        "clue": "Primer mes",
-        "dica": "El mes con que empieza el año.",
-        "answer": "ENERO",
+        "id": "vocal",
+        "clue": "A, e, i, o, u",
+        "dica": "Letra que suena sola, como la a o la e.",
+        "answer": "VOCAL",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
@@ -506,22 +458,22 @@
         "arrow": "down"
       },
       {
-        "id": "mal",
-        "clue": "Opuesto a bien",
-        "dica": "De manera incorrecta o desagradable.",
-        "answer": "MAL",
+        "id": "arena",
+        "clue": "Hay en la playa",
+        "dica": "Granitos de piedra que forman playas y dunas.",
+        "answer": "ARENA",
         "direction": "vertical",
-        "startRow": 3,
+        "startRow": 1,
         "startCol": 3,
-        "clueRow": 2,
+        "clueRow": 0,
         "clueCol": 3,
         "arrow": "down"
       },
       {
-        "id": "otoño",
-        "clue": "Caen las hojas",
-        "dica": "Estación en que los árboles pierden sus hojas.",
-        "answer": "OTOÑO",
+        "id": "cara",
+        "clue": "Rostro",
+        "dica": "Parte delantera de la cabeza, con ojos, nariz y boca.",
+        "answer": "CARA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
@@ -530,14 +482,14 @@
         "arrow": "down"
       },
       {
-        "id": "jurar",
-        "clue": "Prometer",
-        "dica": "Afirmar algo con firmeza o hacer una promesa.",
-        "answer": "JURAR",
+        "id": "oro",
+        "clue": "Metal amarillo",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
+        "answer": "ORO",
         "direction": "vertical",
-        "startRow": 1,
+        "startRow": 3,
         "startCol": 5,
-        "clueRow": 0,
+        "clueRow": 2,
         "clueCol": 5,
         "arrow": "down"
       }
@@ -855,8 +807,8 @@
     [
       {
         "id": "besar",
-        "clue": "Dar un beso",
-        "dica": "Tocar con los labios en señal de cariño o saludo.",
+        "clue": "Tocar con labios",
+        "dica": "Dar una muestra de cariño con la boca, en la mejilla o la frente.",
         "answer": "BESAR",
         "direction": "horizontal",
         "startRow": 1,
@@ -891,7 +843,7 @@
       },
       {
         "id": "letra",
-        "clue": "Signo del alfabeto",
+        "clue": "La A es una",
         "dica": "Cada signo con que se escriben palabras.",
         "answer": "LETRA",
         "direction": "horizontal",
@@ -999,7 +951,7 @@
       },
       {
         "id": "rosado",
-        "clue": "Color rosa",
+        "clue": "Como el flamenco",
         "dica": "Que tiene un color entre el rojo y el blanco.",
         "answer": "ROSADO",
         "direction": "vertical",
@@ -1027,8 +979,8 @@
       },
       {
         "id": "banda",
-        "clue": "Línea lateral",
-        "dica": "Línea que marca cada costado de la cancha.",
+        "clue": "Grupo musical",
+        "dica": "Conjunto de personas que tocan música juntas.",
         "answer": "BANDA",
         "direction": "horizontal",
         "startRow": 2,
@@ -1147,8 +1099,8 @@
       },
       {
         "id": "salero",
-        "clue": "Guarda la sal",
-        "dica": "Recipiente pequeño de mesa para la sal.",
+        "clue": "Frasco de mesa",
+        "dica": "Recipiente pequeño con agujeros que va junto a la pimienta.",
         "answer": "SALERO",
         "direction": "vertical",
         "startRow": 1,
@@ -1175,7 +1127,7 @@
       },
       {
         "id": "horno",
-        "clue": "Para hornear",
+        "clue": "Aquí se hace pan",
         "dica": "Aparato cerrado que cocina con calor.",
         "answer": "HORNO",
         "direction": "horizontal",
@@ -1187,7 +1139,7 @@
       },
       {
         "id": "ala",
-        "clue": "Para volar",
+        "clue": "El ave tiene dos",
         "dica": "Parte del cuerpo de aves e insectos que les permite volar.",
         "answer": "ALA",
         "direction": "horizontal",
@@ -1359,7 +1311,7 @@
       },
       {
         "id": "debajo",
-        "clue": "En lo bajo",
+        "clue": "No encima",
         "dica": "En un lugar inferior respecto a otra cosa.",
         "answer": "DEBAJO",
         "direction": "horizontal",
@@ -1372,7 +1324,7 @@
       {
         "id": "oro",
         "clue": "Metal amarillo",
-        "dica": "Metal precioso de color amarillo brillante.",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
         "answer": "ORO",
         "direction": "horizontal",
         "startRow": 6,
@@ -1407,7 +1359,7 @@
       },
       {
         "id": "toser",
-        "clue": "Echar tos",
+        "clue": "Hacer cof, cof",
         "dica": "Expulsar aire con fuerza por la garganta.",
         "answer": "TOSER",
         "direction": "vertical",
@@ -1419,8 +1371,8 @@
       },
       {
         "id": "lavabo",
-        "clue": "Lavamanos",
-        "dica": "Pila del baño para lavarse manos y cara.",
+        "clue": "Pila del baño",
+        "dica": "Mueble con agua donde uno se asea las manos y la cara.",
         "answer": "LAVABO",
         "direction": "vertical",
         "startRow": 1,
@@ -1763,7 +1715,7 @@
       },
       {
         "id": "al",
-        "clue": "A más el",
+        "clue": "Voy ___ parque",
         "dica": "Unión de la preposición a con el artículo el.",
         "answer": "AL",
         "direction": "vertical",
@@ -1851,8 +1803,8 @@
       },
       {
         "id": "peinar",
-        "clue": "Usar el peine",
-        "dica": "Arreglar el pelo con un peine o un cepillo.",
+        "clue": "Arreglar el pelo",
+        "dica": "Poner el cabello en orden con un cepillo.",
         "answer": "PEINAR",
         "direction": "horizontal",
         "startRow": 2,
@@ -2167,7 +2119,7 @@
       },
       {
         "id": "rosado",
-        "clue": "Color rosa",
+        "clue": "Como el flamenco",
         "dica": "Que tiene un color entre el rojo y el blanco.",
         "answer": "ROSADO",
         "direction": "vertical",
@@ -2291,7 +2243,7 @@
       },
       {
         "id": "isla",
-        "clue": "Tierra rodeada",
+        "clue": "Rodeada de mar",
         "dica": "Tierra rodeada de agua por todos lados.",
         "answer": "ISLA",
         "direction": "vertical",
@@ -2559,7 +2511,7 @@
       },
       {
         "id": "al",
-        "clue": "A más el",
+        "clue": "Voy ___ parque",
         "dica": "Unión de la preposición a con el artículo el.",
         "answer": "AL",
         "direction": "vertical",
@@ -2623,8 +2575,8 @@
       },
       {
         "id": "ajo",
-        "clue": "Diente de sabor",
-        "dica": "Bulbo de dientes blancos con olor y sabor fuertes.",
+        "clue": "Ahuyenta vampiros",
+        "dica": "Bulbo blanco de olor muy fuerte que da gusto a la comida.",
         "answer": "AJO",
         "direction": "horizontal",
         "startRow": 4,
@@ -2659,8 +2611,8 @@
       },
       {
         "id": "moreno",
-        "clue": "De piel oscura",
-        "dica": "Que tiene el pelo o la piel de color oscuro.",
+        "clue": "De pelo oscuro",
+        "dica": "Que tiene el cabello de color castaño muy oscuro o negro.",
         "answer": "MORENO",
         "direction": "horizontal",
         "startRow": 7,
@@ -2755,7 +2707,7 @@
       },
       {
         "id": "oso",
-        "clue": "Hiberna",
+        "clue": "Le gusta la miel",
         "dica": "Mamífero grande y peludo que duerme en invierno.",
         "answer": "OSO",
         "direction": "vertical",
@@ -2807,7 +2759,7 @@
       },
       {
         "id": "amigos",
-        "clue": "Grupo de amistad",
+        "clue": "Se ayudan siempre",
         "dica": "Personas con quienes se comparte confianza y cariño.",
         "answer": "AMIGOS",
         "direction": "horizontal",
@@ -2831,7 +2783,7 @@
       },
       {
         "id": "pata",
-        "clue": "Pie animal",
+        "clue": "Pie de animal",
         "dica": "Extremidad sobre la que caminan los animales.",
         "answer": "PATA",
         "direction": "horizontal",
@@ -2939,7 +2891,7 @@
       },
       {
         "id": "grande",
-        "clue": "De gran tamaño",
+        "clue": "Contrario de chico",
         "dica": "Que es mayor de lo normal, lo contrario de pequeño.",
         "answer": "GRANDE",
         "direction": "vertical",
@@ -2951,7 +2903,7 @@
       },
       {
         "id": "sol",
-        "clue": "Astro rey",
+        "clue": "Sale de día",
         "dica": "La estrella que da luz y calor a la Tierra.",
         "answer": "SOL",
         "direction": "vertical",
@@ -3123,7 +3075,7 @@
       },
       {
         "id": "oso",
-        "clue": "Hiberna",
+        "clue": "Le gusta la miel",
         "dica": "Mamífero grande y peludo que duerme en invierno.",
         "answer": "OSO",
         "direction": "vertical",
@@ -3171,7 +3123,7 @@
       },
       {
         "id": "no",
-        "clue": "Negación",
+        "clue": "Opuesto a sí",
         "dica": "Palabra que se usa para negar o rechazar algo.",
         "answer": "NO",
         "direction": "vertical",
@@ -3195,7 +3147,7 @@
       },
       {
         "id": "pedal",
-        "clue": "Se empuja con pie",
+        "clue": "Hay en la bici",
         "dica": "Pieza que se empuja con el pie para mover la bici.",
         "answer": "PEDAL",
         "direction": "vertical",
@@ -3295,7 +3247,7 @@
       },
       {
         "id": "barbero",
-        "clue": "Corta la barba",
+        "clue": "Afeita clientes",
         "dica": "Persona que corta el pelo y afeita a los hombres.",
         "answer": "BARBERO",
         "direction": "horizontal",
@@ -3455,8 +3407,8 @@
     [
       {
         "id": "ajo",
-        "clue": "Diente de sabor",
-        "dica": "Bulbo de dientes blancos con olor y sabor fuertes.",
+        "clue": "Ahuyenta vampiros",
+        "dica": "Bulbo blanco de olor muy fuerte que da gusto a la comida.",
         "answer": "AJO",
         "direction": "horizontal",
         "startRow": 1,
@@ -3491,7 +3443,7 @@
       },
       {
         "id": "rey",
-        "clue": "Monarca",
+        "clue": "Lleva corona",
         "dica": "Hombre que gobierna un reino.",
         "answer": "REY",
         "direction": "horizontal",
@@ -3635,7 +3587,7 @@
       },
       {
         "id": "error",
-        "clue": "Fallo",
+        "clue": "Algo mal hecho",
         "dica": "Acción o idea que no es correcta.",
         "answer": "ERROR",
         "direction": "vertical",
@@ -3659,7 +3611,7 @@
       },
       {
         "id": "ropa",
-        "clue": "Prendas",
+        "clue": "Va en el armario",
         "dica": "Conjunto de prendas que se usan para vestir.",
         "answer": "ROPA",
         "direction": "vertical",
@@ -3916,7 +3868,7 @@
       {
         "id": "oro",
         "clue": "Metal amarillo",
-        "dica": "Metal precioso de color amarillo brillante.",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
         "answer": "ORO",
         "direction": "vertical",
         "startRow": 1,
@@ -4063,7 +4015,7 @@
       },
       {
         "id": "ala",
-        "clue": "Para volar",
+        "clue": "El ave tiene dos",
         "dica": "Parte del cuerpo de aves e insectos que les permite volar.",
         "answer": "ALA",
         "direction": "vertical",
@@ -4135,7 +4087,7 @@
       },
       {
         "id": "isla",
-        "clue": "Tierra rodeada",
+        "clue": "Rodeada de mar",
         "dica": "Tierra rodeada de agua por todos lados.",
         "answer": "ISLA",
         "direction": "vertical",
@@ -4159,8 +4111,8 @@
       },
       {
         "id": "arenero",
-        "clue": "Caja de arena",
-        "dica": "Zona del parque con arena para jugar.",
+        "clue": "Castillos y palas",
+        "dica": "Cajón del parque donde los niños juegan con palas y cubos.",
         "answer": "ARENERO",
         "direction": "vertical",
         "startRow": 1,
@@ -4175,8 +4127,8 @@
     [
       {
         "id": "pesar",
-        "clue": "Medir el peso",
-        "dica": "Determinar cuánto pesa algo con una balanza.",
+        "clue": "Usar la balanza",
+        "dica": "Averiguar cuántos kilos tiene algo.",
         "answer": "PESAR",
         "direction": "horizontal",
         "startRow": 1,
@@ -4343,8 +4295,8 @@
       },
       {
         "id": "sano",
-        "clue": "Con salud",
-        "dica": "Que tiene buena salud.",
+        "clue": "No está enfermo",
+        "dica": "Que no tiene ninguna enfermedad.",
         "answer": "SANO",
         "direction": "vertical",
         "startRow": 4,
@@ -4355,7 +4307,7 @@
       },
       {
         "id": "alto",
-        "clue": "Elevado",
+        "clue": "Como la jirafa",
         "dica": "Que tiene mucha estatura o altura.",
         "answer": "ALTO",
         "direction": "vertical",
@@ -4403,7 +4355,7 @@
       },
       {
         "id": "guanaco",
-        "clue": "Pariente llama",
+        "clue": "Primo de la llama",
         "dica": "Animal salvaje andino parecido a la llama.",
         "answer": "GUANACO",
         "direction": "vertical",
@@ -4549,7 +4501,7 @@
       },
       {
         "id": "tarro",
-        "clue": "Bote",
+        "clue": "Frasco de miel",
         "dica": "Recipiente cilíndrico de vidrio o barro.",
         "answer": "TARRO",
         "direction": "vertical",
@@ -4597,8 +4549,8 @@
       },
       {
         "id": "ajo",
-        "clue": "Diente de sabor",
-        "dica": "Bulbo de dientes blancos con olor y sabor fuertes.",
+        "clue": "Ahuyenta vampiros",
+        "dica": "Bulbo blanco de olor muy fuerte que da gusto a la comida.",
         "answer": "AJO",
         "direction": "vertical",
         "startRow": 1,
@@ -4977,7 +4929,7 @@
       },
       {
         "id": "ala",
-        "clue": "Para volar",
+        "clue": "El ave tiene dos",
         "dica": "Parte del cuerpo de aves e insectos que les permite volar.",
         "answer": "ALA",
         "direction": "horizontal",
@@ -5209,7 +5161,7 @@
       },
       {
         "id": "al",
-        "clue": "A más el",
+        "clue": "Voy ___ parque",
         "dica": "Unión de la preposición a con el artículo el.",
         "answer": "AL",
         "direction": "horizontal",
@@ -5293,7 +5245,7 @@
       },
       {
         "id": "son",
-        "clue": "Ellos existen",
+        "clue": "Ellos ___ amigos",
         "dica": "Forma del verbo ser en tercera persona del plural.",
         "answer": "SON",
         "direction": "vertical",
@@ -5453,7 +5405,7 @@
       },
       {
         "id": "colador",
-        "clue": "Para colar",
+        "clue": "Escurre la pasta",
         "dica": "Utensilio con agujeros que separa líquidos.",
         "answer": "COLADOR",
         "direction": "horizontal",
@@ -5807,8 +5759,8 @@
     [
       {
         "id": "cabrito",
-        "clue": "Cría de cabra",
-        "dica": "Cría de la cabra.",
+        "clue": "Chivo pequeño",
+        "dica": "Animal joven de granja al que apenas le salen los cuernos.",
         "answer": "CABRITO",
         "direction": "horizontal",
         "startRow": 1,
@@ -5891,7 +5843,7 @@
       },
       {
         "id": "toro",
-        "clue": "Macho bovino",
+        "clue": "Esposo de la vaca",
         "dica": "Macho de la vaca, con cuernos fuertes.",
         "answer": "TORO",
         "direction": "horizontal",
@@ -6157,7 +6109,7 @@
       },
       {
         "id": "ojo",
-        "clue": "Órgano de la vista",
+        "clue": "Sirve para ver",
         "dica": "Órgano con el que vemos lo que nos rodea.",
         "answer": "OJO",
         "direction": "horizontal",
@@ -6217,8 +6169,8 @@
       },
       {
         "id": "arenero",
-        "clue": "Caja de arena",
-        "dica": "Zona del parque con arena para jugar.",
+        "clue": "Castillos y palas",
+        "dica": "Cajón del parque donde los niños juegan con palas y cubos.",
         "answer": "ARENERO",
         "direction": "vertical",
         "startRow": 1,
@@ -6329,7 +6281,7 @@
       },
       {
         "id": "al",
-        "clue": "A más el",
+        "clue": "Voy ___ parque",
         "dica": "Unión de la preposición a con el artículo el.",
         "answer": "AL",
         "direction": "horizontal",
@@ -6365,8 +6317,8 @@
       },
       {
         "id": "goleada",
-        "clue": "Muchos goles",
-        "dica": "Victoria con una gran diferencia de goles.",
+        "clue": "Victoria por 7 a 0",
+        "dica": "Triunfo con una diferencia enorme en el marcador.",
         "answer": "GOLEADA",
         "direction": "horizontal",
         "startRow": 7,
@@ -6377,7 +6329,7 @@
       },
       {
         "id": "grapa",
-        "clue": "Alambrito",
+        "clue": "Une las hojas",
         "dica": "Pieza de metal que une varias hojas.",
         "answer": "GRAPA",
         "direction": "vertical",
@@ -6525,7 +6477,7 @@
       },
       {
         "id": "yo",
-        "clue": "Primera persona",
+        "clue": "El que habla",
         "dica": "Pronombre con el que una persona habla de sí misma.",
         "answer": "YO",
         "direction": "horizontal",
@@ -6585,7 +6537,7 @@
       },
       {
         "id": "atras",
-        "clue": "Detrás",
+        "clue": "No adelante",
         "dica": "Hacia la parte posterior.",
         "answer": "ATRAS",
         "direction": "horizontal",
@@ -6609,7 +6561,7 @@
       },
       {
         "id": "robot",
-        "clue": "Máquina autómata",
+        "clue": "Hombre de metal",
         "dica": "Máquina que hace tareas de forma automática.",
         "answer": "ROBOT",
         "direction": "vertical",
@@ -6645,7 +6597,7 @@
       },
       {
         "id": "radio",
-        "clue": "Se escucha",
+        "clue": "Suena en el auto",
         "dica": "Aparato que recibe y reproduce emisoras.",
         "answer": "RADIO",
         "direction": "vertical",
@@ -6875,7 +6827,7 @@
       },
       {
         "id": "oso",
-        "clue": "Hiberna",
+        "clue": "Le gusta la miel",
         "dica": "Mamífero grande y peludo que duerme en invierno.",
         "answer": "OSO",
         "direction": "vertical",
@@ -6951,8 +6903,8 @@
     [
       {
         "id": "tendero",
-        "clue": "Dueño de tienda",
-        "dica": "Persona que atiende una tienda pequeña.",
+        "clue": "Vende en el barrio",
+        "dica": "Persona que atiende un pequeño comercio de barrio.",
         "answer": "TENDERO",
         "direction": "horizontal",
         "startRow": 1,
@@ -7011,7 +6963,7 @@
       },
       {
         "id": "ala",
-        "clue": "Para volar",
+        "clue": "El ave tiene dos",
         "dica": "Parte del cuerpo de aves e insectos que les permite volar.",
         "answer": "ALA",
         "direction": "horizontal",
@@ -7048,7 +7000,7 @@
       {
         "id": "oro",
         "clue": "Metal amarillo",
-        "dica": "Metal precioso de color amarillo brillante.",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
         "answer": "ORO",
         "direction": "horizontal",
         "startRow": 7,
@@ -7241,7 +7193,7 @@
       },
       {
         "id": "ojo",
-        "clue": "Órgano de la vista",
+        "clue": "Sirve para ver",
         "dica": "Órgano con el que vemos lo que nos rodea.",
         "answer": "OJO",
         "direction": "horizontal",
@@ -7301,7 +7253,7 @@
       },
       {
         "id": "ala",
-        "clue": "Para volar",
+        "clue": "El ave tiene dos",
         "dica": "Parte del cuerpo de aves e insectos que les permite volar.",
         "answer": "ALA",
         "direction": "vertical",
@@ -7337,7 +7289,7 @@
       },
       {
         "id": "atras",
-        "clue": "Detrás",
+        "clue": "No adelante",
         "dica": "Hacia la parte posterior.",
         "answer": "ATRAS",
         "direction": "vertical",
@@ -7437,8 +7389,8 @@
       },
       {
         "id": "arenero",
-        "clue": "Caja de arena",
-        "dica": "Zona del parque con arena para jugar.",
+        "clue": "Castillos y palas",
+        "dica": "Cajón del parque donde los niños juegan con palas y cubos.",
         "answer": "ARENERO",
         "direction": "horizontal",
         "startRow": 3,
@@ -7581,8 +7533,8 @@
       },
       {
         "id": "sano",
-        "clue": "Con salud",
-        "dica": "Que tiene buena salud.",
+        "clue": "No está enfermo",
+        "dica": "Que no tiene ninguna enfermedad.",
         "answer": "SANO",
         "direction": "vertical",
         "startRow": 1,
@@ -7705,8 +7657,8 @@
       },
       {
         "id": "arenero",
-        "clue": "Caja de arena",
-        "dica": "Zona del parque con arena para jugar.",
+        "clue": "Castillos y palas",
+        "dica": "Cajón del parque donde los niños juegan con palas y cubos.",
         "answer": "ARENERO",
         "direction": "horizontal",
         "startRow": 5,
@@ -7729,7 +7681,7 @@
       },
       {
         "id": "rey",
-        "clue": "Monarca",
+        "clue": "Lleva corona",
         "dica": "Hombre que gobierna un reino.",
         "answer": "REY",
         "direction": "horizontal",
@@ -7777,7 +7729,7 @@
       },
       {
         "id": "rie",
-        "clue": "Suelta risas",
+        "clue": "Hace ja, ja, ja",
         "dica": "Forma del verbo reír: él o ella muestra alegría.",
         "answer": "RIE",
         "direction": "vertical",
@@ -7849,8 +7801,8 @@
       },
       {
         "id": "haz",
-        "clue": "Rayo de luz",
-        "dica": "Conjunto de rayos que salen de un mismo punto.",
+        "clue": "Realiza tú",
+        "dica": "Orden del verbo hacer dicha a una sola persona.",
         "answer": "HAZ",
         "direction": "vertical",
         "startRow": 1,
@@ -7901,7 +7853,7 @@
       },
       {
         "id": "toro",
-        "clue": "Macho bovino",
+        "clue": "Esposo de la vaca",
         "dica": "Macho de la vaca, con cuernos fuertes.",
         "answer": "TORO",
         "direction": "horizontal",
@@ -7937,8 +7889,8 @@
       },
       {
         "id": "sal",
-        "clue": "Hay en el mar",
-        "dica": "Mineral blanco que da sabor al mar y a la comida.",
+        "clue": "Va con la pimienta",
+        "dica": "Polvo blanco del mar que se echa a la comida.",
         "answer": "SAL",
         "direction": "horizontal",
         "startRow": 4,
@@ -8205,8 +8157,8 @@
       },
       {
         "id": "esponja",
-        "clue": "Animal poroso",
-        "dica": "Animal marino muy simple lleno de poros.",
+        "clue": "Absorbe agua",
+        "dica": "Objeto blando y poroso que absorbe agua y sirve para fregar.",
         "answer": "ESPONJA",
         "direction": "vertical",
         "startRow": 1,
@@ -8253,7 +8205,7 @@
       },
       {
         "id": "oir",
-        "clue": "Percibir sonidos",
+        "clue": "Usar las orejas",
         "dica": "Percibir los sonidos con los oídos.",
         "answer": "OIR",
         "direction": "vertical",
@@ -8399,7 +8351,7 @@
       },
       {
         "id": "no",
-        "clue": "Negación",
+        "clue": "Opuesto a sí",
         "dica": "Palabra que se usa para negar o rechazar algo.",
         "answer": "NO",
         "direction": "horizontal",
@@ -8595,7 +8547,7 @@
       },
       {
         "id": "salon",
-        "clue": "Sala grande",
+        "clue": "Cuarto de fiestas",
         "dica": "Habitación amplia para reunirse o recibir.",
         "answer": "SALON",
         "direction": "horizontal",
@@ -8715,7 +8667,7 @@
       },
       {
         "id": "lata",
-        "clue": "Envase de metal",
+        "clue": "De atún o refresco",
         "dica": "Envase metálico cerrado para conservas o refrescos.",
         "answer": "LATA",
         "direction": "vertical",
@@ -8763,7 +8715,7 @@
       },
       {
         "id": "ojo",
-        "clue": "Órgano de la vista",
+        "clue": "Sirve para ver",
         "dica": "Órgano con el que vemos lo que nos rodea.",
         "answer": "OJO",
         "direction": "vertical",
@@ -8815,8 +8767,8 @@
       },
       {
         "id": "arenero",
-        "clue": "Caja de arena",
-        "dica": "Zona del parque con arena para jugar.",
+        "clue": "Castillos y palas",
+        "dica": "Cajón del parque donde los niños juegan con palas y cubos.",
         "answer": "ARENERO",
         "direction": "horizontal",
         "startRow": 2,
@@ -8851,7 +8803,7 @@
       },
       {
         "id": "ojo",
-        "clue": "Órgano de la vista",
+        "clue": "Sirve para ver",
         "dica": "Órgano con el que vemos lo que nos rodea.",
         "answer": "OJO",
         "direction": "horizontal",
@@ -8887,7 +8839,7 @@
       },
       {
         "id": "dedo",
-        "clue": "Hay diez en manos",
+        "clue": "Tiene uña",
         "dica": "Cada una de las partes largas de la mano o del pie.",
         "answer": "DEDO",
         "direction": "horizontal",
@@ -8924,7 +8876,7 @@
       {
         "id": "oro",
         "clue": "Metal amarillo",
-        "dica": "Metal precioso de color amarillo brillante.",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
         "answer": "ORO",
         "direction": "vertical",
         "startRow": 1,
@@ -9495,7 +9447,7 @@
       },
       {
         "id": "oso",
-        "clue": "Hiberna",
+        "clue": "Le gusta la miel",
         "dica": "Mamífero grande y peludo que duerme en invierno.",
         "answer": "OSO",
         "direction": "vertical",
@@ -9545,7 +9497,7 @@
       },
       {
         "id": "barbero",
-        "clue": "Corta la barba",
+        "clue": "Afeita clientes",
         "dica": "Persona que corta el pelo y afeita a los hombres.",
         "answer": "BARBERO",
         "direction": "horizontal",
@@ -9617,7 +9569,7 @@
       },
       {
         "id": "no",
-        "clue": "Negación",
+        "clue": "Opuesto a sí",
         "dica": "Palabra que se usa para negar o rechazar algo.",
         "answer": "NO",
         "direction": "horizontal",
@@ -9749,7 +9701,7 @@
       },
       {
         "id": "oso",
-        "clue": "Hiberna",
+        "clue": "Le gusta la miel",
         "dica": "Mamífero grande y peludo que duerme en invierno.",
         "answer": "OSO",
         "direction": "vertical",
@@ -9997,7 +9949,7 @@
     [
       {
         "id": "social",
-        "clue": "De la sociedad",
+        "clue": "Como una fiesta",
         "dica": "Que tiene que ver con la gente y cómo convive.",
         "answer": "SOCIAL",
         "direction": "horizontal",
@@ -10045,7 +9997,7 @@
       },
       {
         "id": "casar",
-        "clue": "Contraer boda",
+        "clue": "Unir en boda",
         "dica": "Unir en matrimonio.",
         "answer": "CASAR",
         "direction": "horizontal",
@@ -10129,7 +10081,7 @@
       },
       {
         "id": "ojo",
-        "clue": "Órgano de la vista",
+        "clue": "Sirve para ver",
         "dica": "Órgano con el que vemos lo que nos rodea.",
         "answer": "OJO",
         "direction": "vertical",
@@ -10141,7 +10093,7 @@
       },
       {
         "id": "tus",
-        "clue": "Tuyos",
+        "clue": "De ti, en plural",
         "dica": "Posesivo plural de segunda persona.",
         "answer": "TUS",
         "direction": "vertical",
@@ -10790,7 +10742,7 @@
       {
         "id": "oro",
         "clue": "Metal amarillo",
-        "dica": "Metal precioso de color amarillo brillante.",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
         "answer": "ORO",
         "direction": "horizontal",
         "startRow": 7,
@@ -10997,8 +10949,8 @@
       },
       {
         "id": "sano",
-        "clue": "Con salud",
-        "dica": "Que tiene buena salud.",
+        "clue": "No está enfermo",
+        "dica": "Que no tiene ninguna enfermedad.",
         "answer": "SANO",
         "direction": "horizontal",
         "startRow": 6,
@@ -11009,7 +10961,7 @@
       },
       {
         "id": "ojo",
-        "clue": "Órgano de la vista",
+        "clue": "Sirve para ver",
         "dica": "Órgano con el que vemos lo que nos rodea.",
         "answer": "OJO",
         "direction": "horizontal",
@@ -11129,7 +11081,7 @@
       },
       {
         "id": "son",
-        "clue": "Ellos existen",
+        "clue": "Ellos ___ amigos",
         "dica": "Forma del verbo ser en tercera persona del plural.",
         "answer": "SON",
         "direction": "vertical",
@@ -11203,8 +11155,8 @@
       },
       {
         "id": "sal",
-        "clue": "Hay en el mar",
-        "dica": "Mineral blanco que da sabor al mar y a la comida.",
+        "clue": "Va con la pimienta",
+        "dica": "Polvo blanco del mar que se echa a la comida.",
         "answer": "SAL",
         "direction": "horizontal",
         "startRow": 5,
@@ -11773,8 +11725,8 @@
       },
       {
         "id": "bajar",
-        "clue": "Ir hacia abajo",
-        "dica": "Moverse de un lugar alto a uno más bajo.",
+        "clue": "No subir",
+        "dica": "Moverse de un lugar alto a otro de menor altura.",
         "answer": "BAJAR",
         "direction": "vertical",
         "startRow": 1,
@@ -11886,7 +11838,7 @@
       {
         "id": "oro",
         "clue": "Metal amarillo",
-        "dica": "Metal precioso de color amarillo brillante.",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
         "answer": "ORO",
         "direction": "horizontal",
         "startRow": 3,
@@ -12320,7 +12272,7 @@
       {
         "id": "oro",
         "clue": "Metal amarillo",
-        "dica": "Metal precioso de color amarillo brillante.",
+        "dica": "Metal precioso y brillante de anillos y medallas.",
         "answer": "ORO",
         "direction": "vertical",
         "startRow": 1,
@@ -12383,7 +12335,7 @@
       },
       {
         "id": "espalda",
-        "clue": "Parte trasera",
+        "clue": "Detrás del pecho",
         "dica": "Parte de atrás del tronco, de hombros a cintura.",
         "answer": "ESPALDA",
         "direction": "horizontal",
@@ -12527,8 +12479,8 @@
       },
       {
         "id": "sal",
-        "clue": "Hay en el mar",
-        "dica": "Mineral blanco que da sabor al mar y a la comida.",
+        "clue": "Va con la pimienta",
+        "dica": "Polvo blanco del mar que se echa a la comida.",
         "answer": "SAL",
         "direction": "vertical",
         "startRow": 1,
@@ -12575,8 +12527,8 @@
       },
       {
         "id": "ajo",
-        "clue": "Diente de sabor",
-        "dica": "Bulbo de dientes blancos con olor y sabor fuertes.",
+        "clue": "Ahuyenta vampiros",
+        "dica": "Bulbo blanco de olor muy fuerte que da gusto a la comida.",
         "answer": "AJO",
         "direction": "vertical",
         "startRow": 5,
@@ -12587,8 +12539,8 @@
       },
       {
         "id": "sano",
-        "clue": "Con salud",
-        "dica": "Que tiene buena salud.",
+        "clue": "No está enfermo",
+        "dica": "Que no tiene ninguna enfermedad.",
         "answer": "SANO",
         "direction": "vertical",
         "startRow": 1,
@@ -12613,7 +12565,7 @@
     [
       {
         "id": "gracias",
-        "clue": "Para agradecer",
+        "clue": "Dilo si te ayudan",
         "dica": "Expresión que se usa para mostrar aprecio.",
         "answer": "GRACIAS",
         "direction": "horizontal",
@@ -12817,7 +12769,7 @@
       },
       {
         "id": "al",
-        "clue": "A más el",
+        "clue": "Voy ___ parque",
         "dica": "Unión de la preposición a con el artículo el.",
         "answer": "AL",
         "direction": "vertical",

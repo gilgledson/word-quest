@@ -2,1068 +2,984 @@
   "vila-2": [
     [
       {
-        "id": "casas",
-        "clue": "Moradias",
-        "answer": "CASAS",
+        "id": "da",
+        "clue": "Casa ___ vovó",
+        "dica": "Junção de preposição com artigo feminino: casa ___ vovó",
+        "answer": "DA",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
         "clueRow": 1,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Lugares onde as famílias moram, com quartos e cozinha"
+        "arrow": "right"
       },
       {
-        "id": "ar",
-        "clue": "Gás da vida",
-        "answer": "AR",
+        "id": "oi",
+        "clue": "Jeito de dizer olá",
+        "dica": "Cumprimento informal ao encontrar um amigo",
+        "answer": "OI",
         "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 1,
-        "clueRow": 2,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Mistura invisível de gases que respiramos e enche os pulmões"
-      },
-      {
-        "id": "do",
-        "clue": "Primeira nota",
-        "answer": "DO",
-        "direction": "horizontal",
-        "startRow": 2,
+        "startRow": 1,
         "startCol": 4,
-        "clueRow": 2,
+        "clueRow": 1,
         "clueCol": 3,
-        "arrow": "right",
-        "dica": "Primeira nota da escala musical, vem antes de ré"
+        "arrow": "right"
       },
       {
-        "id": "vagem",
-        "clue": "Legume alongado",
-        "answer": "VAGEM",
+        "id": "clube",
+        "clue": "Tem sócios",
+        "dica": "Lugar com piscina e quadra para quem é sócio",
+        "answer": "CLUBE",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
         "clueRow": 3,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Legume verde alongado, cozido no refogado"
+        "arrow": "right"
       },
       {
-        "id": "amiga",
-        "clue": "Colega querida",
-        "answer": "AMIGA",
+        "id": "heroi",
+        "clue": "Vence o vilão",
+        "dica": "Personagem corajoso que protege os amigos e a cidade",
+        "answer": "HEROI",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
         "clueRow": 4,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Companheira de confiança com quem se dividem segredos e risadas"
+        "arrow": "right"
       },
       {
-        "id": "rezar",
-        "clue": "Fazer oração",
-        "answer": "REZAR",
+        "id": "areia",
+        "clue": "Cobre a praia",
+        "dica": "Grãos finos que cobrem a praia e o deserto",
+        "answer": "AREIA",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
         "clueRow": 5,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Fazer uma prece de mãos juntas, por exemplo antes de dormir"
+        "arrow": "right"
       },
       {
-        "id": "cavar",
-        "clue": "Abrir buraco",
-        "answer": "CAVAR",
+        "id": "ducha",
+        "clue": "Banho rápido",
+        "dica": "Água que cai do alto no banho",
+        "answer": "DUCHA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 1,
         "clueRow": 0,
         "clueCol": 1,
-        "arrow": "down",
-        "dica": "Abrir um buraco na terra com pá ou enxada"
+        "arrow": "down"
       },
       {
-        "id": "arame",
-        "clue": "Fio de metal",
-        "answer": "ARAME",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 2,
-        "clueRow": 0,
-        "clueCol": 2,
-        "arrow": "down",
-        "dica": "Fio metálico usado em cercas de fazenda"
-      },
-      {
-        "id": "giz",
-        "clue": "Escreve na lousa",
-        "answer": "GIZ",
+        "id": "ler",
+        "clue": "Curtir um livro",
+        "dica": "Percorrer com os olhos as letras de um livro ou revista",
+        "answer": "LER",
         "direction": "vertical",
         "startRow": 3,
-        "startCol": 3,
+        "startCol": 2,
         "clueRow": 2,
-        "clueCol": 3,
-        "arrow": "down",
-        "dica": "Bastãozinho branco que o professor usa no quadro"
+        "clueCol": 2,
+        "arrow": "down"
       },
       {
-        "id": "adega",
-        "clue": "Porão fresco",
-        "answer": "ADEGA",
+        "id": "pure",
+        "clue": "Batata amassada",
+        "dica": "Batata cozida e amassada com manteiga",
+        "answer": "PURE",
         "direction": "vertical",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 0,
-        "clueCol": 4,
-        "arrow": "down",
-        "dica": "Cômodo fresco, no porão, onde se guardam garrafas e conservas"
+        "startRow": 2,
+        "startCol": 3,
+        "clueRow": 1,
+        "clueCol": 3,
+        "arrow": "down"
       },
       {
-        "id": "somar",
-        "clue": "Juntar valores",
-        "answer": "SOMAR",
+        "id": "boi",
+        "clue": "Bumba meu ___",
+        "dica": "Animal grande da fazenda, com chifres",
+        "answer": "BOI",
+        "direction": "vertical",
+        "startRow": 3,
+        "startCol": 4,
+        "clueRow": 2,
+        "clueCol": 4,
+        "arrow": "down"
+      },
+      {
+        "id": "ideia",
+        "clue": "Surge na cabeça",
+        "dica": "Pensamento novo, uma sacada",
+        "answer": "IDEIA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
         "clueRow": 0,
         "clueCol": 5,
-        "arrow": "down",
-        "dica": "Juntar valores numa conta de mais, como 2 + 3"
+        "arrow": "down"
       }
     ],
     [
       {
-        "id": "os",
-        "clue": "Plural de o",
-        "answer": "OS",
+        "id": "barba",
+        "clue": "Pelos do queixo",
+        "dica": "Pelos que os homens fazem com o aparelho",
+        "answer": "BARBA",
         "direction": "horizontal",
         "startRow": 1,
         "startCol": 1,
         "clueRow": 1,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Artigo definido masculino plural: ___ meninos chegaram"
+        "arrow": "right"
       },
       {
-        "id": "vo",
-        "clue": "Mãe de um dos pais",
-        "answer": "VO",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 1,
-        "clueCol": 3,
-        "arrow": "right",
-        "dica": "Mãe do pai ou da mãe, a avó carinhosa"
-      },
-      {
-        "id": "parar",
-        "clue": "Ficar imóvel",
-        "answer": "PARAR",
+        "id": "voar",
+        "clue": "O que o avião faz",
+        "dica": "Cruzar o ar, como o avião e os pássaros",
+        "answer": "VOAR",
         "direction": "horizontal",
         "startRow": 2,
-        "startCol": 1,
+        "startCol": 2,
         "clueRow": 2,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Ficar imóvel, como o carro no sinal vermelho"
+        "clueCol": 1,
+        "arrow": "right"
       },
       {
-        "id": "epoca",
-        "clue": "Período histórico",
-        "answer": "EPOCA",
+        "id": "testa",
+        "clue": "Acima dos olhos",
+        "dica": "Fica entre as sobrancelhas e o cabelo",
+        "answer": "TESTA",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
         "clueRow": 3,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Período da história, como o tempo dos avós"
+        "arrow": "right"
       },
       {
-        "id": "rodar",
-        "clue": "Girar",
-        "answer": "RODAR",
+        "id": "ter",
+        "clue": "Possuir",
+        "dica": "Verbo de possuir, como em: quero ___ um cachorro",
+        "answer": "TER",
         "direction": "horizontal",
         "startRow": 4,
-        "startCol": 1,
+        "startCol": 3,
         "clueRow": 4,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Girar em torno de si, como um pião"
+        "clueCol": 2,
+        "arrow": "right"
       },
       {
-        "id": "asas",
-        "clue": "Batem para voar",
-        "answer": "ASAS",
+        "id": "agora",
+        "clue": "Neste momento",
+        "dica": "Neste exato instante, já, sem esperar mais nada",
+        "answer": "AGORA",
         "direction": "horizontal",
         "startRow": 5,
         "startCol": 1,
         "clueRow": 5,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Partes do corpo que os pássaros batem para voar"
+        "arrow": "right"
       },
       {
-        "id": "opera",
-        "clue": "Teatro cantado",
-        "answer": "OPERA",
+        "id": "tia",
+        "clue": "Irmã da mãe",
+        "dica": "Irmã da mãe, que mima os sobrinhos nas férias",
+        "answer": "TIA",
         "direction": "vertical",
-        "startRow": 1,
+        "startRow": 3,
         "startCol": 1,
-        "clueRow": 0,
+        "clueRow": 2,
         "clueCol": 1,
-        "arrow": "down",
-        "dica": "Espetáculo de teatro em que os atores cantam"
+        "arrow": "down"
       },
       {
-        "id": "sapos",
-        "clue": "Pulam nas lagoas",
-        "answer": "SAPOS",
+        "id": "ave",
+        "clue": "Pássaro",
+        "dica": "Animal com penas e bico, como o sabiá e o bem-te-vi",
+        "answer": "AVE",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
         "clueRow": 0,
         "clueCol": 2,
-        "arrow": "down",
-        "dica": "Anfíbios que coaxam e saltam perto de lagoas"
+        "arrow": "down"
       },
       {
-        "id": "roda",
-        "clue": "Gira no carro",
-        "answer": "RODA",
+        "id": "rosto",
+        "clue": "Cara",
+        "dica": "Cara, a parte da frente da cabeça",
+        "answer": "ROSTO",
         "direction": "vertical",
-        "startRow": 2,
+        "startRow": 1,
         "startCol": 3,
-        "clueRow": 1,
+        "clueRow": 0,
         "clueCol": 3,
-        "arrow": "down",
-        "dica": "Peça que gira no carro e na bicicleta"
+        "arrow": "down"
       },
       {
-        "id": "vacas",
-        "clue": "Dão leite",
-        "answer": "VACAS",
+        "id": "bater",
+        "clue": "Tocar na porta",
+        "dica": "Dar toques na porta antes de entrar, toc-toc",
+        "answer": "BATER",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
         "clueRow": 0,
         "clueCol": 4,
-        "arrow": "down",
-        "dica": "Animais da fazenda que dão leite e fazem mu"
+        "arrow": "down"
       },
       {
-        "id": "orar",
-        "clue": "Rezar",
-        "answer": "ORAR",
+        "id": "arara",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
+        "answer": "ARARA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
         "clueRow": 0,
         "clueCol": 5,
-        "arrow": "down",
-        "dica": "Rezar, fazer uma prece em silêncio ou em voz alta"
+        "arrow": "down"
       }
     ]
   ],
   "vila-3": [
     [
       {
-        "id": "copas",
-        "clue": "Naipe de coração",
-        "answer": "COPAS",
+        "id": "lava",
+        "clue": "Fogo do vulcão",
+        "dica": "Rocha derretida que escorre do vulcão",
+        "answer": "LAVA",
         "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 1,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Naipe do baralho com corações vermelhos"
-      },
-      {
-        "id": "peca",
-        "clue": "Parte de um jogo",
-        "answer": "PECA",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 2,
-        "clueRow": 2,
-        "clueCol": 1,
-        "arrow": "right",
-        "dica": "Cada parte de um quebra-cabeça, ou o peão do xadrez"
-      },
-      {
-        "id": "dedal",
-        "clue": "Protege a costura",
-        "answer": "DEDAL",
-        "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 1,
-        "clueRow": 3,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Capinha de metal usada na costura para não furar a pele"
-      },
-      {
-        "id": "arara",
-        "clue": "Ave colorida",
-        "answer": "ARARA",
-        "direction": "horizontal",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 4,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Ave grande de penas coloridas e bico curvo"
-      },
-      {
-        "id": "ralos",
-        "clue": "Escoam a água",
-        "answer": "RALOS",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 1,
-        "clueRow": 5,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Furos no chão do box que escoam a água"
-      },
-      {
-        "id": "dar",
-        "clue": "Oferecer",
-        "answer": "DAR",
-        "direction": "vertical",
-        "startRow": 3,
-        "startCol": 1,
-        "clueRow": 2,
-        "clueCol": 1,
-        "arrow": "down",
-        "dica": "Oferecer algo, como um presente de aniversário"
-      },
-      {
-        "id": "opera",
-        "clue": "Teatro cantado",
-        "answer": "OPERA",
-        "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
-        "clueRow": 0,
-        "clueCol": 2,
-        "arrow": "down",
-        "dica": "Espetáculo de teatro em que os atores cantam"
-      },
-      {
-        "id": "pedal",
-        "clue": "Aciona a bicicleta",
-        "answer": "PEDAL",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 3,
-        "clueRow": 0,
-        "clueCol": 3,
-        "arrow": "down",
-        "dica": "Peça que a gente empurra com o pé para a bicicleta andar"
-      },
-      {
-        "id": "acaro",
-        "clue": "Bicho do pó",
-        "answer": "ACARO",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 0,
-        "clueCol": 4,
-        "arrow": "down",
-        "dica": "Bichinho invisível do pó que causa alergia e espirros"
-      },
-      {
-        "id": "salas",
-        "clue": "Cômodos de visita",
-        "answer": "SALAS",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 5,
-        "clueRow": 0,
-        "clueCol": 5,
-        "arrow": "down",
-        "dica": "Cômodos onde se recebe visita em casa"
-      }
-    ],
-    [
-      {
-        "id": "sal",
-        "clue": "Vem do mar",
-        "answer": "SAL",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 3,
         "clueRow": 1,
-        "clueCol": 2,
-        "arrow": "right",
-        "dica": "Tempero branco extraído do mar, usado no arroz e no feijão"
-      },
-      {
-        "id": "agora",
-        "clue": "Neste momento",
-        "answer": "AGORA",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 1,
-        "clueRow": 2,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Neste exato instante, já, sem esperar mais nada"
+        "clueCol": 1,
+        "arrow": "right"
       },
       {
         "id": "sapos",
-        "clue": "Pulam nas lagoas",
+        "clue": "Pulam e coaxam",
+        "dica": "Bichos verdes que coaxam na lagoa",
         "answer": "SAPOS",
         "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 1,
-        "clueRow": 3,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Anfíbios que coaxam e saltam perto de lagoas"
-      },
-      {
-        "id": "arame",
-        "clue": "Fio de metal",
-        "answer": "ARAME",
-        "direction": "horizontal",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 4,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Fio metálico usado em cercas de fazenda"
-      },
-      {
-        "id": "si",
-        "clue": "Última nota",
-        "answer": "SI",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 1,
-        "clueRow": 5,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Sétima e última nota da escala musical, depois do lá"
-      },
-      {
-        "id": "ar",
-        "clue": "Gás da vida",
-        "answer": "AR",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 4,
-        "clueRow": 5,
-        "clueCol": 3,
-        "arrow": "right",
-        "dica": "Mistura invisível de gases que respiramos e enche os pulmões"
-      },
-      {
-        "id": "casas",
-        "clue": "Moradias",
-        "answer": "CASAS",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 0,
-        "clueCol": 1,
-        "arrow": "down",
-        "dica": "Lugares onde as famílias moram, com quartos e cozinha"
-      },
-      {
-        "id": "gari",
-        "clue": "Varre a rua",
-        "answer": "GARI",
-        "direction": "vertical",
-        "startRow": 2,
-        "startCol": 2,
-        "clueRow": 1,
-        "clueCol": 2,
-        "arrow": "down",
-        "dica": "Trabalhador que limpa as ruas"
-      },
-      {
-        "id": "sopa",
-        "clue": "Caldo quente",
-        "answer": "SOPA",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 3,
-        "clueRow": 0,
-        "clueCol": 3,
-        "arrow": "down",
-        "dica": "Caldo quente servido em prato fundo no inverno"
-      },
-      {
-        "id": "aroma",
-        "clue": "Cheiro agradável",
-        "answer": "AROMA",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 0,
-        "clueCol": 4,
-        "arrow": "down",
-        "dica": "Cheiro gostoso, como o do café sendo passado"
-      },
-      {
-        "id": "laser",
-        "clue": "Feixe de luz",
-        "answer": "LASER",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 5,
-        "clueRow": 0,
-        "clueCol": 5,
-        "arrow": "down",
-        "dica": "Raio de luz forte e concentrado"
-      }
-    ]
-  ],
-  "vila-4": [
-    [
-      {
-        "id": "urubu",
-        "clue": "Ave do lixão",
-        "answer": "URUBU",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 1,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Ave preta que vive perto de lixões"
-      },
-      {
-        "id": "mesas",
-        "clue": "Móveis de refeição",
-        "answer": "MESAS",
-        "direction": "horizontal",
         "startRow": 2,
         "startCol": 1,
         "clueRow": 2,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Móveis onde a família se senta para fazer as refeições"
-      },
-      {
-        "id": "gato",
-        "clue": "Felino doméstico",
-        "answer": "GATO",
-        "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 2,
-        "clueRow": 3,
-        "clueCol": 1,
-        "arrow": "right",
-        "dica": "Bichano que mia, ronrona e caça ratos em casa"
-      },
-      {
-        "id": "fado",
-        "clue": "Destino",
-        "answer": "FADO",
-        "direction": "horizontal",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 4,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Sorte ou destino; também canção portuguesa cheia de saudade"
-      },
-      {
-        "id": "aroma",
-        "clue": "Cheiro agradável",
-        "answer": "AROMA",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 1,
-        "clueRow": 5,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Cheiro gostoso, como o do café sendo passado"
-      },
-      {
-        "id": "um",
-        "clue": "Antes do dois",
-        "answer": "UM",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 0,
-        "clueCol": 1,
-        "arrow": "down",
-        "dica": "Primeiro número natural, que vem antes do dois"
-      },
-      {
-        "id": "fa",
-        "clue": "Nota após o mi",
-        "answer": "FA",
-        "direction": "vertical",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 3,
-        "clueCol": 1,
-        "arrow": "down",
-        "dica": "Quarta nota da escala musical, entre o mi e o sol"
-      },
-      {
-        "id": "regar",
-        "clue": "Molhar a planta",
-        "answer": "REGAR",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 2,
-        "clueRow": 0,
-        "clueCol": 2,
-        "arrow": "down",
-        "dica": "Molhar a planta do vaso com o regador"
-      },
-      {
-        "id": "usado",
-        "clue": "Já gasto",
-        "answer": "USADO",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 3,
-        "clueRow": 0,
-        "clueCol": 3,
-        "arrow": "down",
-        "dica": "Que já teve dono ou uso, como carro de segunda mão"
-      },
-      {
-        "id": "batom",
-        "clue": "Pinta os lábios",
-        "answer": "BATOM",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 0,
-        "clueCol": 4,
-        "arrow": "down",
-        "dica": "Cosmético em bastão que dá cor aos lábios"
-      },
-      {
-        "id": "uso",
-        "clue": "Prática comum",
-        "answer": "USO",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 5,
-        "clueRow": 0,
-        "clueCol": 5,
-        "arrow": "down",
-        "dica": "Prática comum, costume de fazer algo"
-      }
-    ],
-    [
-      {
-        "id": "coco",
-        "clue": "Fruto do coqueiro",
-        "answer": "COCO",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 2,
-        "clueRow": 1,
-        "clueCol": 1,
-        "arrow": "right",
-        "dica": "Fruto do coqueiro com água doce, vendido na praia"
-      },
-      {
-        "id": "papai",
-        "clue": "Pai, no carinho",
-        "answer": "PAPAI",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 1,
-        "clueRow": 2,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Jeito carinhoso de chamar o pai"
-      },
-      {
-        "id": "aves",
-        "clue": "Têm penas",
-        "answer": "AVES",
-        "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 1,
-        "clueRow": 3,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Animais com penas e bico, como galinha, pombo e papagaio"
-      },
-      {
-        "id": "parar",
-        "clue": "Ficar imóvel",
-        "answer": "PARAR",
-        "direction": "horizontal",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 4,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Ficar imóvel, como o carro no sinal vermelho"
-      },
-      {
-        "id": "arara",
-        "clue": "Ave colorida",
-        "answer": "ARARA",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 1,
-        "clueRow": 5,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Ave grande de penas coloridas e bico curvo"
-      },
-      {
-        "id": "papa",
-        "clue": "Comida mole",
-        "answer": "PAPA",
-        "direction": "vertical",
-        "startRow": 2,
-        "startCol": 1,
-        "clueRow": 1,
-        "clueCol": 1,
-        "arrow": "down",
-        "dica": "Comida pastosa dada ao bebê, como mingau de fubá"
-      },
-      {
-        "id": "cavar",
-        "clue": "Abrir buraco",
-        "answer": "CAVAR",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 2,
-        "clueRow": 0,
-        "clueCol": 2,
-        "arrow": "down",
-        "dica": "Abrir um buraco na terra com pá ou enxada"
-      },
-      {
-        "id": "opera",
-        "clue": "Teatro cantado",
-        "answer": "OPERA",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 3,
-        "clueRow": 0,
-        "clueCol": 3,
-        "arrow": "down",
-        "dica": "Espetáculo de teatro em que os atores cantam"
-      },
-      {
-        "id": "casar",
-        "clue": "Dizer sim no altar",
-        "answer": "CASAR",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 0,
-        "clueCol": 4,
-        "arrow": "down",
-        "dica": "Unir-se a alguém em cerimônia, trocando alianças"
-      },
-      {
-        "id": "oi",
-        "clue": "Saudação informal",
-        "answer": "OI",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 5,
-        "clueRow": 0,
-        "clueCol": 5,
-        "arrow": "down",
-        "dica": "Cumprimento informal ao encontrar um amigo"
-      },
-      {
-        "id": "ra",
-        "clue": "Prima do sapo",
-        "answer": "RA",
-        "direction": "vertical",
-        "startRow": 4,
-        "startCol": 5,
-        "clueRow": 3,
-        "clueCol": 5,
-        "arrow": "down",
-        "dica": "Anfíbio parente do sapo que vive na lagoa"
-      }
-    ]
-  ],
-  "vila-5": [
-    [
-      {
-        "id": "prata",
-        "clue": "Metal brilhante",
-        "answer": "PRATA",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 1,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Metal brilhante das medalhas de segundo lugar"
-      },
-      {
-        "id": "ovos",
-        "clue": "Ninho tem alguns",
-        "answer": "OVOS",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 2,
-        "clueRow": 2,
-        "clueCol": 1,
-        "arrow": "right",
-        "dica": "O que a galinha bota no ninho, bons para fritar"
-      },
-      {
-        "id": "adeus",
-        "clue": "Despedida",
-        "answer": "ADEUS",
-        "direction": "horizontal",
-        "startRow": 3,
-        "startCol": 1,
-        "clueRow": 3,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Palavra dita ao se despedir de alguém por muito tempo"
-      },
-      {
-        "id": "lasca",
-        "clue": "Pedaço fino",
-        "answer": "LASCA",
-        "direction": "horizontal",
-        "startRow": 4,
-        "startCol": 1,
-        "clueRow": 4,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Pedaço fino que se solta da madeira ou do queijo"
-      },
-      {
-        "id": "ir",
-        "clue": "Partir",
-        "answer": "IR",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 1,
-        "clueRow": 5,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Deslocar-se para outro lugar, como à escola ou ao trabalho"
-      },
-      {
-        "id": "ar",
-        "clue": "Gás da vida",
-        "answer": "AR",
-        "direction": "horizontal",
-        "startRow": 5,
-        "startCol": 4,
-        "clueRow": 5,
-        "clueCol": 3,
-        "arrow": "right",
-        "dica": "Mistura invisível de gases que respiramos e enche os pulmões"
-      },
-      {
-        "id": "ali",
-        "clue": "Naquele lugar",
-        "answer": "ALI",
-        "direction": "vertical",
-        "startRow": 3,
-        "startCol": 1,
-        "clueRow": 2,
-        "clueCol": 1,
-        "arrow": "down",
-        "dica": "Advérbio que indica um lugar um pouco distante de quem fala"
-      },
-      {
-        "id": "rodar",
-        "clue": "Girar",
-        "answer": "RODAR",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 2,
-        "clueRow": 0,
-        "clueCol": 2,
-        "arrow": "down",
-        "dica": "Girar em torno de si, como um pião"
-      },
-      {
-        "id": "aves",
-        "clue": "Têm penas",
-        "answer": "AVES",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 3,
-        "clueRow": 0,
-        "clueCol": 3,
-        "arrow": "down",
-        "dica": "Animais com penas e bico, como galinha, pombo e papagaio"
-      },
-      {
-        "id": "touca",
-        "clue": "Cobre o cabelo",
-        "answer": "TOUCA",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 0,
-        "clueCol": 4,
-        "arrow": "down",
-        "dica": "Cobre o cabelo na piscina ou no frio"
-      },
-      {
-        "id": "assar",
-        "clue": "Cozinhar no forno",
-        "answer": "ASSAR",
-        "direction": "vertical",
-        "startRow": 1,
-        "startCol": 5,
-        "clueRow": 0,
-        "clueCol": 5,
-        "arrow": "down",
-        "dica": "Preparar frango, bolo ou pão no calor do forno"
-      }
-    ],
-    [
-      {
-        "id": "ah",
-        "clue": "Entendi!",
-        "answer": "AH",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 1,
-        "clueRow": 1,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Interjeição de quem compreendeu algo: ___, agora entendi"
-      },
-      {
-        "id": "la",
-        "clue": "Nota após o sol",
-        "answer": "LA",
-        "direction": "horizontal",
-        "startRow": 1,
-        "startCol": 4,
-        "clueRow": 1,
-        "clueCol": 3,
-        "arrow": "right",
-        "dica": "Nota musical que vem depois do sol na escala"
-      },
-      {
-        "id": "mover",
-        "clue": "Deslocar",
-        "answer": "MOVER",
-        "direction": "horizontal",
-        "startRow": 2,
-        "startCol": 1,
-        "clueRow": 2,
-        "clueCol": 0,
-        "arrow": "right",
-        "dica": "Deslocar de lugar, como empurrar o sofá"
+        "arrow": "right"
       },
       {
         "id": "amiga",
         "clue": "Colega querida",
+        "dica": "Companheira de confiança com quem se dividem segredos e risadas",
         "answer": "AMIGA",
         "direction": "horizontal",
         "startRow": 3,
         "startCol": 1,
         "clueRow": 3,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Companheira de confiança com quem se dividem segredos e risadas"
+        "arrow": "right"
       },
       {
-        "id": "regar",
-        "clue": "Molhar a planta",
-        "answer": "REGAR",
+        "id": "lata",
+        "clue": "Pote de metal",
+        "dica": "Recipiente de metal, como o de milho ou de refrigerante",
+        "answer": "LATA",
         "direction": "horizontal",
         "startRow": 4,
         "startCol": 1,
         "clueRow": 4,
         "clueCol": 0,
-        "arrow": "right",
-        "dica": "Molhar a planta do vaso com o regador"
+        "arrow": "right"
       },
       {
-        "id": "mala",
-        "clue": "Bagagem de viagem",
-        "answer": "MALA",
+        "id": "ola",
+        "clue": "Dito ao chegar",
+        "dica": "Saudação de quem chega: oi, tudo bem",
+        "answer": "OLA",
         "direction": "horizontal",
         "startRow": 5,
-        "startCol": 2,
+        "startCol": 3,
         "clueRow": 5,
-        "clueCol": 1,
-        "arrow": "right",
-        "dica": "Bagagem com roupas que se leva na viagem"
+        "clueCol": 2,
+        "arrow": "right"
       },
       {
-        "id": "amar",
-        "clue": "Sentir carinho",
-        "answer": "AMAR",
+        "id": "sala",
+        "clue": "Lugar do sofá",
+        "dica": "Cômodo onde se recebe a visita e se vê TV",
+        "answer": "SALA",
         "direction": "vertical",
-        "startRow": 1,
+        "startRow": 2,
         "startCol": 1,
-        "clueRow": 0,
+        "clueRow": 1,
         "clueCol": 1,
-        "arrow": "down",
-        "dica": "Gostar muito de alguém, como mãe e filho ou um casal apaixonado"
+        "arrow": "down"
       },
       {
-        "id": "homem",
-        "clue": "Pessoa adulta",
-        "answer": "HOMEM",
+        "id": "lama",
+        "clue": "Barro mole",
+        "dica": "Terra molhada e escorregadia que suja o sapato após a chuva",
+        "answer": "LAMA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 2,
         "clueRow": 0,
         "clueCol": 2,
-        "arrow": "down",
-        "dica": "Ser humano adulto do sexo masculino, como pai ou avô"
+        "arrow": "down"
       },
       {
-        "id": "viga",
-        "clue": "Sustenta o teto",
-        "answer": "VIGA",
+        "id": "apito",
+        "clue": "O juiz sopra",
+        "dica": "Instrumento do juiz para marcar falta no futebol",
+        "answer": "APITO",
         "direction": "vertical",
-        "startRow": 2,
+        "startRow": 1,
         "startCol": 3,
-        "clueRow": 1,
+        "clueRow": 0,
         "clueCol": 3,
-        "arrow": "down",
-        "dica": "Peça de concreto ou madeira que sustenta o teto"
+        "arrow": "down"
       },
       {
-        "id": "legal",
-        "clue": "Permitido pela lei",
-        "answer": "LEGAL",
+        "id": "vogal",
+        "clue": "A, E, I, O, U",
+        "dica": "Letra como A, E, I, O ou U",
+        "answer": "VOGAL",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 4,
         "clueRow": 0,
         "clueCol": 4,
-        "arrow": "down",
-        "dica": "Que está de acordo com as leis do país"
+        "arrow": "down"
       },
       {
-        "id": "arara",
-        "clue": "Ave colorida",
-        "answer": "ARARA",
+        "id": "asa",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
+        "answer": "ASA",
         "direction": "vertical",
         "startRow": 1,
         "startCol": 5,
         "clueRow": 0,
         "clueCol": 5,
-        "arrow": "down",
-        "dica": "Ave grande de penas coloridas e bico curvo"
+        "arrow": "down"
+      }
+    ],
+    [
+      {
+        "id": "som",
+        "clue": "Ouvido percebe",
+        "dica": "O que o ouvido percebe, como música ou barulho",
+        "answer": "SOM",
+        "direction": "horizontal",
+        "startRow": 1,
+        "startCol": 3,
+        "clueRow": 1,
+        "clueCol": 2,
+        "arrow": "right"
+      },
+      {
+        "id": "aguia",
+        "clue": "Rainha dos ares",
+        "dica": "Ave de rapina que voa alto e enxerga muito longe",
+        "answer": "AGUIA",
+        "direction": "horizontal",
+        "startRow": 2,
+        "startCol": 1,
+        "clueRow": 2,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "gosto",
+        "clue": "Sabor",
+        "dica": "O que a língua sente ao comer",
+        "answer": "GOSTO",
+        "direction": "horizontal",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 3,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "alhos",
+        "clue": "Espantam vampiros",
+        "dica": "Dentes de tempero forte que se amassam para refogar o feijão",
+        "answer": "ALHOS",
+        "direction": "horizontal",
+        "startRow": 4,
+        "startCol": 1,
+        "clueRow": 4,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "rei",
+        "clue": "Usa coroa",
+        "dica": "Soberano que usa coroa e governa um reino",
+        "answer": "REI",
+        "direction": "horizontal",
+        "startRow": 5,
+        "startCol": 1,
+        "clueRow": 5,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "pagar",
+        "clue": "Dar o dinheiro",
+        "dica": "Quitar uma conta no caixa, em dinheiro ou no cartão",
+        "answer": "PAGAR",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 1,
+        "clueRow": 0,
+        "clueCol": 1,
+        "arrow": "down"
+      },
+      {
+        "id": "gole",
+        "clue": "Um pouco de água",
+        "dica": "Porção de água ou suco que se bebe de uma vez",
+        "answer": "GOLE",
+        "direction": "vertical",
+        "startRow": 2,
+        "startCol": 2,
+        "clueRow": 1,
+        "clueCol": 2,
+        "arrow": "down"
+      },
+      {
+        "id": "sushi",
+        "clue": "Prato japonês",
+        "dica": "Bolinho japonês de arroz com peixe cru",
+        "answer": "SUSHI",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 3,
+        "clueRow": 0,
+        "clueCol": 3,
+        "arrow": "down"
+      },
+      {
+        "id": "oito",
+        "clue": "Depois do sete",
+        "dica": "Número que vem depois do sete e antes do nove",
+        "answer": "OITO",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 4,
+        "clueRow": 0,
+        "clueCol": 4,
+        "arrow": "down"
+      },
+      {
+        "id": "maos",
+        "clue": "Batem palmas",
+        "dica": "Partes do corpo com cinco dedos cada",
+        "answer": "MAOS",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 5,
+        "clueRow": 0,
+        "clueCol": 5,
+        "arrow": "down"
+      }
+    ]
+  ],
+  "vila-4": [
+    [
+      {
+        "id": "filme",
+        "clue": "Passa no cinema",
+        "dica": "História contada em imagens em movimento",
+        "answer": "FILME",
+        "direction": "horizontal",
+        "startRow": 1,
+        "startCol": 1,
+        "clueRow": 1,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "ao",
+        "clue": "Fui ___ mercado",
+        "dica": "Junta a preposição com o artigo: Vou ___ cinema",
+        "answer": "AO",
+        "direction": "horizontal",
+        "startRow": 2,
+        "startCol": 3,
+        "clueRow": 2,
+        "clueCol": 2,
+        "arrow": "right"
+      },
+      {
+        "id": "ontem",
+        "clue": "Antes de hoje",
+        "dica": "O dia que acabou de passar",
+        "answer": "ONTEM",
+        "direction": "horizontal",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 3,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "saida",
+        "clue": "Porta para fora",
+        "dica": "Porta por onde se deixa um lugar",
+        "answer": "SAIDA",
+        "direction": "horizontal",
+        "startRow": 4,
+        "startCol": 1,
+        "clueRow": 4,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "orar",
+        "clue": "Rezar",
+        "dica": "Rezar, fazer uma prece em silêncio ou em voz alta",
+        "answer": "ORAR",
+        "direction": "horizontal",
+        "startRow": 5,
+        "startCol": 2,
+        "clueRow": 5,
+        "clueCol": 1,
+        "arrow": "right"
+      },
+      {
+        "id": "fios",
+        "clue": "Levam energia",
+        "dica": "Passam de poste em poste e levam a energia",
+        "answer": "FIOS",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 1,
+        "clueRow": 0,
+        "clueCol": 1,
+        "arrow": "down"
+      },
+      {
+        "id": "nao",
+        "clue": "Oposto de sim",
+        "dica": "Resposta negativa, o contrário de sim",
+        "answer": "NAO",
+        "direction": "vertical",
+        "startRow": 3,
+        "startCol": 2,
+        "clueRow": 2,
+        "clueCol": 2,
+        "arrow": "down"
+      },
+      {
+        "id": "latir",
+        "clue": "Fazer au-au",
+        "dica": "O que o cachorro faz quando ouve alguém no portão",
+        "answer": "LATIR",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 3,
+        "clueRow": 0,
+        "clueCol": 3,
+        "arrow": "down"
+      },
+      {
+        "id": "moeda",
+        "clue": "Dinheiro em metal",
+        "dica": "Dinheiro de metal",
+        "answer": "MOEDA",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 4,
+        "clueRow": 0,
+        "clueCol": 4,
+        "arrow": "down"
+      },
+      {
+        "id": "mar",
+        "clue": "Água salgada",
+        "dica": "Grande massa de água salgada que banha a praia",
+        "answer": "MAR",
+        "direction": "vertical",
+        "startRow": 3,
+        "startCol": 5,
+        "clueRow": 2,
+        "clueCol": 5,
+        "arrow": "down"
+      }
+    ],
+    [
+      {
+        "id": "farol",
+        "clue": "Luz para navios",
+        "dica": "Torre com luz que guia os navios à noite",
+        "answer": "FAROL",
+        "direction": "horizontal",
+        "startRow": 1,
+        "startCol": 1,
+        "clueRow": 1,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "nove",
+        "clue": "Oito mais um",
+        "dica": "Número que vem antes do dez",
+        "answer": "NOVE",
+        "direction": "horizontal",
+        "startRow": 2,
+        "startCol": 2,
+        "clueRow": 2,
+        "clueCol": 1,
+        "arrow": "right"
+      },
+      {
+        "id": "dedos",
+        "clue": "Cinco em cada mão",
+        "dica": "Há cinco em cada mão, do polegar ao mindinho",
+        "answer": "DEDOS",
+        "direction": "horizontal",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 3,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "ola",
+        "clue": "Dito ao chegar",
+        "dica": "Saudação de quem chega: oi, tudo bem",
+        "answer": "OLA",
+        "direction": "horizontal",
+        "startRow": 4,
+        "startCol": 1,
+        "clueRow": 4,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "rua",
+        "clue": "Tem calçada",
+        "dica": "Via da cidade com calçadas, casas e carros passando",
+        "answer": "RUA",
+        "direction": "horizontal",
+        "startRow": 5,
+        "startCol": 3,
+        "clueRow": 5,
+        "clueCol": 2,
+        "arrow": "right"
+      },
+      {
+        "id": "dos",
+        "clue": "Casa ___ avós",
+        "dica": "Junção de de com os: a casa ___ meus avós",
+        "answer": "DOS",
+        "direction": "vertical",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 2,
+        "clueCol": 1,
+        "arrow": "down"
+      },
+      {
+        "id": "anel",
+        "clue": "Joia de noivado",
+        "dica": "Joia redonda usada no dedo, como a aliança de casamento",
+        "answer": "ANEL",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 2,
+        "clueRow": 0,
+        "clueCol": 2,
+        "arrow": "down"
+      },
+      {
+        "id": "rodar",
+        "clue": "Girar",
+        "dica": "Girar em torno de si, como um pião",
+        "answer": "RODAR",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 3,
+        "clueRow": 0,
+        "clueCol": 3,
+        "arrow": "down"
+      },
+      {
+        "id": "ovo",
+        "clue": "Vem da galinha",
+        "dica": "Posto pela galinha, vai frito no prato feito",
+        "answer": "OVO",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 4,
+        "clueRow": 0,
+        "clueCol": 4,
+        "arrow": "down"
+      },
+      {
+        "id": "lesma",
+        "clue": "Caracol sem casa",
+        "dica": "Molusco lento que deixa um rastro",
+        "answer": "LESMA",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 5,
+        "clueRow": 0,
+        "clueCol": 5,
+        "arrow": "down"
+      }
+    ]
+  ],
+  "vila-5": [
+    [
+      {
+        "id": "morar",
+        "clue": "Viver em casa",
+        "dica": "Viver numa casa ou cidade, ter endereço",
+        "answer": "MORAR",
+        "direction": "horizontal",
+        "startRow": 1,
+        "startCol": 1,
+        "clueRow": 1,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "ima",
+        "clue": "Gruda na geladeira",
+        "dica": "Peça que gruda na geladeira e atrai ferro",
+        "answer": "IMA",
+        "direction": "horizontal",
+        "startRow": 2,
+        "startCol": 3,
+        "clueRow": 2,
+        "clueCol": 2,
+        "arrow": "right"
+      },
+      {
+        "id": "ouvir",
+        "clue": "Escutar",
+        "dica": "Perceber sons com os ouvidos",
+        "answer": "OUVIR",
+        "direction": "horizontal",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 3,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "mago",
+        "clue": "Faz mágica",
+        "dica": "Usa varinha e cajado para fazer feitiços",
+        "answer": "MAGO",
+        "direction": "horizontal",
+        "startRow": 4,
+        "startCol": 2,
+        "clueRow": 4,
+        "clueCol": 1,
+        "arrow": "right"
+      },
+      {
+        "id": "galo",
+        "clue": "Canta de manhã",
+        "dica": "Ave que canta ao amanhecer",
+        "answer": "GALO",
+        "direction": "horizontal",
+        "startRow": 5,
+        "startCol": 1,
+        "clueRow": 5,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "mao",
+        "clue": "Tem cinco dedos",
+        "dica": "Parte do corpo com cinco dedos, na ponta do braço",
+        "answer": "MAO",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 1,
+        "clueRow": 0,
+        "clueCol": 1,
+        "arrow": "down"
+      },
+      {
+        "id": "uma",
+        "clue": "Era ___ vez",
+        "dica": "Artigo feminino indefinido: comprei ___ bola nova",
+        "answer": "UMA",
+        "direction": "vertical",
+        "startRow": 3,
+        "startCol": 2,
+        "clueRow": 2,
+        "clueCol": 2,
+        "arrow": "down"
+      },
+      {
+        "id": "rival",
+        "clue": "Quem você enfrenta",
+        "dica": "Time ou atleta que disputa sempre com outro",
+        "answer": "RIVAL",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 3,
+        "clueRow": 0,
+        "clueCol": 3,
+        "arrow": "down"
+      },
+      {
+        "id": "amigo",
+        "clue": "Pessoa querida",
+        "dica": "Pessoa de confiança com quem você divide segredos",
+        "answer": "AMIGO",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 4,
+        "clueRow": 0,
+        "clueCol": 4,
+        "arrow": "down"
+      },
+      {
+        "id": "raro",
+        "clue": "Difícil de achar",
+        "dica": "Que quase não se encontra, como um trevo de quatro folhas",
+        "answer": "RARO",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 5,
+        "clueRow": 0,
+        "clueCol": 5,
+        "arrow": "down"
+      }
+    ],
+    [
+      {
+        "id": "gas",
+        "clue": "Sai do fogão",
+        "dica": "Combustível do botijão que acende a chama do fogão",
+        "answer": "GAS",
+        "direction": "horizontal",
+        "startRow": 1,
+        "startCol": 1,
+        "clueRow": 1,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "mapa",
+        "clue": "Mostra o caminho",
+        "dica": "Desenho que mostra rotas, ruas e cidades",
+        "answer": "MAPA",
+        "direction": "horizontal",
+        "startRow": 2,
+        "startCol": 2,
+        "clueRow": 2,
+        "clueCol": 1,
+        "arrow": "right"
+      },
+      {
+        "id": "colar",
+        "clue": "Joia do pescoço",
+        "dica": "Joia ou enfeite usado em volta do pescoço",
+        "answer": "COLAR",
+        "direction": "horizontal",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 3,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "arara",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
+        "answer": "ARARA",
+        "direction": "horizontal",
+        "startRow": 4,
+        "startCol": 1,
+        "clueRow": 4,
+        "clueCol": 0,
+        "arrow": "right"
+      },
+      {
+        "id": "sal",
+        "clue": "Tempera a comida",
+        "dica": "Tempero branco extraído do mar, usado no arroz e no feijão",
+        "answer": "SAL",
+        "direction": "horizontal",
+        "startRow": 5,
+        "startCol": 3,
+        "clueRow": 5,
+        "clueCol": 2,
+        "arrow": "right"
+      },
+      {
+        "id": "cao",
+        "clue": "Faz au-au",
+        "dica": "Cachorro, conhecido como melhor amigo do homem",
+        "answer": "CAO",
+        "direction": "vertical",
+        "startRow": 3,
+        "startCol": 1,
+        "clueRow": 2,
+        "clueCol": 1,
+        "arrow": "down"
+      },
+      {
+        "id": "amor",
+        "clue": "Carinho profundo",
+        "dica": "Sentimento profundo de carinho entre pessoas",
+        "answer": "AMOR",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 2,
+        "clueRow": 0,
+        "clueCol": 2,
+        "arrow": "down"
+      },
+      {
+        "id": "salas",
+        "clue": "Têm sofá e TV",
+        "dica": "Cômodos onde se recebe visita em casa",
+        "answer": "SALAS",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 3,
+        "clueRow": 0,
+        "clueCol": 3,
+        "arrow": "down"
+      },
+      {
+        "id": "para",
+        "clue": "Presente ___ você",
+        "dica": "Preposição de rumo: \"Vou ___ a praia no domingo\"",
+        "answer": "PARA",
+        "direction": "vertical",
+        "startRow": 2,
+        "startCol": 4,
+        "clueRow": 1,
+        "clueCol": 4,
+        "arrow": "down"
+      },
+      {
+        "id": "varal",
+        "clue": "Seca a roupa",
+        "dica": "Fio esticado onde a roupa seca ao sol",
+        "answer": "VARAL",
+        "direction": "vertical",
+        "startRow": 1,
+        "startCol": 5,
+        "clueRow": 0,
+        "clueCol": 5,
+        "arrow": "down"
       }
     ]
   ],
@@ -1119,7 +1035,7 @@
       },
       {
         "id": "odiar",
-        "clue": "Sentir ódio",
+        "clue": "Detestar",
         "dica": "Sentir raiva intensa, o contrário de amar",
         "answer": "ODIAR",
         "direction": "horizontal",
@@ -1131,7 +1047,7 @@
       },
       {
         "id": "onda",
-        "clue": "Move o mar",
+        "clue": "Surfista pega",
         "answer": "ONDA",
         "direction": "horizontal",
         "startRow": 5,
@@ -1365,8 +1281,8 @@
     [
       {
         "id": "sapos",
-        "clue": "Pulam nas lagoas",
-        "dica": "Anfíbios que coaxam e saltam perto de lagoas",
+        "clue": "Pulam e coaxam",
+        "dica": "Bichos verdes que coaxam na lagoa",
         "answer": "SAPOS",
         "direction": "horizontal",
         "startRow": 1,
@@ -1377,8 +1293,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "horizontal",
         "startRow": 2,
@@ -1413,7 +1329,7 @@
       },
       {
         "id": "na",
-        "clue": "Em + a",
+        "clue": "Estou ___ praia",
         "dica": "Junção de em com a: estou ___ praia",
         "answer": "NA",
         "direction": "horizontal",
@@ -1571,7 +1487,7 @@
       },
       {
         "id": "ima",
-        "clue": "Atrai o ferro",
+        "clue": "Gruda na geladeira",
         "dica": "Peça que gruda na geladeira e atrai ferro",
         "answer": "IMA",
         "direction": "horizontal",
@@ -1583,7 +1499,7 @@
       },
       {
         "id": "largo",
-        "clue": "Largura grande",
+        "clue": "Não é estreito",
         "answer": "LARGO",
         "direction": "horizontal",
         "startRow": 6,
@@ -1671,7 +1587,7 @@
     [
       {
         "id": "alhos",
-        "clue": "Temperos fortes",
+        "clue": "Espantam vampiros",
         "answer": "ALHOS",
         "direction": "horizontal",
         "startRow": 1,
@@ -1695,7 +1611,7 @@
       },
       {
         "id": "li",
-        "clue": "Fiz leitura",
+        "clue": "Eu ___ um livro",
         "dica": "Passado de ler: ontem eu ___ um livro inteiro",
         "answer": "LI",
         "direction": "horizontal",
@@ -1743,8 +1659,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "horizontal",
         "startRow": 6,
@@ -1767,7 +1683,7 @@
       },
       {
         "id": "leitor",
-        "clue": "Quem lê",
+        "clue": "Gosta de livros",
         "answer": "LEITOR",
         "direction": "vertical",
         "startRow": 1,
@@ -1775,7 +1691,7 @@
         "clueRow": 0,
         "clueCol": 2,
         "arrow": "down",
-        "dica": "Quem lê livros, jornais ou revistas"
+        "dica": "Quem passa os olhos por livros, jornais ou revistas"
       },
       {
         "id": "ata",
@@ -1965,7 +1881,7 @@
     [
       {
         "id": "pi",
-        "clue": "Número 3,14",
+        "clue": "Cerca de 3,14",
         "dica": "Letra grega que vale cerca de 3,14 no cálculo do círculo",
         "answer": "PI",
         "direction": "horizontal",
@@ -2061,7 +1977,7 @@
       },
       {
         "id": "ilhota",
-        "clue": "Ilha pequena",
+        "clue": "Terrinha no mar",
         "dica": "Pedacinho de terra no mar ou num rio, cercado de água",
         "answer": "ILHOTA",
         "direction": "vertical",
@@ -2147,8 +2063,8 @@
       },
       {
         "id": "ursa",
-        "clue": "Mãe do ursinho",
-        "dica": "A mãe do ursinho",
+        "clue": "Dorme no inverno",
+        "dica": "Fêmea peluda que gosta de mel e cuida dos filhotes na toca",
         "answer": "URSA",
         "direction": "horizontal",
         "startRow": 4,
@@ -2171,8 +2087,8 @@
       },
       {
         "id": "ora",
-        "clue": "Agora; bem",
-        "dica": "Agora; ou: bem, vejamos",
+        "clue": "Reza",
+        "dica": "Faz uma prece em silêncio ou em voz alta",
         "answer": "ORA",
         "direction": "horizontal",
         "startRow": 6,
@@ -2231,8 +2147,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "vertical",
         "startRow": 1,
@@ -2307,7 +2223,7 @@
       },
       {
         "id": "dedal",
-        "clue": "Protege a costura",
+        "clue": "Protege o dedo",
         "dica": "Capinha de metal usada na costura para não furar a pele",
         "answer": "DEDAL",
         "direction": "horizontal",
@@ -2417,8 +2333,8 @@
       },
       {
         "id": "as",
-        "clue": "Plural de a",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia",
+        "clue": "___ meninas",
+        "dica": "Artigo feminino: ___ flores do jardim",
         "answer": "AS",
         "direction": "horizontal",
         "startRow": 2,
@@ -2489,8 +2405,8 @@
       },
       {
         "id": "das",
-        "clue": "De + as",
-        "dica": "Junção da preposição de com o artigo as; ex.: Gosto ___ flores",
+        "clue": "Cor ___ flores",
+        "dica": "Completa a frase: Gosto do cheiro ___ rosas",
         "answer": "DAS",
         "direction": "vertical",
         "startRow": 4,
@@ -2513,7 +2429,7 @@
       },
       {
         "id": "anel",
-        "clue": "Joia do dedo",
+        "clue": "Joia de noivado",
         "dica": "Joia redonda usada no dedo, como a aliança de casamento",
         "answer": "ANEL",
         "direction": "vertical",
@@ -2565,8 +2481,8 @@
       },
       {
         "id": "de",
-        "clue": "Indica posse",
-        "dica": "Preposição que indica posse, como em: o carro ___ meu pai",
+        "clue": "Copo ___ água",
+        "dica": "Completa a frase: o carro ___ meu pai",
         "answer": "DE",
         "direction": "horizontal",
         "startRow": 2,
@@ -2577,8 +2493,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "horizontal",
         "startRow": 2,
@@ -2637,7 +2553,7 @@
       },
       {
         "id": "mares",
-        "clue": "Sobe e desce",
+        "clue": "Águas salgadas",
         "answer": "MARES",
         "direction": "horizontal",
         "startRow": 6,
@@ -2645,7 +2561,7 @@
         "clueRow": 6,
         "clueCol": 1,
         "arrow": "right",
-        "dica": "Subidas e descidas do nível do oceano ao longo do dia"
+        "dica": "Os sete ___, por onde os navios viajam"
       },
       {
         "id": "adeus",
@@ -2979,8 +2895,8 @@
       },
       {
         "id": "ia",
-        "clue": "Passado de ir",
-        "dica": "Passado de ir: ele ___ à escola todo dia",
+        "clue": "Ela ___ sair",
+        "dica": "Ele ___ à escola todo dia, mas mudou de ideia",
         "answer": "IA",
         "direction": "vertical",
         "startRow": 3,
@@ -3015,7 +2931,7 @@
       },
       {
         "id": "no",
-        "clue": "Em + o",
+        "clue": "Pé ___ chão",
         "dica": "Junção de em com o artigo o, como em: brincar ___ quintal",
         "answer": "NO",
         "direction": "vertical",
@@ -3027,7 +2943,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "vertical",
@@ -3065,7 +2981,7 @@
       },
       {
         "id": "ouro",
-        "clue": "Metal nobre",
+        "clue": "Metal do campeão",
         "dica": "Metal nobre amarelo das alianças e medalhas de campeão",
         "answer": "OURO",
         "direction": "horizontal",
@@ -3101,7 +3017,7 @@
       },
       {
         "id": "maleta",
-        "clue": "Mala pequena",
+        "clue": "Pasta com alça",
         "dica": "Bolsinha com alça para levar coisas",
         "answer": "MALETA",
         "direction": "horizontal",
@@ -3125,8 +3041,8 @@
       },
       {
         "id": "ao",
-        "clue": "A + o",
-        "dica": "Junção da preposição a com o artigo o: Fui ___ mercado",
+        "clue": "Fui ___ mercado",
+        "dica": "Junta a preposição com o artigo: Vou ___ cinema",
         "answer": "AO",
         "direction": "vertical",
         "startRow": 1,
@@ -3237,7 +3153,7 @@
       },
       {
         "id": "para",
-        "clue": "Rumo a",
+        "clue": "Presente ___ você",
         "dica": "Preposição de rumo: \"Vou ___ a praia no domingo\"",
         "answer": "PARA",
         "direction": "horizontal",
@@ -3249,7 +3165,7 @@
       },
       {
         "id": "ola",
-        "clue": "Saudação",
+        "clue": "Dito ao chegar",
         "dica": "Saudação de quem chega: oi, tudo bem",
         "answer": "OLA",
         "direction": "horizontal",
@@ -3321,7 +3237,7 @@
       },
       {
         "id": "salas",
-        "clue": "Cômodos de visita",
+        "clue": "Têm sofá e TV",
         "dica": "Cômodos onde se recebe visita em casa",
         "answer": "SALAS",
         "direction": "vertical",
@@ -3333,8 +3249,8 @@
       },
       {
         "id": "tranca",
-        "clue": "Fecha a porta",
-        "dica": "Peça que fecha e trava a porta por dentro",
+        "clue": "Cabelo de 3 partes",
+        "dica": "Penteado que cruza três mechas de cabelo",
         "answer": "TRANCA",
         "direction": "vertical",
         "startRow": 1,
@@ -3419,7 +3335,7 @@
       },
       {
         "id": "loba",
-        "clue": "Fêmea do lobo",
+        "clue": "Uiva para a lua",
         "answer": "LOBA",
         "direction": "horizontal",
         "startRow": 3,
@@ -3427,12 +3343,12 @@
         "clueRow": 3,
         "clueCol": 2,
         "arrow": "right",
-        "dica": "Fêmea do animal selvagem que uiva para a lua"
+        "dica": "Animal selvagem fêmea que cuida da alcateia"
       },
       {
         "id": "apesar",
-        "clue": "Mesmo assim",
-        "dica": "Complete: ___ da chuva, fomos à praia",
+        "clue": "___ da chuva",
+        "dica": "Complete: ___ do frio, fomos à praia",
         "answer": "APESAR",
         "direction": "horizontal",
         "startRow": 4,
@@ -3443,7 +3359,7 @@
       },
       {
         "id": "no",
-        "clue": "Em + o",
+        "clue": "Pé ___ chão",
         "dica": "Junção de em com o artigo o, como em: brincar ___ quintal",
         "answer": "NO",
         "direction": "horizontal",
@@ -3455,8 +3371,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "horizontal",
         "startRow": 5,
@@ -3491,8 +3407,8 @@
       },
       {
         "id": "as",
-        "clue": "Plural de a",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia",
+        "clue": "___ meninas",
+        "dica": "Artigo feminino: ___ flores do jardim",
         "answer": "AS",
         "direction": "vertical",
         "startRow": 1,
@@ -3579,7 +3495,7 @@
       },
       {
         "id": "latir",
-        "clue": "Voz do cão",
+        "clue": "Fazer au-au",
         "answer": "LATIR",
         "direction": "horizontal",
         "startRow": 2,
@@ -3603,8 +3519,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "horizontal",
         "startRow": 4,
@@ -3663,7 +3579,7 @@
       },
       {
         "id": "maos",
-        "clue": "Têm dedos",
+        "clue": "Batem palmas",
         "dica": "Partes do corpo com cinco dedos cada",
         "answer": "MAOS",
         "direction": "vertical",
@@ -3687,7 +3603,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "vertical",
@@ -3785,7 +3701,7 @@
       },
       {
         "id": "anel",
-        "clue": "Joia do dedo",
+        "clue": "Joia de noivado",
         "dica": "Joia redonda usada no dedo, como a aliança de casamento",
         "answer": "ANEL",
         "direction": "horizontal",
@@ -3845,7 +3761,7 @@
       },
       {
         "id": "uma",
-        "clue": "Um, no feminino",
+        "clue": "Era ___ vez",
         "dica": "Artigo feminino indefinido: comprei ___ bola nova",
         "answer": "UMA",
         "direction": "vertical",
@@ -3905,7 +3821,7 @@
       },
       {
         "id": "malas",
-        "clue": "Guardam roupas",
+        "clue": "Vão na viagem",
         "dica": "Bagagens onde se guardam roupas para viajar",
         "answer": "MALAS",
         "direction": "vertical",
@@ -3921,7 +3837,7 @@
     [
       {
         "id": "voar",
-        "clue": "Cruzar o ar",
+        "clue": "O que o avião faz",
         "dica": "Cruzar o ar, como o avião e os pássaros",
         "answer": "VOAR",
         "direction": "horizontal",
@@ -4005,8 +3921,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "vertical",
         "startRow": 4,
@@ -4163,7 +4079,7 @@
       },
       {
         "id": "cocada",
-        "clue": "Doce de coco",
+        "clue": "Doce da baiana",
         "dica": "Doce nordestino de fruta ralada, branco ou queimado",
         "answer": "COCADA",
         "direction": "horizontal",
@@ -4431,7 +4347,7 @@
       },
       {
         "id": "ator",
-        "clue": "Faz filmes",
+        "clue": "Atua em novelas",
         "dica": "Profissional que interpreta personagens em novelas e filmes",
         "answer": "ATOR",
         "direction": "vertical",
@@ -4505,7 +4421,7 @@
       },
       {
         "id": "doer",
-        "clue": "Causar dor",
+        "clue": "Machucar",
         "dica": "Incomodar o corpo, como dente inflamado ou joelho ralado",
         "answer": "DOER",
         "direction": "horizontal",
@@ -4565,7 +4481,7 @@
       },
       {
         "id": "ator",
-        "clue": "Faz filmes",
+        "clue": "Atua em novelas",
         "dica": "Profissional que interpreta personagens em novelas e filmes",
         "answer": "ATOR",
         "direction": "vertical",
@@ -4613,7 +4529,7 @@
       },
       {
         "id": "na",
-        "clue": "Em + a",
+        "clue": "Estou ___ praia",
         "dica": "Junção de em com a: estou ___ praia",
         "answer": "NA",
         "direction": "vertical",
@@ -4637,7 +4553,7 @@
       },
       {
         "id": "armario",
-        "clue": "Guarda roupas",
+        "clue": "Móvel com portas",
         "dica": "Móvel com portas e gavetas onde se guardam roupas e objetos",
         "answer": "ARMARIO",
         "direction": "vertical",
@@ -4653,8 +4569,8 @@
     [
       {
         "id": "vivo",
-        "clue": "Que tem vida",
-        "dica": "Que tem vida",
+        "clue": "Ao ___ na TV",
+        "dica": "Programa que passa na mesma hora, sem gravação, é ao ___",
         "answer": "VIVO",
         "direction": "horizontal",
         "startRow": 1,
@@ -4821,7 +4737,7 @@
       },
       {
         "id": "salas",
-        "clue": "Cômodos de visita",
+        "clue": "Têm sofá e TV",
         "dica": "Cômodos onde se recebe visita em casa",
         "answer": "SALAS",
         "direction": "vertical",
@@ -5003,7 +4919,7 @@
       },
       {
         "id": "mapa",
-        "clue": "Guia de rotas",
+        "clue": "Mostra o caminho",
         "dica": "Desenho que mostra rotas, ruas e cidades",
         "answer": "MAPA",
         "direction": "vertical",
@@ -5027,7 +4943,7 @@
       },
       {
         "id": "fotos",
-        "clue": "Imagens da câmera",
+        "clue": "O celular tira",
         "dica": "Imagens tiradas com a câmera ou o celular",
         "answer": "FOTOS",
         "direction": "vertical",
@@ -5039,7 +4955,7 @@
       },
       {
         "id": "casarao",
-        "clue": "Casa grande",
+        "clue": "Mansão antiga",
         "dica": "Residência enorme e antiga, como as sedes de fazenda",
         "answer": "CASARAO",
         "direction": "vertical",
@@ -5067,8 +4983,8 @@
       },
       {
         "id": "regar",
-        "clue": "Molhar a planta",
-        "dica": "Molhar a planta do vaso com o regador",
+        "clue": "Dar água à planta",
+        "dica": "Molhar a planta do vaso para ela não murchar",
         "answer": "REGAR",
         "direction": "horizontal",
         "startRow": 2,
@@ -5079,7 +4995,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "horizontal",
@@ -5393,7 +5309,7 @@
       },
       {
         "id": "da",
-        "clue": "De + a",
+        "clue": "Casa ___ vovó",
         "dica": "Junção de preposição com artigo feminino: casa ___ vovó",
         "answer": "DA",
         "direction": "vertical",
@@ -5505,7 +5421,7 @@
       },
       {
         "id": "dos",
-        "clue": "De + os",
+        "clue": "Casa ___ avós",
         "dica": "Junção de de com os: a casa ___ meus avós",
         "answer": "DOS",
         "direction": "horizontal",
@@ -5529,7 +5445,7 @@
       },
       {
         "id": "ler",
-        "clue": "Ver as letras",
+        "clue": "Curtir um livro",
         "dica": "Percorrer com os olhos as letras de um livro ou revista",
         "answer": "LER",
         "direction": "horizontal",
@@ -5675,7 +5591,7 @@
       },
       {
         "id": "na",
-        "clue": "Em + a",
+        "clue": "Estou ___ praia",
         "dica": "Junção de em com a: estou ___ praia",
         "answer": "NA",
         "direction": "horizontal",
@@ -5687,7 +5603,7 @@
       },
       {
         "id": "rio",
-        "clue": "Curso d'água",
+        "clue": "Amazonas é um",
         "dica": "Curso de água doce que corre até o mar, como o São Francisco",
         "answer": "RIO",
         "direction": "horizontal",
@@ -5819,7 +5735,7 @@
       },
       {
         "id": "rei",
-        "clue": "Soberano",
+        "clue": "Usa coroa",
         "dica": "Soberano que usa coroa e governa um reino",
         "answer": "REI",
         "direction": "vertical",
@@ -5831,7 +5747,7 @@
       },
       {
         "id": "ola",
-        "clue": "Saudação",
+        "clue": "Dito ao chegar",
         "dica": "Saudação de quem chega: oi, tudo bem",
         "answer": "OLA",
         "direction": "vertical",
@@ -5859,7 +5775,7 @@
     [
       {
         "id": "toboga",
-        "clue": "Desce no parque",
+        "clue": "Escorrega gigante",
         "answer": "TOBOGA",
         "direction": "horizontal",
         "startRow": 1,
@@ -5883,7 +5799,7 @@
       },
       {
         "id": "capas",
-        "clue": "Cobrem o sofá",
+        "clue": "Roupas de herói",
         "answer": "CAPAS",
         "direction": "horizontal",
         "startRow": 3,
@@ -5891,7 +5807,7 @@
         "clueRow": 3,
         "clueCol": 1,
         "arrow": "right",
-        "dica": "Panos que cobrem e protegem o sofá da sujeira"
+        "dica": "Panos que os super-heróis usam nas costas"
       },
       {
         "id": "mi",
@@ -6003,8 +5919,8 @@
       },
       {
         "id": "boa",
-        "clue": "Cobra sem veneno",
-        "dica": "Cobra grande que aperta a presa, mas não tem veneno",
+        "clue": "Oposto de má",
+        "dica": "Nota dez é uma ___ nota",
         "answer": "BOA",
         "direction": "vertical",
         "startRow": 1,
@@ -6015,7 +5931,7 @@
       },
       {
         "id": "pagar",
-        "clue": "Quitar",
+        "clue": "Dar o dinheiro",
         "dica": "Quitar uma conta no caixa, em dinheiro ou no cartão",
         "answer": "PAGAR",
         "direction": "vertical",
@@ -6035,7 +5951,7 @@
         "clueRow": 0,
         "clueCol": 5,
         "arrow": "down",
-        "dica": "Fruta amazônica que dá nome a um refrigerante bem brasileiro"
+        "dica": "Bebida gasosa feita de uma fruta da Amazônia"
       },
       {
         "id": "solos",
@@ -6089,7 +6005,7 @@
       },
       {
         "id": "ima",
-        "clue": "Atrai o ferro",
+        "clue": "Gruda na geladeira",
         "dica": "Peça que gruda na geladeira e atrai ferro",
         "answer": "IMA",
         "direction": "horizontal",
@@ -6125,7 +6041,7 @@
       },
       {
         "id": "casa",
-        "clue": "Moradia",
+        "clue": "Onde se mora",
         "dica": "Lugar onde a família mora, o lar",
         "answer": "CASA",
         "direction": "horizontal",
@@ -6209,7 +6125,7 @@
       },
       {
         "id": "na",
-        "clue": "Em + a",
+        "clue": "Estou ___ praia",
         "dica": "Junção de em com a: estou ___ praia",
         "answer": "NA",
         "direction": "vertical",
@@ -6261,8 +6177,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "horizontal",
         "startRow": 1,
@@ -6309,8 +6225,8 @@
       },
       {
         "id": "area",
-        "clue": "Espaço livre",
-        "dica": "Espaço livre, como a de serviço de um apartamento",
+        "clue": "Zona do pênalti",
+        "dica": "Parte do campo perto do gol, onde a falta vira pênalti",
         "answer": "AREA",
         "direction": "horizontal",
         "startRow": 4,
@@ -6321,7 +6237,7 @@
       },
       {
         "id": "ja",
-        "clue": "Sem demora",
+        "clue": "Agora mesmo",
         "dica": "Agora mesmo, sem esperar: Faça isso ___",
         "answer": "JA",
         "direction": "horizontal",
@@ -6417,7 +6333,7 @@
       },
       {
         "id": "cauda",
-        "clue": "Rabo",
+        "clue": "Cachorro abana",
         "answer": "CAUDA",
         "direction": "vertical",
         "startRow": 3,
@@ -6425,7 +6341,7 @@
         "clueRow": 2,
         "clueCol": 4,
         "arrow": "down",
-        "dica": "Rabo de animal, ou a parte de trás do vestido de noiva"
+        "dica": "Parte de trás do animal, do cometa ou do vestido de noiva"
       },
       {
         "id": "lua",
@@ -6453,8 +6369,8 @@
       },
       {
         "id": "as",
-        "clue": "Plural de a",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia",
+        "clue": "___ meninas",
+        "dica": "Artigo feminino: ___ flores do jardim",
         "answer": "AS",
         "direction": "vertical",
         "startRow": 1,
@@ -6587,7 +6503,7 @@
       },
       {
         "id": "escadas",
-        "clue": "Sobem e descem",
+        "clue": "Ligam os andares",
         "answer": "ESCADAS",
         "direction": "vertical",
         "startRow": 1,
@@ -6659,7 +6575,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "vertical",
@@ -6683,8 +6599,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "vertical",
         "startRow": 1,
@@ -6695,7 +6611,7 @@
       },
       {
         "id": "rio",
-        "clue": "Curso d'água",
+        "clue": "Amazonas é um",
         "dica": "Curso de água doce que corre até o mar, como o São Francisco",
         "answer": "RIO",
         "direction": "vertical",
@@ -6723,7 +6639,7 @@
       },
       {
         "id": "sal",
-        "clue": "Vem do mar",
+        "clue": "Tempera a comida",
         "dica": "Tempero branco extraído do mar, usado no arroz e no feijão",
         "answer": "SAL",
         "direction": "horizontal",
@@ -7097,7 +7013,7 @@
       },
       {
         "id": "reino",
-        "clue": "Terra do rei",
+        "clue": "Tem um castelo",
         "answer": "REINO",
         "direction": "vertical",
         "startRow": 1,
@@ -7105,7 +7021,7 @@
         "clueRow": 0,
         "clueCol": 3,
         "arrow": "down",
-        "dica": "Terra governada por um rei, como nos contos de fada"
+        "dica": "Terra governada por um monarca, como nos contos de fada"
       },
       {
         "id": "tu",
@@ -7157,7 +7073,7 @@
       },
       {
         "id": "solar",
-        "clue": "Do sol",
+        "clue": "Tipo de energia",
         "answer": "SOLAR",
         "direction": "vertical",
         "startRow": 3,
@@ -7233,8 +7149,8 @@
       },
       {
         "id": "das",
-        "clue": "De + as",
-        "dica": "Junção da preposição de com o artigo as; ex.: Gosto ___ flores",
+        "clue": "Cor ___ flores",
+        "dica": "Completa a frase: Gosto do cheiro ___ rosas",
         "answer": "DAS",
         "direction": "horizontal",
         "startRow": 6,
@@ -7281,7 +7197,7 @@
       },
       {
         "id": "amizade",
-        "clue": "Laço de amigos",
+        "clue": "Laço de afeto",
         "answer": "AMIZADE",
         "direction": "vertical",
         "startRow": 1,
@@ -7293,8 +7209,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "vertical",
         "startRow": 1,
@@ -7341,7 +7257,7 @@
       },
       {
         "id": "os",
-        "clue": "Plural de o",
+        "clue": "___ meninos",
         "dica": "Artigo definido masculino plural: ___ meninos chegaram",
         "answer": "OS",
         "direction": "vertical",
@@ -7365,7 +7281,7 @@
       },
       {
         "id": "sala",
-        "clue": "Cômodo da visita",
+        "clue": "Lugar do sofá",
         "dica": "Cômodo onde se recebe a visita e se vê TV",
         "answer": "SALA",
         "direction": "vertical",
@@ -7377,7 +7293,7 @@
       },
       {
         "id": "casarao",
-        "clue": "Casa grande",
+        "clue": "Mansão antiga",
         "answer": "CASARAO",
         "direction": "vertical",
         "startRow": 1,
@@ -7403,7 +7319,7 @@
       },
       {
         "id": "reino",
-        "clue": "Terra do rei",
+        "clue": "Tem um castelo",
         "answer": "REINO",
         "direction": "horizontal",
         "startRow": 2,
@@ -7411,7 +7327,7 @@
         "clueRow": 2,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Terra governada por um rei, como nos contos de fada"
+        "dica": "Terra governada por um monarca, como nos contos de fada"
       },
       {
         "id": "em",
@@ -7523,8 +7439,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "vertical",
         "startRow": 5,
@@ -7571,7 +7487,7 @@
       },
       {
         "id": "dourado",
-        "clue": "Cor de ouro",
+        "clue": "Cor do troféu",
         "answer": "DOURADO",
         "direction": "vertical",
         "startRow": 1,
@@ -7579,7 +7495,7 @@
         "clueRow": 0,
         "clueCol": 5,
         "arrow": "down",
-        "dica": "Cor brilhante como a do ouro e da medalha de campeão"
+        "dica": "Cor brilhante da medalha de campeão"
       },
       {
         "id": "ratos",
@@ -7595,7 +7511,7 @@
       },
       {
         "id": "rio",
-        "clue": "Curso d'água",
+        "clue": "Amazonas é um",
         "dica": "Curso de água doce que corre até o mar, como o São Francisco",
         "answer": "RIO",
         "direction": "vertical",
@@ -7707,7 +7623,7 @@
       },
       {
         "id": "na",
-        "clue": "Em + a",
+        "clue": "Estou ___ praia",
         "dica": "Junção de em com a: estou ___ praia",
         "answer": "NA",
         "direction": "horizontal",
@@ -7743,8 +7659,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "vertical",
         "startRow": 5,
@@ -7767,7 +7683,7 @@
       },
       {
         "id": "ima",
-        "clue": "Atrai o ferro",
+        "clue": "Gruda na geladeira",
         "dica": "Peça que gruda na geladeira e atrai ferro",
         "answer": "IMA",
         "direction": "vertical",
@@ -7839,7 +7755,7 @@
       },
       {
         "id": "solar",
-        "clue": "Do sol",
+        "clue": "Tipo de energia",
         "answer": "SOLAR",
         "direction": "vertical",
         "startRow": 3,
@@ -7877,7 +7793,7 @@
       },
       {
         "id": "mapa",
-        "clue": "Guia de rotas",
+        "clue": "Mostra o caminho",
         "dica": "Desenho que mostra rotas, ruas e cidades",
         "answer": "MAPA",
         "direction": "horizontal",
@@ -7913,8 +7829,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "horizontal",
         "startRow": 5,
@@ -7973,8 +7889,8 @@
       },
       {
         "id": "as",
-        "clue": "Plural de a",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia",
+        "clue": "___ meninas",
+        "dica": "Artigo feminino: ___ flores do jardim",
         "answer": "AS",
         "direction": "vertical",
         "startRow": 6,
@@ -8157,7 +8073,7 @@
       },
       {
         "id": "hortela",
-        "clue": "Folha do chá",
+        "clue": "Erva do quibe",
         "answer": "HORTELA",
         "direction": "horizontal",
         "startRow": 6,
@@ -8169,7 +8085,7 @@
       },
       {
         "id": "os",
-        "clue": "Plural de o",
+        "clue": "___ meninos",
         "dica": "Artigo definido masculino plural: ___ meninos chegaram",
         "answer": "OS",
         "direction": "horizontal",
@@ -8265,8 +8181,8 @@
       },
       {
         "id": "as",
-        "clue": "Plural de a",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia",
+        "clue": "___ meninas",
+        "dica": "Artigo feminino: ___ flores do jardim",
         "answer": "AS",
         "direction": "vertical",
         "startRow": 1,
@@ -8277,7 +8193,7 @@
       },
       {
         "id": "tela",
-        "clue": "Do cinema",
+        "clue": "Do cinema ou da TV",
         "dica": "Superfície branca onde o filme é projetado no cinema",
         "answer": "TELA",
         "direction": "vertical",
@@ -8375,8 +8291,8 @@
       },
       {
         "id": "das",
-        "clue": "De + as",
-        "dica": "Junção da preposição de com o artigo as; ex.: Gosto ___ flores",
+        "clue": "Cor ___ flores",
+        "dica": "Completa a frase: Gosto do cheiro ___ rosas",
         "answer": "DAS",
         "direction": "horizontal",
         "startRow": 6,
@@ -8395,7 +8311,7 @@
         "clueRow": 7,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Cara, parte da frente da cabeça com olhos, nariz e boca"
+        "dica": "Cara, a parte da frente da cabeça"
       },
       {
         "id": "acender",
@@ -8483,7 +8399,7 @@
       },
       {
         "id": "da",
-        "clue": "De + a",
+        "clue": "Casa ___ vovó",
         "dica": "Junção de preposição com artigo feminino: casa ___ vovó",
         "answer": "DA",
         "direction": "vertical",
@@ -8507,8 +8423,8 @@
       },
       {
         "id": "as",
-        "clue": "Plural de a",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia",
+        "clue": "___ meninas",
+        "dica": "Artigo feminino: ___ flores do jardim",
         "answer": "AS",
         "direction": "vertical",
         "startRow": 1,
@@ -8753,7 +8669,7 @@
     [
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "horizontal",
@@ -8909,7 +8825,7 @@
       },
       {
         "id": "lamacal",
-        "clue": "Terreno de lama",
+        "clue": "Muito barro",
         "answer": "LAMACAL",
         "direction": "vertical",
         "startRow": 1,
@@ -8917,7 +8833,7 @@
         "clueRow": 0,
         "clueCol": 2,
         "arrow": "down",
-        "dica": "Terreno cheio de lama"
+        "dica": "Terreno encharcado que ficou assim depois da chuva"
       },
       {
         "id": "era",
@@ -8945,7 +8861,7 @@
       },
       {
         "id": "novato",
-        "clue": "Recém chegado",
+        "clue": "Acabou de chegar",
         "dica": "Atleta que acabou de entrar no time",
         "answer": "NOVATO",
         "direction": "vertical",
@@ -8997,7 +8913,7 @@
       },
       {
         "id": "gravura",
-        "clue": "Imagem gravada",
+        "clue": "Desenho impresso",
         "answer": "GRAVURA",
         "direction": "horizontal",
         "startRow": 2,
@@ -9009,7 +8925,7 @@
       },
       {
         "id": "malas",
-        "clue": "Guardam roupas",
+        "clue": "Vão na viagem",
         "dica": "Bagagens onde se guardam roupas para viajar",
         "answer": "MALAS",
         "direction": "horizontal",
@@ -9033,8 +8949,8 @@
       },
       {
         "id": "das",
-        "clue": "De + as",
-        "dica": "Junção da preposição de com o artigo as; ex.: Gosto ___ flores",
+        "clue": "Cor ___ flores",
+        "dica": "Completa a frase: Gosto do cheiro ___ rosas",
         "answer": "DAS",
         "direction": "horizontal",
         "startRow": 5,
@@ -9081,7 +8997,7 @@
       },
       {
         "id": "roseira",
-        "clue": "Planta de rosas",
+        "clue": "Arbusto espinhoso",
         "dica": "Arbusto de espinhos que dá flores perfumadas no jardim",
         "answer": "ROSEIRA",
         "direction": "horizontal",
@@ -9275,7 +9191,7 @@
       },
       {
         "id": "ler",
-        "clue": "Ver as letras",
+        "clue": "Curtir um livro",
         "dica": "Percorrer com os olhos as letras de um livro ou revista",
         "answer": "LER",
         "direction": "horizontal",
@@ -9395,8 +9311,8 @@
       },
       {
         "id": "ia",
-        "clue": "Passado de ir",
-        "dica": "Passado de ir: ele ___ à escola todo dia",
+        "clue": "Ela ___ sair",
+        "dica": "Ele ___ à escola todo dia, mas mudou de ideia",
         "answer": "IA",
         "direction": "vertical",
         "startRow": 1,
@@ -9519,7 +9435,7 @@
       },
       {
         "id": "roer",
-        "clue": "Mastigar",
+        "clue": "O que o rato faz",
         "dica": "Mastigar aos pouquinhos, como o rato faz com o queijo",
         "answer": "ROER",
         "direction": "horizontal",
@@ -9543,7 +9459,7 @@
       },
       {
         "id": "lamacal",
-        "clue": "Terreno de lama",
+        "clue": "Muito barro",
         "answer": "LAMACAL",
         "direction": "vertical",
         "startRow": 1,
@@ -9551,7 +9467,7 @@
         "clueRow": 0,
         "clueCol": 1,
         "arrow": "down",
-        "dica": "Terreno cheio de lama"
+        "dica": "Terreno encharcado que ficou assim depois da chuva"
       },
       {
         "id": "aro",
@@ -9579,7 +9495,7 @@
       },
       {
         "id": "solar",
-        "clue": "Do sol",
+        "clue": "Tipo de energia",
         "dica": "Relativo à estrela do dia, como as placas de energia do telhado",
         "answer": "SOLAR",
         "direction": "vertical",
@@ -9615,7 +9531,7 @@
       },
       {
         "id": "na",
-        "clue": "Em + a",
+        "clue": "Estou ___ praia",
         "dica": "Junção de em com a: estou ___ praia",
         "answer": "NA",
         "direction": "vertical",
@@ -9639,7 +9555,7 @@
       },
       {
         "id": "volei",
-        "clue": "Esporte com rede",
+        "clue": "Saque e manchete",
         "dica": "Esporte em que se rebate a bola por cima da rede",
         "answer": "VOLEI",
         "direction": "vertical",
@@ -9651,7 +9567,7 @@
       },
       {
         "id": "abobora",
-        "clue": "Fruto laranja",
+        "clue": "Faz doce com coco",
         "dica": "Legume laranja usado em doce com coco e em sopa",
         "answer": "ABOBORA",
         "direction": "vertical",
@@ -9725,7 +9641,7 @@
       },
       {
         "id": "ler",
-        "clue": "Ver as letras",
+        "clue": "Curtir um livro",
         "dica": "Percorrer com os olhos as letras de um livro ou revista",
         "answer": "LER",
         "direction": "horizontal",
@@ -9749,8 +9665,8 @@
       },
       {
         "id": "baia",
-        "clue": "Enseada",
-        "dica": "Enseada onde a água entra na terra",
+        "clue": "Guanabara é uma",
+        "dica": "Entrada do mar na terra, como a de Guanabara",
         "answer": "BAIA",
         "direction": "horizontal",
         "startRow": 6,
@@ -9797,8 +9713,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "vertical",
         "startRow": 1,
@@ -9821,8 +9737,8 @@
       },
       {
         "id": "loba",
-        "clue": "Fêmea do lobo",
-        "dica": "Fêmea do animal selvagem que uiva para a lua",
+        "clue": "Uiva para a lua",
+        "dica": "Animal selvagem fêmea que cuida da alcateia",
         "answer": "LOBA",
         "direction": "vertical",
         "startRow": 4,
@@ -9921,7 +9837,7 @@
       },
       {
         "id": "sim",
-        "clue": "Resposta positiva",
+        "clue": "Oposto de não",
         "dica": "Resposta positiva, contrário de não",
         "answer": "SIM",
         "direction": "horizontal",
@@ -9945,7 +9861,7 @@
       },
       {
         "id": "vivo",
-        "clue": "Que tem vida",
+        "clue": "Ao ___ na TV",
         "answer": "VIVO",
         "direction": "horizontal",
         "startRow": 4,
@@ -9953,7 +9869,7 @@
         "clueRow": 4,
         "clueCol": 3,
         "arrow": "right",
-        "dica": "Que tem vida"
+        "dica": "Programa que passa na mesma hora, sem gravação, é ao ___"
       },
       {
         "id": "assinar",
@@ -10053,8 +9969,8 @@
       },
       {
         "id": "vila",
-        "clue": "Povoado",
-        "dica": "Povoado pequeno onde muitos heróis nascem",
+        "clue": "Pequeno povoado",
+        "dica": "Lugar pequeno, com poucas casas e poucas ruas",
         "answer": "VILA",
         "direction": "vertical",
         "startRow": 4,
@@ -10139,8 +10055,8 @@
       },
       {
         "id": "bracada",
-        "clue": "Puxada de braço",
-        "dica": "Movimento dos braços ao nadar",
+        "clue": "Gesto do nadador",
+        "dica": "Movimento que empurra a água para trás na natação",
         "answer": "BRACADA",
         "direction": "horizontal",
         "startRow": 3,
@@ -10163,7 +10079,7 @@
       },
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "horizontal",
@@ -10307,8 +10223,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "vertical",
         "startRow": 1,
@@ -10359,7 +10275,7 @@
       },
       {
         "id": "pena",
-        "clue": "Enfeite da ave",
+        "clue": "Cobre a ave",
         "answer": "PENA",
         "direction": "horizontal",
         "startRow": 3,
@@ -10383,8 +10299,8 @@
       },
       {
         "id": "leitura",
-        "clue": "Ato de ler",
-        "dica": "Ato de ler livros e histórias",
+        "clue": "Aula com livros",
+        "dica": "Atividade de quem abre um livro e percorre as páginas",
         "answer": "LEITURA",
         "direction": "horizontal",
         "startRow": 5,
@@ -10503,7 +10419,7 @@
       },
       {
         "id": "rei",
-        "clue": "Soberano",
+        "clue": "Usa coroa",
         "dica": "Soberano que usa coroa e governa um reino",
         "answer": "REI",
         "direction": "vertical",
@@ -10601,7 +10517,7 @@
       },
       {
         "id": "rei",
-        "clue": "Soberano",
+        "clue": "Usa coroa",
         "dica": "Soberano que usa coroa e governa um reino",
         "answer": "REI",
         "direction": "horizontal",
@@ -10637,7 +10553,7 @@
       },
       {
         "id": "ola",
-        "clue": "Saudação",
+        "clue": "Dito ao chegar",
         "dica": "Saudação de quem chega: oi, tudo bem",
         "answer": "OLA",
         "direction": "horizontal",
@@ -10721,7 +10637,7 @@
       },
       {
         "id": "imperio",
-        "clue": "Terra de imperador",
+        "clue": "Reino enorme",
         "dica": "Grande território sob um soberano, como o de Roma",
         "answer": "IMPERIO",
         "direction": "vertical",
@@ -10905,7 +10821,7 @@
       },
       {
         "id": "abobora",
-        "clue": "Fruto laranja",
+        "clue": "Faz doce com coco",
         "dica": "Legume laranja usado em doce com coco e em sopa",
         "answer": "ABOBORA",
         "direction": "vertical",
@@ -10929,7 +10845,7 @@
       },
       {
         "id": "rio",
-        "clue": "Curso d'água",
+        "clue": "Amazonas é um",
         "dica": "Curso de água doce que corre até o mar, como o São Francisco",
         "answer": "RIO",
         "direction": "vertical",
@@ -10965,7 +10881,7 @@
       },
       {
         "id": "nao",
-        "clue": "Resposta negativa",
+        "clue": "Oposto de sim",
         "dica": "Resposta negativa, o contrário de sim",
         "answer": "NAO",
         "direction": "vertical",
@@ -10977,7 +10893,7 @@
       },
       {
         "id": "ler",
-        "clue": "Ver as letras",
+        "clue": "Curtir um livro",
         "dica": "Percorrer com os olhos as letras de um livro ou revista",
         "answer": "LER",
         "direction": "vertical",
@@ -10989,7 +10905,7 @@
       },
       {
         "id": "olheira",
-        "clue": "Sombra no olho",
+        "clue": "Sinal de cansaço",
         "dica": "Mancha escura embaixo dos olhos",
         "answer": "OLHEIRA",
         "direction": "vertical",
@@ -11051,7 +10967,7 @@
       },
       {
         "id": "lado",
-        "clue": "Flanco",
+        "clue": "O direito é um",
         "dica": "Flanco, como a parte esquerda ou direita de algo",
         "answer": "LADO",
         "direction": "horizontal",
@@ -11171,7 +11087,7 @@
       },
       {
         "id": "pi",
-        "clue": "Número 3,14",
+        "clue": "Cerca de 3,14",
         "dica": "Letra grega que vale cerca de 3,14 no cálculo do círculo",
         "answer": "PI",
         "direction": "vertical",
@@ -11247,8 +11163,8 @@
       },
       {
         "id": "amarelo",
-        "clue": "Cor do limão",
-        "dica": "Cor da gema do ovo e do girassol",
+        "clue": "Cor da gema",
+        "dica": "Cor do girassol e do sol nos desenhos",
         "answer": "AMARELO",
         "direction": "horizontal",
         "startRow": 3,
@@ -11489,8 +11405,8 @@
       },
       {
         "id": "lamacal",
-        "clue": "Terreno de lama",
-        "dica": "Terreno cheio de lama",
+        "clue": "Muito barro",
+        "dica": "Terreno encharcado que ficou assim depois da chuva",
         "answer": "LAMACAL",
         "direction": "horizontal",
         "startRow": 3,
@@ -11537,8 +11453,8 @@
       },
       {
         "id": "de",
-        "clue": "Indica posse",
-        "dica": "Preposição que indica posse, como em: o carro ___ meu pai",
+        "clue": "Copo ___ água",
+        "dica": "Completa a frase: o carro ___ meu pai",
         "answer": "DE",
         "direction": "horizontal",
         "startRow": 6,
@@ -11597,7 +11513,7 @@
       },
       {
         "id": "mae",
-        "clue": "Mamãe",
+        "clue": "Cuida dos filhos",
         "dica": "Mulher que tem filhos, homenageada em maio",
         "answer": "MAE",
         "direction": "vertical",
@@ -11657,7 +11573,7 @@
       },
       {
         "id": "ola",
-        "clue": "Saudação",
+        "clue": "Dito ao chegar",
         "dica": "Saudação de quem chega: oi, tudo bem",
         "answer": "OLA",
         "direction": "vertical",
@@ -11685,7 +11601,7 @@
     [
       {
         "id": "campina",
-        "clue": "Pasto pequeno",
+        "clue": "Pasto plano",
         "answer": "CAMPINA",
         "direction": "horizontal",
         "startRow": 1,
@@ -11693,11 +11609,11 @@
         "clueRow": 1,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Campo aberto e plano de pasto"
+        "dica": "Terreno plano e aberto, coberto de capim"
       },
       {
         "id": "aviador",
-        "clue": "Voa alto",
+        "clue": "Piloto dos ares",
         "dica": "Pessoa que pilota aviões",
         "answer": "AVIADOR",
         "direction": "horizontal",
@@ -11722,7 +11638,7 @@
       {
         "id": "iate",
         "clue": "Barco de luxo",
-        "dica": "Barco à vela usado em regatas",
+        "dica": "Barco luxuoso de passeio, com cabines",
         "answer": "IATE",
         "direction": "horizontal",
         "startRow": 4,
@@ -11757,8 +11673,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "horizontal",
         "startRow": 5,
@@ -11829,7 +11745,7 @@
       },
       {
         "id": "misto",
-        "clue": "Misturado",
+        "clue": "___ quente",
         "answer": "MISTO",
         "direction": "vertical",
         "startRow": 1,
@@ -11837,7 +11753,7 @@
         "clueRow": 0,
         "clueCol": 3,
         "arrow": "down",
-        "dica": "Que tem mistura; sanduíche quente"
+        "dica": "Sanduíche de queijo e presunto: ___ quente"
       },
       {
         "id": "pate",
@@ -11877,7 +11793,7 @@
       },
       {
         "id": "no",
-        "clue": "Em + o",
+        "clue": "Pé ___ chão",
         "dica": "Junção de em com o artigo o, como em: brincar ___ quintal",
         "answer": "NO",
         "direction": "vertical",
@@ -11939,8 +11855,8 @@
       },
       {
         "id": "baia",
-        "clue": "Enseada",
-        "dica": "Enseada onde a água entra na terra",
+        "clue": "Guanabara é uma",
+        "dica": "Entrada do mar na terra, como a de Guanabara",
         "answer": "BAIA",
         "direction": "horizontal",
         "startRow": 3,
@@ -11964,7 +11880,7 @@
       {
         "id": "decorar",
         "clue": "Enfeitar",
-        "dica": "Enfeitar, ou guardar na memória",
+        "dica": "Deixar bonito, como a casa para uma festa",
         "answer": "DECORAR",
         "direction": "horizontal",
         "startRow": 5,
@@ -12011,7 +11927,7 @@
       },
       {
         "id": "rio",
-        "clue": "Curso d'água",
+        "clue": "Amazonas é um",
         "dica": "Curso de água doce que corre até o mar, como o São Francisco",
         "answer": "RIO",
         "direction": "horizontal",
@@ -12047,7 +11963,7 @@
       },
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "vertical",
@@ -12059,7 +11975,7 @@
       },
       {
         "id": "rei",
-        "clue": "Soberano",
+        "clue": "Usa coroa",
         "dica": "Soberano que usa coroa e governa um reino",
         "answer": "REI",
         "direction": "vertical",
@@ -12131,8 +12047,8 @@
       },
       {
         "id": "usuario",
-        "clue": "Quem utiliza",
-        "dica": "Quem usa um serviço ou aparelho",
+        "clue": "Tem login e senha",
+        "dica": "Quem tem conta num aplicativo ou site",
         "answer": "USUARIO",
         "direction": "vertical",
         "startRow": 1,
@@ -12195,7 +12111,7 @@
       },
       {
         "id": "pelagem",
-        "clue": "Pelo do bicho",
+        "clue": "Cobre o cachorro",
         "answer": "PELAGEM",
         "direction": "horizontal",
         "startRow": 3,
@@ -12203,7 +12119,7 @@
         "clueRow": 3,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Os pelos que cobrem um animal"
+        "dica": "O que cobre o corpo do gato e do urso"
       },
       {
         "id": "alado",
@@ -12303,7 +12219,7 @@
       },
       {
         "id": "lagoa",
-        "clue": "Lago pequeno",
+        "clue": "Água doce parada",
         "dica": "Porção de água doce cercada de terra, como a dos Patos",
         "answer": "LAGOA",
         "direction": "vertical",
@@ -12339,7 +12255,7 @@
       },
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "vertical",
@@ -12351,7 +12267,7 @@
       },
       {
         "id": "ola",
-        "clue": "Saudação",
+        "clue": "Dito ao chegar",
         "dica": "Saudação de quem chega: oi, tudo bem",
         "answer": "OLA",
         "direction": "vertical",
@@ -12425,7 +12341,7 @@
       },
       {
         "id": "abracar",
-        "clue": "Envolver alguém",
+        "clue": "Apertar com amor",
         "dica": "Apertar alguém com os braços com carinho",
         "answer": "ABRACAR",
         "direction": "horizontal",
@@ -12569,7 +12485,7 @@
       },
       {
         "id": "os",
-        "clue": "Plural de o",
+        "clue": "___ meninos",
         "dica": "Artigo definido masculino plural: ___ meninos chegaram",
         "answer": "OS",
         "direction": "vertical",
@@ -12581,7 +12497,7 @@
       },
       {
         "id": "sala",
-        "clue": "Cômodo da visita",
+        "clue": "Lugar do sofá",
         "dica": "Cômodo onde se recebe a visita e se vê TV",
         "answer": "SALA",
         "direction": "vertical",
@@ -12681,7 +12597,7 @@
       },
       {
         "id": "evoluir",
-        "clue": "Subir de forma",
+        "clue": "Passar de nível",
         "dica": "Mudar e se desenvolver",
         "answer": "EVOLUIR",
         "direction": "horizontal",
@@ -12753,7 +12669,7 @@
       },
       {
         "id": "rio",
-        "clue": "Curso d'água",
+        "clue": "Amazonas é um",
         "dica": "Curso de água doce que corre até o mar, como o São Francisco",
         "answer": "RIO",
         "direction": "vertical",
@@ -12765,7 +12681,7 @@
       },
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "vertical",
@@ -13007,7 +12923,7 @@
       },
       {
         "id": "no",
-        "clue": "Em + o",
+        "clue": "Pé ___ chão",
         "dica": "Junção de em com o artigo o, como em: brincar ___ quintal",
         "answer": "NO",
         "direction": "vertical",
@@ -13047,7 +12963,7 @@
     [
       {
         "id": "mae",
-        "clue": "Mamãe",
+        "clue": "Cuida dos filhos",
         "dica": "Mulher que tem filhos, homenageada em maio",
         "answer": "MAE",
         "direction": "horizontal",
@@ -13059,7 +12975,7 @@
       },
       {
         "id": "fim",
-        "clue": "Término",
+        "clue": "Oposto de começo",
         "dica": "Término, a última parte de um filme ou de uma história",
         "answer": "FIM",
         "direction": "horizontal",
@@ -13083,7 +12999,7 @@
       },
       {
         "id": "para",
-        "clue": "Rumo a",
+        "clue": "Presente ___ você",
         "dica": "Preposição de rumo: \"Vou ___ a praia no domingo\"",
         "answer": "PARA",
         "direction": "horizontal",
@@ -13131,8 +13047,8 @@
       },
       {
         "id": "tacada",
-        "clue": "Batida de taco",
-        "dica": "Golpe dado com o taco na bola",
+        "clue": "Jogada da sinuca",
+        "dica": "Movimento do jogador que empurra a bola na sinuca ou no golfe",
         "answer": "TACADA",
         "direction": "horizontal",
         "startRow": 6,
@@ -13155,8 +13071,8 @@
       },
       {
         "id": "ao",
-        "clue": "A + o",
-        "dica": "Junção da preposição a com o artigo o: Fui ___ mercado",
+        "clue": "Fui ___ mercado",
+        "dica": "Junta a preposição com o artigo: Vou ___ cinema",
         "answer": "AO",
         "direction": "horizontal",
         "startRow": 7,
@@ -13263,7 +13179,7 @@
       },
       {
         "id": "mao",
-        "clue": "Termina o braço",
+        "clue": "Tem cinco dedos",
         "dica": "Parte do corpo com cinco dedos, na ponta do braço",
         "answer": "MAO",
         "direction": "vertical",
@@ -13289,7 +13205,7 @@
       },
       {
         "id": "na",
-        "clue": "Em + a",
+        "clue": "Estou ___ praia",
         "dica": "Junção de em com a: estou ___ praia",
         "answer": "NA",
         "direction": "horizontal",
@@ -13337,7 +13253,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "horizontal",
@@ -13349,8 +13265,8 @@
       },
       {
         "id": "roceiro",
-        "clue": "Vive na roça",
-        "dica": "Quem trabalha na roça",
+        "clue": "Homem do campo",
+        "dica": "Quem planta e cria bichos no interior",
         "answer": "ROCEIRO",
         "direction": "horizontal",
         "startRow": 5,
@@ -13521,7 +13437,7 @@
       },
       {
         "id": "abobora",
-        "clue": "Fruto laranja",
+        "clue": "Faz doce com coco",
         "dica": "Legume laranja usado em doce com coco e em sopa",
         "answer": "ABOBORA",
         "direction": "horizontal",
@@ -13533,7 +13449,7 @@
       },
       {
         "id": "lamacal",
-        "clue": "Terreno de lama",
+        "clue": "Muito barro",
         "answer": "LAMACAL",
         "direction": "horizontal",
         "startRow": 3,
@@ -13541,7 +13457,7 @@
         "clueRow": 3,
         "clueCol": 0,
         "arrow": "right",
-        "dica": "Terreno cheio de lama"
+        "dica": "Terreno encharcado que ficou assim depois da chuva"
       },
       {
         "id": "foca",
@@ -13593,7 +13509,7 @@
       },
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "horizontal",
@@ -13617,7 +13533,7 @@
       },
       {
         "id": "os",
-        "clue": "Plural de o",
+        "clue": "___ meninos",
         "dica": "Artigo definido masculino plural: ___ meninos chegaram",
         "answer": "OS",
         "direction": "horizontal",
@@ -13701,8 +13617,8 @@
       },
       {
         "id": "coco",
-        "clue": "Fruto do coqueiro",
-        "dica": "Fruto do coqueiro com água doce, vendido na praia",
+        "clue": "Água de ___",
+        "dica": "Fruta de casca dura com água doce, vendida na praia",
         "answer": "COCO",
         "direction": "vertical",
         "startRow": 1,
@@ -13751,7 +13667,7 @@
       },
       {
         "id": "mapa",
-        "clue": "Guia de rotas",
+        "clue": "Mostra o caminho",
         "dica": "Desenho que mostra rotas, ruas e cidades",
         "answer": "MAPA",
         "direction": "horizontal",
@@ -13811,7 +13727,7 @@
       },
       {
         "id": "uma",
-        "clue": "Um, no feminino",
+        "clue": "Era ___ vez",
         "dica": "Artigo feminino indefinido: comprei ___ bola nova",
         "answer": "UMA",
         "direction": "horizontal",
@@ -13883,8 +13799,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "vertical",
         "startRow": 1,
@@ -13931,8 +13847,8 @@
       },
       {
         "id": "as",
-        "clue": "Plural de a",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia",
+        "clue": "___ meninas",
+        "dica": "Artigo feminino: ___ flores do jardim",
         "answer": "AS",
         "direction": "vertical",
         "startRow": 6,
@@ -14151,8 +14067,8 @@
       },
       {
         "id": "de",
-        "clue": "Indica posse",
-        "dica": "Preposição que indica posse, como em: o carro ___ meu pai",
+        "clue": "Copo ___ água",
+        "dica": "Completa a frase: o carro ___ meu pai",
         "answer": "DE",
         "direction": "vertical",
         "startRow": 6,
@@ -14171,7 +14087,7 @@
         "clueRow": 0,
         "clueCol": 5,
         "arrow": "down",
-        "dica": "Enfeitar, ou guardar na memória"
+        "dica": "Deixar bonito, como a casa para uma festa"
       },
       {
         "id": "ata",
@@ -14187,7 +14103,7 @@
       },
       {
         "id": "ima",
-        "clue": "Atrai o ferro",
+        "clue": "Gruda na geladeira",
         "dica": "Peça que gruda na geladeira e atrai ferro",
         "answer": "IMA",
         "direction": "vertical",
@@ -14285,7 +14201,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "horizontal",
@@ -14345,8 +14261,8 @@
       },
       {
         "id": "roceiro",
-        "clue": "Vive na roça",
-        "dica": "Quem trabalha na roça",
+        "clue": "Homem do campo",
+        "dica": "Quem planta e cria bichos no interior",
         "answer": "ROCEIRO",
         "direction": "horizontal",
         "startRow": 7,
@@ -14357,7 +14273,7 @@
       },
       {
         "id": "galopar",
-        "clue": "Correr do cavalo",
+        "clue": "Correr a cavalo",
         "dica": "Correr em ritmo veloz, como o cavalo no hipódromo",
         "answer": "GALOPAR",
         "direction": "vertical",
@@ -14393,7 +14309,7 @@
       },
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "vertical",
@@ -14429,7 +14345,7 @@
       },
       {
         "id": "meditar",
-        "clue": "Mente calma",
+        "clue": "Acalmar a mente",
         "dica": "Concentrar a mente em silêncio",
         "answer": "MEDITAR",
         "direction": "vertical",
@@ -14441,8 +14357,8 @@
       },
       {
         "id": "amarelo",
-        "clue": "Cor do limão",
-        "dica": "Cor da gema do ovo e do girassol",
+        "clue": "Cor da gema",
+        "dica": "Cor do girassol e do sol nos desenhos",
         "answer": "AMARELO",
         "direction": "vertical",
         "startRow": 1,
@@ -14565,7 +14481,7 @@
       },
       {
         "id": "oval",
-        "clue": "Forma de ovo",
+        "clue": "Como bola de rugby",
         "answer": "OVAL",
         "direction": "vertical",
         "startRow": 3,
@@ -14573,7 +14489,7 @@
         "clueRow": 2,
         "clueCol": 2,
         "arrow": "down",
-        "dica": "Com forma de ovo"
+        "dica": "Redondo e comprido, como a bola de rugby"
       },
       {
         "id": "polo",
@@ -14589,8 +14505,8 @@
       },
       {
         "id": "as",
-        "clue": "Plural de a",
-        "dica": "Artigo feminino plural: ___ meninas foram à praia",
+        "clue": "___ meninas",
+        "dica": "Artigo feminino: ___ flores do jardim",
         "answer": "AS",
         "direction": "vertical",
         "startRow": 6,
@@ -14625,7 +14541,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "vertical",
@@ -14637,7 +14553,7 @@
       },
       {
         "id": "ler",
-        "clue": "Ver as letras",
+        "clue": "Curtir um livro",
         "dica": "Percorrer com os olhos as letras de um livro ou revista",
         "answer": "LER",
         "direction": "vertical",
@@ -14747,7 +14663,7 @@
       },
       {
         "id": "anel",
-        "clue": "Joia do dedo",
+        "clue": "Joia de noivado",
         "dica": "Joia redonda usada no dedo, como a aliança de casamento",
         "answer": "ANEL",
         "direction": "horizontal",
@@ -14759,7 +14675,7 @@
       },
       {
         "id": "pe",
-        "clue": "Base da perna",
+        "clue": "Vai no sapato",
         "dica": "Parte do corpo na base da perna, onde se calça o sapato",
         "answer": "PE",
         "direction": "horizontal",
@@ -14819,7 +14735,7 @@
       },
       {
         "id": "abracar",
-        "clue": "Envolver alguém",
+        "clue": "Apertar com amor",
         "dica": "Apertar alguém com os braços com carinho",
         "answer": "ABRACAR",
         "direction": "vertical",
@@ -14915,7 +14831,7 @@
       },
       {
         "id": "reserva",
-        "clue": "Estoque",
+        "clue": "Fica no banco",
         "dica": "Jogador que espera no banco para entrar",
         "answer": "RESERVA",
         "direction": "vertical",
@@ -14955,7 +14871,7 @@
       },
       {
         "id": "ler",
-        "clue": "Ver as letras",
+        "clue": "Curtir um livro",
         "dica": "Percorrer com os olhos as letras de um livro ou revista",
         "answer": "LER",
         "direction": "horizontal",
@@ -15087,8 +15003,8 @@
       },
       {
         "id": "nadador",
-        "clue": "Bate pernas",
-        "dica": "Atleta que compete na natação",
+        "clue": "Treina na piscina",
+        "dica": "Atleta que disputa provas de crawl e borboleta",
         "answer": "NADADOR",
         "direction": "vertical",
         "startRow": 1,
@@ -15099,7 +15015,7 @@
       },
       {
         "id": "icone",
-        "clue": "Imagem de culto",
+        "clue": "Figura do app",
         "answer": "ICONE",
         "direction": "vertical",
         "startRow": 3,
@@ -15107,7 +15023,7 @@
         "clueRow": 2,
         "clueCol": 4,
         "arrow": "down",
-        "dica": "Imagem pequena que representa algo"
+        "dica": "Figurinha que você toca para abrir um aplicativo"
       },
       {
         "id": "alga",
@@ -15173,8 +15089,8 @@
       },
       {
         "id": "ora",
-        "clue": "Agora; bem",
-        "dica": "Agora; ou: bem, vejamos",
+        "clue": "Reza",
+        "dica": "Faz uma prece em silêncio ou em voz alta",
         "answer": "ORA",
         "direction": "horizontal",
         "startRow": 2,
@@ -15209,8 +15125,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "horizontal",
         "startRow": 4,
@@ -15585,8 +15501,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "vertical",
         "startRow": 3,
@@ -15647,7 +15563,7 @@
       },
       {
         "id": "mapa",
-        "clue": "Guia de rotas",
+        "clue": "Mostra o caminho",
         "dica": "Desenho que mostra rotas, ruas e cidades",
         "answer": "MAPA",
         "direction": "horizontal",
@@ -15695,7 +15611,7 @@
       },
       {
         "id": "os",
-        "clue": "Plural de o",
+        "clue": "___ meninos",
         "dica": "Artigo definido masculino plural: ___ meninos chegaram",
         "answer": "OS",
         "direction": "horizontal",
@@ -15707,8 +15623,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "horizontal",
         "startRow": 7,
@@ -15731,7 +15647,7 @@
       },
       {
         "id": "aviador",
-        "clue": "Voa alto",
+        "clue": "Piloto dos ares",
         "dica": "Pessoa que pilota aviões",
         "answer": "AVIADOR",
         "direction": "vertical",
@@ -15815,8 +15731,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "vertical",
         "startRow": 5,
@@ -15831,7 +15747,7 @@
     [
       {
         "id": "galopar",
-        "clue": "Correr do cavalo",
+        "clue": "Correr a cavalo",
         "dica": "Correr em ritmo veloz, como o cavalo no hipódromo",
         "answer": "GALOPAR",
         "direction": "horizontal",
@@ -15939,8 +15855,8 @@
       },
       {
         "id": "ao",
-        "clue": "A + o",
-        "dica": "Junção da preposição a com o artigo o: Fui ___ mercado",
+        "clue": "Fui ___ mercado",
+        "dica": "Junta a preposição com o artigo: Vou ___ cinema",
         "answer": "AO",
         "direction": "horizontal",
         "startRow": 7,
@@ -15975,7 +15891,7 @@
       },
       {
         "id": "uma",
-        "clue": "Um, no feminino",
+        "clue": "Era ___ vez",
         "dica": "Artigo feminino indefinido: comprei ___ bola nova",
         "answer": "UMA",
         "direction": "vertical",
@@ -15999,7 +15915,7 @@
       },
       {
         "id": "opaco",
-        "clue": "Sem brilho",
+        "clue": "Não passa luz",
         "dica": "Que não deixa a luz passar",
         "answer": "OPACO",
         "direction": "vertical",
@@ -16011,7 +15927,7 @@
       },
       {
         "id": "pelo",
-        "clue": "Pelagem",
+        "clue": "Nasce na pele",
         "dica": "Fio fino que cresce na pele",
         "answer": "PELO",
         "direction": "vertical",
@@ -16181,8 +16097,8 @@
       },
       {
         "id": "campina",
-        "clue": "Pasto pequeno",
-        "dica": "Campo aberto e plano de pasto",
+        "clue": "Pasto plano",
+        "dica": "Terreno plano e aberto, coberto de capim",
         "answer": "CAMPINA",
         "direction": "vertical",
         "startRow": 1,
@@ -16193,7 +16109,7 @@
       },
       {
         "id": "aviador",
-        "clue": "Voa alto",
+        "clue": "Piloto dos ares",
         "dica": "Pessoa que pilota aviões",
         "answer": "AVIADOR",
         "direction": "vertical",
@@ -16230,7 +16146,7 @@
       {
         "id": "iate",
         "clue": "Barco de luxo",
-        "dica": "Barco à vela usado em regatas",
+        "dica": "Barco luxuoso de passeio, com cabines",
         "answer": "IATE",
         "direction": "vertical",
         "startRow": 1,
@@ -16294,7 +16210,7 @@
       {
         "id": "guarana",
         "clue": "Bebida amazônica",
-        "dica": "Fruta amazônica que dá nome a um refrigerante bem brasileiro",
+        "dica": "Bebida gasosa feita de uma fruta da Amazônia",
         "answer": "GUARANA",
         "direction": "horizontal",
         "startRow": 2,
@@ -16365,7 +16281,7 @@
       },
       {
         "id": "roseira",
-        "clue": "Planta de rosas",
+        "clue": "Arbusto espinhoso",
         "dica": "Arbusto de espinhos que dá flores perfumadas no jardim",
         "answer": "ROSEIRA",
         "direction": "horizontal",
@@ -16413,8 +16329,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "vertical",
         "startRow": 1,
@@ -16511,8 +16427,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "horizontal",
         "startRow": 2,
@@ -16535,8 +16451,8 @@
       },
       {
         "id": "lamacal",
-        "clue": "Terreno de lama",
-        "dica": "Terreno cheio de lama",
+        "clue": "Muito barro",
+        "dica": "Terreno encharcado que ficou assim depois da chuva",
         "answer": "LAMACAL",
         "direction": "horizontal",
         "startRow": 3,
@@ -16547,7 +16463,7 @@
       },
       {
         "id": "saco",
-        "clue": "Embalagem de pano",
+        "clue": "De lixo ou pipoca",
         "dica": "Embalagem de pano ou plástico, como a do arroz de 5 kg",
         "answer": "SACO",
         "direction": "horizontal",
@@ -16595,7 +16511,7 @@
       },
       {
         "id": "armario",
-        "clue": "Guarda roupas",
+        "clue": "Móvel com portas",
         "dica": "Móvel com portas e gavetas onde se guardam roupas e objetos",
         "answer": "ARMARIO",
         "direction": "horizontal",
@@ -16607,7 +16523,7 @@
       },
       {
         "id": "sal",
-        "clue": "Vem do mar",
+        "clue": "Tempera a comida",
         "dica": "Tempero branco extraído do mar, usado no arroz e no feijão",
         "answer": "SAL",
         "direction": "vertical",
@@ -16680,7 +16596,7 @@
       {
         "id": "decorar",
         "clue": "Enfeitar",
-        "dica": "Enfeitar, ou guardar na memória",
+        "dica": "Deixar bonito, como a casa para uma festa",
         "answer": "DECORAR",
         "direction": "vertical",
         "startRow": 1,
@@ -16779,7 +16695,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "horizontal",
@@ -16947,8 +16863,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "vertical",
         "startRow": 3,
@@ -17069,7 +16985,7 @@
       },
       {
         "id": "ilhotas",
-        "clue": "Ilhas pequenas",
+        "clue": "Terrinhas no mar",
         "dica": "Pequenas porções de terra cercadas de água por todos os lados",
         "answer": "ILHOTAS",
         "direction": "vertical",
@@ -17153,7 +17069,7 @@
       },
       {
         "id": "uma",
-        "clue": "Um, no feminino",
+        "clue": "Era ___ vez",
         "dica": "Artigo feminino indefinido: comprei ___ bola nova",
         "answer": "UMA",
         "direction": "vertical",
@@ -17205,7 +17121,7 @@
       },
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "horizontal",
@@ -17229,8 +17145,8 @@
       },
       {
         "id": "colagem",
-        "clue": "Juntar figuras",
-        "dica": "Arte feita colando pedaços de papel",
+        "clue": "Arte de recortes",
+        "dica": "Arte feita juntando pedaços de papel e revista",
         "answer": "COLAGEM",
         "direction": "horizontal",
         "startRow": 3,
@@ -17241,7 +17157,7 @@
       },
       {
         "id": "os",
-        "clue": "Plural de o",
+        "clue": "___ meninos",
         "dica": "Artigo definido masculino plural: ___ meninos chegaram",
         "answer": "OS",
         "direction": "horizontal",
@@ -17314,7 +17230,7 @@
       {
         "id": "decorar",
         "clue": "Enfeitar",
-        "dica": "Enfeitar, ou guardar na memória",
+        "dica": "Deixar bonito, como a casa para uma festa",
         "answer": "DECORAR",
         "direction": "vertical",
         "startRow": 1,
@@ -17385,8 +17301,8 @@
       },
       {
         "id": "regar",
-        "clue": "Molhar a planta",
-        "dica": "Molhar a planta do vaso com o regador",
+        "clue": "Dar água à planta",
+        "dica": "Molhar a planta do vaso para ela não murchar",
         "answer": "REGAR",
         "direction": "vertical",
         "startRow": 1,
@@ -17471,8 +17387,8 @@
       },
       {
         "id": "baba",
-        "clue": "Saliva",
-        "dica": "Saliva que escorre da boca do bebê ou do cachorro com fome",
+        "clue": "Cuida de criança",
+        "dica": "Profissional que cuida das crianças da casa",
         "answer": "BABA",
         "direction": "horizontal",
         "startRow": 5,
@@ -17627,7 +17543,7 @@
       },
       {
         "id": "ler",
-        "clue": "Ver as letras",
+        "clue": "Curtir um livro",
         "dica": "Percorrer com os olhos as letras de um livro ou revista",
         "answer": "LER",
         "direction": "vertical",
@@ -17667,8 +17583,8 @@
       },
       {
         "id": "arara",
-        "clue": "Ave colorida",
-        "dica": "Ave grande de penas coloridas e bico curvo",
+        "clue": "Papagaio grande",
+        "dica": "Tem penas azuis, vermelhas ou amarelas e um bico bem curvo",
         "answer": "ARARA",
         "direction": "horizontal",
         "startRow": 2,
@@ -17763,8 +17679,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "vertical",
         "startRow": 1,
@@ -17957,8 +17873,8 @@
       },
       {
         "id": "galhada",
-        "clue": "Chifres do veado",
-        "dica": "Os chifres do veado",
+        "clue": "Coroa da rena",
+        "dica": "Os chifres ramificados da rena e do alce",
         "answer": "GALHADA",
         "direction": "horizontal",
         "startRow": 5,
@@ -18065,7 +17981,7 @@
       },
       {
         "id": "no",
-        "clue": "Em + o",
+        "clue": "Pé ___ chão",
         "dica": "Junção de em com o artigo o, como em: brincar ___ quintal",
         "answer": "NO",
         "direction": "vertical",
@@ -18117,8 +18033,8 @@
     [
       {
         "id": "campina",
-        "clue": "Pasto pequeno",
-        "dica": "Campo aberto e plano de pasto",
+        "clue": "Pasto plano",
+        "dica": "Terreno plano e aberto, coberto de capim",
         "answer": "CAMPINA",
         "direction": "horizontal",
         "startRow": 1,
@@ -18273,7 +18189,7 @@
       },
       {
         "id": "piscada",
-        "clue": "Olho fecha",
+        "clue": "Sinal com o olho",
         "dica": "Ato de fechar e abrir o olho rápido",
         "answer": "PISCADA",
         "direction": "vertical",
@@ -18395,7 +18311,7 @@
       },
       {
         "id": "perder",
-        "clue": "Deixar de ter",
+        "clue": "Não vencer",
         "dica": "Não conseguir vencer",
         "answer": "PERDER",
         "direction": "horizontal",
@@ -18467,7 +18383,7 @@
       },
       {
         "id": "ola",
-        "clue": "Saudação",
+        "clue": "Dito ao chegar",
         "dica": "Saudação de quem chega: oi, tudo bem",
         "answer": "OLA",
         "direction": "vertical",
@@ -18479,7 +18395,7 @@
       },
       {
         "id": "pia",
-        "clue": "Lava a louça",
+        "clue": "Tem torneira",
         "dica": "Cuba da cozinha com torneira onde se lavam pratos e panelas",
         "answer": "PIA",
         "direction": "vertical",
@@ -18527,7 +18443,7 @@
       },
       {
         "id": "no",
-        "clue": "Em + o",
+        "clue": "Pé ___ chão",
         "dica": "Junção de em com o artigo o, como em: brincar ___ quintal",
         "answer": "NO",
         "direction": "vertical",
@@ -18591,7 +18507,7 @@
       },
       {
         "id": "li",
-        "clue": "Fiz leitura",
+        "clue": "Eu ___ um livro",
         "dica": "Passado de ler: ontem eu ___ um livro inteiro",
         "answer": "LI",
         "direction": "horizontal",
@@ -18603,8 +18519,8 @@
       },
       {
         "id": "vila",
-        "clue": "Povoado",
-        "dica": "Povoado pequeno onde muitos heróis nascem",
+        "clue": "Pequeno povoado",
+        "dica": "Lugar pequeno, com poucas casas e poucas ruas",
         "answer": "VILA",
         "direction": "horizontal",
         "startRow": 3,
@@ -18615,7 +18531,7 @@
       },
       {
         "id": "pagar",
-        "clue": "Quitar",
+        "clue": "Dar o dinheiro",
         "dica": "Quitar uma conta no caixa, em dinheiro ou no cartão",
         "answer": "PAGAR",
         "direction": "horizontal",
@@ -18663,7 +18579,7 @@
       },
       {
         "id": "roseira",
-        "clue": "Planta de rosas",
+        "clue": "Arbusto espinhoso",
         "dica": "Arbusto de espinhos que dá flores perfumadas no jardim",
         "answer": "ROSEIRA",
         "direction": "horizontal",
@@ -18723,7 +18639,7 @@
       },
       {
         "id": "paes",
-        "clue": "Saem do forno",
+        "clue": "Saem da padaria",
         "dica": "Francês e de forma, saem quentinhos da padaria",
         "answer": "PAES",
         "direction": "vertical",
@@ -18735,7 +18651,7 @@
       },
       {
         "id": "rival",
-        "clue": "Oponente forte",
+        "clue": "Quem você enfrenta",
         "dica": "Time ou atleta que disputa sempre com outro",
         "answer": "RIVAL",
         "direction": "vertical",
@@ -18869,8 +18785,8 @@
       },
       {
         "id": "coco",
-        "clue": "Fruto do coqueiro",
-        "dica": "Fruto do coqueiro com água doce, vendido na praia",
+        "clue": "Água de ___",
+        "dica": "Fruta de casca dura com água doce, vendida na praia",
         "answer": "COCO",
         "direction": "horizontal",
         "startRow": 5,
@@ -18917,7 +18833,7 @@
       },
       {
         "id": "abobora",
-        "clue": "Fruto laranja",
+        "clue": "Faz doce com coco",
         "dica": "Legume laranja usado em doce com coco e em sopa",
         "answer": "ABOBORA",
         "direction": "vertical",
@@ -18929,8 +18845,8 @@
       },
       {
         "id": "lamacal",
-        "clue": "Terreno de lama",
-        "dica": "Terreno cheio de lama",
+        "clue": "Muito barro",
+        "dica": "Terreno encharcado que ficou assim depois da chuva",
         "answer": "LAMACAL",
         "direction": "vertical",
         "startRow": 1,
@@ -18989,7 +18905,7 @@
       },
       {
         "id": "ele",
-        "clue": "Aquele rapaz",
+        "clue": "Pronome masculino",
         "dica": "Pronome que se refere a um homem: ___ saiu cedo hoje",
         "answer": "ELE",
         "direction": "vertical",
@@ -19013,7 +18929,7 @@
       },
       {
         "id": "os",
-        "clue": "Plural de o",
+        "clue": "___ meninos",
         "dica": "Artigo definido masculino plural: ___ meninos chegaram",
         "answer": "OS",
         "direction": "vertical",
@@ -19041,8 +18957,8 @@
       },
       {
         "id": "asa",
-        "clue": "Alça do bule",
-        "dica": "Parte da xícara ou do bule por onde se segura",
+        "clue": "Serve para voar",
+        "dica": "Parte do corpo que a ave bate no ar",
         "answer": "ASA",
         "direction": "horizontal",
         "startRow": 1,
@@ -19077,7 +18993,7 @@
       },
       {
         "id": "armario",
-        "clue": "Guarda roupas",
+        "clue": "Móvel com portas",
         "dica": "Móvel com portas e gavetas onde se guardam roupas e objetos",
         "answer": "ARMARIO",
         "direction": "horizontal",
@@ -19113,7 +19029,7 @@
       },
       {
         "id": "li",
-        "clue": "Fiz leitura",
+        "clue": "Eu ___ um livro",
         "dica": "Passado de ler: ontem eu ___ um livro inteiro",
         "answer": "LI",
         "direction": "horizontal",
@@ -19137,7 +19053,7 @@
       },
       {
         "id": "roseira",
-        "clue": "Planta de rosas",
+        "clue": "Arbusto espinhoso",
         "dica": "Arbusto de espinhos que dá flores perfumadas no jardim",
         "answer": "ROSEIRA",
         "direction": "horizontal",
@@ -19185,8 +19101,8 @@
       },
       {
         "id": "macas",
-        "clue": "Frutas do pomar",
-        "dica": "Frutas vermelhas do pomar, boas para torta",
+        "clue": "Frutas vermelhas",
+        "dica": "A Branca de Neve mordeu uma dessas frutas",
         "answer": "MACAS",
         "direction": "vertical",
         "startRow": 3,
@@ -19221,7 +19137,7 @@
       },
       {
         "id": "pi",
-        "clue": "Número 3,14",
+        "clue": "Cerca de 3,14",
         "dica": "Letra grega que vale cerca de 3,14 no cálculo do círculo",
         "answer": "PI",
         "direction": "vertical",
@@ -19245,8 +19161,8 @@
       },
       {
         "id": "lar",
-        "clue": "Doce casa",
-        "dica": "A casa onde a família vive, cheia de aconchego",
+        "clue": "___ doce ___",
+        "dica": "A casa onde a família vive",
         "answer": "LAR",
         "direction": "vertical",
         "startRow": 5,
@@ -19295,7 +19211,7 @@
       },
       {
         "id": "rir",
-        "clue": "Dar risada",
+        "clue": "Achar graça",
         "dica": "Soltar gargalhadas ao ouvir uma piada engraçada",
         "answer": "RIR",
         "direction": "horizontal",
@@ -19307,7 +19223,7 @@
       },
       {
         "id": "sal",
-        "clue": "Vem do mar",
+        "clue": "Tempera a comida",
         "dica": "Tempero branco extraído do mar, usado no arroz e no feijão",
         "answer": "SAL",
         "direction": "horizontal",
@@ -19355,8 +19271,8 @@
       },
       {
         "id": "oval",
-        "clue": "Forma de ovo",
-        "dica": "Com forma de ovo",
+        "clue": "Como bola de rugby",
+        "dica": "Redondo e comprido, como a bola de rugby",
         "answer": "OVAL",
         "direction": "horizontal",
         "startRow": 6,
@@ -19367,7 +19283,7 @@
       },
       {
         "id": "pe",
-        "clue": "Base da perna",
+        "clue": "Vai no sapato",
         "dica": "Parte do corpo na base da perna, onde se calça o sapato",
         "answer": "PE",
         "direction": "horizontal",
@@ -19427,7 +19343,7 @@
       },
       {
         "id": "abracar",
-        "clue": "Envolver alguém",
+        "clue": "Apertar com amor",
         "dica": "Apertar alguém com os braços com carinho",
         "answer": "ABRACAR",
         "direction": "vertical",
@@ -19475,7 +19391,7 @@
       },
       {
         "id": "cacapa",
-        "clue": "Buraco da mesa",
+        "clue": "Buraco da sinuca",
         "dica": "Buraco onde a bola cai na sinuca",
         "answer": "CACAPA",
         "direction": "vertical",
@@ -19527,8 +19443,8 @@
       },
       {
         "id": "larva",
-        "clue": "Bebê de mosca",
-        "dica": "Fase inicial de insetos como a mosca, antes de virar adulto",
+        "clue": "Fase do inseto",
+        "dica": "Fase inicial do inseto, como a lagarta antes de virar borboleta",
         "answer": "LARVA",
         "direction": "horizontal",
         "startRow": 3,
@@ -19563,7 +19479,7 @@
       },
       {
         "id": "aviador",
-        "clue": "Voa alto",
+        "clue": "Piloto dos ares",
         "dica": "Pessoa que pilota aviões",
         "answer": "AVIADOR",
         "direction": "horizontal",
@@ -19635,7 +19551,7 @@
       },
       {
         "id": "ler",
-        "clue": "Ver as letras",
+        "clue": "Curtir um livro",
         "dica": "Percorrer com os olhos as letras de um livro ou revista",
         "answer": "LER",
         "direction": "vertical",
@@ -19647,7 +19563,7 @@
       },
       {
         "id": "pia",
-        "clue": "Lava a louça",
+        "clue": "Tem torneira",
         "dica": "Cuba da cozinha com torneira onde se lavam pratos e panelas",
         "answer": "PIA",
         "direction": "vertical",
@@ -19683,8 +19599,8 @@
       },
       {
         "id": "ia",
-        "clue": "Passado de ir",
-        "dica": "Passado de ir: ele ___ à escola todo dia",
+        "clue": "Ela ___ sair",
+        "dica": "Ele ___ à escola todo dia, mas mudou de ideia",
         "answer": "IA",
         "direction": "vertical",
         "startRow": 1,
@@ -19695,7 +19611,7 @@
       },
       {
         "id": "ator",
-        "clue": "Faz filmes",
+        "clue": "Atua em novelas",
         "dica": "Profissional que interpreta personagens em novelas e filmes",
         "answer": "ATOR",
         "direction": "vertical",
@@ -19707,7 +19623,7 @@
       },
       {
         "id": "os",
-        "clue": "Plural de o",
+        "clue": "___ meninos",
         "dica": "Artigo definido masculino plural: ___ meninos chegaram",
         "answer": "OS",
         "direction": "vertical",
@@ -19757,7 +19673,7 @@
       },
       {
         "id": "ima",
-        "clue": "Atrai o ferro",
+        "clue": "Gruda na geladeira",
         "dica": "Peça que gruda na geladeira e atrai ferro",
         "answer": "IMA",
         "direction": "horizontal",
@@ -19781,7 +19697,7 @@
       },
       {
         "id": "pi",
-        "clue": "Número 3,14",
+        "clue": "Cerca de 3,14",
         "dica": "Letra grega que vale cerca de 3,14 no cálculo do círculo",
         "answer": "PI",
         "direction": "horizontal",
