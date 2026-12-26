@@ -41,6 +41,7 @@ export const POSTHOG_EVENTS = new Set([
   "duel_start",
   "duel_end",
   "level_quit",
+  "match_settings_open",
   "match_abandon",
   "match_restart",
   "tower_start",

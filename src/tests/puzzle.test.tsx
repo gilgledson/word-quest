@@ -856,6 +856,29 @@ it("reinicia a partida pela barra de cima, só depois de confirmar", () => {
   expect(session().scores).toEqual({ p: 0, ai: 0 });
 });
 
+it("a engrenagem da partida abre os ajustes por cima, sem sair do jogo", () => {
+  usePlayer.setState({
+    player: { ...structuredClone(initialPlayer), tutorialDone: true },
+    ready: true,
+  });
+  mount(undefined, true);
+  fireEvent.click(rackButtons()[0]);
+  const before = session();
+  fireEvent.click(screen.getByRole("button", { name: "Configurações" }));
+  const dialog = screen.getByRole("dialog", { name: /Configurações/ });
+  // Desligar o som vale na hora e a partida continua a mesma.
+  fireEvent.click(
+    within(dialog).getByRole("checkbox", { name: "Efeitos sonoros" }),
+  );
+  expect(player().sound).toBe(false);
+  fireEvent.click(
+    within(dialog).getByRole("button", { name: "Voltar à partida" }),
+  );
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(session()).toBe(before);
+  expect(rackButtons().length).toBeGreaterThan(0);
+});
+
 it("sem reiniciar no Desafio do Dia", () => {
   usePlayer.setState({
     player: { ...structuredClone(initialPlayer), tutorialDone: true },

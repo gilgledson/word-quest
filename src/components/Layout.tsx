@@ -33,7 +33,9 @@ import {
 import { motion } from "motion/react";
 import { usePlayer } from "../stores/player";
 import { useMatchRestart } from "../stores/matchRestart";
+import { track } from "../services/telemetry";
 import { RestartDialog } from "./RestartDialog";
+import { MatchSettingsDialog } from "./MatchSettingsDialog";
 import { MT } from "../i18n/match";
 import { CoinIcon } from "./CoinIcon";
 import { claimableCount } from "../game/achievements";
@@ -142,6 +144,7 @@ export function Layout() {
   });
   const restart = useMatchRestart((r) => r.restart);
   const [asking, setAsking] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const home = pathname === "/";
   const playing = isPlayPath(pathname);
   const map = pathname.startsWith("/map");
@@ -195,15 +198,21 @@ export function Layout() {
           </button>
         )}
         {playing && (
-          <Link
+          <button
             className="settings-button"
-            to="/profile"
             aria-label={t.settings}
+            onClick={() => {
+              track("match_settings_open");
+              setSettingsOpen(true);
+            }}
           >
             <Settings />
-          </Link>
+          </button>
         )}
       </header>
+      {settingsOpen && (
+        <MatchSettingsDialog onClose={() => setSettingsOpen(false)} />
+      )}
       {asking && restart && (
         <RestartDialog
           onCancel={() => setAsking(false)}
