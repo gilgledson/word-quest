@@ -13,7 +13,17 @@ import {
   useBookSession,
 } from "../features/book/bookSession";
 import { Home } from "../features/pages";
-import { emptyBook, type BookCatalog, type BookState } from "../game/book";
+import {
+  bookDay,
+  emptyBook,
+  type BookCatalog,
+  type BookState,
+} from "../game/book";
+import {
+  localToday,
+  newStickers,
+  resetAlbumSeen,
+} from "../features/book/albumSeen";
 import { setBookCatalog } from "../game/bookCatalog";
 import { initialPlayer, type Player } from "../services/repository";
 import { usePlayer } from "../stores/player";
@@ -106,23 +116,32 @@ it("palavra fora do catálogo vai para Outras descobertas e não conta no total"
   expect(screen.getByText("XYZ")).toBeInTheDocument();
 });
 
-it("coleção: descobertas com raridade, escondidas sem letras, filtro e folha da palavra", () => {
+it("coleção como álbum: figurinhas numeradas, espaço vazio sem pista e folha da palavra", () => {
   withBook({ words: { pt: { RATO: [347, "t:6"], GATO: [0, "a:vila-1"] } } });
   at("/livro/animals");
   expect(screen.getByRole("heading", { name: "Animais" })).toBeInTheDocument();
-  expect(screen.getByText("2 / 3")).toBeInTheDocument();
+  expect(screen.getByText("2 de 3 figurinhas")).toBeInTheDocument();
+  expect(screen.getByText("★ 0 páginas completas")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Página 1 de 1" })).toBeVisible();
+  // Catálogo sem números: ordem alfabética na coleção (GATO 1, LEAO 2, RATO 3).
   expect(
-    screen.getByLabelText("Palavra não descoberta, 4 letras"),
+    screen.getByRole("img", {
+      name: "Figurinha 2, ainda não encontrada, 4 letras",
+    }),
   ).toBeInTheDocument();
   expect(screen.queryByText("LEAO")).toBeNull();
   expect(screen.queryByText("Rei da selva")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Lendária" }));
-  expect(screen.getByText("RATO")).toBeInTheDocument();
-  expect(screen.queryByText("GATO")).toBeNull();
-  expect(screen.queryByLabelText(/não descoberta/)).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: /RATO/ }));
+  expect(
+    screen.getByText(
+      "2 de 3 nesta página. Falta 1 para o selo de página completa.",
+    ),
+  ).toBeInTheDocument();
+  fireEvent.click(
+    screen.getByRole("button", { name: "Figurinha 3: RATO, Lendária" }),
+  );
   expect(screen.getByRole("dialog", { name: "RATO" })).toBeInTheDocument();
   expect(screen.getByText("Foge do gato")).toBeInTheDocument();
+  expect(screen.getByText(/nº 3/)).toBeInTheDocument();
   expect(screen.getByText(/Torre · andar 6 · 13\/12/)).toBeInTheDocument();
 });
 
@@ -135,18 +154,93 @@ it("palavra migrada mostra 'antes desta atualização'", () => {
   ).toBeInTheDocument();
 });
 
-it("busca só nas descobertas", () => {
-  withBook({ words: { pt: { GATO: [1, "a:vila-1"], RATO: [1, "a:vila-1"] } } });
-  at("/livro/animals");
-  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ga" } });
-  expect(screen.getByText("GATO")).toBeInTheDocument();
-  expect(screen.queryByText("RATO")).toBeNull();
-  fireEvent.change(screen.getByRole("searchbox"), {
-    target: { value: "leao" },
+describe("páginas do álbum", () => {
+  // 30 animais (3 páginas de 12): A01…A30, números fixos do catálogo.
+  const big: BookCatalog = {
+    v: 1,
+    lang: "pt",
+    collections: ["animals"],
+    worlds: ["vila"],
+    words: Object.fromEntries(
+      Array.from({ length: 30 }, (_, i) => [
+        `A${String.fromCharCode(65 + Math.floor(i / 26))}${String.fromCharCode(65 + (i % 26))}`,
+        [0, i % 5, "p", i + 1] as [number, number, string, number],
+      ]),
+    ),
+  };
+  const all = Object.keys(big.words);
+  beforeEach(() => {
+    setBookCatalog("pt", big);
+    resetAlbumSeen();
   });
-  expect(
-    screen.getByText("Nenhuma descoberta com esse filtro."),
-  ).toBeInTheDocument();
+  const found = (list: string[], day = 0) =>
+    Object.fromEntries(list.map((w) => [w, [day, "a:vila-1"]])) as Record<
+      string,
+      [number, string]
+    >;
+
+  it("abre na primeira página incompleta e navega pelas setas e pontos", () => {
+    withBook({ words: { pt: found(all.slice(0, 12)) } });
+    at("/livro/animals");
+    expect(
+      screen.getByRole("heading", { name: "Página 2 de 3" }),
+    ).toBeVisible();
+    expect(screen.getByText("nº 13 a 24")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Página anterior" }));
+    expect(
+      screen.getByRole("heading", { name: "Página 1 de 3" }),
+    ).toBeVisible();
+    expect(screen.getByText("Página completa!")).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Primeira página incompleta" }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "Página 2 de 3" }),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Ir para a página 3" }));
+    expect(screen.getByText("nº 25 a 30")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Próxima página" }),
+    ).toBeDisabled();
+  });
+
+  it("?w= abre a página da figurinha; nova tem selo e fica vista depois", () => {
+    const today = bookDay(localToday());
+    withBook({
+      words: {
+        pt: { ...found(all.slice(0, 3)), [all[20]]: [today, "a:vila-1"] },
+      },
+    });
+    at(`/livro/animals?w=${all[20]}`);
+    expect(
+      screen.getByRole("heading", { name: "Página 2 de 3" }),
+    ).toBeVisible();
+    const sticker = screen.getByRole("button", {
+      name: new RegExp(`Figurinha 21: ${all[20]}, .*, nova`),
+    });
+    expect(sticker).toHaveClass("is-new");
+    expect(sticker).toHaveClass("is-focus");
+    // Vista na página: na próxima visita não é mais nova.
+    expect(newStickers(usePlayer.getState().player.book, "pt")).toEqual([]);
+  });
+
+  it("índice: páginas de cada coleção e figurinhas novas com link para a página", () => {
+    const today = bookDay(localToday());
+    withBook({
+      words: {
+        pt: { ...found(all.slice(0, 12)), [all[13]]: [today, "a:vila-1"] },
+      },
+    });
+    at("/livro");
+    expect(
+      screen.getByRole("img", { name: "1 página completa" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: `Ver ${all[13]} no álbum · Animais · pág. 2`,
+      }),
+    ).toHaveAttribute("href", `/livro/animals?w=${all[13]}`);
+  });
 });
 
 it("flag desligada: rotas voltam ao início e entradas somem", () => {
@@ -223,7 +317,11 @@ describe("resultado da partida", () => {
     useBookSession.setState({ key: "k", words: ["GATO", "RATO"] });
     show();
     expect(screen.getByText("Suas primeiras descobertas!")).toBeInTheDocument();
-    expect(screen.getByText("Lendária")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: "Ver RATO no álbum · Animais · pág. 1",
+      }),
+    ).toHaveAttribute("href", "/livro/animals?w=RATO");
     expect(screen.getByText("2 palavras novas")).toBeInTheDocument();
     // O catálogo de teste tem 4 palavras (sem marco de 5): o objetivo é completar Animais.
     expect(

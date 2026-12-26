@@ -14,7 +14,8 @@ import {
   type BookGoal,
 } from "../../game/book";
 import { useBookSession } from "./bookSession";
-import { CollectionIcon, RARITY_CLASS, RarityPill } from "./bookIcons";
+import { MiniSticker } from "./AlbumSticker";
+import { stickerPlace } from "../../game/album";
 import { CoinIcon } from "../../components/CoinIcon";
 import { bookExposure, trackSessionSummary } from "./bookTrack";
 import { track } from "../../services/telemetry";
@@ -24,6 +25,7 @@ import { bookEnabled } from "../../services/featureFlags";
 import { lang, type Lang } from "../../i18n";
 import { bookT as t } from "../../i18n/book";
 import "../../app/styles/book-entry.css";
+import "../../app/styles/book-album.css";
 
 /** Ícone do livro (arte do ChatGPT: docs/referencias/livro/icone-chatgpt.png). */
 const BOOK_ICON = "/art/livro/icone.webp";
@@ -122,6 +124,55 @@ export function BookProfileCard() {
   );
 }
 
+/**
+ * Figurinhas novas da partida: entram com uma animação curta (CSS, sem esperar nada) e cada uma
+ * leva à página dela no álbum. Nenhum toque é obrigatório.
+ */
+function ResultStickers({ words, cat }: { words: string[]; cat: BookCatalog }) {
+  const list = words.filter((w) => cat.words[w]).slice(0, 6);
+  useEffect(() => {
+    if (list.length)
+      track("book_new_stickers_shown", {
+        place: "resultado",
+        count: list.length,
+      });
+    // Uma vez por resultado.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (!list.length) return null;
+  return (
+    <ul className="album-minis">
+      {list.map((w, i) => {
+        const e = cat.words[w];
+        const place = stickerPlace(cat, w);
+        if (!place) return null;
+        const label = t.albumPlace(
+          t.collections[place.collection] ?? place.collection,
+          place.page + 1,
+        );
+        return (
+          <li key={w}>
+            <Link
+              to={`/livro/${place.collection}?w=${encodeURIComponent(w)}`}
+              state={{ from: "resultado" }}
+              aria-label={`${t.findInAlbum(w)} · ${label}`}
+              onClick={() =>
+                track("book_new_sticker_tap", {
+                  from: "resultado",
+                  rarity: e[1],
+                  collection: place.collection,
+                })
+              }
+            >
+              <MiniSticker word={w} rarity={e[1]} index={i} place={label} />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function goalText(g: BookGoal | undefined) {
   if (!g) return "";
   if (g.kind === "m") return t.goalCount(g.remaining, g.coins);
@@ -185,17 +236,17 @@ export function BookResult({
   const known = words.filter((w) => cat.words[w]);
   if (!first)
     return (
-      <Link
-        to="/livro"
-        state={{ from: "resultado" }}
-        className="book-result compact"
-      >
-        <span>
-          <b>{t.compact(words.length)}</b> {words.slice(0, 3).join(" · ")}
-          {words.length > 3 ? " …" : ""}
-        </span>
-        <small>{reward ? t.reached(reward.coins) : goalText(goal)}</small>
-      </Link>
+      <section className="book-result compact" aria-label={t.newStickers}>
+        <Link
+          to="/livro"
+          state={{ from: "resultado" }}
+          className="book-result-head"
+        >
+          <b>{t.compact(words.length)}</b>
+          <small>{reward ? t.reached(reward.coins) : goalText(goal)}</small>
+        </Link>
+        <ResultStickers words={words} cat={cat} />
+      </section>
     );
   const found = bookStats(book, cat).found;
   const next = nextCountMilestone(found);
@@ -206,17 +257,7 @@ export function BookResult({
     <section className="book-result first" aria-label={t.firstTitle}>
       <strong className="book-result-title">{t.firstTitle}</strong>
       <small>{t.firstText}</small>
-      <ul className="book-result-words">
-        {(known.length ? known : words).slice(0, 4).map((w) => (
-          <li key={w} className={RARITY_CLASS[cat.words[w]?.[1] ?? 0]}>
-            {cat.words[w] && (
-              <CollectionIcon id={cat.collections[cat.words[w][0]]} size={18} />
-            )}
-            <b>{w}</b>
-            {cat.words[w] && <RarityPill rarity={cat.words[w][1]} />}
-          </li>
-        ))}
-      </ul>
+      <ResultStickers words={known.length ? known : words} cat={cat} />
       <small>{t.newWords(words.length)}</small>
       <span className="book-result-bar">
         <Progress value={found - base} max={next - base} />

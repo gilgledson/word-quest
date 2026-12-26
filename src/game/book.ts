@@ -40,8 +40,11 @@ export interface BookCatalog {
   collections: string[];
   /** Ids dos mundos da Aventura (prefixo dos ids das fases). */
   worlds: string[];
-  /** PALAVRA → [índice da coleção, raridade 0–4, pista]. */
-  words: Record<string, [number, number, string]>;
+  /**
+   * PALAVRA → [índice da coleção, raridade 0–4, pista, número da figurinha na coleção]. O número
+   * (fixo; game/album.ts) falta nos catálogos publicados antes do álbum.
+   */
+  words: Record<string, [number, number, string, number?]>;
 }
 
 export const BOOK_LANGS: Lang[] = ["pt", "es", "en"];
