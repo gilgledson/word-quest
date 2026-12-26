@@ -2,59 +2,59 @@
 
 Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no catálogo 30%, complexidade 20%, comprimento 10%), não medição de frequência.
 
-- Palavras no livro: **1322** (elegíveis: 1305; sem classificação: 0)
-- Adicionadas desde a última geração: 28; removidas: 0; mudanças de coleção/raridade: 0
+- Palavras no livro: **1549** (elegíveis: 1393; sem classificação: 0)
+- Adicionadas desde a última geração: 227; removidas: 0; mudanças de coleção/raridade: 0
 
 ## Por coleção
 
 | Coleção | Palavras | % | Aviso |
 |---|---:|---:|---|
-| animals | 113 | 8.5% |  |
-| nature | 99 | 7.5% |  |
-| food | 100 | 7.6% |  |
-| home | 111 | 8.4% |  |
-| body | 79 | 6.0% |  |
-| school | 74 | 5.6% |  |
-| sports | 77 | 5.8% |  |
-| jobs | 59 | 4.5% |  |
-| objects | 78 | 5.9% |  |
-| places | 66 | 5.0% |  |
-| actions | 168 | 12.7% |  |
-| feelings | 82 | 6.2% |  |
-| science | 46 | 3.5% |  |
-| culture | 170 | 12.9% |  |
+| animals | 125 | 8.1% |  |
+| nature | 118 | 7.6% |  |
+| food | 116 | 7.5% |  |
+| home | 124 | 8.0% |  |
+| body | 101 | 6.5% |  |
+| school | 90 | 5.8% |  |
+| sports | 104 | 6.7% |  |
+| jobs | 69 | 4.5% |  |
+| objects | 104 | 6.7% |  |
+| places | 76 | 4.9% |  |
+| actions | 185 | 11.9% |  |
+| feelings | 92 | 5.9% |  |
+| science | 47 | 3.0% |  |
+| culture | 198 | 12.8% |  |
 
 ## Por raridade (referência 45/30/15/7/3%)
 
 | Raridade | Palavras | % |
 |---|---:|---:|
-| comum | 600 | 45.4% |
-| incomum | 354 | 26.8% |
-| rara | 245 | 18.5% |
-| epica | 90 | 6.8% |
-| lendaria | 33 | 2.5% |
+| comum | 695 | 44.9% |
+| incomum | 409 | 26.4% |
+| rara | 291 | 18.8% |
+| epica | 109 | 7.0% |
+| lendaria | 45 | 2.9% |
 
 ## Primeira aparição por raridade
 
 | Raridade | Mundo 1 | Mundos 1–2 | Mundos 1–3 | Aventura (L/V) | Só Torre |
 |---|---:|---:|---:|---:|---:|
-| comum | 98 | 162 | 218 | 479 | 121 |
-| incomum | 24 | 64 | 111 | 256 | 98 |
-| rara | 0 | 32 | 45 | 185 | 60 |
-| epica | 0 | 4 | 9 | 76 | 14 |
-| lendaria | 0 | 1 | 1 | 33 | 0 |
+| comum | 90 | 166 | 240 | 529 | 166 |
+| incomum | 34 | 76 | 113 | 287 | 122 |
+| rara | 4 | 26 | 52 | 204 | 87 |
+| epica | 0 | 5 | 10 | 83 | 26 |
+| lendaria | 0 | 0 | 0 | 39 | 6 |
 
 ## Primeiras partidas (fases 1–3)
 
-- Palavras nas fases 1–3: 29 (fase 1: 10)
-- incomum: ATUM (L2), CORAL (L3), ECO (L1), IMA (L2), LAR (L3), PEDAL (L2)
+- Palavras nas fases 1–3: 30 (fase 1: 10)
+- incomum: ARARA (L3), ATUM (L2), CORAL (L3), ECO (L1), IMA (L2), LAR (L3), PEDAL (L2)
 - rara: nenhuma
 - epica: nenhuma
 - lendaria: nenhuma
 
 ## Avisos
 
-- Nenhum.
+- Nenhuma Lendária até o mundo 4.
 
 ## Possíveis colisões (mesma chave com pistas diferentes)
 
@@ -62,9 +62,9 @@ Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no ca
 
 ## Marcas da classificação
 
-- sigla (4): ABC, SOS, VI, VIP
-- nome (2): TUPI, VENUS
-- regional (9): ACARA, BARRA, CAIPIRA, CAUSO, EX, MATE, ROCEIRO, TA, TOP
+- sigla (5): ABC, SOS, VI, VIP, CIA
+- nome (3): TUPI, VENUS, ZE
+- regional (10): ACARA, BARRA, CAIPIRA, CAUSO, EX, MATE, ROCEIRO, TA, TOP, XIS
 - estranha (1): SUB
 
 ## Observações dos classificadores
