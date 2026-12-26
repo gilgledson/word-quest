@@ -4943,7 +4943,7 @@
       },
       {
         "id": "fotos",
-        "clue": "Imagens da câmera",
+        "clue": "O celular tira",
         "dica": "Imagens tiradas com a câmera ou o celular",
         "answer": "FOTOS",
         "direction": "vertical",
@@ -6237,7 +6237,7 @@
       },
       {
         "id": "ja",
-        "clue": "Sem demora",
+        "clue": "Agora mesmo",
         "dica": "Agora mesmo, sem esperar: Faça isso ___",
         "answer": "JA",
         "direction": "horizontal",

@@ -2,8 +2,8 @@
 
 Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no catálogo 30%, complexidade 20%, comprimento 10%), não medição de frequência.
 
-- Palavras no livro: **1323** (elegíveis: 1306; sem classificação: 0)
-- Adicionadas desde a última geração: 29; removidas: 0; mudanças de coleção/raridade: 0
+- Palavras no livro: **1322** (elegíveis: 1305; sem classificação: 0)
+- Adicionadas desde a última geração: 28; removidas: 0; mudanças de coleção/raridade: 0
 
 ## Por coleção
 
@@ -12,7 +12,7 @@ Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no ca
 | animals | 113 | 8.5% |  |
 | nature | 99 | 7.5% |  |
 | food | 100 | 7.6% |  |
-| home | 112 | 8.5% |  |
+| home | 111 | 8.4% |  |
 | body | 79 | 6.0% |  |
 | school | 74 | 5.6% |  |
 | sports | 77 | 5.8% |  |
@@ -20,16 +20,16 @@ Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no ca
 | objects | 78 | 5.9% |  |
 | places | 66 | 5.0% |  |
 | actions | 168 | 12.7% |  |
-| feelings | 81 | 6.1% |  |
+| feelings | 82 | 6.2% |  |
 | science | 46 | 3.5% |  |
-| culture | 171 | 12.9% |  |
+| culture | 170 | 12.9% |  |
 
 ## Por raridade (referência 45/30/15/7/3%)
 
 | Raridade | Palavras | % |
 |---|---:|---:|
 | comum | 600 | 45.4% |
-| incomum | 355 | 26.8% |
+| incomum | 354 | 26.8% |
 | rara | 245 | 18.5% |
 | epica | 90 | 6.8% |
 | lendaria | 33 | 2.5% |
@@ -38,8 +38,8 @@ Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no ca
 
 | Raridade | Mundo 1 | Mundos 1–2 | Mundos 1–3 | Aventura (L/V) | Só Torre |
 |---|---:|---:|---:|---:|---:|
-| comum | 98 | 165 | 221 | 481 | 119 |
-| incomum | 23 | 64 | 111 | 257 | 98 |
+| comum | 98 | 162 | 218 | 479 | 121 |
+| incomum | 24 | 64 | 111 | 256 | 98 |
 | rara | 0 | 32 | 45 | 185 | 60 |
 | epica | 0 | 4 | 9 | 76 | 14 |
 | lendaria | 0 | 1 | 1 | 33 | 0 |
@@ -47,7 +47,7 @@ Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no ca
 ## Primeiras partidas (fases 1–3)
 
 - Palavras nas fases 1–3: 29 (fase 1: 10)
-- incomum: ATUM (L2), CORAL (L3), IMA (L2), LAR (L3), PEDAL (L2), XAMPU (L1)
+- incomum: ATUM (L2), CORAL (L3), ECO (L1), IMA (L2), LAR (L3), PEDAL (L2)
 - rara: nenhuma
 - epica: nenhuma
 - lendaria: nenhuma

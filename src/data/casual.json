@@ -15346,7 +15346,7 @@
             },
             {
               "id": "coroa",
-              "clue": "Vai na cabeça",
+              "clue": "O rei usa",
               "answer": "COROA",
               "direction": "vertical",
               "startRow": 2,
@@ -15445,7 +15445,7 @@
             },
             {
               "id": "coroa",
-              "clue": "Vai na cabeça",
+              "clue": "O rei usa",
               "answer": "COROA",
               "direction": "horizontal",
               "startRow": 0,
@@ -15587,7 +15587,7 @@
             },
             {
               "id": "coroa",
-              "clue": "Vai na cabeça",
+              "clue": "O rei usa",
               "answer": "COROA",
               "direction": "vertical",
               "startRow": 1,

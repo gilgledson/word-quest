@@ -479,7 +479,7 @@
         },
         {
           "id": "aulas",
-          "clue": "Lições",
+          "clue": "Dadas na escola",
           "answer": "AULAS",
           "direction": "vertical",
           "startRow": 1,
@@ -8848,7 +8848,7 @@
         },
         {
           "id": "ja",
-          "clue": "Sem demora",
+          "clue": "Agora mesmo",
           "answer": "JA",
           "direction": "horizontal",
           "startRow": 1,
@@ -10303,7 +10303,7 @@
         },
         {
           "id": "coroa",
-          "clue": "Vai na cabeça",
+          "clue": "O rei usa",
           "answer": "COROA",
           "direction": "vertical",
           "startRow": 1,
@@ -10980,7 +10980,7 @@
       "words": [
         {
           "id": "ja",
-          "clue": "Sem demora",
+          "clue": "Agora mesmo",
           "answer": "JA",
           "direction": "horizontal",
           "startRow": 1,
