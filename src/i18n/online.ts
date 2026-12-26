@@ -188,11 +188,12 @@ export const onlineText = texts({
     rivalEnded: (name: string, min: number) =>
       `${name} encerrou a partida porque você ficou fora por mais de ${min} minutos.`,
     youLeft: "Você saiu desta partida.",
-    inviteRewarded: (coins: number, name: string) =>
-      `Convite recompensado: +${coins} moedas por jogar com ${name}!`,
-    betWon: (n: number) => `Aposta ganha: +${n} moedas!`,
-    betDraw: "Empate: sua aposta voltou.",
-    betLost: (n: number) => `Aposta perdida: ${n} moedas.`,
+    // Avisos que flutuam no topo da partida (MatchToast): curtos, cabem numa linha.
+    inviteRewarded: (coins: number) =>
+      `+${coins} moedas · Convite recompensado`,
+    betWon: (n: number) => `Aposta ganha · +${n}`,
+    betDraw: "Empate · sua aposta voltou",
+    betLost: (n: number) => `Aposta perdida · −${n}`,
     leaveWarning: (code: string, min: number, name: string) =>
       `Sair da partida? Para voltar, use "Voltar para a partida" em Jogar com um amigo (código ${code}). Se ficar fora por mais de ${min} minutos, ${name} pode encerrar e ficar com a vitória.`,
     rivalOfflineTap: (name: string) =>
@@ -436,11 +437,10 @@ export const onlineText = texts({
     rivalEnded: (name, min) =>
       `${name} ended the match because you were away for over ${min} minutes.`,
     youLeft: "You left this match.",
-    inviteRewarded: (coins, name) =>
-      `Invite reward: +${coins} coins for playing with ${name}!`,
-    betWon: (n) => `Bet won: +${n} coins!`,
-    betDraw: "Draw: your bet came back.",
-    betLost: (n) => `Bet lost: ${n} coins.`,
+    inviteRewarded: (coins) => `+${coins} coins · Invite reward`,
+    betWon: (n) => `Bet won · +${n}`,
+    betDraw: "Draw · your bet came back",
+    betLost: (n) => `Bet lost · −${n}`,
     leaveWarning: (code, min, name) =>
       `Leave the match? To come back, use "Back to match" in Play with a friend (code ${code}). If you're away for over ${min} minutes, ${name} can end it and take the win.`,
     rivalOfflineTap: (name) =>
@@ -685,11 +685,10 @@ export const onlineText = texts({
     rivalEnded: (name, min) =>
       `${name} terminó la partida porque estuviste fuera más de ${min} minutos.`,
     youLeft: "Saliste de esta partida.",
-    inviteRewarded: (coins, name) =>
-      `Premio por invitar: ¡+${coins} monedas por jugar con ${name}!`,
-    betWon: (n) => `Apuesta ganada: ¡+${n} monedas!`,
-    betDraw: "Empate: recuperaste tu apuesta.",
-    betLost: (n) => `Apuesta perdida: ${n} monedas.`,
+    inviteRewarded: (coins) => `+${coins} monedas · Premio por invitar`,
+    betWon: (n) => `Apuesta ganada · +${n}`,
+    betDraw: "Empate · recuperaste tu apuesta",
+    betLost: (n) => `Apuesta perdida · −${n}`,
     leaveWarning: (code, min, name) =>
       `¿Salir de la partida? Para volver, usa "Volver a la partida" en Jugar con un amigo (código ${code}). Si estás fuera más de ${min} minutos, ${name} puede terminarla y quedarse con la victoria.`,
     rivalOfflineTap: (name) =>

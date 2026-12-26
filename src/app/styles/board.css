@@ -2858,6 +2858,113 @@ button.duelist-frame.claim {
   font-weight: 800;
 }
 
+/* Resumo da jogada em etiquetas: verde para os pontos, vermelho suave para as letras erradas e o
+   desconto, cinza-azulado para o tempo esgotado. O lembrete do resumo vai numa linha embaixo. */
+.app-playing .selected-word .message-slot > p.msg-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.msg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px 6px;
+  max-width: 100%;
+}
+.msg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.msg-chip svg {
+  flex: none;
+}
+.msg-chip.good {
+  background: #dcf3dc;
+  color: #1f7a2e;
+}
+.msg-chip.bad {
+  background: #fde0df;
+  color: #c0322a;
+}
+.msg-chip.info {
+  background: #e3ebf5;
+  color: #34506e;
+}
+.msg-note {
+  max-width: 100%;
+}
+/* Em pé o painel fica entre o tabuleiro e as letras: ele não cresce com mensagens longas (o
+   tabuleiro não "pula"). Pista e mensagem em até 2 linhas cada; o lembrete do resumo, em uma.
+   Deitado o painel é uma coluna ao lado do tabuleiro e o texto pode ocupar as linhas de que precisa.
+   O aviso do duelo por turnos ("pode sair do jogo…") fica inteiro: é ele que diz o que fazer. */
+@media (orientation: portrait) {
+  .app-playing .selected-word h2:not(.notice),
+  .app-playing
+    .selected-word
+    .message-slot
+    > p:not(.message-hidden, .msg-summary) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .msg-note {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Avisos flutuantes da partida (convite, aposta): por cima do topo, sem ocupar lugar no layout. */
+.match-toasts {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 50px);
+  left: 0;
+  right: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  pointer-events: none;
+}
+.match-toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: min(100%, 440px);
+  padding: 8px 18px;
+  border: 3px solid #f3d27a;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px #0005;
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.match-toast.win {
+  background: linear-gradient(#3c7d33, #2c5f26);
+}
+.match-toast.lose {
+  background: linear-gradient(#a23a3a, #7e2626);
+}
+.match-toast.neutral {
+  background: linear-gradient(#2f5aa8, #224585);
+}
 /* Assistente de jogo: pílula com bússola, nome e interruptor no lugar do "→ HORIZONTAL · 4 LETRAS"
    (docs/referencias/assistente-*.png, 24/12/2026). */
 .app-playing .selected-word .assistant-toggle {

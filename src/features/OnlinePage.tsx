@@ -132,6 +132,7 @@ import {
   pickableAvatars,
 } from "../game/avatars";
 import { CoinIcon } from "../components/CoinIcon";
+import { MatchToast, MatchToasts } from "../components/MatchToast";
 import { RecaptchaNotice } from "../components/RecaptchaNotice";
 import { BoardSizePicker } from "./BoardSizePicker";
 import { ThemeCarousel } from "./ThemeCarousel";
@@ -1371,14 +1372,6 @@ function LiveMatch({ code }: { code: string }) {
           <span>{T.otherLang(T.langName[roomLang(room)])}</span>
         </div>
       )}
-      {inviteEarned > 0 && (
-        <div className="online-banner invite" role="status">
-          <span>
-            <CoinIcon size={18} />{" "}
-            {T.inviteRewarded(inviteEarned, rivalProfile(rival).name)}
-          </span>
-        </div>
-      )}
       {/* Duelo achado na busca e o rival saiu do jogo na vez dele: em vez de só "ele tem até 48 h",
       a saída para jogar agora (a partida fica em Minhas partidas). Teste da PlaytestCloud, 24/12. */}
       {botWhileWait && (
@@ -1395,21 +1388,26 @@ function LiveMatch({ code }: { code: string }) {
           </button>
         </div>
       )}
-      {betResult !== null && (
-        <div
-          className={`online-banner ${betResult > 0 ? "invite" : ""}`}
-          role="status"
-        >
-          <span>
-            <CoinIcon size={18} />{" "}
+      {/* Recompensa do convite e resultado da aposta flutuam no topo e somem sozinhos. */}
+      <MatchToasts>
+        {inviteEarned > 0 && (
+          <MatchToast tone="win">
+            <CoinIcon size={20} /> {T.inviteRewarded(inviteEarned)}
+          </MatchToast>
+        )}
+        {betResult !== null && (
+          <MatchToast
+            tone={betResult > 0 ? "win" : betResult === 0 ? "neutral" : "lose"}
+          >
+            <CoinIcon size={20} />{" "}
             {betResult > 0
               ? T.betWon(betResult)
               : betResult === 0
                 ? T.betDraw
-                : T.betLost(betResult)}
-          </span>
-        </div>
-      )}
+                : T.betLost(-betResult)}
+          </MatchToast>
+        )}
+      </MatchToasts>
       <Duel
         setup={{
           daily: false,

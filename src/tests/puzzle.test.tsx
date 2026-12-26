@@ -95,6 +95,16 @@ const cell = (row: number, col: number, content: string) =>
   screen.getByRole("button", {
     name: `Linha ${row + 1}, coluna ${col + 1}: ${content}`,
   });
+/** Etiquetas do resumo da jogada no painel da pista: [cor, texto]. */
+const chips = () =>
+  [...document.querySelectorAll(".msg-summary .msg-chip")].map((el) => [
+    el.classList.contains("good")
+      ? "good"
+      : el.classList.contains("bad")
+        ? "bad"
+        : "info",
+    el.textContent,
+  ]);
 const confirmButton = () =>
   screen.getByRole("button", {
     name: /^(Confirmar \d+ letras?|Passar a vez)$/,
@@ -208,6 +218,8 @@ it("as letras ficam pendentes até ✓, e ✓ devolve ao banco as erradas", () =
   expect(screen.getByText(/Nenhuma letra certa/)).toBeInTheDocument();
   expect(screen.getByText(/1 letra voltou ao banco/)).toBeInTheDocument();
   expect(screen.queryByText(/voltaram/)).toBeNull();
+  // Na tela, o resumo é uma etiqueta vermelha (sem desconto: o placar já estava em 0).
+  expect(chips()).toEqual([["bad", "1 letra errada"]]);
 });
 it("letra errada confirmada custa 1 ponto, avisa na mensagem e não pinta nada de vermelho", () => {
   const key = "vs:vila-1:medio";
@@ -235,6 +247,11 @@ it("letra errada confirmada custa 1 ponto, avisa na mensagem e não pinta nada d
       "Nenhuma letra certa · −1 ponto · 1 letra voltou ao banco · Nem toda letra serve: use só as que encaixam",
     ),
   ).toBeInTheDocument();
+  // Letras erradas e desconto juntos na etiqueta vermelha; o lembrete fica na linha de baixo.
+  expect(chips()).toEqual([["bad", "1 letra errada · −1"]]);
+  expect(document.querySelector(".msg-note")).toHaveTextContent(
+    "Nem toda letra serve: use só as que encaixam",
+  );
 });
 it("depois do primeiro duelo, letra errada não repete o lembrete das letras úteis", () => {
   const key = "vs:vila-1:medio";
@@ -262,6 +279,72 @@ it("depois do primeiro duelo, letra errada não repete o lembrete das letras út
       "Nenhuma letra certa · −1 ponto · 1 letra voltou ao banco",
     ),
   ).toBeInTheDocument();
+  expect(chips()).toEqual([["bad", "1 letra errada · −1"]]);
+  expect(document.querySelector(".msg-note")).toBeNull();
+});
+it("jogada mista: pontos na etiqueta verde, letra errada e desconto na vermelha", () => {
+  open();
+  // Uma peça na casa certa…
+  const [key, right] = Object.entries(solution).find(([, l]) =>
+    rackLetters().includes(l),
+  )!;
+  const [r, c] = key.split(",").map(Number);
+  fireEvent.click(cell(r, c, "vazia"));
+  dragTo(right, cell(r, c, "vazia"));
+  // …e outra numa casa que pede outra letra.
+  const [letter] = rackLetters();
+  const wrongKey = Object.keys(solution).find(
+    (k) => k !== key && solution[k] !== letter,
+  )!;
+  const [wr, wc] = wrongKey.split(",").map(Number);
+  fireEvent.click(dragTo(letter, cell(wr, wc, "vazia")), { detail: 1 });
+  fireEvent.click(confirmButton());
+  const won = session().scores.p + 1;
+  expect(chips()).toEqual([
+    ["good", `+${won} ${won === 1 ? "ponto" : "pontos"}`],
+    ["bad", "1 letra errada · −1"],
+  ]);
+  // O leitor de tela continua com a frase inteira; as etiquetas são só visuais.
+  expect(document.querySelector(".msg-chips")).toHaveAttribute(
+    "aria-hidden",
+    "true",
+  );
+  expect(
+    screen.getByText(new RegExp(`^\\+${won} pontos? · −1 ponto · 1 letra`)),
+  ).toHaveClass("sr-only");
+});
+it("tempo esgotado: etiqueta do relógio na frente do resumo da jogada", () => {
+  vi.useFakeTimers();
+  usePlayer.setState({
+    player: {
+      ...structuredClone(initialPlayer),
+      tutorialDone: true,
+      turnTimer: true,
+    },
+    ready: true,
+  });
+  mount();
+  expect(placeCorrectTiles()).toBeGreaterThan(0);
+  act(() => {
+    vi.advanceTimersByTime(25_500);
+  });
+  const won = session().scores.p;
+  expect(chips()).toEqual([
+    ["info", "Tempo esgotado"],
+    ["good", `+${won} pontos`],
+  ]);
+});
+it("outro aviso troca as etiquetas por texto (a jogada do rival, por exemplo)", () => {
+  vi.useFakeTimers();
+  open();
+  expect(placeCorrectTiles()).toBeGreaterThan(0);
+  fireEvent.click(confirmButton());
+  expect(chips()).toHaveLength(1);
+  act(() => {
+    vi.advanceTimersByTime(8000);
+  });
+  expect(session().versus.turn).toBe("p");
+  expect(chips()).toEqual([]);
 });
 it("letras certas travam no ✓ e rendem pontos", () => {
   open();
@@ -272,6 +355,8 @@ it("letras certas travam no ✓ e rendem pontos", () => {
   expect(session().locked).toHaveLength(placed);
   expect(session().scores.p).toBeGreaterThanOrEqual(placed);
   expect(document.querySelectorAll(".cell.owner-p").length).toBe(placed);
+  const won = session().scores.p;
+  expect(chips()).toEqual([["good", `+${won} pontos`]]);
 });
 it("tocar numa peça pendente a devolve ao banco, sem cobrar", () => {
   open();
@@ -815,5 +900,5 @@ it("sem animações não há '+N' flutuante (a mensagem continua avisando os pon
   placeCorrectTiles();
   fireEvent.click(confirmButton());
   expect(document.querySelector(".score-float")).toBeNull();
-  expect(screen.getByText(/^\+\d+ pontos?/)).toBeInTheDocument();
+  expect(chips()).toEqual([["good", expect.stringMatching(/^\+\d+ pontos?$/)]]);
 });

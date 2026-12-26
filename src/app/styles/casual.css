@@ -484,7 +484,7 @@ a.campaign-start {
   color: #fff;
   font-weight: 800;
 }
-/* Convite: aviso na sala de espera e faixa verde quando o amigo rende moedas. */
+/* Convite: aviso na sala de espera (a recompensa flutua no topo da partida: MatchToast). */
 .online-invite-bonus {
   display: flex;
   align-items: center;
@@ -495,15 +495,6 @@ a.campaign-start {
   font-size: 13px;
   font-weight: 700;
   text-align: center;
-}
-.online-banner.invite {
-  background: #dff5e6;
-  color: #1f6b3a;
-}
-.online-banner.invite span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 /* Configuração da partida: tempo por jogada e aposta em pílulas, no mesmo visual dos temas. */
 .online-choices {

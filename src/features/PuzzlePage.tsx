@@ -109,7 +109,8 @@ import { TurnControls } from "./puzzle/TurnControls";
 import { ClueList } from "./puzzle/ClueList";
 import { useCompactWeb, useWideWeb } from "../hooks/useWideWeb";
 import { JokerTour, TipTour, type TipId } from "./puzzle/GameTour";
-import { confirmMessage } from "./puzzle/messages";
+import { summaryText, type MoveSummary } from "./puzzle/messages";
+import { MoveSummaryChips } from "./puzzle/MoveSummaryChips";
 import { TutorialTip } from "./puzzle/TutorialTip";
 import { ResultSheet } from "./puzzle/ResultSheet";
 import { TemaIANota } from "./puzzle/TemaIANota";
@@ -387,6 +388,8 @@ export function Duel({
   // Casa tocada na grade: a próxima peça entra nela (e não na primeira vazia da palavra).
   const [target, setTarget] = useState<string | null>(firstPick?.cell ?? null);
   const [message, setMessage] = useState(hintMessage);
+  // Última jogada confirmada: enquanto o aviso for o resumo dela, o painel mostra etiquetas.
+  const [moveSummary, setMoveSummary] = useState<MoveSummary | null>(null);
   const [feedback, setFeedback] = useState(false);
   // Letra digitada que não está no banco: aviso sobre o banco por um instante.
   const [missing, setMissing] = useState<{ letter: string; n: number }>();
@@ -1508,6 +1511,9 @@ export function Duel({
   // Na vez do rival, a pista escolhida pelo jogador aparece no painel; sem escolha, vale o último aviso.
   const waitingPreview = botTurn && chosenWhileWaiting && !!word && !wordClosed;
   const showMessage = feedback || !word || (botTurn && !waitingPreview);
+  // Outro aviso qualquer (rival, item, erro) troca o texto e as etiquetas saem sozinhas.
+  const summary =
+    moveSummary && summaryText(moveSummary) === message ? moveSummary : null;
   // Casa 2×/3× ainda vazia na palavra escolhida: até o jogador pontuar numa, a linha explica o que é.
   const multHere = player.tipsSeen.includes("mult")
     ? undefined
@@ -2131,18 +2137,21 @@ export function Duel({
     else sfx("wrong");
     if (r.passed) setMessage(MT.youPassed);
     else {
-      const result = confirmMessage({
-        won: r.gained + r.bonus,
-        penalty: r.penalty,
-        returned: r.returned,
-      });
-      // Até o fim do primeiro duelo, letra errada lembra a regra: o banco não forma a resposta inteira.
-      setMessage(
-        r.wrongCells.length &&
+      const played: MoveSummary = {
+        move: {
+          won: r.gained + r.bonus,
+          penalty: r.penalty,
+          returned: r.returned,
+        },
+        // Até o fim do primeiro duelo, letra errada lembra a regra: o banco não forma a resposta inteira.
+        note:
+          r.wrongCells.length &&
           (inTutorial || !reached(player, "first_duel_end"))
-          ? `${result} · ${MT.onlyFitting}`
-          : result,
-      );
+            ? MT.onlyFitting
+            : undefined,
+      };
+      setMoveSummary(played);
+      setMessage(summaryText(played));
     }
   };
   onKey.current = (e) => {
@@ -2396,6 +2405,7 @@ export function Duel({
     setSwapping(null);
     confirm();
     setMessage((m) => MT.timeUp(m));
+    setMoveSummary((s) => s && { ...s, timeUp: true });
   };
   // Tutorial da fase 1 (só na campanha, para quem ainda não o concluiu).
   const tutorial =
@@ -2705,7 +2715,7 @@ export function Duel({
                     : MT.tapAClue}
               </span>
             )}
-            <h2>
+            <h2 className={botTurn && online?.notice ? "notice" : undefined}>
               {botTurn
                 ? online
                   ? (online.notice ?? MT.rivalPlaying(rival.name))
@@ -2726,9 +2736,15 @@ export function Duel({
             <div className="message-slot">
               <p
                 aria-live="polite"
-                className={showMessage ? undefined : "message-hidden"}
+                className={
+                  showMessage
+                    ? summary
+                      ? "msg-summary"
+                      : undefined
+                    : "message-hidden"
+                }
               >
-                {message}
+                {summary ? <MoveSummaryChips summary={summary} /> : message}
               </p>
               {!showMessage && word && (
                 <p className="word-progress" data-testid="word-progress">

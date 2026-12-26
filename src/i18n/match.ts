@@ -128,6 +128,10 @@ export const MT = texts({
     onlyFitting: "Nem toda letra serve: use só as que encaixam",
     returned: (n: number) =>
       n === 1 ? "1 letra voltou ao banco" : `${n} letras voltaram ao banco`,
+    // Etiquetas do resumo (confirmChips)
+    wrongLetters: (n: number) =>
+      n === 1 ? "1 letra errada" : `${n} letras erradas`,
+    timeUpChip: "Tempo esgotado",
     // Banco e botões (TurnControls)
     confirmN: (n: number) => `Confirmar ${n} ${n === 1 ? "letra" : "letras"}`,
     rackLetters: "Letras do banco",
@@ -337,6 +341,9 @@ export const MT = texts({
       n === 1
         ? "1 letter went back to your rack"
         : `${n} letters went back to your rack`,
+    wrongLetters: (n: number) =>
+      n === 1 ? "1 wrong letter" : `${n} wrong letters`,
+    timeUpChip: "Time's up",
     confirmN: (n: number) => `Confirm ${n} ${n === 1 ? "letter" : "letters"}`,
     rackLetters: "Rack letters",
     insertJoker: "Place Wild",
@@ -540,6 +547,9 @@ export const MT = texts({
       n === 1
         ? "1 letra volvió a tu atril"
         : `${n} letras volvieron a tu atril`,
+    wrongLetters: (n: number) =>
+      n === 1 ? "1 letra incorrecta" : `${n} letras incorrectas`,
+    timeUpChip: "Tiempo agotado",
     confirmN: (n: number) => `Confirmar ${n} ${n === 1 ? "letra" : "letras"}`,
     rackLetters: "Letras del atril",
     insertJoker: "Poner comodín",
