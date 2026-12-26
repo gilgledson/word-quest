@@ -53,9 +53,8 @@ export type ServerLang = Lang;
 export const serverLangOf = (l: Lang): ServerLang =>
   l === "fr" && !frenchServerReady() ? "en" : l;
 export const serverLang = (): ServerLang => serverLangOf(lang());
-/** Artes com texto (fitas, banners): o francês ainda não tem as suas e usa as do inglês. */
-export const artLang = (): Exclude<Lang, "fr"> =>
-  lang() === "fr" ? "en" : (lang() as Exclude<Lang, "fr">);
+/** Idioma das artes com texto gravado (fitas, banners do Plus): cada idioma tem as suas. */
+export const artLang = (): Lang => lang();
 /** Idiomas que o jogador pode escolher nas Configurações. */
 export const choosableLangs = (): Lang[] =>
   LANGS.filter((l) => READY[l] || lang() === l);
@@ -144,14 +143,14 @@ const HTML_LANGS: Record<Lang, string> = {
   es: "es-419",
   fr: "fr",
 };
-/** Logo com o subtítulo do idioma ("A Jornada das Palavras", "The Word Journey", "La Jornada de las Palabras"). */
+/** Logo com o subtítulo do idioma ("A Jornada das Palavras", "The Word Journey", "La Jornada de las Palabras",
+ * "Le Voyage des Mots"). */
 export const logoSrc = () => LOGOS[lang()];
 const LOGOS: Record<Lang, string> = {
   pt: "/art/wordquest-logo-v1.webp",
   en: "/art/wordquest-logo-en-v1.webp",
   es: "/art/wordquest-logo-es-v1.webp",
-  // Ainda sem logo com o subtítulo em francês: usa o do inglês.
-  fr: "/art/wordquest-logo-en-v1.webp",
+  fr: "/art/wordquest-logo-fr-v1.webp",
 };
 /** Título da aba (o do index.html é o do português). */
 const TITLES: Record<Lang, string> = {
