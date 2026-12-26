@@ -4,38 +4,43 @@
 /* Cores por raridade (as mesmas famílias do selo): moldura, fundo, faixa e tinta. */
 .album-sticker,
 .album-mini {
-  --frame: #d3c39d;
-  --bg: #fffdf6;
-  --band: #efe4c9;
-  --ink: #57431f;
+  --frame: #8a9bb0;
+  --bg: #ffffff;
+  --tint: #eef2f6;
+  --band: #6f8094;
+  --ink: #2f3a48;
 }
 .album-sticker.uncommon,
 .album-mini.uncommon {
   --frame: #4f9e4f;
-  --bg: #f5fbf2;
-  --band: #d9efd3;
-  --ink: #23602a;
+  --bg: #ffffff;
+  --tint: #eaf6e6;
+  --band: #3f8a3f;
+  --ink: #1f5224;
 }
 .album-sticker.rare,
 .album-mini.rare {
   --frame: #3d6fd1;
-  --bg: #f3f7ff;
-  --band: #d9e5fb;
-  --ink: #1d4492;
+  --bg: #ffffff;
+  --tint: #e8f0fe;
+  --band: #2f62c8;
+  --ink: #1a3f88;
 }
 .album-sticker.epic,
 .album-mini.epic {
   --frame: #8a4fd1;
-  --bg: #f8f2ff;
-  --band: #e8daf9;
-  --ink: #53238d;
+  --bg: #ffffff;
+  --tint: #f3eafd;
+  --band: #7a40c4;
+  --ink: #4a1f80;
 }
 .album-sticker.legendary,
 .album-mini.legendary {
-  --frame: #d4950f;
-  --bg: #fff8df;
-  --band: linear-gradient(120deg, #ffe58a, #f6bd30 50%, #ffe58a);
-  --ink: #5a3800;
+  --frame: #d9a01c;
+  --bg: #fffdf5;
+  --tint: #fff2cf;
+  --band: linear-gradient(120deg, #d9a01c, #b97a08 50%, #d9a01c);
+  --ink: #4a3000;
 }
 
 /* Página da coleção. */
@@ -500,5 +505,66 @@
   .album-sticker.has-icon .album-word {
     padding-bottom: 1px;
     font-size: 0.72rem;
+  }
+}
+
+/* Visual aprovado em 25/12/2026 (imagem de referência do dono): figurinha mais alta, área do desenho
+   num tom claro da raridade, palavra forte e a raridade numa pílula cheia, em maiúsculas. */
+.album-sticker,
+.album-slot {
+  height: 140px;
+}
+.album-sticker {
+  border-width: 3px;
+  border-radius: 16px;
+}
+.album-sticker-top {
+  padding: 5px 8px 0;
+  background: var(--tint);
+}
+.album-sticker.has-icon .album-icon {
+  height: 62px;
+  padding: 2px 0 4px;
+  background: var(--tint);
+  box-sizing: content-box;
+}
+.album-word,
+.album-sticker.has-icon .album-word {
+  font-size: clamp(0.85rem, 4.4cqi, 1.1rem);
+  letter-spacing: 0.02em;
+}
+.album-sticker:not(.has-icon) .album-word {
+  background: var(--tint);
+}
+.album-band {
+  margin: 0 6px 6px;
+  padding: 3px 0;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.album-sticker.is-new .album-band,
+.album-sticker .album-band {
+  background: var(--band);
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .album-sticker,
+  .album-slot {
+    height: 92px;
+  }
+  .album-sticker.has-icon .album-icon {
+    height: 28px;
+    padding: 1px 0 2px;
+  }
+  .album-word,
+  .album-sticker.has-icon .album-word {
+    font-size: 0.74rem;
+  }
+  .album-band {
+    margin: 0 4px 4px;
+    padding: 1px 0;
+    font-size: 0.6rem;
   }
 }
