@@ -27,7 +27,7 @@
       },
       {
         "id": "alert",
-        "clue": "Wide awake",
+        "clue": "On the lookout",
         "dica": "Watchful and quick to notice",
         "answer": "ALERT",
         "direction": "horizontal",
@@ -187,7 +187,7 @@
       },
       {
         "id": "years",
-        "clue": "12 months each",
+        "clue": "Ten in a decade",
         "dica": "Units of time, each 12 months long",
         "answer": "YEARS",
         "direction": "vertical",
@@ -433,7 +433,7 @@
       },
       {
         "id": "mango",
-        "clue": "Tropical fruit",
+        "clue": "India's fruit",
         "dica": "A juicy orange tropical fruit with a big flat pit.",
         "answer": "MANGO",
         "direction": "horizontal",
@@ -1351,7 +1351,7 @@
       },
       {
         "id": "hotel",
-        "clue": "Place to stay",
+        "clue": "Guest rooms",
         "dica": "A building with rooms for travelers",
         "answer": "HOTEL",
         "direction": "horizontal",
@@ -1817,7 +1817,7 @@
       },
       {
         "id": "event",
-        "clue": "Concert or fair",
+        "clue": "Planned occasion",
         "dica": "Something planned, like a concert, a race or a party",
         "answer": "EVENT",
         "direction": "horizontal",
@@ -2611,7 +2611,7 @@
       },
       {
         "id": "art",
-        "clue": "Drawing class",
+        "clue": "Paint and sculpt",
         "dica": "The class where you paint, draw and create.",
         "answer": "ART",
         "direction": "horizontal",
@@ -2915,7 +2915,7 @@
       },
       {
         "id": "cod",
-        "clue": "Cold sea fish",
+        "clue": "Fish and chips",
         "dica": "A white fish from cold northern seas, used in fish and chips.",
         "answer": "COD",
         "direction": "vertical",
@@ -3439,7 +3439,7 @@
       },
       {
         "id": "fir",
-        "clue": "Christmas tree",
+        "clue": "Douglas ___",
         "dica": "An evergreen tree with flat needles, popular at Christmas.",
         "answer": "FIR",
         "direction": "vertical",
@@ -3503,7 +3503,7 @@
     [
       {
         "id": "almond",
-        "clue": "Oval nut",
+        "clue": "Marzipan nut",
         "dica": "A flat oval nut, used to make a dairy-free milk.",
         "answer": "ALMOND",
         "direction": "horizontal",
@@ -3709,7 +3709,7 @@
       },
       {
         "id": "art",
-        "clue": "Drawing class",
+        "clue": "Paint and sculpt",
         "dica": "The class where you paint, draw and create.",
         "answer": "ART",
         "direction": "horizontal",
@@ -3953,7 +3953,7 @@
       },
       {
         "id": "bottle",
-        "clue": "Narrow container",
+        "clue": "Water ___",
         "dica": "A container with a narrow neck for liquids.",
         "answer": "BOTTLE",
         "direction": "vertical",
@@ -5183,7 +5183,7 @@
       },
       {
         "id": "elm",
-        "clue": "Shade tree",
+        "clue": "Dutch ___ disease",
         "dica": "A tall tree with toothed leaves, common on old streets.",
         "answer": "ELM",
         "direction": "horizontal",
@@ -5573,7 +5573,7 @@
       },
       {
         "id": "fisher",
-        "clue": "Net and boat job",
+        "clue": "Catches fish",
         "dica": "A person who catches fish for a living.",
         "answer": "FISHER",
         "direction": "horizontal",
@@ -5939,7 +5939,7 @@
     [
       {
         "id": "elm",
-        "clue": "Shade tree",
+        "clue": "Dutch ___ disease",
         "dica": "A tall tree with toothed leaves, common on old streets.",
         "answer": "ELM",
         "direction": "horizontal",
@@ -6373,7 +6373,7 @@
       },
       {
         "id": "it",
-        "clue": "Tag chaser",
+        "clue": "That thing",
         "dica": "Pronoun for a thing; also the chaser in tag",
         "answer": "IT",
         "direction": "vertical",
@@ -7201,7 +7201,7 @@
       },
       {
         "id": "crib",
-        "clue": "Baby bed",
+        "clue": "Barred baby bed",
         "dica": "A small bed with high sides for a baby.",
         "answer": "CRIB",
         "direction": "horizontal",
@@ -7381,7 +7381,7 @@
       },
       {
         "id": "crow",
-        "clue": "Black bird",
+        "clue": "Cawing bird",
         "dica": "A big black bird that caws loudly.",
         "answer": "CROW",
         "direction": "vertical",
@@ -7565,7 +7565,7 @@
       },
       {
         "id": "art",
-        "clue": "Drawing class",
+        "clue": "Paint and sculpt",
         "dica": "The class where you paint, draw and create.",
         "answer": "ART",
         "direction": "horizontal",
@@ -7747,7 +7747,7 @@
       },
       {
         "id": "elm",
-        "clue": "Shade tree",
+        "clue": "Dutch ___ disease",
         "dica": "A tall tree with toothed leaves, common on old streets.",
         "answer": "ELM",
         "direction": "horizontal",
@@ -8757,7 +8757,7 @@
       },
       {
         "id": "rare",
-        "clue": "Uncommon",
+        "clue": "Hard to find",
         "dica": "Not often found or seen",
         "answer": "RARE",
         "direction": "vertical",
@@ -9221,7 +9221,7 @@
       },
       {
         "id": "garden",
-        "clue": "Flower bed",
+        "clue": "Plot for plants",
         "dica": "A plot by the house where plants and flowers grow.",
         "answer": "GARDEN",
         "direction": "vertical",
@@ -10077,7 +10077,7 @@
       },
       {
         "id": "art",
-        "clue": "Drawing class",
+        "clue": "Paint and sculpt",
         "dica": "The class where you paint, draw and create.",
         "answer": "ART",
         "direction": "horizontal",
@@ -10487,7 +10487,7 @@
       },
       {
         "id": "album",
-        "clue": "Record",
+        "clue": "Photo book",
         "dica": "A collection of songs or photos",
         "answer": "ALBUM",
         "direction": "vertical",
@@ -10499,7 +10499,7 @@
       },
       {
         "id": "flu",
-        "clue": "Winter illness",
+        "clue": "Fever and aches",
         "dica": "A common illness with fever, aches and a cough.",
         "answer": "FLU",
         "direction": "vertical",
@@ -10599,7 +10599,7 @@
       },
       {
         "id": "art",
-        "clue": "Drawing class",
+        "clue": "Paint and sculpt",
         "dica": "The class where you paint, draw and create.",
         "answer": "ART",
         "direction": "horizontal",
@@ -10623,7 +10623,7 @@
       },
       {
         "id": "sing",
-        "clue": "Carol",
+        "clue": "Carry a tune",
         "dica": "Make music with your voice",
         "answer": "SING",
         "direction": "horizontal",
@@ -10659,7 +10659,7 @@
       },
       {
         "id": "between",
-        "clue": "In the middle",
+        "clue": "Amid two",
         "dica": "Placed among two things",
         "answer": "BETWEEN",
         "direction": "horizontal",
@@ -11267,7 +11267,7 @@
       },
       {
         "id": "flu",
-        "clue": "Winter illness",
+        "clue": "Fever and aches",
         "dica": "A common illness with fever, aches and a cough.",
         "answer": "FLU",
         "direction": "vertical",
@@ -12769,7 +12769,7 @@
       },
       {
         "id": "art",
-        "clue": "Drawing class",
+        "clue": "Paint and sculpt",
         "dica": "The class where you paint, draw and create.",
         "answer": "ART",
         "direction": "horizontal",
@@ -13721,7 +13721,7 @@
     [
       {
         "id": "paprika",
-        "clue": "Red spice",
+        "clue": "Mild red spice",
         "dica": "A red powder made from dried sweet peppers.",
         "answer": "PAPRIKA",
         "direction": "horizontal",
@@ -13889,7 +13889,7 @@
       },
       {
         "id": "it",
-        "clue": "Tag chaser",
+        "clue": "That thing",
         "dica": "Pronoun for a thing; also the chaser in tag",
         "answer": "IT",
         "direction": "vertical",
@@ -14059,7 +14059,7 @@
       },
       {
         "id": "deer",
-        "clue": "Forest grazer",
+        "clue": "Bambi, e.g.",
         "dica": "A graceful forest animal; males grow antlers.",
         "answer": "DEER",
         "direction": "horizontal",

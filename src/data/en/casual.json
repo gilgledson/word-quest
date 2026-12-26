@@ -92,7 +92,7 @@
             },
             {
               "id": "lark",
-              "clue": "Songbird",
+              "clue": "Up with the ___",
               "answer": "LARK",
               "direction": "vertical",
               "startRow": 5,
@@ -168,7 +168,7 @@
           "words": [
             {
               "id": "crocodile",
-              "clue": "Toothy reptile",
+              "clue": "Nile reptile",
               "answer": "CROCODILE",
               "direction": "vertical",
               "startRow": 1,
@@ -290,7 +290,7 @@
             },
             {
               "id": "lark",
-              "clue": "Songbird",
+              "clue": "Up with the ___",
               "answer": "LARK",
               "direction": "horizontal",
               "startRow": 8,
@@ -333,7 +333,7 @@
             },
             {
               "id": "shark",
-              "clue": "Toothy predator",
+              "clue": "Great white",
               "answer": "SHARK",
               "direction": "vertical",
               "startRow": 5,
@@ -399,7 +399,7 @@
             },
             {
               "id": "clam",
-              "clue": "Shelled mollusk",
+              "clue": "Chowder shellfish",
               "answer": "CLAM",
               "direction": "vertical",
               "startRow": 1,
@@ -410,7 +410,7 @@
             },
             {
               "id": "crow",
-              "clue": "Black bird",
+              "clue": "Cawing bird",
               "answer": "CROW",
               "direction": "horizontal",
               "startRow": 0,
@@ -519,7 +519,7 @@
             },
             {
               "id": "bison",
-              "clue": "Prairie beast",
+              "clue": "Prairie buffalo",
               "answer": "BISON",
               "direction": "vertical",
               "startRow": 5,
@@ -694,7 +694,7 @@
             },
             {
               "id": "cod",
-              "clue": "Cold sea fish",
+              "clue": "Fish and chips",
               "answer": "COD",
               "direction": "horizontal",
               "startRow": 7,
@@ -748,7 +748,7 @@
             },
             {
               "id": "crow",
-              "clue": "Black bird",
+              "clue": "Cawing bird",
               "answer": "CROW",
               "direction": "vertical",
               "startRow": 4,
@@ -781,7 +781,7 @@
             },
             {
               "id": "bear",
-              "clue": "Big furry beast",
+              "clue": "Grizzly",
               "answer": "BEAR",
               "direction": "vertical",
               "startRow": 2,
@@ -814,7 +814,7 @@
             },
             {
               "id": "eagle",
-              "clue": "Soaring hunter",
+              "clue": "Bald bird",
               "answer": "EAGLE",
               "direction": "horizontal",
               "startRow": 9,
@@ -868,7 +868,7 @@
           "words": [
             {
               "id": "hawk",
-              "clue": "Bird of prey",
+              "clue": "Keen-eyed bird",
               "answer": "HAWK",
               "direction": "vertical",
               "startRow": 2,
@@ -944,7 +944,7 @@
           "words": [
             {
               "id": "shark",
-              "clue": "Toothy predator",
+              "clue": "Great white",
               "answer": "SHARK",
               "direction": "vertical",
               "startRow": 1,
@@ -1020,7 +1020,7 @@
           "words": [
             {
               "id": "hawk",
-              "clue": "Bird of prey",
+              "clue": "Keen-eyed bird",
               "answer": "HAWK",
               "direction": "vertical",
               "startRow": 2,
@@ -1118,7 +1118,7 @@
             },
             {
               "id": "hawk",
-              "clue": "Bird of prey",
+              "clue": "Keen-eyed bird",
               "answer": "HAWK",
               "direction": "horizontal",
               "startRow": 2,
@@ -1194,7 +1194,7 @@
             },
             {
               "id": "colt",
-              "clue": "Boy horse",
+              "clue": "Male foal",
               "answer": "COLT",
               "direction": "horizontal",
               "startRow": 4,
@@ -1324,7 +1324,7 @@
           "words": [
             {
               "id": "otter",
-              "clue": "Floats on its back",
+              "clue": "Playful swimmer",
               "answer": "OTTER",
               "direction": "vertical",
               "startRow": 1,
@@ -1487,7 +1487,7 @@
             },
             {
               "id": "carp",
-              "clue": "Pond fish",
+              "clue": "Koi, e.g.",
               "answer": "CARP",
               "direction": "horizontal",
               "startRow": 2,
@@ -1542,7 +1542,7 @@
             },
             {
               "id": "tuna",
-              "clue": "Big sea fish",
+              "clue": "Sushi fish",
               "answer": "TUNA",
               "direction": "horizontal",
               "startRow": 6,
@@ -1586,7 +1586,7 @@
             },
             {
               "id": "eagle",
-              "clue": "Soaring hunter",
+              "clue": "Bald bird",
               "answer": "EAGLE",
               "direction": "vertical",
               "startRow": 1,
@@ -1760,7 +1760,7 @@
             },
             {
               "id": "cod",
-              "clue": "Cold sea fish",
+              "clue": "Fish and chips",
               "answer": "COD",
               "direction": "vertical",
               "startRow": 2,
@@ -1901,7 +1901,7 @@
             },
             {
               "id": "eagle",
-              "clue": "Soaring hunter",
+              "clue": "Bald bird",
               "answer": "EAGLE",
               "direction": "vertical",
               "startRow": 2,
@@ -1955,7 +1955,7 @@
             },
             {
               "id": "colt",
-              "clue": "Boy horse",
+              "clue": "Male foal",
               "answer": "COLT",
               "direction": "vertical",
               "startRow": 2,
@@ -1977,7 +1977,7 @@
             },
             {
               "id": "bear",
-              "clue": "Big furry beast",
+              "clue": "Grizzly",
               "answer": "BEAR",
               "direction": "vertical",
               "startRow": 2,
@@ -1999,7 +1999,7 @@
             },
             {
               "id": "otter",
-              "clue": "Floats on its back",
+              "clue": "Playful swimmer",
               "answer": "OTTER",
               "direction": "horizontal",
               "startRow": 5,
@@ -2031,7 +2031,7 @@
           "words": [
             {
               "id": "otter",
-              "clue": "Floats on its back",
+              "clue": "Playful swimmer",
               "answer": "OTTER",
               "direction": "vertical",
               "startRow": 1,
@@ -2042,7 +2042,7 @@
             },
             {
               "id": "colt",
-              "clue": "Boy horse",
+              "clue": "Male foal",
               "answer": "COLT",
               "direction": "horizontal",
               "startRow": 0,
@@ -2097,7 +2097,7 @@
             },
             {
               "id": "deer",
-              "clue": "Forest grazer",
+              "clue": "Bambi, e.g.",
               "answer": "DEER",
               "direction": "horizontal",
               "startRow": 6,
@@ -2140,7 +2140,7 @@
             },
             {
               "id": "hawk",
-              "clue": "Bird of prey",
+              "clue": "Keen-eyed bird",
               "answer": "HAWK",
               "direction": "vertical",
               "startRow": 1,
@@ -2216,7 +2216,7 @@
             },
             {
               "id": "deer",
-              "clue": "Forest grazer",
+              "clue": "Bambi, e.g.",
               "answer": "DEER",
               "direction": "vertical",
               "startRow": 3,
@@ -2238,7 +2238,7 @@
             },
             {
               "id": "crow",
-              "clue": "Black bird",
+              "clue": "Cawing bird",
               "answer": "CROW",
               "direction": "horizontal",
               "startRow": 0,
@@ -2260,7 +2260,7 @@
             },
             {
               "id": "eagle",
-              "clue": "Soaring hunter",
+              "clue": "Bald bird",
               "answer": "EAGLE",
               "direction": "vertical",
               "startRow": 2,
@@ -2412,7 +2412,7 @@
             },
             {
               "id": "lark",
-              "clue": "Songbird",
+              "clue": "Up with the ___",
               "answer": "LARK",
               "direction": "vertical",
               "startRow": 1,
@@ -2457,7 +2457,7 @@
             },
             {
               "id": "deer",
-              "clue": "Forest grazer",
+              "clue": "Bambi, e.g.",
               "answer": "DEER",
               "direction": "vertical",
               "startRow": 3,
@@ -2489,7 +2489,7 @@
           "words": [
             {
               "id": "bear",
-              "clue": "Big furry beast",
+              "clue": "Grizzly",
               "answer": "BEAR",
               "direction": "vertical",
               "startRow": 3,
@@ -2609,7 +2609,7 @@
             },
             {
               "id": "lark",
-              "clue": "Songbird",
+              "clue": "Up with the ___",
               "answer": "LARK",
               "direction": "vertical",
               "startRow": 3,
@@ -2718,7 +2718,7 @@
             },
             {
               "id": "raven",
-              "clue": "Big black bird",
+              "clue": "Poe's bird",
               "answer": "RAVEN",
               "direction": "horizontal",
               "startRow": 0,
@@ -2772,7 +2772,7 @@
             },
             {
               "id": "crow",
-              "clue": "Black bird",
+              "clue": "Cawing bird",
               "answer": "CROW",
               "direction": "horizontal",
               "startRow": 2,
@@ -2794,7 +2794,7 @@
             },
             {
               "id": "bear",
-              "clue": "Big furry beast",
+              "clue": "Grizzly",
               "answer": "BEAR",
               "direction": "horizontal",
               "startRow": 6,
@@ -3351,7 +3351,7 @@
             },
             {
               "id": "eagle",
-              "clue": "Soaring hunter",
+              "clue": "Bald bird",
               "answer": "EAGLE",
               "direction": "vertical",
               "startRow": 3,
@@ -3417,7 +3417,7 @@
             },
             {
               "id": "lark",
-              "clue": "Songbird",
+              "clue": "Up with the ___",
               "answer": "LARK",
               "direction": "vertical",
               "startRow": 4,
@@ -3471,7 +3471,7 @@
             },
             {
               "id": "lark",
-              "clue": "Songbird",
+              "clue": "Up with the ___",
               "answer": "LARK",
               "direction": "horizontal",
               "startRow": 2,
@@ -3690,7 +3690,7 @@
             },
             {
               "id": "carp",
-              "clue": "Pond fish",
+              "clue": "Koi, e.g.",
               "answer": "CARP",
               "direction": "horizontal",
               "startRow": 0,
@@ -3723,7 +3723,7 @@
             },
             {
               "id": "colt",
-              "clue": "Boy horse",
+              "clue": "Male foal",
               "answer": "COLT",
               "direction": "horizontal",
               "startRow": 6,
@@ -4330,7 +4330,7 @@
             },
             {
               "id": "plum",
-              "clue": "Stone fruit",
+              "clue": "Prune, once",
               "answer": "PLUM",
               "direction": "vertical",
               "startRow": 2,
@@ -4461,7 +4461,7 @@
             },
             {
               "id": "pear",
-              "clue": "Autumn fruit",
+              "clue": "Partridge tree",
               "answer": "PEAR",
               "direction": "vertical",
               "startRow": 3,
@@ -4657,7 +4657,7 @@
             },
             {
               "id": "plum",
-              "clue": "Stone fruit",
+              "clue": "Prune, once",
               "answer": "PLUM",
               "direction": "horizontal",
               "startRow": 2,
@@ -4733,7 +4733,7 @@
             },
             {
               "id": "pear",
-              "clue": "Autumn fruit",
+              "clue": "Partridge tree",
               "answer": "PEAR",
               "direction": "horizontal",
               "startRow": 3,
@@ -4885,7 +4885,7 @@
             },
             {
               "id": "melon",
-              "clue": "Big juicy fruit",
+              "clue": "Honeydew, e.g.",
               "answer": "MELON",
               "direction": "vertical",
               "startRow": 1,
@@ -4896,7 +4896,7 @@
             },
             {
               "id": "mango",
-              "clue": "Tropical fruit",
+              "clue": "India's fruit",
               "answer": "MANGO",
               "direction": "horizontal",
               "startRow": 4,
@@ -4961,7 +4961,7 @@
             },
             {
               "id": "leek",
-              "clue": "Onion cousin",
+              "clue": "Potato ___ soup",
               "answer": "LEEK",
               "direction": "horizontal",
               "startRow": 3,
@@ -5244,7 +5244,7 @@
             },
             {
               "id": "pear",
-              "clue": "Autumn fruit",
+              "clue": "Partridge tree",
               "answer": "PEAR",
               "direction": "horizontal",
               "startRow": 5,
@@ -5450,7 +5450,7 @@
             },
             {
               "id": "melon",
-              "clue": "Big juicy fruit",
+              "clue": "Honeydew, e.g.",
               "answer": "MELON",
               "direction": "vertical",
               "startRow": 2,
@@ -5787,7 +5787,7 @@
             },
             {
               "id": "pear",
-              "clue": "Autumn fruit",
+              "clue": "Partridge tree",
               "answer": "PEAR",
               "direction": "horizontal",
               "startRow": 3,
@@ -5939,7 +5939,7 @@
             },
             {
               "id": "plum",
-              "clue": "Stone fruit",
+              "clue": "Prune, once",
               "answer": "PLUM",
               "direction": "vertical",
               "startRow": 1,
@@ -6080,7 +6080,7 @@
           "words": [
             {
               "id": "cheesy",
-              "clue": "Full of cheddar",
+              "clue": "Corny",
               "answer": "CHEESY",
               "direction": "vertical",
               "startRow": 1,
@@ -6320,7 +6320,7 @@
             },
             {
               "id": "leek",
-              "clue": "Onion cousin",
+              "clue": "Potato ___ soup",
               "answer": "LEEK",
               "direction": "vertical",
               "startRow": 3,
@@ -6439,7 +6439,7 @@
           "words": [
             {
               "id": "cheesy",
-              "clue": "Full of cheddar",
+              "clue": "Corny",
               "answer": "CHEESY",
               "direction": "vertical",
               "startRow": 1,
@@ -6472,7 +6472,7 @@
             },
             {
               "id": "leek",
-              "clue": "Onion cousin",
+              "clue": "Potato ___ soup",
               "answer": "LEEK",
               "direction": "vertical",
               "startRow": 3,
@@ -6635,7 +6635,7 @@
           "words": [
             {
               "id": "fudge",
-              "clue": "Chocolate square",
+              "clue": "Soft chocolate",
               "answer": "FUDGE",
               "direction": "vertical",
               "startRow": 1,
@@ -6646,7 +6646,7 @@
             },
             {
               "id": "leek",
-              "clue": "Onion cousin",
+              "clue": "Potato ___ soup",
               "answer": "LEEK",
               "direction": "horizontal",
               "startRow": 0,
@@ -7017,7 +7017,7 @@
             },
             {
               "id": "fudge",
-              "clue": "Chocolate square",
+              "clue": "Soft chocolate",
               "answer": "FUDGE",
               "direction": "vertical",
               "startRow": 3,
@@ -7104,7 +7104,7 @@
             },
             {
               "id": "leek",
-              "clue": "Onion cousin",
+              "clue": "Potato ___ soup",
               "answer": "LEEK",
               "direction": "horizontal",
               "startRow": 2,
@@ -7267,7 +7267,7 @@
           "words": [
             {
               "id": "paprika",
-              "clue": "Red spice",
+              "clue": "Mild red spice",
               "answer": "PAPRIKA",
               "direction": "vertical",
               "startRow": 1,
@@ -7765,7 +7765,7 @@
           "words": [
             {
               "id": "daffodil",
-              "clue": "Yellow bloom",
+              "clue": "Trumpet flower",
               "answer": "DAFFODIL",
               "direction": "vertical",
               "startRow": 1,
@@ -7940,7 +7940,7 @@
             },
             {
               "id": "leaf",
-              "clue": "Green blade",
+              "clue": "Falls in autumn",
               "answer": "LEAF",
               "direction": "horizontal",
               "startRow": 1,
@@ -8474,7 +8474,7 @@
             },
             {
               "id": "fir",
-              "clue": "Christmas tree",
+              "clue": "Douglas ___",
               "answer": "FIR",
               "direction": "horizontal",
               "startRow": 5,
@@ -8626,7 +8626,7 @@
             },
             {
               "id": "fir",
-              "clue": "Christmas tree",
+              "clue": "Douglas ___",
               "answer": "FIR",
               "direction": "vertical",
               "startRow": 3,
@@ -8658,7 +8658,7 @@
             },
             {
               "id": "leaf",
-              "clue": "Green blade",
+              "clue": "Falls in autumn",
               "answer": "LEAF",
               "direction": "vertical",
               "startRow": 2,
@@ -9049,7 +9049,7 @@
           "words": [
             {
               "id": "bamboo",
-              "clue": "Tall grass",
+              "clue": "Panda food",
               "answer": "BAMBOO",
               "direction": "vertical",
               "startRow": 1,
@@ -9060,7 +9060,7 @@
             },
             {
               "id": "fern",
-              "clue": "Leafy plant",
+              "clue": "Has fronds",
               "answer": "FERN",
               "direction": "horizontal",
               "startRow": 0,
@@ -9299,7 +9299,7 @@
             },
             {
               "id": "leaf",
-              "clue": "Green blade",
+              "clue": "Falls in autumn",
               "answer": "LEAF",
               "direction": "horizontal",
               "startRow": 2,
@@ -9397,7 +9397,7 @@
             },
             {
               "id": "fern",
-              "clue": "Leafy plant",
+              "clue": "Has fronds",
               "answer": "FERN",
               "direction": "vertical",
               "startRow": 1,
@@ -9506,7 +9506,7 @@
             },
             {
               "id": "leaf",
-              "clue": "Green blade",
+              "clue": "Falls in autumn",
               "answer": "LEAF",
               "direction": "vertical",
               "startRow": 1,
@@ -9560,7 +9560,7 @@
             },
             {
               "id": "fern",
-              "clue": "Leafy plant",
+              "clue": "Has fronds",
               "answer": "FERN",
               "direction": "vertical",
               "startRow": 3,
@@ -9658,7 +9658,7 @@
             },
             {
               "id": "daisy",
-              "clue": "White petals",
+              "clue": "Loves me not",
               "answer": "DAISY",
               "direction": "horizontal",
               "startRow": 6,
@@ -9691,7 +9691,7 @@
             },
             {
               "id": "elm",
-              "clue": "Shade tree",
+              "clue": "Dutch ___ disease",
               "answer": "ELM",
               "direction": "vertical",
               "startRow": 2,
@@ -9843,7 +9843,7 @@
             },
             {
               "id": "fern",
-              "clue": "Leafy plant",
+              "clue": "Has fronds",
               "answer": "FERN",
               "direction": "horizontal",
               "startRow": 4,
@@ -9865,7 +9865,7 @@
             },
             {
               "id": "fir",
-              "clue": "Christmas tree",
+              "clue": "Douglas ___",
               "answer": "FIR",
               "direction": "vertical",
               "startRow": 4,
@@ -9973,7 +9973,7 @@
             },
             {
               "id": "daisy",
-              "clue": "White petals",
+              "clue": "Loves me not",
               "answer": "DAISY",
               "direction": "horizontal",
               "startRow": 0,
@@ -10321,7 +10321,7 @@
           "words": [
             {
               "id": "daisy",
-              "clue": "White petals",
+              "clue": "Loves me not",
               "answer": "DAISY",
               "direction": "horizontal",
               "startRow": 2,
@@ -10343,7 +10343,7 @@
             },
             {
               "id": "leaf",
-              "clue": "Green blade",
+              "clue": "Falls in autumn",
               "answer": "LEAF",
               "direction": "horizontal",
               "startRow": 4,
@@ -10605,7 +10605,7 @@
             },
             {
               "id": "fir",
-              "clue": "Christmas tree",
+              "clue": "Douglas ___",
               "answer": "FIR",
               "direction": "horizontal",
               "startRow": 2,
@@ -10725,7 +10725,7 @@
             },
             {
               "id": "elm",
-              "clue": "Shade tree",
+              "clue": "Dutch ___ disease",
               "answer": "ELM",
               "direction": "vertical",
               "startRow": 5,
@@ -10856,7 +10856,7 @@
             },
             {
               "id": "elm",
-              "clue": "Shade tree",
+              "clue": "Dutch ___ disease",
               "answer": "ELM",
               "direction": "vertical",
               "startRow": 2,
@@ -11168,7 +11168,7 @@
             },
             {
               "id": "armchair",
-              "clue": "Comfy seat",
+              "clue": "Chair with arms",
               "answer": "ARMCHAIR",
               "direction": "vertical",
               "startRow": 2,
@@ -11528,7 +11528,7 @@
             },
             {
               "id": "garden",
-              "clue": "Flower bed",
+              "clue": "Plot for plants",
               "answer": "GARDEN",
               "direction": "horizontal",
               "startRow": 4,
@@ -13283,7 +13283,7 @@
             },
             {
               "id": "garden",
-              "clue": "Flower bed",
+              "clue": "Plot for plants",
               "answer": "GARDEN",
               "direction": "vertical",
               "startRow": 1,
@@ -13315,7 +13315,7 @@
           "words": [
             {
               "id": "garden",
-              "clue": "Flower bed",
+              "clue": "Plot for plants",
               "answer": "GARDEN",
               "direction": "vertical",
               "startRow": 1,
@@ -14251,7 +14251,7 @@
           "words": [
             {
               "id": "bedroom",
-              "clue": "Place to sleep",
+              "clue": "Room with a bed",
               "answer": "BEDROOM",
               "direction": "horizontal",
               "startRow": 6,
@@ -15088,7 +15088,7 @@
             },
             {
               "id": "event",
-              "clue": "Race at the Games",
+              "clue": "Planned occasion",
               "answer": "EVENT",
               "direction": "vertical",
               "startRow": 2,
@@ -15319,7 +15319,7 @@
             },
             {
               "id": "event",
-              "clue": "Race at the Games",
+              "clue": "Planned occasion",
               "answer": "EVENT",
               "direction": "horizontal",
               "startRow": 5,
@@ -15766,7 +15766,7 @@
             },
             {
               "id": "belt",
-              "clue": "Karate rank",
+              "clue": "Holds up pants",
               "answer": "BELT",
               "direction": "horizontal",
               "startRow": 0,
@@ -16257,7 +16257,7 @@
             },
             {
               "id": "belt",
-              "clue": "Karate rank",
+              "clue": "Holds up pants",
               "answer": "BELT",
               "direction": "vertical",
               "startRow": 3,
@@ -16564,7 +16564,7 @@
             },
             {
               "id": "event",
-              "clue": "Race at the Games",
+              "clue": "Planned occasion",
               "answer": "EVENT",
               "direction": "horizontal",
               "startRow": 6,
@@ -16575,7 +16575,7 @@
             },
             {
               "id": "belt",
-              "clue": "Karate rank",
+              "clue": "Holds up pants",
               "answer": "BELT",
               "direction": "vertical",
               "startRow": 3,
@@ -16761,7 +16761,7 @@
             },
             {
               "id": "belt",
-              "clue": "Karate rank",
+              "clue": "Holds up pants",
               "answer": "BELT",
               "direction": "horizontal",
               "startRow": 6,
@@ -16860,7 +16860,7 @@
             },
             {
               "id": "yoga",
-              "clue": "Calm poses",
+              "clue": "Stretch poses",
               "answer": "YOGA",
               "direction": "horizontal",
               "startRow": 4,
@@ -17592,7 +17592,7 @@
             },
             {
               "id": "yoga",
-              "clue": "Calm poses",
+              "clue": "Stretch poses",
               "answer": "YOGA",
               "direction": "vertical",
               "startRow": 3,
@@ -17637,7 +17637,7 @@
             },
             {
               "id": "karate",
-              "clue": "Japanese sport",
+              "clue": "Kicks and chops",
               "answer": "KARATE",
               "direction": "horizontal",
               "startRow": 4,
@@ -17736,7 +17736,7 @@
             },
             {
               "id": "yoga",
-              "clue": "Calm poses",
+              "clue": "Stretch poses",
               "answer": "YOGA",
               "direction": "vertical",
               "startRow": 4,
@@ -17921,7 +17921,7 @@
             },
             {
               "id": "event",
-              "clue": "Race at the Games",
+              "clue": "Planned occasion",
               "answer": "EVENT",
               "direction": "vertical",
               "startRow": 1,
@@ -17965,7 +17965,7 @@
             },
             {
               "id": "belt",
-              "clue": "Karate rank",
+              "clue": "Holds up pants",
               "answer": "BELT",
               "direction": "horizontal",
               "startRow": 5,
@@ -18213,7 +18213,7 @@
             },
             {
               "id": "fire",
-              "clue": "End a job",
+              "clue": "Flames",
               "answer": "FIRE",
               "direction": "vertical",
               "startRow": 1,
@@ -18707,7 +18707,7 @@
             },
             {
               "id": "fire",
-              "clue": "End a job",
+              "clue": "Flames",
               "answer": "FIRE",
               "direction": "horizontal",
               "startRow": 0,
@@ -19175,7 +19175,7 @@
             },
             {
               "id": "fire",
-              "clue": "End a job",
+              "clue": "Flames",
               "answer": "FIRE",
               "direction": "vertical",
               "startRow": 1,
@@ -19555,7 +19555,7 @@
             },
             {
               "id": "needle",
-              "clue": "Sewing pin",
+              "clue": "Sews with thread",
               "answer": "NEEDLE",
               "direction": "vertical",
               "startRow": 1,
@@ -19718,7 +19718,7 @@
             },
             {
               "id": "fire",
-              "clue": "End a job",
+              "clue": "Flames",
               "answer": "FIRE",
               "direction": "vertical",
               "startRow": 3,
@@ -19794,7 +19794,7 @@
             },
             {
               "id": "needle",
-              "clue": "Sewing pin",
+              "clue": "Sews with thread",
               "answer": "NEEDLE",
               "direction": "vertical",
               "startRow": 1,
@@ -20479,7 +20479,7 @@
           "words": [
             {
               "id": "fisher",
-              "clue": "Net and boat job",
+              "clue": "Catches fish",
               "answer": "FISHER",
               "direction": "vertical",
               "startRow": 1,
@@ -20523,7 +20523,7 @@
             },
             {
               "id": "fire",
-              "clue": "End a job",
+              "clue": "Flames",
               "answer": "FIRE",
               "direction": "vertical",
               "startRow": 1,
@@ -20838,7 +20838,7 @@
             },
             {
               "id": "chore",
-              "clue": "Routine job",
+              "clue": "Household task",
               "answer": "CHORE",
               "direction": "horizontal",
               "startRow": 4,
@@ -20914,7 +20914,7 @@
           "words": [
             {
               "id": "needle",
-              "clue": "Sewing pin",
+              "clue": "Sews with thread",
               "answer": "NEEDLE",
               "direction": "horizontal",
               "startRow": 2,
@@ -21341,7 +21341,7 @@
             },
             {
               "id": "chore",
-              "clue": "Routine job",
+              "clue": "Household task",
               "answer": "CHORE",
               "direction": "horizontal",
               "startRow": 0,
@@ -22181,7 +22181,7 @@
             },
             {
               "id": "body",
-              "clue": "Whole you",
+              "clue": "Head to toe",
               "answer": "BODY",
               "direction": "vertical",
               "startRow": 6,
@@ -23095,7 +23095,7 @@
             },
             {
               "id": "body",
-              "clue": "Whole you",
+              "clue": "Head to toe",
               "answer": "BODY",
               "direction": "vertical",
               "startRow": 1,
@@ -23334,7 +23334,7 @@
             },
             {
               "id": "heart",
-              "clue": "Symbol of love",
+              "clue": "Pumps blood",
               "answer": "HEART",
               "direction": "horizontal",
               "startRow": 2,
@@ -23910,7 +23910,7 @@
             },
             {
               "id": "body",
-              "clue": "Whole you",
+              "clue": "Head to toe",
               "answer": "BODY",
               "direction": "vertical",
               "startRow": 3,
@@ -24422,7 +24422,7 @@
           "words": [
             {
               "id": "hiccup",
-              "clue": "Cured by a scare",
+              "clue": "Hic!",
               "answer": "HICCUP",
               "direction": "vertical",
               "startRow": 2,
@@ -24553,7 +24553,7 @@
             },
             {
               "id": "dream",
-              "clue": "Night movie",
+              "clue": "Seen asleep",
               "answer": "DREAM",
               "direction": "horizontal",
               "startRow": 0,
@@ -24575,7 +24575,7 @@
             },
             {
               "id": "eyeball",
-              "clue": "Seeing sphere",
+              "clue": "Seeing orb",
               "answer": "EYEBALL",
               "direction": "horizontal",
               "startRow": 2,
@@ -25285,7 +25285,7 @@
             },
             {
               "id": "body",
-              "clue": "Whole you",
+              "clue": "Head to toe",
               "answer": "BODY",
               "direction": "vertical",
               "startRow": 2,
@@ -25565,7 +25565,7 @@
             },
             {
               "id": "art",
-              "clue": "Drawing class",
+              "clue": "Paint and sculpt",
               "answer": "ART",
               "direction": "vertical",
               "startRow": 7,
@@ -25849,7 +25849,7 @@
             },
             {
               "id": "ink",
-              "clue": "Pen fluid",
+              "clue": "Pen liquid",
               "answer": "INK",
               "direction": "vertical",
               "startRow": 7,
@@ -26404,7 +26404,7 @@
             },
             {
               "id": "art",
-              "clue": "Drawing class",
+              "clue": "Paint and sculpt",
               "answer": "ART",
               "direction": "horizontal",
               "startRow": 0,
@@ -26469,7 +26469,7 @@
           "words": [
             {
               "id": "room",
-              "clue": "Class space",
+              "clue": "Kitchen, e.g.",
               "answer": "ROOM",
               "direction": "vertical",
               "startRow": 2,
@@ -27208,7 +27208,7 @@
             },
             {
               "id": "milk",
-              "clue": "Lunch drink",
+              "clue": "From a cow",
               "answer": "MILK",
               "direction": "vertical",
               "startRow": 1,
@@ -27675,7 +27675,7 @@
             },
             {
               "id": "pawn",
-              "clue": "Chess piece",
+              "clue": "Weakest in chess",
               "answer": "PAWN",
               "direction": "horizontal",
               "startRow": 0,
@@ -27936,7 +27936,7 @@
             },
             {
               "id": "dough",
-              "clue": "Squishy play mix",
+              "clue": "Raw bread",
               "answer": "DOUGH",
               "direction": "horizontal",
               "startRow": 2,
@@ -28045,7 +28045,7 @@
             },
             {
               "id": "pawn",
-              "clue": "Chess piece",
+              "clue": "Weakest in chess",
               "answer": "PAWN",
               "direction": "vertical",
               "startRow": 3,
@@ -28295,7 +28295,7 @@
             },
             {
               "id": "art",
-              "clue": "Drawing class",
+              "clue": "Paint and sculpt",
               "answer": "ART",
               "direction": "vertical",
               "startRow": 1,
@@ -28797,7 +28797,7 @@
             },
             {
               "id": "ink",
-              "clue": "Pen fluid",
+              "clue": "Pen liquid",
               "answer": "INK",
               "direction": "horizontal",
               "startRow": 0,
