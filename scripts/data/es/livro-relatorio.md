@@ -2,8 +2,8 @@
 
 Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no catálogo 30%, complexidade 20%, comprimento 10%), não medição de frequência.
 
-- Palavras no livro: **1163** (elegíveis: 1064; sem classificação: 0)
-- Adicionadas desde a última geração: 9; removidas: 0; mudanças de coleção/raridade: 0
+- Palavras no livro: **1163** (elegíveis: 1063; sem classificação: 0)
+- Adicionadas desde a última geração: 0; removidas: 0; mudanças de coleção/raridade: 0
 
 ## Por coleção
 
@@ -38,8 +38,8 @@ Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no ca
 
 | Raridade | Mundo 1 | Mundos 1–2 | Mundos 1–3 | Aventura (L/V) | Só Torre |
 |---|---:|---:|---:|---:|---:|
-| comum | 68 | 116 | 163 | 365 | 92 |
-| incomum | 8 | 43 | 81 | 263 | 122 |
+| comum | 68 | 116 | 163 | 364 | 93 |
+| incomum | 8 | 43 | 81 | 262 | 123 |
 | rara | 5 | 20 | 33 | 138 | 52 |
 | epica | 0 | 1 | 1 | 65 | 17 |
 | lendaria | 0 | 1 | 1 | 40 | 9 |
