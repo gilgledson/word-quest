@@ -88,6 +88,14 @@ type Geo = {
 const PAD = 6;
 /** Sem balão de texto, o "Pular" aparece depois disso (ou da primeira letra). */
 export const SKIP_DELAY_MS = 8000;
+/** Ritmo do arraste da 1ª letra: a mão entra, aperta, leva até a casa e some. */
+const DRAG_TIMING = {
+  duration: 2.1,
+  times: [0, 0.2, 0.32, 0.78, 1],
+  ease: "easeInOut" as const,
+  repeat: Infinity,
+  repeatDelay: 0.4,
+};
 /** Mouse ou trackpad (computador): o texto diz "clique" e lembra que dá para digitar. */
 const finePointer = () =>
   typeof window !== "undefined" &&
@@ -222,14 +230,37 @@ export function TutorialCoach({
   const anchor = confirmStep ? geo?.confirm : geo?.bank;
   // A mão toca onde o texto manda tocar: a próxima letra do banco (a casa de destino fica só com o
   // anel) e, no fim, o ✓. Antes ela "arrastava" até a grade enquanto o texto dizia "Toque".
+  // Primeiro gesto da partida: a letra certa ganha um farol (anel grosso que cresce e brilha) e a
+  // mão escura chega na hora, desliza até ela e aperta, sem pausa longa. A mão branca sobre a peça
+  // creme quase sumia (Playgama, 25/12/2026: 47% começavam o tutorial e saíam sem pôr letra).
+  const firstGesture =
+    startOnLetters && !free && !confirmStep && !clueStep && guide.filled === 0;
   const tap = clueStep
     ? undefined
     : confirmStep
       ? geo?.confirm && center(geo.confirm)
       : handOnCell
         ? geo?.next && center(geo.next)
-        : geo?.tile && center(geo.tile);
+        : geo?.tile &&
+          (firstGesture
+            ? // Toca a parte de baixo da peça: o dedo não esconde a letra que o balão pede.
+              {
+                x: center(geo.tile).x,
+                y: geo.tile.top + (geo.tile.bottom - geo.tile.top) * 0.78,
+              }
+            : center(geo.tile));
   const showHand = !pressing && !!tap;
+  // No primeiro gesto a mão aperta a peça e arrasta até a casa (o dono pediu o caminho à vista;
+  // tocar também funciona, então o texto segue "Toque na letra").
+  const drag =
+    firstGesture && tap && geo?.tile && geo.next
+      ? {
+          from: center(geo.tile),
+          to: center(geo.next),
+          // A ponta do dedo fica no pé da peça (abaixo do centro): a letra segue à vista.
+          dy: (geo.tile.bottom - geo.tile.top) * 0.28,
+        }
+      : undefined;
   // A mãozinha some no gesto e volta depois de uma pausa (sem competir com o dedo).
   const [handKey, setHandKey] = useState(0);
   useEffect(() => {
@@ -304,37 +335,86 @@ export function TutorialCoach({
       )}
       {!confirmStep && geo?.tile && (
         <span
-          className={`coach-ring tile ${animated ? "pulse" : ""}`}
-          style={ringStyle(geo.tile)}
+          className={[
+            "coach-ring tile",
+            animated && "pulse",
+            firstGesture && "first",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          style={ringStyle(geo.tile, firstGesture ? 5 : 3)}
           aria-hidden="true"
+          data-testid={firstGesture ? "coach-first-tile" : undefined}
         />
       )}
-      {showHand && (
+      {showHand && drag && animated ? (
+        // Só a mão: entra de baixo, aperta a peça, arrasta até a casa e some ao chegar.
         <motion.span
           key={handKey}
-          className="coach-hand"
+          className="coach-drag"
+          data-testid="coach-drag"
           aria-hidden="true"
           initial={false}
           style={{ left: 0, top: 0 }}
           animate={{
-            x: tap!.x,
-            y: tap!.y,
-            scale: animated ? [1, 0.82, 1] : 1,
-            opacity: 1,
+            x: [
+              drag.from.x + 34,
+              drag.from.x,
+              drag.from.x,
+              drag.to.x,
+              drag.to.x,
+            ],
+            y: [
+              drag.from.y + 30,
+              drag.from.y,
+              drag.from.y,
+              drag.to.y,
+              drag.to.y,
+            ],
+            opacity: [0, 1, 1, 1, 0],
           }}
-          transition={
-            animated
-              ? {
-                  duration: 0.9,
-                  repeat: Infinity,
-                  repeatDelay: 1.4,
-                  delay: 0.6,
-                }
-              : { duration: 0 }
-          }
+          transition={DRAG_TIMING}
         >
-          <Pointer size={34} strokeWidth={2.2} />
+          <motion.span
+            className="coach-hand first"
+            data-testid="coach-hand"
+            initial={false}
+            style={{ left: 0, top: drag.dy }}
+            animate={{ scale: [1, 1, 0.8, 0.8, 1] }}
+            transition={DRAG_TIMING}
+          >
+            <Pointer size={42} strokeWidth={2.2} />
+          </motion.span>
         </motion.span>
+      ) : (
+        showHand && (
+          <motion.span
+            key={handKey}
+            className={`coach-hand${firstGesture ? " first" : ""}`}
+            data-testid="coach-hand"
+            aria-hidden="true"
+            initial={false}
+            style={{ left: 0, top: 0 }}
+            animate={{
+              x: tap!.x,
+              y: tap!.y,
+              scale: animated ? [1, 0.82, 1] : 1,
+              opacity: 1,
+            }}
+            transition={
+              animated
+                ? {
+                    duration: 0.9,
+                    repeat: Infinity,
+                    repeatDelay: 1.4,
+                    delay: 0.6,
+                  }
+                : { duration: 0 }
+            }
+          >
+            <Pointer size={firstGesture ? 42 : 34} strokeWidth={2.2} />
+          </motion.span>
+        )
       )}
       <div
         className={[
@@ -447,12 +527,12 @@ export function TutorialCoach({
     document.body,
   );
 }
-function ringStyle(b: Box) {
+function ringStyle(b: Box, gap = 3) {
   return {
-    left: b.left - 3,
-    top: b.top - 3,
-    width: b.right - b.left + 6,
-    height: b.bottom - b.top + 6,
+    left: b.left - gap,
+    top: b.top - gap,
+    width: b.right - b.left + gap * 2,
+    height: b.bottom - b.top + gap * 2,
   };
 }
 /**
