@@ -353,7 +353,7 @@
       },
       {
         "id": "otter",
-        "clue": "Floats on its back",
+        "clue": "Playful swimmer",
         "dica": "A furry river animal that loves to play.",
         "answer": "OTTER",
         "direction": "vertical",
@@ -471,7 +471,7 @@
       },
       {
         "id": "yoga",
-        "clue": "Calm poses",
+        "clue": "Stretch poses",
         "dica": "Exercise with slow poses and deep breathing.",
         "answer": "YOGA",
         "direction": "vertical",
@@ -483,7 +483,7 @@
       },
       {
         "id": "heart",
-        "clue": "Symbol of love",
+        "clue": "Pumps blood",
         "dica": "It beats inside your chest.",
         "answer": "HEART",
         "direction": "vertical",
@@ -873,7 +873,7 @@
       },
       {
         "id": "rare",
-        "clue": "Uncommon",
+        "clue": "Hard to find",
         "dica": "Not often found or seen",
         "answer": "RARE",
         "direction": "horizontal",
@@ -1525,7 +1525,7 @@
       },
       {
         "id": "karate",
-        "clue": "Japanese sport",
+        "clue": "Kicks and chops",
         "dica": "A martial sport from Japan where you earn colored belts",
         "answer": "KARATE",
         "direction": "horizontal",
@@ -1857,7 +1857,7 @@
       },
       {
         "id": "needle",
-        "clue": "Sewing pin",
+        "clue": "Sews with thread",
         "dica": "A thin pointed tool with an eye for thread.",
         "answer": "NEEDLE",
         "direction": "horizontal",
@@ -2167,7 +2167,7 @@
       },
       {
         "id": "report",
-        "clue": "Book review",
+        "clue": "Written account",
         "dica": "A written piece about what you learned.",
         "answer": "REPORT",
         "direction": "vertical",
@@ -2547,7 +2547,7 @@
       },
       {
         "id": "lark",
-        "clue": "Songbird",
+        "clue": "Up with the ___",
         "dica": "A small brown bird known for singing at dawn.",
         "answer": "LARK",
         "direction": "vertical",
@@ -2891,7 +2891,7 @@
       },
       {
         "id": "it",
-        "clue": "Tag chaser",
+        "clue": "That thing",
         "dica": "Pronoun for a thing; also the chaser in tag",
         "answer": "IT",
         "direction": "horizontal",
@@ -3331,7 +3331,7 @@
       },
       {
         "id": "advice",
-        "clue": "Tip",
+        "clue": "Wise words",
         "dica": "A helpful suggestion from someone wise",
         "answer": "ADVICE",
         "direction": "horizontal",
@@ -3641,7 +3641,7 @@
       },
       {
         "id": "art",
-        "clue": "Drawing class",
+        "clue": "Paint and sculpt",
         "dica": "The class where you paint, draw and create.",
         "answer": "ART",
         "direction": "vertical",
@@ -3665,7 +3665,7 @@
       },
       {
         "id": "elm",
-        "clue": "Shade tree",
+        "clue": "Dutch ___ disease",
         "dica": "A tall tree with toothed leaves, common on old streets.",
         "answer": "ELM",
         "direction": "vertical",
@@ -4165,7 +4165,7 @@
       },
       {
         "id": "award",
-        "clue": "Trophy",
+        "clue": "Medal or trophy",
         "dica": "A prize given for doing well",
         "answer": "AWARD",
         "direction": "vertical",
@@ -4343,7 +4343,7 @@
       },
       {
         "id": "alert",
-        "clue": "Wide awake",
+        "clue": "On the lookout",
         "dica": "Watchful and quick to notice",
         "answer": "ALERT",
         "direction": "horizontal",
@@ -4355,7 +4355,7 @@
       },
       {
         "id": "acrobat",
-        "clue": "Tumbler",
+        "clue": "Circus flipper",
         "dica": "Circus performer who flips",
         "answer": "ACROBAT",
         "direction": "vertical",
@@ -5129,7 +5129,7 @@
       },
       {
         "id": "hanger",
-        "clue": "Coat hook",
+        "clue": "Closet holder",
         "dica": "A shaped frame for hanging clothes in a closet.",
         "answer": "HANGER",
         "direction": "vertical",
@@ -5605,7 +5605,7 @@
       },
       {
         "id": "paprika",
-        "clue": "Red spice",
+        "clue": "Mild red spice",
         "dica": "A red powder made from dried sweet peppers.",
         "answer": "PAPRIKA",
         "direction": "vertical",
@@ -6521,7 +6521,7 @@
       },
       {
         "id": "bear",
-        "clue": "Big furry beast",
+        "clue": "Grizzly",
         "dica": "A large heavy animal that loves honey and sleeps all winter.",
         "answer": "BEAR",
         "direction": "horizontal",
@@ -6641,8 +6641,8 @@
       },
       {
         "id": "belt",
-        "clue": "Karate rank",
-        "dica": "A colored band that shows a martial artist's level.",
+        "clue": "Holds up pants",
+        "dica": "A strap worn around the waist to hold up pants.",
         "answer": "BELT",
         "direction": "vertical",
         "startRow": 4,
@@ -7259,7 +7259,7 @@
       },
       {
         "id": "did",
-        "clue": "Carried out",
+        "clue": "Past of do",
         "dica": "Past tense of do",
         "answer": "DID",
         "direction": "horizontal",
@@ -7295,7 +7295,7 @@
       },
       {
         "id": "pike",
-        "clue": "Toothy fish",
+        "clue": "Toothy lake fish",
         "dica": "A long freshwater fish with sharp teeth.",
         "answer": "PIKE",
         "direction": "horizontal",
@@ -7391,7 +7391,7 @@
       },
       {
         "id": "freckle",
-        "clue": "Sun spot",
+        "clue": "Skin dot",
         "dica": "A small brown spot on the skin.",
         "answer": "FRECKLE",
         "direction": "vertical",
@@ -8033,7 +8033,7 @@
       },
       {
         "id": "acrobat",
-        "clue": "Tumbler",
+        "clue": "Circus flipper",
         "dica": "Circus performer who flips",
         "answer": "ACROBAT",
         "direction": "horizontal",
@@ -8165,7 +8165,7 @@
       },
       {
         "id": "yoga",
-        "clue": "Calm poses",
+        "clue": "Stretch poses",
         "dica": "Exercise with slow poses and deep breathing.",
         "answer": "YOGA",
         "direction": "vertical",
@@ -8235,7 +8235,7 @@
       },
       {
         "id": "dream",
-        "clue": "Night movie",
+        "clue": "Seen asleep",
         "dica": "Pictures and stories in your mind while you sleep.",
         "answer": "DREAM",
         "direction": "horizontal",
@@ -8331,7 +8331,7 @@
       },
       {
         "id": "it",
-        "clue": "Tag chaser",
+        "clue": "That thing",
         "dica": "Pronoun for a thing; also the chaser in tag",
         "answer": "IT",
         "direction": "vertical",
@@ -8915,7 +8915,7 @@
       },
       {
         "id": "art",
-        "clue": "Drawing class",
+        "clue": "Paint and sculpt",
         "dica": "The class where you paint, draw and create.",
         "answer": "ART",
         "direction": "vertical",
@@ -9105,7 +9105,7 @@
       },
       {
         "id": "achieve",
-        "clue": "Reach a goal",
+        "clue": "Get done",
         "dica": "To succeed after trying hard",
         "answer": "ACHIEVE",
         "direction": "vertical",
@@ -9141,7 +9141,7 @@
       },
       {
         "id": "it",
-        "clue": "Tag chaser",
+        "clue": "That thing",
         "dica": "Pronoun for a thing; also the chaser in tag",
         "answer": "IT",
         "direction": "vertical",
@@ -9319,7 +9319,7 @@
       },
       {
         "id": "elm",
-        "clue": "Shade tree",
+        "clue": "Dutch ___ disease",
         "dica": "A tall tree with toothed leaves, common on old streets.",
         "answer": "ELM",
         "direction": "horizontal",
@@ -9391,7 +9391,7 @@
       },
       {
         "id": "plum",
-        "clue": "Stone fruit",
+        "clue": "Prune, once",
         "dica": "A juicy purple fruit with a pit; dried, it becomes a prune.",
         "answer": "PLUM",
         "direction": "vertical",
@@ -9723,7 +9723,7 @@
       },
       {
         "id": "two",
-        "clue": "A pair",
+        "clue": "One plus one",
         "dica": "Number after one",
         "answer": "TWO",
         "direction": "horizontal",
@@ -9771,7 +9771,7 @@
       },
       {
         "id": "pike",
-        "clue": "Toothy fish",
+        "clue": "Toothy lake fish",
         "dica": "A long freshwater fish with sharp teeth.",
         "answer": "PIKE",
         "direction": "horizontal",
@@ -9973,7 +9973,7 @@
     "words": [
       {
         "id": "paprika",
-        "clue": "Red spice",
+        "clue": "Mild red spice",
         "dica": "A red powder made from dried sweet peppers.",
         "answer": "PAPRIKA",
         "direction": "horizontal",
@@ -10521,7 +10521,7 @@
       },
       {
         "id": "unusual",
-        "clue": "Uncommon",
+        "clue": "Out of the norm",
         "dica": "Not common; out of the ordinary",
         "answer": "UNUSUAL",
         "direction": "horizontal",
@@ -10819,7 +10819,7 @@
       },
       {
         "id": "rare",
-        "clue": "Uncommon",
+        "clue": "Hard to find",
         "dica": "Not often found or seen",
         "answer": "RARE",
         "direction": "vertical",
