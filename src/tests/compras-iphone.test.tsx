@@ -26,6 +26,7 @@ import {
   type PremiumDriver,
 } from "../services/premium";
 import { initialPlayer } from "../services/repository";
+import { setAdDriver } from "../services/rewardedAds";
 import { usePlayer } from "../stores/player";
 
 let synced = 0;
@@ -65,12 +66,19 @@ beforeEach(async () => {
   usePlayer.setState({ player: structuredClone(initialPlayer), ready: true });
   setBillingDriver(packs);
   setPremiumDriver(plus);
+  // O iPhone não tem vídeo (sem isto, o modo de desenvolvimento simula um).
+  setAdDriver({
+    setup: async () => false,
+    load: async () => false,
+    show: async () => ({ earned: false, reason: "failed" }),
+  });
   await Promise.all([loadPacks(), loadPremium()]);
 });
 afterEach(() => {
   cleanup();
   setBillingDriver(undefined);
   setPremiumDriver(undefined);
+  setAdDriver(undefined);
   setLang("pt");
   vi.restoreAllMocks();
 });
