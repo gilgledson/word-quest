@@ -206,6 +206,9 @@ describe("Primeiro duelo", () => {
     expect(document.querySelector(".coach-welcome")).toHaveTextContent(
       "Este é seu primeiro duelo contra o Bolota. Vamos jogar a primeira rodada juntos!",
     );
+    // O lugar do Pular fica guardado antes de ele aparecer: o balão não muda de tamanho.
+    expect(document.querySelector(".coach-skip")).toBeNull();
+    expect(document.querySelector(".coach-bubble")).not.toHaveClass("no-skip");
     const next = document.querySelector(".coach-progress strong")!.textContent!;
     act(() => {
       fireEvent.keyDown(window, { key: next });
