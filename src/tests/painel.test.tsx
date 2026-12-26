@@ -115,7 +115,7 @@ describe("Painel da palavra: progresso e valor de fechar", () => {
       screen.getAllByRole("button", { name: /^Inserir letra/ })[0],
     );
     expect(progress()).toHaveTextContent(
-      `2/${N} · restam ${N - 2} · +${V} ao completar`,
+      `2/${N} · ${N === 3 ? "resta" : "restam"} ${N - 2} · +${V} ao completar`,
     );
   });
   it("com todas as casas cheias e ainda não confirmadas, pede a confirmação", () => {

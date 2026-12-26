@@ -2,55 +2,55 @@
 
 Raridade = **estimativa editorial** (frequência estimada 40%, dificuldade no catálogo 30%, complexidade 20%, comprimento 10%), não medição de frequência.
 
-- Palavras no livro: **1278** (elegíveis: 1278; sem classificação: 0)
-- Adicionadas desde a última geração: 0; removidas: 0; mudanças de coleção/raridade: 0
+- Palavras no livro: **1298** (elegíveis: 1284; sem classificação: 0)
+- Adicionadas desde a última geração: 20; removidas: 0; mudanças de coleção/raridade: 0
 
 ## Por coleção
 
 | Coleção | Palavras | % | Aviso |
 |---|---:|---:|---|
-| animals | 97 | 7.6% |  |
-| nature | 93 | 7.3% |  |
-| food | 93 | 7.3% |  |
-| home | 98 | 7.7% |  |
-| body | 77 | 6.0% |  |
-| school | 76 | 5.9% |  |
-| sports | 86 | 6.7% |  |
-| jobs | 87 | 6.8% |  |
-| objects | 37 | 2.9% | pequena |
-| places | 54 | 4.2% |  |
-| actions | 169 | 13.2% |  |
-| feelings | 106 | 8.3% |  |
-| science | 49 | 3.8% |  |
-| culture | 156 | 12.2% |  |
+| animals | 98 | 7.6% |  |
+| nature | 93 | 7.2% |  |
+| food | 95 | 7.3% |  |
+| home | 100 | 7.7% |  |
+| body | 77 | 5.9% |  |
+| school | 79 | 6.1% |  |
+| sports | 86 | 6.6% |  |
+| jobs | 87 | 6.7% |  |
+| objects | 40 | 3.1% |  |
+| places | 56 | 4.3% |  |
+| actions | 172 | 13.3% |  |
+| feelings | 107 | 8.2% |  |
+| science | 50 | 3.9% |  |
+| culture | 158 | 12.2% |  |
 
 ## Por raridade (referência 45/30/15/7/3%)
 
 | Raridade | Palavras | % |
 |---|---:|---:|
-| comum | 536 | 41.9% |
-| incomum | 389 | 30.4% |
-| rara | 224 | 17.5% |
-| epica | 89 | 7.0% |
+| comum | 556 | 42.8% |
+| incomum | 389 | 30.0% |
+| rara | 224 | 17.3% |
+| epica | 89 | 6.9% |
 | lendaria | 40 | 3.1% |
 
 ## Primeira aparição por raridade
 
 | Raridade | Mundo 1 | Mundos 1–2 | Mundos 1–3 | Aventura (L/V) | Só Torre |
 |---|---:|---:|---:|---:|---:|
-| comum | 56 | 133 | 193 | 447 | 89 |
-| incomum | 26 | 60 | 104 | 313 | 76 |
-| rara | 7 | 32 | 62 | 185 | 39 |
-| epica | 2 | 6 | 6 | 88 | 1 |
-| lendaria | 2 | 7 | 7 | 40 | 0 |
+| comum | 89 | 169 | 226 | 456 | 100 |
+| incomum | 12 | 42 | 88 | 298 | 91 |
+| rara | 0 | 25 | 55 | 179 | 45 |
+| epica | 0 | 5 | 5 | 87 | 2 |
+| lendaria | 0 | 5 | 5 | 38 | 2 |
 
 ## Primeiras partidas (fases 1–3)
 
-- Palavras nas fases 1–3: 33 (fase 1: 11)
-- incomum: ANGER (L2), CHEAT (L3), EX (L1), EXTRA (L1), HEAL (L3), HERB (L2), REACH (L1), RESET (L1), SOLVE (L3), TART (L1)
-- rara: AGENT (L2), CARGO (L2), GIG (L3), MACAW (L2)
-- epica: AMBER (L2), RE (L2)
-- lendaria: STEED (L1)
+- Palavras nas fases 1–3: 30 (fase 1: 10)
+- incomum: AGREE (L1), APRON (L2), ORDER (L2), OTTER (L3), ROAST (L1)
+- rara: nenhuma
+- epica: nenhuma
+- lendaria: nenhuma
 
 ## Avisos
 

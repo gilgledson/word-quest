@@ -363,8 +363,9 @@ describe("tela de procurar oponente", () => {
     // Em andamento, marcada como as outras (o aviso do topo leva de volta a ela).
     expect(usePlayer.getState().player.activeOnline).toBe(code);
     // Nada na tela diz que o oponente é o rival do jogo.
+    // `\p{L}` e não `\b`: para o `\b`, o "ã" encerra a palavra e "botão" (de uma pista) vira "bot".
     expect(document.body.textContent).not.toMatch(
-      /\b(robô|bot|IA|computador)\b/i,
+      /(?<!\p{L})(robô|bot|IA|computador)(?!\p{L})/iu,
     );
   });
 

@@ -46,6 +46,7 @@ const PORTAL_MODES = [
   "playgama",
   "gamepix",
   "y8",
+  "minijuegos",
 ];
 /**
  * GamePix: o SDK deles é o primeiro script do <head>, antes do jogo (o localStorage que ele
@@ -94,6 +95,30 @@ const y8Sdk = {
           attrs: {
             src: "https://cdn.y8.com/minimal-sdk/2-0/y8.min.js",
             async: true,
+          },
+          injectTo: "head-prepend" as const,
+        },
+      ],
+    }),
+  },
+};
+/**
+ * Minijuegos/Miniplay: a API "LeChuck" no <head>, SEM async (regra da doc: ela usa document.write
+ * para trazer a ponte entre o jogo e o site) e com o id que ela procura. O jogo a usa em
+ * src/services/minijuegos.ts.
+ */
+const minijuegosSdk = {
+  name: "minijuegos-sdk",
+  transformIndexHtml: {
+    order: "pre" as const,
+    handler: (html: string) => ({
+      html,
+      tags: [
+        {
+          tag: "script",
+          attrs: {
+            id: "LeChuckAPIjs",
+            src: "https://ssl.minijuegosgratis.com/lechuck/js/latest.js",
           },
           injectTo: "head-prepend" as const,
         },
@@ -185,6 +210,7 @@ export default defineConfig(({ mode }) => ({
     mode === "playgama" && playgamaConfig,
     mode === "gamepix" && gamepixSdk,
     mode === "y8" && y8Sdk,
+    mode === "minijuegos" && minijuegosSdk,
     mode === "playgama" && lazyPortuguese,
     mode === "capacitor" && {
       name: "android-kill-switch-sw",
