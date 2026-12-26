@@ -732,6 +732,7 @@
 }
 .builder-new-tag {
   display: inline-block;
+  white-space: nowrap;
   padding: 2px 7px;
   border-radius: 7px;
   background: linear-gradient(#ffcf4a, #f59e1b);

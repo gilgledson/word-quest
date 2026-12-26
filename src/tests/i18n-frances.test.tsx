@@ -46,11 +46,13 @@ const fresh = () =>
   usePlayer.setState({ player: structuredClone(initialPlayer), ready: true });
 
 describe("Francês", () => {
-  it("fica escondido enquanto não tem conteúdo próprio", () => {
-    expect(FRENCH_READY).toBe(false);
+  it("aparelho em francês abre em francês; Français aparece nos Ajustes", () => {
+    expect(FRENCH_READY).toBe(true);
     vi.stubGlobal("navigator", { languages: ["fr-FR"], language: "fr-FR" });
-    expect(deviceLang()).toBe("en");
-    expect(choosableLangs()).toEqual(["pt", "en", "es"]);
+    expect(deviceLang()).toBe("fr");
+    vi.stubGlobal("navigator", { languages: ["fr-CA"], language: "fr-CA" });
+    expect(deviceLang()).toBe("fr");
+    expect(choosableLangs()).toEqual(["pt", "en", "es", "fr"]);
   });
 
   it("quem já está em francês vê a opção Français marcada e pode sair dela", () => {
@@ -71,7 +73,7 @@ describe("Francês", () => {
     expect(changeLang).toHaveBeenCalledWith("en");
   });
 
-  it("locale, números e título; servidor e artes vêm do inglês", () => {
+  it("locale, números e título; servidor e artes são os do francês", () => {
     setLang("fr");
     expect(locale()).toBe("fr-FR");
     expect(document.documentElement.lang).toBe("fr");
@@ -79,23 +81,21 @@ describe("Francês", () => {
     expect(num(1234)).toBe((1234).toLocaleString("fr-FR"));
     expect(tr("a", "b", "c", "d")).toBe("d");
     expect(contentLang()).toBe("fr");
-    expect(serverLang()).toBe("en");
+    expect(serverLang()).toBe("fr");
     expect(artLang()).toBe("fr"); // logo, fitas e banners do Plus têm versão francesa
     setLang("es");
     expect(serverLang()).toBe("es");
   });
 
-  it("com o servidor em francês publicado, salas, liga e Construtor passam a ser os do francês", () => {
+  it("servidor em francês ligado; desligado, o francês volta para os serviços do inglês", () => {
     setLang("fr");
-    expect(FRENCH_SERVER_READY).toBe(false);
-    expect(frenchServerReady()).toBe(false);
-    localStorage.setItem("wordquest.frServer", "1"); // aparelho de teste
+    expect(FRENCH_SERVER_READY).toBe(true);
+    expect(frenchServerReady()).toBe(true);
     expect(serverLang()).toBe("fr");
-    localStorage.removeItem("wordquest.frServer");
-    setFrenchServer(true);
-    expect(serverLang()).toBe("fr");
-    setFrenchServer(undefined);
+    setFrenchServer(false);
     expect(serverLang()).toBe("en");
+    setFrenchServer(undefined);
+    expect(serverLang()).toBe("fr");
   });
 
   it("avisos do servidor em francês; idioma desconhecido continua em português", () => {
