@@ -15,6 +15,7 @@ export type Platform =
   | "playgama"
   | "gamepix"
   | "y8"
+  | "playkovo"
   | "minijuegos";
 
 export function platform(): Platform {
@@ -25,6 +26,7 @@ export function platform(): Platform {
     p === "playgama" ||
     p === "gamepix" ||
     p === "y8" ||
+    p === "playkovo" ||
     p === "minijuegos"
     ? p
     : "web";
@@ -55,16 +57,23 @@ export const isGamePix = () => platform() === "gamepix";
  */
 export const isY8 = () => platform() === "y8";
 /**
+ * Versão do PlayKovo (`npm run build:playkovo`): usa o SDK do PlayKovo (src/services/playkovo.ts)
+ * para anúncio comum, vídeo premiado, pausa/som e carregamento; o progresso fica no aparelho
+ * (IndexedDB), como no site.
+ */
+export const isPlayKovo = () => platform() === "playkovo";
+/**
  * Versão do Minijuegos/Miniplay (`npm run build:minijuegos`): usa a API "LeChuck" deles
  * (src/services/minijuegos.ts) para idioma e anúncio entre partidas. Não é portal fechado: eles
  * aceitam jogo com servidor próprio, então duelo ao vivo, liga e ranking seguem ligados.
  */
 export const isMinijuegos = () => platform() === "minijuegos";
 /**
- * Portal fechado (Playgama, GamePix, Y8): nada de servidor, SDK ou medição de fora. Duelo ao vivo, liga,
+ * Portal fechado (Playgama, GamePix, Y8, PlayKovo): nada de servidor, SDK ou medição de fora. Duelo ao vivo, liga,
  * ranking, amigos e GA4 ficam desligados; o conteúdo e os dicionários vão dentro do pacote.
  */
-export const isSealedPortal = () => isPlaygama() || isGamePix() || isY8();
+export const isSealedPortal = () =>
+  isPlaygama() || isGamePix() || isY8() || isPlayKovo();
 /**
  * Qualquer portal (CrazyGames, GameDistribution, GameMonetize, Playgama): o jogo roda no iframe de outro site e segue as
  * mesmas regras (sem links para fora, login externo, compras, anúncios de terceiros, avisos do
