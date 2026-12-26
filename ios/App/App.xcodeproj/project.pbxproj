@@ -16,6 +16,7 @@
 		A1F0C0DE0000000000000207 /* LinksPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000206 /* LinksPlugin.swift */; };
 		A1F0C0DE0000000000000209 /* ReviewPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE0000000000000208 /* ReviewPlugin.swift */; };
 		A1F0C0DE000000000000020B /* SignInPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE000000000000020A /* SignInPlugin.swift */; };
+		A1F0C0DE000000000000020D /* BillingPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F0C0DE000000000000020C /* BillingPlugin.swift */; };
 		A1F0C0DE00000000000001BD /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = A1F0C0DE00000000000001BC /* GoogleSignIn */; };
 		A1F0C0DE00000000000001B2 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1F0C0DE00000000000001B1 /* FirebaseCore */; };
 		A1F0C0DE00000000000001B4 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = A1F0C0DE00000000000001B3 /* FirebaseMessaging */; };
@@ -46,6 +47,7 @@
 		A1F0C0DE0000000000000206 /* LinksPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinksPlugin.swift; sourceTree = "<group>"; };
 		A1F0C0DE0000000000000208 /* ReviewPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPlugin.swift; sourceTree = "<group>"; };
 		A1F0C0DE000000000000020A /* SignInPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInPlugin.swift; sourceTree = "<group>"; };
+		A1F0C0DE000000000000020C /* BillingPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingPlugin.swift; sourceTree = "<group>"; };
 		A1F0C0DE00000000000001AC /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		A1F0C0DE00000000000001AB /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
@@ -104,6 +106,7 @@
 				A1F0C0DE0000000000000206 /* LinksPlugin.swift */,
 				A1F0C0DE0000000000000208 /* ReviewPlugin.swift */,
 				A1F0C0DE000000000000020A /* SignInPlugin.swift */,
+				A1F0C0DE000000000000020C /* BillingPlugin.swift */,
 				A1F0C0DE00000000000001AC /* App.entitlements */,
 				A1F0C0DE00000000000001AB /* GoogleService-Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
@@ -235,6 +238,7 @@
 				A1F0C0DE0000000000000207 /* LinksPlugin.swift in Sources */,
 				A1F0C0DE0000000000000209 /* ReviewPlugin.swift in Sources */,
 				A1F0C0DE000000000000020B /* SignInPlugin.swift in Sources */,
+				A1F0C0DE000000000000020D /* BillingPlugin.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

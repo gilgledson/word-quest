@@ -4762,6 +4762,20 @@ small.offer-timer svg {
   color: #5b6b85;
   font-size: 11px;
 }
+.plus-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+}
+.plus-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #6a2fc0;
+  font-size: 13px;
+  font-weight: 700;
+}
 .plus-restore {
   padding: 0;
   border: 0;

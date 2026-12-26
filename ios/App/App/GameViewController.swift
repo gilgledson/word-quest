@@ -9,5 +9,6 @@ class GameViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(LinksPlugin())
         bridge?.registerPluginInstance(ReviewPlugin())
         bridge?.registerPluginInstance(SignInPlugin())
+        bridge?.registerPluginInstance(BillingPlugin())
     }
 }

@@ -15,6 +15,7 @@ import {
   watchRewarded,
   type AdOutcome,
 } from "../services/rewardedAds";
+import { hasVideos } from "../services/ios";
 import { track } from "../services/telemetry";
 import { premiumT, rewardedT as t } from "../i18n/screens";
 import { isPlus } from "../game/premium";
@@ -145,7 +146,7 @@ export function RewardedButton({
 /** Mensagem para o jogador depois do vídeo (vazia quando não há o que dizer). */
 export const rewardedMessage = (o: AdOutcome, coins: number) =>
   o.earned
-    ? t.earned(coins)
+    ? (hasVideos() ? t.earned : t.giftEarned)(coins)
     : o.reason === "closed_early"
       ? t.closedEarly
       : o.reason === "busy"

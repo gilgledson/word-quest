@@ -1,5 +1,6 @@
 /**
- * Pacotes de moedas pagos pela Google Play (só no app Android; no navegador a loja não mostra nada).
+ * Pacotes de moedas pagos pela Google Play (Android) ou pela App Store (iPhone); no navegador a loja
+ * não mostra nada. Os dois plugins nativos têm os mesmos métodos; abaixo, "Play" vale para as duas.
  *
  * Caminho de uma compra: a Play abre a tela de pagamento (plugin nativo `Billing`), a Function
  * `coinPurchase` confere o pedido com a Google e devolve as moedas do pacote, o jogo soma as moedas
@@ -22,6 +23,7 @@ import { coinSource } from "./coinFlow";
 import { billingPlugin } from "./billingPlugin";
 import { firebaseApp } from "./firebaseApp";
 import { firebaseUid } from "./firebaseUser";
+import { isIos } from "./ios";
 import { track } from "./telemetry";
 
 /** Produto à venda, como a Play mostra (preço já formatado na moeda do jogador). */
@@ -66,6 +68,7 @@ interface BillingPlugin {
   }>;
   pending(): Promise<{ purchases: Purchase[] }>;
   consume(o: { token: string }): Promise<void>;
+  addListener(event: "purchase", fn: () => void): Promise<unknown>;
 }
 const Billing = billingPlugin as BillingPlugin;
 
@@ -81,10 +84,14 @@ const nativeDriver: BillingDriver = {
   verify: async (p) => {
     await firebaseUid();
     const call = httpsCallable<
-      { productId: string; token: string },
+      { productId: string; token: string; store?: "apple" },
       { coins: number }
     >(getFunctions(firebaseApp(), "us-central1"), "coinPurchase");
-    const { data } = await call({ productId: p.productId, token: p.token });
+    const { data } = await call({
+      productId: p.productId,
+      token: p.token,
+      ...(isIos() && { store: "apple" as const }),
+    });
     return data.coins > 0 ? data.coins : undefined;
   },
 };
@@ -208,8 +215,23 @@ export async function resumePurchases(): Promise<number> {
   }
   return total;
 }
+let listening = false;
+/**
+ * No iPhone, a compra pode chegar sozinha: aprovada depois pelo responsável ou pelo banco, ou feita
+ * em outro aparelho. `then` roda junto (o Plus confere as compras dele).
+ */
+export function listenPurchases(then: () => void) {
+  if (listening || !isIos()) return;
+  listening = true;
+  void Billing.addListener("purchase", () => {
+    resumed = false;
+    void resumePurchases();
+    then();
+  });
+}
 /** Para os testes: esquece que já entregou as pendentes nesta abertura. */
 export function resetBillingForTests() {
   resumed = false;
   buying = false;
+  listening = false;
 }
