@@ -150,6 +150,8 @@ export interface Player {
    * seu pedido de amizade" até o painel ser fechado.
    */
   friendsSeen?: string[];
+  /** Jogadores bloqueados (uid → nome e quando), cópia de `blocks/{eu}` (features/playerSafety). */
+  blocked?: Record<string, { name: string; at: number }>;
   /** Já procurou oponente no duelo online alguma vez (some o convite do fim da fase). */
   onlineSearched?: boolean;
   /** Amigos (uid do duelo ao vivo) que já renderam moedas de convite. */
@@ -246,9 +248,14 @@ export interface Player {
 export interface AccountLink {
   uid: string;
   google?: { email?: string; name?: string };
-  /** Quando a conta Google foi ligada/entrou neste aparelho. */
+  /** Só no iPhone; pode existir junto com o Google. */
+  apple?: { email?: string };
+  /** Quando a conta foi ligada/entrou neste aparelho. */
   at: number;
 }
+/** Conta com Google ou Apple: a que volta noutro aparelho e guarda o progresso na nuvem. */
+export const cloudAccount = (a?: AccountLink): a is AccountLink =>
+  !!(a?.google || a?.apple);
 export interface PlayAccount {
   name: string;
   /** Foto do perfil como imagem embutida (data URL), quando a conta tem uma. */
@@ -423,3 +430,14 @@ export const backupStore = {
   },
   delete: (ids: number[]) => db.backups.bulkDelete(ids),
 };
+/**
+ * Conta excluída: apaga deste aparelho o jogador e as cópias dele ("" são as de visitante, sem conta
+ * conhecida). As cópias de outras contas ficam: as moedas delas só existem aqui.
+ */
+export async function wipePlayer(uid: string | undefined) {
+  await db.players.clear();
+  await db.backups
+    .where("uid")
+    .anyOf(["", ...(uid ? [uid] : [])])
+    .delete();
+}

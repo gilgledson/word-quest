@@ -104,6 +104,7 @@ import {
   onlineErrorText,
   type OnlineBackend,
 } from "../services/online";
+import { chanceAllowed } from "../services/ios";
 import { usePlayer } from "../stores/player";
 import { Duel } from "./PuzzlePage";
 import { useMatchItems, type MatchItem } from "./myMatches";
@@ -142,6 +143,8 @@ import { temaIAT } from "../i18n/temaIA";
 import { Choices } from "./Choices";
 import { onlineText as T } from "../i18n/online";
 import { lang } from "../i18n";
+import { safetyT } from "../i18n/safety";
+import { isBlocked } from "./playerSafety";
 import {
   MATCH_BOARD,
   MATCH_RULES,
@@ -154,6 +157,7 @@ import {
   LOBBY_FRESH_MS,
   LOBBY_WAIT_MS,
   type BotRoom,
+  type LobbyEntry,
 } from "../game/matchmaking";
 
 /** Depois de quanto tempo sem conexão do amigo o jogador pode encerrar a partida. */
@@ -250,6 +254,14 @@ export function OnlineLobby() {
       const room = await backend.peek(code);
       const member = room && (room.host.uid === uid || room.guest?.uid === uid);
       const rules = room?.rules ?? NO_RULES;
+      if (room && ofBlocked(room, uid)) {
+        setError(safetyT.roomOfBlocked);
+        return;
+      }
+      if (room && betBlocked(room, uid)) {
+        setError(T.betNotHere);
+        return;
+      }
       // Também quando a sala é em outro idioma: as pistas vêm no idioma de quem criou.
       if (
         room &&
@@ -574,6 +586,17 @@ type Loaded =
   | { kind: "error"; text: string }
   | { kind: "ready"; backend: OnlineBackend; uid: string };
 
+/** No iPhone não há aposta: quem ainda não está na sala com aposta não entra (services/ios). */
+const betBlocked = (room: OnlineRoom, uid: string) =>
+  !chanceAllowed() && !!room.rules?.bet && !roleOf(room, uid);
+
+/** Sala de quem o jogador bloqueou e em que ele ainda não está: não entra. */
+const ofBlocked = (room: OnlineRoom, uid: string) =>
+  !roleOf(room, uid) && isBlocked(usePlayer.getState().player, room.host.uid);
+/** A procura não vê as salas de quem o jogador bloqueou. */
+const notBlocked = (entries: LobbyEntry[]) =>
+  entries.filter((e) => !isBlocked(usePlayer.getState().player, e.uid));
+
 /** Regras da sala em uma linha: tema, tabuleiro, tempo por jogada e aposta. */
 function RulesSummary({
   room,
@@ -613,10 +636,12 @@ function RulesSummary({
           <b>{T.deadline}</b>
         </li>
       )}
-      <li>
-        <CoinIcon size={16} /> {T.betLabel}{" "}
-        <b>{rules.bet ? T.betCoins(rules.bet) : T.noBet}</b>
-      </li>
+      {chanceAllowed() && (
+        <li>
+          <CoinIcon size={16} /> {T.betLabel}{" "}
+          <b>{rules.bet ? T.betCoins(rules.bet) : T.noBet}</b>
+        </li>
+      )}
     </ul>
   );
 }
@@ -917,19 +942,23 @@ export function OnlineSetup() {
               {!temaIA && !themeFits && (
                 <p className="online-hint">{T.themeNoSize}</p>
               )}
-              <Choices
-                title={T.bet}
-                options={BET_OPTIONS}
-                value={bet}
-                label={(v) => (v ? String(v) : T.none)}
-                disabled={(v) => v > player.coins}
-                onChange={setBet}
-              />
-              <p className="online-hint" role="status">
-                {bet
-                  ? T.eachBets(bet, 2 * bet, player.coins)
-                  : T.noBetMatch(player.coins)}
-              </p>
+              {chanceAllowed() && (
+                <>
+                  <Choices
+                    title={T.bet}
+                    options={BET_OPTIONS}
+                    value={bet}
+                    label={(v) => (v ? String(v) : T.none)}
+                    disabled={(v) => v > player.coins}
+                    onChange={setBet}
+                  />
+                  <p className="online-hint" role="status">
+                    {bet
+                      ? T.eachBets(bet, 2 * bet, player.coins)
+                      : T.noBetMatch(player.coins)}
+                  </p>
+                </>
+              )}
               <button
                 type="button"
                 className="button primary"
@@ -988,6 +1017,19 @@ function LiveMatch({ code }: { code: string }) {
       try {
         const backend = await onlineBackend();
         const uid = await backend.uid();
+        // O link do convite cai direto aqui, sem a tela de regras.
+        if (!chanceAllowed() || Object.keys(me.current.blocked ?? {}).length) {
+          const found = await backend.peek(code);
+          if (!alive) return;
+          if (found && ofBlocked(found, uid)) {
+            setConn({ kind: "error", text: safetyT.roomOfBlocked });
+            return;
+          }
+          if (found && betBlocked(found, uid)) {
+            setConn({ kind: "error", text: T.betNotHere });
+            return;
+          }
+        }
         const joined = await backend.join(code, seatOf(uid, me.current));
         if (!alive) return;
         if (!joined.ok) {
@@ -1151,6 +1193,7 @@ function LiveMatch({ code }: { code: string }) {
     if (!bet || !role || !room || !uid) return;
     const reserved = usePlayer.getState().player.wagers?.[code];
     if (room.status === "playing" && reserved === undefined) {
+      if (!chanceAllowed()) return;
       coinSource("aposta");
       update((p) => ({
         ...p,
@@ -1432,7 +1475,15 @@ function LiveMatch({ code }: { code: string }) {
           rivalFrame: isFrameId(rival?.frame) ? rival.frame : undefined,
           rivalPlus: rival?.plus === true,
           chat: rival
-            ? { mine: chat[uid], theirs: chat[rival.uid], say }
+            ? {
+                mine: chat[uid],
+                // Quem foi bloqueado no meio da partida segue nela, sem as mensagens.
+                theirs: isBlocked(player, rival.uid)
+                  ? undefined
+                  : chat[rival.uid],
+                rival: { uid: rival.uid, name: rivalProfile(rival).name },
+                say,
+              }
             : undefined,
           incoming: view,
           onTurn: send,
@@ -1532,7 +1583,7 @@ export function OnlineSearch() {
       wait = false,
     ) => {
       const fresh = wait ? LOBBY_WAIT_MS : LOBBY_FRESH_MS;
-      let entries = await b.lobby(clang, wait);
+      let entries = notBlocked(await b.lobby(clang, wait));
       for (const e of staleEntries(entries, Date.now(), fresh))
         void b.unlist(clang, e.code, wait).catch(() => {});
       const me = usePlayer.getState().player;
@@ -1544,8 +1595,13 @@ export function OnlineSearch() {
         // Só entra em sala do mesmo idioma (as pistas são no idioma de quem criou).
         const found = await b.peek(entry.code).catch(() => null);
         if (!found || roomLang(found) !== clang) continue;
-        const r = await b.join(entry.code, seatOf(uid, me));
-        if (r.ok && r.room.host.uid !== uid && r.room.status === "playing")
+        const r = await b.join(entry.code, seatOf(uid, me)).catch((e) => {
+          // O banco recusa a sala de quem bloqueou este jogador: segue para a próxima.
+          if (/permission/i.test(String((e as Error)?.message ?? e)))
+            return null;
+          throw e;
+        });
+        if (r?.ok && r.room.host.uid !== uid && r.room.status === "playing")
           return r.room;
       }
     };
@@ -1775,7 +1831,7 @@ export function OnlineSearch() {
             window.setTimeout(async () => {
               if (!alive) return;
               try {
-                const older = await b.lobby(clang);
+                const older = notBlocked(await b.lobby(clang));
                 if (alive && pickEntry(older, uid, Date.now(), createdAt)) {
                   if (!(await giveUp(b, code))) return; // alguém entrou na minha
                   mine = undefined;

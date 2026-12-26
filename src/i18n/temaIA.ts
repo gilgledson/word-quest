@@ -70,6 +70,8 @@ export const temaIAT = texts({
     errLimit: "Você já criou os 5 temas de hoje. Volte amanhã!",
     errCheck:
       "Não conseguimos confirmar que o jogo é original. Atualize o WordQuest pela Play Store e tente de novo.",
+    errCheckIos:
+      "Não conseguimos confirmar que o jogo é original. Atualize o WordQuest pela App Store e tente de novo.",
     left: (n: number) =>
       n === 1
         ? "Você ainda pode criar 1 tema hoje."
@@ -151,6 +153,8 @@ export const temaIAT = texts({
     errLimit: "You've created your 5 themes for today. Come back tomorrow!",
     errCheck:
       "We couldn't confirm this is the original game. Update WordQuest from the Play Store and try again.",
+    errCheckIos:
+      "We couldn't confirm this is the original game. Update WordQuest from the App Store and try again.",
     left: (n: number) =>
       n === 1
         ? "You can create 1 more theme today."
@@ -233,6 +237,8 @@ export const temaIAT = texts({
     errLimit: "Ya creaste tus 5 temas de hoy. ¡Vuelve mañana!",
     errCheck:
       "No pudimos confirmar que el juego es original. Actualiza WordQuest desde Play Store e inténtalo de nuevo.",
+    errCheckIos:
+      "No pudimos confirmar que el juego es original. Actualiza WordQuest desde App Store e inténtalo de nuevo.",
     left: (n: number) =>
       n === 1
         ? "Todavía puedes crear 1 tema hoy."

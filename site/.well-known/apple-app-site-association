@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4Y6QD7GUGV.br.com.wordquest.game"
+        ],
+        "components": [
+          {
+            "/": "/c/*",
+            "comment": "Convite para uma sala do duelo"
+          }
+        ]
+      }
+    ]
+  }
+}

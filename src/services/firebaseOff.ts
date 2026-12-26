@@ -36,7 +36,9 @@ export const linkWithCredential = off;
 export const linkWithPopup = off;
 export const linkWithRedirect = off;
 export const unlink = off;
+export const updateCurrentUser = off;
 export const GoogleAuthProvider = Off;
+export const OAuthProvider = Off;
 // firebase/functions
 export const getFunctions = off;
 export const httpsCallable = off;

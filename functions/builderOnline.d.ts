@@ -47,6 +47,7 @@ export function actNode(
 ): Result;
 export function rewardsFor(state: unknown, meta: Node): Node;
 export function timeoutNode(node: Node, at?: number): Node | null;
+export function resignNode(node: Node, uid: string, at?: number): Result;
 export function cancelNode(node: Node, uid: string, at?: number): Result;
 export function claimNode(node: Node, uid: string, claimId: string): Result;
 export function mirrorOf(pub: { json: string }): Node;

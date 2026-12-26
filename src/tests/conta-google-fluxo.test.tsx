@@ -12,7 +12,9 @@ import type { OAuthCredential } from "firebase/auth";
 import { toProgress, type ProgressSave } from "../game/progressSync";
 import {
   canMoveGoogleHere,
+  deleteAccountFlow,
   hasPendingProgress,
+  linkAppleFlow,
   linkGoogleFlow,
   resolveConflict,
   setGoogleModuleForTests,
@@ -26,10 +28,15 @@ import type { LinkOutcome } from "../services/googleAccount";
 import {
   backupStore,
   initialPlayer,
+  repository,
   type Player,
 } from "../services/repository";
 import { usePlayer } from "../stores/player";
-import { AccountCard, ConflictDialog } from "../features/AccountCard";
+import {
+  AccountCard,
+  ConflictDialog,
+  DeleteDialog,
+} from "../features/AccountCard";
 
 /** Firebase falso: guarda o "banco" em memória e registra a ordem das chamadas. */
 function fakeGoogle() {
@@ -43,9 +50,11 @@ function fakeGoogle() {
     failBackup: false,
     failSync: false,
     failMove: false,
+    failDelete: "",
     peek: { uid: "B", google: { email: "b@x" } } as {
       uid: string;
-      google: { email?: string };
+      google?: { email?: string };
+      apple?: { email?: string };
       summary?: { levels: number; words: number; name?: string };
     },
   };
@@ -59,6 +68,10 @@ function fakeGoogle() {
         };
       return state.linkResult;
     }),
+    linkApple: vi.fn(async () => {
+      calls.push("linkApple");
+      return state.linkResult;
+    }),
     finishRedirect: vi.fn(async () => undefined),
     peekAccount: vi.fn(async () => {
       calls.push("peek");
@@ -66,8 +79,9 @@ function fakeGoogle() {
     }),
     enterAccount: vi.fn(async () => {
       calls.push("enter");
-      state.session = { uid: state.peek.uid, google: state.peek.google };
-      return { uid: state.peek.uid, google: state.peek.google };
+      const { summary: _summary, ...account } = state.peek;
+      state.session = account;
+      return account;
     }),
     moveGoogleHere: vi.fn(async () => {
       calls.push("move");
@@ -79,6 +93,12 @@ function fakeGoogle() {
     sessionNow: vi.fn(async () => state.session),
     signOutAccount: vi.fn(async () => {
       calls.push("signout");
+      state.session = undefined;
+    }),
+    deleteAccount: vi.fn(async () => {
+      calls.push("delete");
+      if (state.failDelete)
+        throw Object.assign(new Error("x"), { code: state.failDelete });
       state.session = undefined;
     }),
     writeServerBackup: vi.fn(async (uid: string, p: Player, reason: string) => {
@@ -170,7 +190,7 @@ describe("Vincular conta Google", () => {
 
 describe("Conta Google que já tem outro perfil", () => {
   beforeEach(() => {
-    fake.state.linkResult = { kind: "conflict", credential: cred, google: {} };
+    fake.state.linkResult = { kind: "conflict", credential: cred };
     fake.state.progress.B = toProgress({
       ...initialPlayer,
       name: "Bia",
@@ -229,7 +249,11 @@ describe("Conta Google que já tem outro perfil", () => {
     await linkGoogleFlow();
     // conta já tem Google: a ligação não é tentada; simula o conflito direto
     useAccount.setState({
-      conflict: { credential: cred, other: fake.state.peek },
+      conflict: {
+        provider: "google",
+        credential: cred,
+        other: fake.state.peek,
+      },
     });
     await resolveConflict("switch");
     expect(fake.calls).not.toContain("enter");
@@ -269,7 +293,6 @@ describe("Conta Google que já tem outro perfil", () => {
     fake.mod.linkGoogle.mockResolvedValueOnce({
       kind: "conflict",
       credential: cred,
-      google: {},
     });
     await linkGoogleFlow();
     expect(fake.calls).toContain("enter");
@@ -283,7 +306,7 @@ describe("Conta Google que já tem outro perfil", () => {
 describe("Ligar o Google a este perfil (conflito)", () => {
   const small = { levels: 3, words: 31, name: "Explorador" };
   beforeEach(() => {
-    fake.state.linkResult = { kind: "conflict", credential: cred, google: {} };
+    fake.state.linkResult = { kind: "conflict", credential: cred };
     fake.state.peek = { uid: "B", google: { email: "b@x" }, summary: small };
   });
   const bigPlayer = {
@@ -449,5 +472,160 @@ describe("Cartão Conta vinculada", () => {
       );
     });
     expect(fake.mod.linkGoogle).toHaveBeenCalled();
+  });
+});
+
+describe("Conta Apple (iPhone)", () => {
+  const appleCred = { providerId: "apple.com" } as OAuthCredential;
+
+  it("liga mantendo o uid e passa a guardar o progresso na nuvem", async () => {
+    setPlayer({ coins: 300, stars: { "v-1": 2 } });
+    fake.state.linkResult = { kind: "linked", uid: "A", apple: {} };
+    await linkAppleFlow();
+    const p = usePlayer.getState().player;
+    expect(p.account).toMatchObject({ uid: "A", apple: {} });
+    expect(p.account?.google).toBeUndefined();
+    expect(p.coins).toBe(300);
+    await waitFor(() =>
+      expect(fake.state.progress.A?.stars).toEqual({ "v-1": 2 }),
+    );
+  });
+
+  it("e-mail já usado em outra conta: avisa e não muda nada", async () => {
+    setPlayer({ stars: { "v-1": 2 } });
+    fake.state.linkResult = { kind: "emailInUse" };
+    render(<AccountCard />);
+    await act(async () => {
+      await linkAppleFlow();
+    });
+    expect(usePlayer.getState().player.account).toBeUndefined();
+    expect(screen.getByText(/já está em outra conta/)).toBeInTheDocument();
+  });
+
+  it("conta Apple de outro perfil: mostra a escolha com o nome certo e troca com cópia", async () => {
+    setPlayer({ coins: 900, stars: { "v-1": 3, "v-2": 3 } });
+    fake.state.linkResult = { kind: "conflict", credential: appleCred };
+    fake.state.peek = {
+      uid: "B",
+      apple: { email: "b@x" },
+      summary: { levels: 1, words: 0 },
+    };
+    await linkAppleFlow();
+    render(<ConflictDialog />);
+    expect(
+      screen.getByText("Esta conta Apple já tem outro perfil"),
+    ).toBeInTheDocument();
+    // Trazer a conta para este perfil só existe no Google.
+    expect(screen.queryByText("Ligar o Google a este perfil")).toBeNull();
+    await act(async () => {
+      await resolveConflict("move");
+    });
+    expect(fake.calls).not.toContain("move");
+    await act(async () => {
+      await resolveConflict("switch");
+    });
+    expect(fake.calls.indexOf("serverBackup:A")).toBeLessThan(
+      fake.calls.indexOf("enter"),
+    );
+    expect(usePlayer.getState().player.account).toMatchObject({
+      uid: "B",
+      apple: { email: "b@x" },
+    });
+  });
+
+  it("pede a credencial de volta ao Firebase (o token da Apple só vale uma vez)", async () => {
+    // Com o SDK de verdade: se uma atualização mudar o `buildRequest`, este teste avisa.
+    const { OAuthProvider } = await import("firebase/auth");
+    const { askBack } = await import("../services/googleAccount");
+    const c = askBack(
+      new OAuthProvider("apple.com").credential({
+        idToken: "t",
+        rawNonce: "n",
+      }),
+    ) as unknown as { buildRequest: () => Record<string, unknown> };
+    const request = c.buildRequest();
+    expect(request.returnIdpCredential).toBe(true);
+    expect(request.postBody).toContain("id_token=t");
+  });
+
+  it("no cartão: esconde o e-mail da Apple e oferece vincular o Google", () => {
+    setPlayer({
+      account: {
+        uid: "A",
+        apple: { email: "abc@privaterelay.appleid.com" },
+        at: 1,
+      },
+    });
+    render(<AccountCard />);
+    expect(screen.getByText("Conta Apple vinculada.")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Vincular conta Google/ }),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("Excluir a conta", () => {
+  const linked = { uid: "A", google: { email: "a@x" }, at: 1 };
+  beforeEach(async () => {
+    useAccount.setState({ deleting: undefined });
+    fake.state.session = { uid: "A", google: { email: "a@x" } };
+    setPlayer({ coins: 900, account: linked });
+    await repository.save(usePlayer.getState().player);
+  });
+
+  it("apaga no servidor e no aparelho, sem tocar nas cópias de outra conta", async () => {
+    const data = usePlayer.getState().player;
+    await backupStore.add({ uid: "A", at: 1, reason: "link", data });
+    await backupStore.add({ uid: "B", at: 2, reason: "switch", data });
+    localStorage.setItem("wordquest.temasIA", "{}");
+    render(<AccountCard />);
+    fireEvent.click(screen.getByRole("button", { name: "Excluir conta" }));
+    expect(fake.calls).not.toContain("delete");
+    render(<DeleteDialog />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Excluir para sempre" }),
+    );
+    await screen.findByText("Conta excluída");
+    expect(fake.calls).toContain("delete");
+    expect(await repository.load()).toBeUndefined();
+    expect(await latestLocalBackup("A")).toBeUndefined();
+    expect(await latestLocalBackup("B")).toBeDefined();
+    expect(localStorage.getItem("wordquest.temasIA")).toBeNull();
+    expect(usePlayer.getState().player.coins).toBe(initialPlayer.coins);
+    expect(reload).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Começar de novo" }));
+    expect(reload).toHaveBeenCalled();
+  });
+
+  it.each([
+    ["functions/internal", "error"],
+    ["cancelled", "deleteCancelled"],
+  ])("falha %s: nada muda no aparelho", async (code, notice) => {
+    useAccount.setState({ deleting: "ask" });
+    fake.state.failDelete = code;
+    await deleteAccountFlow();
+    expect(useAccount.getState()).toMatchObject({
+      notice,
+      deleting: "ask",
+      busy: false,
+    });
+    expect((await repository.load())?.coins).toBe(900);
+    expect(usePlayer.getState().player.coins).toBe(900);
+  });
+
+  it("sessão em outra conta: não exclui a conta errada", async () => {
+    fake.state.session = { uid: "B" };
+    await deleteAccountFlow();
+    expect(fake.calls).not.toContain("delete");
+    expect(useAccount.getState().mismatch).toBe("other");
+    expect(usePlayer.getState().player.coins).toBe(900);
+  });
+
+  it("visitante também pode excluir", async () => {
+    fake.state.session = { uid: "V" };
+    setPlayer({ coins: 900 });
+    await deleteAccountFlow();
+    expect(fake.calls).toContain("delete");
+    expect(useAccount.getState().deleting).toBe("done");
   });
 });

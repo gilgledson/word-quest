@@ -19,11 +19,14 @@ import {
 } from "../../game/duelChat";
 import { rivalsText as R } from "../../i18n/rivals";
 import { track } from "../../services/telemetry";
+import { SafetyButton, type OtherPlayer } from "../playerSafety";
 
 export interface DuelChatProps {
   /** Última mensagem deste jogador e do amigo na sala. */
   mine?: ChatLine;
   theirs?: ChatLine;
+  /** O amigo (para denunciar ou bloquear pela folha das mensagens). */
+  rival?: OtherPlayer;
   /** Manda a mensagem; false quando foi cedo demais (intervalo mínimo). */
   say: (id: ChatId) => boolean;
 }
@@ -187,6 +190,7 @@ export function DuelChatButton({ chat }: { chat: DuelChatProps }) {
                 {note}
               </p>
             )}
+            {chat.rival && <SafetyButton other={chat.rival} from="duel" />}
           </BottomSheet>
         )}
       </AnimatePresence>

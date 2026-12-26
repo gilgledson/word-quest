@@ -1,0 +1,67 @@
+/* Só no app do iPhone (html.ios-app, posto em main.tsx): o menu de baixo no estilo da barra de abas
+   nativa — cápsula de vidro solta da borda, com o conteúdo passando por trás, e a aba atual numa
+   pílula cinza translúcida. As cores e os ícones continuam os do jogo. */
+:root.ios-app {
+  /* Distância da borda: por cima da linha do sistema; nos iPhones com botão, uma folga fixa. */
+  --ios-tabbar-bottom: max(10px, calc(env(safe-area-inset-bottom) - 13px));
+  --tabbar-space: calc(62px + var(--ios-tabbar-bottom) + 14px);
+}
+.ios-app .game-tabbar.game-tabbar {
+  padding: 0 21px var(--ios-tabbar-bottom);
+  /* Só a cápsula recebe toques: em volta dela, vale o que está atrás. */
+  pointer-events: none;
+}
+.ios-app .game-tabbar.game-tabbar > ul {
+  max-width: 480px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  /* Quase cheio: com menos, o fundo escuro da tela inicial apagava a barra. */
+  background: rgb(255 255 255 / 92%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 85%),
+    inset 0 1px 1px rgb(255 255 255 / 90%),
+    0 0 0 0.5px rgb(0 0 0 / 6%),
+    0 8px 28px rgb(0 0 0 / 16%);
+  pointer-events: auto;
+}
+.ios-app .game-tabbar a {
+  min-height: 54px;
+  gap: 1px;
+  padding-block: 5px;
+  border-radius: 999px;
+  color: #1c1c1e;
+}
+.ios-app .game-tabbar a[aria-current="page"] {
+  color: #0a62e0;
+}
+.ios-app .game-tabbar a svg {
+  width: 26px;
+  height: 26px;
+}
+.ios-app .game-tabbar a > span:last-child {
+  font-family: -apple-system, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+.ios-app .game-tabbar.game-tabbar > ul > span[aria-hidden] {
+  height: 100%;
+  padding-block: 4px;
+}
+.ios-app .game-tabbar > ul > span[aria-hidden] > span {
+  width: 100%;
+  border-radius: 999px;
+  background: rgb(118 118 128 / 14%);
+  box-shadow: none;
+}
+/* Ajustes > Acessibilidade > Reduzir Transparência: fundo cheio, como a barra do sistema. */
+@media (prefers-reduced-transparency: reduce) {
+  .ios-app .game-tabbar.game-tabbar > ul {
+    background: #f9f9fb;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

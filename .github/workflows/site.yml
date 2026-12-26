@@ -19,8 +19,9 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Conferir o assetlinks.json
-        run: node -e 'JSON.parse(require("fs").readFileSync("site/.well-known/assetlinks.json","utf8"))'
+      - name: Conferir os arquivos dos links do app (Android e iPhone)
+        run: |
+          node -e 'for (const f of ["assetlinks.json", "apple-app-site-association"]) JSON.parse(require("fs").readFileSync("site/.well-known/" + f, "utf8"))'
       - name: Restaurar a chave do usuário deploy
         env:
           SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
@@ -47,5 +48,6 @@ jobs:
       - name: Conferir no ar
         run: |
           curl -fsS https://wordquest.com.br/.well-known/assetlinks.json > /dev/null
+          curl -fsS https://wordquest.com.br/.well-known/apple-app-site-association > /dev/null
           curl -fsS -o /dev/null https://wordquest.com.br/c/TESTE1
           echo "Site no ar: https://wordquest.com.br" >> "$GITHUB_STEP_SUMMARY"

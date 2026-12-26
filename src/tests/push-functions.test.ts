@@ -3,6 +3,7 @@ import {
   REMIND_BEFORE_MS,
   ROOM_TIMEOUT,
   TURN_DEADLINE_MS,
+  apnsFor,
   broadcastMessage,
   imageFor,
   messageFor,
@@ -31,6 +32,18 @@ const room = (
 });
 
 describe("avisos do duelo por turnos (Cloud Functions)", () => {
+  it("no iPhone: com som, e o aviso novo da mesma partida troca o anterior", () => {
+    expect(apnsFor("ABC234")).toEqual({
+      headers: { "apns-priority": "10", "apns-collapse-id": "ABC234" },
+      payload: { aps: { sound: "default" } },
+    });
+    // A Apple recusa o aviso inteiro com um código maior que 64 bytes ou vazio.
+    expect(apnsFor("x".repeat(90)).headers["apns-collapse-id"]).toHaveLength(
+      64,
+    );
+    expect(apnsFor(undefined).headers).toEqual({ "apns-priority": "10" });
+  });
+
   it("alguém entrou na sala de quem pediu aviso (procura): avisa o dono, no idioma dele", () => {
     const before = room({
       status: "waiting",

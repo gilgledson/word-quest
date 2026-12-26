@@ -323,6 +323,7 @@
   font-size: 11px;
   line-height: 18px;
   text-align: center;
+  white-space: nowrap;
 }
 .result-achievement {
   display: flex;
@@ -576,6 +577,11 @@
   color: #1f3a66;
   font-weight: 800;
 }
+.account-apple {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
 .account-guest,
 .account-signout {
   display: flex;
@@ -587,6 +593,25 @@
   border-radius: 999px;
   background: #edf3f9;
   font-weight: 800;
+}
+.account-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  background: none;
+  color: #a3262a;
+  font-size: 14px;
+  font-weight: 700;
+}
+.account-deletion .swap-actions {
+  grid-template-columns: 1fr;
+}
+.account-deletion .swap-actions .danger {
+  background: #fbe9e9;
+  color: #a3262a;
 }
 .account-notice {
   font-weight: 700;

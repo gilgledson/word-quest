@@ -167,6 +167,7 @@ import "./app/styles/daily-rank.css";
 import "./app/styles/daily-week.css";
 import "./animations/mood.css";
 import "./app/styles/builder.css";
+import "./app/styles/ios.css";
 import { unlockAudio } from "./services/sound";
 import { keepScreenOn } from "./services/wakeLock";
 import { resumeMusic } from "./services/music";
@@ -177,6 +178,7 @@ import { AccountSync } from "./features/AccountCard";
 import { LeaguePage, LeagueSync } from "./features/League";
 import { DailyRankSync } from "./features/DailyRank";
 import { maybeDailyRankDemo } from "./services/dailyRankDemo";
+import { isIos } from "./services/ios";
 import { PlayerProfilePage } from "./features/PlayerProfile";
 import {
   installErrorReporting,
@@ -473,6 +475,8 @@ initY8();
 initPlayKovo();
 // Minijuegos: idioma do site (mp_locale) e a API deles (quando ficar pronta).
 initMinijuegos();
+// Estilos só do iPhone (app/styles/ios.css).
+if (isIos()) document.documentElement.classList.add("ios-app");
 // Playgama: o SDK inicializa antes do primeiro desenho (idioma, som e o progresso salvo nele).
 void Promise.all([initPlaygama(), stageReady]).finally(() =>
   ReactDOM.createRoot(document.getElementById("root")!).render(

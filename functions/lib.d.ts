@@ -75,6 +75,10 @@ export function broadcastMessage(
 ): { title: string; body: string; route: string; kind: string } | null;
 /** Imagem grande do aviso (Android) por tipo, ou nada. */
 export function imageFor(kind: string): string | undefined;
+export function apnsFor(code?: string): {
+  headers: Record<string, string>;
+  payload: { aps: { sound: string } };
+};
 export function sweepAction(
   room: Room,
   now: number,

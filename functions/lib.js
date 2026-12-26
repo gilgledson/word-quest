@@ -453,6 +453,18 @@ const NOTICE_IMAGES = {
 };
 export const imageFor = (kind) => NOTICE_IMAGES[kind];
 
+/**
+ * Parte do iPhone de um aviso: com som, e um aviso novo da mesma partida (ou do mesmo aviso geral)
+ * troca o anterior, como a `tag` do Android. A Apple aceita no máximo 64 bytes nesse código.
+ */
+export const apnsFor = (code) => ({
+  headers: {
+    "apns-priority": "10",
+    ...(code && { "apns-collapse-id": String(code).slice(0, 64) }),
+  },
+  payload: { aps: { sound: "default" } },
+});
+
 export function messageFor(notice, lang) {
   const t = TEXTS[lang === "en" || lang === "es" ? lang : "pt"];
   return t[notice.kind](notice.rival, notice.result);

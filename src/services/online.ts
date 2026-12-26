@@ -17,6 +17,7 @@ import type { LobbyEntry } from "../game/matchmaking";
 import { onlineText as T } from "../i18n/online";
 import type { GiftContent } from "../game/gifts";
 import { onlineConfigured } from "./firebaseConfig";
+import { isIos } from "./ios";
 
 export type JoinResult =
   | { ok: true; room: OnlineRoom }
@@ -81,6 +82,21 @@ export function teamMessageOf(id: string, raw: unknown): TeamMessage | null {
   const body = text(v.body, 600);
   if (!title || !body) return null;
   return { id, title, body, at: typeof v.at === "number" ? v.at : 0 };
+}
+/** Motivos de denúncia (as regras do banco só aceitam estes). */
+export const REPORT_REASONS = ["name", "harass", "cheat", "other"] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+export interface PlayerReport {
+  reason: ReportReason;
+  /** Nome que o denunciado usava (ele pode trocar depois). */
+  name: string;
+  from: "profile" | "duel";
+}
+/** Jogador bloqueado por este (`blocks/{eu}/{ele}`). */
+export interface BlockedEntry {
+  uid: string;
+  name: string;
+  at: number;
 }
 /** Situação da amizade com outro jogador, do ponto de vista de quem pergunta. */
 export type FriendStatus = "friend" | "sent" | "received" | "none";
@@ -195,6 +211,16 @@ export interface OnlineBackend {
   teamMessages?(uid: string, onList: (list: TeamMessage[]) => void): () => void;
   /** Fecha (apaga) a mensagem da equipe `id`. */
   dismissTeamMessage?(id: string): Promise<void>;
+  /**
+   * Bloqueia `other` e desfaz a amizade e os pedidos entre os dois. As regras do banco passam a
+   * recusar convite, entrada na sala, pedido de amizade e presente entre eles.
+   */
+  block?(other: string, name: string): Promise<void>;
+  unblock?(other: string): Promise<void>;
+  /** Acompanha quem `uid` bloqueou (só chama quando a leitura deu certo). Devolve como parar. */
+  blocks?(uid: string, onList: (list: BlockedEntry[]) => void): () => void;
+  /** Denuncia `other` à equipe (uma linha por par: a nova troca a antiga). */
+  report?(other: string, row: PlayerReport): Promise<void>;
 }
 
 let backend: Promise<OnlineBackend> | undefined;
@@ -223,7 +249,11 @@ export class UnverifiedError extends Error {
 /** O que dizer ao jogador quando o duelo ao vivo falha. */
 export function onlineErrorText(error: unknown) {
   if (error instanceof UnverifiedError)
-    return error.native ? T.updateApp : T.unverifiedBrowser;
+    return !error.native
+      ? T.unverifiedBrowser
+      : isIos()
+        ? T.updateAppIos
+        : T.updateApp;
   return T.unavailable;
 }
 
@@ -306,6 +336,23 @@ export function memoryBackend() {
     teamBox(to).set(m.id, copy(m));
     tellTeam(to);
   };
+  /** Bloqueios (quem → bloqueado) e denúncias (denunciado → quem), como o banco. */
+  const blocked = new Map<string, Map<string, BlockedEntry>>();
+  const blockWatchers = new Map<string, Set<(l: BlockedEntry[]) => void>>();
+  const reports = new Map<string, Map<string, PlayerReport>>();
+  const mapOf = <T>(all: Map<string, Map<string, T>>, uid: string) => {
+    if (!all.has(uid)) all.set(uid, new Map());
+    return all.get(uid)!;
+  };
+  const tellBlocks = (uid: string) =>
+    blockWatchers
+      .get(uid)
+      ?.forEach((w) => w(copy([...mapOf(blocked, uid).values()])));
+  /** A regra do banco: nada entre dois jogadores em que um bloqueou o outro. */
+  const refuseBlocked = (a: string, b?: string) => {
+    if (b && (mapOf(blocked, a).has(b) || mapOf(blocked, b).has(a)))
+      throw new Error("PERMISSION_DENIED");
+  };
   const presenceWatchers = new Map<string, Set<(u: string[]) => void>>();
   const chats = new Map<string, Record<string, ChatLine>>();
   const chatWatchers = new Map<
@@ -325,6 +372,7 @@ export function memoryBackend() {
     uid: async () => uid,
     async create(room) {
       if (rooms.has(room.code)) return false;
+      refuseBlocked(uid, room.invite?.uid);
       const now = Date.now();
       rooms.set(room.code, { createdAt: now, updatedAt: now, ...copy(room) });
       if (room.invite) {
@@ -421,6 +469,7 @@ export function memoryBackend() {
     },
     async askFriend(to, me) {
       if (to === uid || boxOf(friendships, uid).has(to)) return;
+      refuseBlocked(uid, to);
       boxOf(requests, to).set(uid, { ...me, uid, at: Date.now() });
       tellList("req", to);
     },
@@ -461,6 +510,7 @@ export function memoryBackend() {
     async sendGift(to, gift, me) {
       // A regra do banco: para outro jogador (amigo ou não), nunca para si.
       if (to === uid) throw new Error("PERMISSION_DENIED");
+      refuseBlocked(uid, to);
       const id = `presente${++giftSeq}`;
       giftBox(to).set(id, {
         ...copy(gift),
@@ -493,6 +543,32 @@ export function memoryBackend() {
     async dismissTeamMessage(id) {
       teamBox(uid).delete(id);
       tellTeam(uid);
+    },
+    async block(other, name) {
+      mapOf(blocked, uid).set(other, { uid: other, name, at: Date.now() });
+      boxOf(friendships, uid).delete(other);
+      boxOf(friendships, other).delete(uid);
+      boxOf(requests, uid).delete(other);
+      boxOf(requests, other).delete(uid);
+      for (const who of [uid, other]) {
+        tellList("fr", who);
+        tellList("req", who);
+      }
+      tellBlocks(uid);
+    },
+    async unblock(other) {
+      mapOf(blocked, uid).delete(other);
+      tellBlocks(uid);
+    },
+    blocks(who, onList) {
+      const set = blockWatchers.get(who) ?? new Set();
+      blockWatchers.set(who, set);
+      set.add(onList);
+      queueMicrotask(() => onList(copy([...mapOf(blocked, who).values()])));
+      return () => set.delete(onList);
+    },
+    async report(other, row) {
+      mapOf(reports, other).set(uid, copy(row));
     },
     presence(code, who, onOnline) {
       const here = online.get(code) ?? new Set();
@@ -548,6 +624,8 @@ export function memoryBackend() {
     requests,
     friendships,
     gifts: giftBoxes,
+    blocked,
+    reports,
     sendTeamMessage,
   };
 }

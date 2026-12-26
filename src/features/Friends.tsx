@@ -4,6 +4,7 @@ import { Swords } from "lucide-react";
 import { playerT as t } from "../i18n/player";
 import { track } from "../services/telemetry";
 import { GiftButton, GiftList } from "./Gifts";
+import { BlockedList } from "./playerSafety";
 import { InboxFace, InboxList, useInbox, useInboxEnabled } from "./inbox";
 
 /** Link para desafiar `uid` (a configuração da partida já com o convidado). */
@@ -57,6 +58,7 @@ export function FriendsPanel() {
           </ul>
         )}
       </section>
+      <BlockedList />
     </div>
   );
 }

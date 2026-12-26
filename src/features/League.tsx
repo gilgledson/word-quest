@@ -56,6 +56,7 @@ import { leagueT as t } from "../i18n/screens";
 import { playerT } from "../i18n/player";
 import { challengeLink } from "./Friends";
 import { befriend, useBond } from "./friendActions";
+import { isBlocked, shownName } from "./playerSafety";
 
 /**
  * Ligas semanais (plano: docs/planos/ligas-semanais.md; referência:
@@ -223,7 +224,11 @@ export function standings(
   now = Date.now(),
 ): Row[] {
   const cur = leagueNow(p, now);
-  const rows: Row[] = entries.map((e) => ({ ...e, mine: e.uid === me }));
+  const rows: Row[] = entries.map((e) => ({
+    ...e,
+    name: shownName(p, e.uid, e.name),
+    mine: e.uid === me,
+  }));
   const mine = rows.find((r) => r.mine);
   if (mine) {
     mine.xp = Math.max(mine.xp, cur.xp);
@@ -493,7 +498,9 @@ export function LeaguePage() {
                         </span>
                         <span className="league-xp">{t.xpValue(r.xp)}</span>
                       </Link>
-                      {actions && !r.mine && <RowActions row={r} />}
+                      {actions && !r.mine && !isBlocked(player, r.uid) && (
+                        <RowActions row={r} />
+                      )}
                     </li>
                     {rank === up && rank < size && r.xp > 0 && (
                       <li className="league-zone-row">

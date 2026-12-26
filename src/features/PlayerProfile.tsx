@@ -29,6 +29,8 @@ import { track } from "../services/telemetry";
 import { tierArt } from "./League";
 import { challengeLink } from "./Friends";
 import { GiftButton } from "./Gifts";
+import { SafetyButton, UnblockButton, useBlocked } from "./playerSafety";
+import { safetyT } from "../i18n/safety";
 import { markFriendsSeen, myEntry, useInbox } from "./inbox";
 
 /**
@@ -135,6 +137,7 @@ export function PlayerProfilePage() {
     }
   };
 
+  const blocked = useBlocked(uid);
   const name = profile?.name ?? row?.name ?? "";
   // Duelo só entre jogadores do mesmo idioma (as pistas são no idioma de quem cria a sala).
   const otherLang =
@@ -237,7 +240,7 @@ export function PlayerProfilePage() {
           )}
           {/* Referência: docs/referencias/presentes/perfil-botao-presente-chatgpt.jpg (variação 2):
               Desafiar em cima; amizade e presente lado a lado numa faixa embaixo. */}
-          {onlineAvailable() && uid && (
+          {onlineAvailable() && uid && !blocked && (
             <div className="player-actions">
               {!otherLang && (
                 <Link
@@ -286,12 +289,18 @@ export function PlayerProfilePage() {
               </div>
             </div>
           )}
-          {otherLang && (
+          {blocked && (
+            <div className="safety-blocked">
+              <p className="player-note small">{safetyT.youBlocked}</p>
+              <UnblockButton other={{ uid, name }} />
+            </div>
+          )}
+          {otherLang && !blocked && (
             <p className="player-note small">
               {t.otherLang(name, onlineT.langName[otherLang])}
             </p>
           )}
-          {justSent && bond === "sent" && (
+          {justSent && bond === "sent" && !blocked && (
             <p className="player-sent" role="status">
               <Check size={18} aria-hidden="true" /> {t.requestSentNote(name)}
             </p>
@@ -301,7 +310,7 @@ export function PlayerProfilePage() {
               {t.friendError}
             </p>
           )}
-          {bond === "friend" && (
+          {bond === "friend" && !blocked && (
             <button
               type="button"
               className="player-unfriend"
@@ -309,6 +318,9 @@ export function PlayerProfilePage() {
             >
               {t.unfriend}
             </button>
+          )}
+          {onlineAvailable() && uid && (
+            <SafetyButton other={{ uid, name }} from="profile" />
           )}
         </section>
       )}
