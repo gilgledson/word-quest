@@ -304,6 +304,16 @@ export function timeoutNode(node, at = now()) {
   }).node;
 }
 
+/** `uid` sai de uma partida em jogo fora da vez dele (conta excluída): o rival vence. */
+export function resignNode(node, uid, at = now()) {
+  if (node?.meta?.status !== "playing") return fail("not_playing");
+  const me = node.players?.[uid];
+  if (!me) return fail("not_a_player");
+  const r = resign(JSON.parse(node.secret.state), me.index);
+  if (!r.ok) return fail(r.error);
+  return finishAction(node, r.state, { uid, at, seqOf: null });
+}
+
 /** Cancela a partida que ainda espera o 2º jogador (o anfitrião desistiu da busca/convite). */
 export function cancelNode(node, uid, at = now()) {
   if (!node?.meta) return fail("missing");
