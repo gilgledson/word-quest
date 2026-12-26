@@ -12,7 +12,7 @@ export interface BookCatalogData {
   lang: "pt" | "en" | "es";
   collections: string[];
   worlds: string[];
-  words: Record<string, [number, number, string]>;
+  words: Record<string, [number, number, string, number?]>;
 }
 /** Erros do catálogo do livro; lista vazia = válido. */
 export function bookCatalogErrors(raw: unknown): string[] {
@@ -25,7 +25,15 @@ export function bookCatalogErrors(raw: unknown): string[] {
   if (!Array.isArray(c.worlds) || !isRecord(c.words))
     return ["livro malformado"];
   const errors: string[] = [];
+  /** Número da figurinha (opcional): inteiro positivo, sem repetir dentro da coleção. */
+  const numbers = new Set<string>();
   for (const [w, e] of Object.entries(c.words)) {
+    if (Array.isArray(e) && e[3] !== undefined) {
+      const id = `${e[0]}:${e[3]}`;
+      if (!Number.isInteger(e[3]) || (e[3] as number) < 1 || numbers.has(id))
+        errors.push(`livro: número de ${w} inválido`);
+      numbers.add(id);
+    }
     if (
       !/^[A-ZÑ]+$/.test(w) ||
       !Array.isArray(e) ||

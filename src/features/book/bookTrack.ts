@@ -6,6 +6,7 @@
  */
 import type { BookCatalog, BookState } from "../../game/book";
 import { readerLevel } from "../../game/book";
+import { pagesCompletedBy } from "../../game/album";
 import { bookEnabled } from "../../services/featureFlags";
 import { setUserProperty, track } from "../../services/telemetry";
 
@@ -60,6 +61,10 @@ export function trackBookPlay(
     track("book_milestone_reached", { kind, value, total: n });
     if (kind === "c") track("book_collection_complete", { collection: value });
   }
+  // Selo de página completa do álbum (só visual): uma vez por página, na jogada que a completou.
+  if (cat)
+    for (const pg of pagesCompletedBy(before, after, added, cat))
+      track("book_page_complete", { collection: pg.collection, page: pg.page });
   bookUserProps(n);
   if (after.seen.includes("first_discovery")) return false;
   track("book_first_discovery", { mode, count: added.length });

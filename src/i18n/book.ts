@@ -110,6 +110,38 @@ const pt = {
       : `Grande Livro: ${n} palavras novas nesta partida`,
   matchTitle: "Descobertas desta partida",
   matchEmpty: "Feche palavras inéditas para escrevê-las no livro.",
+  /** Álbum: cada palavra é uma figurinha numerada, em páginas de 12 espaços (game/album.ts). */
+  page: (p: number, n: number) => `Página ${p} de ${n}`,
+  range: (a: number, b: number) => `nº ${a} a ${b}`,
+  number: (n: number) => `nº ${n}`,
+  stickersOf: (found: number, total: number) =>
+    `${found} de ${total} figurinhas`,
+  completePages: (n: number) =>
+    n === 1 ? "1 página completa" : `${n} páginas completas`,
+  pageProgress: (found: number, total: number) =>
+    `${found} de ${total} nesta página`,
+  toSeal: (n: number) =>
+    n === 1
+      ? "Falta 1 para o selo de página completa."
+      : `Faltam ${n} para o selo de página completa.`,
+  pageDone: "Página completa!",
+  prevPage: "Página anterior",
+  nextPage: "Próxima página",
+  pages: "Páginas",
+  goToPage: (p: number) => `Ir para a página ${p}`,
+  firstIncomplete: "Primeira página incompleta",
+  newBadge: "NOVA",
+  newStickers: "Figurinhas novas",
+  newStickersHint: "Toque numa figurinha para ver a página dela no álbum.",
+  sticker: (n: number, word: string, rarity: string, isNew: boolean) =>
+    `Figurinha ${n}: ${word}, ${rarity}${isNew ? ", nova" : ""}`,
+  emptySlot: (n: number, letters: number) =>
+    `Figurinha ${n}, ainda não encontrada, ${letters} letras`,
+  letters: (n: number) => (n === 1 ? "1 letra" : `${n} letras`),
+  findInAlbum: (word: string) => `Ver ${word} no álbum`,
+  iconsCredit: "Ícones: OpenMoji (CC BY-SA 4.0)",
+  albumPlace: (collection: string, page: number) =>
+    `${collection} · pág. ${page}`,
 };
 
 export const bookT = texts<typeof pt>({
@@ -209,6 +241,37 @@ export const bookT = texts<typeof pt>({
         : `Great Book: ${n} new words this match`,
     matchTitle: "Found this match",
     matchEmpty: "Complete new words to write them in the book.",
+    page: (p: number, n: number) => `Page ${p} of ${n}`,
+    range: (a: number, b: number) => `no. ${a} to ${b}`,
+    number: (n: number) => `no. ${n}`,
+    stickersOf: (found: number, total: number) =>
+      `${found} of ${total} stickers`,
+    completePages: (n: number) =>
+      n === 1 ? "1 page complete" : `${n} pages complete`,
+    pageProgress: (found: number, total: number) =>
+      `${found} of ${total} on this page`,
+    toSeal: (n: number) =>
+      n === 1
+        ? "1 more for the complete-page seal."
+        : `${n} more for the complete-page seal.`,
+    pageDone: "Page complete!",
+    prevPage: "Previous page",
+    nextPage: "Next page",
+    pages: "Pages",
+    goToPage: (p: number) => `Go to page ${p}`,
+    firstIncomplete: "First incomplete page",
+    newBadge: "NEW",
+    newStickers: "New stickers",
+    newStickersHint: "Tap a sticker to see its page in the album.",
+    sticker: (n: number, word: string, rarity: string, isNew: boolean) =>
+      `Sticker ${n}: ${word}, ${rarity}${isNew ? ", new" : ""}`,
+    emptySlot: (n: number, letters: number) =>
+      `Sticker ${n}, not found yet, ${letters} letters`,
+    letters: (n: number) => (n === 1 ? "1 letter" : `${n} letters`),
+    findInAlbum: (word: string) => `See ${word} in the album`,
+    iconsCredit: "Icons: OpenMoji (CC BY-SA 4.0)",
+    albumPlace: (collection: string, page: number) =>
+      `${collection} · p. ${page}`,
   },
   es: {
     title: "Gran Libro de las Palabras",
@@ -318,5 +381,36 @@ export const bookT = texts<typeof pt>({
         : `Gran Libro: ${n} palabras nuevas en esta partida`,
     matchTitle: "Descubiertas en esta partida",
     matchEmpty: "Completa palabras nuevas para escribirlas en el libro.",
+    page: (p: number, n: number) => `Página ${p} de ${n}`,
+    range: (a: number, b: number) => `n.º ${a} a ${b}`,
+    number: (n: number) => `n.º ${n}`,
+    stickersOf: (found: number, total: number) =>
+      `${found} de ${total} figuritas`,
+    completePages: (n: number) =>
+      n === 1 ? "1 página completa" : `${n} páginas completas`,
+    pageProgress: (found: number, total: number) =>
+      `${found} de ${total} en esta página`,
+    toSeal: (n: number) =>
+      n === 1
+        ? "Falta 1 para el sello de página completa."
+        : `Faltan ${n} para el sello de página completa.`,
+    pageDone: "¡Página completa!",
+    prevPage: "Página anterior",
+    nextPage: "Página siguiente",
+    pages: "Páginas",
+    goToPage: (p: number) => `Ir a la página ${p}`,
+    firstIncomplete: "Primera página incompleta",
+    newBadge: "NUEVA",
+    newStickers: "Figuritas nuevas",
+    newStickersHint: "Toca una figurita para ver su página en el álbum.",
+    sticker: (n: number, word: string, rarity: string, isNew: boolean) =>
+      `Figurita ${n}: ${word}, ${rarity}${isNew ? ", nueva" : ""}`,
+    emptySlot: (n: number, letters: number) =>
+      `Figurita ${n}, aún no encontrada, ${letters} letras`,
+    letters: (n: number) => (n === 1 ? "1 letra" : `${n} letras`),
+    findInAlbum: (word: string) => `Ver ${word} en el álbum`,
+    iconsCredit: "Íconos: OpenMoji (CC BY-SA 4.0)",
+    albumPlace: (collection: string, page: number) =>
+      `${collection} · pág. ${page}`,
   },
 });

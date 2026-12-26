@@ -197,6 +197,19 @@ for (const k of Object.keys(words).sort((a, b) => a.localeCompare(b))) {
   delete words[k];
   words[k] = w;
 }
+// Número da figurinha no álbum (4º campo): fixo para sempre. Quem já tinha número no catálogo
+// anterior mantém (se a coleção não mudou); as palavras novas entram no fim da coleção, em ordem
+// alfabética. O app aplica a mesma regra a catálogos publicados sem número (src/game/album.ts).
+const maxNo = COLLECTIONS.map(() => 0);
+for (const [k, w] of Object.entries(words)) {
+  const p = previous.words[k];
+  if (p && p[0] === w[0] && Number.isInteger(p[3]) && p[3] > 0) {
+    w[3] = p[3];
+    maxNo[w[0]] = Math.max(maxNo[w[0]], p[3]);
+  } else w.length = 3;
+}
+for (const [, w] of Object.entries(words))
+  if (w.length < 4) w[3] = ++maxNo[w[0]];
 const present = COLLECTIONS.filter((c, i) =>
   Object.values(words).some((w) => w[0] === i),
 );

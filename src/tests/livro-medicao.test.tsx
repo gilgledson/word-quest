@@ -76,9 +76,12 @@ it("jogada: primeira descoberta, marcos, coleção completa e palavra sem catál
     "book_milestone_reached",
     "book_collection_complete",
     "book_milestone_reached",
+    "book_page_complete",
     "book_first_discovery",
   ]);
   expect(tracked[1].params).toEqual({ kind: "c", value: "animals", total: 2 });
+  // GATO e RATO enchem a página 1 de Animais: selo só visual, sem moedas.
+  expect(tracked[4].params).toEqual({ collection: "animals", page: 1 });
   expect(JSON.stringify(tracked)).not.toMatch(/RATO|XYZ/);
   expect(props).toContainEqual(["book_words_bucket", "1-24"]);
   // Já vista: não repete.
@@ -115,12 +118,14 @@ it("resultado: exposição, resumo, objetivo e apresentação (uma vez)", () => 
     </MemoryRouter>,
   );
   expect(names()).toEqual([
+    "book_new_stickers_shown",
     "book_exposure",
     "book_session_summary",
     "book_next_goal_shown",
     "book_onboarding_shown",
   ]);
-  expect(tracked[1].params).toEqual({
+  expect(tracked[0].params).toEqual({ place: "resultado", count: 2 });
+  expect(tracked[2].params).toEqual({
     mode: "daily",
     new: 2,
     epic: 0,
@@ -168,7 +173,7 @@ it("abrir o livro: primeira vez com a origem, depois book_open; detalhe e resgat
   fireEvent.click(screen.getByRole("button", { name: /GATO/ }));
   expect(tracked.at(-1)).toEqual({
     name: "book_word_detail_open",
-    params: { rarity: 0, collection: "animals", migrated: true },
+    params: { rarity: 0, collection: "animals", migrated: true, new: false },
   });
   cleanup();
   tracked.length = 0;

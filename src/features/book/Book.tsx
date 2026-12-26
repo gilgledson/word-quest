@@ -4,10 +4,40 @@
  * a flag `book` desligada (as rotas voltam para a tela inicial). A arte da capa é provisória
  * (CSS + ícone) até chegar a definitiva.
  */
-import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
-import { CalendarDays, ChevronLeft, Search } from "lucide-react";
-import { CollectionIcon, RARITY_CLASS, RarityPill } from "./bookIcons";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Link,
+  Navigate,
+  useLocation,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
+import {
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Star,
+} from "lucide-react";
+import { CollectionIcon, RarityPill } from "./bookIcons";
+import {
+  AlbumSlot,
+  AlbumSticker,
+  MiniSticker,
+  StickerIcon,
+} from "./AlbumSticker";
+import { stickerIcon } from "./stickerIcons";
+import { markStickersSeen, newStickers } from "./albumSeen";
+import {
+  albumCollection,
+  albumCollections,
+  completePages,
+  firstIncompletePage,
+  pageStats,
+  pageStickers,
+  stickerPlace,
+  type AlbumPageStats,
+} from "../../game/album";
 import {
   bookReward,
   bookStats,
@@ -16,6 +46,7 @@ import {
   emptyBook,
   nextCountMilestone,
   readerLevel,
+  type BookCatalog,
   type BookReward,
 } from "../../game/book";
 import { levels, maps } from "../../data/catalog";
@@ -30,8 +61,10 @@ import { Progress, useBookCatalog, usePending } from "./BookEntry";
 import { bookExposure } from "./bookTrack";
 import { track } from "../../services/telemetry";
 import "../../app/styles/book.css";
+import "../../app/styles/book-album.css";
 
-const PAGE = 60;
+/** Recompensas mostradas antes de "Mostrar mais" (a lista longa escondia as coleções). */
+const REWARDS_SHOWN = 3;
 
 function rewardLabel(r: BookReward) {
   if (r.kind === "welcome") return t.rewardWelcome;
@@ -51,7 +84,9 @@ function RewardList({
 }) {
   const update = usePlayer((s) => s.update);
   const [done, setDone] = useState<string>();
+  const [all, setAll] = useState(false);
   if (!rewards.length && !done) return null;
+  const shown = all ? rewards : rewards.slice(0, REWARDS_SHOWN);
   return (
     <section className="book-rewards" aria-label={t.toClaim}>
       <h2>{t.toClaim}</h2>
@@ -61,7 +96,7 @@ function RewardList({
         </p>
       )}
       <ul>
-        {rewards.map((r) => (
+        {shown.map((r) => (
           <li key={r.id}>
             <span className="book-reward-text">{rewardLabel(r)}</span>
             <button
@@ -89,6 +124,15 @@ function RewardList({
           </li>
         ))}
       </ul>
+      {shown.length < rewards.length && (
+        <button
+          type="button"
+          className="book-more"
+          onClick={() => setAll(true)}
+        >
+          {t.showMore} (+{rewards.length - shown.length})
+        </button>
+      )}
     </section>
   );
 }
@@ -179,28 +223,35 @@ export function BookPage() {
           )}
           {!stats.found && <p className="book-sub">{t.empty}</p>}
         </section>
+        <NewStickers cat={cat} />
         <RewardList rewards={pending} found={stats.found} />
         <section className="book-collections" aria-label={t.collectionsTitle}>
           <h2>{t.collectionsTitle}</h2>
           <ul>
-            {stats.collections.map((c) => (
-              <li key={c.id}>
-                <Link
-                  to={`/livro/${c.id}`}
-                  className={`book-col ${c.completed ? "done" : ""}`}
-                >
-                  <CollectionIcon id={c.id} />
-                  <span className="book-col-text">
-                    <strong>{t.collections[c.id] ?? c.id}</strong>
-                    <small>
-                      {t.ofTotal(c.found, c.total)}
-                      {c.completed && <em> · {t.completed}</em>}
-                    </small>
-                    <Progress value={c.found} max={c.total} />
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {albumCollections(cat).map((ac) => {
+              const c = stats.collections.find((x) => x.id === ac.id);
+              if (!c) return null;
+              const pages = pageStats(book, cat, ac);
+              const done = completePages(pages);
+              return (
+                <li key={c.id}>
+                  <Link
+                    to={`/livro/${c.id}`}
+                    className={`book-col ${c.completed ? "done" : ""}`}
+                  >
+                    <CollectionIcon id={c.id} />
+                    <span className="book-col-text">
+                      <strong>{t.collections[c.id] ?? c.id}</strong>
+                      <small>
+                        {t.ofTotal(c.found, c.total)}
+                        {c.completed && <em> · {t.completed}</em>}
+                      </small>
+                      <PagePips stats={pages} label={t.completePages(done)} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
         {stats.others.length > 0 && (
@@ -215,48 +266,172 @@ export function BookPage() {
   );
 }
 
-/** Uma coleção (/livro/:colecao): descobertas com filtro e busca; o resto escondido. */
+/** Ícones de página (um por página da coleção): dourado = completa, cheio = começada, vazio = nada. */
+function PagePips({
+  stats,
+  label,
+}: {
+  stats: AlbumPageStats[];
+  label: string;
+}) {
+  return (
+    <span className="album-pips" role="img" aria-label={label}>
+      {stats.map((s, i) => (
+        <span
+          key={i}
+          className={s.complete ? "done" : s.found > 0 ? "started" : ""}
+        />
+      ))}
+    </span>
+  );
+}
+
+/** Figurinhas novas (ainda não vistas no álbum): cada uma leva à página dela. */
+function NewStickers({ cat }: { cat: BookCatalog }) {
+  const book = usePlayer((s) => s.player.book);
+  // Lidas ao abrir a tela: ver a página marca como vista, mas a lista não muda enquanto está aberta.
+  const [fresh] = useState(() => newStickers(book, cat.lang));
+  const shown = fresh.filter((w) => cat.words[w]).slice(0, 8);
+  useEffect(() => {
+    if (shown.length)
+      track("book_new_stickers_shown", { place: "livro", count: shown.length });
+    // Uma vez por abertura.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  if (!shown.length) return null;
+  return (
+    <section className="book-new" aria-label={t.newStickers}>
+      <h2>{t.newStickers}</h2>
+      <p className="book-sub">{t.newStickersHint}</p>
+      <ul className="album-minis">
+        {shown.map((w, i) => {
+          const place = stickerPlace(cat, w);
+          const e = cat.words[w];
+          if (!place) return null;
+          const colName = t.collections[place.collection] ?? place.collection;
+          return (
+            <li key={w}>
+              <Link
+                to={`/livro/${place.collection}?w=${encodeURIComponent(w)}`}
+                aria-label={`${t.findInAlbum(w)} · ${t.albumPlace(colName, place.page + 1)}`}
+                onClick={() =>
+                  track("book_new_sticker_tap", {
+                    from: "livro",
+                    rarity: e[1],
+                    collection: place.collection,
+                  })
+                }
+              >
+                <MiniSticker
+                  word={w}
+                  rarity={e[1]}
+                  index={i}
+                  place={t.albumPlace(colName, place.page + 1)}
+                />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+type PageFrom = "abertura" | "setas" | "deslize" | "pontos" | "incompleta";
+
+/**
+ * Uma coleção (/livro/:colecao) como álbum: páginas de 12 espaços numerados. Abre na página da
+ * figurinha pedida (`?w=PALAVRA`, vindo de uma figurinha nova), na página pedida (`?p=3`) ou na
+ * primeira página incompleta.
+ */
 export function BookCollectionPage() {
   const { colecao = "" } = useParams();
+  const [params, setParams] = useSearchParams();
   const enabled = bookEnabled();
   const book = usePlayer((s) => s.player.book);
   const { cat, failed } = useBookCatalog();
-  const [rarity, setRarity] = useState<number | null>(null);
-  const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(PAGE);
+  const col = useMemo(
+    () => (cat ? albumCollection(cat, colecao) : undefined),
+    [cat, colecao],
+  );
+  const stats = useMemo(
+    () => (cat && col ? pageStats(book, cat, col) : []),
+    [book, cat, col],
+  );
+  const focusWord = params.get("w") ?? undefined;
+  const [page, setPage] = useState<number>();
+  const [from, setFrom] = useState<PageFrom>("abertura");
+  // Novas ao abrir a coleção: continuam com o selo enquanto a tela estiver aberta.
+  const [fresh, setFresh] = useState<Set<string>>();
   const [open, setOpen] = useState<string>();
-  const col = cat?.collections.indexOf(colecao) ?? -1;
-  const data = useMemo(() => {
-    if (!cat || col < 0) return undefined;
+  const touch = useRef<number | undefined>(undefined);
+  const scroller = useRef<HTMLDivElement>(null);
+  if (cat && col && page === undefined) {
+    const asked = Number(params.get("p"));
+    const placed = focusWord ? stickerPlace(cat, focusWord) : undefined;
+    setPage(
+      placed?.collection === col.id
+        ? placed.page
+        : asked >= 1 && asked <= col.pages
+          ? asked - 1
+          : firstIncompletePage(stats),
+    );
+    setFresh(new Set(newStickers(book, cat.lang)));
+  }
+  const current = page ?? 0;
+  const list = useMemo(
+    () => (col ? pageStickers(col, current) : []),
+    [col, current],
+  );
+  useEffect(() => {
+    if (!cat || !col || page === undefined) return;
     const mine = book?.words[cat.lang] ?? {};
-    const all = Object.entries(cat.words).filter(([, e]) => e[0] === col);
-    const found = all
-      .filter(([w]) => mine[w])
-      .sort(([a, x], [b, y]) => y[1] - x[1] || a.localeCompare(b));
-    const hidden = all.filter(([w]) => !mine[w]).map(([w]) => w.length);
-    return { all, found, hidden: hidden.sort((a, b) => a - b) };
-  }, [cat, col, book]);
+    const s = stats[page];
+    track("book_page_view", {
+      collection: col.id,
+      page: page + 1,
+      found: s?.found ?? 0,
+      total: s?.total ?? 0,
+      complete: !!s?.complete,
+      from,
+    });
+    const seenNow = list
+      .filter((x) => mine[x.word] && fresh?.has(x.word))
+      .map((x) => x.word);
+    markStickersSeen(cat.lang, seenNow);
+    // Uma vez por página mostrada.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, col?.id]);
   if (!enabled) return <Navigate to="/" replace />;
-  if (!cat || !data)
+  if (!cat || !col)
     return (
       <div className="book-page">
-        <p className="book-status">
-          {failed || (cat && col < 0) ? t.failed : t.loading}
-        </p>
+        <p className="book-status">{failed || cat ? t.failed : t.loading}</p>
         <Link className="button" to="/livro">
           {t.back}
         </Link>
       </div>
     );
-  const q = query.trim().toUpperCase();
-  const shown = data.found.filter(
-    ([w, e]) => (rarity === null || e[1] === rarity) && (!q || w.includes(q)),
-  );
-  const filtering = rarity !== null || !!q;
+  const mine = book?.words[cat.lang] ?? {};
   const name = t.collections[colecao] ?? colecao;
-  const entry = open ? book?.words[cat.lang]?.[open] : undefined;
+  const found = col.stickers.filter((s) => mine[s.word]).length;
+  const done = completePages(stats);
+  const ps = stats[current];
+  const firstOpen = firstIncompletePage(stats);
+  const go = (p: number, how: PageFrom) => {
+    const next = Math.max(0, Math.min(col.pages - 1, p));
+    if (next === current) return;
+    setFrom(how);
+    setPage(next);
+    // A página nova começa do topo (no celular a grade passa da altura da tela).
+    scroller.current?.scrollTo?.({ top: 0 });
+    setParams({ p: String(next + 1) }, { replace: true });
+  };
+  const entry = open ? mine[open] : undefined;
+  const first = list[0]?.n ?? 0;
+  const last = list.at(-1)?.n ?? 0;
   return (
-    <div className="book-page book-main">
+    <div className="book-page book-main album-page">
       <div className="book-top">
         <header className="book-col-head">
           <Link to="/livro" className="book-back" aria-label={t.back}>
@@ -265,91 +440,124 @@ export function BookCollectionPage() {
           <CollectionIcon id={colecao} size={30} />
           <div>
             <h1>{name}</h1>
-            <p>{t.ofTotal(data.found.length, data.all.length)}</p>
+            <p>{t.stickersOf(found, col.stickers.length)}</p>
+            <p>★ {t.completePages(done)}</p>
           </div>
         </header>
-        <Progress value={data.found.length} max={data.all.length} />
-        <div className="book-filters" role="group" aria-label={t.rarity}>
-          <button
-            type="button"
-            aria-pressed={rarity === null}
-            onClick={() => setRarity(null)}
-          >
-            {t.all}
-          </button>
-          {t.rarities.map((r, i) => (
-            <button
-              key={r}
-              type="button"
-              className={RARITY_CLASS[i]}
-              aria-pressed={rarity === i}
-              onClick={() => setRarity(rarity === i ? null : i)}
-            >
-              {r}
-            </button>
-          ))}
-        </div>
-        <label className="book-search">
-          <Search size={18} aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            placeholder={t.search}
-            aria-label={t.search}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
       </div>
-      <div className="book-scroll">
-        <ul className="book-words">
-          {shown.slice(0, limit).map(([w, e]) => (
-            <li key={w}>
-              <button
-                type="button"
-                className={`book-word ${RARITY_CLASS[e[1]]}`}
-                onClick={() => {
-                  setOpen(w);
-                  track("book_word_detail_open", {
-                    rarity: e[1],
-                    collection: colecao,
-                    migrated: (book?.words[cat.lang]?.[w]?.[0] ?? 0) === 0,
-                  });
-                }}
-              >
-                <strong>{w}</strong>
-                <RarityPill rarity={e[1]} />
-              </button>
+      <div className="book-scroll album-scroll" ref={scroller}>
+        <div className="album-page-head">
+          <h2>{t.page(current + 1, col.pages)}</h2>
+          <span>{t.range(first, last)}</span>
+          {firstOpen !== current && !stats[firstOpen]?.complete && (
+            <button
+              type="button"
+              className="album-jump"
+              onClick={() => {
+                track("book_first_incomplete_tap", { collection: col.id });
+                go(firstOpen, "incompleta");
+              }}
+            >
+              {t.firstIncomplete}
+            </button>
+          )}
+        </div>
+        <ul
+          className={`album-grid${ps?.complete ? " complete" : ""}`}
+          aria-label={t.page(current + 1, col.pages)}
+          onTouchStart={(e) => (touch.current = e.touches[0]?.clientX)}
+          onTouchEnd={(e) => {
+            const x0 = touch.current;
+            const x1 = e.changedTouches[0]?.clientX;
+            touch.current = undefined;
+            if (x0 === undefined || x1 === undefined) return;
+            if (Math.abs(x1 - x0) > 60)
+              go(current + (x1 < x0 ? 1 : -1), "deslize");
+          }}
+        >
+          {list.map((s) => (
+            <li key={s.word}>
+              {mine[s.word] ? (
+                <AlbumSticker
+                  word={s.word}
+                  n={s.n}
+                  rarity={s.rarity}
+                  isNew={fresh?.has(s.word)}
+                  focus={s.word === focusWord}
+                  onOpen={() => {
+                    setOpen(s.word);
+                    track("book_word_detail_open", {
+                      rarity: s.rarity,
+                      collection: colecao,
+                      migrated: (mine[s.word]?.[0] ?? 0) === 0,
+                      new: !!fresh?.has(s.word),
+                    });
+                  }}
+                />
+              ) : (
+                <AlbumSlot n={s.n} letters={[...s.word].length} />
+              )}
             </li>
           ))}
-          {!filtering &&
-            shown.length <= limit &&
-            data.hidden
-              .slice(0, Math.max(0, limit - shown.length))
-              .map((n, i) => (
-                <li key={`h${i}`}>
-                  <span className="book-word hidden" aria-label={t.hidden(n)}>
-                    <strong aria-hidden="true">
-                      {"?".repeat(n).split("").join(" ")}
-                    </strong>
-                  </span>
-                </li>
-              ))}
         </ul>
-        {filtering && !shown.length && <p className="book-sub">{t.noMatch}</p>}
-        {(filtering ? shown.length : data.all.length) > limit && (
+        <p className={`album-page-foot${ps?.complete ? " done" : ""}`}>
+          <Star
+            size={22}
+            fill="currentColor"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+          <span>
+            {ps?.complete
+              ? t.pageDone
+              : `${t.pageProgress(ps?.found ?? 0, ps?.total ?? 0)}. ${t.toSeal((ps?.total ?? 0) - (ps?.found ?? 0))}`}
+          </span>
+        </p>
+        <nav className="album-pager" aria-label={t.pages}>
           <button
             type="button"
-            className="book-more"
-            onClick={() => setLimit(limit + PAGE)}
+            aria-label={t.prevPage}
+            disabled={current === 0}
+            onClick={() => go(current - 1, "setas")}
           >
-            {t.showMore}
+            <ChevronLeft size={24} aria-hidden="true" />
           </button>
+          {col.pages <= 12 ? (
+            <span className="album-dots">
+              {stats.map((s, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={t.goToPage(i + 1)}
+                  aria-current={i === current ? "page" : undefined}
+                  className={s.complete ? "done" : ""}
+                  onClick={() => go(i, "pontos")}
+                />
+              ))}
+            </span>
+          ) : (
+            <span className="album-count">
+              {current + 1} / {col.pages}
+            </span>
+          )}
+          <button
+            type="button"
+            aria-label={t.nextPage}
+            disabled={current >= col.pages - 1}
+            onClick={() => go(current + 1, "setas")}
+          >
+            <ChevronRight size={24} aria-hidden="true" />
+          </button>
+        </nav>
+        {col.stickers.some((s) => stickerIcon(cat.lang, s.word)) && (
+          <p className="album-credit">{t.iconsCredit}</p>
         )}
       </div>
       {open && entry && (
         <WordSheet
           word={open}
           info={cat.words[open]}
+          number={list.find((s) => s.word === open)?.n}
           collection={name}
           collectionId={colecao}
           day={entry[0]}
@@ -377,6 +585,7 @@ function whereFound(src: string) {
 function WordSheet({
   word,
   info,
+  number,
   collection,
   collectionId,
   day,
@@ -384,7 +593,9 @@ function WordSheet({
   onClose,
 }: {
   word: string;
-  info: [number, number, string];
+  info: BookCatalog["words"][string];
+  /** Número da figurinha no álbum. */
+  number?: number;
   collection: string;
   collectionId: string;
   day: number;
@@ -399,10 +610,15 @@ function WordSheet({
           month: "2-digit",
         })
       : "";
+  const icon = stickerIcon(lang(), word);
   return (
     <BottomSheet title={word} onClose={onClose} className="book-sheet">
       <div className="book-sheet-head">
-        <CollectionIcon id={collectionId} size={30} />
+        {icon ? (
+          <StickerIcon src={icon} className="book-sheet-icon" />
+        ) : (
+          <CollectionIcon id={collectionId} size={30} />
+        )}
         <div>
           <p className="book-sheet-word" aria-hidden="true">
             {word}
@@ -410,6 +626,7 @@ function WordSheet({
           <RarityPill rarity={info[1]} />
           <p className="book-sheet-col">
             {t.collection}: <b>{collection}</b>
+            {number ? ` · ${t.number(number)}` : ""}
           </p>
         </div>
       </div>

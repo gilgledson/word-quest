@@ -97,6 +97,7 @@ export const DIMENSION_PARAMS = new Set([
   "size",
   "has_video",
   "cost",
+  "page",
 ]);
 
 /**
