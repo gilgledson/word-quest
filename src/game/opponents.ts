@@ -110,5 +110,30 @@ export function opponentFor(opts: {
 export const randomOpponent = (): OpponentProfile =>
   OPPONENTS[Math.floor(Math.random() * OPPONENTS.length)];
 
+/**
+ * Humores que o pacote leva (VITE_FACE_MOODS, ex. "neutral,happy"). O PlayKovo aceita no máximo
+ * 500 arquivos no ZIP e os 71 rostos × 6 humores são 426: lá só vão dois, e os outros caem no
+ * mais parecido. A animação de cada humor (mood.css) continua a mesma.
+ */
+const FACE_MOODS = (import.meta.env.VITE_FACE_MOODS ?? "")
+  .split(",")
+  .filter((m): m is Mood => (MOODS as readonly string[]).includes(m));
+const NEAREST_MOOD: Record<Mood, Mood> = {
+  neutral: "neutral",
+  happy: "happy",
+  surprised: "happy",
+  sad: "neutral",
+  angry: "neutral",
+  thinking: "neutral",
+};
+
+/** Humor que o pacote tem de fato: o pedido, o mais parecido ou o primeiro da lista. */
+export const faceMood = (mood: Mood, kept: readonly Mood[] = FACE_MOODS) =>
+  !kept.length || kept.includes(mood)
+    ? mood
+    : kept.includes(NEAREST_MOOD[mood])
+      ? NEAREST_MOOD[mood]
+      : kept[0];
+
 export const opponentFace = (id: string, mood: Mood = "neutral") =>
-  `${opponentById(id)?.art ?? `/art/opponents/${id}`}-${mood}.webp`;
+  `${opponentById(id)?.art ?? `/art/opponents/${id}`}-${faceMood(mood)}.webp`;
